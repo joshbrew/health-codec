@@ -1,0 +1,207 @@
+{
+  "generatedAt": "2026-10-21",
+  "status": "Expected schema shapes,not live validation or full response runtime validators",
+  "providers": [
+    {
+      "provider": "withings",
+      "prefix": "Withings",
+      "source": "withings-reference/spec.json",
+      "sourceUrl": "https://developer.withings.com/api-reference/",
+      "sourceSha256": "558856b7344c61cec479b769e564860f0085b59928469703a2cebe326898c88c",
+      "models": 29,
+      "responseOperations": 63,
+      "unresolvedRefs": [],
+      "properties": 210
+    },
+    {
+      "provider": "oura",
+      "prefix": "Oura",
+      "source": "oura-reference/openapi.json",
+      "sourceUrl": "https://cloud.ouraring.com/v2/docs",
+      "sourceSha256": "ea1a896ab0a3163888b29d497b16be7b9a9b37f807bb871843e6794977a32c8d",
+      "models": 75,
+      "responseOperations": 75,
+      "unresolvedRefs": [],
+      "properties": 253
+    },
+    {
+      "provider": "whoop",
+      "prefix": "Whoop",
+      "source": "whoop-reference/openapi.json",
+      "sourceUrl": "https://developer.whoop.com/api/",
+      "sourceSha256": "d9c6147d9a91c59bf9578f4f0bf54aac851aac05137664bf0c8aed36bba2c17b",
+      "models": 35,
+      "responseOperations": 22,
+      "unresolvedRefs": [],
+      "properties": 159
+    },
+    {
+      "provider": "polar-accesslink",
+      "prefix": "PolarAccessLink",
+      "source": "polar-schema.json",
+      "sourceUrl": "https://www.polar.com/accesslink-api/",
+      "sourceSha256": "3045c5c54aa4da6b7ec784d7bdc5c56c948a0481ffd04271d2fe43e3b1e6e4f7",
+      "models": 76,
+      "responseOperations": 61,
+      "unresolvedRefs": [],
+      "properties": 356
+    },
+    {
+      "provider": "garmin-personal",
+      "prefix": "GarminPersonal",
+      "source": "garmin-personal-openapi.json",
+      "sourceUrl": "https://developerportal.garmin.com/developer-programs/connect-developer-api",
+      "sourceSha256": "79a1961f1dda166bfd4028664c86c089a91e9cb781a3190ef4cd6c4b3d9fa3f3",
+      "models": 109,
+      "responseOperations": 26,
+      "unresolvedRefs": [],
+      "properties": 1587
+    },
+    {
+      "provider": "intervals",
+      "prefix": "Intervals",
+      "source": "intervals-openapi.json",
+      "sourceUrl": "https://intervals.icu/api-docs.html",
+      "sourceSha256": "adf3ba7d34afcb8fcb7613548272897d6d7dbebfecbc37f816541488943d9f49",
+      "models": 111,
+      "responseOperations": 149,
+      "unresolvedRefs": [],
+      "properties": 2310
+    },
+    {
+      "provider": "ridewithgps",
+      "prefix": "RideWithGps",
+      "source": "rwgps-openapi.json",
+      "sourceUrl": "https://ridewithgps.com/api/v1/doc",
+      "sourceSha256": "dad60f3f6d32e2f714c68396796c07dfdfdf8efb744cbf58ab4bbfe9b3147adc",
+      "models": 41,
+      "responseOperations": 61,
+      "unresolvedRefs": [],
+      "properties": 310
+    },
+    {
+      "provider": "nightscout-v1",
+      "prefix": "NightscoutV1",
+      "source": "ns-lib-server-swagger.json",
+      "sourceUrl": "https://github.com/nightscout/cgm-remote-monitor",
+      "sourceSha256": "ed150108cca3cffd6442e165c903a92c2c36035a34d61cf0825997636bb3c7ab",
+      "models": 20,
+      "responseOperations": 17,
+      "unresolvedRefs": [],
+      "properties": 114
+    },
+    {
+      "provider": "nightscout-v3",
+      "prefix": "NightscoutV3",
+      "source": "ns-lib-api3-swagger.json",
+      "sourceUrl": "https://github.com/nightscout/cgm-remote-monitor",
+      "sourceSha256": "60afd6b5b33c7ce5da959239ad61ab92091dccfa52dde9cdb0458ef957e35aea",
+      "models": 49,
+      "responseOperations": 11,
+      "unresolvedRefs": [],
+      "properties": 55
+    },
+    {
+      "provider": "google-health",
+      "prefix": "GoogleHealth",
+      "source": "google-health/discovery.json",
+      "sourceUrl": "https://developers.google.com/health/reference/rest",
+      "sourceSha256": "5e50a2f4ced41d611fd105d589eca343d71273843e6d02611bff500cdb834720",
+      "models": 151,
+      "responseOperations": 27,
+      "unresolvedRefs": [],
+      "properties": 601
+    },
+    {
+      "provider": "biostrap",
+      "prefix": "Biostrap",
+      "source": "biostrap/current-openapi.json",
+      "sourceUrl": "https://developers.sensorbio.com/",
+      "sourceSha256": "5c8c7e7e7c671cb2ea132d7649c429a708602fed0a1a351e261bb7d8e0be3828",
+      "models": 97,
+      "responseOperations": 33,
+      "unresolvedRefs": [],
+      "properties": 342
+    },
+    {
+      "provider": "strava",
+      "prefix": "Strava",
+      "source": "strava-combined-models.json",
+      "sourceUrl": "https://developers.strava.com/docs/reference/",
+      "sourceSha256": "3b6d1c9cfc4edb5d67da160aae1eef1fe1dca81c55fcb244a9ef1102596bfb25",
+      "models": 60,
+      "responseOperations": 31,
+      "unresolvedRefs": [],
+      "properties": 196
+    },
+    {
+      "provider": "suunto",
+      "prefix": "Suunto",
+      "source": "suunto-combined-models.json",
+      "sourceUrl": "https://apizone.suunto.com/",
+      "sourceSha256": "fdc8bc7ee2f53e276fa2d64a21a560c2663f4d96b1a30158967f666bdde5e7ef",
+      "models": 110,
+      "responseOperations": 0,
+      "unresolvedRefs": [
+        "#/components/schemas/suunto-workout-api__ObjectId",
+        "#/components/schemas/workout-api__ObjectId"
+      ],
+      "properties": 277
+    },
+    {
+      "provider": "google-health-beta",
+      "prefix": "GoogleHealthBeta",
+      "source": "google-health/v4beta.json",
+      "sourceUrl": "https://developers.google.com/health/reference/rest",
+      "sourceSha256": "02b79f23248e0987df3848c1862e23ffe47056204e5fac26a0e00f76a94b929e",
+      "models": 154,
+      "responseOperations": 27,
+      "unresolvedRefs": [],
+      "properties": 610
+    },
+    {
+      "provider": "dexcom",
+      "prefix": "Dexcom",
+      "source": "dexcom/openapi.json",
+      "sourceUrl": "https://developer.dexcom.com/docs/swaggerv3",
+      "sourceSha256": "35eead1e8f49c0fefd53a067b7ca15cdfa7189374264dfb0999bc9db4b561874",
+      "models": 21,
+      "responseOperations": 8,
+      "unresolvedRefs": [],
+      "properties": 128
+    },
+    {
+      "provider": "wahoo",
+      "prefix": "Wahoo",
+      "source": "wahoo-example-models.json",
+      "sourceUrl": "https://cloud-api.wahooligan.com/",
+      "sourceSha256": "ba4f3c3e78dea60b10f1e3d288dc245fa3b0377afda6056688102212b2543148",
+      "models": 11,
+      "responseOperations": 11,
+      "unresolvedRefs": [],
+      "properties": 97
+    },
+    {
+      "provider": "concept2",
+      "prefix": "Concept2",
+      "source": "concept2-example-models.json",
+      "sourceUrl": "https://log.concept2.com/developers/documentation/",
+      "sourceSha256": "aa57c060268951e87d8cfbaea59cd98a778d30dd88e84dcc12ed864a2fd2974c",
+      "models": 6,
+      "responseOperations": 4,
+      "unresolvedRefs": [],
+      "properties": 45
+    },
+    {
+      "provider": "trainingpeaks",
+      "prefix": "TrainingPeaks",
+      "source": "trainingpeaks-example-models.json",
+      "sourceUrl": "https://github.com/TrainingPeaks/PartnersAPI/wiki",
+      "sourceSha256": "92252e2a6765ed286eadc165971191b947b4d5368c76e04609665ccd59ce4b37",
+      "models": 117,
+      "responseOperations": 35,
+      "unresolvedRefs": [],
+      "properties": 540
+    }
+  ]
+}

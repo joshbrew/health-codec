@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "id": "delsys-trigno",
+  "reviewedAt": "2026-10-23",
+  "publicImports": [
+    "health-codec/local/trigno",
+    "health-codec-node/trigno"
+  ],
+  "nativeTools": ".api.connection()",
+  "protocol": "Trigno SDK/TCU TCP MAN-025-3-5",
+  "ports": {
+    "primary": {
+      "port": 50043,
+      "columns": 16
+    },
+    "aux": {
+      "port": 50044,
+      "columns": 144
+    },
+    "legacyPrimary": {
+      "port": 50041,
+      "columns": 16,
+      "rate": "Explicit host-observed transported rate"
+    },
+    "legacyAux": {
+      "port": 50042,
+      "columns": 48,
+      "rate": "Explicit host-observed transported rate"
+    }
+  },
+  "nativeReadFamilies": {
+    "base": 12,
+    "sensor": 10,
+    "channel": 4,
+    "total": 26
+  },
+  "nativeControl": [
+    "START",
+    "STOP"
+  ],
+  "preservation": [
+    "Complete selected-port float32 row-major matrix and exact wire bytes",
+    "NaN/infinity/signed zero and inactive zeros unchanged",
+    "Original query text/lines with typed parsed command values",
+    "Per-channel native rate/samples/gain/units separate from resampled port rate",
+    "Per-sensor mode/type/serial/firmware/allocation logs",
+    "Independent per-port received-sample counters/clocks;device timestamps and loss counters null",
+    "Failed STOP native replies and per-port trailing bytes/close reports"
+  ],
+  "ownership": {
+    "scope": "whole-base acquisition and all included raw columns",
+    "check": "Explicit exclusive host assertion plus native MASTER?;no takeover",
+    "startup": "One shared idempotent START for concurrent readers",
+    "readers": "Independent reader key/socket/decoder per configured port;default common reader lease unchanged elsewhere",
+    "stop": "Only owned/uncertain START;actual ack tracked separately from local close",
+    "worker": "One Node worker per base;one request lane per selected data port plus control;sample/wire buffers transfer;metadata reused"
+  },
+  "validation": {
+    "newMainProtocolAndCommonChecks": 24,
+    "newIndependentReaderChecks": 4,
+    "newNativeTcpWorkerChecks": 10,
+    "newTcpDeadlineChecks": 2,
+    "newTotal": 40,
+    "mainAffectedRegressions": 83,
+    "nativeAffectedRegressions": 23,
+    "totalAffectedRegressions": 106,
+    "totalSelected": 146,
+    "main": {
+      "tests": 111,
+      "passed": 111,
+      "failed": 0,
+      "skipped": 0
+    },
+    "native": {
+      "tests": 35,
+      "passed": 35,
+      "failed": 0,
+      "skipped": 0
+    },
+    "independentPythonVectors": 8,
+    "byteSplitPositions": 3592,
+    "strictMainAndNodeTypes": true,
+    "actualBrainFlowLslAndBrowserGatewayRegression": "passed with installed SDKs",
+    "physicalVendorServer": false,
+    "physicalHardware": false,
+    "fullSuiteRerun": false
+  },
+  "remaining": [
+    "Actual TCU/model/firmware/MTU/throughput/hardware acceptance",
+    "Verify RATE? versus prose RATES? and zero-based STARTINDEX allocation on actual versions",
+    "No pairing/mode/range/bandwidth/trigger/firmware writes or MASTER/QUIT takeover",
+    "Separate newer Discover/Aero/HD-EMG/native recording SDK and entitlement audit",
+    "No fabricated calibration,diagnosis,clock synchronization or loss estimates"
+  ],
+  "sources": [
+    {
+      "url": "https://delsys.com/downloads/USERSGUIDE/MAN-025-3-5-Trigno-SDK.pdf",
+      "document": "MAN-025-3-5",
+      "copyrightYear": 2021,
+      "sha256": "e302f7b930f4045903fc7ccfe6f484b56d028ce5a5360fffaaf66eeb5ac51bd7"
+    },
+    {
+      "url": "https://delsyseurope.com/support/trigno-sdk/",
+      "supports": "Current server availability/release notes;not a physical model-validation claim"
+    }
+  ]
+}

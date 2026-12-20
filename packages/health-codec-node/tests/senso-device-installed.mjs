@@ -1,0 +1,3 @@
+import assert from'node:assert/strict';import{registerHooks}from'node:module';
+const seen=[];const hook=registerHooks({load(url,context,next){seen.push(url);assert.ok(!/node_modules\/(koffi|ws|zeromq|rclnodejs|h5wasm)\//.test(url));assert.ok(!/health-codec\/dist\/local\/(index|serial|bangle|polar)/.test(url));return next(url,context);}});
+const{runSensoDeviceProof}=await import('./flow.mjs'),proof=await runSensoDeviceProof();const{runSensoOutputProof}=await import('./output-flow.mjs'),output=await runSensoOutputProof();assert.ok(seen.some(p=>p.endsWith('/api/pull.js')));hook.deregister();console.log(JSON.stringify({...proof,...output,leanSharedPullEntry:true,noUnrelatedRadioImports:true,inertImportWithoutOptionalPeers:true}));

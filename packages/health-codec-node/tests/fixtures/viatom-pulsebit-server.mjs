@@ -1,0 +1,3 @@
+import {viatomPulsebitRecordingDevice}from 'health-codec/local/viatom/pulsebit';
+import {pulsebitRecording,pulsebitOptions,pulsebitIndexRow,pulsebitSource}from '../../../health-codec/tests/fixtures/viatom-pulsebit.mjs';
+export function createDevices(){return Object.fromEntries([['pulsebit','Pulsebit','source'],['hhm4','HHM4','source'],['pulsebit-display','Pulsebit','sdk-linear-2x'],['hhm4-display','HHM4','sdk-linear-2x']].map(([id,model,waveform])=>[id,{device:viatomPulsebitRecordingDevice({ecg:true,heartRate:true,profile:true},{...pulsebitOptions(model),waveform,indexRow:pulsebitIndexRow(),source:pulsebitSource,bytes:pulsebitRecording()}),setup:{}}]));}

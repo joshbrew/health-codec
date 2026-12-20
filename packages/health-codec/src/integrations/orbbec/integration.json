@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "id": "orbbec",
+  "name": "Orbbec SDK depth and IMU sensors",
+  "kind": "integration",
+  "guide": "../../../ORBBEC.md",
+  "routes": [
+    {
+      "kind": "codec",
+      "status": "Typed SDK-v1/v2 depth/color/IR/IMU/state/calibration/playback snapshots with original clocks/metadata/bytes,explicit missing-field nulls and conditional common handles;no backend import.",
+      "sources": [
+        "types.ts",
+        "codec.ts",
+        "device.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/orbbec"
+      ]
+    },
+    {
+      "kind": "native",
+      "status": "Selected baseline4/4 implemented/audited:explicit SDK-v1/v2 exact callbacks/discovery/calibration/clocks/controls/network/common/HTTP,v2 owned recording/playback,typed absent fields,host binary pin,model/ABI limits and bounded ownership. Full-HD resource/worker proof and real offline two-package install;canonical bulk wire avoids extra payload copies. Physical/vendor-runtime acceptance priority1,last.",
+      "sources": [
+        "../../../../health-codec-node/src/integrations/orbbec/client.mjs",
+        "../../../../health-codec-node/src/integrations/orbbec/sdk-v2/bridge.py",
+        "../../../../health-codec-node/src/integrations/orbbec/buffers.py",
+        "../../../../health-codec-node/src/integrations/orbbec/control-client.mjs",
+        "../../../../health-codec-node/src/integrations/orbbec/files.mjs",
+        "../../../../health-codec-node/src/integrations/orbbec/controls.py",
+        "../../../../health-codec-node/src/integrations/orbbec/runtime.py",
+        "../../../../health-codec-node/src/integrations/orbbec/sdk-v1/bridge.py"
+      ],
+      "entrypoints": [
+        "health-codec-node/orbbec"
+      ]
+    }
+  ],
+  "shared": [
+    {
+      "path": "../../api/pull.ts",
+      "purpose": "Canonical exclusive demand reader/common raw retention/backoff"
+    },
+    {
+      "path": "../../rpc/wire.ts",
+      "purpose": "One canonical native/HTTP format"
+    },
+    {
+      "path": "../../../../health-codec-node/src/transports/process/wire-process.mjs",
+      "purpose": "Existing owned bounded process transport"
+    },
+    {
+      "path": "../../../../health-codec-node/src/transports/process/python/health_wire.py",
+      "purpose": "Existing canonical Python wire"
+    },
+    {
+      "path": "../../../../health-codec-node/src/transports/files/recording-file.mjs",
+      "purpose": "Shared owned staging/post-exit format/hash/no-replace file publication;vendor options remain separate"
+    }
+  ],
+  "commonHandles": [
+    {
+      "name": "orbbecSourceDevice",
+      "source": "device.ts",
+      "import": "health-codec/local/orbbec"
+    },
+    {
+      "name": "orbbecDevice",
+      "source": "../../../../health-codec-node/src/integrations/orbbec/client.mjs",
+      "import": "health-codec-node/orbbec"
+    }
+  ]
+}

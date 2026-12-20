@@ -1,0 +1,58 @@
+{
+  "reviewedAt": "2026-11-01",
+  "request": "Cross-profile device access,setup,callback and modular loading audit",
+  "authority": "Each packages/health-codec/src/integrations/*/integration.json owns its access classification and factory pointers",
+  "generatedReport": "packages/health-codec/DEVICE-ACCESS-COVERAGE.md",
+  "guide": "packages/health-codec/DEVICE-ACCESS.md",
+  "integrations": 155,
+  "commonFactoryFolders": 137,
+  "publicFactoryBindings": 266,
+  "nonDeviceKinds": {
+    "accessGated": 4,
+    "decoder": 4,
+    "sharedFamily": 1,
+    "protocol": 6,
+    "pipeline": 3
+  },
+  "completed": [
+    "All registered common factory signatures compiled against the shared device definition/native API contract",
+    "Mendi named return declaration fixes free type parameters in distributed hints",
+    "Awaited consumeHealthStream callback helper with no prefetch or sample clone",
+    "Canonical selected LSL/BrainFlow imports with native optional backends kept lazy",
+    "Explicit per-entry setup guidance for non-device workflows"
+  ],
+  "validation": {
+    "coreFocused": 53,
+    "mendiLifecycle": 31,
+    "nodeImportBoundaries": 6,
+    "actualNativeSynthetic": 12,
+    "totalFocused": 102,
+    "strictCoreBuild": true,
+    "strictNodeContracts": true,
+    "offlineInstall": "passed",
+    "singleDeviceBrowserBundle": {
+      "device": "heart-rate",
+      "bytes": 35735,
+      "contributingModules": 4,
+      "unrelatedDevices": false,
+      "optionalBackends": 0
+    },
+    "generatedConsumer": "packages/health-codec-node/tests/generated/device-contracts.ts",
+    "optionalBackendsInstalledByConsumer": 0
+  },
+  "nativeEvidence": {
+    "lsl": "Installed liblsl1.17.7,all7formats,metadata,correction and cancellation",
+    "brainflow": "Installed BoardController5.23.0 synthetic board,preset/row validation,native marker and reader ownership"
+  },
+  "limits": [
+    "Structural checks are not proof of every model/firmware/physical or clinical path",
+    "Native tools expose implemented adapter features,not every primitive in a vendor SDK",
+    "18 entries deliberately remain protocol/decoder/pipeline/shared-family/access-gated workflows",
+    "Package archives contain adapter JS/docs;selected imports/tree shaking omit unused code from app bundles;SDKs/runtimes/companions are separate",
+    "Physical/account acceptance remains priority1,last"
+  ],
+  "queue": {
+    "authority": "docs/health-codec-integration-backlog.json#priority_plan",
+    "queueReport": "docs/health-codec-priority-queue.md"
+  }
+}

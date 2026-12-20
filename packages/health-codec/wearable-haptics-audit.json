@@ -1,0 +1,172 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-11-03",
+  "priority": 10,
+  "target": "wearable-actuator-haptics",
+  "status": "selected-source-review-complete",
+  "targetStatus": "partial_gated",
+  "selectedSoftwareBaselines": 6,
+  "approvedRoutes": 8,
+  "physicalOutput": false,
+  "vendorRuntimeExecuted": false,
+  "optionalBackendsInstalled": false,
+  "scope": "Parent source/setup/callback/stop/resource/server/package review complete within six selected software baselines;two native routes remain explicitly gated. SenseGlove cleans retired scope IDs only after confirmed cleanup and all earlier native work. No physical or real vendor runtime acceptance inferred.",
+  "routes": [
+    {
+      "id": "bhaptics",
+      "selectedBaselineComplete": true,
+      "ownershipScope": "One app-supplied SDK namespace;scoped request IDs,not inferred physical vest identity",
+      "serverBoundary": "Application supplies authenticated registry and cross-process coordination",
+      "runtimeGate": "Licensed Player/SDK/browser/model/firmware acceptance pending",
+      "refs": [
+        "packages/health-codec/BHAPTICS.md",
+        "packages/health-codec/src/integrations/bhaptics/client.ts"
+      ]
+    },
+    {
+      "id": "senseglove",
+      "selectedBaselineComplete": true,
+      "ownershipScope": "Canonical host + exact glove ID;native device leases;confirmed full drain retires JS scope",
+      "serverBoundary": "Application supplies scoped RPC/registry;optional separate native source owner",
+      "runtimeGate": "Real SDK linking/model/firmware/platform acceptance pending",
+      "refs": [
+        "packages/health-codec/SENSEGLOVE.md",
+        "packages/health-codec/src/integrations/senseglove/client.ts",
+        "packages/health-codec-senseglove/include/health_codec_senseglove/service.hpp"
+      ]
+    },
+    {
+      "id": "weart",
+      "selectedBaselineComplete": true,
+      "ownershipScope": "Whole middleware endpoint,explicit inventory/raw/global control permission",
+      "serverBoundary": "Pinned example registry,command allowlist,service quarantine and explicit incident recovery",
+      "runtimeGate": "Actual middleware/G1/Pro/firmware/OS acceptance pending",
+      "refs": [
+        "packages/health-codec/WEART.md",
+        "packages/health-codec-node/examples/weart-server-devices.mjs",
+        "packages/health-codec-node/src/integrations/weart/recovery.mjs"
+      ]
+    },
+    {
+      "id": "manus",
+      "selectedBaselineComplete": true,
+      "ownershipScope": "Pinned SDK gateway/selected gloves;native process owner and ordered finite stop",
+      "serverBoundary": "Pinned example registry,command allowlist and native cleanup supervision",
+      "runtimeGate": "Actual vendor SDK/license/firmware/platform acceptance pending;rerun uses existing fake-SDK executable",
+      "refs": [
+        "packages/health-codec/MANUS-GATEWAY.md",
+        "packages/health-codec-node/examples/manus-server-devices.mjs"
+      ]
+    },
+    {
+      "id": "haptx",
+      "selectedBaselineComplete": true,
+      "ownershipScope": "Explicit research ROS2 domain/topic bindings;no proprietary model inference",
+      "serverBoundary": "Public domain-wide registry and host-owned runtime/QoS",
+      "runtimeGate": "Actual ROS/RMW/generated interfaces/hardware pending;proprietary SDK/model/ABI access gated",
+      "refs": [
+        "packages/health-codec/HAPTX.md",
+        "packages/health-codec-node/src/integrations/haptx/server.mjs"
+      ]
+    },
+    {
+      "id": "senso",
+      "selectedBaselineComplete": true,
+      "ownershipScope": "Explicit peer + MAC/hand/version;source labels and selected native worker",
+      "serverBoundary": "Public registry with exact audience pairs,separate metadata/output policy and endpoint/MAC or stable resource alias",
+      "runtimeGate": "Actual device/driver/firmware pending;BLE/scales and DK3 finite stop remain source-gated",
+      "refs": [
+        "packages/health-codec/SENSO-SERVER.md",
+        "packages/health-codec-node/src/integrations/senso/server.mjs"
+      ]
+    },
+    {
+      "id": "actronika",
+      "selectedBaselineComplete": false,
+      "ownershipScope": "Authored app-supplied host;SDK-global logging audience explicit",
+      "serverBoundary": "Public supplied-provider registry exposes read/status with pinned resource ID",
+      "runtimeGate": "Automatic native SDK loader/ABI/ownership contract not verified;no native support claimed",
+      "refs": [
+        "packages/health-codec/ACTRONIKA.md",
+        "packages/health-codec-node/src/integrations/actronika/server.mjs"
+      ]
+    },
+    {
+      "id": "teslasuit",
+      "selectedBaselineComplete": false,
+      "ownershipScope": "Authored injected provider and estimated native owner;callback drain/owned-vs-attached streams explicit",
+      "serverBoundary": "Pinned backend/resource/audience;stock remote route excludes actuator dispatch",
+      "runtimeGate": "Vendor ABI,thread-affinity,quiescence and actual SDK/model validation absent;estimated implementation only",
+      "refs": [
+        "packages/health-codec/TESLASUIT.md",
+        "packages/health-codec-node/src/integrations/teslasuit/server.mjs"
+      ]
+    }
+  ],
+  "validation": {
+    "newOwnershipTests": 6,
+    "passed": 164,
+    "failed": 0,
+    "skippedInReportedPasses": 0,
+    "groups": {
+      "core": {
+        "passed": 89,
+        "skipped": 0
+      },
+      "sharedServer": {
+        "passed": 68,
+        "skipped": 7
+      },
+      "manusGateway": {
+        "passed": 7,
+        "skipped": 0
+      }
+    },
+    "browser": {
+      "commonWorkflow": true,
+      "model": "nova2",
+      "nativeExtensions": true,
+      "typedBytesPreserved": true,
+      "nonfinitePreserved": true,
+      "losslessWire": true,
+      "streamBackpressure": true,
+      "softwareCleanup": true,
+      "optionalBackendImported": false,
+      "vendorRuntimeExecuted": false,
+      "physicalOutput": false,
+      "browserVersion": "156.0.4314.58"
+    },
+    "strictCoreAndNodeTypes": true,
+    "selectedBundles": {
+      "sensegloveBytes": 29812,
+      "bhapticsBytes": 29594,
+      "runtimeDependencies": 0,
+      "optionalBackendImported": false
+    },
+    "commands": [
+      "node --test tests/senseglove-ownership.test.mjs tests/senseglove.test.mjs tests/bhaptics.test.mjs tests/openxr-pcm.test.mjs (from core)",
+      "node --test --test-timeout=16000 --test-concurrency=2 packages/health-codec/tests/haptics-cleanup.test.mjs packages/health-codec-node/tests/weart-server.test.mjs packages/health-codec-node/tests/manus-server.test.mjs packages/health-codec-node/tests/haptx-ros-final.test.mjs packages/health-codec-node/tests/senso-server.test.mjs packages/health-codec-node/tests/actronika-final.test.mjs packages/health-codec-node/tests/server-cleanup.test.mjs packages/health-codec-node/tests/haptics-server.test.mjs",
+      "HEALTH_CODEC_MANUS_GATEWAY_EXECUTABLE=<existing fake-SDK executable> node --test packages/health-codec-node/tests/manus-server.test.mjs",
+      "node node_modules/typescript/bin/tsc -p packages/health-codec-node/tests/tsconfig.json --noEmit",
+      "HEALTH_CODEC_PLAYWRIGHT_PATH=<installed playwright-core> node packages/health-codec/scripts/check-senseglove-browser.mjs",
+      "node packages/health-codec/scripts/check-senseglove.mjs --bundles",
+      "node packages/health-codec/scripts/check-bhaptics.mjs --bundles"
+    ]
+  },
+  "runtimeContractHashes": {
+    "packages/health-codec/src/local/haptics-cue-session.ts": "000cb2918e07e13b4bb09963fc50cba640478d4d32a94336595edd7c9ec4f6e5",
+    "packages/health-codec/src/integrations/senseglove/client.ts": "c0c520ada40d7e8393a2433b04dcbabe74e80a97b782225e35d66015184cdf28",
+    "packages/health-codec/tests/senseglove-ownership.test.mjs": "7ba1cc439c6da08385c6a211fe514d05120d8b896148b92d6a8595362412ead2",
+    "packages/health-codec/SENSEGLOVE.md": "d4d8f1ef5b017f21e37a0c2f6ef8f53d50d78a5d3bcdc8abc98221e5a9ed04c5",
+    "packages/health-codec/WEARABLE-HAPTICS.md": "39763e9bb7fc3434873d892c92669ca144760c9112c019d7354de2a216f0b9d1",
+    "packages/health-codec/scripts/check-wearable-haptics.mjs": "816648315f358da588e56b238a6a21c2d94fbfd6d4ef0f3c8760eb2c34ef88d5",
+    "packages/health-codec/package.json": "8c64fb04d26ff2ca718da7b0b22676ba83b3b5008173891ddc348ee2684c4cff"
+  },
+  "remaining": [
+    "Actronika automatic vendor SDK loader contract;Teslasuit vendor ABI/thread-affinity/quiescence verification",
+    "HaptX proprietary SDK/model/pneumatic access;Senso direct BLE/scales and DK3 finite stop contracts",
+    "Physical/runtime/model/firmware/platform/account acceptance remains priority1,last",
+    "Separate service/process/alias coordination remains host-owned"
+  ],
+  "next": "Priority10 / force-feedback-haptics:source/protocol/model access audit,then feasible optional typed routes. Mid-air haptics follows;physical acceptance remains priority1,last."
+}

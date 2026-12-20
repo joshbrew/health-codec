@@ -1,0 +1,840 @@
+{
+  "origin": "Independent Python stdlib traversal of published OpenAPI interface;synthetic values only",
+  "vectors": [
+    {
+      "operation": "getVersionRoot",
+      "input": {},
+      "method": "GET",
+      "path": "/",
+      "body": null,
+      "response": {
+        "project_name": "reference",
+        "project_version": "reference",
+        "git_branch": "reference",
+        "git_tag": "reference",
+        "git_hash": "reference",
+        "git_describe": "reference",
+        "build_time": "reference"
+      }
+    },
+    {
+      "operation": "getVersion",
+      "input": {},
+      "method": "GET",
+      "path": "/version",
+      "body": null,
+      "response": {
+        "project_name": "reference",
+        "project_version": "reference",
+        "git_branch": "reference",
+        "git_tag": "reference",
+        "git_hash": "reference",
+        "git_describe": "reference",
+        "build_time": "reference"
+      }
+    },
+    {
+      "operation": "listSettings",
+      "input": {},
+      "method": "GET",
+      "path": "/settings",
+      "body": null,
+      "response": {
+        "ok": true,
+        "error": "reference",
+        "data": {}
+      }
+    },
+    {
+      "operation": "batchSettings",
+      "input": {
+        "body": {}
+      },
+      "method": "POST",
+      "path": "/settings",
+      "body": {},
+      "response": {
+        "ok": true
+      }
+    },
+    {
+      "operation": "listSettingsAlias",
+      "input": {},
+      "method": "GET",
+      "path": "/settings/",
+      "body": null,
+      "response": {
+        "ok": true,
+        "error": "reference",
+        "data": {}
+      }
+    },
+    {
+      "operation": "batchSettingsAlias",
+      "input": {
+        "body": {}
+      },
+      "method": "POST",
+      "path": "/settings/",
+      "body": {},
+      "response": {
+        "ok": true
+      }
+    },
+    {
+      "operation": "getSetting",
+      "input": {
+        "path": {
+          "setting_key": "devices/force_scale"
+        }
+      },
+      "method": "GET",
+      "path": "/settings/devices/force_scale",
+      "body": null,
+      "response": {}
+    },
+    {
+      "operation": "updateSetting",
+      "input": {
+        "path": {
+          "setting_key": "devices/force_scale"
+        },
+        "body": {}
+      },
+      "method": "POST",
+      "path": "/settings/devices/force_scale",
+      "body": {},
+      "response": {
+        "ok": true
+      }
+    },
+    {
+      "operation": "deleteSetting",
+      "input": {
+        "path": {
+          "setting_key": "devices/force_scale"
+        }
+      },
+      "method": "DELETE",
+      "path": "/settings/devices/force_scale",
+      "body": null,
+      "response": {
+        "ok": true
+      }
+    },
+    {
+      "operation": "getDevicesSnapshot31",
+      "input": {},
+      "method": "GET",
+      "path": "/devices",
+      "body": null,
+      "response": {}
+    },
+    {
+      "operation": "devicesPortReset",
+      "input": {
+        "path": {
+          "port": "COM12"
+        }
+      },
+      "method": "POST",
+      "path": "/ports/COM12/reset",
+      "body": null,
+      "response": {
+        "ok": true
+      }
+    },
+    {
+      "operation": "getSessionsSnapshot31",
+      "input": {},
+      "method": "GET",
+      "path": "/sessions",
+      "body": null,
+      "response": {}
+    },
+    {
+      "operation": "getSessionById",
+      "input": {
+        "path": {
+          "session_id": "7"
+        }
+      },
+      "method": "GET",
+      "path": "/sessions/7",
+      "body": null,
+      "response": {}
+    },
+    {
+      "operation": "getSessionProfile",
+      "input": {
+        "path": {
+          "session_id": 7
+        }
+      },
+      "method": "GET",
+      "path": "/sessions/7/profile",
+      "body": null,
+      "response": {}
+    },
+    {
+      "operation": "setSessionProfile",
+      "input": {
+        "path": {
+          "session_id": 7
+        },
+        "body": {
+          "name": "reference"
+        }
+      },
+      "method": "POST",
+      "path": "/sessions/7/profile",
+      "body": {
+        "name": "reference"
+      },
+      "response": {}
+    },
+    {
+      "operation": "resetSessionProfile",
+      "input": {
+        "path": {
+          "session_id": 7
+        }
+      },
+      "method": "DELETE",
+      "path": "/sessions/7/profile",
+      "body": null,
+      "response": {}
+    },
+    {
+      "operation": "postForceScaleDeprecated",
+      "input": {
+        "body": {
+          "force_scale": 0
+        }
+      },
+      "method": "POST",
+      "path": "/force_scale",
+      "body": {
+        "force_scale": 0
+      },
+      "response": {
+        "ok": true,
+        "deprecation_warning": "reference"
+      }
+    },
+    {
+      "operation": "postGravityCompensationDeprecated",
+      "input": {
+        "body": {
+          "enabled": true,
+          "scaling_factor": 0
+        }
+      },
+      "method": "POST",
+      "path": "/gravity_compensation",
+      "body": {
+        "enabled": true,
+        "scaling_factor": 0
+      },
+      "response": {
+        "ok": true,
+        "deprecation_warning": "reference"
+      }
+    },
+    {
+      "operation": "postTorqueScalingDeprecated",
+      "input": {
+        "body": {
+          "enabled": true
+        }
+      },
+      "method": "POST",
+      "path": "/torque_scaling",
+      "body": {
+        "enabled": true
+      },
+      "response": {
+        "ok": true,
+        "deprecation_warning": "reference"
+      }
+    },
+    {
+      "operation": "postDeviceHandednessDeprecated",
+      "input": {
+        "body": "left"
+      },
+      "method": "POST",
+      "path": "/device_handedness",
+      "body": "left",
+      "response": {
+        "ok": true,
+        "deprecation_warning": "reference"
+      }
+    },
+    {
+      "operation": "saveConfiguration",
+      "input": {
+        "body": {}
+      },
+      "method": "POST",
+      "path": "/save_configuration",
+      "body": {},
+      "response": {
+        "ok": true
+      }
+    },
+    {
+      "operation": "postSerialEnableDeprecated",
+      "input": {
+        "body": {
+          "enable": true
+        }
+      },
+      "method": "POST",
+      "path": "/serial_enable",
+      "body": {
+        "enable": true
+      },
+      "response": {
+        "ok": true,
+        "deprecation_warning": "reference"
+      }
+    },
+    {
+      "operation": "getExpertStatus31",
+      "input": {},
+      "method": "GET",
+      "path": "/expert/status",
+      "body": null,
+      "response": {}
+    },
+    {
+      "operation": "getDeviceHandedness",
+      "input": {
+        "path": {
+          "device_type": "inverse3",
+          "id_or_index": "049D"
+        }
+      },
+      "method": "GET",
+      "path": "/inverse3/049D/config/handedness",
+      "body": null,
+      "response": "left"
+    },
+    {
+      "operation": "setDeviceHandedness",
+      "input": {
+        "path": {
+          "device_type": "inverse3",
+          "id_or_index": "049D"
+        },
+        "body": "left"
+      },
+      "method": "POST",
+      "path": "/inverse3/049D/config/handedness",
+      "body": "left",
+      "response": "left"
+    },
+    {
+      "operation": "getDeviceTorqueScaling",
+      "input": {
+        "path": {
+          "device_type": "inverse3",
+          "id_or_index": "049D"
+        }
+      },
+      "method": "GET",
+      "path": "/inverse3/049D/config/torque_scaling",
+      "body": null,
+      "response": {
+        "enabled": true
+      }
+    },
+    {
+      "operation": "setDeviceTorqueScaling",
+      "input": {
+        "path": {
+          "device_type": "inverse3",
+          "id_or_index": "049D"
+        },
+        "body": {
+          "enabled": true
+        }
+      },
+      "method": "POST",
+      "path": "/inverse3/049D/config/torque_scaling",
+      "body": {
+        "enabled": true
+      },
+      "response": {
+        "enabled": true
+      }
+    },
+    {
+      "operation": "getDeviceGravityCompensation",
+      "input": {
+        "path": {
+          "device_type": "inverse3",
+          "id_or_index": "049D"
+        }
+      },
+      "method": "GET",
+      "path": "/inverse3/049D/config/gravity_compensation",
+      "body": null,
+      "response": {
+        "enabled": true,
+        "scaling_factor": 0
+      }
+    },
+    {
+      "operation": "setDeviceGravityCompensation",
+      "input": {
+        "path": {
+          "device_type": "inverse3",
+          "id_or_index": "049D"
+        },
+        "body": {
+          "enabled": true,
+          "scaling_factor": 0
+        }
+      },
+      "method": "POST",
+      "path": "/inverse3/049D/config/gravity_compensation",
+      "body": {
+        "enabled": true,
+        "scaling_factor": 0
+      },
+      "response": {
+        "enabled": true,
+        "scaling_factor": 0
+      }
+    },
+    {
+      "operation": "getDeviceBasis",
+      "input": {
+        "path": {
+          "device_type": "inverse3",
+          "id_or_index": "049D"
+        },
+        "query": {
+          "session": "7"
+        }
+      },
+      "method": "GET",
+      "path": "/inverse3/049D/config/basis?session=7",
+      "body": null,
+      "response": {
+        "permutation": "reference"
+      }
+    },
+    {
+      "operation": "setDeviceBasis",
+      "input": {
+        "path": {
+          "device_type": "inverse3",
+          "id_or_index": "049D"
+        },
+        "query": {
+          "session": "7"
+        },
+        "body": {
+          "permutation": "reference"
+        }
+      },
+      "method": "POST",
+      "path": "/inverse3/049D/config/basis?session=7",
+      "body": {
+        "permutation": "reference"
+      },
+      "response": {
+        "permutation": "reference"
+      }
+    },
+    {
+      "operation": "resetDeviceBasis",
+      "input": {
+        "path": {
+          "device_type": "inverse3",
+          "id_or_index": "049D"
+        },
+        "query": {
+          "session": "7"
+        }
+      },
+      "method": "DELETE",
+      "path": "/inverse3/049D/config/basis?session=7",
+      "body": null,
+      "response": {
+        "permutation": "reference"
+      }
+    },
+    {
+      "operation": "getDeviceMount",
+      "input": {
+        "path": {
+          "device_type": "inverse3",
+          "id_or_index": "049D"
+        },
+        "query": {
+          "session": "7"
+        }
+      },
+      "method": "GET",
+      "path": "/inverse3/049D/config/mount?session=7",
+      "body": null,
+      "response": {
+        "transform": {}
+      }
+    },
+    {
+      "operation": "setDeviceMount",
+      "input": {
+        "path": {
+          "device_type": "inverse3",
+          "id_or_index": "049D"
+        },
+        "query": {
+          "session": "7"
+        },
+        "body": {
+          "transform": {}
+        }
+      },
+      "method": "POST",
+      "path": "/inverse3/049D/config/mount?session=7",
+      "body": {
+        "transform": {}
+      },
+      "response": {
+        "transform": {}
+      }
+    },
+    {
+      "operation": "resetDeviceMount",
+      "input": {
+        "path": {
+          "device_type": "inverse3",
+          "id_or_index": "049D"
+        },
+        "query": {
+          "session": "7"
+        }
+      },
+      "method": "DELETE",
+      "path": "/inverse3/049D/config/mount?session=7",
+      "body": null,
+      "response": {
+        "transform": {}
+      }
+    },
+    {
+      "operation": "getDeviceWorkspacePreset",
+      "input": {
+        "path": {
+          "device_type": "inverse3",
+          "id_or_index": "049D"
+        },
+        "query": {
+          "session": "7"
+        }
+      },
+      "method": "GET",
+      "path": "/inverse3/049D/config/preset?session=7",
+      "body": null,
+      "response": {
+        "ok": true,
+        "error": "reference",
+        "data": {
+          "preset": "device_defaults"
+        }
+      }
+    },
+    {
+      "operation": "setDeviceWorkspacePreset",
+      "input": {
+        "path": {
+          "device_type": "inverse3",
+          "id_or_index": "049D"
+        },
+        "query": {
+          "session": "7"
+        },
+        "body": {
+          "preset": "device_defaults"
+        }
+      },
+      "method": "POST",
+      "path": "/inverse3/049D/config/preset?session=7",
+      "body": {
+        "preset": "device_defaults"
+      },
+      "response": {
+        "ok": true,
+        "error": "reference",
+        "data": {
+          "preset": "device_defaults"
+        }
+      }
+    },
+    {
+      "operation": "resetDeviceWorkspacePreset",
+      "input": {
+        "path": {
+          "device_type": "inverse3",
+          "id_or_index": "049D"
+        },
+        "query": {
+          "session": "7"
+        }
+      },
+      "method": "DELETE",
+      "path": "/inverse3/049D/config/preset?session=7",
+      "body": null,
+      "response": {
+        "ok": true,
+        "error": "reference",
+        "data": {
+          "preset": "device_defaults"
+        }
+      }
+    },
+    {
+      "operation": "getDeviceTransformState",
+      "input": {
+        "path": {
+          "device_type": "inverse3",
+          "id_or_index": "049D"
+        },
+        "query": {
+          "session": "7"
+        }
+      },
+      "method": "GET",
+      "path": "/inverse3/049D/state/transform?session=7",
+      "body": null,
+      "response": {
+        "transform": {}
+      }
+    },
+    {
+      "operation": "setDeviceTransformState",
+      "input": {
+        "path": {
+          "device_type": "inverse3",
+          "id_or_index": "049D"
+        },
+        "query": {
+          "session": "7"
+        },
+        "body": {
+          "transform": {}
+        }
+      },
+      "method": "POST",
+      "path": "/inverse3/049D/state/transform?session=7",
+      "body": {
+        "transform": {}
+      },
+      "response": {
+        "transform": {}
+      }
+    },
+    {
+      "operation": "resetDeviceTransformState",
+      "input": {
+        "path": {
+          "device_type": "inverse3",
+          "id_or_index": "049D"
+        },
+        "query": {
+          "session": "7"
+        }
+      },
+      "method": "DELETE",
+      "path": "/inverse3/049D/state/transform?session=7",
+      "body": null,
+      "response": {
+        "transform": {}
+      }
+    },
+    {
+      "operation": "getDeviceDamping",
+      "input": {
+        "path": {
+          "device_type": "inverse3",
+          "id_or_index": "049D"
+        },
+        "query": {
+          "session": "7"
+        }
+      },
+      "method": "GET",
+      "path": "/inverse3/049D/config/filters/damping?session=7",
+      "body": null,
+      "response": {
+        "ok": true,
+        "error": "reference",
+        "data": {
+          "scalar": 0
+        }
+      }
+    },
+    {
+      "operation": "setDeviceDamping",
+      "input": {
+        "path": {
+          "device_type": "inverse3",
+          "id_or_index": "049D"
+        },
+        "query": {
+          "session": "7"
+        },
+        "body": {}
+      },
+      "method": "POST",
+      "path": "/inverse3/049D/config/filters/damping?session=7",
+      "body": {},
+      "response": {
+        "ok": true,
+        "error": "reference",
+        "data": {
+          "scalar": 0
+        }
+      }
+    },
+    {
+      "operation": "resetDeviceDamping",
+      "input": {
+        "path": {
+          "device_type": "inverse3",
+          "id_or_index": "049D"
+        },
+        "query": {
+          "session": "7"
+        }
+      },
+      "method": "DELETE",
+      "path": "/inverse3/049D/config/filters/damping?session=7",
+      "body": null,
+      "response": {
+        "ok": true,
+        "error": "reference",
+        "data": {
+          "scalar": 0
+        }
+      }
+    },
+    {
+      "operation": "getDeviceForceGate",
+      "input": {
+        "path": {
+          "device_type": "inverse3",
+          "id_or_index": "049D"
+        },
+        "query": {
+          "session": "7"
+        }
+      },
+      "method": "GET",
+      "path": "/inverse3/049D/config/filters/force_gate?session=7",
+      "body": null,
+      "response": {
+        "gain": 0
+      }
+    },
+    {
+      "operation": "setDeviceForceGate",
+      "input": {
+        "path": {
+          "device_type": "inverse3",
+          "id_or_index": "049D"
+        },
+        "query": {
+          "session": "7"
+        },
+        "body": {
+          "gain": 0
+        }
+      },
+      "method": "POST",
+      "path": "/inverse3/049D/config/filters/force_gate?session=7",
+      "body": {
+        "gain": 0
+      },
+      "response": {
+        "gain": 0
+      }
+    },
+    {
+      "operation": "resetDeviceForceGate",
+      "input": {
+        "path": {
+          "device_type": "inverse3",
+          "id_or_index": "049D"
+        },
+        "query": {
+          "session": "7"
+        }
+      },
+      "method": "DELETE",
+      "path": "/inverse3/049D/config/filters/force_gate?session=7",
+      "body": null,
+      "response": {
+        "gain": 0
+      }
+    },
+    {
+      "operation": "getDeviceNavigation",
+      "input": {
+        "path": {
+          "device_type": "inverse3",
+          "id_or_index": "049D"
+        },
+        "query": {
+          "session": "7"
+        }
+      },
+      "method": "GET",
+      "path": "/inverse3/049D/config/navigation?session=7",
+      "body": null,
+      "response": {}
+    },
+    {
+      "operation": "setDeviceNavigation",
+      "input": {
+        "path": {
+          "device_type": "inverse3",
+          "id_or_index": "049D"
+        },
+        "query": {
+          "session": "7"
+        },
+        "body": {
+          "mode": "disabled"
+        }
+      },
+      "method": "POST",
+      "path": "/inverse3/049D/config/navigation?session=7",
+      "body": {
+        "mode": "disabled"
+      },
+      "response": {}
+    },
+    {
+      "operation": "resetDeviceNavigation",
+      "input": {
+        "path": {
+          "device_type": "inverse3",
+          "id_or_index": "049D"
+        },
+        "query": {
+          "session": "7"
+        }
+      },
+      "method": "DELETE",
+      "path": "/inverse3/049D/config/navigation?session=7",
+      "body": null,
+      "response": {}
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "id": "telemed",
+  "name": "TELEMED native channel/RF/IQ playback and optional DLL file inspection",
+  "kind": "integration",
+  "guide": "../../../TELEMED.md",
+  "routes": [
+    {
+      "kind": "file",
+      "status": "Selected recording/inspection baseline3/3 complete;overall partial. Complete CH0001 and RF0001/2/3/4/explicit untagged playback,raw metadata/source clocks,signed16/planar I/Q and familiar finite handles with bounded owned lifecycle. Native scanner access is separate and unimplemented.",
+      "sources": [
+        "channel-types.ts",
+        "channel-codec.ts",
+        "channel-reader.ts",
+        "channel-device.ts",
+        "source.json",
+        "NOTICE.md",
+        "file-input.ts",
+        "rf-types.ts",
+        "rf-codec.ts",
+        "rf-reader.ts",
+        "rf-device.ts",
+        "rf-source.json"
+      ],
+      "entrypoints": [
+        "health-codec/files/telemed"
+      ]
+    },
+    {
+      "kind": "native",
+      "status": "Public1.0.1 source/ABI/lifecycle audit complete. Optional Node PE/hash/export inspector reads bytes only;no DLL/COM/scanner/backend loaded. Implicit scanning,spin waits,global-buffer races,copy clocks,image layout and shutdown require an original bounded native host;protected full COM/Android SDKs retain separate gates.",
+      "sources": [
+        "native-source.json",
+        "README.md",
+        "../../../../health-codec-node/src/integrations/telemed/inspect.mjs",
+        "../../../../health-codec-node/src/integrations/telemed/wrapper-contract.json",
+        "../../../../health-codec-node/src/telemed-inspect.mjs",
+        "../../../../health-codec-node/src/telemed-inspect.d.ts"
+      ],
+      "entrypoints": [
+        "health-codec-node/telemed-inspect"
+      ]
+    }
+  ],
+  "shared": [
+    {
+      "path": "../../files/binary.ts",
+      "description": "Canonical Blob/Uint8/range sources and sanitized file errors."
+    },
+    {
+      "path": "../../files/owned-input.ts",
+      "description": "Canonical owned I/O deadlines,abort,late-open cleanup and forced-close receipts."
+    },
+    {
+      "path": "../../api/pull.ts",
+      "description": "Canonical demand-driven getters/finite streams with typed native handles and one reader lease."
+    }
+  ],
+  "commonHandles": [
+    {
+      "name": "telemedChannelDevice",
+      "source": "channel-device.ts",
+      "import": "health-codec/files/telemed"
+    },
+    {
+      "name": "telemedRfDevice",
+      "source": "rf-device.ts",
+      "import": "health-codec/files/telemed"
+    }
+  ]
+}

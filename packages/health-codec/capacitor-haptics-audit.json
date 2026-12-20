@@ -1,0 +1,282 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-11-02",
+  "priority": 10,
+  "candidate": "capacitor-haptics",
+  "parentTarget": "browser-mobile-haptics",
+  "status": "implemented",
+  "selectedBaselineComplete": true,
+  "scope": "Optional host plugin/module-box lazy loader for audited Capacitor Haptics8.0.2. All six native methods,typed requests and raw SDK/bridge acknowledgements,full original concrete .api and canonical profile/play/selection controls. No physical-stop alias;zero duration rejected because web0 means300ms. Serialized calls,optional pacing,owned selection drain,late cleanup/quarantine and bounded loading/lifecycle.37 new+93 affected checks,strict311 factories/native hints,actual published web/core and SDK type compatibility plus SDK-free offline core proof. Native mobile/build/device acceptance priority1,last.",
+  "source": {
+    "schemaVersion": 1,
+    "reviewedAt": "2026-11-02",
+    "integration": "capacitor-haptics",
+    "contractVersion": "8.0.2",
+    "pluginRef": "bfa03b7169071242875fff188866c6d7aa7dc32b",
+    "coreVersion": "8.0.0",
+    "coreRef": "1ef73a306e10799cb568a6efd3e358eb6bf9c717",
+    "scope": "Optional host-supplied/lazy module-box Capacitor plugin. All six APIs,typed native acknowledgements and full .api;selection-state cleanup without a physical stop claim.",
+    "sources": [
+      {
+        "role": "SDK definitions,exact enums/inputs and Promise<void>",
+        "repository": "ionic-team/capacitor-haptics",
+        "path": "src/definitions.ts",
+        "ref": "bfa03b7169071242875fff188866c6d7aa7dc32b",
+        "url": "https://github.com/ionic-team/capacitor-haptics/blob/bfa03b7169071242875fff188866c6d7aa7dc32b/src/definitions.ts"
+      },
+      {
+        "role": "Web patterns,swallowed navigator boolean and duration||300 zero behavior",
+        "repository": "ionic-team/capacitor-haptics",
+        "path": "src/web.ts",
+        "ref": "bfa03b7169071242875fff188866c6d7aa7dc32b",
+        "url": "https://github.com/ionic-team/capacitor-haptics/blob/bfa03b7169071242875fff188866c6d7aa7dc32b/src/web.ts"
+      },
+      {
+        "role": "Lazy proxy registration",
+        "repository": "ionic-team/capacitor-haptics",
+        "path": "src/index.ts",
+        "ref": "bfa03b7169071242875fff188866c6d7aa7dc32b",
+        "url": "https://github.com/ionic-team/capacitor-haptics/blob/bfa03b7169071242875fff188866c6d7aa7dc32b/src/index.ts"
+      },
+      {
+        "role": "Native iOS main-thread scheduling/early resolve and defaults",
+        "repository": "ionic-team/capacitor-haptics",
+        "path": "ios/Sources/HapticsPlugin/HapticsPlugin.swift",
+        "ref": "bfa03b7169071242875fff188866c6d7aa7dc32b",
+        "url": "https://github.com/ionic-team/capacitor-haptics/blob/bfa03b7169071242875fff188866c6d7aa7dc32b/ios/Sources/HapticsPlugin/HapticsPlugin.swift"
+      },
+      {
+        "role": "Native iOS selection resource and per-call custom-duration engine/fallback",
+        "repository": "ionic-team/capacitor-haptics",
+        "path": "ios/Sources/HapticsPlugin/Haptics.swift",
+        "ref": "bfa03b7169071242875fff188866c6d7aa7dc32b",
+        "url": "https://github.com/ionic-team/capacitor-haptics/blob/bfa03b7169071242875fff188866c6d7aa7dc32b/ios/Sources/HapticsPlugin/Haptics.swift"
+      },
+      {
+        "role": "Android method dispatch/default300 and acknowledgements",
+        "repository": "ionic-team/capacitor-haptics",
+        "path": "android/src/main/java/com/capacitorjs/plugins/haptics/HapticsPlugin.java",
+        "ref": "bfa03b7169071242875fff188866c6d7aa7dc32b",
+        "url": "https://github.com/ionic-team/capacitor-haptics/blob/bfa03b7169071242875fff188866c6d7aa7dc32b/android/src/main/java/com/capacitorjs/plugins/haptics/HapticsPlugin.java"
+      },
+      {
+        "role": "Android positive-duration one-shot,selection and pattern execution;no physical cancel",
+        "repository": "ionic-team/capacitor-haptics",
+        "path": "android/src/main/java/com/capacitorjs/plugins/haptics/Haptics.java",
+        "ref": "bfa03b7169071242875fff188866c6d7aa7dc32b",
+        "url": "https://github.com/ionic-team/capacitor-haptics/blob/bfa03b7169071242875fff188866c6d7aa7dc32b/android/src/main/java/com/capacitorjs/plugins/haptics/Haptics.java"
+      },
+      {
+        "role": "Android VIBRATE manifest permission",
+        "repository": "ionic-team/capacitor-haptics",
+        "path": "android/src/main/AndroidManifest.xml",
+        "ref": "bfa03b7169071242875fff188866c6d7aa7dc32b",
+        "url": "https://github.com/ionic-team/capacitor-haptics/blob/bfa03b7169071242875fff188866c6d7aa7dc32b/android/src/main/AndroidManifest.xml"
+      },
+      {
+        "role": "iOS15/SwiftPM and core dependency",
+        "repository": "ionic-team/capacitor-haptics",
+        "path": "Package.swift",
+        "ref": "bfa03b7169071242875fff188866c6d7aa7dc32b",
+        "url": "https://github.com/ionic-team/capacitor-haptics/blob/bfa03b7169071242875fff188866c6d7aa7dc32b/Package.swift"
+      },
+      {
+        "role": "Package8.0.2,MIT,core8+ peer",
+        "repository": "ionic-team/capacitor-haptics",
+        "path": "package.json",
+        "ref": "bfa03b7169071242875fff188866c6d7aa7dc32b",
+        "url": "https://github.com/ionic-team/capacitor-haptics/blob/bfa03b7169071242875fff188866c6d7aa7dc32b/package.json"
+      },
+      {
+        "role": "Dynamic proxy methods,including then:lazy loader must return module box",
+        "repository": "ionic-team/capacitor",
+        "path": "core/src/runtime.ts",
+        "ref": "1ef73a306e10799cb568a6efd3e358eb6bf9c717",
+        "url": "https://github.com/ionic-team/capacitor/blob/1ef73a306e10799cb568a6efd3e358eb6bf9c717/core/src/runtime.ts"
+      },
+      {
+        "role": "Native bridge resolves raw result.data without a completion proof",
+        "repository": "ionic-team/capacitor",
+        "path": "core/native-bridge.ts",
+        "ref": "1ef73a306e10799cb568a6efd3e358eb6bf9c717",
+        "url": "https://github.com/ionic-team/capacitor/blob/1ef73a306e10799cb568a6efd3e358eb6bf9c717/core/native-bridge.ts"
+      },
+      {
+        "role": "iOS resolve defaults to empty acknowledgement data",
+        "repository": "ionic-team/capacitor",
+        "path": "ios/Capacitor/Capacitor/CAPPluginCall.swift",
+        "ref": "1ef73a306e10799cb568a6efd3e358eb6bf9c717",
+        "url": "https://github.com/ionic-team/capacitor/blob/1ef73a306e10799cb568a6efd3e358eb6bf9c717/ios/Capacitor/Capacitor/CAPPluginCall.swift"
+      }
+    ],
+    "coverage": {
+      "methods": [
+        "impact",
+        "notification",
+        "vibrate",
+        "selectionStart",
+        "selectionChanged",
+        "selectionEnd"
+      ],
+      "impactStyles": [
+        "HEAVY",
+        "MEDIUM",
+        "LIGHT"
+      ],
+      "notificationTypes": [
+        "SUCCESS",
+        "WARNING",
+        "ERROR"
+      ],
+      "nativeReturn": "SDK void/native bridge acknowledgement",
+      "defaultVibrateMs": 300,
+      "webZeroVibrateMs": 300,
+      "nativePhysicalStop": false,
+      "selectionEndIsPhysicalStop": false,
+      "hardwareAvailability": "unknown",
+      "durationCompletion": false,
+      "physicalCapacitor": false
+    },
+    "contractNotes": [
+      "Source URLs are pinned by each repository's exact ref;no official SDK runtime is bundled",
+      "Loader returns module object with Haptics property;never awaits the plugin proxy itself",
+      "Capture original plugin methods/receiver without enumeration or stable-function assumptions",
+      "Positive bounded integer vibrate duration only;zero is not cancellation and no stop alias is exposed",
+      "Native acknowledgement stays raw;void/empty bridge data does not establish execution,output or hardware",
+      "One native call at a time,no queue;optional output pacing and bounded loader/operation/close timers",
+      "Drain native acknowledgements before ending selection;late start/end remains quarantined through cleanup",
+      "Close outputStop is unsupported/not-requested only;selection cleanup is separate",
+      "Full concrete native .api and common authorization preserved;platform labels are host-reported",
+      "Pinned iOS creates an engine per custom vibration;no high-frequency replay loop or hidden engine is added"
+    ],
+    "distribution": {
+      "upstreamImplementationCopied": false,
+      "runtimeDependencies": [],
+      "optionalDependencies": [],
+      "automaticSdkInstall": false
+    },
+    "remaining": [
+      "Priority1: Android/iOS native build,device/app-state/settings,output/latency/selection behavior,last",
+      "Parent target: Apple,Android/Wear,Windows,Meta/OpenXR and final cross-platform/server audit"
+    ]
+  },
+  "contract": {
+    "inertRegistration": true,
+    "noSetupOutput": true,
+    "allSixMethods": true,
+    "lazyModuleBox": true,
+    "proxyNeverAwaited": true,
+    "rawAcknowledgements": true,
+    "fullConcreteNativeApi": true,
+    "zeroDurationNotCancellation": true,
+    "selectionEndNotPhysicalStop": true,
+    "serializedNoQueue": true,
+    "boundedDrainAndLateCleanup": true,
+    "sharedLeaseReservation": true,
+    "optionalHostPacing": true,
+    "canonicalCommonCommands": true,
+    "hostAuthorization": true,
+    "physicalStop": false,
+    "physicalCapacitor": false,
+    "sdkDependency": false
+  },
+  "validation": {
+    "focusedTests": 37,
+    "affectedTests": 130,
+    "strictConsumerHints": true,
+    "publishedSdkTypes": true,
+    "commonFactoryBindings": 311,
+    "browser": {
+      "inertRegistration": true,
+      "setupHasNoOutput": true,
+      "allSixMethods": true,
+      "rawAcknowledgementsAndPlugin": true,
+      "noPhysicalStopInvented": true,
+      "selectionCleanupDistinct": true,
+      "lateSelectionQuarantined": true,
+      "ownedCleanup": true,
+      "optionalBackendsInstalled": false,
+      "physicalCapacitor": false,
+      "actualWindow": true,
+      "publishedWebSdk": true,
+      "sdkVersion": "8.0.2",
+      "coreVersion": "8.0.0",
+      "publishedProxyLazy": true,
+      "allPositivePatternsIntercepted": true,
+      "nativeVoidRetainedWhenBrowserFalse": true,
+      "zeroWouldVibrate300": true,
+      "publishedSdkTypes": true,
+      "browser": "156.0.4314.58"
+    },
+    "bundle": {
+      "bytes": 17541,
+      "modules": [
+        "dist/api/index.js",
+        "dist/local/haptics-owner.js",
+        "dist/local/capacitor-haptics.js"
+      ],
+      "otherHapticDrivers": false,
+      "sdk": false,
+      "otherIntegrations": false,
+      "optionalBackend": false,
+      "node": false,
+      "workerRuntime": false
+    },
+    "installed": {
+      "offlineTarballInstall": "passed",
+      "installedPackages": [
+        "health-codec"
+      ],
+      "optionalBackendsInstalled": false,
+      "workspaceLinks": false,
+      "proof": {
+        "inertRegistration": true,
+        "setupHasNoOutput": true,
+        "allSixMethods": true,
+        "rawAcknowledgementsAndPlugin": true,
+        "noPhysicalStopInvented": true,
+        "selectionCleanupDistinct": true,
+        "lateSelectionQuarantined": true,
+        "ownedCleanup": true,
+        "optionalBackendsInstalled": false,
+        "physicalCapacitor": false,
+        "strictInstalledDeclarations": true
+      }
+    }
+  },
+  "runtimeContractHashes": {
+    "packages/health-codec/CAPACITOR-HAPTICS.md": "43c784c3d83d5b86003d2d8c1ec71b111b93d9d155177ce1b1037315faa603be",
+    "packages/health-codec/src/local/capacitor-haptics.ts": "bb5538edd4b8e570fc823e467fe108991b6af0d83c1f9889dfde082bbfcb9d20",
+    "packages/health-codec/src/local/haptics-owner.ts": "b48d91fbaeb0e3090a2f882284902edcafe5800186559f608a4874c94b532dfe",
+    "packages/health-codec/src/integrations/capacitor-haptics/types.ts": "be1ba6db28d550e4976e8019599bfedff07ecc138de3fcfdf9b0d0f4db183f43",
+    "packages/health-codec/src/integrations/capacitor-haptics/client.ts": "6d9b8e43afbf6b7291402fc44bb64423df2ade299967bf4e9a668930848e03f4",
+    "packages/health-codec/src/integrations/capacitor-haptics/device.ts": "dd997c7f4eac09251573c01d8782d12c024acaeca46f92fe41af7894610aa292",
+    "packages/health-codec/tests/capacitor-haptics.test.mjs": "5d091c5e978725c85bcc13f64c1a990e5b27dbab03de30d98166f9ba193bfde7",
+    "packages/health-codec-node/tests/capacitor-haptics-types.ts": "b3fbd2800d3ef19fd4dcb9d5b461742b4772590a9531dbfc50fa4b866ec8d5f0"
+  },
+  "sourceManifestHashes": {
+    "packages/health-codec/src/integrations/capacitor-haptics/source.json": "7797731adf72242c63caa1e871ca939c2436a72f445ae5da4f1f6efd71fba8a0",
+    "packages/health-codec/src/integrations/capacitor-haptics/integration.json": "86e9d84644d97b92c7e768f4c328f0e873feddeb6b011667fbb797ce7bc1c404",
+    "packages/health-codec/src/integrations/capacitor-haptics/NOTICE": "534ab241865de9ac1052c49510070e4598212b1b4d0e23d066c8a322acca3c3f"
+  },
+  "implementationRefs": [
+    "packages/health-codec/CAPACITOR-HAPTICS.md",
+    "packages/health-codec/src/integrations/capacitor-haptics/types.ts",
+    "packages/health-codec/src/integrations/capacitor-haptics/client.ts",
+    "packages/health-codec/src/integrations/capacitor-haptics/device.ts",
+    "packages/health-codec/src/integrations/capacitor-haptics/source.json",
+    "packages/health-codec/src/local/capacitor-haptics.ts",
+    "packages/health-codec/src/local/haptics-owner.ts",
+    "packages/health-codec/tests/capacitor-haptics.test.mjs",
+    "packages/health-codec/tests/capacitor-haptics-proof.mjs",
+    "packages/health-codec-node/tests/capacitor-haptics-types.ts",
+    "packages/health-codec/scripts/check-capacitor-haptics.mjs",
+    "packages/health-codec/scripts/check-capacitor-haptics-browser.mjs",
+    "packages/health-codec/scripts/check-capacitor-haptics-bundle.mjs",
+    "packages/health-codec/scripts/check-capacitor-haptics-installed.mjs"
+  ],
+  "remaining": [
+    "Priority1: Android/iOS native build,device/app-state/settings,output/latency/selection behavior,last",
+    "Parent target: Apple,Android/Wear,Windows,Meta/OpenXR and final cross-platform/server audit"
+  ]
+}

@@ -1,0 +1,6 @@
+node_modules/
+app/dist/
+app/.build/
+.local/
+app/lib/bridge-config.js
+!package-lock.json

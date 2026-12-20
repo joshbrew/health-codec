@@ -1,0 +1,270 @@
+{
+  "schemaVersion": 1,
+  "id": "nonin",
+  "reviewedAt": "2026-10-25",
+  "guide": "NONIN.md",
+  "publicImport": "health-codec/local/nonin",
+  "status": "OEM III Rev J binary1/2/7 plus7500/7500FO ASCII native reading/header/marker routes implemented;synthetic/reference/worker checks,physical/cable/firmware acceptance pending",
+  "sourceAudit": {
+    "manufacturer": {
+      "title": "OEM III Module Specification and Technical Information",
+      "revision": "4518-001-10 Rev J",
+      "pages": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "url": "https://www.nonin.com/wp-content/uploads/2018/09/OEM-III-Module-Specifications.pdf",
+      "sha256": "a841ce82e0f6221c60e95aa53802049ecdad1beb7ab4175f3090e7e6377d9e1c"
+    },
+    "reference": {
+      "repository": "https://github.com/mdpnp/mdpnp",
+      "commit": "ea30b5d9ea91292353c36e87852dff84c32a3e23",
+      "scope": "Shared checksum/waveform/status subset only; model-specific measurement/control semantics deliberately not asserted equivalent",
+      "files": [
+        {
+          "file": "Packet.java",
+          "url": "https://raw.githubusercontent.com/mdpnp/mdpnp/ea30b5d9ea91292353c36e87852dff84c32a3e23/devices/nonin/src/main/java/org/mdpnp/devices/nonin/pulseox/Packet.java",
+          "sha256": "1da6eeb44092226e49514f3c1a2fdfaba3d8b26b3c17dc9fb4c7557adf7f51b6"
+        },
+        {
+          "file": "Status.java",
+          "url": "https://raw.githubusercontent.com/mdpnp/mdpnp/ea30b5d9ea91292353c36e87852dff84c32a3e23/devices/nonin/src/main/java/org/mdpnp/devices/nonin/pulseox/Status.java",
+          "sha256": "961d39bb1a1e2796f6ea56382416320c71b4c9c47949e0baf88aa82b92a8d0eb"
+        }
+      ],
+      "actualCompiledSubset": {
+        "checksums": true,
+        "corruptionReject": true,
+        "plethWords": 25,
+        "statusCombinations": 128
+      },
+      "documentedDifferences": {
+        "upstreamPulse": 64898,
+        "oemRevJPulse": 130,
+        "upstreamFourBeatSpO2AfterDisplayOverwrite": 226,
+        "oemRevJStandardSpO2": 99
+      }
+    },
+    "ascii7500": [
+      {
+        "model": "7500",
+        "title": "Model7500 Operator Manual",
+        "url": "https://www.nonin.com/wp-content/uploads/7500-English.pdf",
+        "sha256": "5a7278015122124f84c9f0c868b47bffee11915b9dcc61fad5b250de262806e2",
+        "pdfPages": 42,
+        "serialPdfPage": 28,
+        "serialNumberedPage": 22,
+        "rangesPdfPage": 41,
+        "visualSerialPageInspected": true,
+        "pdfRedistributed": false
+      },
+      {
+        "model": "7500FO",
+        "title": "Model7500FO Operator Manual",
+        "url": "https://www.nonin.com/wp-content/uploads/Model-7500FO_Operators-Manual_11MAR24.pdf",
+        "sha256": "5df225b881ce91f3c3abb8abe435ca54763f6b5c41dcff637db64f1a3d6e3ab1",
+        "pdfPages": 44,
+        "serialPdfPage": 31,
+        "serialNumberedPage": 25,
+        "rangesPdfPage": 43,
+        "visualSerialPageInspected": true,
+        "pdfRedistributed": false
+      }
+    ]
+  },
+  "formats": [
+    {
+      "id": 1,
+      "packetBytes": 3,
+      "ppg": false,
+      "integrity": "framing-only"
+    },
+    {
+      "id": 2,
+      "packetBytes": 125,
+      "frames": 25,
+      "ppg": "vendor-compressed-8bit",
+      "nominalPpgHz": 75,
+      "integrity": "additive-checksum-and-packet-phase"
+    },
+    {
+      "id": 7,
+      "packetBytes": 125,
+      "frames": 25,
+      "ppg": "vendor-pleth-16bit",
+      "nominalPpgHz": 75,
+      "integrity": "additive-checksum-and-packet-phase"
+    }
+  ],
+  "uart": {
+    "baud": 9600,
+    "dataBits": 8,
+    "parity": "none",
+    "stopBits": 1,
+    "flowControl": "none",
+    "modeConfiguredBy": "host; no protocol control writes"
+  },
+  "metrics": [
+    "heartRate",
+    "oxygenSaturation",
+    "ppg"
+  ],
+  "commonHandle": "noninDevice",
+  "nativeTools": ".api.connection()",
+  "semantics": {
+    "pulseHighLow": "((MSB & 3) << 7) | (LSB & 127)",
+    "pulseMissing": 511,
+    "saturationMask": 127,
+    "saturationMissing": 127,
+    "averages": "Standard/display four/eight-beat remain separate;fast and beat-to-beat SpO2 distinct",
+    "quality": "Every raw status retained;format1 has separate status map;inDocumentedRange does not assert clinical usability",
+    "reserved": "All floating bytes preserved;no battery/timer/SmartPoint interpretation",
+    "time": "Host receipt and accepted local packet order only;no invented device/UTC sample clock",
+    "loss": "Checksum/framing only;no native loss counter or proof against whole-packet loss",
+    "waveform": "Vendor pleth;no inverse companding,calibration,raw red/IR identity or separate250Hz pin inference"
+  },
+  "bounds": {
+    "decoderAssemblyBytes": 130,
+    "maxFeedBytes": 1048576,
+    "defaultHostChunkBytes": 65536,
+    "maxHostChunkBytes": 1048576,
+    "concurrentReads": 1,
+    "queuedPackets": 0,
+    "readDeadlineMs": 15000,
+    "closeDeadlineMs": 2000
+  },
+  "validation": {
+    "focusedCoreTests": 34,
+    "workerHttpTests": 1,
+    "allPpgWords": 65536,
+    "allPulseWords": 512,
+    "allSaturationWords": 128,
+    "referenceStatusCombinations": 128,
+    "strictConsumerTypes": true,
+    "pythonIndependentFixtures": true,
+    "javaIndependentReferenceSubset": true,
+    "webSerial": "simulated Web Streams/native port",
+    "tcpWorkerHttp": "actual loopback with synthetic bytes",
+    "physicalHardware": false,
+    "clinicalAcceptance": false,
+    "fullSuiteRerun": false,
+    "sharedApiWireRegressions": 24,
+    "isolatedPackageImports": 139,
+    "isolatedInstalledPackages": 3,
+    "isolatedOptionalBackends": 0,
+    "isolatedTcpWorkerHttp": true,
+    "archivePackagesAudited": 6,
+    "archiveSdkArtifacts": 0,
+    "ascii7500": {
+      "newAsciiChecks": 13,
+      "sharedUartChecks": 3,
+      "existingOemChecks": 34,
+      "sharedNeuroSkyChecks": 26,
+      "workerHttpTests": 2,
+      "newModelHttpHosts": 2,
+      "focusedTotal": 78,
+      "independentPythonVectors": true,
+      "allNumericTokens0Through999": true,
+      "allSplitBoundaries": true,
+      "sharedCrossRouteOwnership": true,
+      "webSerial8N2Synthetic": true,
+      "strictCoreAndNodeConsumers": true,
+      "fullSuiteRerun": false,
+      "physicalHardware": false,
+      "actualCables": false,
+      "nativeMissingTokenSpellingVerified": false,
+      "packageEvidence": "packages/health-codec/package-boundary-evidence.json",
+      "isolatedImports": 145,
+      "selectedInstalledPackages": 3,
+      "optionalBackendsInstalled": 0,
+      "httpHosts": 14,
+      "nonin7500WorkerHttp": true,
+      "nonin7500FoWorkerHttp": true,
+      "allSixArchivesClean": true,
+      "credentialScan": "passed",
+      "iconHashesChecked": 80
+    },
+    "latestFocusedTotal": 78,
+    "isolatedImports": 145,
+    "httpHosts": 14,
+    "packageEvidence": "packages/health-codec/package-boundary-evidence.json"
+  },
+  "packaging": {
+    "runtimeDependencies": 0,
+    "implicitDownloads": 0,
+    "backendRequired": false,
+    "optionalNodeRoute": "health-codec-node/ports + health-codec-node/server;built-ins only",
+    "upstreamSourceRedistributed": false
+  },
+  "remaining": [
+    "Physical OEM III,UART adapter,firmware/platform acceptance",
+    "Newer OEM III/HRPO fractional output and250Hz hardware PPG pin",
+    "Onyx II9560,WristOx23150,9650 and other model-specific serial/control behavior",
+    "Nonin BLE GATT/cloud routes and model-specific mobile acceptance",
+    "Other vendor oximeter/bedside protocols with exact approved specifications"
+  ],
+  "ascii7500": {
+    "models": [
+      "7500",
+      "7500FO"
+    ],
+    "commonFactory": "nonin7500Device",
+    "connection": "connectNonin7500",
+    "codec": [
+      "decodeNonin7500Line",
+      "createNonin7500Decoder"
+    ],
+    "sourceModel": "host-selected;not header-authenticated",
+    "reading": "SPO2/HR tokens and optional native trailing asterisk;CRLF",
+    "uart": {
+      "baudRate": 9600,
+      "dataBits": 8,
+      "stopBits": 2,
+      "exampleParity": "none",
+      "exampleFlowControl": "none",
+      "parityOrFlowNotSpecifiedInSerialParagraph": true
+    },
+    "nominalRecordRateHz": 1,
+    "checksum": false,
+    "nativeSequence": false,
+    "nativeQuality": false,
+    "headerTimestampGrammar": false,
+    "ppg": false,
+    "missingSentinels": "not specified;do not reuse OEM127/511",
+    "unknownTokens": "at-most3chars retained;no numericvalue",
+    "canonicalEvents": "HealthEvent native marker,received-line-order clock",
+    "defaultMaxLineBytes": 256,
+    "maximumLineBytes": 4096,
+    "defaultMaxChunkBytes": 65536,
+    "maximumChunkBytes": 1048576,
+    "sharedOwnerAndLifecycle": true,
+    "automaticModeWrite": false,
+    "automaticDownload": false,
+    "analogOrAccessoryPower": false,
+    "nvision": false
+  },
+  "sharedSerialSettings": {
+    "defaults": "8N1/no flow control",
+    "dataBits": [
+      7,
+      8
+    ],
+    "stopBits": [
+      1,
+      2
+    ],
+    "parity": [
+      "none",
+      "even",
+      "odd"
+    ],
+    "flowControl": [
+      "none",
+      "hardware"
+    ],
+    "beforeOpenValidation": true,
+    "settingsAndBufferSnapshots": true
+  }
+}

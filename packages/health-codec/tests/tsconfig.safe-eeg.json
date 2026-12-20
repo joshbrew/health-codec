@@ -1,0 +1,12 @@
+{
+  "extends": "./tsconfig.devices.json",
+  "compilerOptions": {
+    "skipLibCheck": false
+  },
+  "include": [
+    "consumer-safe-eeg.ts",
+    "consumer-mentalab.ts",
+    "consumer-obelab.ts",
+    "consumer-obelab-snirf.ts"
+  ]
+}

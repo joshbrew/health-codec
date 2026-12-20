@@ -1,0 +1,135 @@
+# BrainAccess SDK callback data and Mobile / Kotlin LSL profile
+
+<!-- generated overview -->
+
+[Driver directory](../README.md#eeg-and-brain-interfaces) · [Guide](../../../BRAINACCESS.md) · [Manifest](integration.json) · [Backend setup](../../../BACKENDS.md)
+
+**Mobile/Kotlin LSL plus selected C3.6.1 SDK host**
+
+Actual liblsl and synthetic native acquisition/control/worker proofs. Vendor runtime and physical/current models pending.
+
+~~~js
+import { brainAccessLslDevice } from "health-codec/local/brainaccess"
+import { brainAccessDevice } from "health-codec-node/brainaccess"
+import { brainAccessSdkSourceDevice } from "health-codec/local/brainaccess/sdk"
+import { brainAccessSdkDevice } from "health-codec-node/brainaccess/sdk"
+~~~
+
+<!-- end overview -->
+
+Owned Mobile1.0/Kotlin2.2 LSL profile. [integration.json](integration.json) records source/protocol pointers. [../../../BRAINACCESS.md](../../../BRAINACCESS.md) documents typed EEG/contact/motion I/O, mode checks, source hashes and remaining direct BLE/SDK/physical gates.
+
+- `types.ts`: concrete float32 raw/projected shapes and precise normal/test-signal mode types.
+- `metadata.ts`: immutable explicit layout and published row/type/unit/mode/rate semantics.
+- `device.ts`: common source cursor and contact validation on every metric.
+- Shared envelope/XML/batch/claim implementation: `src/bridges/lsl-profile.ts`, also used by DSI/TMSi.
+- Native entry: `health-codec-node/src/integrations/brainaccess/device.mjs`, using the existing isolated inlet.
+
+No vendor SDK, native library, driver, Android dependency or device-control transport is bundled or installed.
+
+[SDK callback/source guide](../../../BRAINACCESS-SDK.md): independent3.6.1 [types](sdk/types.ts),[checked metadata/owned callback snapshots](sdk/snapshot.ts),and [common factory](sdk/device.ts) at `health-codec/local/brainaccess/sdk`. All four original callback dtypes,exact size_t words and contact/digital/streaming/unknown rows survive. Selected direct baseline3/3 complete;the isolated C acquisition/control route is linked below,with header reconciliation and bounded-lifetime proofs. The public SDK source contract is now available;direct BLE still needs its byte-level contract. No vendor source bodies/runtime/assets are bundled.
+
+[Native C guide](../../../BRAINACCESS-NATIVE.md): `health-codec-node/brainaccess/sdk` owns [Node client](../../../../health-codec-node/src/integrations/brainaccess/sdk-client.mjs),[C ABI](../../../../health-codec-node/src/integrations/brainaccess/abi.py),[runtime](../../../../health-codec-node/src/integrations/brainaccess/runtime.py) and [canonical process boundary](../../../../health-codec-node/src/integrations/brainaccess/bridge.py). Native binaries/Python are explicit host dependencies;no SDK import/download on registration.
+
+<!-- generated driver guide -->
+
+## BrainAccess EEG, contact and motion through LSL
+
+**Active priority6 / BrainAccess direct baseline3/3:** the separate
+[SDK callback/source API](../../../BRAINACCESS-SDK.md) now preserves all four public3.6.1
+callback types,exact size_t counters,native contact/digital/streaming rows and
+typed common getters. Public Python/C SDK contracts are available;the old blanket
+SDK-access gate has been superseded by that source audit. [Isolated native acquisition and read-only SDK tools](../../../BRAINACCESS-NATIVE.md) are
+implemented with explicit controls/configuration and final C/Python ABI/resource audit (selected baseline3/3). This guide describes the LSL route.
+
+`health-codec/local/brainaccess` implements the documented **Mobile1.0 / Kotlin2.2 outlet layout**. `health-codec-node/brainaccess` registers it on the existing isolated native inlet. The core profile and HTTP/browser consumers have zero third-party runtime dependencies. Native acquisition selects the host's existing liblsl/Koffi installation only on setup. No BrainAccess SDK, Android runtime, driver or publisher is installed or started.
+
+The published mobile workflow covers HALO, MINI, MIDI, MAXI and EXG8 with different motion capabilities. This adapter validates an explicitly selected outlet layout; it does not infer a model from a stream name or establish physical model/firmware acceptance. Other desktop/SDK outlet layouts need their own schema audit.
+
+## Minimal workflow
+
+```ts
+import { createHealthApi } from 'health-codec/api';
+import { brainAccessDevice } from 'health-codec-node/brainaccess';
+
+const board = createHealthApi({
+  board: brainAccessDevice({
+    uid: observedUid,
+    sourceId: observedSourceId,
+    eeg: ['C3', 'C4'], // all active EEG rows, in actual native order
+    accelerometer: true,
+    gyroscope: true, // select only when this outlet actually has it
+  }, {
+    libraryPath: explicitLiblslPath,
+    source: {
+      targetUserId: authorizedUserId, connectionId: 'session-1',
+      deviceId: 'selected-headset', transport: 'lsl',
+    },
+    batchSamples: 128,
+  }),
+}).device('board');
+await board.start({});
+const r = await board.getEeg();
+if (r.status === 'ok') consume(r.data.eeg, r.raw);
+await board.disconnect();
+```
+
+These labels/layout are an original two-channel example, not a default montage. Use the observed exact UID/source ID and actual active labels. Mobile's source ID is random and lasts until the app closes; it is not a serial number, MAC or authenticated wearer identity. Use the existing explicit `resolveLslStreams` workflow in [BRIDGES.md](../../../BRIDGES.md). The native wrapper pins UID/full XML/source ownership; setup bodies cannot choose a different runtime, patient/source or output mode.
+
+For a host-owned inlet/gateway, including an existing browser module worker:
+
+```ts
+import { brainAccessLslDevice } from 'health-codec/local/brainaccess';
+const definition = brainAccessLslDevice({
+  uid: observedUid, sourceId: observedSourceId, eeg: ['Fp1', 'Fp2'],
+}, { connect: (input, signal) => openSelectedHostInlet(input, signal) });
+```
+
+Only explicitly enabled motion branches appear in the concrete handle's getters/types. `.api.connection()` retains the exact native/host connection type and its clock-correction/diagnostic methods. Native tools have one canonical `.api` location.
+
+## Native layout and typed outputs
+
+The complete ordered layout is `[EEG…][Accel_x/y/z]?[Gyro_x/y/z]?[contact_<EEG label>…]`. Config includes all active EEG labels so contact pairs cannot shift silently. Repeated labels remain positional. The parser requires the documented type/unit pairs: EEG/`microvolt`, Accel/`m/s^2`, Gyroscope/`deg/s`, contact/`value`; manufacturer is `Neurotechnology`. No `uV` alias, unit conversion or guessed channel classification is applied.
+
+| Surface | Output |
+| --- | --- |
+| `getEeg()` / `stream('eeg')` | `BrainAccessEeg`: output mode, source/stream/sequence/rate/clock, original `Float64Array` timestamps, EEG `Float32Array` values and paired native float32 contact arrays |
+| `getAccelerometer()` / stream | Typed X/Y/Z float32 arrays, literal unit `m/s^2`, same source clocks and nominal rate |
+| `getGyroscope()` / stream | Typed X/Y/Z float32 arrays, literal unit `deg/s`, same source clocks and nominal rate |
+| `raw:BrainAccessReading` | Complete owned float32 `BridgeBatch`, including all native contact/motion rows, plus checked `brainaccess` metadata |
+| `readBrainAccessMetadata(descriptor, config)` | Immutable full descriptor/XML, channel metadata/order, exact mode/rate, row offsets and explicit clock/contact/gap-fill limitations |
+| `.api.connection()` / `.api.stats()` / `.api.lastCloseResult` | Existing concrete native session, pull counters and original close report |
+
+Getters share one exclusive demand-driven source cursor. Consecutive getters read successive batches. Use all native rows from a single `raw.batch` when EEG, motion and contact must cover the same interval. There are no duplicate per-metric rings, background drains or per-row worker messages. Projected arrays share the owned raw arrays; later source-buffer reuse cannot change an emitted batch.
+
+Contact values are checked as 0/1 on **every pull**, including motion reads. They are native states, not impedance readings or a derived quality score. The SDK repeats one contact state per EEG channel across each publisher chunk. A common inlet batch may span several chunks, so values may change inside it. No edge detection, contact masking, event fabrication or zeroing of disconnected EEG is added; there is no inferred `getEvents()`.
+
+Waveform NaN/infinity, clock repeats/regressions and source units remain unchanged. Motion rows stay aligned to the outlet's EEG-rate samples; no physical IMU acquisition rate, interpolation or deduplication is inferred. Existing queue occupancy is retained; exact overwritten-sample counts remain unknown (`droppedSamples:null`). A pre-pull capacity flag need not match post-pull buffered rows.
+
+## Normal, diagnostic and unavailable provenance
+
+`outputMode` defaults to `normal`. A source advertising `test_signal` fails setup unless config explicitly selects `outputMode:'test_signal'`. Diagnostic output remains tagged in `data.eeg.outputMode` and `raw.brainaccess.outputMode`; literal configurations preserve the literal mode in editor hints, while dynamic mode selections have a union type. Test-signal samples are not asserted to be physiological EEG. Mode/schema changes require a new explicit source setup.
+
+Only the published 250/500Hz profile is accepted; optional `sampleRateHz` pins one exact rate. A rate outside that profile is rejected, rather than guessed from a hardware name. Ohm/impedance layouts and other units are rejected. Reported metadata cannot attest a publisher's true hardware state or calibration, and no separate unadvertised SDK impedance flag is inferred.
+
+The Kotlin outlet pushes whole chunks with implicit LSL push time. These are source-host LSL seconds, not UTC or independently verified hardware capture times. Native `.api.connection().clockCorrection()` remains separate evidence and is never applied implicitly. The richer SDK `EegChunk` device/host timestamps, sample indexes, battery and missing-sample/gap-fill flags do not appear in the documented LSL columns. They are not reconstructed from zeros, counter guesses or receipt times. Metadata explicitly reports `gapFill:'not-advertised'`; upstream synthetic gap-filled values cannot be identified reliably through this route. A richer SDK/native route is needed for that provenance.
+
+## Bounds and integration boundaries
+
+Config accepts 1–64 active EEG labels and explicit independent motion flags; this is a parser ceiling, not a physical channel-count claim. Default limits: 4,096 samples/pull (max 65,536), 262,144 aggregate native values (max 1,048,576), 8MiB input backing buffers and 8MiB owned output (each max 64MiB). The shared envelope allows 256 total rows, 32,768 XML characters/65,536 UTF-8 bytes; the existing native inlet is stricter at 32KiB UTF-8 and 65,536 values per pull. `batchSamples:128` fits this profile's maximum layout.
+
+One shared XML/envelope/float32/ownership implementation serves BrainAccess, DSI and TMSi. Metadata is copied before asynchronous parsing. Known scalar/container duplicates, shifted/missing row fields, namespaces, nested scalar tricks, DTD/entities, unsupported modes/units/rates and UID/source mismatches fail visibly. Unknown extensions remain in the original XML. There is no XML network/schema execution. Data pulls check source ownership, all rows/dtypes/clock/rate, increasing host sequence, byte budgets and native contact flags before delivery.
+
+The existing common pull lifecycle owns exclusive reads, empty-read backoff, cancellation, failed readiness and close. A connection cannot be borrowed/reopened across checked profiles. Disconnect closes only the owned inlet, not the external headset/app. Host I/O must honor its AbortSignal; arbitrary host promises cannot be forcibly cancelled. Native blocking calls stay inside the existing isolated process; use the existing acquisition worker to keep decoding/request work off the UI/server thread.
+
+Put `brainAccessDevice(...)` in a host-owned `createDevices()` module and use the authenticated HTTP/socket server from [SERVER.md](../../../SERVER.md). Device lists, source identity, UID, mode and runtime belong to that trusted module. The existing wire v1 carries float32 arrays/raw metadata without another application data format. Browser module workers can validate/project selected gateway batches; this does not implement browser-native liblsl or direct BrainAccess BLE.
+
+## Sources, checks and work left
+
+Primary references: [Mobile1.0 LSL contract](https://www.brainaccess.ai/documentation/mobile-app-docs/1.0.0/lsl.html), [Kotlin2.2 outlet API](https://www.brainaccess.ai/documentation/kotlin-sdk/2.2.0/_static/dokka/lsl/com.neurotec.brainaccess.lsl/-brain-access-lsl-outlet/), [SDK installation](https://www.brainaccess.ai/documentation/kotlin-sdk/2.2.0/installation.html) and [vendor download/access page](https://www.brainaccess.ai/download/). Snapshot hashes and coverage boundaries are in [brainaccess-coverage.json](../../../brainaccess-coverage.json); no vendor SDK/code/assets are redistributed.
+
+Validation: 18 new BrainAccess checks plus 36 DSI/TMSi regressions, strict core/native type consumers, original synthetic sources, actual liblsl implicit chunk-push timing, acquisition-worker/authenticated HTTP and real browser module workers. These do not validate physical headsets or an actual current vendor app. Physical model/firmware/mobile/platform, sustained throughput and timing acceptance remain pending.
+
+Direct BLE packet/config/state/OTA behavior is **not implemented**. The public packet API refers to PROTOCOL.md and golden vectors in the customer SDK;the byte-level contract/artifacts remain unavailable. The public Python3.6.1 source and shipped C headers are audited;the [typed callback data/source adapter](../../../BRAINACCESS-SDK.md) accepts an explicit host provider,and the [isolated C route](../../../BRAINACCESS-NATIVE.md) supplies one with native acquisition,read-only tools,grant-scoped controls and fixed configuration. Selected baseline3/3 is complete with explicit model/ABI/resource limits. No SDK/native runtime is bundled or imported implicitly. Other desktop outlet schemas,computed impedance,OTA policy and recording contracts remain separate.
+
+Focused checks: build the core, then `npm run test:brainaccess`. Node checks: `node --test packages/health-codec-node/tests/brainaccess.test.mjs packages/health-codec-node/tests/brainaccess.native.integration.mjs`; native acceptance requires the explicitly installed liblsl/Koffi runtime. The full test suite is not needed for this increment.

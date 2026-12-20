@@ -1,0 +1,164 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-11-03",
+  "status": "selected-software-baseline-complete",
+  "completedSteps": 4,
+  "totalSteps": 4,
+  "activeStep": null,
+  "deviceBaselineComplete": true,
+  "protocols": [
+    "dk3",
+    "driver"
+  ],
+  "references": [
+    {
+      "file": "cpp.html",
+      "url": "https://files.senso.me/cpp/",
+      "bytes": 19354,
+      "sha256": "489d4d831d98a2050c85743c20021ab4f11cfcc1f7ef81297790e2587b10763c"
+    },
+    {
+      "file": "intro.html",
+      "url": "https://files.senso.me/",
+      "bytes": 7237,
+      "sha256": "1bf87ee4254bbbce669ddd22050c20af56096187182b0b028201dd287a5d4670"
+    },
+    {
+      "file": "android.html",
+      "url": "https://files.senso.me/android/",
+      "bytes": 7433,
+      "sha256": "a2ded00c51c07ef1889c0b06f6bc58e5b9a647aee93e5c18c57a14429737dd78"
+    },
+    {
+      "file": "firmware.html",
+      "url": "https://files.senso.me/firmware/",
+      "bytes": 10763,
+      "sha256": "4d78cc7f0890d18a3f1003a47ff79d3c85f65792519dfb0f16bb1f110325e869"
+    },
+    {
+      "file": "sample.php",
+      "url": "https://files.senso.me/downloads/glove_test.php",
+      "bytes": 1652,
+      "sha256": "14f32cda9d06ee50977b3d15bfc18b532cbb66530bf10ea85126c7b79d556471"
+    },
+    {
+      "file": "net_protocol.md",
+      "url": "https://github.com/sensodevices/sdk-docs/blob/master/docs/net_protocol.md",
+      "bytes": 3932,
+      "sha256": "3e216658e7f2a1bf40869d1e14e294ffea4331945ddc8d4ada6bc39b885b29a1",
+      "sourceGitBlobSha": "712fd273f97ee055cd20214b69445c20e8d55513",
+      "snapshotNormalization": "connector-text/CRLF-to-LF/terminal-newline"
+    },
+    {
+      "file": "ble_protocol.md",
+      "url": "https://github.com/sensodevices/sdk-docs/blob/master/docs/ble_protocol.md",
+      "bytes": 2970,
+      "sha256": "af18f7859024609aea5fa081f8871f83ee7cc0af5b29637e6b74aebff55a2e50",
+      "sourceGitBlobSha": "0ca14fda326aa02386a381379891edadac99dd60",
+      "snapshotNormalization": "connector-text/CRLF-to-LF/terminal-newline"
+    },
+    {
+      "file": "Senso_Crossplatform_Demo__Assets__Glove_Animator.cs",
+      "url": "https://files.senso.me/downloads/Senso_Crossplatform_Demo.zip",
+      "bytes": 44724,
+      "sha256": "fe7c8a720dd9361b34c11f0f04b959aa9b553a0ae285bcde968c866c8ab312be",
+      "member": "Senso_Crossplatform_Demo/Assets/Glove_Animator.cs",
+      "retrieval": "selected-ZIP-ranges/no-installer-execution"
+    },
+    {
+      "file": "Senso_Crossplatform_Demo__Assets__Plugins__Android__GloveConnBridge.cs",
+      "url": "https://files.senso.me/downloads/Senso_Crossplatform_Demo.zip",
+      "bytes": 4497,
+      "sha256": "e14dfb66139e0c2483f12a0f1ff4c0ec198004e9365ce200ad5306aa56df44cc",
+      "member": "Senso_Crossplatform_Demo/Assets/Plugins/Android/GloveConnBridge.cs",
+      "retrieval": "selected-ZIP-ranges/no-installer-execution"
+    },
+    {
+      "file": "Senso_Crossplatform_Demo__Assets__Senso_Haptic_Material.cs",
+      "url": "https://files.senso.me/downloads/Senso_Crossplatform_Demo.zip",
+      "bytes": 1711,
+      "sha256": "8a904ca8973744ee61871b4bf1867620b1bdbfd7845f822ba2a74156ab9e1a06",
+      "member": "Senso_Crossplatform_Demo/Assets/Senso_Haptic_Material.cs",
+      "retrieval": "selected-ZIP-ranges/no-installer-execution"
+    }
+  ],
+  "incoming": {
+    "dk3": [
+      "position",
+      "raw_data",
+      "state"
+    ],
+    "driver": [
+      "position",
+      "gesture"
+    ],
+    "unknown": "bounded-original-JSON/no-invented-discovery-response-fields"
+  },
+  "outgoing": {
+    "dk3": [
+      "adapters",
+      "scan",
+      "configure-left-right-MAC",
+      "connect",
+      "disconnect",
+      "ping",
+      "vibration-effect"
+    ],
+    "driver": [
+      "targeted-vibration-duration-strength",
+      "HMD-yaw-orientation"
+    ],
+    "sampleEffectIds": 34,
+    "encodingOnly": true
+  },
+  "sourceData": [
+    "original-MAC-case/hand/name/version",
+    "native-clock-string-without-epoch-inference",
+    "independent-quaternion-arrays",
+    "nine-observed-raw-IMU-indexes/eight-numeric-slots",
+    "flat-state/optional-fields",
+    "original-unknown-JSON/raw-UTF8/IEEE-negative-zero"
+  ],
+  "ownership": "owned-frozen-tree-and-byte-copy/no-acquisition-or-callback-owner-yet",
+  "limits": {
+    "defaultFrameBytes": 1048576,
+    "defaultValues": 65536,
+    "defaultDepth": 32,
+    "defaultChunkBytes": 1048576,
+    "defaultFramesPerPush": 256,
+    "geometricFraming": true
+  },
+  "gates": [
+    {
+      "route": "direct-BLE",
+      "reason": "Earlier vendor protocol repeats data UUID for short IDs2/3/4;service binding,signedness/scales and current DK3 binary schema are not established.",
+      "needed": "Verified model/firmware GATT bindings and complete raw sample layouts."
+    },
+    {
+      "route": "DK3-finite-managed-output",
+      "reason": "GUI/sample effect IDs including None/duration-like labels do not establish universal stop/loop/completion semantics.",
+      "needed": "Model/firmware effect timing and scoped early-stop contract."
+    },
+    {
+      "route": "discovery-responses",
+      "reason": "Public commands do not establish complete scan/adapters/configuration response schemas.",
+      "needed": "Versioned response contracts or approved deidentified samples;unknown packets retained meanwhile."
+    }
+  ],
+  "sampleArchive": {
+    "bytes": 107692374,
+    "fullArchiveDownloaded": false,
+    "vendorInstallerExecuted": false,
+    "nativeLibraryLoaded": false,
+    "androidBridge": "observed-Java-GloveConn/Start_Worker-Start_Connect-GetLog-Stop_Connect-Stop_Worker/not-a-pure-JS-BLE-schema"
+  },
+  "validation": {
+    "vendorNetworkExecuted": false,
+    "physicalOutput": false
+  },
+  "next": "Priority10 / parent wearable haptics ownership/stop/resource/server review for approved medical,wellness,biofeedback,accessibility and general haptic integrations. Adult/intimate-device integrations are excluded by user instruction. Physical/runtime acceptance remains priority1,last.",
+  "nativeSource": "native-source.json",
+  "deviceSource": "device-source.json",
+  "outputSource": "output-source.json",
+  "serverSource": "server-source.json"
+}

@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "id": "novint-falcon",
+  "name": "Novint Falcon selected monitoring4/4",
+  "kind": "integration",
+  "guide": "../../../NOVINT-FALCON-SERVER.md",
+  "routes": [
+    {
+      "kind": "codec",
+      "status": "Stage1/4 pinned independent packet tools;no native dependency in this entry.",
+      "sources": [
+        "codec.ts",
+        "contract.ts",
+        "source.json",
+        "NOTICE"
+      ],
+      "entrypoints": [
+        "health-codec/local/novint-falcon"
+      ]
+    },
+    {
+      "kind": "native",
+      "status": "Stage2/4 implemented:Windows x64 FTD2XX zero-command monitoring with caller-preloaded firmware and explicit driver cleanup receipts.",
+      "sources": [
+        "monitor-source.json",
+        "../../../../health-codec-node/src/novint-falcon.mjs",
+        "../../../../health-codec-node/src/novint-falcon.d.ts",
+        "../../../../health-codec-node/src/integrations/novint-falcon/options.mjs",
+        "../../../../health-codec-node/src/integrations/novint-falcon/client.mjs",
+        "../../../../health-codec-node/src/integrations/novint-falcon/bridge.py",
+        "../../../../health-codec-node/NOVINT-FALCON.md",
+        "../../../../health-codec-node/src/integrations/novint-falcon/runtime.py"
+      ],
+      "entrypoints": [
+        "health-codec-node/novint-falcon"
+      ]
+    },
+    {
+      "kind": "native",
+      "status": "Stage2/4 implemented:little-endian64-bit libusb1.0.27+ selected zero-command monitor. Synthetic Windows runtime and official header ABI checked;vendor/Linux/macOS/physical acceptance remain separate.",
+      "sources": [
+        "libusb-source.json",
+        "../../../../health-codec-node/src/novint-falcon.d.ts",
+        "../../../../health-codec-node/src/integrations/novint-falcon/client.mjs",
+        "../../../../health-codec-node/src/integrations/novint-falcon/options.mjs",
+        "../../../../health-codec-node/src/integrations/novint-falcon/runtime.py",
+        "../../../../health-codec-node/src/integrations/novint-falcon/libusb_owner.py",
+        "../../../../health-codec-node/src/integrations/novint-falcon/libusb-contract.mjs"
+      ],
+      "entrypoints": [
+        "health-codec-node/novint-falcon"
+      ]
+    },
+    {
+      "kind": "native",
+      "status": "Stage3/4 implemented:typed backend-specific common activity/profile,streams,awaited callbacks,pinned setup and full selected native .api with original raw replies and cleanup evidence. Authenticated server ownership next.",
+      "sources": [
+        "device-source.json",
+        "../../../../health-codec-node/src/integrations/novint-falcon/device.mjs",
+        "../../../../health-codec-node/src/novint-falcon-device.mjs",
+        "../../../../health-codec-node/src/novint-falcon-device.d.ts",
+        "../../../NOVINT-FALCON-DEVICE.md"
+      ],
+      "entrypoints": [
+        "health-codec-node/novint-falcon/device"
+      ]
+    },
+    {
+      "kind": "native",
+      "status": "Selected software monitoring4/4:authenticated HTTP/socket workers,exact audience,host-pinned FTD2XX/libusb setup,status-only commands,mandatory physical resource metadata and retained uncertain-cleanup quarantine. Synthetic Windows/browser/offline proofs;vendor/physical/Linux/macOS and managed output separate.",
+      "sources": [
+        "server-source.json",
+        "../../../../health-codec-node/src/integrations/novint-falcon/server.mjs",
+        "../../../../health-codec-node/src/integrations/novint-falcon/server.d.ts",
+        "../../../../health-codec-node/src/server/resource-policy.mjs",
+        "../../../NOVINT-FALCON-SERVER.md"
+      ],
+      "entrypoints": [
+        "health-codec-node/novint-falcon/server"
+      ]
+    }
+  ],
+  "shared": [
+    {
+      "path": "../../local/native-record.ts",
+      "reason": "Bounded data-only option/command snapshots without executing accessors"
+    },
+    {
+      "path": "../../api/pull.ts",
+      "reason": "Canonical demand-driven common getter/stream reader credit,setup,cancellation and native cleanup ownership"
+    },
+    {
+      "path": "../../api/index.ts",
+      "reason": "Typed common coordinator,receipt envelopes and consumer callbacks"
+    },
+    {
+      "path": "../../../../health-codec-node/src/transports/process/native-validation.mjs",
+      "reason": "Host-pinned configuration snapshots without accessor execution"
+    },
+    {
+      "path": "../../../../health-codec-node/src/server.mjs",
+      "reason": "Shared bounded authenticated HTTP/socket service,mandatory resource aliases,reauthorization and retained quarantine"
+    },
+    {
+      "path": "../../../../health-codec-node/src/server/device-worker.mjs",
+      "reason": "Host-pinned registration,commands,worker/native cleanup supervision and canonical RPC"
+    }
+  ],
+  "access": {
+    "kind": "device",
+    "description": "Canonical optional common handle over selected FTD2XX/libusb monitoring owner;activity/profile,awaited observations and status-only commands. No automatic backend/firmware setup."
+  },
+  "commonHandles": [
+    {
+      "name": "novintFalconDevice",
+      "source": "../../../../health-codec-node/src/integrations/novint-falcon/device.mjs",
+      "import": "health-codec-node/novint-falcon/device"
+    }
+  ]
+}

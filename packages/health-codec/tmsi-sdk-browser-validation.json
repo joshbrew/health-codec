@@ -1,0 +1,21 @@
+{
+  "offlineTarballInstall": "passed",
+  "installedPackages": [
+    "health-codec"
+  ],
+  "optionalBackendsInstalled": false,
+  "workspaceLinks": false,
+  "proof": {
+    "actualBrowserModuleWorker": true,
+    "exactConvertedFloat64": true,
+    "uint32CounterAboveFloat32": true,
+    "apexComplexImpedance": true,
+    "perChannelRates": true,
+    "commonRawIdentity": true,
+    "canonicalWire": true,
+    "ownedCleanup": true,
+    "optionalBackends": 0,
+    "physicalHardware": false,
+    "browserUserAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36 Edg/156.0.0.0"
+  }
+}

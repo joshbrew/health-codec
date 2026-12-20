@@ -1,0 +1,288 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-10-30",
+  "status": "selected-sdk2.1-baseline3-of3-audited",
+  "scope": "Public Python SDK2.1 screen tracker API,not all Tobii SDKs/models or physical acceptance",
+  "publicSurface": {
+    "wheelSha256": "9b6a09cde04225a3fd63a0c6264810f65fa20192f98c6f318577ae5848a46bc3",
+    "sourceHashes": {
+      "tobii_research.py": "2e3b90b1328cdaac66b556799bd2c3c356508e8bbf896cac5c03c4a166762d72",
+      "Calibration.py": "23941190c59b56f7ce331b724170cd6c2d533b0e1b3e1e5e195046ef4e873a99",
+      "DisplayArea.py": "0400f730c12f1aea2444b7efa6ba76d73999c1c06db227232dcfed7978923dc7",
+      "Errors.py": "0ae9866a102dc5f1407869ca452bcaa555e97efa9044e40014a90cf4675b0cce",
+      "ExternalSignalData.py": "3ea76d6f38f04e53f08d189a8fc3a2821260706ef292ec880e7038aa5ccbdd25",
+      "EyeImageData.py": "3cf4ec183f5e83a97fe92d681907271388f0b6aa780f7cf65028f3f9e716dcc3",
+      "EyeOpennessData.py": "d072d420bd6804e5a317c9631c50e614c070ea50b75e6d35cf8eabeffbe50a39",
+      "EyeTracker.py": "6938508f30851d6c1c8580424a9f5e11b5be805faaefc0dc774a103341970bf7",
+      "GazeData.py": "e4012acd4bd203b5eb55b98d9e307e0aceee02dd260a31794459a8e9f0f12a4a",
+      "License.py": "1d65d75fe1bc42eddbb029c08e117741aeb9c73f4ee789e1181c5e45ebedd0a7",
+      "Notifications.py": "86d86f559e47af36a3e2900d86f548c20051255d678b084562f538a7d4ec0434",
+      "ScreenBasedCalibration.py": "ce2ca6faa6a582876ccd20ced0455e8c8664b67d8f1d26b100797b891f866bb1",
+      "ScreenBasedMonocularCalibration.py": "805665685c9a2c54e2b2cdfc5396519026484589fe79cabf330cb0a235e1c776",
+      "StreamErrorData.py": "231ca075e4ecd0ed831c970b2e746d9cd20e2af920b0f07f0182cc3f71f2188e",
+      "TimeSynchronizationData.py": "ca1ead250ff90af29a8a8010f20b23f8d973baa5d7924c6d3f2ad54ecd954bd6",
+      "UserPositionGuide.py": "3c42f0dfb0e8f8aec326352e4b5a32dcbfd0f14ad9beff5ec28d129ed2e66eb0",
+      "_LogEntry.py": "3abfd09f4d9722089f9ee6c4778077a2e06d7fe887e483c3c58232d97dc4a54a",
+      "__init__.py": "974ba59af3d0b0d59c4ec8f6892ebac055c8a4ec4880574cef074f4bfb2d147a"
+    },
+    "moduleFunctions": {
+      "find_all_eyetrackers": [],
+      "get_system_time_stamp": []
+    },
+    "moduleVersionAttribute": "__version__",
+    "coveredEyeTrackerProperties": [
+      "address",
+      "device_name",
+      "serial_number",
+      "model",
+      "firmware_version",
+      "runtime_version",
+      "device_capabilities"
+    ],
+    "coveredEyeTrackerMethods": {
+      "apply_licenses": [
+        "license_key_ring"
+      ],
+      "clear_applied_licenses": [],
+      "retrieve_calibration_data": [],
+      "apply_calibration_data": [
+        "calibration_data"
+      ],
+      "get_all_gaze_output_frequencies": [],
+      "get_gaze_output_frequency": [],
+      "set_gaze_output_frequency": [
+        "gaze_output_frequency"
+      ],
+      "get_all_eye_tracking_modes": [],
+      "get_eye_tracking_mode": [],
+      "set_eye_tracking_mode": [
+        "eye_tracking_mode"
+      ],
+      "get_display_area": [],
+      "set_display_area": [
+        "display_area"
+      ],
+      "set_device_name": [
+        "device_name"
+      ],
+      "subscribe_to": [
+        "subscription_type",
+        "callback",
+        "as_dictionary"
+      ],
+      "unsubscribe_from": [
+        "subscription_type",
+        "callback"
+      ]
+    },
+    "screenCalibrationMethods": {
+      "enter_calibration_mode": [],
+      "leave_calibration_mode": [],
+      "collect_data": [
+        "x",
+        "y"
+      ],
+      "discard_data": [
+        "x",
+        "y"
+      ],
+      "compute_and_apply": []
+    },
+    "monocularCalibrationMethods": {
+      "enter_calibration_mode": [],
+      "leave_calibration_mode": [],
+      "collect_data": [
+        "x",
+        "y",
+        "eye_to_calibrate"
+      ],
+      "discard_data": [
+        "x",
+        "y",
+        "eye_to_calibrate"
+      ],
+      "compute_and_apply": []
+    },
+    "subscriptionConstants": {
+      "EYETRACKER_EXTERNAL_SIGNAL": "eyetracker_external_signal",
+      "EYETRACKER_EYE_IMAGES": "eyetracker_eye_images",
+      "EYETRACKER_GAZE_DATA": "eyetracker_gaze_data",
+      "EYETRACKER_USER_POSITION_GUIDE": "eyetracker_user_position_guide",
+      "EYETRACKER_NOTIFICATION_CALIBRATION_MODE_ENTERED": "eyetracker_notification_calibration_mode_entered",
+      "EYETRACKER_NOTIFICATION_CALIBRATION_MODE_LEFT": "eyetracker_notification_calibration_mode_left",
+      "EYETRACKER_NOTIFICATION_CALIBRATION_CHANGED": "eyetracker_notification_calibration_changed",
+      "EYETRACKER_NOTIFICATION_CONNECTION_LOST": "eyetracker_notification_connection_lost",
+      "EYETRACKER_NOTIFICATION_CONNECTION_RESTORED": "eyetracker_notification_connection_restored",
+      "EYETRACKER_NOTIFICATION_DISPLAY_AREA_CHANGED": "eyetracker_notification_display_area_changed",
+      "EYETRACKER_NOTIFICATION_GAZE_OUTPUT_FREQUENCY_CHANGED": "eyetracker_notification_gaze_output_frequency_changed",
+      "EYETRACKER_NOTIFICATION_EYE_TRACKING_MODE_CHANGED": "eyetracker_notification_eye_tracking_mode_changed",
+      "EYETRACKER_NOTIFICATION_DEVICE_FAULTS": "eyetracker_notification_device_faults",
+      "EYETRACKER_NOTIFICATION_DEVICE_WARNINGS": "eyetracker_notification_device_warnings",
+      "EYETRACKER_NOTIFICATION_STREAM_BUFFER_OVERFLOW": "eyetracker_notification_stream_buffer_overflow",
+      "EYETRACKER_STREAM_ERRORS": "eyetracker_stream_errors",
+      "EYETRACKER_TIME_SYNCHRONIZATION_DATA": "eyetracker_time_synchronization_data",
+      "EYETRACKER_EYE_OPENNESS_DATA": "eyetracker_eye_openness_data"
+    },
+    "capabilityConstants": {
+      "CAPABILITY_CAN_SET_DISPLAY_AREA": "capability_can_set_display_area",
+      "CAPABILITY_HAS_EXTERNAL_SIGNAL": "capability_has_external_signal",
+      "CAPABILITY_HAS_EYE_IMAGES": "capability_has_eye_images",
+      "CAPABILITY_HAS_GAZE_DATA": "capability_has_gaze_data",
+      "CAPABILITY_CAN_DO_SCREEN_BASED_CALIBRATION": "capability_can_do_screen_based_calibration",
+      "CAPABILITY_CAN_DO_MONOCULAR_CALIBRATION": "capability_can_do_monocular_calibration",
+      "CAPABILITY_HAS_EYE_OPENNESS_DATA": "capability_has_eye_openness_data"
+    },
+    "factsOnly": true,
+    "vendorCodeExecuted": false,
+    "regeneration": "python packages/health-codec-node/scripts/audit-tobii-pro-sdk.py <audited-wheel> --check"
+  },
+  "models": {
+    "sdkDeclared": [
+      "Tobii Pro Spectrum",
+      "Tobii Pro Fusion",
+      "Tobii Pro Nano",
+      "Tobii Pro Spark"
+    ],
+    "healthCodecPhysicalAcceptance": false,
+    "excludedFromPinnedSdk": [
+      "Tobii Pro X3-120",
+      "Tobii Pro X2-60",
+      "Tobii Pro X2-30",
+      "Tobii Pro TX300",
+      "Tobii Pro T60XL",
+      "Tobii T60/T120",
+      "Tobii X60/X120",
+      "Tobii Pro Glasses2/3",
+      "Tobii Eye Tracker4C/5/5L",
+      "VR HMDs"
+    ],
+    "selection": "Exact reported serial/address and SDK capabilities;no guessed reported-model string whitelist or fallback to older SDKs",
+    "spectrum": "Host-installed dedicated network runtime required for SDK2.x",
+    "source": "https://developer.tobiipro.com/tobiiprosdk/eyetrackercompatibility.html"
+  },
+  "platforms": {
+    "sdkPython": "3.10",
+    "sdkDeclared": [
+      "Windows10/11 x64",
+      "Ubuntu22.04 x64 with avahi-daemon",
+      "macOS13/14 x86_64/ARM64"
+    ],
+    "testedHere": "Windows-x64 Node22.18/Python3.11 synthetic helper only;vendorSDK not installed/executed",
+    "otherPlatformAcceptance": false,
+    "source": "https://developer.tobiipro.com/tobiiprosdk/platform-and-language.html"
+  },
+  "capabilityBoundaries": {
+    "gazePupil": "Capability/licensed source-dependent;both eyes/raw coordinates/validity preserved",
+    "eyeImagesAndOpenness": "Vendor lists Spectrum/Fusion;actual capability/subscription still checked",
+    "externalSignal": "Vendor lists Spectrum;actual capability/subscription still checked",
+    "monocularCalibration": "Requires both screen-calibration and monocular-calibration capabilities",
+    "unknowns": "No synthetic sampling rates,eye averaging,UTC,blink/clinical inference or raw image decoding",
+    "privateSDKLogging": "Private _logging_* API is not wrapped;public stream-errors/faults/warnings are supported",
+    "source": "https://www.tobii.com/products/software/applications-and-developer-kits/tobii-pro-sdk"
+  },
+  "corrections": [
+    "Use the real public SDK __version__ attribute;get_sdk_version was not a public Python symbol and was removed from the fake SDK.",
+    "Remove invented refreshMetadata handle;metadata/getProfile is the built-in helper initial admitted session descriptor. SDK caches can change through its setters;fresh discovery/explicit reopen supplies a new descriptor. No alias or automatic reconnect.",
+    "Pin18subscription names and discriminate stream-specific callback/batch/auxiliary result types;reject wrong-role subscription names.",
+    "Reject sparse/accessor/extra-property arrays without executing getters;bound public snapshot budgets and reported queue limits.",
+    "Release partial canonical-wire receive frame/header allocations when close settles,ignore late data afterward;receiveBufferBytes is observable and reaches0."
+  ],
+  "ownershipAndCleanup": {
+    "writes": "Explicit host grants,one request slot,identity checks before/after,no automatic retry/rollback",
+    "queues": "Bounded total records/estimated bytes,fail closed on local/SDK overflow/error/loss",
+    "calibration": "One owned leave attempt after active/partial entry;failed explicit leave is not retried",
+    "forced": "Only owned helper is terminated;serial lease retained until actual process exit;no clean receipt invented",
+    "threadedCallbacks": "Concurrent synthetic producer/demand/overflow/unsubscribe checks",
+    "bytes": "Copied trust boundaries,not zero-copy;receiveBufferBytes excludes SDK/host/Python/JS heap"
+  },
+  "packaging": {
+    "realOfflineTarballs": true,
+    "installedPackages": [
+      "health-codec",
+      "health-codec-node"
+    ],
+    "optionalBackendsInstalled": false,
+    "vendorSDKBundled": false,
+    "vendorSDKExecuted": false,
+    "workspaceLinks": false,
+    "checkedFlows": [
+      "public imports",
+      "finite discovery",
+      "typed acquisition",
+      "monocular calibration",
+      "active-mode cleanup"
+    ],
+    "proof": "node packages/health-codec-node/scripts/check-tobii-pro-package.mjs"
+  },
+  "benchmark": {
+    "kind": "synthetic-maximum-demand",
+    "physicalDevice": false,
+    "vendorSdkExecuted": false,
+    "pacedDeviceRate": false,
+    "helperCpuMeasured": false,
+    "recordShape": "independent complete SDK gaze dictionaries,NaN/Infinity/negative-zero/int64 and unknown fields",
+    "node": "v22.18.0",
+    "platform": "win32",
+    "arch": "x64",
+    "results": [
+      {
+        "mode": "native",
+        "batches": 100,
+        "records": 6400,
+        "wallMs": 1036.8,
+        "recordsPerSecond": 6173,
+        "nodeCpuMs": 500,
+        "nodeHeapDeltaBytes": 4063680
+      },
+      {
+        "mode": "common",
+        "batches": 100,
+        "records": 6400,
+        "wallMs": 1279.57,
+        "recordsPerSecond": 5002,
+        "nodeCpuMs": 578,
+        "nodeHeapDeltaBytes": 5744840
+      }
+    ]
+  },
+  "benchmarkInterpretation": "Single observed final maximum-demand run,100measured64record pulls per path after10warmups;startup excluded. Not paced hardware timing,loss/jitter/peak-memory/clinical acceptance;Node CPU/heap only,helper CPU not measured. Results vary with load/GC.",
+  "validation": {
+    "coreFocusedTests": 23,
+    "nativeTobiiExistingTests": 28,
+    "workerHttpTests": 2,
+    "newNativeAuditTests": 4,
+    "sharedWireProcessTests": 3,
+    "bertecSharedRegressions": 13,
+    "totalFocusedChecks": 73,
+    "newFocusedChecks": 10,
+    "corePublicConsumers": true,
+    "fullNodePublicConsumers": true,
+    "sdkSurfaceFactsChecked": true,
+    "offlinePackageProof": true,
+    "fullSuiteRerun": false,
+    "physicalDevice": false,
+    "vendorBinaryExecuted": false
+  },
+  "remainingGates": [
+    {
+      "id": "physical-sdk-platform",
+      "next": "Authorized SDK2.1/Python3.10/runtime/driver/model/firmware/platform acceptance in priority1,last."
+    },
+    {
+      "id": "feature-entitlement",
+      "next": "Actual tracker capability/license/subscription availability verified by host;no auto-installed runtime/license."
+    },
+    {
+      "id": "timing-sustained-load",
+      "next": "Real device synchronization,loss/jitter/sustained throughput/recovery and multi-device/platform acceptance in priority1."
+    }
+  ],
+  "sources": {
+    "compatibility": "https://developer.tobiipro.com/tobiiprosdk/eyetrackercompatibility.html",
+    "platforms": "https://developer.tobiipro.com/tobiiprosdk/platform-and-language.html",
+    "runtime": "https://developer.tobiipro.com/commonconcepts/networkruntime.html",
+    "release": "https://developer.tobiipro.com/tobiiprosdk/whatsnew.html",
+    "features": "https://www.tobii.com/products/software/applications-and-developer-kits/tobii-pro-sdk"
+  },
+  "next": "Priority4 EyeLink;Tobii selected implementation3/3 complete with physical/runtime gates retained."
+}

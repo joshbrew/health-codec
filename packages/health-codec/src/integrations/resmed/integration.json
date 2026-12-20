@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "id": "resmed",
+  "name": "ResMed selected file baseline",
+  "kind": "integration",
+  "guide": "../../../RESMED.md",
+  "routes": [
+    {
+      "kind": "file",
+      "status": "Selected source-backed file baseline6/6 audited:SAD/SA2,TCV,expanded BRP/PLD,STR/Identification/card/session evidence,bounded gzip aggregate CRC32/ISIZE and opaque checksum bytes. One canonical EDF/container/owner pipeline preserves raw data,conflicts and budget/close provenance;vendor CRC/header/semantics/recovery/physical gates remain. Priority3 continues with Philips.",
+      "sources": [
+        "device.ts",
+        "card.ts",
+        "../../files/edf-device.ts",
+        "../../files/edf.ts",
+        "identification.ts",
+        "../../files/owned-input.ts",
+        "str.ts",
+        "str-profile.ts",
+        "sessions.ts",
+        "session-types.ts",
+        "calendar.ts",
+        "sidecar.ts",
+        "../../files/gzip.ts",
+        "../../../resmed-format-audit.json"
+      ],
+      "entrypoints": [
+        "health-codec/files/resmed"
+      ]
+    }
+  ],
+  "shared": [
+    {
+      "path": "../../files/edf-device.ts",
+      "purpose": "Single canonical finite record/common API,metadata,ownership/deadline/cleanup"
+    },
+    {
+      "path": "../../files/edf.ts",
+      "purpose": "Canonical EDF header,counts,calibration and annotations;no duplicate parser"
+    },
+    {
+      "path": "../../files/owned-input.ts",
+      "purpose": "One EDF/Identification/sidecar lifetime with deadline/abort/late-open/close receipts;void readiness and completed cleanup release parser/decoded state"
+    },
+    {
+      "path": "../../files/json.ts",
+      "purpose": "Canonical strict bounded JSON,duplicate-key rejection,lossless lexical integers and null-prototype native metadata"
+    },
+    {
+      "path": "calendar.ts",
+      "purpose": "Single internal Gregorian civil validation/ordinal and printed-header comparison owner shared by card indexing/inspection and session evidence;no Date/timezone/century repair"
+    },
+    {
+      "path": "../../files/gzip.ts",
+      "purpose": "One bounded native gzip preparation and independent aggregate CRC32/ISIZE implementation;no backend download or per-record wrapper copy"
+    }
+  ],
+  "commonHandles": [
+    {
+      "name": "resmedEdfDevice",
+      "source": "device.ts",
+      "import": "health-codec/files/resmed"
+    },
+    {
+      "name": "resmedIdentificationDevice",
+      "source": "identification.ts",
+      "import": "health-codec/files/resmed"
+    },
+    {
+      "name": "resmedStrDevice",
+      "source": "str.ts",
+      "import": "health-codec/files/resmed"
+    },
+    {
+      "name": "resmedSessionsDevice",
+      "source": "sessions.ts",
+      "import": "health-codec/files/resmed"
+    }
+  ]
+}

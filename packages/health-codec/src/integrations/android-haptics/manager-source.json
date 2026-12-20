@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-11-02",
+  "integration": "android-haptics",
+  "route": "vibrator-manager",
+  "status": "source-implemented",
+  "sdkCompiled": true,
+  "dexCompiled": true,
+  "androidRuntimeExecuted": false,
+  "physicalAndroid": false,
+  "scope": "SDK31 manager discovery/default and per-ID capabilities/support queries,native all/parallel effects,manager-specific attributes,shared direct/manager worker and process lease,exact topology/generation/expiry/cancel gates,typed common/native handles.31 new/128 focused JS and10 real shared-lease JVM checks;SDK37/D8 source compiled. Actuator transport remains injected;Android runtime/output unverified.",
+  "sources": [
+    {
+      "title": "VibratorManager",
+      "url": "https://developer.android.com/reference/android/os/VibratorManager?hl=en",
+      "sha256": "8f7e52d197fcf9240fb4d482f814b38fa22092e862c970ab36877c3635195148"
+    },
+    {
+      "title": "VibrationEffect",
+      "url": "https://developer.android.com/reference/android/os/VibrationEffect?hl=en",
+      "sha256": "2cfe1f08d63cb6e105af700566e5afc89085816257f54f79d797907b7902f6a6"
+    },
+    {
+      "title": "CombinedVibration",
+      "url": "https://developer.android.com/reference/android/os/CombinedVibration?hl=en",
+      "sha256": "1fef5d2921a6a722f21b05f541b372d941c509927eb55c7ef96d8acd62f6d29b"
+    }
+  ],
+  "additionalReferences": [
+    "https://developer.android.com/reference/android/os/CombinedVibration.ParallelCombination",
+    "https://developer.android.com/reference/android/os/VibrationAttributes"
+  ],
+  "contract": {
+    "minimumSdk": 31,
+    "managerVibrationAttributesMinimumSdk": 31,
+    "parallelAndAllNativeCombinations": true,
+    "enumeratedIdsOnly": true,
+    "zeroIdPreserved": true,
+    "defaultCompositeIdPreserved": true,
+    "privateOpenedTargetSet": true,
+    "snapshotDoesNotRebaseTargets": true,
+    "topologyChecksBeforeAndAfterPolicy": true,
+    "nativeSdkTopologyRaceStillPossible": true,
+    "uniqueTargetsRequired": true,
+    "maxTargets": 64,
+    "maxTotalEffectEntries": 8192,
+    "canonicalEffectDto": true,
+    "canonicalPerTargetCapabilities": true,
+    "canonicalRuntimeErrorIdentity": true,
+    "canonicalNativeActuatorWorker": true,
+    "sharedDirectManagerLease": true,
+    "globalConservativeProcessScope": true,
+    "reservedCloseSlot": true,
+    "coalescedLifecycleSlot": true,
+    "idleWorkerTimeoutSeconds": 15,
+    "boundedRequestSnapshots": true,
+    "separatePolicySnapshot": true,
+    "admissionEpochThroughConstruction": true,
+    "mandatoryNativeAuthorization": true,
+    "receiverDeadline": true,
+    "maximumFutureDeadlineMs": 60000,
+    "exactSessionCleanup": true,
+    "nativeCancelBeforeRelease": true,
+    "cancelFailureQuarantine": true,
+    "fullNativeWorkerEscape": true,
+    "completion": false,
+    "physicalOutput": "unknown",
+    "nativeClocksSeparate": true,
+    "injectedTransport": true,
+    "stockViewFrameChannelSupportsActuator": false,
+    "audioAttributesConverted": false,
+    "coreNativeDependency": false,
+    "automaticReplay": false,
+    "idlePolling": false
+  },
+  "remaining": [
+    "Next:Windows input haptics",
+    "Then Meta/OpenXR haptic rendering and parent ownership/resource/server source review",
+    "Priority1,last:Gradle/AAR/APK/Android runtime/OEM/phone/watch/settings/background/lifecycle/topology/clock/output/latency acceptance"
+  ],
+  "currentTransportGuide": "../../../ANDROID-FINAL.md"
+}

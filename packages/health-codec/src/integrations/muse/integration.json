@@ -1,0 +1,132 @@
+{
+  "schemaVersion": 1,
+  "id": "muse",
+  "name": "Muse legacy Bluetooth and Athena native",
+  "kind": "integration",
+  "guide": "../../../DEVICE-PROFILES.md",
+  "routes": [
+    {
+      "kind": "bluetooth",
+      "status": "implemented",
+      "sources": [
+        "profile.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/devices"
+      ]
+    },
+    {
+      "kind": "codec",
+      "status": "implemented",
+      "sources": [
+        "decoder.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/devices"
+      ]
+    },
+    {
+      "kind": "native",
+      "status": "Athena SDK5.22+ typed EEG/motion/raw optics profile;actual5.23 playback;physical/platform validation and independent BLE/log decoding pending",
+      "sources": [
+        "../../../../health-codec-node/src/integrations/muse/brainflow.mjs"
+      ],
+      "entrypoints": [
+        "health-codec-node/profiles"
+      ]
+    }
+  ],
+  "shared": [
+    {
+      "path": "../../../../health-codec-node/src/integrations/brainflow/profiles.mjs",
+      "description": "Version-aware preset/row/rate binding and native lifecycle;canonical identityFields selector list"
+    }
+  ],
+  "profile": {
+    "id": "muse",
+    "bluetooth": {
+      "namePrefix": "Muse",
+      "streams": {
+        "eeg0": {
+          "service": "0000fe8d-0000-1000-8000-00805f9b34fb",
+          "characteristic": "273e0003-4c4d-454d-96be-f03bac821358",
+          "delivery": "packet"
+        },
+        "eeg1": {
+          "service": "0000fe8d-0000-1000-8000-00805f9b34fb",
+          "characteristic": "273e0004-4c4d-454d-96be-f03bac821358",
+          "delivery": "packet"
+        },
+        "eeg2": {
+          "service": "0000fe8d-0000-1000-8000-00805f9b34fb",
+          "characteristic": "273e0005-4c4d-454d-96be-f03bac821358",
+          "delivery": "packet"
+        },
+        "eeg3": {
+          "service": "0000fe8d-0000-1000-8000-00805f9b34fb",
+          "characteristic": "273e0006-4c4d-454d-96be-f03bac821358",
+          "delivery": "packet"
+        },
+        "eeg4": {
+          "service": "0000fe8d-0000-1000-8000-00805f9b34fb",
+          "characteristic": "273e0007-4c4d-454d-96be-f03bac821358",
+          "delivery": "packet"
+        },
+        "ppg0": {
+          "service": "0000fe8d-0000-1000-8000-00805f9b34fb",
+          "characteristic": "273e000f-4c4d-454d-96be-f03bac821358",
+          "delivery": "packet"
+        },
+        "ppg1": {
+          "service": "0000fe8d-0000-1000-8000-00805f9b34fb",
+          "characteristic": "273e0010-4c4d-454d-96be-f03bac821358",
+          "delivery": "packet"
+        },
+        "ppg2": {
+          "service": "0000fe8d-0000-1000-8000-00805f9b34fb",
+          "characteristic": "273e0011-4c4d-454d-96be-f03bac821358",
+          "delivery": "packet"
+        },
+        "gyroscope": {
+          "service": "0000fe8d-0000-1000-8000-00805f9b34fb",
+          "characteristic": "273e0009-4c4d-454d-96be-f03bac821358",
+          "delivery": "packet"
+        },
+        "accelerometer": {
+          "service": "0000fe8d-0000-1000-8000-00805f9b34fb",
+          "characteristic": "273e000a-4c4d-454d-96be-f03bac821358",
+          "delivery": "packet"
+        },
+        "telemetry": {
+          "service": "0000fe8d-0000-1000-8000-00805f9b34fb",
+          "characteristic": "273e000b-4c4d-454d-96be-f03bac821358",
+          "delivery": "packet"
+        },
+        "control": {
+          "service": "0000fe8d-0000-1000-8000-00805f9b34fb",
+          "characteristic": "273e0001-4c4d-454d-96be-f03bac821358",
+          "delivery": "packet"
+        }
+      },
+      "write": {
+        "service": "0000fe8d-0000-1000-8000-00805f9b34fb",
+        "characteristic": "273e0001-4c4d-454d-96be-f03bac821358"
+      }
+    },
+    "serial": null,
+    "reads": null,
+    "startStopCommands": true
+  },
+  "commonHandles": [
+    {
+      "name": "profileBleDevice",
+      "source": "../../api/local-profile-ble.ts",
+      "import": "health-codec/api/local/profile-ble"
+    },
+    {
+      "name": "brainFlowProfileDevice",
+      "source": "../../../../health-codec-node/src/integrations/brainflow/profiles.mjs",
+      "import": "health-codec-node/profiles"
+    }
+  ]
+}

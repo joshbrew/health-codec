@@ -1,0 +1,193 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-11-04",
+  "vendorPage": "https://www.3dsystems.com/haptics-devices/openhaptics",
+  "sources": [
+    {
+      "profile": "windows-3.5.0-x64",
+      "archiveLabel": "3.5.0 Windows",
+      "url": "https://s3.amazonaws.com/dl.3dsystems.com/binaries/Sensable/OH/3.5/OpenHaptics_Developer_Edition_v3.5.0.zip",
+      "headerVersion": {
+        "hd": [
+          3,
+          30,
+          0
+        ],
+        "hl": [
+          3,
+          30
+        ]
+      },
+      "counts": {
+        "hdFunctions": 36,
+        "hlFunctions": 86,
+        "macros": 126,
+        "hlVariables": 120,
+        "callbacks": 8
+      },
+      "files": [
+        {
+          "path": "include/HD/hd.h",
+          "bytes": 865,
+          "sha256": "fed06431bc7c5c55dee6d6b3dae44915f02317b53d60fbce4b0a783ada01d965"
+        },
+        {
+          "path": "include/HD/hdDefines.h",
+          "bytes": 12102,
+          "sha256": "86a36ad4520b4dbd486c20194107f56a93ab8bb166dc44081fb3fcb342cd4b9a"
+        },
+        {
+          "path": "include/HD/hdDevice.h",
+          "bytes": 4111,
+          "sha256": "b00d9dedccd05b862161b93025c2a36950771395e37607a1ac1d842395403d83"
+        },
+        {
+          "path": "include/HD/hdScheduler.h",
+          "bytes": 3522,
+          "sha256": "07000ab030245bea719607c2226691d63221fddbaf0d4d163e1a437d157e3102"
+        },
+        {
+          "path": "include/HD/hdExport.h",
+          "bytes": 1273,
+          "sha256": "db02fe3519e2291e61521083b002a727ef18d3629c5008c5c151a272a4057ca9"
+        },
+        {
+          "path": "include/HD/hdCompilerConfig.h",
+          "bytes": 899,
+          "sha256": "ebde9689bdc3a3f29058a7ef25ddba92295f5fc4da9330495f081085fb60ad6d"
+        },
+        {
+          "path": "include/HL/hl.h",
+          "bytes": 7535,
+          "sha256": "5e84ebb7b310d9403ea64b75049cbf3ef86505b52fa4450093f9fef81781dc43"
+        },
+        {
+          "path": "include/HL/hlDefines.h",
+          "bytes": 6693,
+          "sha256": "b87075c45f14e5bc1c78108ac50b804b2a5a0c868f726782f619a89c46cdf57c"
+        },
+        {
+          "path": "include/HL/hlTypes.h",
+          "bytes": 3355,
+          "sha256": "b748d54f0349f9676a2527b56032acef3fced9f7d15555d6a9b81e7a05d913d1"
+        },
+        {
+          "path": "include/HL/hlExport.h",
+          "bytes": 1247,
+          "sha256": "cb4f0642875867067bcba49e5c58a2ca4009d1e991f676080f6126b3186d699b"
+        },
+        {
+          "path": "include/HL/hlCompilerConfig.h",
+          "bytes": 879,
+          "sha256": "8393e54f191f6f579e45e666e11a69f861131f65710d27ed95649c62ccf7623a"
+        },
+        {
+          "path": "docs/OpenHaptics_Toolkit_API_Reference_Guide.pdf",
+          "bytes": 649660,
+          "sha256": "50369c2f8900b0a084625f588701740203faccbd63ac1044f0f79c2278fb43fc"
+        },
+        {
+          "path": "docs/OpenHaptics_Toolkit_ProgrammersGuide.pdf",
+          "bytes": 10074407,
+          "sha256": "47b9cba18a7bc301f364aa0474dd96286b3d1666b195ae7dd94f89741fdee3db"
+        },
+        {
+          "path": "docs/OpenHapticsDeveloperEditionLicense.txt",
+          "bytes": 10465,
+          "sha256": "5ca1a11f5510c7aea8fec11be79b50a0889645520662e938a13825b8392037b2"
+        }
+      ]
+    },
+    {
+      "profile": "linux-3.4-0-amd64",
+      "archiveLabel": "3.4-0 Linux amd64",
+      "url": "https://s3.amazonaws.com/dl.3dsystems.com/binaries/support/downloads/KB%20Files/Open%20Haptics/openhaptics_3.4-0-developer-edition-amd64.tar.gz",
+      "headerVersion": {
+        "hd": [
+          3,
+          30,
+          0
+        ],
+        "hl": [
+          3,
+          30
+        ]
+      },
+      "counts": {
+        "hdFunctions": 36,
+        "hlFunctions": 86,
+        "macros": 126,
+        "hlVariables": 120,
+        "callbacks": 8
+      },
+      "files": [
+        {
+          "path": "usr/include/HD/hd.h",
+          "bytes": 838,
+          "sha256": "8decafa82fd3ab687ecce011f8242838cc9d467f4d6d032ac9709badbdb74b24"
+        },
+        {
+          "path": "usr/include/HD/hdDefines.h",
+          "bytes": 11877,
+          "sha256": "1f20db22f82fed90aa744abe71ed1c3b4f5a86c4493e53b69ff45a58ec17cc05"
+        },
+        {
+          "path": "usr/include/HD/hdDevice.h",
+          "bytes": 4005,
+          "sha256": "29688ec2b76affec1176521d65049055a40e6fd651e9c8aeedc75c35075f41dc"
+        },
+        {
+          "path": "usr/include/HD/hdScheduler.h",
+          "bytes": 3426,
+          "sha256": "ce70c29468617f72c9d7a351bc3dfec77e7de2350cd1341e6425fa4f1d07a23e"
+        },
+        {
+          "path": "usr/include/HD/hdExport.h",
+          "bytes": 1224,
+          "sha256": "6243dba766e952b0fd625b549d551f1132efe85f67f95ed2c4d07fa0193b5fb9"
+        },
+        {
+          "path": "usr/include/HD/hdCompilerConfig.h",
+          "bytes": 868,
+          "sha256": "185dc5b89308e2ea6d604e6dc7f4d3c7c24c856a4e912722f3940a51d9c7bfe9"
+        },
+        {
+          "path": "usr/include/HL/hl.h",
+          "bytes": 7356,
+          "sha256": "07e2880e12bfe74b71963b5532dd79df82f2671275a322804b5fd9c372590382"
+        },
+        {
+          "path": "usr/include/HL/hlDefines.h",
+          "bytes": 6474,
+          "sha256": "d0fd5ced271811fc651f8852605f21b3d32f5d8b8b02ccc1aaf73b90e5b12c5a"
+        },
+        {
+          "path": "usr/include/HL/hlTypes.h",
+          "bytes": 3247,
+          "sha256": "eab65ea8b673712f5861068a86a779ed5507baa27ed5f06053f2b93279243d3c"
+        },
+        {
+          "path": "usr/include/HL/hlExport.h",
+          "bytes": 1198,
+          "sha256": "51310a8d611756f70b86807f8136956646a1728fa1fc79dc32f6b09d159ed278"
+        },
+        {
+          "path": "usr/include/HL/hlCompilerConfig.h",
+          "bytes": 847,
+          "sha256": "70726cdf8417ba95be9d580411c765a3277c0fefa942740583fb321546768eaa"
+        },
+        {
+          "path": "opt/OpenHaptics/Developer/3.4-0/doc/OpenHaptics_RefGuide.pdf",
+          "bytes": 1778565,
+          "sha256": "c21fe7b42481ec28ca619be1a50e35e0d7d6863d60e2260e6a13194fde9def1d"
+        },
+        {
+          "path": "opt/OpenHaptics/Developer/3.4-0/doc/OpenHapticsDeveloperEditionLicense.txt",
+          "bytes": 10346,
+          "sha256": "e5d6bd3ed9166101a87b0c8170c6a1f589645cc856c8a755c5097d32a922f874"
+        }
+      ]
+    }
+  ],
+  "scope": "Pinned archive ABI facts;not runtime/native ABI,model,licensing or physical acceptance. Headers,manual prose and SDK implementations are not redistributed."
+}

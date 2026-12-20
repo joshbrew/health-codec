@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "id": "windows-haptics",
+  "name": "Windows Input Haptics",
+  "kind": "integration",
+  "guide": "../../../WINDOWS-HAPTICS.md",
+  "routes": [
+    {
+      "kind": "native",
+      "status": "Windows selected source baseline complete:2/2 stages. Optional exact-origin top-level WebView2 binding,GUID arm/ready handshake,canonical strict frames,private monotonic IDs/credits,15 ordinary+reserved close,1Mi UTF16/131072 values/depth16 and small eager cleanup. One neutral JS port engine shared with Android;no private duplicate/alias. Bounded native parse/reply worker,real input-thread SDK/delivery,scope/expiry/policy/navigation/focus/late-open fences,stale token/replay/additional-object rejection,same-document routing,failed-stop quarantine and awaited native CloseAsync shutdown. Typed persistent/one-shot/worker ports preserve concrete .api WebView/port extensions and raw ticks/booleans/nulls. Native WinForms demo and minimal common-device web assets prepared explicitly,not launched.20new/50Windows+45affectedAndroid=95focused JS checks,103 actual portable native owner/header/parser/frame checks,strict320factory/native hints,desktop browser/worker/iframe and offline core-only install,real Windows/WebView2 SDK source/demo compilation pass. Framework facade warning retained;no native WebView2/WinRT/runtime compatibility or physical acceptance claim. SDK/runtime binaries are development-only and excluded from source/core archives. Platform7/8;next Meta/OpenXR then parent source review.",
+      "sources": [
+        "types.ts",
+        "request.ts",
+        "host.ts",
+        "client.ts",
+        "device.ts",
+        "source.json",
+        "NOTICE",
+        "../../../../health-codec-windows-haptics/src/Contracts.cs",
+        "../../../../health-codec-windows-haptics/src/NativeNumbers.cs",
+        "../../../../health-codec-windows-haptics/src/InputSession.cs",
+        "../../../../health-codec-windows-haptics/src/WinRtInputBackend.cs",
+        "../../../../health-codec-windows-haptics/README.md",
+        "port.ts",
+        "frame-source.json",
+        "../../../../health-codec-windows-haptics/src/WireJson.cs",
+        "../../../../health-codec-windows-haptics/src/InputFrameChannel.cs",
+        "../../../../health-codec-windows-haptics/src/InputWebViewBinding.cs",
+        "../../../../health-codec-windows-haptics/example/Demo.cs"
+      ],
+      "entrypoints": [
+        "health-codec/local/windows-input-haptics"
+      ]
+    }
+  ],
+  "shared": [
+    {
+      "path": "../../api/index.ts",
+      "description": "Canonical common device setup/profile/commands/disconnect."
+    },
+    {
+      "path": "../../local/haptics-cue-session.ts",
+      "description": "Canonical bounded cue ownership and late/abort/close handling."
+    },
+    {
+      "path": "../../local/haptics-request.ts",
+      "description": "Canonical own-data/scalar and signal validation."
+    },
+    {
+      "path": "../../local/haptics-port.ts",
+      "description": "Single bounded native port/token/request engine shared by selected platforms."
+    }
+  ],
+  "commonHandles": [
+    {
+      "name": "windowsInputHapticsDevice",
+      "source": "device.ts",
+      "import": "health-codec/local/windows-input-haptics"
+    }
+  ]
+}

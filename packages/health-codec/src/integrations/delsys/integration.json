@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "id": "delsys",
+  "name": "Delsys Trigno",
+  "kind": "integration",
+  "guide": "../../../TRIGNO.md",
+  "routes": [
+    {
+      "kind": "native",
+      "status": "Independent Trigno TCP/common multi-port/worker acquisition implemented;actual vendor server/model acceptance pending",
+      "sources": [
+        "client.ts",
+        "types.ts",
+        "device.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/trigno",
+        "health-codec-node/trigno"
+      ]
+    },
+    {
+      "kind": "codec",
+      "status": "All four port widths,both endians,strict fragmented command framing;independent vectors validated",
+      "sources": [
+        "protocol.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/trigno"
+      ]
+    }
+  ],
+  "shared": [
+    {
+      "path": "../../api/pull.ts",
+      "description": "Shared optional per-native-reader lease;other integrations retain one-reader default"
+    },
+    {
+      "path": "../../../../health-codec-node/src/integrations/delsys/worker.mjs",
+      "description": "Optional Node-owned native sockets/float transfer"
+    }
+  ],
+  "commonHandles": [
+    {
+      "name": "trignoDevice",
+      "source": "device.ts",
+      "import": "health-codec/local/trigno"
+    }
+  ]
+}

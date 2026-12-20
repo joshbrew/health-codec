@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "id": "smarting",
+  "name": "mBrainTrain SMARTING host-pinned numeric/marker LSL and canonical recordings",
+  "kind": "integration",
+  "guide": "../../../SMARTING-AUDIT.md",
+  "routes": [
+    {
+      "kind": "codec",
+      "status": "Selected baseline3/3:checked host-observed numeric and opaque irregular string/int32 marker LSL,typed common/native data,original clocks/rows/XML;int32 is explicit interoperability,not assumed vendor-native schema;channel name fallback is checked consistently with native label precedence",
+      "sources": [
+        "lsl/types.ts",
+        "lsl/config.ts",
+        "lsl/device.ts",
+        "lsl/markers.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/smarting"
+      ]
+    },
+    {
+      "kind": "native",
+      "status": "Shared inert host-fixed numeric/marker registration and existing optional isolated liblsl/acquisition-worker/browser/HTTP,no SDK/backend download or hardware commands",
+      "sources": [
+        "../../../../health-codec-node/src/integrations/smarting/lsl.mjs",
+        "../../../../health-codec-node/src/smarting.d.ts"
+      ],
+      "entrypoints": [
+        "health-codec-node/smarting"
+      ]
+    },
+    {
+      "kind": "file",
+      "status": "Existing canonical BDF/XDF compatibility verified using original standard synthetic fixtures;explicit BDF header mapping/raw signed24/TAL/finite owner and XDF typed streams/missing timestamp masks/clock observations/completeness. No duplicated brand parser or claimed vendor status/loss schema.",
+      "sources": [
+        "../../files/edf.ts",
+        "../../files/edf-device.ts",
+        "../../files/xdf.ts"
+      ],
+      "entrypoints": [
+        "health-codec/files/edf",
+        "health-codec/files/edf-device",
+        "health-codec/files/xdf"
+      ]
+    }
+  ],
+  "shared": [
+    {
+      "path": "../../bridges/lsl-profile.ts",
+      "description": "Canonical XML/single-use claim and owned Float32/Float64/string/int32 snapshots"
+    },
+    {
+      "path": "../../api/pull.ts",
+      "description": "Canonical cursor/abort/late-ready/cleanup owner"
+    },
+    {
+      "path": "../../bridges/types.ts",
+      "description": "Canonical batch and precise double64 type,unchanged wire"
+    },
+    {
+      "path": "../../../../health-codec-node/src/integrations/lsl/native.mjs",
+      "description": "Existing optional isolated liblsl host,no new backend"
+    },
+    {
+      "path": "../../files/edf-device.ts",
+      "description": "Existing canonical BDF/EDF finite owned common getter implementation"
+    },
+    {
+      "path": "../../files/xdf.ts",
+      "description": "Existing canonical XDF typed container reader,not a vendor protocol decoder"
+    }
+  ],
+  "commonHandles": [
+    {
+      "name": "smartingLslSourceDevice",
+      "source": "lsl/device.ts",
+      "import": "health-codec/local/smarting"
+    },
+    {
+      "name": "smartingLslDevice",
+      "source": "../../../../health-codec-node/src/integrations/smarting/lsl.mjs",
+      "import": "health-codec-node/smarting"
+    },
+    {
+      "name": "smartingLslMarkerSourceDevice",
+      "source": "lsl/markers.ts",
+      "import": "health-codec/local/smarting"
+    },
+    {
+      "name": "smartingLslMarkerDevice",
+      "source": "../../../../health-codec-node/src/integrations/smarting/lsl.mjs",
+      "import": "health-codec-node/smarting"
+    }
+  ]
+}

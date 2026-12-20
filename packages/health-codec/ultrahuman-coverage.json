@@ -1,0 +1,149 @@
+{
+  "reviewedAt": "2026-10-22",
+  "status": "implemented;authenticated/hardware validation pending",
+  "sources": [
+    {
+      "url": "https://vision.ultrahuman.com/developer-docs",
+      "publicBundleSha256": "18f7bfa19d4fe3bf2d4b2d4078471814f69a89eed0596fd313d090add836e3f9"
+    },
+    {
+      "url": "https://vision.ultrahuman.com/developer-docs?type=oauth"
+    }
+  ],
+  "operations": [
+    {
+      "method": "GET",
+      "path": "/api/v1/partner/daily_metrics",
+      "authentication": "personal-token",
+      "status": "implemented"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/partner/home_metrics",
+      "authentication": "personal-token",
+      "status": "implemented"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/partner/ppg_recordings",
+      "authentication": "personal-token",
+      "status": "implemented"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/partner/blood_test_reports",
+      "authentication": "personal-token",
+      "status": "implemented"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/partner/blood_test_report_details",
+      "authentication": "personal-token",
+      "status": "implemented"
+    },
+    {
+      "method": "GET",
+      "path": "/api/partners/v1/user_data/metrics",
+      "authentication": "oauth2",
+      "status": "implemented;response-shape-open"
+    },
+    {
+      "method": "GET",
+      "path": "/api/partners/v1/user_data/user_info",
+      "authentication": "oauth2",
+      "status": "implemented;response-shape-open"
+    },
+    {
+      "method": "POST",
+      "path": "/api/partners/oauth/token",
+      "operation": "code-exchange",
+      "status": "implemented"
+    },
+    {
+      "method": "POST",
+      "path": "/api/partners/oauth/token",
+      "operation": "refresh",
+      "status": "implemented;mandatory rotated refresh token"
+    },
+    {
+      "method": "POST",
+      "path": "/api/partners/oauth/revoke",
+      "operation": "explicit-revoke",
+      "status": "implemented"
+    }
+  ],
+  "publishedMetricNames": [
+    "hr",
+    "temp",
+    "hrv",
+    "steps",
+    "motion",
+    "night_rhr",
+    "sleep",
+    "recovery",
+    "glucose",
+    "metabolic_score",
+    "glucose_variability",
+    "average_glucose",
+    "hba1c",
+    "time_in_target",
+    "recovery_index",
+    "movement_index",
+    "vo2_max",
+    "sleep_rhr",
+    "avg_sleep_hrv",
+    "spo2",
+    "active_minutes",
+    "sleep_score",
+    "total_sleep",
+    "sleep_efficiency",
+    "time_in_bed",
+    "rem_sleep",
+    "deep_sleep",
+    "light_sleep",
+    "temperature_deviation",
+    "hr_drop",
+    "restorative_sleep",
+    "movements",
+    "morning_alertness",
+    "full_sleep_cycles",
+    "tosses_and_turns",
+    "average_body_temperature"
+  ],
+  "namedExpectedInterfaces": 74,
+  "polling": [
+    "daily bounded calendar snapshots with overlap/revisions and persisted cursor"
+  ],
+  "nativeFiles": {
+    "format": "gzip NDJSON",
+    "streamParser": "readUltrahumanPpg",
+    "limits": [
+      "total bytes",
+      "line bytes",
+      "samples per line",
+      "UTF8",
+      "finite numeric values",
+      "consumer demand",
+      "AbortSignal"
+    ],
+    "download": "host authorize/origin/expiry/byte policy;never forward account headers"
+  },
+  "gaps": [
+    "No identity endpoint for personal API;OAuth user_info response undocumented;required trusted host identity verifier for engine linkage",
+    "OAuth resource responses have no public schemas;explicit unknown native fields",
+    "Expiry prose week/day conflict;actual expires_in used",
+    "Public confidential OAuth contract omits PKCE;not treated as validated public-client OAuth",
+    "PPG shared email versus own-only prose conflict;live eligibility unvalidated",
+    "PPG has_more without cursor;not claimed complete archive",
+    "No webhook contract or automatic PPG/medical/home polling",
+    "No real ring,account,sharing grant,PPG file,Home or report validated"
+  ],
+  "validation": {
+    "focusedTests": 16,
+    "liveAccount": false,
+    "physicalHardware": false,
+    "mainRuntimeDependencies": 0,
+    "strictBuild": "passed",
+    "packageDryRun": "525 files, credential/exclusion scan passed"
+  }
+}

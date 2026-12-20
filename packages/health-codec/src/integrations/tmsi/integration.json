@@ -1,0 +1,180 @@
+{
+  "schemaVersion": 1,
+  "id": "tmsi",
+  "name": "TMSi SAGA / APEX",
+  "kind": "integration",
+  "guide": "../../../TMSI.md",
+  "routes": [
+    {
+      "kind": "codec",
+      "status": "Independent Python5.3 exact-UID/source/XML profile,explicit typed electrical mappings and full raw rows/clocks/synchronization;synthetic/browser source verification;physical/current publisher acceptance pending",
+      "sources": [
+        "types.ts",
+        "metadata.ts",
+        "device.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/tmsi"
+      ]
+    },
+    {
+      "kind": "native",
+      "status": "Pinned existing isolated read-only liblsl registration;actual native chunk-end source,inlet and acquisition worker HTTP verified;host runtime and physical platform acceptance remain explicit",
+      "sources": [
+        "../../../../health-codec-node/src/integrations/tmsi/device.mjs",
+        "../../../../health-codec-node/src/integrations/lsl/native.mjs"
+      ],
+      "entrypoints": [
+        "health-codec-node/tmsi"
+      ]
+    },
+    {
+      "kind": "codec",
+      "status": "Independent public Python5.3.0.0 SampleData source contract,owned converted Float64 full rows/metadata and typed common/native handles. Separate raw SAGA/APEX C acquisition,explicit controls/card workflows and final audit complete the selected3/3 baseline. No vendor runtime imported;physical acceptance priority1,last.",
+      "sources": [
+        "sdk/types.ts",
+        "sdk/snapshot.ts",
+        "sdk/device.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/tmsi/sdk"
+      ]
+    },
+    {
+      "kind": "codec",
+      "status": "Independent SAGA raw C descriptor/frame source contract,word-exact row deinterleaving and selected typed ExG/native handles. Original scalar/fixed-byte metadata,status/counter/AUX rows,unit/device-clock limits and source/shape/budget/ownership checks;no Python SampleData conversion or native runtime required. Pure complete native configuration builder preserves observed fields and requires explicit unreadable persistence/reset/PIN/web choices;17concrete DTOs include nested native recording/civil-clock structures.",
+      "sources": [
+        "saga/types.ts",
+        "saga/abi-types.ts",
+        "saga/abi-schema.ts",
+        "saga/snapshot.ts",
+        "saga/device.ts",
+        "saga/configuration.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/tmsi/saga"
+      ]
+    },
+    {
+      "kind": "native",
+      "status": "SAGA raw acquisition and explicit idle openTmsiSaga management/card access implemented. Complete native settings/clock/schedules,metadata and raw tag3 downloads with trusted host-declared saved layout.11base/17management exports,17structures,exact declaration handshakes,default128/max2000directory rows,one canonical wire and bounded cleanup. Selected3/3 baseline audited;actual binary/hardware acceptance priority1,last.",
+      "sources": [
+        "../../../../health-codec-node/src/integrations/tmsi/saga/client.mjs",
+        "../../../../health-codec-node/src/integrations/tmsi/saga/abi.json",
+        "../../../../health-codec-node/src/integrations/tmsi/saga/saga_abi.py",
+        "../../../../health-codec-node/src/integrations/tmsi/saga/saga_runtime.py",
+        "../../../../health-codec-node/src/integrations/tmsi/saga/bridge.py",
+        "../../../../health-codec-node/src/integrations/tmsi/saga/management.py",
+        "../../../../health-codec-node/src/integrations/tmsi/saga/management.mjs",
+        "../../../../health-codec-node/src/integrations/tmsi/saga/management.d.ts"
+      ],
+      "entrypoints": [
+        "health-codec-node/tmsi/saga"
+      ]
+    },
+    {
+      "kind": "codec",
+      "status": "Independent APEX pack1 raw C descriptor/frame contract:all emitted signal rows,word-exact deinterleaving and tagged signed complex impedance retain original IDs/bytes/coefficients/units. Strict source/sequence/shape/storage/ownership checks and concrete generic/native handles;no runtime import. Full native stored-file metadata validator preserves historical layout/counts/coefficients/clocks/annotations and signed complex reports;27concrete packed DTOs.",
+      "sources": [
+        "apex/types.ts",
+        "apex/abi-types.ts",
+        "apex/abi-schema.ts",
+        "apex/snapshot.ts",
+        "apex/device.ts",
+        "apex/recording.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/tmsi/apex"
+      ]
+    },
+    {
+      "kind": "native",
+      "status": "APEX raw acquisition,explicit idle openTmsiApex controls/card access and separate pairTmsiApex implemented. Full native settings/clock/schedules/resets/global events and metadata-driven stored tag3 downloads.20base/21pair/38management exports,27structures,exact declaration handshakes,default128/max2000directory rows and bounded canonical-wire ownership. Selected3/3 baseline audited;actual binary/hardware acceptance priority1,last.",
+      "sources": [
+        "../../../../health-codec-node/src/integrations/tmsi/apex/client.mjs",
+        "../../../../health-codec-node/src/integrations/tmsi/apex/abi.json",
+        "../../../../health-codec-node/src/integrations/tmsi/apex/apex_abi.py",
+        "../../../../health-codec-node/src/integrations/tmsi/apex/apex_runtime.py",
+        "../../../../health-codec-node/src/integrations/tmsi/apex/bridge.py",
+        "../../../../health-codec-node/src/integrations/tmsi/apex/apex_management.py",
+        "../../../../health-codec-node/src/integrations/tmsi/apex/management.mjs",
+        "../../../../health-codec-node/src/integrations/tmsi/apex/management.d.ts",
+        "../../../../health-codec-node/src/integrations/tmsi/apex/tools.mjs"
+      ],
+      "entrypoints": [
+        "health-codec-node/tmsi/apex"
+      ]
+    }
+  ],
+  "shared": [
+    {
+      "path": "../../bridges/lsl-profile.ts",
+      "description": "Canonical XML/envelope/readiness snapshot and float32 batch/claim checks across DSI,TMSi,BrainAccess"
+    },
+    {
+      "path": "../../files/xml.ts",
+      "description": "Bounded no-entity/no-network XML events"
+    },
+    {
+      "path": "../../api/pull.ts",
+      "description": "Existing common exclusive demand-driven pull/cancel/cleanup lifecycle"
+    },
+    {
+      "path": "native-structure.ts",
+      "description": "Reviewed model-local field tables share strict native scalar/fixed-byte snapshots and decoding;SAGA pack2/APEX pack1 remain distinct."
+    },
+    {
+      "path": "../../../../health-codec-node/src/transports/process/python/declaration_abi.py",
+      "description": "Shared explicit trusted-file hash/loader/effective ABI binder without vendor imports."
+    },
+    {
+      "path": "../../../../health-codec-node/src/transports/process/python/native_bridge.py",
+      "description": "Shared single-owner canonical-wire dispatcher with bounded reader mailbox and idle lease."
+    },
+    {
+      "path": "../../../../health-codec-node/src/integrations/tmsi/native-requests.mjs",
+      "description": "Bounded native request/process coordinator,model-specific ownership leases and raw cursor."
+    },
+    {
+      "path": "../../../../health-codec-node/src/integrations/tmsi/native-layout.mjs",
+      "description": "Lazy model-local declaration checks and bounded original packed card-row decoding;one public typed directory and canonical wire."
+    }
+  ],
+  "commonHandles": [
+    {
+      "name": "tmsiLslDevice",
+      "source": "device.ts",
+      "import": "health-codec/local/tmsi"
+    },
+    {
+      "name": "tmsiDevice",
+      "source": "../../../../health-codec-node/src/integrations/tmsi/device.mjs",
+      "import": "health-codec-node/tmsi"
+    },
+    {
+      "name": "tmsiSdkSourceDevice",
+      "source": "sdk/device.ts",
+      "import": "health-codec/local/tmsi/sdk"
+    },
+    {
+      "name": "tmsiSagaSourceDevice",
+      "source": "saga/device.ts",
+      "import": "health-codec/local/tmsi/saga"
+    },
+    {
+      "name": "tmsiSagaDevice",
+      "source": "../../../../health-codec-node/src/integrations/tmsi/saga/client.mjs",
+      "import": "health-codec-node/tmsi/saga"
+    },
+    {
+      "name": "tmsiApexSourceDevice",
+      "source": "apex/device.ts",
+      "import": "health-codec/local/tmsi/apex"
+    },
+    {
+      "name": "tmsiApexDevice",
+      "source": "../../../../health-codec-node/src/integrations/tmsi/apex/client.mjs",
+      "import": "health-codec-node/tmsi/apex"
+    }
+  ]
+}

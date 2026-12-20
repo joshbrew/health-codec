@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "id": "huawei",
+  "name": "Huawei Health Service Kit",
+  "kind": "integration",
+  "guide": "../../../HUAWEI.md",
+  "routes": [
+    {
+      "kind": "cloud",
+      "status": "public-spec read/OAuth/poll/subscription implementation;approval/account acceptance pending",
+      "sources": [
+        "cloud/client.ts",
+        "cloud/models.ts",
+        "cloud/requests.ts",
+        "cloud/data-types.ts",
+        "cloud/auth.ts",
+        "cloud/provider.ts",
+        "cloud/notifications.ts",
+        "cloud/subscriptions.ts",
+        "device.ts"
+      ],
+      "entrypoints": [
+        "health-codec/cloud/huawei",
+        "health-codec/api/sources"
+      ]
+    }
+  ],
+  "shared": [],
+  "commonHandles": [
+    {
+      "name": "huaweiDevice",
+      "source": "device.ts",
+      "import": "health-codec/api/sources"
+    }
+  ]
+}

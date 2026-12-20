@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "id": "peanut",
+  "name": "peanut",
+  "kind": "integration",
+  "guide": "../../../DEVICE-PROFILES.md",
+  "routes": [
+    {
+      "kind": "serial",
+      "status": "implemented",
+      "sources": [
+        "profile.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/devices/worker"
+      ]
+    },
+    {
+      "kind": "codec",
+      "status": "implemented",
+      "sources": [
+        "decoder.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/devices"
+      ]
+    }
+  ],
+  "shared": [],
+  "profile": {
+    "id": "peanut",
+    "bluetooth": null,
+    "serial": {
+      "baudRate": 38400,
+      "framing": "peanut-code3"
+    },
+    "reads": null,
+    "startStopCommands": true
+  },
+  "commonHandles": [
+    {
+      "name": "profileSerialDevice",
+      "source": "../../api/local-profile-serial.ts",
+      "import": "health-codec/api/local/profile-serial"
+    }
+  ]
+}

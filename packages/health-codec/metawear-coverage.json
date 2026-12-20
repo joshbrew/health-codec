@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-10-27",
+  "integration": "metawear",
+  "publicImports": [
+    "health-codec/local/metawear"
+  ],
+  "profile": "metawear-1",
+  "sources": [
+    {
+      "repo": "mbientlab/MetaWear-API",
+      "commit": "34e397f49a2048845538174dfa50d8ca9acbc75b",
+      "path": "docs/api-specification.md",
+      "blob": "1984e4169c11be741387f140d4231cd509a1abd9"
+    },
+    {
+      "repo": "mbientlab/MetaWear-SDK-Cpp",
+      "commit": "d766918ee30be5e31864cd9ba605e3b5a712d783",
+      "path": "src/metawear/sensor/cpp/accelerometer_bosch.cpp",
+      "blob": "75e587549908fccdd8d287096a4e5dfbccf666ac"
+    },
+    {
+      "repo": "mbientlab/MetaWear-SDK-Cpp",
+      "commit": "d766918ee30be5e31864cd9ba605e3b5a712d783",
+      "path": "src/metawear/sensor/cpp/gyro_bosch.cpp",
+      "blob": "3404ab342e9759a70163ce1080d769832453ff58"
+    },
+    {
+      "repo": "mbientlab/MetaWear-SDK-Cpp",
+      "commit": "d766918ee30be5e31864cd9ba605e3b5a712d783",
+      "path": "src/metawear/sensor/cpp/magnetometer_bmm150.cpp",
+      "blob": "eb1600837f72cd69a5113ddf30bd96bd42876946"
+    },
+    {
+      "repo": "mbientlab/MetaWear-SDK-Cpp",
+      "commit": "d766918ee30be5e31864cd9ba605e3b5a712d783",
+      "path": "src/metawear/sensor/cpp/sensor_fusion.cpp",
+      "blob": "62080bb45aa887eb18aaa773d2dfccdd3233199f"
+    }
+  ],
+  "documentation": [
+    "https://docs.mbientlab.com/api-specification/",
+    "https://docs.mbientlab.com/",
+    "https://docs.mbientlab.com/usb-transport/"
+  ],
+  "implemented": [
+    "Independent exact20-byte packet codec,BMI160/BMI270/BMM150 raw/packed vectors and seven firmware-fusion outputs",
+    "21 module discovery probes,explicit raw IMU or four fusion plans,configuration readback before interpreted acquisition",
+    "Temperature channels,battery,switch,barometer/altitude/light decoding,native logger fragments/UInt32 clocks/calibration and opaque registers",
+    "Generic selected getters with typed native API/source ownership,constant-time bounded ring,deadline/abort/close fencing",
+    "Shared command GATT transport extracted from Go Direct;existing Capacitor adapter,pure browser workers and existing acquisition-worker HTTP"
+  ],
+  "contractDecisions": [
+    "No model-name-based scale inference or assumed acquisition timestamps;source IDs are host pins,not authenticated identity",
+    "Raw acceleration g/gyro deg/s/magnetic uT and native fusion mg/m/s2/WXYZ/Euler fields stay distinct",
+    "Only idle native register writes;no ACK is invented,managed stop unacknowledged,native resource stop unknown",
+    "Exact logger fragments/reset IDs/ticks,without guessed descriptor binding,epoch or NAND durability",
+    "No vendor SDK/runtime download;Node BLE host link explicit;MMS USB not implemented"
+  ],
+  "validation": {
+    "coreTests": 31,
+    "nodeWorkerHttpTests": 1,
+    "focusedTests": 32,
+    "goDirectSharedGattRegressions": 30,
+    "totalFocusedTests": 62,
+    "independentPythonVectors": 30,
+    "strictCorePublicTypes": true,
+    "browserProof": {
+      "actualModuleWorker": true,
+      "independentVectors": 30,
+      "typedFusionTemperature": true,
+      "exactFloatBits": true,
+      "optionalBackends": 0,
+      "physicalHardware": false,
+      "browserVersion": "156.0.4314.42"
+    },
+    "physicalHardware": false,
+    "fullSuiteRerun": false,
+    "archiveBoundary": "packages/health-codec/package-boundary-evidence.json",
+    "isolatedImports": 179,
+    "selectedInstalledPackages": 3,
+    "httpHosts": 40,
+    "metawearWorkerHttp": true,
+    "optionalBackendsInstalledInConsumer": 0,
+    "explicitMissingBackendChecks": 15,
+    "implicitDownloads": 0,
+    "allSixArchivesClean": true,
+    "credentialScan": "passed",
+    "iconHashesChecked": 100
+  },
+  "runtimeDependencies": [],
+  "implicitDownloads": 0,
+  "sourceRedistribution": {
+    "originalImplementation": true,
+    "vendorCode": false,
+    "vendorSdk": false,
+    "vendorRecordings": false
+  },
+  "notImplemented": [
+    "Physical MMS/MMRL/current firmware,radio throughput,mobile permissions/platform acceptance",
+    "Managed logger creation/download/page ACK/signal reconstruction/epoch/NAND durability",
+    "Typed on-board processors,GPIO/features/events/timers/macros and serial passthrough",
+    "Automatic barometer/light acquisition,MMS USB transport and historical sensor variants"
+  ]
+}

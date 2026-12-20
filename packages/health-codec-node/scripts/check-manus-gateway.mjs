@@ -1,0 +1,5 @@
+import assert from'node:assert/strict';import{spawnSync}from'node:child_process';import{writeFile}from'node:fs/promises';
+if(!process.env.HEALTH_CODEC_MANUS_GATEWAY_EXECUTABLE)throw Error('Select the explicitly compiled MANUS fake-SDK gateway test executable;no SDK/runtime download occurs.');
+const r=spawnSync(process.execPath,['--test','--test-reporter=tap','packages/health-codec-node/tests/manus-gateway.test.mjs'],{cwd:new URL('../../../',import.meta.url),encoding:'utf8',windowsHide:true,timeout:45000});assert.equal(r.status,0,r.stdout+r.stderr);assert.match(r.stdout,/# skipped 0/);
+const result={focusedTests:Number(r.stdout.match(/# tests (\d+)/)[1]),passed:true,actualCppGateway:true,simulatedSdkOnly:true,parserAndEof:true,readControlMultiplex:true,nativeIntents:true,vendorBinaryLinked:false,sdkRuntimeExecuted:false,physicalOutput:false};
+if(process.env.HEALTH_CODEC_MANUS_GATEWAY_EVIDENCE)await writeFile(process.env.HEALTH_CODEC_MANUS_GATEWAY_EVIDENCE,JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify(result));

@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "id": "ge-datex",
+  "name": "GE / Datex native observations and reviewed serial sessions",
+  "kind": "integration",
+  "guide": "../../../DATEX-AUDIT.md",
+  "access": {
+    "kind": "device",
+    "description": "Typed selected native observations via passive feed or explicit reviewed active request/stop plans; host supplies an authorized exclusive serial endpoint and model/software contract."
+  },
+  "routes": [
+    {
+      "kind": "codec",
+      "status": "Selected legacy DRI software baseline3/3: independent record/framing,four physiology classes,26named waves and native request wire;exact raw/status/clocks retained. Full model disposition and remaining opaque/newer/network surfaces are documented;no all-model/physical claim.",
+      "sources": [
+        "types.ts",
+        "validation.ts",
+        "codec.ts",
+        "framing.ts",
+        "NOTICE.md",
+        "../../clinical/datex.ts",
+        "physiology-types.ts",
+        "physiology-fields.ts",
+        "physiology.ts",
+        "control-types.ts",
+        "commands.ts"
+      ],
+      "entrypoints": [
+        "health-codec/clinical/datex"
+      ]
+    },
+    {
+      "kind": "serial",
+      "status": "Passive or explicit reviewed active native/common observations over one canonical demand cursor;ordered startup/stop,rate/ID contracts,bounded raw I/O,immutable receipts,late-open readiness fence and failed-startup server retirement. Host owns authorized endpoint and cross-worker resource keys;physical acceptance remains.",
+      "sources": [
+        "session.ts",
+        "device.ts",
+        "active-types.ts",
+        "active.ts"
+      ],
+      "entrypoints": [
+        "health-codec/clinical/datex"
+      ]
+    }
+  ],
+  "shared": [
+    {
+      "path": "../../local/byte-session.ts",
+      "purpose": "Canonical byte-port ownership, read/write deadlines, raw-I/O tracking, abort and cleanup; emitted once across integrations"
+    },
+    {
+      "path": "../../api/pull.ts",
+      "purpose": "One familiar common-reader/getter/stream lifecycle with native source/close receipts"
+    }
+  ],
+  "commonHandles": [
+    {
+      "name": "datexDevice",
+      "source": "device.ts",
+      "import": "health-codec/clinical/datex"
+    }
+  ]
+}

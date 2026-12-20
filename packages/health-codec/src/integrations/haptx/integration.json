@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "id": "haptx",
+  "name": "HaptX research ROS2 codec,common device and optional remote host",
+  "kind": "integration",
+  "guide": "../../../HAPTX.md",
+  "routes": [
+    {
+      "kind": "codec",
+      "status": "Public research ROS2 contracts implemented:6 messages,1 service,6 standard dependencies,14 checked record shapes. Pure owned DTO validation;no acquisition/output or model compatibility claim.",
+      "sources": [
+        "ros/types.ts",
+        "ros/schema.ts",
+        "ros/reader.ts",
+        "source.json",
+        "NOTICE"
+      ],
+      "entrypoints": [
+        "health-codec/local/haptx"
+      ]
+    },
+    {
+      "kind": "native",
+      "status": "Selected public research ROS baseline4/4 complete:common handle,optional rclnodejs process,typed host-pinned remote registry,domain ownership,bounded callback/IPC queues and confirmed cleanup. Actual ROS/driver/glove acceptance remains deferred;vendor SDK branch stays gated.",
+      "sources": [
+        "ros/device-types.ts",
+        "ros/device.ts",
+        "source.json",
+        "../../../HAPTX.md",
+        "../../../../health-codec-node/src/haptx.mjs",
+        "../../../../health-codec-node/src/haptx.d.ts",
+        "../../../../health-codec-node/src/integrations/haptx/process.mjs",
+        "../../../../health-codec-node/src/integrations/haptx/shared.mjs",
+        "../../../../health-codec-node/src/integrations/haptx/README.md",
+        "../../../../health-codec-node/src/integrations/haptx/host.mjs",
+        "../../../../health-codec-node/src/integrations/haptx/types.d.ts",
+        "../../../../health-codec-node/src/integrations/haptx/server.mjs",
+        "../../../../health-codec-node/src/integrations/haptx/server.d.ts",
+        "../../../../health-codec-node/examples/haptx-ros-server.mjs"
+      ],
+      "entrypoints": [
+        "health-codec/local/haptx",
+        "health-codec-node/haptx",
+        "health-codec-node/haptx/server"
+      ]
+    },
+    {
+      "kind": "native",
+      "status": "Vendor C++ SDK/runtime documentation-gated;no SDK ABI,binding or pneumatic output implemented.",
+      "sources": [
+        "source.json",
+        "../../../HAPTX.md"
+      ],
+      "entrypoints": []
+    }
+  ],
+  "shared": [
+    {
+      "path": "../../files/binary.ts",
+      "description": "UTF-8 length validation only."
+    },
+    {
+      "path": "../../local/haptics-request.ts",
+      "description": "Own-data decode options;no actuator owner imported."
+    },
+    {
+      "path": "../../api/callback.ts",
+      "description": "Canonical bounded callback-to-common-stream lifecycle."
+    },
+    {
+      "path": "../../local/native-record.ts",
+      "description": "Canonical internal bounded owned-record snapshot,shared with other codecs without importing them."
+    }
+  ],
+  "access": {
+    "kind": "device",
+    "description": "Selected passive public research ROS baseline4/4:canonical haptxRosDevice,injected/optional process host and separately selected typed remote registry. Core forces no backend. Proprietary SDK/model/pneumatic route remains gated;actual runtime/hardware acceptance deferred."
+  },
+  "commonHandles": [
+    {
+      "name": "haptxRosDevice",
+      "import": "health-codec/local/haptx",
+      "source": "ros/device.ts"
+    }
+  ]
+}

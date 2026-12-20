@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "dexcom",
+  "name": "dexcom",
+  "kind": "integration",
+  "guide": "../../../DEXCOM.md",
+  "routes": [
+    {
+      "kind": "cloud",
+      "status": "implemented",
+      "sources": [
+        "cloud/dexcom-node.d.ts",
+        "cloud/dexcom-node.mjs",
+        "cloud/dexcom.ts",
+        "cloud/expected-dexcom.ts",
+        "device.ts"
+      ],
+      "entrypoints": [
+        "health-codec/cloud/dexcom"
+      ]
+    }
+  ],
+  "shared": [],
+  "commonHandles": [
+    {
+      "name": "dexcomDevice",
+      "source": "device.ts",
+      "import": "health-codec/api/sources"
+    }
+  ]
+}

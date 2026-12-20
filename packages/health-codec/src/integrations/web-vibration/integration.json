@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "id": "web-vibration",
+  "name": "Browser Web Vibration",
+  "kind": "integration",
+  "guide": "../../../WEB-VIBRATION.md",
+  "routes": [
+    {
+      "kind": "native",
+      "status": "Implemented selected Window navigator.vibrate patterns,typed native booleans/raw navigator,canonical profile/play/stop and bounded owned cancellation. W3C10-entry and Chromium99-entry reference limits kept distinct;no amplitude/completion/hardware-detection claim. Physical acceptance priority1,last.",
+      "sources": [
+        "types.ts",
+        "client.ts",
+        "device.ts",
+        "source.json",
+        "NOTICE"
+      ],
+      "entrypoints": ["health-codec/local/web-vibration"]
+    }
+  ],
+  "shared": [
+    {
+      "path": "../../api/index.ts",
+      "description": "Canonical common setup/profile/commands/disconnect and host authorization."
+    },
+    {
+      "path": "../../local/haptics-owner.ts",
+      "description": "One private bounded actuator lease/operation/reset owner;no global lookup or other haptic driver forced."
+    },
+    {
+      "path": "../../local/haptics-request.ts",
+      "description": "Shared own-data field validation;Gamepad effect types are erased from this selected runtime."
+    }
+  ],
+  "commonHandles": [
+    {
+      "name": "webVibrationDevice",
+      "source": "device.ts",
+      "import": "health-codec/local/web-vibration"
+    }
+  ]
+}

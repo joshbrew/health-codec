@@ -1,0 +1,27 @@
+{
+  "schemaVersion":1,"reviewedAt":"2026-11-02","integration":"esphome","contractVersion":"2026.10.1",
+  "scope":"Native API step3a:independent browser/worker/Node protobuf and frame codec only. Native encrypted transport/session/common device startup remains unfinished;no TCP or crypto implementation is claimed.",
+  "sources":[
+    {"role":"Pinned native message/ID/field/enum/type/direction/feature facts","url":"https://github.com/esphome/esphome/blob/2026.10.1/esphome/components/api/api.proto","ref":"2026.10.1","sha256":"9446ada70c0d88fc43355931666d9eeb19d447759158c22e85f6f5ba28b416d5","license":"MIT"},
+    {"role":"Native framing overview;source takes precedence for sizes and padding","url":"https://developers.esphome.io/architecture/api/protocol_details/"},
+    {"role":"Pinned plaintext marker,varint headers and firmware receive limits","url":"https://github.com/esphome/esphome/blob/2026.10.1/esphome/components/api/api_frame_helper_plaintext.cpp","ref":"2026.10.1"},
+    {"role":"Pinned Noise uint16 outer envelope and big-endian type/declared length body;not a crypto implementation","url":"https://github.com/esphome/esphome/blob/2026.10.1/esphome/components/api/api_frame_helper_noise.cpp","ref":"2026.10.1"},
+    {"role":"Protobuf varint,scalar,packed,duplicate/merge and group semantics","url":"https://protobuf.dev/programming-guides/encoding/"},
+    {"role":"Upstream split license,proto MIT and runtime GPLv3","url":"https://github.com/esphome/esphome/blob/2026.10.1/LICENSE","ref":"2026.10.1"}
+  ],
+  "coverage":{"messageShapes":184,"wireMessageIds":160,"nestedMessageShapes":24,"enumGroups":50,"fields":882},
+  "contractNotes":[
+    "One pinned native schema object tree;generated expected-output interfaces and field JSDoc share that exact source and fail-closed extractor",
+    "Wire-present values only;proto3 defaults are not materialized. Absent,float NaN/Infinity/-0,zero,false,empty text/bytes,native missing_state and unknown enum integers remain distinct",
+    "uint64 remains bigint;fixed32 is unsigned little-endian;logs/camera/audio/proxy payload bytes remain bytes without implicit UTF8 or JSON conversion",
+    "Top-level raw records retain duplicate/unknown/wrong-wire TLVs and original owned bytes;embedded unknown content remains in original raw bytes",
+    "Repeated packed/unpacked fields concatenate,singular embedded duplicate messages merge,scalar duplicates use last value;unknown groups are bounded and match their closing field number",
+    "No canonical-wire-byte serialization guarantee:encoder emits explicit present defaults and unpacked repeated scalars;independent Google reference emits17 differently packed messages with equivalent native values",
+    "Known schema direction/capability/feature/deprecation are metadata,not permission or an assertion of compiled device support",
+    "Removed password authentication messages remain upstream wire facts for inspection only;no legacy-login workflow,provisioning key or protocol fallback is added",
+    "Plaintext frames use marker0 and variable unsigned payload length/type;Noise outer frames use marker1 and uint16 big-endian length and remain opaque",
+    "Noise-data type/length parsing must be called only after authenticated decryption. It does not implement or validate Noise handshakes,tags,PSKs,identity or confidentiality",
+    "No timers,workers,TCP,crypto,server,SDK or external protobuf runtime is loaded by the pure codec import"
+  ],
+  "remaining":["Step3b independently optional Node native TCP/Noise session with peer identity,explicit key/setup,owned deadlines/cleanup and independent encrypted interoperability checks","Step3c typed native discovery/state/log/proxy access plus canonical selected device/common getters and guided setup;no loss of native feature escape hatches","Step4 final source/model/permission/setup/backend review","Physical configured devices/encryption/firmware/permissions/sustained throughput acceptance priority1,last"]
+}

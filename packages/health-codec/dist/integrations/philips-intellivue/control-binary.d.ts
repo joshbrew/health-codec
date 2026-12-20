@@ -1,0 +1,12 @@
+import { Cursor } from "./binary.js";
+export declare const u16: (n: number) => Uint8Array<ArrayBuffer>;
+export declare const u32: (n: number) => Uint8Array<ArrayBuffer>;
+export declare function join(...parts: readonly Uint8Array[]): Uint8Array<ArrayBuffer>;
+export declare const hex: (s: string) => Uint8Array<ArrayBuffer>;
+export declare const li: (n: number) => Uint8Array<ArrayBuffer>;
+export declare const asnLength: (n: number) => Uint8Array<ArrayBuffer>;
+export declare function readLi(c: Cursor): number;
+export declare function readAsnLength(c: Cursor): number;
+export declare const ava: (id: number, value: Uint8Array) => Uint8Array<ArrayBuffer>;
+export declare const attributeList: (...values: readonly Uint8Array[]) => Uint8Array<ArrayBuffer>;
+export declare function boundedPacket(input: Uint8Array, max?: unknown): Uint8Array<ArrayBuffer>;

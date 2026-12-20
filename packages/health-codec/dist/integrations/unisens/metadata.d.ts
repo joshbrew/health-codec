@@ -1,0 +1,21 @@
+import { type XmlNode } from "../../files/xml.js";
+import { type BinaryFileSource } from "../../files/binary.js";
+import type { UnisensInput, UnisensHeader, UnisensOptions } from "./types.js";
+export declare const unisensNamespace = "http://www.unisens.org/unisens2.0";
+export declare const unisensTypes: {
+    readonly int8: 1;
+    readonly uint8: 1;
+    readonly int16: 2;
+    readonly uint16: 2;
+    readonly int32: 4;
+    readonly uint32: 4;
+    readonly float: 4;
+    readonly double: 8;
+    readonly int64: 8;
+    readonly uint64: 8;
+};
+export declare const unisensAttribute: (n: XmlNode, key: string) => string | undefined;
+export declare const unisensChildren: (n: XmlNode, name?: string) => XmlNode[];
+export declare function unisensFilename(id: string): string;
+export declare const unisensFile: (input: UnisensInput) => BinaryFileSource;
+export declare function readUnisensHeader(input: UnisensInput, options?: UnisensOptions): Promise<UnisensHeader>;

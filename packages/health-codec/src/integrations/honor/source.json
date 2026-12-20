@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-11-02",
+  "integration": "honor",
+  "scope": "Public HONOR cloud read contracts, selected implementation step1/3; app approval and actual account/device acceptance remain separate.",
+  "sources": [
+    { "role": "Sample endpoint, nine selectors, HMAC, seven-day window and 180-day horizon; only HR response is described", "url": "https://developer.honor.com/cn/docs/11005/guides/code-guide/web/request-sampleData" },
+    { "role": "Daily statistics, eight selectors, seven-day horizon; only steps response is described", "url": "https://developer.honor.com/cn/docs/11005/guides/code-guide/web/request-statisticdata" },
+    { "role": "Sleep and menstrual-cycle response, mixed clocks, 30-day horizon, initial authorization today-only", "url": "https://developer.honor.com/cn/docs/11005/guides/code-guide/web/request-health-record" },
+    { "role": "Five workout kinds, native nested shapes/units, seven-day requests, 90-day horizon", "url": "https://developer.honor.com/cn/docs/11005/guides/code-guide/web/request-sports-record" },
+    { "role": "Approval, consent/revocation; Android/Web eligibility table disagrees with REST pages on some health categories", "url": "https://developer.honor.com/cn/docs/11005/guides/scope" },
+    { "role": "Account token introspection exists; deferred to authentication increment, never substitute a Huawei endpoint", "url": "https://developer.honor.com/cn/docs/11001/reference/web-parse-at" },
+    { "role": "App availability depends on country/platform; not a model sensor or API guarantee", "url": "https://www.honor.com/uk/support/content/en-us15824237/" },
+    { "role": "User-controlled health/exercise cloud-sync settings; does not imply third-party entitlement", "url": "https://www.honor.com/uk/support/content/en-us15824238/" }
+  ],
+  "boundaries": [
+    "HONOR is not Huawei: own hosts, scopes, signed JSON POST contracts and credential/subject handling.",
+    "REST pages list categories the scope table marks Android-only, notably sleep/stress/body temperature/VO2/cycles. Approved app/platform entitlement controls actual access; method availability is not an approval claim.",
+    "The scope list omits weight/height despite sampleSets listing them. Follow the approved app contract; do not fabricate an entitlement.",
+    "Sample/statistic payloads other than public HR/steps examples remain unknown extensions. No guessed glucose/BP/weight field names or units.",
+    "No public unrestricted vendor BLE/history/raw PPG/ECG/HRV protocol established. Do not inherit Huawei models or generic phone-store compatibility.",
+    "Host-only client contains the app signing secret in a closure. Browser bundle compatibility proves JS/WebCrypto portability, not permission to ship that secret in a frontend.",
+    "Each call obtains a trusted CloudContext; host owns authentication, token refresh, owner/subject authorization, approved origins, byte/time bounds, quotas and transport cancellation. No new transport or timer.",
+    "Native response envelope and headers remain unchanged after bounded documented-field checks; runtime validation is not an exhaustive vendor schema validator.",
+    "No actual HONOR account/device/firmware/API entitlement has been validated; physical/accounts remain priority1,last."
+  ]
+}

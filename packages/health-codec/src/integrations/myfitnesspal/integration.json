@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "id": "myfitnesspal",
+  "name": "myfitnesspal",
+  "kind": "integration",
+  "guide": "../../../MYFITNESSPAL.md",
+  "routes": [
+    {
+      "kind": "cloud",
+      "status": "implemented",
+      "sources": [
+        "cloud/myfitnesspal-admin.ts",
+        "cloud/myfitnesspal-models.ts",
+        "cloud/myfitnesspal.ts",
+        "device.ts"
+      ],
+      "entrypoints": [
+        "health-codec/cloud/myfitnesspal"
+      ]
+    },
+    {
+      "kind": "file",
+      "status": "implemented",
+      "sources": [
+        "files/myfitnesspal-worker.ts",
+        "files/myfitnesspal.ts"
+      ],
+      "entrypoints": [
+        "health-codec/files/myfitnesspal"
+      ]
+    }
+  ],
+  "shared": [],
+  "commonHandles": [
+    {
+      "name": "myFitnessPalDevice",
+      "source": "device.ts",
+      "import": "health-codec/api/sources"
+    }
+  ]
+}

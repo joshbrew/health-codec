@@ -1,0 +1,7 @@
+Independent functional type/schema/declaration implementation.
+
+Reference: Actronika's public Skinetic Mod Template at128ecff0e2437643dcf7293338ac7d73970f402e,whose README selects Skinetic SDK1.6.1. The example's LICENSE is LGPL3;the native SDK has separate vendor terms. No vendor wrapper implementation,original comments,native SDK,pattern assets,licensed documentation or binary is redistributed. Field names,primitive types and native function signatures inform the independent interoperability declarations.
+
+The supplementary indexed Unitouch setup page identifies SDK1.6.0 and was not directly fetched because its host did not resolve during this audit. Its platform/firmware statements are not treated as validation of the pinned1.6.1 binary. Actual native headers/runtime/ABI,device/firmware and physical output acceptance remain separate.
+
+The local SVG is an original haptic-protocol coverage marker,not a vendor trademark logo.

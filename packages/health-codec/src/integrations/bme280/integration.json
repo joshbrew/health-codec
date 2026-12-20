@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "bme280",
+  "name": "bme280",
+  "kind": "integration",
+  "guide": "../../../DEVICE-PROFILES.md",
+  "routes": [
+    {
+      "kind": "codec",
+      "status": "decoder-only",
+      "sources": [
+        "decoder.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/devices"
+      ]
+    }
+  ],
+  "shared": [],
+  "profile": {
+    "id": "bme280",
+    "bluetooth": null,
+    "serial": null,
+    "reads": null,
+    "startStopCommands": false
+  },
+  "access": {
+    "kind": "decoder",
+    "description": "Register/calibration decoder only; host firmware must supply actual I2C/SPI transport and acquisition."
+  }
+}

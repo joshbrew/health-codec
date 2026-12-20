@@ -1,0 +1,3717 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-10-21",
+  "provider": "TrainingPeaks Partners API",
+  "wikiRevision": "6ec27411468425e15a8f928a1a39aef805dfb5c8",
+  "implementation": "Independent dependency-free API. Public primary documentation reviewed; no vendor code imported, no authenticated live validation.",
+  "access": {
+    "approval": "Approved commercial partner; no personal-use API applications per FAQ",
+    "environments": [
+      "sandbox",
+      "production"
+    ],
+    "production": "Partner validates and promotes credentials; sandbox refreshed each weekend",
+    "quotas": "No preset hard limit stated; local default 30/minute with 500ms spacing is a conservative implementation policy, not a vendor allowance",
+    "premium": "Some endpoints and workout values require Premium. Null and 403 are preserved distinctly; exact product entitlements need live validation."
+  },
+  "counts": {
+    "wikiPages": 83,
+    "tableFields": 237,
+    "exampleKeyOccurrences": 683,
+    "indexOperations": 51,
+    "indexReads": 35,
+    "indexWrites": 16,
+    "jsonReads": 35,
+    "additionalUploadLogReads": 2,
+    "structuredWorkoutFormats": [
+      "fit",
+      "erg",
+      "mrc",
+      "zwo",
+      "json"
+    ],
+    "documentedChannelNames": 43
+  },
+  "readOperations": {
+    "version": {
+      "path": "/v1/info/version",
+      "scope": "",
+      "role": "both",
+      "shape": "object",
+      "params": [],
+      "source": "https://github.com/TrainingPeaks/PartnersAPI/wiki/Info-Version",
+      "validation": "synthetic exact-route/role/query/shape fixture; partner sandbox/live pending"
+    },
+    "athleteProfile": {
+      "path": "/v1/athlete/profile",
+      "scope": "athlete:profile",
+      "role": "athlete",
+      "shape": "object",
+      "params": [],
+      "source": "https://github.com/TrainingPeaks/PartnersAPI/wiki/Athlete-Get-Profile",
+      "validation": "synthetic exact-route/role/query/shape fixture; partner sandbox/live pending"
+    },
+    "athleteZones": {
+      "path": "/v1/athlete/profile/zones",
+      "scope": "athlete:profile",
+      "role": "athlete",
+      "shape": "object",
+      "params": [],
+      "source": "https://github.com/TrainingPeaks/PartnersAPI/wiki/Athlete-Get-Zones",
+      "validation": "synthetic exact-route/role/query/shape fixture; partner sandbox/live pending"
+    },
+    "athleteZonesByType": {
+      "path": "/v1/athlete/profile/zones/{zoneType}",
+      "scope": "athlete:profile",
+      "role": "athlete",
+      "shape": "object",
+      "params": [
+        "zoneType"
+      ],
+      "source": "https://github.com/TrainingPeaks/PartnersAPI/wiki/Athlete-Get-Zones-by-Type",
+      "validation": "synthetic exact-route/role/query/shape fixture; partner sandbox/live pending"
+    },
+    "coachProfile": {
+      "path": "/v1/coach/profile",
+      "scope": "coach:athletes",
+      "role": "coach",
+      "shape": "object",
+      "params": [],
+      "source": "https://github.com/TrainingPeaks/PartnersAPI/wiki/Coach-Get-Profile",
+      "validation": "synthetic exact-route/role/query/shape fixture; partner sandbox/live pending"
+    },
+    "coachAthletes": {
+      "path": "/v1/coach/athletes",
+      "scope": "coach:athletes",
+      "role": "coach",
+      "shape": "array",
+      "params": [],
+      "source": "https://github.com/TrainingPeaks/PartnersAPI/wiki/Coach-Get-Athletes",
+      "validation": "synthetic exact-route/role/query/shape fixture; partner sandbox/live pending"
+    },
+    "coachAthleteZones": {
+      "path": "/v1/coach/athletes/{athleteId}/zones",
+      "scope": "coach:athletes",
+      "role": "coach",
+      "shape": "object",
+      "params": [
+        "athleteId"
+      ],
+      "source": "https://github.com/TrainingPeaks/PartnersAPI/wiki/Coach-Get-Athlete-Zones",
+      "validation": "synthetic exact-route/role/query/shape fixture; partner sandbox/live pending"
+    },
+    "coachAthleteZonesByType": {
+      "path": "/v1/coach/athletes/{athleteId}/zones/{zoneType}",
+      "scope": "coach:athletes",
+      "role": "coach",
+      "shape": "object",
+      "params": [
+        "athleteId",
+        "zoneType"
+      ],
+      "source": "https://github.com/TrainingPeaks/PartnersAPI/wiki/Coach-Get-Athlete-Zones-by-Type",
+      "validation": "synthetic exact-route/role/query/shape fixture; partner sandbox/live pending"
+    },
+    "coachAssistants": {
+      "path": "/v1/coach/assistants",
+      "scope": "coach:athletes",
+      "role": "coach",
+      "shape": "array",
+      "params": [],
+      "source": "https://github.com/TrainingPeaks/PartnersAPI/wiki/Coach-Get-Assistants",
+      "validation": "synthetic exact-route/role/query/shape fixture; partner sandbox/live pending"
+    },
+    "coachAssistant": {
+      "path": "/v1/coach/assistants/{assistantId}",
+      "scope": "coach:athletes",
+      "role": "coach",
+      "shape": "single",
+      "params": [
+        "assistantId"
+      ],
+      "source": "https://github.com/TrainingPeaks/PartnersAPI/wiki/Coach-Get-Assistant",
+      "validation": "synthetic exact-route/role/query/shape fixture; partner sandbox/live pending"
+    },
+    "coachAssistantAthletes": {
+      "path": "/v1/coach/assistants/{assistantId}/athletes",
+      "scope": "coach:athletes",
+      "role": "coach",
+      "shape": "array",
+      "params": [
+        "assistantId"
+      ],
+      "source": "https://github.com/TrainingPeaks/PartnersAPI/wiki/Coach-Get-Assistant-Athletes",
+      "validation": "synthetic exact-route/role/query/shape fixture; partner sandbox/live pending"
+    },
+    "availability": {
+      "path": "/v1/athletes/{athleteId}/availability",
+      "scope": "athlete-availability:read",
+      "role": "both",
+      "shape": "single",
+      "params": [
+        "athleteId",
+        "startDate",
+        "endDate",
+        "pageSize",
+        "page"
+      ],
+      "source": "https://github.com/TrainingPeaks/PartnersAPI/wiki/Athlete-Get-Availability",
+      "validation": "synthetic exact-route/role/query/shape fixture; partner sandbox/live pending"
+    },
+    "nutrition": {
+      "path": "/v1/athletes/{athleteId}/nutrition",
+      "scope": "nutrition:read",
+      "role": "both",
+      "shape": "single",
+      "params": [
+        "athleteId",
+        "startDate",
+        "endDate",
+        "pageSize",
+        "page"
+      ],
+      "source": "https://github.com/TrainingPeaks/PartnersAPI/wiki/Athlete-Get-Nutrition",
+      "validation": "synthetic exact-route/role/query/shape fixture; partner sandbox/live pending"
+    },
+    "workouts": {
+      "path": "/v2/workouts/{startDate}/{endDate}",
+      "scope": "workouts:read",
+      "role": "athlete",
+      "shape": "array",
+      "params": [
+        "startDate",
+        "endDate",
+        "includeDescription"
+      ],
+      "source": "https://github.com/TrainingPeaks/PartnersAPI/wiki/Workouts-Get",
+      "validation": "synthetic exact-route/role/query/shape fixture; partner sandbox/live pending"
+    },
+    "athleteWorkouts": {
+      "path": "/v2/workouts/{athleteId}/{startDate}/{endDate}",
+      "scope": "workouts:read",
+      "role": "coach",
+      "shape": "array",
+      "params": [
+        "athleteId",
+        "startDate",
+        "endDate",
+        "includeDescription"
+      ],
+      "source": "https://github.com/TrainingPeaks/PartnersAPI/wiki/Workouts-Get-Athlete-Workouts",
+      "validation": "synthetic exact-route/role/query/shape fixture; partner sandbox/live pending"
+    },
+    "changedWorkouts": {
+      "path": "/v2/workouts/changed",
+      "scope": "workouts:read",
+      "role": "athlete",
+      "shape": "changes",
+      "params": [
+        "date",
+        "pageSize",
+        "page",
+        "includeDescription",
+        "workoutTypeFilter"
+      ],
+      "source": "https://github.com/TrainingPeaks/PartnersAPI/wiki/Workouts-Get-Changed",
+      "validation": "synthetic exact-route/role/query/shape fixture; partner sandbox/live pending"
+    },
+    "athleteChangedWorkouts": {
+      "path": "/v2/workouts/{athleteId}/changed",
+      "scope": "workouts:read",
+      "role": "coach",
+      "shape": "changes",
+      "params": [
+        "athleteId",
+        "date",
+        "pageSize",
+        "page",
+        "includeDescription",
+        "workoutTypeFilter"
+      ],
+      "source": "https://github.com/TrainingPeaks/PartnersAPI/wiki/Workouts-Get-Changed-For-Athlete",
+      "validation": "synthetic exact-route/role/query/shape fixture; partner sandbox/live pending"
+    },
+    "workout": {
+      "path": "/v2/workouts/id/{workoutId}",
+      "scope": "workouts:read",
+      "role": "athlete",
+      "shape": "single",
+      "params": [
+        "workoutId",
+        "includeDescription"
+      ],
+      "source": "https://github.com/TrainingPeaks/PartnersAPI/wiki/Workouts-Get-By-Id",
+      "validation": "synthetic exact-route/role/query/shape fixture; partner sandbox/live pending"
+    },
+    "athleteWorkout": {
+      "path": "/v2/workouts/{athleteId}/id/{workoutId}",
+      "scope": "workouts:read",
+      "role": "coach",
+      "shape": "single",
+      "params": [
+        "athleteId",
+        "workoutId",
+        "includeDescription"
+      ],
+      "source": "https://github.com/TrainingPeaks/PartnersAPI/wiki/Workouts-Get-Athlete-Workouts-By-Id",
+      "validation": "synthetic exact-route/role/query/shape fixture; partner sandbox/live pending"
+    },
+    "meanMaxes": {
+      "path": "/v2/workouts/id/{workoutId}/meanmaxes",
+      "scope": "workouts:read",
+      "role": "athlete",
+      "shape": "optional",
+      "params": [
+        "workoutId"
+      ],
+      "source": "https://github.com/TrainingPeaks/PartnersAPI/wiki/Workouts-Get-Mean-Max-Data",
+      "validation": "synthetic exact-route/role/query/shape fixture; partner sandbox/live pending"
+    },
+    "athleteMeanMaxes": {
+      "path": "/v2/workouts/{athleteId}/id/{workoutId}/meanmaxes",
+      "scope": "workouts:read",
+      "role": "coach",
+      "shape": "optional",
+      "params": [
+        "athleteId",
+        "workoutId"
+      ],
+      "source": "https://github.com/TrainingPeaks/PartnersAPI/wiki/Workouts-Get-Athlete-Mean-Max-Data",
+      "validation": "synthetic exact-route/role/query/shape fixture; partner sandbox/live pending"
+    },
+    "timeInZones": {
+      "path": "/v2/workouts/id/{workoutId}/timeinzones",
+      "scope": "workouts:read",
+      "role": "athlete",
+      "shape": "optional",
+      "params": [
+        "workoutId"
+      ],
+      "source": "https://github.com/TrainingPeaks/PartnersAPI/wiki/Workouts-Get-Time-in-Zones",
+      "validation": "synthetic exact-route/role/query/shape fixture; partner sandbox/live pending"
+    },
+    "athleteTimeInZones": {
+      "path": "/v2/workouts/{athleteId}/id/{workoutId}/timeinzones",
+      "scope": "workouts:read",
+      "role": "coach",
+      "shape": "optional",
+      "params": [
+        "athleteId",
+        "workoutId"
+      ],
+      "source": "https://github.com/TrainingPeaks/PartnersAPI/wiki/Workouts-Get-Athlete-Time-in-Zones",
+      "validation": "synthetic exact-route/role/query/shape fixture; partner sandbox/live pending"
+    },
+    "details": {
+      "path": "/v2/workouts/id/{workoutId}/details",
+      "scope": "workouts:details",
+      "role": "athlete",
+      "shape": "optional",
+      "params": [
+        "workoutId"
+      ],
+      "source": "https://github.com/TrainingPeaks/PartnersAPI/wiki/Workouts-Get-Details",
+      "validation": "synthetic exact-route/role/query/shape fixture; partner sandbox/live pending"
+    },
+    "athleteDetails": {
+      "path": "/v2/workouts/{athleteId}/id/{workoutId}/details",
+      "scope": "workouts:details",
+      "role": "coach",
+      "shape": "optional",
+      "params": [
+        "athleteId",
+        "workoutId"
+      ],
+      "source": "https://github.com/TrainingPeaks/PartnersAPI/wiki/Workouts-Get-Athlete-Details",
+      "validation": "synthetic exact-route/role/query/shape fixture; partner sandbox/live pending"
+    },
+    "strength": {
+      "path": "/v2/athletes/{athleteId}/strength-workouts",
+      "scope": "workouts:read",
+      "role": "both",
+      "shape": "array",
+      "params": [
+        "athleteId",
+        "startDate",
+        "endDate",
+        "pageSize",
+        "page"
+      ],
+      "source": "https://github.com/TrainingPeaks/PartnersAPI/wiki/Strength-Workouts-Get",
+      "validation": "synthetic exact-route/role/query/shape fixture; partner sandbox/live pending"
+    },
+    "planned": {
+      "path": "/v1/workouts/plan",
+      "scope": "workouts:plan",
+      "role": "both",
+      "shape": "single",
+      "params": [
+        "athleteId",
+        "startDate",
+        "endDate",
+        "pageSize",
+        "page"
+      ],
+      "source": "https://github.com/TrainingPeaks/PartnersAPI/wiki/Planned-Workouts-Get",
+      "validation": "synthetic exact-route/role/query/shape fixture; partner sandbox/live pending"
+    },
+    "wod": {
+      "path": "/v2/workouts/wod/{date}",
+      "scope": "workouts:wod",
+      "role": "athlete",
+      "shape": "array",
+      "params": [
+        "date",
+        "numberOfDays",
+        "includeDescription",
+        "workoutTypeFilter"
+      ],
+      "source": "https://github.com/TrainingPeaks/PartnersAPI/wiki/Workout-Of-The-Day-Get",
+      "validation": "synthetic exact-route/role/query/shape fixture; partner sandbox/live pending"
+    },
+    "structure": {
+      "path": "/v2/workouts/wod/file/{workoutId}/",
+      "scope": "workouts:wod",
+      "role": "athlete",
+      "shape": "object",
+      "params": [
+        "workoutId",
+        "format"
+      ],
+      "source": "https://github.com/TrainingPeaks/PartnersAPI/wiki/Workout-Of-The-Day-Structured-Workout-File",
+      "validation": "synthetic exact-route/role/query/shape fixture; partner sandbox/live pending"
+    },
+    "metrics": {
+      "path": "/v2/metrics/{startDate}/{endDate}",
+      "scope": "metrics:read",
+      "role": "athlete",
+      "shape": "array",
+      "params": [
+        "startDate",
+        "endDate"
+      ],
+      "source": "https://github.com/TrainingPeaks/PartnersAPI/wiki/v2-Metrics-Get-By-Date-Range",
+      "validation": "synthetic exact-route/role/query/shape fixture; partner sandbox/live pending"
+    },
+    "athleteMetrics": {
+      "path": "/v2/metrics/{athleteId}/{startDate}/{endDate}",
+      "scope": "metrics:read",
+      "role": "coach",
+      "shape": "array",
+      "params": [
+        "athleteId",
+        "startDate",
+        "endDate"
+      ],
+      "source": "https://github.com/TrainingPeaks/PartnersAPI/wiki/v2-Metrics-Get-Athlete-Metrics",
+      "validation": "synthetic exact-route/role/query/shape fixture; partner sandbox/live pending"
+    },
+    "events": {
+      "path": "/v2/events/{date}",
+      "scope": "events:read",
+      "role": "athlete",
+      "shape": "array",
+      "params": [
+        "date"
+      ],
+      "source": "https://github.com/TrainingPeaks/PartnersAPI/wiki/Event-Get-By-Date",
+      "validation": "synthetic exact-route/role/query/shape fixture; partner sandbox/live pending"
+    },
+    "nextEvent": {
+      "path": "/v2/events/next",
+      "scope": "events:read",
+      "role": "athlete",
+      "shape": "optional",
+      "params": [],
+      "source": "https://github.com/TrainingPeaks/PartnersAPI/wiki/Event-Get-Next",
+      "validation": "synthetic exact-route/role/query/shape fixture; partner sandbox/live pending"
+    },
+    "routes": {
+      "path": "/v2/athletes/{athleteId}/routes",
+      "scope": "routes:read",
+      "role": "both",
+      "shape": "array",
+      "params": [
+        "athleteId"
+      ],
+      "source": "https://github.com/TrainingPeaks/PartnersAPI/wiki/Routes-Get",
+      "validation": "synthetic exact-route/role/query/shape fixture; partner sandbox/live pending"
+    },
+    "subscriptions": {
+      "path": "/v1/webhook/subscriptions",
+      "scope": "webhook:read-subscriptions",
+      "role": "both",
+      "shape": "array",
+      "params": [
+        "AthleteId"
+      ],
+      "source": "https://github.com/TrainingPeaks/PartnersAPI/wiki/Webhook-Get-Subscriptions",
+      "validation": "synthetic exact-route/role/query/shape fixture; partner sandbox/live pending"
+    }
+  },
+  "additionalReads": [
+    {
+      "method": "GET",
+      "path": "/v3/status/{fileTrackingId}",
+      "scope": "file:write",
+      "source": "File-Upload-Asynchronous",
+      "implementation": "explicit upload log client; no uploads; host tracking-ID permission required"
+    },
+    {
+      "method": "GET",
+      "path": "/v4/status/{fileTrackingId}",
+      "scope": "file:write",
+      "source": "V4-File-Upload",
+      "implementation": "explicit upload log client; no uploads; host tracking-ID permission required"
+    }
+  ],
+  "oauth": {
+    "methods": [
+      {
+        "method": "GET",
+        "path": "/OAuth/Authorize"
+      },
+      {
+        "method": "POST",
+        "path": "/oauth/token",
+        "grants": [
+          "authorization_code",
+          "refresh_token"
+        ]
+      },
+      {
+        "method": "POST",
+        "path": "/oauth/deauthorize"
+      }
+    ],
+    "authentication": "Confidential client_id/client_secret in form; per-user short-lived bearer and refresh tokens; state enforced by coordinator",
+    "pkce": "Not documented by public partner reference; no server enforcement claim",
+    "identity": "Separate athlete profile Id or coach profile CoachId plus live selected-athlete roster and host policy; local HMAC seal binds grant/config/environment/subjects",
+    "scopes": "Noninclusive. Athlete profile and coach:athletes cannot be requested together. workouts:plan also permits upstream writes; no health write method exposed."
+  },
+  "subscriptions": {
+    "read": "implemented",
+    "create": "explicit admin",
+    "update": "explicit admin",
+    "remove": "explicit admin",
+    "eventTypes": [
+      "workout-created",
+      "workout-updated",
+      "workout-deleted"
+    ],
+    "security": "Public wiki documents subscription management but no complete signed-delivery/replay contract. No guessed signature verifier or direct callback mutation. Confirm partner delivery/authentication contract before enabling a host ingress."
+  },
+  "conflicts": [
+    {
+      "item": "Changed workouts self",
+      "sources": [
+        "Workouts-Get-Changed",
+        "API-Endpoints",
+        "Workout-ID-Changes"
+      ],
+      "issue": "Individual resource bullet says changes; concrete sandbox/production examples, endpoint index and ID migration say changed",
+      "decision": "Use /v2/workouts/changed only; no fallback"
+    },
+    {
+      "item": "Planned workouts GET",
+      "sources": [
+        "Planned-Workouts-Get",
+        "API-Endpoints",
+        "Frequently-Asked-Questions"
+      ],
+      "issue": "Individual current page and concrete examples say /v1/workouts/plan; index says v2",
+      "decision": "Use explicitly documented v1 GET only; no automatic fallback. Authenticating partner must validate this discrepancy"
+    },
+    {
+      "item": "Routes GET",
+      "sources": [
+        "Routes-Get",
+        "API-Endpoints"
+      ],
+      "issue": "Main route index uses singular athlete; scope section and individual examples use plural athletes",
+      "decision": "Use /v2/athletes/{id}/routes"
+    },
+    {
+      "item": "Coach details production example",
+      "sources": [
+        "Workouts-Get-Athlete-Details"
+      ],
+      "issue": "Production example swaps athlete path segments relative to resource bullet and sandbox example",
+      "decision": "Use /v2/workouts/{athleteId}/id/{id}/details consistent with migration/index"
+    },
+    {
+      "item": "Assistant scopes",
+      "sources": [
+        "Coach-Get-Assistants",
+        "Coach-Get-Assistant",
+        "Coach-Get-Assistant-Athletes",
+        "API-Endpoints",
+        "Frequently-Asked-Questions"
+      ],
+      "issue": "Assistant pages use singular coach:athlete; index and coach OAuth instructions use coach:athletes",
+      "decision": "Use coach:athletes; live partner scope confirmation pending"
+    },
+    {
+      "item": "List response shape",
+      "sources": [
+        "Planned-Workouts-Get",
+        "Athlete-Get-Nutrition",
+        "Athlete-Get-Availability",
+        "Workouts-Get-By-Id"
+      ],
+      "issue": "List descriptions coexist with single-object examples; workout exact read shows one-element array",
+      "decision": "Preserve native object/array; exact workout requires one match; paged single object continues until empty array and rejects repeated pages"
+    },
+    {
+      "item": "Future access",
+      "sources": [
+        "Planned-Workouts-Get",
+        "https://help.trainingpeaks.com/hc/en-us/articles/234441128-TrainingPeaks-API"
+      ],
+      "issue": "General help says planned future 7 days; current detailed page permits 365 days",
+      "decision": "Raw client enforces documented route range, entitlement still upstream; provider polls only today through +6 local dates"
+    }
+  ],
+  "exclusions": [
+    {
+      "surface": "Health, workout, nutrition, metric, event, route writes and file uploads",
+      "reason": "Acquisition API scope; every active index write classified below, subscription administrator explicitly separate"
+    },
+    {
+      "surface": "Legacy v1 metric reads/create and deprecated dated-path changes feeds",
+      "reason": "Explicitly obsolete/replaced; current v2 reads implemented, no downgrade fallback"
+    },
+    {
+      "surface": "GET /v2/metrics/{metricId}",
+      "reason": "Scope index links to missing v2-Metrics-Get wiki page; no exact-ID request/response reference. Current supported v2 date-range reads capture all returned sparse fields"
+    },
+    {
+      "surface": "Commented-out applied plans/new zones/calculators",
+      "reason": "Not published active operations in retrieved reference; existing active zone reads implemented"
+    },
+    {
+      "surface": "Completed original FIT/TCX/PWX export or device/live BLE sensor access",
+      "reason": "No documented download route for original activity files in public partner API. Structured future WOD exports are separate from recorded sensor details"
+    },
+    {
+      "surface": "Verified webhook delivery and arbitrary coach assistant athlete targeting",
+      "reason": "Delivery security not published; primary selected-athlete roster proof does not imply assistant delegation"
+    }
+  ],
+  "nativeData": {
+    "channels": [
+      "Cadence",
+      "Distance",
+      "Elevation",
+      "PositionLat",
+      "PositionLong",
+      "HeartRate",
+      "Power",
+      "Speed",
+      "Temperature",
+      "Grade",
+      "VerticalSpeed",
+      "VerticalOscillation",
+      "StanceTimePercent",
+      "StanceTime",
+      "NormalizedPower",
+      "PowerBalance",
+      "PowerLeft",
+      "PowerRight",
+      "LeftTorqueEffectiveness",
+      "RightTorqueEffectiveness",
+      "LeftPedalSmoothness",
+      "RightPedalSmoothness",
+      "CombinedPedalSmoothness",
+      "Torque",
+      "TotalHemoglobinConc",
+      "TotalHemoglobinConc2nd",
+      "TotalHemoglobinConc3rd",
+      "SaturatedHemoglobinPercent",
+      "SaturatedHemoglobinPercent2nd",
+      "SaturatedHemoglobinPercent3rd",
+      "LeftPlatformCenterOffset",
+      "RightPlatformCenterOffset",
+      "LeftPowerPhaseStart",
+      "LeftPowerPhaseEnd",
+      "LeftPowerPhasePeakStart",
+      "LeftPowerPhasePeakEnd",
+      "RightPowerPhaseStart",
+      "RightPowerPhaseEnd",
+      "RightPowerPhasePeakStart",
+      "RightPowerPhasePeakEnd",
+      "VerticalRatio",
+      "StanceTimeBalance",
+      "StepLength"
+    ],
+    "channelClock": "MillisecondOffset relative to source workout; Event/order/duplicates/nulls preserved. No invented absolute timestamp",
+    "dates": "Workout/metric/calendar local dates lack offsets; metrics v2 DateTime is local and minute-truncated. Athlete TimeZone or explicit host override controls queries. UTC watermark used only where change feed says UTC",
+    "units": "Exact table facts below; no blanket conversion. TotalTime workout summary hours vs strength duration seconds vs channel offsets ms; SPO2 percent; raw HRV algorithm/units not specified by metric table",
+    "unknownFields": "Preserved through raw JSON, including strength prescription strings, workout structures, units, quality, symptom notes, sensor fields and status logs"
+  },
+  "polling": {
+    "defaults": "6-hour minimum, one account request job at a time, 50/page, 10000 total acquisitions/cycle, 30-day full passes",
+    "workouts": "Paged changed feed since 2000 or configured modification floor, fixed cycle-start anchor with 5-minute overlap; exact authenticated re-read for modified/deleted IDs, only exact 404 tombstones",
+    "calendar": "Initial last 7 local dates or configured date; durable initial floor, weekly fixed window parts/manifests and 3-day recent overlap. Events by date; planned and WOD today through +6 dates only",
+    "limits": "Raw pages capped 512KiB in window/snapshot branch, coordinator bounded transport default1MiB configurable4MiB, cursor16KiB/pending<=200; dense/unpageable responses fail visibly. No moving-list immutable snapshot or gap-free/deletion-complete mirror claim"
+  },
+  "indexOperations": [
+    {
+      "method": "GET",
+      "indexPath": "v1/info/version",
+      "page": "Info-Version",
+      "disposition": "implemented read; individual page path takes precedence where explicitly recorded"
+    },
+    {
+      "method": "GET",
+      "indexPath": "v1/athlete/profile",
+      "page": "Athlete-Get-Profile",
+      "disposition": "implemented read; individual page path takes precedence where explicitly recorded"
+    },
+    {
+      "method": "GET",
+      "indexPath": "v1/athlete/profile/zones",
+      "page": "Athlete-Get-Zones",
+      "disposition": "implemented read; individual page path takes precedence where explicitly recorded"
+    },
+    {
+      "method": "GET",
+      "indexPath": "v1/athlete/profile/zones/{zone type}",
+      "page": "Athlete-Get-Zones-by-Type",
+      "disposition": "implemented read; individual page path takes precedence where explicitly recorded"
+    },
+    {
+      "method": "GET",
+      "indexPath": "v1/athletes/{athleteId:int}/availability",
+      "page": "Athlete-Get-Availability",
+      "disposition": "implemented read; individual page path takes precedence where explicitly recorded"
+    },
+    {
+      "method": "GET",
+      "indexPath": "v1/coach/athletes",
+      "page": "Coach-Get-Athletes",
+      "disposition": "implemented read; individual page path takes precedence where explicitly recorded"
+    },
+    {
+      "method": "GET",
+      "indexPath": "v1/coach/athletes/{athleteId:int}/zones",
+      "page": "Coach-Get-Athlete-Zones",
+      "disposition": "implemented read; individual page path takes precedence where explicitly recorded"
+    },
+    {
+      "method": "GET",
+      "indexPath": "v1/coach/athletes/{athleteId:int}/zones/{zone type}",
+      "page": "Coach-Get-Athlete-Zones-by-Type",
+      "disposition": "implemented read; individual page path takes precedence where explicitly recorded"
+    },
+    {
+      "method": "GET",
+      "indexPath": "v1/coach/assistants",
+      "page": "Coach-Get-Assistants",
+      "disposition": "implemented read; individual page path takes precedence where explicitly recorded"
+    },
+    {
+      "method": "GET",
+      "indexPath": "v1/coach/assistants/{assistant id}",
+      "page": "Coach-Get-Assistant",
+      "disposition": "implemented read; individual page path takes precedence where explicitly recorded"
+    },
+    {
+      "method": "GET",
+      "indexPath": "v1/coach/assistants/{assistant id}/athletes",
+      "page": "Coach-Get-Assistant-Athletes",
+      "disposition": "implemented read; individual page path takes precedence where explicitly recorded"
+    },
+    {
+      "method": "GET",
+      "indexPath": "v1/coach/profile",
+      "page": "Coach-Get-Profile",
+      "disposition": "implemented read; individual page path takes precedence where explicitly recorded"
+    },
+    {
+      "method": "POST",
+      "indexPath": "v3/file",
+      "page": "File-Upload",
+      "disposition": "excluded health/upload/calendar mutation"
+    },
+    {
+      "method": "POST",
+      "indexPath": "v4/file",
+      "page": "V4-File-Upload",
+      "disposition": "excluded health/upload/calendar mutation"
+    },
+    {
+      "method": "GET",
+      "indexPath": "v2/metrics/{start date}/{end date}",
+      "page": "v2-Metrics-Get-By-Date-Range",
+      "disposition": "implemented read; individual page path takes precedence where explicitly recorded"
+    },
+    {
+      "method": "GET",
+      "indexPath": "v2/metrics/{athlete id}/{start date}/{end date}",
+      "page": "v2-Metrics-Get-Athlete-Metrics",
+      "disposition": "implemented read; individual page path takes precedence where explicitly recorded"
+    },
+    {
+      "method": "POST",
+      "indexPath": "v2/metrics",
+      "page": "v2-Metrics-Create",
+      "disposition": "excluded health/upload/calendar mutation"
+    },
+    {
+      "method": "GET",
+      "indexPath": "v1/athletes/{athlete id}/nutrition",
+      "page": "Athlete-Get-Nutrition",
+      "disposition": "implemented read; individual page path takes precedence where explicitly recorded"
+    },
+    {
+      "method": "POST",
+      "indexPath": "v1/athletes/{athlete id}/nutrition",
+      "page": "Athlete-Post-Nutrition",
+      "disposition": "excluded health/upload/calendar mutation"
+    },
+    {
+      "method": "PUT",
+      "indexPath": "v1/athletes/{athlete id}/nutrition/{nutrition id}",
+      "page": "Athlete-Put-Nutrition",
+      "disposition": "excluded health/upload/calendar mutation"
+    },
+    {
+      "method": "DELETE",
+      "indexPath": "v1/athletes/{athlete id}/nutrition/{nutrition id}",
+      "page": "Athlete-Delete-Nutrition",
+      "disposition": "excluded health/upload/calendar mutation"
+    },
+    {
+      "method": "GET",
+      "indexPath": "v2/workouts/{start date}/{end date}",
+      "page": "Workouts-Get",
+      "disposition": "implemented read; individual page path takes precedence where explicitly recorded"
+    },
+    {
+      "method": "GET",
+      "indexPath": "v2/workouts/{athlete id}/{start date}/{end date}",
+      "page": "Workouts-Get-Athlete-Workouts",
+      "disposition": "implemented read; individual page path takes precedence where explicitly recorded"
+    },
+    {
+      "method": "GET",
+      "indexPath": "v2/workouts/changed?date={date}",
+      "page": "Workouts-Get-Changed",
+      "disposition": "implemented read; individual page path takes precedence where explicitly recorded"
+    },
+    {
+      "method": "GET",
+      "indexPath": "v2/workouts/{athlete id}/changed?date={date}",
+      "page": "Workouts-Get-Changed-For-Athlete",
+      "disposition": "implemented read; individual page path takes precedence where explicitly recorded"
+    },
+    {
+      "method": "GET",
+      "indexPath": "v2/workouts/wod/{date}",
+      "page": "Workout-Of-The-Day-Get",
+      "disposition": "implemented read; individual page path takes precedence where explicitly recorded"
+    },
+    {
+      "method": "GET",
+      "indexPath": "v2/workouts/wod/file/{workout id}/?format={file format}",
+      "page": "Workout-Of-The-Day-Structured-Workout-File",
+      "disposition": "implemented read; individual page path takes precedence where explicitly recorded"
+    },
+    {
+      "method": "GET",
+      "indexPath": "v2/workouts/plan",
+      "page": "Planned-Workouts-Get",
+      "disposition": "implemented read; individual page path takes precedence where explicitly recorded"
+    },
+    {
+      "method": "POST",
+      "indexPath": "v2/workouts/plan",
+      "page": "Workouts-Create",
+      "disposition": "excluded health/upload/calendar mutation"
+    },
+    {
+      "method": "PUT",
+      "indexPath": "v2/workouts/plan/{id}",
+      "page": "Workouts-Update",
+      "disposition": "excluded health/upload/calendar mutation"
+    },
+    {
+      "method": "GET",
+      "indexPath": "v2/workouts/id/{id}",
+      "page": "Workouts-Get-By-Id",
+      "disposition": "implemented read; individual page path takes precedence where explicitly recorded"
+    },
+    {
+      "method": "DELETE",
+      "indexPath": "v2/workouts/id/{id}",
+      "page": "Workouts-Delete",
+      "disposition": "excluded health/upload/calendar mutation"
+    },
+    {
+      "method": "GET",
+      "indexPath": "v2/workouts/{athlete id}/id/{id}",
+      "page": "Workouts-Get-Athlete-Workouts-By-Id",
+      "disposition": "implemented read; individual page path takes precedence where explicitly recorded"
+    },
+    {
+      "method": "DELETE",
+      "indexPath": "v2/workouts/{athlete id}/id/{id}",
+      "page": "Workouts-Delete-Athlete-Workouts-By-Id",
+      "disposition": "excluded health/upload/calendar mutation"
+    },
+    {
+      "method": "GET",
+      "indexPath": "v2/workouts/id/{id}/meanmaxes",
+      "page": "Workouts-Get-Mean-Max-Data",
+      "disposition": "implemented read; individual page path takes precedence where explicitly recorded"
+    },
+    {
+      "method": "GET",
+      "indexPath": "v2/workouts/{athlete id}/id/{id}/meanmaxes",
+      "page": "Workouts-Get-Athlete-Mean-Max-Data",
+      "disposition": "implemented read; individual page path takes precedence where explicitly recorded"
+    },
+    {
+      "method": "GET",
+      "indexPath": "v2/workouts/id/{id}/timeinzones",
+      "page": "Workouts-Get-Time-in-Zones",
+      "disposition": "implemented read; individual page path takes precedence where explicitly recorded"
+    },
+    {
+      "method": "GET",
+      "indexPath": "v2/workouts/{athlete id}/id/{id}/timeinzones",
+      "page": "Workouts-Get-Athlete-Time-in-Zones",
+      "disposition": "implemented read; individual page path takes precedence where explicitly recorded"
+    },
+    {
+      "method": "GET",
+      "indexPath": "v2/workouts/id/{id}/details",
+      "page": "Workouts-Get-Details",
+      "disposition": "implemented read; individual page path takes precedence where explicitly recorded"
+    },
+    {
+      "method": "GET",
+      "indexPath": "v2/workouts/{athlete id}/id/{id}/details",
+      "page": "Workouts-Get-Athlete-Details",
+      "disposition": "implemented read; individual page path takes precedence where explicitly recorded"
+    },
+    {
+      "method": "POST",
+      "indexPath": "v2/workouts/{athleteId}/id/{workoutId}/comment",
+      "page": "Post-Workout-Comment-Create",
+      "disposition": "excluded health/upload/calendar mutation"
+    },
+    {
+      "method": "GET",
+      "indexPath": "v2/athletes/{athleteId}/strength-workouts",
+      "page": "Strength-Workouts-Get",
+      "disposition": "implemented read; individual page path takes precedence where explicitly recorded"
+    },
+    {
+      "method": "POST",
+      "indexPath": "v1/webhook/subscriptions",
+      "page": "Webhook-Create-Subscription",
+      "disposition": "explicit subscription administrator"
+    },
+    {
+      "method": "GET",
+      "indexPath": "v1/webhook/subscriptions",
+      "page": "Webhook-Get-Subscriptions",
+      "disposition": "implemented read; individual page path takes precedence where explicitly recorded"
+    },
+    {
+      "method": "PUT",
+      "indexPath": "v1/webhook/subscriptions/{subscription-id}",
+      "page": "Webhook-Update-Subscription",
+      "disposition": "explicit subscription administrator"
+    },
+    {
+      "method": "DELETE",
+      "indexPath": "v1/webhook/subscriptions/{subscription-id}",
+      "page": "Webhook-Delete-Subscription",
+      "disposition": "explicit subscription administrator"
+    },
+    {
+      "method": "GET",
+      "indexPath": "v2/events/next",
+      "page": "Event-Get-Next",
+      "disposition": "implemented read; individual page path takes precedence where explicitly recorded"
+    },
+    {
+      "method": "GET",
+      "indexPath": "v2/events/{date}",
+      "page": "Event-Get-By-Date",
+      "disposition": "implemented read; individual page path takes precedence where explicitly recorded"
+    },
+    {
+      "method": "POST",
+      "indexPath": "v2/events",
+      "page": "Event-Create",
+      "disposition": "excluded health/upload/calendar mutation"
+    },
+    {
+      "method": "GET",
+      "indexPath": "v2/athlete/{athlete-id}/routes",
+      "page": "Routes-Get",
+      "disposition": "implemented read; individual page path takes precedence where explicitly recorded"
+    },
+    {
+      "method": "POST",
+      "indexPath": "v2/athlete/{athlete-id}/routes",
+      "page": "Routes-Post",
+      "disposition": "excluded health/upload/calendar mutation"
+    }
+  ],
+  "sources": [
+    {
+      "page": "API-Endpoints",
+      "url": "https://github.com/TrainingPeaks/PartnersAPI/wiki/API-Endpoints",
+      "sha256": "89c735c146cf8e52ac639e07a04ecab4078f1d94f9be680931f10981b360278f",
+      "tableFields": [],
+      "exampleKeys": []
+    },
+    {
+      "page": "API-Response-Codes",
+      "url": "https://github.com/TrainingPeaks/PartnersAPI/wiki/API-Response-Codes",
+      "sha256": "d905952e5b6ffac48a84f4b1b3f6864b049c3435ac2617fc427e4687c067f434",
+      "tableFields": [],
+      "exampleKeys": []
+    },
+    {
+      "page": "Athlete-Delete-Nutrition",
+      "url": "https://github.com/TrainingPeaks/PartnersAPI/wiki/Athlete-Delete-Nutrition",
+      "sha256": "5e19711eeb58e7b4a41e023417e3f88c4a58ef1628401bfa3249dae377519446",
+      "tableFields": [],
+      "exampleKeys": []
+    },
+    {
+      "page": "Athlete-Get-Availability",
+      "url": "https://github.com/TrainingPeaks/PartnersAPI/wiki/Athlete-Get-Availability",
+      "sha256": "3cd9cab234c9af71abdb57da91c8b688e3a15b984195c55cb6e3500f1e2f8949",
+      "tableFields": [],
+      "exampleKeys": [
+        "LimitedAvailability",
+        "Id",
+        "PersonId",
+        "StartDate",
+        "EndDate",
+        "Type",
+        "Description",
+        "Reason",
+        "AvailableSportTypes"
+      ]
+    },
+    {
+      "page": "Athlete-Get-Nutrition",
+      "url": "https://github.com/TrainingPeaks/PartnersAPI/wiki/Athlete-Get-Nutrition",
+      "sha256": "4fcbd8224ba6cf21ace90295d033916855f1dc43b177957a27eb421d7135a343",
+      "tableFields": [],
+      "exampleKeys": [
+        "NutritionId",
+        "AthleteId",
+        "NutritionDate",
+        "Calories",
+        "Carbohydrates",
+        "Fat",
+        "Protein"
+      ]
+    },
+    {
+      "page": "Athlete-Get-Profile",
+      "url": "https://github.com/TrainingPeaks/PartnersAPI/wiki/Athlete-Get-Profile",
+      "sha256": "12089ada95b47fc897948d778bf3fb96d0296dc15f77d6460478f8abe9ebd076",
+      "tableFields": [],
+      "exampleKeys": [
+        "Id",
+        "FirstName",
+        "LastName",
+        "Email",
+        "TimeZone",
+        "BirthMonth",
+        "Sex",
+        "CoachedBy",
+        "Weight",
+        "IsPremium",
+        "PreferredUnits"
+      ]
+    },
+    {
+      "page": "Athlete-Get-Zones-by-Type",
+      "url": "https://github.com/TrainingPeaks/PartnersAPI/wiki/Athlete-Get-Zones-by-Type",
+      "sha256": "baf526a478aee752fcd5d5cdd3cd9aff57171e44c85ef97ab202796a7b35b29a",
+      "tableFields": [],
+      "exampleKeys": [
+        "SpeedZones",
+        "Default",
+        "Zones",
+        "Label",
+        "Maximum",
+        "Minimum",
+        "Threshold",
+        "WorkoutType",
+        "Swim",
+        "Run"
+      ]
+    },
+    {
+      "page": "Athlete-Get-Zones",
+      "url": "https://github.com/TrainingPeaks/PartnersAPI/wiki/Athlete-Get-Zones",
+      "sha256": "07b7aede331d9eac5be6ebccdfaf3c4b642bff94d99351e04c445ddf2ae51108",
+      "tableFields": [],
+      "exampleKeys": [
+        "HeartRateZones",
+        "Default",
+        "Zones",
+        "Label",
+        "Maximum",
+        "Minimum",
+        "Threshold",
+        "MaximumHeartRate",
+        "RestingHeartRate",
+        "WorkoutType",
+        "SpeedZones",
+        "Swim",
+        "Run",
+        "PowerZones"
+      ]
+    },
+    {
+      "page": "Athlete-Post-Nutrition",
+      "url": "https://github.com/TrainingPeaks/PartnersAPI/wiki/Athlete-Post-Nutrition",
+      "sha256": "799347261d0dafe9ea3e1315484cabc8962ed2adb7acc7591254d6aa120fdd62",
+      "tableFields": [
+        {
+          "table": 1,
+          "name": "NutritionDate",
+          "type": "datetime"
+        },
+        {
+          "table": 1,
+          "name": "Calories",
+          "type": "float"
+        },
+        {
+          "table": 1,
+          "name": "Carbohydrates",
+          "type": "float"
+        },
+        {
+          "table": 1,
+          "name": "Fat",
+          "type": "float"
+        },
+        {
+          "table": 1,
+          "name": "Protein",
+          "type": "float"
+        }
+      ],
+      "exampleKeys": [
+        "NutritionDate",
+        "Calories",
+        "Carbohydrates",
+        "Fat",
+        "Protein",
+        "NutritionId",
+        "AthleteId"
+      ]
+    },
+    {
+      "page": "Athlete-Put-Nutrition",
+      "url": "https://github.com/TrainingPeaks/PartnersAPI/wiki/Athlete-Put-Nutrition",
+      "sha256": "1cd9d51ff1d211a2f28ba062035e2d53cb82f33998db84bd36f49faf44ce1cfa",
+      "tableFields": [
+        {
+          "table": 1,
+          "name": "NutritionDate",
+          "type": "datetime"
+        },
+        {
+          "table": 1,
+          "name": "Calories",
+          "type": "float"
+        },
+        {
+          "table": 1,
+          "name": "Carbohydrates",
+          "type": "float"
+        },
+        {
+          "table": 1,
+          "name": "Fat",
+          "type": "float"
+        },
+        {
+          "table": 1,
+          "name": "Protein",
+          "type": "float"
+        }
+      ],
+      "exampleKeys": [
+        "NutritionDate",
+        "Calories",
+        "Carbohydrates",
+        "Fat",
+        "Protein",
+        "NutritionId",
+        "AthleteId"
+      ]
+    },
+    {
+      "page": "Coach-Get-Assistant-Athletes",
+      "url": "https://github.com/TrainingPeaks/PartnersAPI/wiki/Coach-Get-Assistant-Athletes",
+      "sha256": "958121a99c03217bc129276f829f6941929447f425d86f72a89e14735d65f8fa",
+      "tableFields": [],
+      "exampleKeys": [
+        "Id",
+        "FirstName",
+        "LastName",
+        "Email",
+        "CoachedBy"
+      ]
+    },
+    {
+      "page": "Coach-Get-Assistant",
+      "url": "https://github.com/TrainingPeaks/PartnersAPI/wiki/Coach-Get-Assistant",
+      "sha256": "9079ecc9fc977699506a149fa80751434016758f22d44d38150e30e1d279170b",
+      "tableFields": [],
+      "exampleKeys": [
+        "Id",
+        "FirstName",
+        "LastName"
+      ]
+    },
+    {
+      "page": "Coach-Get-Assistants",
+      "url": "https://github.com/TrainingPeaks/PartnersAPI/wiki/Coach-Get-Assistants",
+      "sha256": "e37b039b75cc97484f3a70ed258536473db3736b418bc3a6b40b374b70b8a638",
+      "tableFields": [],
+      "exampleKeys": [
+        "Id",
+        "FirstName",
+        "LastName"
+      ]
+    },
+    {
+      "page": "Coach-Get-Athlete-Zones-by-Type",
+      "url": "https://github.com/TrainingPeaks/PartnersAPI/wiki/Coach-Get-Athlete-Zones-by-Type",
+      "sha256": "e38bd59943b3655da14915b941709ee437db2a5e51908c2768b8ad6dcc18051a",
+      "tableFields": [],
+      "exampleKeys": [
+        "SpeedZones",
+        "Default",
+        "Zones",
+        "Label",
+        "Maximum",
+        "Minimum",
+        "Threshold",
+        "WorkoutType",
+        "Swim",
+        "Run"
+      ]
+    },
+    {
+      "page": "Coach-Get-Athlete-Zones",
+      "url": "https://github.com/TrainingPeaks/PartnersAPI/wiki/Coach-Get-Athlete-Zones",
+      "sha256": "9562aadf475e1cb76ddaa5d32762dc5a6fb74c3cd718ba193fdafc803c520d02",
+      "tableFields": [],
+      "exampleKeys": [
+        "HeartRateZones",
+        "Default",
+        "Zones",
+        "Label",
+        "Maximum",
+        "Minimum",
+        "Threshold",
+        "MaximumHeartRate",
+        "RestingHeartRate",
+        "WorkoutType",
+        "SpeedZones",
+        "Swim",
+        "Run",
+        "PowerZones"
+      ]
+    },
+    {
+      "page": "Coach-Get-Athletes",
+      "url": "https://github.com/TrainingPeaks/PartnersAPI/wiki/Coach-Get-Athletes",
+      "sha256": "c9b5278164bbd6a1c72c679ac1db2f8b781535839b0e9f3dad81e1ce2da3e3e3",
+      "tableFields": [],
+      "exampleKeys": [
+        "Id",
+        "FirstName",
+        "LastName",
+        "Email",
+        "TimeZone",
+        "BirthMonth",
+        "Sex",
+        "CoachedBy",
+        "Weight",
+        "IsPremium",
+        "PreferredUnits"
+      ]
+    },
+    {
+      "page": "Coach-Get-Profile",
+      "url": "https://github.com/TrainingPeaks/PartnersAPI/wiki/Coach-Get-Profile",
+      "sha256": "38f1331f748c6751415a48dc776af633bcde26ca1338bc099ae1f0a9101c3e19",
+      "tableFields": [],
+      "exampleKeys": [
+        "CoachId",
+        "FirstName",
+        "LastName"
+      ]
+    },
+    {
+      "page": "Contact-API-Partnerships-Team",
+      "url": "https://github.com/TrainingPeaks/PartnersAPI/wiki/Contact-API-Partnerships-Team",
+      "sha256": "944bb8a437ad2b0a0bb37f81dec31f69d3bd9681ca1eb889b49453c5691c38d8",
+      "tableFields": [],
+      "exampleKeys": []
+    },
+    {
+      "page": "Event-Create",
+      "url": "https://github.com/TrainingPeaks/PartnersAPI/wiki/Event-Create",
+      "sha256": "76bd3e3270209f3adfc8dd2910dafc7702234869d2d84cb0278d9530284525a1",
+      "tableFields": [
+        {
+          "table": 1,
+          "name": "Athlete ID",
+          "type": "int",
+          "units": ""
+        },
+        {
+          "table": 1,
+          "name": "EventDate",
+          "type": "DateTime",
+          "units": ""
+        },
+        {
+          "table": 1,
+          "name": "EventType",
+          "type": "string",
+          "units": "See below for valid types"
+        },
+        {
+          "table": 1,
+          "name": "Name",
+          "type": "string",
+          "units": ""
+        },
+        {
+          "table": 1,
+          "name": "Description",
+          "type": "string",
+          "units": ""
+        }
+      ],
+      "exampleKeys": [
+        "AthleteId",
+        "EventDate",
+        "EventType",
+        "Name",
+        "Description"
+      ]
+    },
+    {
+      "page": "Event-Get-By-Date",
+      "url": "https://github.com/TrainingPeaks/PartnersAPI/wiki/Event-Get-By-Date",
+      "sha256": "54350b1feb9eac377ed61f2796b22f7ce755774ebf78362c816709cdbcf33388",
+      "tableFields": [],
+      "exampleKeys": [
+        "Id",
+        "AthleteId",
+        "EventDate",
+        "EventType",
+        "Name",
+        "Description",
+        "WorkoutIds",
+        "Goals",
+        "GoalType",
+        "Value",
+        "Unit"
+      ]
+    },
+    {
+      "page": "Event-Get-Next",
+      "url": "https://github.com/TrainingPeaks/PartnersAPI/wiki/Event-Get-Next",
+      "sha256": "aeccef546d4e6eb1c30d72c8413e8a281db14a387a21abbface16e4fdc5d1c6c",
+      "tableFields": [],
+      "exampleKeys": [
+        "Id",
+        "AthleteId",
+        "EventDate",
+        "EventType",
+        "Name",
+        "Description",
+        "WorkoutIds",
+        "Goals",
+        "GoalType",
+        "Value",
+        "Unit"
+      ]
+    },
+    {
+      "page": "Event-Object",
+      "url": "https://github.com/TrainingPeaks/PartnersAPI/wiki/Event-Object",
+      "sha256": "5a02a04e7636eec4f21a6b033ab145c457f82036a0207155e79b41678514aeea",
+      "tableFields": [
+        {
+          "table": 1,
+          "name": "Id",
+          "type": "int",
+          "units": ""
+        },
+        {
+          "table": 1,
+          "name": "AthleteId",
+          "type": "int",
+          "units": ""
+        },
+        {
+          "table": 1,
+          "name": "EventDate",
+          "type": "DateTime",
+          "units": "Date of the event in local time"
+        },
+        {
+          "table": 1,
+          "name": "EventType",
+          "type": "string",
+          "units": "Valid EventTypes: RoadRunning, TrailRunning, TrackRunning, CrossCountry, Running, RoadCycling, MountainBiking, Cyclocross, TrackCycling, Cycling, OpenWaterSwimming, PoolSwimming, Triathlon, Xterra, Duathlon, Aquabike, Aquathon, Multisport, Regatta, Rowing, AlpineSkiing, NordicSkiing, SkiMountaineering, Snowshoe, Snow, Adventure, Obstacle, SpeedSkate, Other"
+        },
+        {
+          "table": 1,
+          "name": "Name",
+          "type": "string",
+          "units": ""
+        },
+        {
+          "table": 1,
+          "name": "Description",
+          "type": "string",
+          "units": ""
+        },
+        {
+          "table": 1,
+          "name": "WorkoutIds",
+          "type": "long[]",
+          "units": "Contains IDs for related workouts (read-only)"
+        },
+        {
+          "table": 1,
+          "name": "Goals",
+          "type": "Goal[]",
+          "units": "Contains list of Goals (read-only)"
+        },
+        {
+          "table": 2,
+          "name": "GoalType",
+          "type": "string",
+          "units": "Valid GoalTypes: Distance, Place, Finish, Pr, Time, Custom"
+        },
+        {
+          "table": 2,
+          "name": "Value",
+          "type": "object",
+          "units": "Value type differs based on GoalType"
+        },
+        {
+          "table": 2,
+          "name": "Unit",
+          "type": "string",
+          "units": ""
+        }
+      ],
+      "exampleKeys": []
+    },
+    {
+      "page": "File-Upload-Asynchronous",
+      "url": "https://github.com/TrainingPeaks/PartnersAPI/wiki/File-Upload-Asynchronous",
+      "sha256": "bf3b921f432be5030f8dd829d5661becb042dc6cb4aff810eca44ee5c80c7d33",
+      "tableFields": [
+        {
+          "table": 1,
+          "name": "Completed",
+          "type": "bool",
+          "units": "true if processing has finished"
+        },
+        {
+          "table": 1,
+          "name": "Status",
+          "type": "string",
+          "units": "Success or error details"
+        },
+        {
+          "table": 1,
+          "name": "WorkoutIds",
+          "type": "long[]",
+          "units": "list of Workout IDs created"
+        }
+      ],
+      "exampleKeys": []
+    },
+    {
+      "page": "File-Upload-Synchronous",
+      "url": "https://github.com/TrainingPeaks/PartnersAPI/wiki/File-Upload-Synchronous",
+      "sha256": "46e6155346276534450b55c3cd016fe2dda4460039554f07df771bf687516b4f",
+      "tableFields": [],
+      "exampleKeys": []
+    },
+    {
+      "page": "File-Upload",
+      "url": "https://github.com/TrainingPeaks/PartnersAPI/wiki/File-Upload",
+      "sha256": "e92f2f133cfbb2dcbcdd0cea49c5cd3b410be67fb039490d4c41b56ebddf7f50",
+      "tableFields": [],
+      "exampleKeys": []
+    },
+    {
+      "page": "Frequently-Asked-Questions",
+      "url": "https://github.com/TrainingPeaks/PartnersAPI/wiki/Frequently-Asked-Questions",
+      "sha256": "ec425f82f672b77fdc486c77f275d3a05304c89ba121aaa4edc4b3d5a8e4d118",
+      "tableFields": [],
+      "exampleKeys": []
+    },
+    {
+      "page": "Home",
+      "url": "https://github.com/TrainingPeaks/PartnersAPI/wiki/Home",
+      "sha256": "4af84e920b72cef52e7a20cc62f43655cffd0d5eb17a193da958901b223c0cca",
+      "tableFields": [],
+      "exampleKeys": []
+    },
+    {
+      "page": "Image-Assets",
+      "url": "https://github.com/TrainingPeaks/PartnersAPI/wiki/Image-Assets",
+      "sha256": "f1a5e4f80baa54b747f50aeac39c4d3453c21ad18c1020b388731d9e98af98c7",
+      "tableFields": [],
+      "exampleKeys": []
+    },
+    {
+      "page": "Info-Version",
+      "url": "https://github.com/TrainingPeaks/PartnersAPI/wiki/Info-Version",
+      "sha256": "cffebdae9f6a2f9ed950dbd5773be322af230ed885c108039292fc0227c22a95",
+      "tableFields": [],
+      "exampleKeys": [
+        "Version",
+        "Build"
+      ]
+    },
+    {
+      "page": "Maintenance-and-Outages",
+      "url": "https://github.com/TrainingPeaks/PartnersAPI/wiki/Maintenance-and-Outages",
+      "sha256": "69ea97a52f30be7c07b53a9cb7dfaa829969c93c00c842f9f83381317aaa06e3",
+      "tableFields": [],
+      "exampleKeys": []
+    },
+    {
+      "page": "Metrics-Create",
+      "url": "https://github.com/TrainingPeaks/PartnersAPI/wiki/Metrics-Create",
+      "sha256": "1145fe51a08350b8fc67905333bb0a1a4343339343ac0a085c13c13748553c83",
+      "tableFields": [],
+      "exampleKeys": [
+        "DateTime",
+        "TimeZoneId",
+        "UploadClient",
+        "HRV",
+        "WeightInKilograms",
+        "Steps",
+        "Stress",
+        "SleepQuality"
+      ]
+    },
+    {
+      "page": "Metrics-Get-Athlete-Metrics",
+      "url": "https://github.com/TrainingPeaks/PartnersAPI/wiki/Metrics-Get-Athlete-Metrics",
+      "sha256": "a1319f94c2f5bfbc848fef111f06879536a38ac0c5fa235ef83420ef962da9a2",
+      "tableFields": [],
+      "exampleKeys": [
+        "MetricId",
+        "AthleteId",
+        "DateTime",
+        "TimeZoneId",
+        "UploadClient",
+        "WeightInKilograms",
+        "HRV",
+        "Steps",
+        "Stress",
+        "SleepQuality",
+        "SleepHours",
+        "Pulse"
+      ]
+    },
+    {
+      "page": "Metrics-Get-By-Date-Range",
+      "url": "https://github.com/TrainingPeaks/PartnersAPI/wiki/Metrics-Get-By-Date-Range",
+      "sha256": "462bd4132a07cf7ac6980cddff5fe852273a677af36f541384cb732694e8cb37",
+      "tableFields": [],
+      "exampleKeys": [
+        "MetricId",
+        "AthleteId",
+        "DateTime",
+        "TimeZoneId",
+        "UploadClient",
+        "WeightInKilograms",
+        "HRV",
+        "Steps",
+        "Stress",
+        "SleepQuality",
+        "SleepHours",
+        "Pulse"
+      ]
+    },
+    {
+      "page": "Metrics-Get",
+      "url": "https://github.com/TrainingPeaks/PartnersAPI/wiki/Metrics-Get",
+      "sha256": "c2a67de363b2f78a0d0a252611fdc1851fc9675dd920a0ed66ec6b80438b03af",
+      "tableFields": [],
+      "exampleKeys": [
+        "MetricId",
+        "AthleteId",
+        "DateTime",
+        "TimeZoneId",
+        "UploadClient",
+        "WeightInKilograms",
+        "HRV",
+        "Steps",
+        "Stress",
+        "SleepQuality"
+      ]
+    },
+    {
+      "page": "Metrics-Object",
+      "url": "https://github.com/TrainingPeaks/PartnersAPI/wiki/Metrics-Object",
+      "sha256": "a20a0f5153bd1274a64d71b022bad7ca99fe1cd6d065b08c269d4dd77c13bf8d",
+      "tableFields": [
+        {
+          "table": 1,
+          "name": "MetricId",
+          "type": "int",
+          "units": ""
+        },
+        {
+          "table": 1,
+          "name": "AthleteId",
+          "type": "int",
+          "units": ""
+        },
+        {
+          "table": 1,
+          "name": "DateTime",
+          "type": "datetime",
+          "units": ""
+        },
+        {
+          "table": 1,
+          "name": "UploadClient",
+          "type": "string",
+          "units": ""
+        },
+        {
+          "table": 1,
+          "name": "Appetite",
+          "type": "string",
+          "units": ""
+        },
+        {
+          "table": 1,
+          "name": "BloodGlucose",
+          "type": "int",
+          "units": "mg/dL"
+        },
+        {
+          "table": 1,
+          "name": "BMI",
+          "type": "float",
+          "units": "kg/m2"
+        },
+        {
+          "table": 1,
+          "name": "BMR",
+          "type": "float",
+          "units": "kcal/day"
+        },
+        {
+          "table": 1,
+          "name": "Diastolic",
+          "type": "int",
+          "units": "mmHg"
+        },
+        {
+          "table": 1,
+          "name": "Fatigue",
+          "type": "string",
+          "units": ""
+        },
+        {
+          "table": 1,
+          "name": "HRV",
+          "type": "float",
+          "units": ""
+        },
+        {
+          "table": 1,
+          "name": "HydrationLevel",
+          "type": "string",
+          "units": ""
+        },
+        {
+          "table": 1,
+          "name": "Injury",
+          "type": "string",
+          "units": ""
+        },
+        {
+          "table": 1,
+          "name": "InsulinUnits",
+          "type": "float",
+          "units": ""
+        },
+        {
+          "table": 1,
+          "name": "InsulinType",
+          "type": "string",
+          "units": ""
+        },
+        {
+          "table": 1,
+          "name": "Menstruation",
+          "type": "string",
+          "units": ""
+        },
+        {
+          "table": 1,
+          "name": "Mood",
+          "type": "string",
+          "units": ""
+        },
+        {
+          "table": 1,
+          "name": "Motivation",
+          "type": "string",
+          "units": ""
+        },
+        {
+          "table": 1,
+          "name": "MuscleMass",
+          "type": "float",
+          "units": "kg"
+        },
+        {
+          "table": 1,
+          "name": "Notes",
+          "type": "string",
+          "units": ""
+        },
+        {
+          "table": 1,
+          "name": "NumberTimesWoken",
+          "type": "int",
+          "units": "count"
+        },
+        {
+          "table": 1,
+          "name": "OverallFeeling",
+          "type": "string",
+          "units": ""
+        },
+        {
+          "table": 1,
+          "name": "PercentFat",
+          "type": "float",
+          "units": "percent"
+        },
+        {
+          "table": 1,
+          "name": "Pulse",
+          "type": "int",
+          "units": "BPM"
+        },
+        {
+          "table": 1,
+          "name": "RestwiseScore",
+          "type": "string",
+          "units": ""
+        },
+        {
+          "table": 1,
+          "name": "RMR",
+          "type": "float",
+          "units": "kcal/day"
+        },
+        {
+          "table": 1,
+          "name": "Sickness",
+          "type": "string",
+          "units": ""
+        },
+        {
+          "table": 1,
+          "name": "SkinFold",
+          "type": "float",
+          "units": "mm"
+        },
+        {
+          "table": 1,
+          "name": "SleepElevationInMeters",
+          "type": "float",
+          "units": "meters"
+        },
+        {
+          "table": 1,
+          "name": "SleepHours",
+          "type": "float",
+          "units": "hours"
+        },
+        {
+          "table": 1,
+          "name": "SleepQuality",
+          "type": "string",
+          "units": ""
+        },
+        {
+          "table": 1,
+          "name": "Soreness",
+          "type": "string",
+          "units": ""
+        },
+        {
+          "table": 1,
+          "name": "SPO2",
+          "type": "float",
+          "units": "percent"
+        },
+        {
+          "table": 1,
+          "name": "Steps",
+          "type": "int",
+          "units": "count"
+        },
+        {
+          "table": 1,
+          "name": "Stress",
+          "type": "string",
+          "units": ""
+        },
+        {
+          "table": 1,
+          "name": "Systolic",
+          "type": "int",
+          "units": "mmHg"
+        },
+        {
+          "table": 1,
+          "name": "TimeInDeepSleep",
+          "type": "float",
+          "units": "hours"
+        },
+        {
+          "table": 1,
+          "name": "TimeInLightSleep",
+          "type": "float",
+          "units": "hours"
+        },
+        {
+          "table": 1,
+          "name": "TimeInRemSleep",
+          "type": "float",
+          "units": "hours"
+        },
+        {
+          "table": 1,
+          "name": "TotalTimeAwake",
+          "type": "float",
+          "units": "hours"
+        },
+        {
+          "table": 1,
+          "name": "UrineColor",
+          "type": "string",
+          "units": ""
+        },
+        {
+          "table": 1,
+          "name": "WaterConsumption",
+          "type": "float",
+          "units": "ml"
+        },
+        {
+          "table": 1,
+          "name": "WaterPercent",
+          "type": "float",
+          "units": "percent"
+        },
+        {
+          "table": 1,
+          "name": "WeightInKilograms",
+          "type": "float",
+          "units": "kg"
+        },
+        {
+          "table": 1,
+          "name": "YesterdaysTraining",
+          "type": "string",
+          "units": ""
+        }
+      ],
+      "exampleKeys": []
+    },
+    {
+      "page": "OAuth",
+      "url": "https://github.com/TrainingPeaks/PartnersAPI/wiki/OAuth",
+      "sha256": "bccf616dab1fda0b02220bb2894dafaeec810032589c6fe39f76339c9bb3cb23",
+      "tableFields": [],
+      "exampleKeys": [
+        "access_token",
+        "token_type",
+        "expires_in",
+        "refresh_token",
+        "scope"
+      ]
+    },
+    {
+      "page": "Planned-Workouts-Get",
+      "url": "https://github.com/TrainingPeaks/PartnersAPI/wiki/Planned-Workouts-Get",
+      "sha256": "d8a3d3b58347ef637e5b1763491dd815aadcd30df53a938d938f185fabbe96a8",
+      "tableFields": [],
+      "exampleKeys": [
+        "AthleteId",
+        "Title",
+        "WorkoutDay",
+        "TotalTimePlanned",
+        "WorkoutType",
+        "Structure"
+      ]
+    },
+    {
+      "page": "Post-Workout-Comment-Create",
+      "url": "https://github.com/TrainingPeaks/PartnersAPI/wiki/Post-Workout-Comment-Create",
+      "sha256": "74506fcf4c5abc2daff980b0dc1852892b77d9d80e9eabf0a7371ccc380b84a4",
+      "tableFields": [],
+      "exampleKeys": [
+        "Value"
+      ]
+    },
+    {
+      "page": "Pre-Production-Validation",
+      "url": "https://github.com/TrainingPeaks/PartnersAPI/wiki/Pre-Production-Validation",
+      "sha256": "b814b01e73f21056ec9be82af52f6caa0055dac97f89c39f4287c0a38693bdbd",
+      "tableFields": [],
+      "exampleKeys": []
+    },
+    {
+      "page": "Premium-vs-Basic-Athlete",
+      "url": "https://github.com/TrainingPeaks/PartnersAPI/wiki/Premium-vs-Basic-Athlete",
+      "sha256": "ca7418bfaf637f8125e329ef9ef62f43b9022288ed8d4801f5ed6d5f86102190",
+      "tableFields": [],
+      "exampleKeys": []
+    },
+    {
+      "page": "Requests/V4-File-Upload-Request",
+      "url": "https://github.com/TrainingPeaks/PartnersAPI/wiki/Requests/V4-File-Upload-Request",
+      "sha256": "bcd199c41818bff38a8b439c2ea62dba0288383ff0c09ac26b5a54755be884ca",
+      "tableFields": [],
+      "exampleKeys": [
+        "UploadClient",
+        "Filename",
+        "Data",
+        "Title",
+        "Comment",
+        "Type",
+        "WorkoutDay",
+        "StartTime",
+        "StrengthWorkoutId"
+      ]
+    },
+    {
+      "page": "Routes-Get",
+      "url": "https://github.com/TrainingPeaks/PartnersAPI/wiki/Routes-Get",
+      "sha256": "4070fc145e3b072caf6ab1eff586c37180cb480fe97e4ea5c8e95915bbd1d36e",
+      "tableFields": [],
+      "exampleKeys": [
+        "Id",
+        "FileHash",
+        "IsDefault",
+        "WarningMessage",
+        "OwnerPersonId",
+        "Name",
+        "FileName",
+        "Description",
+        "ApplyCorrections"
+      ]
+    },
+    {
+      "page": "Routes-Object",
+      "url": "https://github.com/TrainingPeaks/PartnersAPI/wiki/Routes-Object",
+      "sha256": "550cb288131c3656a80d683bf015cf42d37b60f7f49fb8bb3fe0f7d68c1e05b7",
+      "tableFields": [
+        {
+          "table": 1,
+          "name": "Id",
+          "type": "int",
+          "units": ""
+        },
+        {
+          "table": 1,
+          "name": "FileHash",
+          "type": "guid",
+          "units": ""
+        },
+        {
+          "table": 1,
+          "name": "IsDefault",
+          "type": "bool",
+          "units": ""
+        },
+        {
+          "table": 1,
+          "name": "WarningMessage",
+          "type": "string",
+          "units": ""
+        },
+        {
+          "table": 1,
+          "name": "OwnerPersonId",
+          "type": "int",
+          "units": ""
+        },
+        {
+          "table": 1,
+          "name": "Name",
+          "type": "string",
+          "units": ""
+        },
+        {
+          "table": 1,
+          "name": "FileName",
+          "type": "string",
+          "units": ""
+        },
+        {
+          "table": 1,
+          "name": "Description",
+          "type": "string",
+          "units": ""
+        },
+        {
+          "table": 1,
+          "name": "ApplyCorrections",
+          "type": "bool",
+          "units": ""
+        }
+      ],
+      "exampleKeys": [
+        "Id",
+        "FileHash",
+        "IsDefault",
+        "WarningMessage",
+        "OwnerPersonId",
+        "Name",
+        "FileName",
+        "Description",
+        "ApplyCorrections"
+      ]
+    },
+    {
+      "page": "Routes-Post",
+      "url": "https://github.com/TrainingPeaks/PartnersAPI/wiki/Routes-Post",
+      "sha256": "b2d4908441c22630b2810b0e4ef5c77791c70e9732afcc9eaf1b1a4af03a8b28",
+      "tableFields": [
+        {
+          "table": 1,
+          "name": "Name",
+          "type": "string",
+          "units": ""
+        },
+        {
+          "table": 1,
+          "name": "Description",
+          "type": "string",
+          "units": ""
+        },
+        {
+          "table": 1,
+          "name": "FileName",
+          "type": "string",
+          "units": ""
+        },
+        {
+          "table": 1,
+          "name": "FileData",
+          "type": "string",
+          "units": ""
+        }
+      ],
+      "exampleKeys": [
+        "Name",
+        "Description",
+        "FileName",
+        "FileData",
+        "OwnerPersonId",
+        "WarningMessage"
+      ]
+    },
+    {
+      "page": "Strength-Workouts-Get",
+      "url": "https://github.com/TrainingPeaks/PartnersAPI/wiki/Strength-Workouts-Get",
+      "sha256": "454a49eea270fe426892bc14263f6cd0f1bde6974447f319d992fc5bd6ce543e",
+      "tableFields": [],
+      "exampleKeys": [
+        "Id",
+        "PrescribedDate",
+        "PrescribedStartTime",
+        "StartDateTime",
+        "CompletedDateTime",
+        "CalendarId",
+        "Title",
+        "Instructions",
+        "PrescribedDurationInSeconds",
+        "ExecutedDurationInSeconds",
+        "LastUpdatedAt",
+        "Rpe",
+        "Feel",
+        "Blocks",
+        "BlockType",
+        "Prescriptions",
+        "exercise",
+        "title",
+        "videoUrl",
+        "instructions",
+        "sets",
+        "parameterValues",
+        "parameter",
+        "prescribedValue",
+        "executedValue",
+        "isComplete",
+        "compliancePercent",
+        "IsComplete",
+        "CompliancePercent"
+      ]
+    },
+    {
+      "page": "Strength-Workouts-Object",
+      "url": "https://github.com/TrainingPeaks/PartnersAPI/wiki/Strength-Workouts-Object",
+      "sha256": "072c9bdd6336cd16fe890cb6dad9064919532c3eb9744e50b3b14ba9d57b9bea",
+      "tableFields": [
+        {
+          "table": 1,
+          "name": "Id",
+          "type": "int",
+          "units": ""
+        },
+        {
+          "table": 1,
+          "name": "PrescribedDate",
+          "type": "datetime",
+          "units": ""
+        },
+        {
+          "table": 1,
+          "name": "PrescribedStartTime",
+          "type": "datetime",
+          "units": ""
+        },
+        {
+          "table": 1,
+          "name": "StartDateTime",
+          "type": "datetime",
+          "units": ""
+        },
+        {
+          "table": 1,
+          "name": "CompletedDateTime",
+          "type": "datetime",
+          "units": ""
+        },
+        {
+          "table": 1,
+          "name": "CalendarId",
+          "type": "int",
+          "units": ""
+        },
+        {
+          "table": 1,
+          "name": "Title",
+          "type": "string",
+          "units": ""
+        },
+        {
+          "table": 1,
+          "name": "Instructions",
+          "type": "string",
+          "units": ""
+        },
+        {
+          "table": 1,
+          "name": "PrescribedDurationInSeconds",
+          "type": "uint",
+          "units": "seconds"
+        },
+        {
+          "table": 1,
+          "name": "ExecutedDurationInSeconds",
+          "type": "uint",
+          "units": "seconds"
+        },
+        {
+          "table": 1,
+          "name": "LastUpdatedAt",
+          "type": "datetime",
+          "units": ""
+        },
+        {
+          "table": 1,
+          "name": "CompliancePercent",
+          "type": "float",
+          "units": ""
+        },
+        {
+          "table": 2,
+          "name": "Title",
+          "type": "string",
+          "units": ""
+        },
+        {
+          "table": 2,
+          "name": "BlockType",
+          "type": "string",
+          "units": ""
+        },
+        {
+          "table": 2,
+          "name": "IsComplete",
+          "type": "bool",
+          "units": ""
+        },
+        {
+          "table": 2,
+          "name": "CompliancePercent",
+          "type": "float",
+          "units": ""
+        },
+        {
+          "table": 3,
+          "name": "Title",
+          "type": "string",
+          "units": ""
+        },
+        {
+          "table": 3,
+          "name": "VideoUrl",
+          "type": "string",
+          "units": ""
+        },
+        {
+          "table": 3,
+          "name": "Instructions",
+          "type": "string",
+          "units": ""
+        },
+        {
+          "table": 4,
+          "name": "IsComplete",
+          "type": "bool",
+          "units": ""
+        },
+        {
+          "table": 5,
+          "name": "Parameter",
+          "type": "string",
+          "units": ""
+        },
+        {
+          "table": 5,
+          "name": "PrescribedValue",
+          "type": "string",
+          "units": ""
+        },
+        {
+          "table": 5,
+          "name": "ExecutedValue",
+          "type": "string",
+          "units": ""
+        },
+        {
+          "table": 6,
+          "name": "Feel",
+          "type": "int",
+          "units": "scale of 0 to 10"
+        },
+        {
+          "table": 6,
+          "name": "Rpe",
+          "type": "int",
+          "units": "Rated perceived exertion scale scale of 1 to 10"
+        }
+      ],
+      "exampleKeys": [
+        "Id",
+        "PrescribedDate",
+        "PrescribedStartTime",
+        "StartDateTime",
+        "CompletedDateTime",
+        "CalendarId",
+        "Title",
+        "Instructions",
+        "PrescribedDurationInSeconds",
+        "ExecutedDurationInSeconds",
+        "LastUpdatedAt",
+        "Rpe",
+        "Feel",
+        "Blocks",
+        "BlockType",
+        "Prescriptions",
+        "exercise",
+        "title",
+        "videoUrl",
+        "instructions",
+        "sets",
+        "parameterValues",
+        "parameter",
+        "prescribedValue",
+        "executedValue",
+        "isComplete",
+        "compliancePercent",
+        "IsComplete",
+        "CompliancePercent"
+      ]
+    },
+    {
+      "page": "Uploaded-Workout-File-Data",
+      "url": "https://github.com/TrainingPeaks/PartnersAPI/wiki/Uploaded-Workout-File-Data",
+      "sha256": "c7dcd469992d4a1f492fbc739249a3b103111facda17153287a5c7c51ecf9811",
+      "tableFields": [],
+      "exampleKeys": [
+        "UploadClient",
+        "Filename",
+        "Data",
+        "Title",
+        "Comment",
+        "Type",
+        "WorkoutDay",
+        "StartTime",
+        "WorkoutId"
+      ]
+    },
+    {
+      "page": "v2-Metrics-Create",
+      "url": "https://github.com/TrainingPeaks/PartnersAPI/wiki/v2-Metrics-Create",
+      "sha256": "cf956324321cf09647d2e65f40f6bfaee7a13d141c2d0b42c7d8246af1240d94",
+      "tableFields": [],
+      "exampleKeys": [
+        "DateTime",
+        "UploadClient",
+        "HRV",
+        "WeightInKilograms",
+        "Steps",
+        "Stress",
+        "SleepQuality"
+      ]
+    },
+    {
+      "page": "v2-Metrics-Get-Athlete-Metrics",
+      "url": "https://github.com/TrainingPeaks/PartnersAPI/wiki/v2-Metrics-Get-Athlete-Metrics",
+      "sha256": "9e22f0101f6c209c6daee670db2306c01ffea8788f57cb887c3b91b9ed953f0e",
+      "tableFields": [],
+      "exampleKeys": [
+        "MetricId",
+        "AthleteId",
+        "DateTime",
+        "UploadClient",
+        "WeightInKilograms",
+        "HRV",
+        "Steps",
+        "Stress",
+        "SleepQuality",
+        "SleepHours",
+        "Pulse"
+      ]
+    },
+    {
+      "page": "v2-Metrics-Get-By-Date-Range",
+      "url": "https://github.com/TrainingPeaks/PartnersAPI/wiki/v2-Metrics-Get-By-Date-Range",
+      "sha256": "aea8b6a0a138f29d27d7dda861a21a22fd7035f2ca1f551d7b33af0daf638c2d",
+      "tableFields": [],
+      "exampleKeys": [
+        "MetricId",
+        "AthleteId",
+        "DateTime",
+        "UploadClient",
+        "WeightInKilograms",
+        "HRV",
+        "Steps",
+        "Stress",
+        "SleepQuality",
+        "SleepHours",
+        "Pulse"
+      ]
+    },
+    {
+      "page": "v2-Metrics-Object",
+      "url": "https://github.com/TrainingPeaks/PartnersAPI/wiki/v2-Metrics-Object",
+      "sha256": "6312b301f3ba7edeb08ff51c90aa549921167bde0e61e8d5334d2c6ab4ff174a",
+      "tableFields": [
+        {
+          "table": 1,
+          "name": "MetricId",
+          "type": "string",
+          "units": ""
+        },
+        {
+          "table": 1,
+          "name": "AthleteId",
+          "type": "int",
+          "units": ""
+        },
+        {
+          "table": 1,
+          "name": "DateTime",
+          "type": "datetime",
+          "units": ""
+        },
+        {
+          "table": 1,
+          "name": "UploadClient",
+          "type": "string",
+          "units": ""
+        },
+        {
+          "table": 1,
+          "name": "Appetite",
+          "type": "string",
+          "units": ""
+        },
+        {
+          "table": 1,
+          "name": "BloodGlucose",
+          "type": "int",
+          "units": "mg/dL"
+        },
+        {
+          "table": 1,
+          "name": "BMI",
+          "type": "float",
+          "units": "kg/m2"
+        },
+        {
+          "table": 1,
+          "name": "BMR",
+          "type": "float",
+          "units": "kcal/day"
+        },
+        {
+          "table": 1,
+          "name": "Diastolic",
+          "type": "int",
+          "units": "mmHg"
+        },
+        {
+          "table": 1,
+          "name": "Fatigue",
+          "type": "string",
+          "units": ""
+        },
+        {
+          "table": 1,
+          "name": "HRV",
+          "type": "float",
+          "units": ""
+        },
+        {
+          "table": 1,
+          "name": "HydrationLevel",
+          "type": "string",
+          "units": ""
+        },
+        {
+          "table": 1,
+          "name": "Injury",
+          "type": "string",
+          "units": ""
+        },
+        {
+          "table": 1,
+          "name": "InsulinUnits",
+          "type": "float",
+          "units": ""
+        },
+        {
+          "table": 1,
+          "name": "InsulinType",
+          "type": "string",
+          "units": ""
+        },
+        {
+          "table": 1,
+          "name": "Menstruation",
+          "type": "string",
+          "units": ""
+        },
+        {
+          "table": 1,
+          "name": "Mood",
+          "type": "string",
+          "units": ""
+        },
+        {
+          "table": 1,
+          "name": "Motivation",
+          "type": "string",
+          "units": ""
+        },
+        {
+          "table": 1,
+          "name": "MuscleMass",
+          "type": "float",
+          "units": "kg"
+        },
+        {
+          "table": 1,
+          "name": "Notes",
+          "type": "string",
+          "units": ""
+        },
+        {
+          "table": 1,
+          "name": "NumberTimesWoken",
+          "type": "int",
+          "units": "count"
+        },
+        {
+          "table": 1,
+          "name": "OverallFeeling",
+          "type": "string",
+          "units": ""
+        },
+        {
+          "table": 1,
+          "name": "PercentFat",
+          "type": "float",
+          "units": "percent"
+        },
+        {
+          "table": 1,
+          "name": "Pulse",
+          "type": "int",
+          "units": "BPM"
+        },
+        {
+          "table": 1,
+          "name": "RestwiseScore",
+          "type": "string",
+          "units": ""
+        },
+        {
+          "table": 1,
+          "name": "RMR",
+          "type": "float",
+          "units": "kcal/day"
+        },
+        {
+          "table": 1,
+          "name": "Sickness",
+          "type": "string",
+          "units": ""
+        },
+        {
+          "table": 1,
+          "name": "SkinFold",
+          "type": "float",
+          "units": "mm"
+        },
+        {
+          "table": 1,
+          "name": "SleepElevationInMeters",
+          "type": "float",
+          "units": "meters"
+        },
+        {
+          "table": 1,
+          "name": "SleepHours",
+          "type": "float",
+          "units": "hours"
+        },
+        {
+          "table": 1,
+          "name": "SleepQuality",
+          "type": "string",
+          "units": ""
+        },
+        {
+          "table": 1,
+          "name": "Soreness",
+          "type": "string",
+          "units": ""
+        },
+        {
+          "table": 1,
+          "name": "SPO2",
+          "type": "float",
+          "units": "percent"
+        },
+        {
+          "table": 1,
+          "name": "Steps",
+          "type": "int",
+          "units": "count"
+        },
+        {
+          "table": 1,
+          "name": "Stress",
+          "type": "string",
+          "units": ""
+        },
+        {
+          "table": 1,
+          "name": "Systolic",
+          "type": "int",
+          "units": "mmHg"
+        },
+        {
+          "table": 1,
+          "name": "TimeInDeepSleep",
+          "type": "float",
+          "units": "hours"
+        },
+        {
+          "table": 1,
+          "name": "TimeInLightSleep",
+          "type": "float",
+          "units": "hours"
+        },
+        {
+          "table": 1,
+          "name": "TimeInRemSleep",
+          "type": "float",
+          "units": "hours"
+        },
+        {
+          "table": 1,
+          "name": "TotalTimeAwake",
+          "type": "float",
+          "units": "hours"
+        },
+        {
+          "table": 1,
+          "name": "UrineColor",
+          "type": "string",
+          "units": ""
+        },
+        {
+          "table": 1,
+          "name": "WaterConsumption",
+          "type": "float",
+          "units": "ml"
+        },
+        {
+          "table": 1,
+          "name": "WaterPercent",
+          "type": "float",
+          "units": "percent"
+        },
+        {
+          "table": 1,
+          "name": "WeightInKilograms",
+          "type": "float",
+          "units": "kg"
+        },
+        {
+          "table": 1,
+          "name": "YesterdaysTraining",
+          "type": "string",
+          "units": ""
+        }
+      ],
+      "exampleKeys": []
+    },
+    {
+      "page": "V4-File-Upload",
+      "url": "https://github.com/TrainingPeaks/PartnersAPI/wiki/V4-File-Upload",
+      "sha256": "cdb3832d0274c5cc49028aa2fc33691e85cf1047302deef7e810b433ecec5f97",
+      "tableFields": [
+        {
+          "table": 1,
+          "name": "Completed",
+          "type": "bool",
+          "units": "true if processing has finished"
+        },
+        {
+          "table": 1,
+          "name": "Status",
+          "type": "string",
+          "units": "Success or error details"
+        },
+        {
+          "table": 1,
+          "name": "WorkoutIds",
+          "type": "long[]",
+          "units": "list of Workout IDs created"
+        },
+        {
+          "table": 1,
+          "name": "StrengthWorkoutIds",
+          "type": "long[]",
+          "units": "list of Strength Workout IDs created"
+        }
+      ],
+      "exampleKeys": [
+        "Completed",
+        "Status",
+        "WorkoutIds",
+        "StrengthWorkoutIds"
+      ]
+    },
+    {
+      "page": "Webhook-Create-Subscription",
+      "url": "https://github.com/TrainingPeaks/PartnersAPI/wiki/Webhook-Create-Subscription",
+      "sha256": "8ebc428b05eb791ecb2f8bc4aad8ea3cc9a1096fffbc04aab0f9f02a44b8fb02",
+      "tableFields": [
+        {
+          "table": 1,
+          "name": "AthleteId",
+          "type": "int",
+          "units": "ID of the person you wish to receive webhooks for"
+        },
+        {
+          "table": 1,
+          "name": "EventType",
+          "type": "string",
+          "units": "See below for valid types"
+        },
+        {
+          "table": 1,
+          "name": "WebhookUrl",
+          "type": "string",
+          "units": "The URL which will receive a POST upon an event matching the EventType occuring"
+        }
+      ],
+      "exampleKeys": [
+        "AthleteId",
+        "EventType",
+        "WebhookUrl",
+        "Id",
+        "Active",
+        "CreatedBy",
+        "CreatedOn"
+      ]
+    },
+    {
+      "page": "Webhook-Delete-Subscription",
+      "url": "https://github.com/TrainingPeaks/PartnersAPI/wiki/Webhook-Delete-Subscription",
+      "sha256": "9f2990cbf4df12f74c010cca87a46e2860ae35c244a08d70e8a0158a8d09335d",
+      "tableFields": [],
+      "exampleKeys": []
+    },
+    {
+      "page": "Webhook-Get-Subscriptions",
+      "url": "https://github.com/TrainingPeaks/PartnersAPI/wiki/Webhook-Get-Subscriptions",
+      "sha256": "e5cc97ab7725b0c8d3ddc2bce4290f6673db01e9efd5b5ead8da851d890fb97a",
+      "tableFields": [],
+      "exampleKeys": [
+        "Id",
+        "AthleteId",
+        "EventType",
+        "WebhookUrl",
+        "Active",
+        "CreatedBy",
+        "CreatedOn"
+      ]
+    },
+    {
+      "page": "Webhook-Update-Subscription",
+      "url": "https://github.com/TrainingPeaks/PartnersAPI/wiki/Webhook-Update-Subscription",
+      "sha256": "8990d92146be1b643f3017ae469063a2513018a14e5b0f3666fae614c140aa98",
+      "tableFields": [
+        {
+          "table": 1,
+          "name": "EventType",
+          "type": "string",
+          "units": "See below for valid types"
+        },
+        {
+          "table": 1,
+          "name": "WebhookUrl",
+          "type": "string",
+          "units": "The URL which will receive a POST upon an event matching the EventType occurring"
+        },
+        {
+          "table": 1,
+          "name": "Active",
+          "type": "bool"
+        }
+      ],
+      "exampleKeys": [
+        "EventType",
+        "WebhookUrl",
+        "Active",
+        "Id",
+        "AthleteId",
+        "CreatedBy",
+        "CreatedOn"
+      ]
+    },
+    {
+      "page": "Workout-ID-Changes",
+      "url": "https://github.com/TrainingPeaks/PartnersAPI/wiki/Workout-ID-Changes",
+      "sha256": "2ce900a06c301b59475fa3f4fd357268188514a1fd0bf8fa9e4b75619c44f327",
+      "tableFields": [],
+      "exampleKeys": []
+    },
+    {
+      "page": "Workout-Of-The-Day-Get-File",
+      "url": "https://github.com/TrainingPeaks/PartnersAPI/wiki/Workout-Of-The-Day-Get-File",
+      "sha256": "6fb046c722288780aa377d63b919ec70d9a43777bfd3af20a533ce8819526f8f",
+      "tableFields": [],
+      "exampleKeys": []
+    },
+    {
+      "page": "Workout-Of-The-Day-Get",
+      "url": "https://github.com/TrainingPeaks/PartnersAPI/wiki/Workout-Of-The-Day-Get",
+      "sha256": "e50604be82f8f01fbc0471fb78aadde051965daf9c751a6b4ae50c508b522663",
+      "tableFields": [],
+      "exampleKeys": [
+        "DistancePlanned",
+        "Id",
+        "IFPlanned",
+        "StartTimePlanned",
+        "TotalTimePlanned",
+        "TssPlanned",
+        "WorkoutFileFormats",
+        "WorkoutType"
+      ]
+    },
+    {
+      "page": "Workout-Of-The-Day-Structured-Workout-File",
+      "url": "https://github.com/TrainingPeaks/PartnersAPI/wiki/Workout-Of-The-Day-Structured-Workout-File",
+      "sha256": "c5ec04ee387c85ff922dec3b5f3070b7de17c99bd0478702286c2b994b2c0d2e",
+      "tableFields": [],
+      "exampleKeys": []
+    },
+    {
+      "page": "Workout-Structure-Object",
+      "url": "https://github.com/TrainingPeaks/PartnersAPI/wiki/Workout-Structure-Object",
+      "sha256": "15cc8fc849527f5dbc8deda408a06436a7f57346334024636b608d1414d5ee39",
+      "tableFields": [],
+      "exampleKeys": [
+        "Structure",
+        "IntensityClass",
+        "Name",
+        "Length",
+        "Unit",
+        "Value",
+        "Type",
+        "IntensityTarget",
+        "MinValue",
+        "MaxValue",
+        "Steps",
+        "CadenceTarget",
+        "OpenDuration"
+      ]
+    },
+    {
+      "page": "WorkoutDay-and-StartTime-overrides",
+      "url": "https://github.com/TrainingPeaks/PartnersAPI/wiki/WorkoutDay-and-StartTime-overrides",
+      "sha256": "b14a5e818a64f2970639517a3c0d6d727a2d06dd66fb6a782d1eb77165152f5e",
+      "tableFields": [],
+      "exampleKeys": [
+        "UploadClient",
+        "Filename",
+        "Data",
+        "WorkoutDay",
+        "StartTime"
+      ]
+    },
+    {
+      "page": "Workouts-Create",
+      "url": "https://github.com/TrainingPeaks/PartnersAPI/wiki/Workouts-Create",
+      "sha256": "fb9af2ba53add57a38c98cb9f483de25e80205e559dea39a6a62f55e65d0d3e7",
+      "tableFields": [
+        {
+          "table": 1,
+          "name": "Title",
+          "type": "string",
+          "units": ""
+        },
+        {
+          "table": 1,
+          "name": "Description",
+          "type": "string",
+          "units": ""
+        },
+        {
+          "table": 1,
+          "name": "StartTimePlanned",
+          "type": "string",
+          "units": "Date/Time without time zone info"
+        },
+        {
+          "table": 1,
+          "name": "TotalTimePlanned",
+          "type": "double",
+          "units": "Hours in decimal form. 2 hours, 30 minute = 2.5"
+        },
+        {
+          "table": 1,
+          "name": "DistancePlanned",
+          "type": "double",
+          "units": "meters"
+        },
+        {
+          "table": 1,
+          "name": "TSSPlanned",
+          "type": "double",
+          "units": ""
+        },
+        {
+          "table": 1,
+          "name": "IFPlanned",
+          "type": "double",
+          "units": ""
+        },
+        {
+          "table": 1,
+          "name": "CaloriesPlanned",
+          "type": "double",
+          "units": "k/cals"
+        },
+        {
+          "table": 1,
+          "name": "EnergyPlanned",
+          "type": "double",
+          "units": "kilojoules"
+        },
+        {
+          "table": 1,
+          "name": "ElevationGainPlanned",
+          "type": "double",
+          "units": "meters"
+        },
+        {
+          "table": 1,
+          "name": "Locked",
+          "type": "bool",
+          "units": ""
+        },
+        {
+          "table": 1,
+          "name": "Hidden",
+          "type": "bool",
+          "units": ""
+        },
+        {
+          "table": 1,
+          "name": "Structure",
+          "type": "json string",
+          "units": "[Workout Structure Object](Workout-Structure-Object)"
+        },
+        {
+          "table": 1,
+          "name": "StructureDisplayUnit",
+          "type": "string",
+          "units": ""
+        },
+        {
+          "table": 1,
+          "name": "Tags",
+          "type": "string array",
+          "units": "an array of tags for this workout"
+        }
+      ],
+      "exampleKeys": [
+        "AthleteId",
+        "Title",
+        "WorkoutDay",
+        "TotalTimePlanned",
+        "WorkoutType",
+        "Structure"
+      ]
+    },
+    {
+      "page": "Workouts-Delete-Athlete-Workouts-By-Id",
+      "url": "https://github.com/TrainingPeaks/PartnersAPI/wiki/Workouts-Delete-Athlete-Workouts-By-Id",
+      "sha256": "9b0a5c3f09a1e5a2c6af92a5d71d954e4583447ba239934adaebb38a1c13c05c",
+      "tableFields": [],
+      "exampleKeys": []
+    },
+    {
+      "page": "Workouts-Delete",
+      "url": "https://github.com/TrainingPeaks/PartnersAPI/wiki/Workouts-Delete",
+      "sha256": "70076f9f54da79b9cc2d2cbaac103d369ff16a6fa882ea5245395d8fdc816ca8",
+      "tableFields": [],
+      "exampleKeys": []
+    },
+    {
+      "page": "Workouts-Get-Athlete-Changes",
+      "url": "https://github.com/TrainingPeaks/PartnersAPI/wiki/Workouts-Get-Athlete-Changes",
+      "sha256": "07d887383b8422e565b87f6550501e8941ec80f4ed91053bc6011fe5a24f810b",
+      "tableFields": [],
+      "exampleKeys": [
+        "Deleted",
+        "Modified",
+        "LastModifiedDate",
+        "Id",
+        "AthleteId",
+        "WorkoutType",
+        "Title",
+        "WorkoutDay"
+      ]
+    },
+    {
+      "page": "Workouts-Get-Athlete-Details",
+      "url": "https://github.com/TrainingPeaks/PartnersAPI/wiki/Workouts-Get-Athlete-Details",
+      "sha256": "a478cf5a91210e35f6239a6dbb8129daca1b330f36faaed0cadc0230f4d8eb50",
+      "tableFields": [],
+      "exampleKeys": [
+        "WorkoutId",
+        "WorkoutChannels",
+        "Channels",
+        "Data",
+        "Event",
+        "MillisecondOffset",
+        "Values",
+        "SwimStats",
+        "PoolLength",
+        "PoolLengthUnit",
+        "Lengths",
+        "Id",
+        "StartTimeMs",
+        "EndTimeMs",
+        "StartDistance",
+        "TotalElapsedTime",
+        "TotalTimerTime",
+        "TotalStrokes",
+        "SpeedAverage",
+        "StrokeCount",
+        "CadenceAverage",
+        "SwimStroke",
+        "SwimLengthType",
+        "Swolf",
+        "HeartRateAverage",
+        "Stats",
+        "StartLengthIndex",
+        "EndLengthIndex",
+        "ElapsedTimeMs",
+        "MovingTimeMs",
+        "StoppedTimeMs",
+        "Distance",
+        "DistanceNonDrill",
+        "DistanceDrill",
+        "PaceMinimum",
+        "PaceMaximum",
+        "PaceAverage",
+        "StrokeRateMinimum",
+        "StrokeRateMaximum",
+        "StrokeRateAverage",
+        "StrokesPerLengthMinimum",
+        "StrokesPerLengthMaximum",
+        "StrokesPerLengthAverage",
+        "SwolfAverage",
+        "DistancePerStroke",
+        "HeartRateMinimum",
+        "HeartRateMaximum",
+        "WorkoutStats",
+        "Name",
+        "Tss",
+        "TssCalculationMethod",
+        "IF",
+        "SpeedMaximum",
+        "SpeedMinimum",
+        "NormalizedSpeed",
+        "NormalizedPower",
+        "PowerAverage",
+        "PowerMaximum",
+        "PowerMinimum",
+        "TorqueAverage",
+        "TorqueMaximum",
+        "TorqueMinimum",
+        "TempMin",
+        "TempAvg",
+        "TempMax",
+        "CadenceMaximum",
+        "CadenceMinimum",
+        "Energy",
+        "ElevationGain",
+        "ElevationLoss",
+        "ElevationMinimum",
+        "ElevationAverage",
+        "ElevationMaximum",
+        "Grade",
+        "EfficiencyFactor",
+        "EnergyRight",
+        "PowerPulseDecoupling",
+        "SpeedPulseDecoupling",
+        "PowerBalanceRight",
+        "PowerBalanceLeft",
+        "VAM",
+        "VAMWattsPerKg",
+        "WattsPerKg",
+        "VI",
+        "LapStats"
+      ]
+    },
+    {
+      "page": "Workouts-Get-Athlete-Mean-Max-Data",
+      "url": "https://github.com/TrainingPeaks/PartnersAPI/wiki/Workouts-Get-Athlete-Mean-Max-Data",
+      "sha256": "d32372fffed31caf3d5c03f19b87b6e0275d53148a77bc139cc6707ed954331d",
+      "tableFields": [],
+      "exampleKeys": [
+        "WorkoutId",
+        "MeanMaxHeartRates",
+        "MeanMaxes",
+        "MeanMaxPowers",
+        "MeanMaxCadences",
+        "MeanMaxSpeeds",
+        "MeanMaxSpeedsByDistance",
+        "HalfMarathon",
+        "Marathon"
+      ]
+    },
+    {
+      "page": "Workouts-Get-Athlete-Time-in-Zones",
+      "url": "https://github.com/TrainingPeaks/PartnersAPI/wiki/Workouts-Get-Athlete-Time-in-Zones",
+      "sha256": "52eca73cfa9ee9c7dd3d7c3dc2c74ded4df082b2c7dd4b8aa9fd7a908a4b4a89",
+      "tableFields": [],
+      "exampleKeys": [
+        "WorkoutId",
+        "TimeInHeartRateZones",
+        "TimeInZones",
+        "Seconds",
+        "Minimum",
+        "Maximum",
+        "Label",
+        "Threshold",
+        "Resting",
+        "TimeInPowerZones",
+        "TimeInSpeedZones"
+      ]
+    },
+    {
+      "page": "Workouts-Get-Athlete-Workouts-By-Id",
+      "url": "https://github.com/TrainingPeaks/PartnersAPI/wiki/Workouts-Get-Athlete-Workouts-By-Id",
+      "sha256": "395990df1765a2d46f1ff4b4d77e5dae43406fbe1fd0e842b45f53b01fa9145b",
+      "tableFields": [],
+      "exampleKeys": [
+        "Distance",
+        "Id",
+        "StartTime",
+        "TotalTime",
+        "WorkoutType"
+      ]
+    },
+    {
+      "page": "Workouts-Get-Athlete-Workouts",
+      "url": "https://github.com/TrainingPeaks/PartnersAPI/wiki/Workouts-Get-Athlete-Workouts",
+      "sha256": "cf8a0894a9804b13599dc5eb4cc27f30c6350c31422176505d3803572ea20585",
+      "tableFields": [],
+      "exampleKeys": [
+        "Distance",
+        "Id",
+        "StartTime",
+        "TotalTime",
+        "WorkoutType"
+      ]
+    },
+    {
+      "page": "Workouts-Get-By-Id",
+      "url": "https://github.com/TrainingPeaks/PartnersAPI/wiki/Workouts-Get-By-Id",
+      "sha256": "ed7bcf8ae1664705339dd094f3ca75931ea3d7d73dff9369a960c7c684e28a87",
+      "tableFields": [],
+      "exampleKeys": [
+        "Distance",
+        "Id",
+        "StartTime",
+        "TotalTime",
+        "WorkoutType"
+      ]
+    },
+    {
+      "page": "Workouts-Get-Changed-For-Athlete",
+      "url": "https://github.com/TrainingPeaks/PartnersAPI/wiki/Workouts-Get-Changed-For-Athlete",
+      "sha256": "c748f67be177a71aa8e29c537ea7ae9f7ea75749f37fb13412d747c4ff74b50d",
+      "tableFields": [],
+      "exampleKeys": [
+        "Deleted",
+        "Modified",
+        "LastModifiedDate",
+        "Id",
+        "AthleteId",
+        "WorkoutType",
+        "Title",
+        "WorkoutDay"
+      ]
+    },
+    {
+      "page": "Workouts-Get-Changed",
+      "url": "https://github.com/TrainingPeaks/PartnersAPI/wiki/Workouts-Get-Changed",
+      "sha256": "75cec4621f6fa58dd7d6e4a6aa49459be7d621d659200496691e726407784b24",
+      "tableFields": [],
+      "exampleKeys": [
+        "Deleted",
+        "Modified",
+        "LastModifiedDate",
+        "Id",
+        "AthleteId",
+        "WorkoutType",
+        "Title",
+        "WorkoutDay"
+      ]
+    },
+    {
+      "page": "Workouts-Get-Changes",
+      "url": "https://github.com/TrainingPeaks/PartnersAPI/wiki/Workouts-Get-Changes",
+      "sha256": "0eac661cf978f945e7927cb7f45b6623b9e7c38001ae275c0ccca31618195579",
+      "tableFields": [],
+      "exampleKeys": [
+        "Deleted",
+        "Modified",
+        "LastModifiedDate",
+        "Id",
+        "AthleteId",
+        "WorkoutType",
+        "Title",
+        "WorkoutDay"
+      ]
+    },
+    {
+      "page": "Workouts-Get-Details",
+      "url": "https://github.com/TrainingPeaks/PartnersAPI/wiki/Workouts-Get-Details",
+      "sha256": "3f324c9934a45f95dcfbc5feabb513b53e5505e4f8c82a27b933312c6310e2ca",
+      "tableFields": [],
+      "exampleKeys": [
+        "WorkoutId",
+        "WorkoutChannels",
+        "Channels",
+        "Data",
+        "Event",
+        "MillisecondOffset",
+        "Values",
+        "SwimStats",
+        "PoolLength",
+        "PoolLengthUnit",
+        "Lengths",
+        "Id",
+        "StartTimeMs",
+        "EndTimeMs",
+        "StartDistance",
+        "TotalElapsedTime",
+        "TotalTimerTime",
+        "TotalStrokes",
+        "SpeedAverage",
+        "StrokeCount",
+        "CadenceAverage",
+        "SwimStroke",
+        "SwimLengthType",
+        "Swolf",
+        "HeartRateAverage",
+        "Stats",
+        "StartLengthIndex",
+        "EndLengthIndex",
+        "ElapsedTimeMs",
+        "MovingTimeMs",
+        "StoppedTimeMs",
+        "Distance",
+        "DistanceNonDrill",
+        "DistanceDrill",
+        "PaceMinimum",
+        "PaceMaximum",
+        "PaceAverage",
+        "StrokeRateMinimum",
+        "StrokeRateMaximum",
+        "StrokeRateAverage",
+        "StrokesPerLengthMinimum",
+        "StrokesPerLengthMaximum",
+        "StrokesPerLengthAverage",
+        "SwolfAverage",
+        "DistancePerStroke",
+        "HeartRateMinimum",
+        "HeartRateMaximum",
+        "WorkoutStats",
+        "Name",
+        "Tss",
+        "TssCalculationMethod",
+        "IF",
+        "SpeedMaximum",
+        "SpeedMinimum",
+        "NormalizedSpeed",
+        "NormalizedPower",
+        "PowerAverage",
+        "PowerMaximum",
+        "PowerMinimum",
+        "TorqueAverage",
+        "TorqueMaximum",
+        "TorqueMinimum",
+        "TempMin",
+        "TempAvg",
+        "TempMax",
+        "CadenceMaximum",
+        "CadenceMinimum",
+        "Energy",
+        "ElevationGain",
+        "ElevationLoss",
+        "ElevationMinimum",
+        "ElevationAverage",
+        "ElevationMaximum",
+        "Grade",
+        "EfficiencyFactor",
+        "EnergyRight",
+        "PowerPulseDecoupling",
+        "SpeedPulseDecoupling",
+        "PowerBalanceRight",
+        "PowerBalanceLeft",
+        "VAM",
+        "VAMWattsPerKg",
+        "WattsPerKg",
+        "VI",
+        "LapStats"
+      ]
+    },
+    {
+      "page": "Workouts-Get-Mean-Max-Data",
+      "url": "https://github.com/TrainingPeaks/PartnersAPI/wiki/Workouts-Get-Mean-Max-Data",
+      "sha256": "e5a321d95dcda8735320874f58cb0b973f26626153329c3b02602074a281357f",
+      "tableFields": [],
+      "exampleKeys": [
+        "WorkoutId",
+        "MeanMaxHeartRates",
+        "MeanMaxes",
+        "MeanMaxPowers",
+        "MeanMaxCadences",
+        "MeanMaxSpeeds",
+        "MeanMaxSpeedsByDistance",
+        "HalfMarathon",
+        "Marathon"
+      ]
+    },
+    {
+      "page": "Workouts-Get-Time-in-Zones",
+      "url": "https://github.com/TrainingPeaks/PartnersAPI/wiki/Workouts-Get-Time-in-Zones",
+      "sha256": "f570aed185dc20cc336f6e7549bd57998353b720bedc9fa2f026bda4f09208c2",
+      "tableFields": [],
+      "exampleKeys": [
+        "WorkoutId",
+        "TimeInHeartRateZones",
+        "TimeInZones",
+        "Seconds",
+        "Minimum",
+        "Maximum",
+        "Label",
+        "Threshold",
+        "Resting",
+        "TimeInPowerZones",
+        "TimeInSpeedZones"
+      ]
+    },
+    {
+      "page": "Workouts-Get",
+      "url": "https://github.com/TrainingPeaks/PartnersAPI/wiki/Workouts-Get",
+      "sha256": "16314ab518d356fab181e606a15ec0fa71773f128639b318541c963d27dcfe16",
+      "tableFields": [],
+      "exampleKeys": [
+        "Distance",
+        "Id",
+        "StartTime",
+        "TotalTime",
+        "WorkoutType"
+      ]
+    },
+    {
+      "page": "Workouts-Object",
+      "url": "https://github.com/TrainingPeaks/PartnersAPI/wiki/Workouts-Object",
+      "sha256": "8878168c3c9c180193b4c053dbae5e45537e0f26c738c12e55800f6bcef2dcb3",
+      "tableFields": [
+        {
+          "table": 1,
+          "name": "AthleteId",
+          "type": "int",
+          "units": ""
+        },
+        {
+          "table": 1,
+          "name": "Completed",
+          "type": "bool",
+          "units": ""
+        },
+        {
+          "table": 1,
+          "name": "Description",
+          "type": "string",
+          "units": ""
+        },
+        {
+          "table": 1,
+          "name": "Distance",
+          "type": "float",
+          "units": "meters"
+        },
+        {
+          "table": 1,
+          "name": "DistancePlanned",
+          "type": "float",
+          "units": "meters"
+        },
+        {
+          "table": 1,
+          "name": "Id",
+          "type": "long",
+          "units": ""
+        },
+        {
+          "table": 1,
+          "name": "LastModifiedDate",
+          "type": "datetime",
+          "units": ""
+        },
+        {
+          "table": 1,
+          "name": "PreActivityComment",
+          "type": "string",
+          "units": ""
+        },
+        {
+          "table": 1,
+          "name": "StartTime",
+          "type": "datetime",
+          "units": "Date/Time, local time"
+        },
+        {
+          "table": 1,
+          "name": "StartTimePlanned",
+          "type": "datetime",
+          "units": "Date/Time, local time"
+        },
+        {
+          "table": 1,
+          "name": "Structure",
+          "type": "json string",
+          "units": "[Workout Structure Object](Workout-Structure-Object)"
+        },
+        {
+          "table": 1,
+          "name": "Title",
+          "type": "string",
+          "units": ""
+        },
+        {
+          "table": 1,
+          "name": "TotalTime",
+          "type": "float",
+          "units": "decimal hours"
+        },
+        {
+          "table": 1,
+          "name": "TotalTimePlanned",
+          "type": "float",
+          "units": "decimal hours"
+        },
+        {
+          "table": 1,
+          "name": "WorkoutDay",
+          "type": "datetime",
+          "units": "Date, local time"
+        },
+        {
+          "table": 1,
+          "name": "WorkoutFileFormats",
+          "type": "string array",
+          "units": ""
+        },
+        {
+          "table": 1,
+          "name": "WorkoutType",
+          "type": "string",
+          "units": ""
+        },
+        {
+          "table": 1,
+          "name": "Url",
+          "type": "string",
+          "units": ""
+        },
+        {
+          "table": 2,
+          "name": "CadenceAverage",
+          "type": "int",
+          "units": "RPM/SPM"
+        },
+        {
+          "table": 2,
+          "name": "CadenceMaximum",
+          "type": "int",
+          "units": "RPM/SPM"
+        },
+        {
+          "table": 2,
+          "name": "Calories",
+          "type": "int",
+          "units": "kcals"
+        },
+        {
+          "table": 2,
+          "name": "CaloriesPlanned",
+          "type": "int",
+          "units": "kcals"
+        },
+        {
+          "table": 2,
+          "name": "ElevationAverage",
+          "type": "float",
+          "units": "meters"
+        },
+        {
+          "table": 2,
+          "name": "ElevationGain",
+          "type": "float",
+          "units": "meters"
+        },
+        {
+          "table": 2,
+          "name": "ElevationGainPlanned",
+          "type": "float",
+          "units": "meters"
+        },
+        {
+          "table": 2,
+          "name": "ElevationLoss",
+          "type": "float",
+          "units": "meters"
+        },
+        {
+          "table": 2,
+          "name": "ElevationMaximum",
+          "type": "float",
+          "units": "meters"
+        },
+        {
+          "table": 2,
+          "name": "ElevationMinimum",
+          "type": "float",
+          "units": "meters"
+        },
+        {
+          "table": 2,
+          "name": "Energy",
+          "type": "float",
+          "units": "kilojoules"
+        },
+        {
+          "table": 2,
+          "name": "EnergyPlanned",
+          "type": "float",
+          "units": "kilojoules"
+        },
+        {
+          "table": 2,
+          "name": "Feeling",
+          "type": "int",
+          "units": "scale of 0 to 10"
+        },
+        {
+          "table": 2,
+          "name": "HeartRateAverage",
+          "type": "int",
+          "units": "bpm"
+        },
+        {
+          "table": 2,
+          "name": "HeartRateMaximum",
+          "type": "int",
+          "units": "bpm"
+        },
+        {
+          "table": 2,
+          "name": "HeartRateMinimum",
+          "type": "int",
+          "units": "bpm"
+        },
+        {
+          "table": 2,
+          "name": "IF",
+          "type": "float",
+          "units": ""
+        },
+        {
+          "table": 2,
+          "name": "IFPlanned",
+          "type": "float",
+          "units": ""
+        },
+        {
+          "table": 2,
+          "name": "NormalizedPower",
+          "type": "float",
+          "units": "watts"
+        },
+        {
+          "table": 2,
+          "name": "NormalizedSpeed",
+          "type": "float",
+          "units": "m/s"
+        },
+        {
+          "table": 2,
+          "name": "PowerAverage",
+          "type": "int",
+          "units": "watts"
+        },
+        {
+          "table": 2,
+          "name": "PowerMaximum",
+          "type": "int",
+          "units": "watts"
+        },
+        {
+          "table": 2,
+          "name": "Rpe",
+          "type": "int",
+          "units": "Rated perceived exertion scale scale of 1 to 10"
+        },
+        {
+          "table": 2,
+          "name": "Tags",
+          "type": "string array",
+          "units": "an array of tags for this workout"
+        },
+        {
+          "table": 2,
+          "name": "TempAvg",
+          "type": "float",
+          "units": "celsius"
+        },
+        {
+          "table": 2,
+          "name": "TempMax",
+          "type": "float",
+          "units": "celsius"
+        },
+        {
+          "table": 2,
+          "name": "TempMin",
+          "type": "float",
+          "units": "celsius"
+        },
+        {
+          "table": 2,
+          "name": "TorqueAverage",
+          "type": "float",
+          "units": "Nm"
+        },
+        {
+          "table": 2,
+          "name": "TorqueMaximum",
+          "type": "float",
+          "units": "Nm"
+        },
+        {
+          "table": 2,
+          "name": "TssActual",
+          "type": "float",
+          "units": ""
+        },
+        {
+          "table": 2,
+          "name": "TssCalculationMethod",
+          "type": "String",
+          "units": ""
+        },
+        {
+          "table": 2,
+          "name": "TssPlanned",
+          "type": "float",
+          "units": ""
+        },
+        {
+          "table": 2,
+          "name": "VelocityAverage",
+          "type": "float",
+          "units": "m/s"
+        },
+        {
+          "table": 2,
+          "name": "VelocityMaximum",
+          "type": "float",
+          "units": "m/s"
+        },
+        {
+          "table": 2,
+          "name": "VelocityPlanned",
+          "type": "float",
+          "units": "m/s"
+        },
+        {
+          "table": 3,
+          "name": "Hidden",
+          "type": "bool",
+          "units": ""
+        },
+        {
+          "table": 3,
+          "name": "Locked",
+          "type": "bool",
+          "units": ""
+        }
+      ],
+      "exampleKeys": [
+        "AthleteId",
+        "CadenceAverage",
+        "CadenceMaximum",
+        "Calories",
+        "Completed",
+        "Distance",
+        "ElevationAverage",
+        "ElevationGain",
+        "ElevationLoss",
+        "ElevationMaximum",
+        "ElevationMinimum",
+        "Energy",
+        "HeartRateAverage",
+        "HeartRateMaximum",
+        "HeartRateMinimum",
+        "IF",
+        "Id",
+        "NormalizedPower",
+        "PowerAverage",
+        "PowerMaximum",
+        "StartTime",
+        "TempAvg",
+        "TempMax",
+        "TempMin",
+        "TotalTime",
+        "TssActual",
+        "TssCalculationMethod",
+        "VelocityAverage",
+        "VelocityMaximum",
+        "WorkoutDay",
+        "WorkoutType"
+      ]
+    },
+    {
+      "page": "Workouts-Update",
+      "url": "https://github.com/TrainingPeaks/PartnersAPI/wiki/Workouts-Update",
+      "sha256": "6e419e426dfc40b90c647e8a6f4468f5ec18eff1d3f6557c804a14a8cb4842f4",
+      "tableFields": [],
+      "exampleKeys": [
+        "Id",
+        "AthleteId",
+        "Title",
+        "WorkoutDay",
+        "TotalTimePlanned",
+        "WorkoutType",
+        "Structure"
+      ]
+    },
+    {
+      "page": "_Footer",
+      "url": "https://github.com/TrainingPeaks/PartnersAPI/wiki/_Footer",
+      "sha256": "948ea3e49f0b6ace84502feb981b74c2479fde99c88e392d4f55c8e390eeaea2",
+      "tableFields": [],
+      "exampleKeys": []
+    },
+    {
+      "page": "_Sidebar",
+      "url": "https://github.com/TrainingPeaks/PartnersAPI/wiki/_Sidebar",
+      "sha256": "caaf65c1b7d6c5e2d6cf424cca356b15fbb0ff5c1c9d5a118508a985ebddcb41",
+      "tableFields": [],
+      "exampleKeys": []
+    }
+  ]
+}

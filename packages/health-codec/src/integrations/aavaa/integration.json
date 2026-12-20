@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "id": "aavaa",
+  "name": "AAVAA V3 raw notifications",
+  "kind": "integration",
+  "guide": "../../../AAVAA.md",
+  "routes": [
+    {
+      "kind": "codec",
+      "status": "Independent bounded notification/frame decoder and typed host-source common handles implemented; direct radio/setup/firmware/platform and physical acceptance remain host-provided or pending",
+      "sources": [
+        "codec.ts",
+        "device.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/aavaa"
+      ]
+    }
+  ],
+  "shared": [
+    {
+      "path": "../../api/notification.ts",
+      "description": "Typed host notification lifecycle, idle decode gating, bounded callback credit and concrete native stop diagnostics"
+    },
+    {
+      "path": "../../api/callback.ts",
+      "description": "Shared exclusive-reader/cancellation/buffer limits"
+    }
+  ],
+  "commonHandles": [
+    {
+      "name": "aavaaV3Device",
+      "source": "device.ts",
+      "import": "health-codec/local/aavaa"
+    }
+  ]
+}

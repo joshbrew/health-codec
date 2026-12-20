@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "id": "biolistener",
+  "name": "BioListener8",
+  "kind": "integration",
+  "guide": "../../../BIOLISTENER.md",
+  "routes": [
+    {
+      "kind": "native",
+      "status": "Explicit reverse-TCP BrainFlow8-channel/default+auxiliary profile,playback and actual simulated-peer validation;SDK framing and physical/network gates remain",
+      "sources": [
+        "../../../../health-codec-node/src/integrations/biolistener/brainflow.mjs",
+        "../../../../health-codec-node/src/integrations/brainflow/profiles.mjs"
+      ],
+      "entrypoints": [
+        "health-codec-node/profiles"
+      ]
+    }
+  ],
+  "shared": [
+    {
+      "path": "../../../../health-codec-node/src/integrations/brainflow/native.mjs",
+      "purpose": "Existing isolated native backend;no model-specific runtime dependency"
+    },
+    {
+      "path": "../../api/pull.ts",
+      "purpose": "Common bounded demand-driven reader and lifecycle"
+    }
+  ],
+  "commonHandles": [
+    {
+      "name": "brainFlowProfileDevice",
+      "source": "../../../../health-codec-node/src/integrations/brainflow/profiles.mjs",
+      "import": "health-codec-node/profiles"
+    }
+  ]
+}

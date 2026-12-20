@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-11-04",
+  "factory": "novintFalconDevice",
+  "commonImport": "health-codec-node/novint-falcon/device",
+  "nativeImport": "health-codec-node/novint-falcon",
+  "backendContracts": [
+    "monitor-source.json",
+    "libusb-source.json",
+    "source.json"
+  ],
+  "runtime": "pullDevice demand-driven consumer ownership over one explicitly selected isolated native owner",
+  "metrics": {
+    "activity": {
+      "getter": "getActivity",
+      "stream": "activity",
+      "data": "{frames:readonly NovintFalconFrame[]}",
+      "raw": "{sequence,metric:activity,backend,activity,reading};reading keeps the selected native chunks/transfers and receipts",
+      "units": "native signed16-bit encoder counts;no meters,force,physiological measurement or source clock inferred"
+    },
+    "profile": {
+      "getter": "getProfile",
+      "data": "owned backend-specific startup metadata including retained startup exchange",
+      "nativeIO": false
+    }
+  },
+  "commands": {
+    "status": "lifecycle,counters,pinned identity,native stats and owned cleanup snapshot;no native I/O"
+  },
+  "callback": {
+    "name": "onObservation",
+    "awaited": true,
+    "frequency": "one requested common batch,not each packet",
+    "startupCallback": false,
+    "wholePayloadCopy": false,
+    "throw": "sanitize callback failure and retire native owner",
+    "cancel": "session AbortSignal races unresolved promises;application should cooperate"
+  },
+  "ownership": {
+    "startup": "no common priming/replay;native one liveness exchange retained in profile",
+    "consumer": "one common reader credit,held through yielded result/callback;no prefetch/heartbeat/idle polling",
+    "setup": "only startup signal accepted;all backend/path/identity/firmware/mode/budget options host-pinned",
+    "nativeApi": "full selected native connection;direct reads bypass common callbacks and must not interleave with held common credit",
+    "cleanup": "retain original backend receipt through startup/read/disconnect/unsolicited exit;forced cleanup rejects common disconnect;actual process exit required"
+  },
+  "remaining": [
+    "vendor/driver/firmware/physical/platform/throughput acceptance priority1,last"
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "id": "senso",
+  "name": "Senso DK3 and Data Provider source protocols",
+  "kind": "integration",
+  "guide": "../../../SENSO.md",
+  "routes": [
+    {
+      "kind": "codec",
+      "status": "Stage1/4 implemented:typed DK3/driver source packets,bounded JSON/LF framing,34 observed effect IDs and pure commands. Connected reads use the optional Node entry.",
+      "sources": [
+        "types.ts",
+        "reader.ts",
+        "framer.ts",
+        "writer.ts",
+        "constants.ts",
+        "options.ts",
+        "error.ts",
+        "source.json",
+        "NOTICE"
+      ],
+      "entrypoints": [
+        "health-codec/local/senso"
+      ]
+    },
+    {
+      "kind": "native",
+      "status": "Selected software baseline4/4 implemented:fixed-worker TCP/UDP,canonical common reads/native .api/callbacks/cache,host-limited finite older-driver output,and authenticated server registry with per-audience metadata/output admission and retained cleanup quarantine.79 focused checks and offline strict no-backend HTTP driver-TCP/DK3-UDP proof pass. Physical/runtime acceptance remains last;BLE/DK3 finite timing-stop stay source-gated.",
+      "sources": [
+        "source.json",
+        "native-source.json",
+        "../../../SENSO.md",
+        "../../../../health-codec-node/src/senso.mjs",
+        "../../../../health-codec-node/src/senso.d.ts",
+        "../../../../health-codec-node/src/integrations/senso/client.mjs",
+        "../../../../health-codec-node/src/integrations/senso/worker.mjs",
+        "../../../../health-codec-node/src/integrations/senso/options.mjs",
+        "../../../../health-codec-node/src/integrations/senso/README.md",
+        "device-source.json",
+        "../../../SENSO-DEVICE.md",
+        "../../../../health-codec-node/src/senso-device.mjs",
+        "../../../../health-codec-node/src/senso-device.d.ts",
+        "../../../../health-codec-node/src/integrations/senso/device.mjs",
+        "output-source.json",
+        "../../../../health-codec-node/src/integrations/senso/output.mjs",
+        "server-source.json",
+        "../../../SENSO-SERVER.md",
+        "../../../../health-codec-node/src/integrations/senso/server.mjs",
+        "../../../../health-codec-node/src/integrations/senso/server.d.ts"
+      ],
+      "entrypoints": [
+        "health-codec-node/senso",
+        "health-codec-node/senso/device",
+        "health-codec-node/senso/server"
+      ]
+    },
+    {
+      "kind": "bluetooth",
+      "status": "Direct BLE gated:older source repeats UUIDs and lacks complete signedness/scales;DK3 Android is not a verified browser/Capacitor GATT profile.",
+      "sources": [
+        "source.json",
+        "../../../SENSO.md"
+      ],
+      "entrypoints": []
+    }
+  ],
+  "shared": [
+    {
+      "path": "../../files/json.ts",
+      "description": "Canonical bounded duplicate-safe JSON parser."
+    },
+    {
+      "path": "../../files/binary.ts",
+      "description": "Strict UTF8 byte length only."
+    },
+    {
+      "path": "../../local/haptics-request.ts",
+      "description": "Canonical own-data field validation only;no haptic owner."
+    }
+  ],
+  "access": {
+    "kind": "device",
+    "description": "Selected TCP/UDP software baseline4/4:common/native device,finite older-driver controls and authenticated registry;BLE/DK3 finite timing-stop gated,physical acceptance last."
+  },
+  "commonHandles": [
+    {
+      "name": "sensoDevice",
+      "import": "health-codec-node/senso/device",
+      "source": "../../../../health-codec-node/src/integrations/senso/device.mjs"
+    }
+  ]
+}

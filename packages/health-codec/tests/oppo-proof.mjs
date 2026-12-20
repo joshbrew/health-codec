@@ -1,0 +1,16 @@
+/** Synthetic canonical native-store boundary; no OPPO capture or sync/model guarantee. */
+export async function proveOppo(loadDevice,loadApi){
+  const{oppoHealthDevice}=await loadDevice(),{createHealthApi}=await loadApi(),check=(v,m)=>{if(!v)throw Error(m);};
+  for(const provider of['health-connect','healthkit']){
+    let reads=0,prompts=0;const originAppIds=['observed.oppo.fixture'],metrics=provider==='healthkit'?['steps']:['steps','hrvRmssd','skinTemperature'];
+    const access=async q=>({provider,readAccess:Object.fromEntries(q.metrics.map(m=>[m,provider==='healthkit'?'unknown':'granted']))});
+    const bridge={availability:async()=>({provider,platform:provider==='healthkit'?'ios':'android',availability:'available',metrics,originFiltering:{version:1,appIds:true,history:true,changes:true}}),readAccess:access,requestReadAccess:async q=>{prompts++;return{...await access(q),promptCompleted:true};},cancel:async()=>{},readHistory:async q=>{reads++;check(q.originAppIds[0]===originAppIds[0],'pinned publisher');const base={id:'native-record',metric:q.metric,nativeType:'SyntheticNativeRecord',origin:{appId:originAppIds[0]},startTimeMs:0,endTimeMs:2000,startZoneOffsetSeconds:-3600};return{provider,originAppIds:q.originAppIds,changes:[{type:'upsert',record:q.metric==='skinTemperature'?{...base,kind:'skin-temperature',unit:'degC',measurementLocation:0,deltas:[{timeMs:0,deltaCelsius:0},{timeMs:1000,deltaCelsius:-.25}]}:{...base,kind:'quantity',unit:q.metric==='steps'?'count':'ms',value:q.metric==='steps'?0:31.25}}],hasMore:false};}};
+    const definition=oppoHealthDevice({provider,originAppIds,bridge,targetUserId:'owner',deviceId:'phone-store',connectionId:'history',records:provider==='healthkit'?{steps:'steps'}:{steps:'steps',hrv:'hrvRmssd',temperature:'skinTemperature'}});check(reads===0&&prompts===0&&!('getSleep'in definition)&&!('getActivity'in definition),'inert selected keys');
+    const watch=createHealthApi({watch:definition}).device('watch');const setup=await watch.start({});check(reads===0&&prompts===0,'no implicit data/prompt');
+    const q={fromTimeMs:0,toTimeMs:3000},steps=await watch.getSteps(q);check(steps.status==='ok'&&steps.raw===steps.data.steps&&steps.raw.changes[0].record.value===0,'canonical zero');check(steps.raw.originAppIds[0]===originAppIds[0]&&steps.raw.changes[0].record.startZoneOffsetSeconds===-3600,'publisher/clock');
+    if(provider==='health-connect'){const hrv=await watch.getHrv(q),skin=await watch.getTemperature(q);check(hrv.raw.metric==='hrvRmssd'&&hrv.raw.changes[0].record.value===31.25,'RMSSD');check(skin.raw.changes[0].record.deltasCelsius instanceof Float64Array&&skin.raw.changes[0].record.deltasCelsius[1]===-.25,'typed deltas');}
+    else check(!('getHrv'in definition)&&!('getActivity'in definition),'no inferred Apple writes');
+    check(typeof watch.api.historyPage==='function'&&(await watch.getProfile()).data.profile.provider===provider,'concrete API/profile');await watch.disconnect();check(watch.api.closed,'owned close');
+  }
+  return{bothNativeProviders:true,configuredGettersOnly:true,nativePublisherScope:true,canonicalPage:true,nativeZeroAndClock:true,nativeHrvStatistic:true,typedSkinDeltas:true,fullNativeApi:true,noImplicitDataOrPrompt:true,noInferredCalorieWrite:true,cleanDisconnect:true,physicalOppo:false,nativePhoneStore:false,newBackend:false};
+}

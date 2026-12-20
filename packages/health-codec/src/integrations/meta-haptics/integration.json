@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "id": "meta-haptics",
+  "name": "Meta haptic assets and rendering",
+  "kind": "integration",
+  "guide": "../../../META-HAPTICS.md",
+  "routes": [
+    {
+      "kind": "codec",
+      "status": "Selected .haptic/ACF parser and browser/worker renderer implemented independently of any native output backend.19 focused tests and135 pinned native-C comparisons;see renderer audit for exact scope.",
+      "sources": [
+        "types.ts",
+        "reader.ts",
+        "renderer.ts",
+        "source.json",
+        "NOTICE"
+      ],
+      "entrypoints": [
+        "health-codec/local/meta-haptics"
+      ]
+    },
+    {
+      "kind": "native",
+      "status": "Meta/OpenXR selected source baseline complete:2/2 stages. Typed app-owned XR_FB_haptic_pcm host/common handle and canonical single-dispatcher adapter;exact native XrResult/rate/zero-partial consumption,4000-sample float32 snapshot and lossless demand pump with explicit range policy. Separate source-only C++17 owner resolves actual SDK function pointers,enforces owner thread/focus/reentry/expiry,thread-safe terminal revocation,per-action/subaction leases and failed-stop quarantine;no SDK calls under lease lock,no polling/worker/server or loader/backend installed.20 new/39 affected JS checks,99 native-owner checks compiled against pinned real headers with simulated dispatch and a real revocation thread;strict321factory/concrete host hints,browser module-worker/MessageChannel and offline core-only installed declarations.6-file native source archive,zero runtime dependencies,core bundle excludes renderer/native backend. App supplies valid enabled-extension context/action bindings and its own transport;no standalone XR app or stock Unity/Unreal/Node bridge claim.187 folders/270 inert imports/321 common factories. Platform routes8/8;parent ownership/stop/resource/server review remains. Physical/runtime/headset and non-Windows ABI acceptance stay priority1,last.",
+      "sources": [
+        "openxr-types.ts",
+        "openxr-client.ts",
+        "openxr-device.ts",
+        "openxr-host.ts",
+        "openxr-pump.ts",
+        "openxr-source.json",
+        "../../../OPENXR-PCM.md",
+        "../../../../health-codec-openxr/include/health_codec_openxr/pcm_session.hpp",
+        "../../../../health-codec-openxr/src/pcm_session.cpp",
+        "../../../../health-codec-openxr/CMakeLists.txt",
+        "../../../../health-codec-openxr/README.md"
+      ],
+      "entrypoints": [
+        "health-codec/local/openxr-pcm"
+      ]
+    }
+  ],
+  "shared": [
+    {
+      "path": "../../files/json.ts",
+      "description": "Bounded strict JSON,duplicate-key and unsafe-number rejection."
+    },
+    {
+      "path": "../../local/haptics-request.ts",
+      "description": "Canonical own-data request validation;no getters or hidden behavior."
+    },
+    {
+      "path": "../../api/index.ts",
+      "description": "Canonical common setup/profile/commands/disconnect."
+    },
+    {
+      "path": "../../local/haptics-cue-session.ts",
+      "description": "Canonical finite native owner,late setup/abort/cleanup/quarantine."
+    }
+  ],
+  "commonHandles": [
+    {
+      "name": "openXrPcmDevice",
+      "source": "openxr-device.ts",
+      "import": "health-codec/local/openxr-pcm"
+    }
+  ]
+}

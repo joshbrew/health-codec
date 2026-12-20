@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "id": "nirx",
+  "name": "NIRx NIRStar / Aurora LSL",
+  "kind": "integration",
+  "guide": "../../../NIRX-AUDIT.md",
+  "routes": [
+    {
+      "kind": "native",
+      "status": "Selected NIRx baseline3/3 complete:typed observed LSL,host-pinned native/browser gateway,scoped standard SNIRF/readonly worker HTTP and final source/model/resource/access audit. Hardened native UID data-property pins and gateway control-character validation;16384-frame structural and actual browser/native proofs. Overall partial/gated for versioned native folders/.nirs,current accessory/control/TCP/API contracts and physical/current vendor acceptance. Public older-version native-file reader work is queued separately from access gates.",
+      "sources": [
+        "device.ts",
+        "gateway.ts",
+        "../../../../health-codec-node/src/integrations/nirx/device.mjs"
+      ],
+      "entrypoints": [
+        "health-codec/local/nirx",
+        "health-codec/local/nirs",
+        "health-codec-node/nirx"
+      ]
+    },
+    {
+      "kind": "file",
+      "status": "Host-attested standard SNIRF1.0/1.1 with exact SubjectID/tags,scoped native API and optional readonly file/worker HTTP;no native NIRx folder/.nirs parser or vendor-recording acceptance.",
+      "sources": [
+        "snirf.ts",
+        "../../../../health-codec-node/src/integrations/nirx/snirf.mjs"
+      ],
+      "entrypoints": [
+        "health-codec/files/nirx",
+        "health-codec-node/nirx/snirf"
+      ]
+    }
+  ],
+  "shared": [
+    {
+      "path": "../nirs/lsl.ts",
+      "description": "Shared exact-UID/units/geometry projection;native LSL transport is separate"
+    },
+    {
+      "path": "../nirs/observed.ts",
+      "description": "One bounded exact observed-publisher snapshot/check implementation shared with Artinis;software families remain explicit."
+    },
+    {
+      "path": "../nirs/pinned-gateway.ts",
+      "description": "One data-only host-pinned browser gateway setup shared by Artinis/NIRx;existing owned worker."
+    },
+    {
+      "path": "../../../../health-codec-node/src/integrations/nirs/pinned-device.mjs",
+      "description": "One host-fixed optional native LSL opener shared by Artinis/NIRx;backend remains lazy."
+    },
+    {
+      "path": "../snirf/scoped-device.ts",
+      "description": "One exact-subject/tag-scoped standard recording facade shared by Artinis,OBELAB and NIRx."
+    },
+    {
+      "path": "../../../../health-codec-node/src/integrations/snirf/scoped-device.mjs",
+      "description": "One host-fixed readonly file/bounds setup shared by Artinis,OBELAB and NIRx;optional backend only on open."
+    }
+  ],
+  "commonHandles": [
+    {
+      "name": "nirxDevice",
+      "source": "device.ts",
+      "import": "health-codec/local/nirx"
+    },
+    {
+      "name": "nirxGatewayDevice",
+      "source": "gateway.ts",
+      "import": "health-codec/local/nirx"
+    },
+    {
+      "name": "nirxDevice",
+      "source": "../../../../health-codec-node/src/integrations/nirx/device.mjs",
+      "import": "health-codec-node/nirx"
+    },
+    {
+      "name": "nirxSnirfDevice",
+      "source": "snirf.ts",
+      "import": "health-codec/files/nirx"
+    },
+    {
+      "name": "nirxSnirfDevice",
+      "source": "../../../../health-codec-node/src/integrations/nirx/snirf.mjs",
+      "import": "health-codec-node/nirx/snirf"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "schemaVersion":1,
+  "reviewedAt":"2026-11-02",
+  "integration":"home-assistant",
+  "contractVersion":"Home Assistant Core 2026.10.0",
+  "scope":"Step1/3:filtered native WebSocket subscription,compressed current cache and explicit native read tools. No historical REST,service actuation or live-server acceptance claimed.",
+  "sources":[
+    {"role":"Official current authentication,commands,ping and subscription documentation","url":"https://contributors.home-assistant.io/core/internals/websocket-api/"},
+    {"role":"Pinned selected entity filtering,permission checks,ACK/initial ordering,unsubscription,config/state/service/ping commands","url":"https://github.com/home-assistant/core/blob/2026.10.0/homeassistant/components/websocket_api/commands.py","ref":"2026.10.0"},
+    {"role":"Pinned addition/change/removal wire,attribute deletion,partial context and last_changed/updated delta semantics","url":"https://github.com/home-assistant/core/blob/2026.10.0/homeassistant/components/websocket_api/messages.py","ref":"2026.10.0"},
+    {"role":"Pinned full compressed state,optional lu and string/object context encoding","url":"https://github.com/home-assistant/core/blob/2026.10.0/homeassistant/core.py","ref":"2026.10.0"},
+    {"role":"Pinned compressed field names","url":"https://github.com/home-assistant/core/blob/2026.10.0/homeassistant/const.py","ref":"2026.10.0"},
+    {"role":"Pinned auth/current_user expected credentials/MFA/principal fields","url":"https://github.com/home-assistant/core/blob/2026.10.0/homeassistant/components/auth/__init__.py","ref":"2026.10.0"},
+    {"role":"Future REST/history/logbook contract research;not implemented in this increment","url":"https://contributors.home-assistant.io/core/internals/rest-api/"}
+  ],
+  "wireNotes":["auth_required then auth then auth_ok;native token remains host-owned","subscribe_entities always has a nonempty exact entity_ids array","Native successful result precedes initial a map;startup waits for both","a additions,c partial + and - diffs,r removals;lc without lu updates both","Context-ID-only diffs preserve earlier parent/user;explicit null clears","No coalesce_messages feature is enabled;each frame is a single bounded text object","Native API permission filtering is preserved;missing selected state does not prove forbidden or nonexistent","No unit,clinical identity,waveform,timezone or fresh acquisition is inferred"],
+  "distribution":{"independentImplementation":true,"homeAssistantRuntimeBundled":false,"vendorSourceBundled":false,"sourceLicense":"Apache-2.0","requiredThirdPartyRuntime":false},
+  "remaining":["Step2 separate optional REST current/history/logbook and auth-host setup","Step3 final source/permission/deployment/ownership review","Actual HA server/device/TLS/Origin/CSP/private-network and sustained-delivery acceptance priority1,last"]
+}

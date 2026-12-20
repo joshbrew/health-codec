@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "id": "tobii-pro",
+  "name": "Tobii Pro screen tracker SDK dictionaries",
+  "kind": "integration",
+  "guide": "../../../TOBII-PRO.md",
+  "routes": [
+    {
+      "kind": "codec",
+      "status": "Complete selected typed public SDK2.1 snapshots/common getters/control results,stream/subscription discriminants and bounded validation;browser-safe,no backend import",
+      "sources": [
+        "types.ts",
+        "codec.ts",
+        "device.ts",
+        "control-types.ts",
+        "controls.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/tobii-pro"
+      ]
+    },
+    {
+      "kind": "native",
+      "status": "Selected public PythonSDK2.1 baseline3/3 audited:isolated acquisition/discovery/granted controls/licenses/calibration and owned cleanup,offline package/73focused checks/source surface/performance recorded;host SDK/runtime/feature and priority1 hardware/platform acceptance remain",
+      "sources": [
+        "../../../../health-codec-node/src/integrations/tobii-pro/client.mjs",
+        "../../../../health-codec-node/src/integrations/tobii-pro/bridge.py",
+        "../../../../health-codec-node/src/integrations/tobii-pro/control-client.mjs",
+        "../../../../health-codec-node/src/integrations/tobii-pro/discovery.mjs",
+        "../../../../health-codec-node/src/integrations/tobii-pro/controls.py"
+      ],
+      "entrypoints": [
+        "health-codec-node/tobii-pro"
+      ]
+    }
+  ],
+  "shared": [
+    {
+      "path": "../../api/pull.ts",
+      "purpose": "One canonical demand reader/raw grouping and idle backoff"
+    },
+    {
+      "path": "../../rpc/wire.ts",
+      "purpose": "One authoritative lossless native-value format"
+    },
+    {
+      "path": "../../../../health-codec-node/src/transports/process/wire-process.mjs",
+      "purpose": "Existing bounded killable process transport"
+    },
+    {
+      "path": "../../../../health-codec-node/src/transports/process/python/health_wire.py",
+      "purpose": "Existing Python canonical wire/framing"
+    }
+  ],
+  "commonHandles": [
+    {
+      "name": "tobiiProSourceDevice",
+      "source": "device.ts",
+      "import": "health-codec/local/tobii-pro"
+    },
+    {
+      "name": "tobiiProDevice",
+      "source": "../../../../health-codec-node/src/integrations/tobii-pro/client.mjs",
+      "import": "health-codec-node/tobii-pro"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "id": "fitbit",
+  "name": "fitbit",
+  "kind": "integration",
+  "guide": "../../../GOOGLE-HEALTH.md",
+  "routes": [
+    {
+      "kind": "cloud",
+      "status": "implemented",
+      "sources": [
+        "../google-health/cloud/google-health.ts"
+      ],
+      "entrypoints": [
+        "health-codec/cloud/google-health"
+      ]
+    }
+  ],
+  "shared": [
+    {
+      "label": "Current shared cloud implementation",
+      "path": "../google-health"
+    }
+  ],
+  "commonHandles": [
+    {
+      "name": "googleHealthDevice",
+      "source": "../google-health/device.ts",
+      "import": "health-codec/api/sources"
+    }
+  ]
+}

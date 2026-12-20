@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "id": "airthings",
+  "name": "Airthings environmental sensors",
+  "kind": "integration",
+  "guide": "../../../AIRTHINGS.md",
+  "routes": [
+    {
+      "kind": "bluetooth",
+      "status": "Step2/3:four Wave current models plus opt-in packed diagnostics,passive metadata and isolated Atom Enhance EU/US/Corentium latest/connectivity. Observed service bindings;local history unavailable from reviewed paths,cloud/final review pending;physical last.",
+      "sources": [
+        "types.ts",
+        "codec.ts",
+        "client.ts",
+        "device.ts",
+        "error.ts",
+        "session.ts",
+        "diagnostics.ts",
+        "advertisement.ts",
+        "atom-types.ts",
+        "atom-cbor.ts",
+        "atom-codec.ts",
+        "atom-client.ts",
+        "atom-device.ts",
+        "source.json",
+        "NOTICE"
+      ],
+      "entrypoints": [
+        "health-codec/local/airthings",
+        "health-codec/local/airthings/atom"
+      ]
+    },
+    {
+      "kind": "cloud",
+      "status": "Selected REST review complete:current Consumer/26 Business read-only tools,auth and durable latest/history;known contract gaps explicit,live acceptance deferred.",
+      "sources": [
+        "cloud/common.ts",
+        "cloud/validation.ts",
+        "cloud/consumer.ts",
+        "cloud/business.ts",
+        "cloud/business-types.ts",
+        "cloud/business-routes.ts",
+        "cloud/business-contract.json",
+        "cloud/auth.ts",
+        "cloud/bootstrap.ts",
+        "cloud/provider.ts",
+        "cloud/devices.ts",
+        "cloud/archive-types.ts",
+        "cloud/source.json"
+      ],
+      "entrypoints": [
+        "health-codec/cloud/airthings-consumer",
+        "health-codec/cloud/airthings-business"
+      ]
+    },
+    {
+      "kind": "cloud",
+      "status": "Current MQTT Publisher and seven HTTPS webhook contracts,optional injected MQTT client,owned bounded callback lifecycle and authenticated REST reconciliation;retired broker not reimplemented.",
+      "sources": [
+        "cloud/push-types.ts",
+        "cloud/push-codec.ts",
+        "cloud/publisher.ts",
+        "cloud/webhooks.ts",
+        "cloud/push-source.json",
+        "final-source.json"
+      ],
+      "entrypoints": [
+        "health-codec/cloud/airthings-push"
+      ]
+    }
+  ],
+  "shared": [
+    {
+      "path": "../../transports/bluetooth/command-gatt.ts",
+      "description": "Canonical owned GATT leases and late IO fencing;shared private Airthings sessions,no duplicate BLE backend."
+    },
+    {
+      "path": "../../api/pull.ts",
+      "description": "Canonical common getter/stream demand and owned native API lifecycle."
+    },
+    {
+      "path": "../../cloud/engine.ts",
+      "description": "Canonical durable quota/credentials/ownership/retry/checkpoint coordinator;explicit client-credentials renewal capability."
+    },
+    {
+      "path": "../../api/callback.ts",
+      "description": "Canonical bounded callback buffers,awaited consumers,reader cancellation and cleanup;no duplicate streaming runtime."
+    }
+  ],
+  "commonHandles": [
+    {
+      "name": "airthingsDevice",
+      "source": "device.ts",
+      "import": "health-codec/local/airthings"
+    },
+    {
+      "name": "airthingsAtomDevice",
+      "source": "atom-device.ts",
+      "import": "health-codec/local/airthings/atom"
+    },
+    {
+      "name": "airthingsConsumerDevice",
+      "source": "cloud/devices.ts",
+      "import": "health-codec/cloud/airthings-consumer"
+    },
+    {
+      "name": "airthingsBusinessDevice",
+      "source": "cloud/devices.ts",
+      "import": "health-codec/cloud/airthings-business"
+    },
+    {
+      "name": "airthingsPublisherDevice",
+      "source": "cloud/publisher.ts",
+      "import": "health-codec/cloud/airthings-push"
+    }
+  ]
+}

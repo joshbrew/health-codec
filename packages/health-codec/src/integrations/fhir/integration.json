@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "id": "fhir",
+  "name": "FHIR R4 / SMART clinical standards",
+  "kind": "integration",
+  "guide": "../../../FHIR.md",
+  "routes": [
+    {
+      "kind": "cloud",
+      "status": "Independent R4 read/search/history, complete generated types, patient-bound common getters and SMART auth/token reuse implemented; no live EHR validation, writes, bulk, imaging or HL7 transport",
+      "sources": [
+        "client.ts",
+        "device.ts",
+        "smart.ts",
+        "http.ts",
+        "r4.ts"
+      ],
+      "entrypoints": [
+        "health-codec/clinical/fhir",
+        "health-codec/clinical/smart"
+      ]
+    }
+  ],
+  "shared": [
+    {
+      "path": "../../api/index.ts",
+      "description": "Common typed source lifecycle/read results and canonical .api"
+    }
+  ],
+  "commonHandles": [
+    {
+      "name": "fhirDevice",
+      "source": "device.ts",
+      "import": "health-codec/clinical/fhir"
+    }
+  ]
+}

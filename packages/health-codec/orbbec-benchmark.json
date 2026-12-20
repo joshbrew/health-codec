@@ -1,0 +1,150 @@
+{
+  "schemaVersion": 1,
+  "kind": "synthetic-orbbec-padded-frame-path",
+  "nodeVersion": "v22.18.0",
+  "platform": "win32",
+  "arch": "x64",
+  "includes": "Original simulated SDK reuses one native frame and one callback producer thread;production named-capsule copy,canonical-wire IPC,validation and optional common projection",
+  "notMeasured": "Actual cameras,USB/network,SDK decoding/driver queues,recording,HTTP,sustained timing;parent RSS samples exclude helper/native memory and are not a heap bound",
+  "measurements": [
+    {
+      "sdk": "v1",
+      "mode": "native",
+      "frames": 12,
+      "frameBytes": 4216320,
+      "elapsedMs": 453.61,
+      "framesPerSecond": 26.45,
+      "payloadMiBPerSecond": 106.37,
+      "parentRssBefore": 62898176,
+      "parentRssAfter": 84140032,
+      "parentArrayBuffersAfter": 23918919,
+      "payloadSha256": "b3cc8ff9be9303f9a935d516d6ee7917bf3b0c1109bf875f3442905ee102bcfd",
+      "commonByteCopy": false
+    },
+    {
+      "sdk": "v1",
+      "mode": "common",
+      "frames": 12,
+      "frameBytes": 4216320,
+      "elapsedMs": 455.62,
+      "framesPerSecond": 26.34,
+      "payloadMiBPerSecond": 105.9,
+      "parentRssBefore": 83136512,
+      "parentRssAfter": 84914176,
+      "parentArrayBuffersAfter": 23918919,
+      "payloadSha256": "b3cc8ff9be9303f9a935d516d6ee7917bf3b0c1109bf875f3442905ee102bcfd",
+      "commonByteCopy": false
+    },
+    {
+      "sdk": "v2",
+      "mode": "native",
+      "frames": 12,
+      "frameBytes": 4216320,
+      "elapsedMs": 453.79,
+      "framesPerSecond": 26.44,
+      "payloadMiBPerSecond": 106.33,
+      "parentRssBefore": 83628032,
+      "parentRssAfter": 89649152,
+      "parentArrayBuffersAfter": 22564783,
+      "payloadSha256": "b3cc8ff9be9303f9a935d516d6ee7917bf3b0c1109bf875f3442905ee102bcfd",
+      "commonByteCopy": false
+    },
+    {
+      "sdk": "v2",
+      "mode": "common",
+      "frames": 12,
+      "frameBytes": 4216320,
+      "elapsedMs": 450.44,
+      "framesPerSecond": 26.64,
+      "payloadMiBPerSecond": 107.12,
+      "parentRssBefore": 93937664,
+      "parentRssAfter": 89600000,
+      "parentArrayBuffersAfter": 22564783,
+      "payloadSha256": "b3cc8ff9be9303f9a935d516d6ee7917bf3b0c1109bf875f3442905ee102bcfd",
+      "commonByteCopy": false
+    }
+  ],
+  "comparison": {
+    "basis": "Two short observed12-frame runs on the same host;not a controlled sustained hardware benchmark",
+    "baselineMeasurements": [
+      {
+        "sdk": "v1",
+        "mode": "native",
+        "frames": 12,
+        "frameBytes": 4216320,
+        "elapsedMs": 522.94,
+        "framesPerSecond": 22.95,
+        "payloadMiBPerSecond": 92.27,
+        "parentRssBefore": 67727360,
+        "parentRssAfter": 92905472,
+        "parentArrayBuffersAfter": 22564679,
+        "payloadSha256": "b3cc8ff9be9303f9a935d516d6ee7917bf3b0c1109bf875f3442905ee102bcfd",
+        "commonByteCopy": false
+      },
+      {
+        "sdk": "v1",
+        "mode": "common",
+        "frames": 12,
+        "frameBytes": 4216320,
+        "elapsedMs": 522.76,
+        "framesPerSecond": 22.96,
+        "payloadMiBPerSecond": 92.3,
+        "parentRssBefore": 97034240,
+        "parentRssAfter": 92672000,
+        "parentArrayBuffersAfter": 22564679,
+        "payloadSha256": "b3cc8ff9be9303f9a935d516d6ee7917bf3b0c1109bf875f3442905ee102bcfd",
+        "commonByteCopy": false
+      },
+      {
+        "sdk": "v2",
+        "mode": "native",
+        "frames": 12,
+        "frameBytes": 4216320,
+        "elapsedMs": 517.31,
+        "framesPerSecond": 23.2,
+        "payloadMiBPerSecond": 93.28,
+        "parentRssBefore": 96890880,
+        "parentRssAfter": 93282304,
+        "parentArrayBuffersAfter": 22564783,
+        "payloadSha256": "b3cc8ff9be9303f9a935d516d6ee7917bf3b0c1109bf875f3442905ee102bcfd",
+        "commonByteCopy": false
+      },
+      {
+        "sdk": "v2",
+        "mode": "common",
+        "frames": 12,
+        "frameBytes": 4216320,
+        "elapsedMs": 531.17,
+        "framesPerSecond": 22.59,
+        "payloadMiBPerSecond": 90.84,
+        "parentRssBefore": 97509376,
+        "parentRssAfter": 93130752,
+        "parentArrayBuffersAfter": 22564783,
+        "payloadSha256": "b3cc8ff9be9303f9a935d516d6ee7917bf3b0c1109bf875f3442905ee102bcfd",
+        "commonByteCopy": false
+      }
+    ],
+    "observedPayloadRatios": [
+      {
+        "sdk": "v1",
+        "mode": "native",
+        "ratio": 1.153
+      },
+      {
+        "sdk": "v1",
+        "mode": "common",
+        "ratio": 1.147
+      },
+      {
+        "sdk": "v2",
+        "mode": "native",
+        "ratio": 1.14
+      },
+      {
+        "sdk": "v2",
+        "mode": "common",
+        "ratio": 1.179
+      }
+    ]
+  }
+}

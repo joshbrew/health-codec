@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-11-03",
+  "status": "source-implemented",
+  "stage": 3,
+  "totalSteps": 4,
+  "sdkVersion": "3.2.1",
+  "sourceOnly": true,
+  "origin": "Independent C++17 owner,binding,named-field visitors and canonical wire writer. Functional names/signatures derive from the public SDK headers;no vendor implementation,headers,examples,license text or binary is redistributed.",
+  "references": [
+    "https://static.manus-meta.com/resources/manus_core_3/sdk/MANUS_Core_3.2.1_SDK_Windows.zip",
+    "https://docs.manus-meta.com/latest/Resources/",
+    "https://docs.manus-meta.com/3.2.0/Plugins/SDK/getting%20started/",
+    "https://docs.manus-meta.com/3.2.0/Plugins/SDK/C%2B%2B/SDK%20Client/",
+    "https://docs.manus-meta.com/3.2.0/SDK/_manus_s_d_k_8h/",
+    "https://docs.manus-meta.com/3.2.0/Plugins/OpenXR/Haptics/",
+    "https://docs.manus-meta.com/3.2.0/Plugins/SDK/SDK%20Integrated/"
+  ],
+  "referenceFiles": [
+    {
+      "file": "ManusSDK.h",
+      "sha256": "e24a4b8d8b53401c6512acb46af821bbdbd9eda4a9e2ba760b0cbd61aa9d3e53"
+    },
+    {
+      "file": "ManusSDKTypeInitializers.h",
+      "sha256": "93b9ad8bc339ec1456fd3a9abccf4b2af42329b52eb9bfac492054f57e908122"
+    },
+    {
+      "file": "ManusSDKTypes.h",
+      "sha256": "e170c5ca419913f829d9ba68b21fc2696ab3bac4e43c6dd8b258d7c6045793be"
+    },
+    {
+      "file": "LICENSE",
+      "sha256": "54eaea807a173c05c3592684865a0518af34c78d550e11e72097fd9bd2b6da65"
+    }
+  ],
+  "contracts": {
+    "nativeVisitors": 103,
+    "fields": 410,
+    "nativeFunctionPointers": 135,
+    "callbackStreams": 11,
+    "wire": {
+      "format": "health-codec/rpc/wire",
+      "version": 1
+    }
+  },
+  "runtimeRequirements": {
+    "optional": true,
+    "standard": "C++17",
+    "sdk": "Host-supplied authorized platform SDK/library;exact reported version checked before ready",
+    "process": "One SDK initialization attempt per loaded binding module;host attests process-wide exclusive SDK access",
+    "downloads": []
+  },
+  "validation": "Pinned SDK header compilation and simulated SDK dispatch:39 isolated scenarios;9 source callback and6 successful/uncertain haptic canonical wire frames decoded by the actual JS readers. Generic SDK-free and optional SDK-header CMake builds pass. No real SDK linking/execution or physical acceptance. Actual compiled gateway/Node bridge covers18 focused cases plus direct/real-module-worker offline tarball flow with a fake SDK,no vendor library. Final shared remote admission/server/boundary review passes,including persistent uncertain-stop quarantine and offline HTTP without optional backends.",
+  "vendorSdkRedistributed": false,
+  "vendorBinaryLinked": false,
+  "sdkRuntimeExecuted": false,
+  "physicalOutput": false,
+  "remaining": [
+    "Vendor SDK/runtime/model/firmware/OS/license and hardware acceptance remain priority1,last."
+  ],
+  "nativeFiniteHaptics": {
+    "hostPolicy": "explicit per-glove immutable allowlist and actuator exclusivity attestation",
+    "maxAuthorizedGloves": 32,
+    "maxHoldMs": 10000,
+    "deadline": "native monotonic,submission-based,condition-variable worker",
+    "stops": "reserved/coalesced per-glove lane with queued/preflight supersession",
+    "recovery": "sticky quarantine on uncertain output;no automatic retry/rebind",
+    "physicalConfirmation": "not-reported",
+    "ingress": "Optional explicit uint64 command intents fence reordered output/stop ingress;latest identical stop retry shares its retained result. Local calls may allocate the next intent."
+  },
+  "gateway": {
+    "executable": "health_codec_manus_gateway",
+    "format": "canonical health-codec/rpc/wire v1 with existing4-byte little-endian framing",
+    "sdkFreeLibrary": true,
+    "requestBytes": 1048576,
+    "responseBytesDefault": 8388608,
+    "responseBytesMax": 67108864,
+    "ordinaryPending": 32,
+    "stopPending": 32,
+    "readerLanes": 1,
+    "sourceDataNeverRunsOnSdkCallbackWriter": true
+  },
+  "deviceBaselineComplete": true
+}

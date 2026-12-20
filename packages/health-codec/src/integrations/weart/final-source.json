@@ -1,0 +1,168 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-11-03",
+  "status": "source-implemented",
+  "scope": "G1/Pro selected software baseline;physical/runtime acceptance deferred to priority1",
+  "python": {
+    "commit": "d8ba11006eb9531a882e9f572c3382b00b29f652",
+    "sdkVersion": "2.0.3",
+    "files": [
+      "weartsdk/WeArtClient.py",
+      "weartsdk/WeArtMessages.py",
+      "weartsdk/WeArtHapticObject.py"
+    ],
+    "source": "https://github.com/WEARTHaptics/WEART-SDK-Python/tree/d8ba11006eb9531a882e9f572c3382b00b29f652"
+  },
+  "cpp": {
+    "commit": "504be299f382b06145dce0260c0b2817e49253b4",
+    "sdkVersion": "2.0.2",
+    "file": "WeArtMessages.h",
+    "source": "https://github.com/WEARTHaptics/WEART-SDK-Cpp/blob/504be299f382b06145dce0260c0b2817e49253b4/WeArtMessages.h"
+  },
+  "nativeIds": [
+    "StartFromClient",
+    "StopFromClient",
+    "StartCalibration",
+    "StopCalibration",
+    "CalibrationStatus",
+    "CalibrationResult",
+    "exit",
+    "disconnect",
+    "temperature",
+    "stopTemperature",
+    "force",
+    "stopForce",
+    "texture",
+    "stopTexture",
+    "Tracking",
+    "TRACKING_BENDING_G2",
+    "RAW_DATA_ON",
+    "RAW_DATA_OFF",
+    "RAW_DATA",
+    "RAW_DATA_TD_PRO",
+    "RAW_SENSOR_ON_MASK",
+    "MW_GET_STATUS",
+    "MW_STATUS",
+    "WA_GET_STATUS",
+    "WA_STATUS",
+    "DEVICES_GET_STATUS",
+    "DEVICES_STATUS",
+    "WEART_TD_PRO_STATUS"
+  ],
+  "pythonIds": [
+    "StartFromClient",
+    "StopFromClient",
+    "StartCalibration",
+    "StopCalibration",
+    "CalibrationStatus",
+    "CalibrationResult",
+    "Tracking",
+    "TRACKING_BENDING_G2",
+    "temperature",
+    "stopTemperature",
+    "force",
+    "stopForce",
+    "texture",
+    "stopTexture",
+    "RAW_DATA_ON",
+    "RAW_DATA_OFF",
+    "RAW_DATA",
+    "RAW_DATA_TD_PRO",
+    "RAW_SENSOR_ON_MASK",
+    "MW_GET_STATUS",
+    "MW_STATUS",
+    "WA_STATUS",
+    "DEVICES_GET_STATUS",
+    "DEVICES_STATUS",
+    "WEART_TD_PRO_STATUS"
+  ],
+  "cppOnlyIds": [
+    "exit",
+    "disconnect",
+    "WA_GET_STATUS"
+  ],
+  "outgoingIds": [
+    "StartFromClient",
+    "StopFromClient",
+    "StartCalibration",
+    "StopCalibration",
+    "exit",
+    "disconnect",
+    "temperature",
+    "stopTemperature",
+    "force",
+    "stopForce",
+    "texture",
+    "stopTexture",
+    "RAW_DATA_ON",
+    "RAW_DATA_OFF",
+    "MW_GET_STATUS",
+    "WA_GET_STATUS",
+    "DEVICES_GET_STATUS"
+  ],
+  "clientMethods": [
+    "__init__",
+    "Start",
+    "Stop",
+    "Run",
+    "IsConnected",
+    "Close",
+    "StartCalibration",
+    "StopCalibration",
+    "StartRawData",
+    "StopRawData",
+    "AddThimbleTracking",
+    "RemoveThimbleTracking",
+    "ThimbleTrackingObjectsSize",
+    "AddMessageListener",
+    "RemoveMessageListener",
+    "AddConnectionStatusCallback",
+    "AddErrorCallback",
+    "_sendMessage",
+    "_OnReceive",
+    "__ForwardingMessages",
+    "__NotifyConnectionStatus",
+    "__NotifyError",
+    "__ClearProcessedCallbacks"
+  ],
+  "routes": [
+    {
+      "upstream": "Start/Stop,calibration,raw enable/disable",
+      "implementation": "Explicit native sendControl,host globalCommands allowlist and owned paired cleanup"
+    },
+    {
+      "upstream": "Run/socket/status/tracking/listeners",
+      "implementation": "Builtin Node worker,selected status/inventory cache,all28 typed native records,awaited onRecord and common getter/credit streams"
+    },
+    {
+      "upstream": "HapticObject temperature/force/texture effects",
+      "implementation": "Caller-composed finite per-point native channel commands;full XYZ vectors/material fields,explicit host budgets and paired stops",
+      "difference": "SDK effect-object mixing is a client helper,not a native wire message or implicit library mixer"
+    },
+    {
+      "upstream": "Socket Close",
+      "implementation": "Selected/native close awaits worker cleanup/exit;controlled uncertainty persists in native registry and per-endpoint quarantine;shared server retains whole endpoint across session-worker destruction",
+      "difference": "Local socket close/write is not a physical stop acknowledgement"
+    }
+  ],
+  "server": {
+    "hostPinnedConfiguration": true,
+    "sourceFromAuthorizedGrant": true,
+    "remoteNativeApi": false,
+    "commandsDefault": "none",
+    "resourceKey": "canonical entire IP/port,not per hand/model/user",
+    "socketBackend": "explicit optional ws;HTTP builtins only",
+    "onReading": "awaited host callback;no implicit persistence/sharing",
+    "recovery": "host-only incident assertion;server broker quarantine requires verified external recovery and host replacement;not auto-expiring or durable"
+  },
+  "vendorNetworkExecuted": false,
+  "physicalOutput": false,
+  "sdkRuntimeInstalled": false,
+  "limitations": [
+    "Native messages address hand/point,not MAC;full expected endpoint inventory and explicit raw endpoint access required.",
+    "No native correlated command/actuation/stop acknowledgement,physical TTL or physical identity guarantee.",
+    "One finite cue;caller-composed mixing;no SDK effect-object abstraction executed.",
+    "Inventory/status reflect reported software state;real G1/Pro/middleware/firmware/OS acceptance remains deferred.",
+    "Module-realm quarantine and in-service resource broker are not distributed or crash-durable locks."
+  ]
+}

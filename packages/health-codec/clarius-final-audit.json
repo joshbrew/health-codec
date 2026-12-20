@@ -1,0 +1,732 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-11-01",
+  "priority": 9,
+  "target": "ultrasound-exporters",
+  "candidate": "clarius",
+  "sourceAudit": "packages/health-codec/clarius-step1-audit.json",
+  "status": "implemented",
+  "completedSteps": 3,
+  "totalSteps": 3,
+  "currentStep": 3,
+  "selectedBaselineComplete": true,
+  "nativeRawImplemented": true,
+  "commonDeviceImplemented": true,
+  "sidecarImplemented": true,
+  "imuImplemented": true,
+  "tgcImplemented": true,
+  "castLiveImplemented": true,
+  "solumLiveImplemented": false,
+  "scope": "Priority9 / ultrasound / Clarius:selected recording plus Cast13.1 receive/native-host baseline3/3 complete. Native raw/metadata/IMU/TGC playback and complete supplied-host callbacks now compose with an optional hash-pinned stdlib-ctypes SDK child. Demand-driven native reads,explicit probe/status queries,revision/connection readiness,callback reservation bounds/immediate fault notification,partial-init cleanup,idle lease and forced process cleanup use the canonical health-wire and shared lifecycle. All8native structs/69field offsets/85layout facts agree with an independently compiled C++ peer against pinned vendor headers;all9callbacks cross a real C thread with borrowed-memory ownership preserved. The publisher-checksummed real Windows13.1 SDK loads and initializes/destroys successfully without contacting an endpoint.36focused checks (15native+7shared+14callback),strict hints,browser source/callback proof,authenticated native worker HTTP and offline two-package install pass. Core file/callback/source selections remain free of SDK/FFI/other profiles. No vendor Python,SDK binary or new runtime dependency ships. Selected receive/playback baseline is complete;physical App/probe/firmware/platform/rate acceptance stays priority1,last. Solum OEM,archive decompression and additional control/raw-download methods remain separate explicit boundaries. Open-LIFU selected baseline remains3/3;Cephasonics source/access audit is next in priority9.",
+  "increments": [
+    {
+      "id": "source-and-native-raw-playback",
+      "name": "Clarius source/product audit and native raw playback/common access",
+      "status": "implemented"
+    },
+    {
+      "id": "native-sidecar-imu-and-tgc",
+      "name": "Native metadata,geometry,IMU/TGC and exact units/clocks",
+      "status": "implemented"
+    },
+    {
+      "id": "native-callback-and-final-audit",
+      "name": "Exact SDK receive callbacks,optional host/gateway and final coverage/resource audit",
+      "status": "implemented"
+    }
+  ],
+  "source": {
+    "sourceManifestSha256": "55437c7267099c7a3d3c2855b1c514c4b2038f50e1e15a59dbe204e29cdb8eed",
+    "repositories": {
+      "cast": {
+        "repository": "https://github.com/clariusdev/cast",
+        "commit": "87b5ba58556c5a3b65ab325124a1995266af8844",
+        "license": "BSD-3-Clause",
+        "files": 7
+      },
+      "research": {
+        "repository": "https://github.com/clariusdev/research",
+        "commit": "f6b475cd66c987fc918e86f0f8f496e920e30222",
+        "license": "BSD-3-Clause",
+        "files": 5
+      },
+      "solum": {
+        "repository": "https://github.com/clariusdev/solum",
+        "commit": "d197a18d7171d5ffdebf8a4dce457136109a447c",
+        "license": "BSD-3-Clause",
+        "files": 6
+      },
+      "imu": {
+        "repository": "https://github.com/clariusdev/imu",
+        "commit": "d0235c989d7472d9c242c198c4bb34ca6c815932",
+        "license": "BSD-3-Clause",
+        "files": 3
+      }
+    },
+    "findings": [
+      {
+        "id": "raw-id-drift",
+        "detail": "RF ID2 up to12.x vs4 in13.1;per-channel RF5 in13.1. Sample width and explicit caller meaning remain authoritative."
+      },
+      {
+        "id": "magnetometer-units-conflict",
+        "detail": "IMU README describes Gauss;Cast CusPosInfo comments describe normalization to earth field (T/T). No chosen conversion/unit is implemented;exact path/version must resolve this before physical projection."
+      },
+      {
+        "id": "uint64-timestamp",
+        "detail": "Raw-format docs specify uint64 nanoseconds;Python reference stores timestamps into signed int64. Native JS reader retains full uint64 as bigint;reference comparisons use signed-int64-compatible synthetic timestamps."
+      },
+      {
+        "id": "version-boundaries",
+        "detail": "Current public Cast/Solum docs trackv12,while Research documentation includes13.1 layouts/packages. Shared branding does not establish ABI/app/firmware compatibility."
+      }
+    ],
+    "hardwareSdkImported": false,
+    "upstreamSourceBundled": false,
+    "sidecarManifestSha256": "96f8a5c819b8fbe50bfb88789487f2e6c3f3c000863efef72cf572ff26f6e50c",
+    "publishedSidecars": 7,
+    "magnetometerUnitConflict": "IMU README: Gauss; Cast header: earth-field normalized T/T. Unresolved by default; explicit caller labels do not convert values."
+  },
+  "contract": {
+    "publicEntry": "health-codec/files/clarius",
+    "commonFactory": "clariusSidecarDevice",
+    "kinds": ["metadata", "imu", "tgc"],
+    "commonMetrics": {
+      "metadata": ["profile"],
+      "imu": ["events", "accelerometer", "gyroscope", "magnetometer"],
+      "tgc": ["events"]
+    },
+    "canonicalNativeProperty": ".api",
+    "completeNativeRecord": true,
+    "unknownFieldsPreserved": true,
+    "sourceTextPreserved": true,
+    "exactIntegerTimestamps": true,
+    "assumedEpoch": false,
+    "unitConversion": false,
+    "quaternionNormalization": false,
+    "temperatureUnitAssumed": false,
+    "emptyTgcFallback": false,
+    "rawMatchingExplicit": true,
+    "concreteSourceToolsPreserved": true,
+    "wholeOperationDeadlines": true,
+    "awaitedCallback": true,
+    "oneRecordPerGetter": true,
+    "lazySetupBytes": 0,
+    "prefetch": false,
+    "cachedRecords": 0,
+    "sharedOwnedFileLifecycle": true,
+    "defaultFileBytes": 67108864,
+    "maxFileBytes": 1073741824,
+    "defaultChunkBytes": 65536,
+    "maxChunkBytes": 1048576,
+    "defaultDocumentBytes": 1048576,
+    "maxDocumentBytes": 16777216,
+    "defaultLineBytes": 65536,
+    "maxLineBytes": 1048576,
+    "defaultRecords": 1000000,
+    "maxRecords": 10000000,
+    "generalYamlLoader": false,
+    "hardwareSdk": false
+  },
+  "validation": {
+    "focusedTests": 31,
+    "rawTests": 16,
+    "sidecarTests": 15,
+    "skipped": 0,
+    "strictBuildAndHints": true,
+    "streamWindow": {
+      "records": 4097,
+      "cachedRecords": 0
+    },
+    "manufacturerReference": {
+      "sourceCommit": "f6b475cd66c987fc918e86f0f8f496e920e30222",
+      "manufacturerSidecars": 7,
+      "metadataDocuments": 3,
+      "imuRecords": 141,
+      "tgcRecords": 37,
+      "geometryLines": 960,
+      "independentYamlParser": true,
+      "pyyamlVersion": "6.0.3",
+      "onlyTgcScalarQuoted": true,
+      "referenceFilesBundled": false,
+      "hardwareSdkImported": false
+    },
+    "browserWorker": {
+      "nativeMetadataAndUnits": true,
+      "completeImuFields": true,
+      "exactBigintTimestamps": true,
+      "unresolvedUnitsExplicit": true,
+      "oneByteChunks": true,
+      "commonAxes": true,
+      "cachedRecords": 0,
+      "cleanClose": true,
+      "deviceOpened": false,
+      "hardwareSdkImported": false,
+      "yamlBackend": false,
+      "actualModuleWorker": true,
+      "browserVersion": "156.0.4314.58",
+      "physicalNeon": false
+    },
+    "authenticatedGateway": {
+      "authenticatedWorkerHttp": true,
+      "hostSourceAndUnitPolicyPinned": true,
+      "nativeBigintAndNaN": true,
+      "fullNativeRecord": true,
+      "commonEvents": true,
+      "cleanClose": true,
+      "hardwareSdkImported": false
+    },
+    "isolatedCoreInstall": {
+      "offlineTarballInstall": "passed",
+      "installedPackages": ["health-codec"],
+      "optionalBackendsInstalled": false,
+      "workspaceLinks": false,
+      "proof": {
+        "nativeMetadataAndUnits": true,
+        "completeImuFields": true,
+        "exactBigintTimestamps": true,
+        "unresolvedUnitsExplicit": true,
+        "oneByteChunks": true,
+        "commonAxes": true,
+        "cachedRecords": 0,
+        "cleanClose": true,
+        "deviceOpened": false,
+        "hardwareSdkImported": false,
+        "yamlBackend": false
+      }
+    },
+    "selectedBundle": {
+      "sidecar": {
+        "bytes": 40143,
+        "modules": ["dist/files/binary.js", "dist/files/clarius.js"],
+        "otherDeviceProfiles": false,
+        "hardwareSdk": false,
+        "yamlBackend": false
+      },
+      "raw": {
+        "bytes": 24729,
+        "modules": ["dist/files/binary.js", "dist/files/clarius.js"],
+        "otherDeviceProfiles": false,
+        "hardwareSdk": false,
+        "yamlBackend": false,
+        "rawSelectIncludesYamlParser": false
+      }
+    },
+    "newRuntimeDependencies": 0,
+    "optionalBackendsInstalled": 0,
+    "physicalHardware": false
+  },
+  "implementationRefs": [
+    "packages/health-codec/CLARIUS.md",
+    "packages/health-codec/clarius-step1-audit.json",
+    "packages/health-codec/src/files/clarius.ts",
+    "packages/health-codec/src/integrations/clarius/integration.json",
+    "packages/health-codec/src/integrations/clarius/README.md",
+    "packages/health-codec/src/integrations/clarius/NOTICE.md",
+    "packages/health-codec/src/integrations/clarius/source.json",
+    "packages/health-codec/src/integrations/clarius/types.ts",
+    "packages/health-codec/src/integrations/clarius/codec.ts",
+    "packages/health-codec/src/integrations/clarius/reader.ts",
+    "packages/health-codec/src/integrations/clarius/device.ts",
+    "packages/health-codec/src/files/binary.ts",
+    "packages/health-codec/src/files/owned-input.ts",
+    "packages/health-codec/src/api/pull.ts",
+    "packages/health-codec/tests/clarius.test.mjs",
+    "packages/health-codec/tests/clarius-fixture.mjs",
+    "packages/health-codec/tests/consumer-clarius.ts",
+    "packages/health-codec/tests/clarius-proof.mjs",
+    "packages/health-codec/tests/clarius-installed.mjs",
+    "packages/health-codec/scripts/reference-clarius.py",
+    "packages/health-codec/scripts/check-clarius-reference.mjs",
+    "packages/health-codec/scripts/check-clarius-browser.mjs",
+    "packages/health-codec/scripts/check-clarius-http.mjs",
+    "packages/health-codec/scripts/check-clarius-package.mjs",
+    "packages/health-codec/scripts/check-clarius-bundle.mjs",
+    "packages/health-codec/scripts/check-clarius.mjs",
+    "packages/health-codec-node/tests/clarius-server-fixture.mjs",
+    "packages/health-codec/CLARIUS-SIDECARS.md",
+    "packages/health-codec/clarius-step2-audit.json",
+    "packages/health-codec/src/integrations/clarius/sidecar-source.json",
+    "packages/health-codec/src/integrations/clarius/sidecar-types.ts",
+    "packages/health-codec/src/integrations/clarius/yaml.ts",
+    "packages/health-codec/src/integrations/clarius/sidecar.ts",
+    "packages/health-codec/src/integrations/clarius/sidecar-reader.ts",
+    "packages/health-codec/src/integrations/clarius/sidecar-device.ts",
+    "packages/health-codec/tests/clarius-sidecar.test.mjs",
+    "packages/health-codec/tests/consumer-clarius-sidecar.ts",
+    "packages/health-codec/tests/clarius-sidecar-proof.mjs",
+    "packages/health-codec/tests/clarius-sidecar-installed.mjs",
+    "packages/health-codec/scripts/reference-clarius-sidecars.py",
+    "packages/health-codec/scripts/check-clarius-sidecar-reference.mjs",
+    "packages/health-codec/scripts/check-clarius-sidecar-browser.mjs",
+    "packages/health-codec/scripts/check-clarius-sidecar-http.mjs",
+    "packages/health-codec/scripts/check-clarius-sidecar-bundle.mjs",
+    "packages/health-codec/scripts/check-clarius-sidecar-package.mjs",
+    "packages/health-codec/scripts/check-clarius-sidecar.mjs",
+    "packages/health-codec-node/tests/clarius-sidecar-server-fixture.mjs",
+    "packages/health-codec/CLARIUS-CAST.md",
+    "packages/health-codec/clarius-cast-receive-audit.json",
+    "packages/health-codec/src/local/clarius.ts",
+    "packages/health-codec/src/integrations/clarius/cast-types.ts",
+    "packages/health-codec/src/integrations/clarius/cast.ts",
+    "packages/health-codec/src/integrations/clarius/cast-device.ts",
+    "packages/health-codec/tests/clarius-cast.test.mjs",
+    "packages/health-codec/tests/clarius-cast-fixture.mjs",
+    "packages/health-codec/tests/consumer-clarius-cast.ts",
+    "packages/health-codec/tests/clarius-cast-proof.mjs",
+    "packages/health-codec/tests/clarius-cast-installed.mjs",
+    "packages/health-codec/scripts/check-clarius-cast-reference.mjs",
+    "packages/health-codec/scripts/check-clarius-cast-browser.mjs",
+    "packages/health-codec/scripts/check-clarius-cast-http.mjs",
+    "packages/health-codec/scripts/check-clarius-cast-package.mjs",
+    "packages/health-codec/scripts/check-clarius-cast-bundle.mjs",
+    "packages/health-codec/scripts/check-clarius-cast.mjs",
+    "packages/health-codec-node/tests/clarius-cast-server-fixture.mjs",
+    "packages/health-codec/CLARIUS-NATIVE.md",
+    "packages/health-codec/clarius-final-audit.json",
+    "packages/health-codec/src/integrations/clarius/cast-source.ts",
+    "packages/health-codec/scripts/check-clarius-final.mjs",
+    "packages/health-codec/scripts/check-clarius-final-bundle.mjs",
+    "packages/health-codec-node/src/clarius.mjs",
+    "packages/health-codec-node/src/clarius.d.ts",
+    "packages/health-codec-node/src/integrations/clarius/client.mjs",
+    "packages/health-codec-node/src/integrations/clarius/cast_abi.py",
+    "packages/health-codec-node/src/integrations/clarius/cast_runtime.py",
+    "packages/health-codec-node/src/integrations/clarius/bridge.py",
+    "packages/health-codec-node/tests/clarius.test.mjs",
+    "packages/health-codec-node/tests/clarius-types.ts",
+    "packages/health-codec-node/tests/clarius-native-fixture.cpp",
+    "packages/health-codec-node/tests/clarius-sdk-initialize.py",
+    "packages/health-codec-node/tests/clarius-proof.mjs",
+    "packages/health-codec-node/tests/clarius-installed.mjs",
+    "packages/health-codec-node/tests/clarius-native-server-fixture.mjs",
+    "packages/health-codec-node/scripts/reference-clarius-native.py",
+    "packages/health-codec-node/scripts/check-clarius-sdk.mjs",
+    "packages/health-codec-node/scripts/check-clarius-http.mjs",
+    "packages/health-codec-node/scripts/check-clarius-installed.mjs",
+    "packages/health-codec-node/src/transports/process/python/native_bridge.py",
+    "packages/health-codec-node/examples/clarius-devices.mjs"
+  ],
+  "remaining": [
+    "Physical probe/App/firmware/model/mode/throughput/geometry acceptance and other OS-runtime combinations remain priority1,last;the real SDK smoke check initializes/destroys without a network endpoint.",
+    "Solum direct OEM requires commercial partnership,per-probe certificate/license and a separate ABI;not implemented by Cast. Archives remain caller-selected.",
+    "Cast raw-buffer downloads,parameter query/write/control/capture APIs and image-ready buffer retrieval are not implemented by the selected receive-only native host;the supplied-host route preserves additional concrete host tools. Canonical pipe/HTTP encoding is bounded and includes base64/ownership copies,not zero-copy high-rate RF transport."
+  ],
+  "next": "Priority9 / ultrasound / Cephasonics:primary source,CuSDK/US-Server schema and access audit before implementation.",
+  "previousAudit": "packages/health-codec/clarius-cast-receive-audit.json",
+  "receiveAudit": "packages/health-codec/clarius-cast-receive-audit.json",
+  "castReceiveContractImplemented": true,
+  "nativeHostBindingImplemented": true,
+  "sdkRelease": {
+    "url": "https://github.com/clariusdev/cast/releases/tag/v13.1.0",
+    "tag": "v13.1.0",
+    "publishedAt": "2026-10-13T23:41:10Z",
+    "available": true
+  },
+  "receiveContract": {
+    "publicEntry": "health-codec/local/clarius",
+    "commonFactory": "clariusCastDevice",
+    "headerVersion": "13.1.0",
+    "callerSuppliedNativeHost": true,
+    "canonicalNativeProperty": ".api",
+    "commonMetrics": [
+      "events",
+      "imaging",
+      "accelerometer",
+      "gyroscope",
+      "magnetometer"
+    ],
+    "initializationCallbacks": 9,
+    "structs": 5,
+    "fields": 49,
+    "tgcSlots": 10,
+    "processedFormats": ["ARGB32", "gray8", "JPEG", "PNG"],
+    "opaqueCompressedBytes": true,
+    "sourceInt64": "bigint;signed;native clock;no inferred epoch",
+    "inventedSpectralClock": false,
+    "synchronousCallbackOwnership": true,
+    "imageCopies": 1,
+    "normalizedQuaternion": false,
+    "byteAlignedSamplesOnly": true,
+    "defaultFrameBytes": 16777216,
+    "maxFrameBytes": 67108864,
+    "defaultPositions": 256,
+    "maxPositions": 8192,
+    "defaultTextBytes": 16384,
+    "maxTextBytes": 1048576,
+    "defaultBufferedReadings": 4,
+    "maxBufferedReadings": 64,
+    "defaultBufferedBytes": 33554432,
+    "maxBufferedBytes": 67108864,
+    "overflow": "fail and close;no silent drop",
+    "prefetch": false,
+    "callbackThreadAwait": false,
+    "hostOwnsNativeThreading": true,
+    "coreForcedClose": false
+  },
+  "receiveValidation": {
+    "focusedTests": 14,
+    "skipped": 0,
+    "strictBuildAndHints": true,
+    "streamWindow": {
+      "events": 4097,
+      "cachedHistory": 0
+    },
+    "sourceLayout": {
+      "commit": "87b5ba58556c5a3b65ab325124a1995266af8844",
+      "headerVersion": "13.1.0",
+      "proseVersion": "12",
+      "nativeStructs": 5,
+      "nativeFields": 49,
+      "initCallbacks": 9,
+      "headerHashesChecked": 3,
+      "proseHashChecked": true,
+      "pythonWrapperOmitsNativeFields": true,
+      "compilerAbiTest": false,
+      "nativeSdkExecuted": false,
+      "sourceBundled": false
+    },
+    "browserWorker": {
+      "nativeBigintAndNaN": true,
+      "callbackSnapshot": true,
+      "spectralHasNoInventedClock": true,
+      "commonAxes": true,
+      "concreteNativeTools": true,
+      "cachedHistory": 0,
+      "cleanClose": true,
+      "hardwareSdkImported": false,
+      "physicalProbe": false,
+      "actualModuleWorker": true,
+      "browserVersion": "156.0.4314.58",
+      "physicalNeon": false
+    },
+    "authenticatedGateway": {
+      "authenticatedWorkerHttp": true,
+      "nativeBigintAndNaN": true,
+      "fullNativeRecord": true,
+      "commonEvents": true,
+      "cleanClose": true,
+      "hardwareSdkImported": false,
+      "physicalProbe": false
+    },
+    "isolatedCoreInstall": {
+      "offlineTarballInstall": "passed",
+      "installedPackages": ["health-codec"],
+      "optionalBackendsInstalled": false,
+      "workspaceLinks": false,
+      "proof": {
+        "nativeBigintAndNaN": true,
+        "callbackSnapshot": true,
+        "spectralHasNoInventedClock": true,
+        "commonAxes": true,
+        "concreteNativeTools": true,
+        "cachedHistory": 0,
+        "cleanClose": true,
+        "hardwareSdkImported": false,
+        "physicalProbe": false
+      }
+    },
+    "selectedBundle": {
+      "bytes": 19081,
+      "modules": ["dist/local/clarius.js"],
+      "otherDeviceProfiles": false,
+      "hardwareSdk": false,
+      "ffiBackend": false,
+      "recordingParsers": false
+    },
+    "newRuntimeDependencies": 0,
+    "nativeSdkExecuted": false,
+    "physicalHardware": false
+  },
+  "sidecarAudit": "packages/health-codec/clarius-step2-audit.json",
+  "finalAudit": "packages/health-codec/clarius-final-audit.json",
+  "nativeContract": {
+    "publicEntry": "health-codec-node/clarius",
+    "commonFactory": "clariusCastNativeDevice",
+    "sourceFactory": "clariusCastSourceDevice",
+    "headerVersion": "13.1.0",
+    "selectedRuntimeVersionQuery": null,
+    "selectedExports": 7,
+    "structs": 8,
+    "fields": 69,
+    "defaultPointerBits": 64,
+    "canonicalWire": "health-wire-v1",
+    "wireMaxBytes": 50331648,
+    "vendorPython": false,
+    "optionalNativePeer": false,
+    "hashRequiredBeforeLoad": true,
+    "connectCallbackAndRevisionRequired": true,
+    "sourcePinnedOutsideSetup": true,
+    "callbackQueueReservations": true,
+    "immediateFaultNotification": true,
+    "mainThreadNativeCleanup": true,
+    "nativeForcedClose": true,
+    "defaultFrameBytes": 4194304,
+    "maxFrameBytes": 33554432,
+    "defaultPositions": 256,
+    "maxPositions": 1024,
+    "defaultBufferedReadings": 4,
+    "maxBufferedReadings": 64,
+    "defaultBufferedBytes": 33554432,
+    "maxBufferedBytes": 67108864,
+    "defaultReadWaitMs": 100,
+    "maxReadWaitMs": 1000,
+    "defaultLeaseMs": 30000,
+    "maxLeaseMs": 60000,
+    "noBackgroundDrain": true,
+    "noKeepalive": true,
+    "noImplicitControls": true
+  },
+  "nativeValidation": {
+    "focusedTests": 36,
+    "nativeTests": 15,
+    "sharedTests": 7,
+    "callbackRegressions": 14,
+    "skipped": 0,
+    "strictBuildAndHints": true,
+    "layout": {
+      "compiledNativePeer": true,
+      "nativeStructures": 8,
+      "nativeFieldOffsets": 69,
+      "sizeAlignmentAndOffsetFacts": 85,
+      "nativeCallbackThread": true,
+      "vendorSdkUsedByFixture": false,
+      "librarySha256": "13bf9341666ae4c0b7e6b9daf6239cc475339e5827fb34b9f06768a27610e965"
+    },
+    "vendorSdk": {
+      "installedHeadersMatchPinnedSource": 3,
+      "runtime": {
+        "headerVersion": "13.1.0",
+        "librarySha256": "9e463014ea844126410033c1d5c25fc6cd0a3271ede7469e5cf2bed0ee1cc080",
+        "runtimeVersion": null,
+        "platform": "win32",
+        "pointerBits": 64,
+        "byteOrder": "little",
+        "vendorPythonImported": false,
+        "symbols": [
+          "castDefaultInitParams",
+          "castInit",
+          "castDestroy",
+          "castConnect",
+          "castDisconnect",
+          "castIsConnected",
+          "castProbeInfo"
+        ],
+        "structures": {
+          "CusTgcInfo": {
+            "size": 16,
+            "alignment": 8,
+            "offsets": {
+              "depth": 0,
+              "gain": 8
+            }
+          },
+          "CusPosInfo": {
+            "size": 112,
+            "alignment": 8,
+            "offsets": {
+              "tm": 0,
+              "gx": 8,
+              "gy": 16,
+              "gz": 24,
+              "ax": 32,
+              "ay": 40,
+              "az": 48,
+              "mx": 56,
+              "my": 64,
+              "mz": 72,
+              "qw": 80,
+              "qx": 88,
+              "qy": 96,
+              "qz": 104
+            }
+          },
+          "CusProbeInfo": {
+            "size": 20,
+            "alignment": 4,
+            "offsets": {
+              "version": 0,
+              "elements": 4,
+              "pitch": 8,
+              "radius": 12,
+              "frequency": 16
+            }
+          },
+          "CusProcessedImageInfo": {
+            "size": 232,
+            "alignment": 8,
+            "offsets": {
+              "width": 0,
+              "height": 4,
+              "bitsPerPixel": 8,
+              "imageSize": 12,
+              "micronsPerPixel": 16,
+              "originX": 24,
+              "originY": 32,
+              "tm": 40,
+              "angle": 48,
+              "fps": 56,
+              "overlay": 64,
+              "format": 68,
+              "tgc": 72
+            }
+          },
+          "CusRawImageInfo": {
+            "size": 240,
+            "alignment": 8,
+            "offsets": {
+              "lines": 0,
+              "samples": 4,
+              "bitsPerSample": 8,
+              "axialSize": 16,
+              "lateralSize": 24,
+              "samplingRate": 32,
+              "vsound": 40,
+              "tm": 48,
+              "jpeg": 56,
+              "rf": 60,
+              "angle": 64,
+              "fps": 72,
+              "tgc": 80
+            }
+          },
+          "CusSpectralImageInfo": {
+            "size": 48,
+            "alignment": 8,
+            "offsets": {
+              "lines": 0,
+              "samples": 4,
+              "bitsPerSample": 8,
+              "period": 16,
+              "micronsPerSample": 24,
+              "velocityPerSample": 32,
+              "pw": 40
+            }
+          },
+          "Args": {
+            "size": 16,
+            "alignment": 8,
+            "offsets": {
+              "argc": 0,
+              "argv": 8
+            }
+          },
+          "CusInitParams": {
+            "size": 104,
+            "alignment": 8,
+            "offsets": {
+              "args": 0,
+              "storeDir": 16,
+              "newProcessedImageFn": 24,
+              "newRawImageFn": 32,
+              "newSpectralImageFn": 40,
+              "newImageReadyFn": 48,
+              "newImuDataFn": 56,
+              "freezeFn": 64,
+              "buttonFn": 72,
+              "progressFn": 80,
+              "errorFn": 88,
+              "width": 96,
+              "height": 100
+            }
+          }
+        }
+      },
+      "inspectionWithoutConnect": true,
+      "initialized": {
+        "librarySha256": "9e463014ea844126410033c1d5c25fc6cd0a3271ede7469e5cf2bed0ee1cc080",
+        "initStatus": 0,
+        "destroyStatus": 0,
+        "connected": false,
+        "probeOpened": false,
+        "vendorPythonImported": false,
+        "callbackRoots": 9
+      },
+      "actualVendorSdk": true,
+      "physicalProbe": false,
+      "endpointContacted": false
+    },
+    "vendorAsset": {
+      "name": "cast_sdk-13.1.0-windows.x86_64.zip",
+      "sha256": "4e10a62826f280818accf34e7cacdc0ad993c0e43af8d0f9cbe36bb4fe51966f",
+      "publisherDigestMatched": true,
+      "headersMatchedPinnedSource": true
+    },
+    "browserWorker": {
+      "nativeBigintAndNaN": true,
+      "callbackSnapshot": true,
+      "spectralHasNoInventedClock": true,
+      "commonAxes": true,
+      "concreteNativeTools": true,
+      "cachedHistory": 0,
+      "cleanClose": true,
+      "demandDrivenSource": true,
+      "hardwareSdkImported": false,
+      "physicalProbe": false,
+      "actualModuleWorker": true,
+      "browserVersion": "156.0.4314.58",
+      "physicalNeon": false
+    },
+    "authenticatedGateway": {
+      "authenticatedWorkerHttp": true,
+      "compiledNativeCallbackPeer": true,
+      "nativeStructsAndInt64": true,
+      "borrowedImageBytesOwned": true,
+      "hostPinnedSelection": true,
+      "cleanProcessExit": true,
+      "vendorPythonImported": false,
+      "physicalProbe": false
+    },
+    "isolatedInstall": {
+      "offlineTarballInstall": "passed",
+      "installedPackages": ["health-codec", "health-codec-node"],
+      "optionalBackendsInstalled": false,
+      "workspaceLinks": false,
+      "proof": {
+        "compiledCWorkerCallbacks": true,
+        "fullNativeStructs": true,
+        "borrowedBytesOwned": true,
+        "exactInt64": true,
+        "canonicalWire": true,
+        "demandDriven": true,
+        "cleanProcessExit": true,
+        "vendorPythonImported": false,
+        "hardwareProbe": false
+      }
+    },
+    "selectedBundles": {
+      "raw": {
+        "bytes": 24729,
+        "modules": ["dist/files/binary.js", "dist/files/clarius.js"],
+        "otherDeviceProfiles": false,
+        "hardwareSdk": false,
+        "optionalBackend": false
+      },
+      "sidecar": {
+        "bytes": 40119,
+        "modules": ["dist/files/binary.js", "dist/files/clarius.js"],
+        "otherDeviceProfiles": false,
+        "hardwareSdk": false,
+        "optionalBackend": false
+      },
+      "callback": {
+        "bytes": 19134,
+        "modules": ["dist/local/clarius.js"],
+        "otherDeviceProfiles": false,
+        "hardwareSdk": false,
+        "optionalBackend": false
+      },
+      "source": {
+        "bytes": 10074,
+        "modules": ["dist/local/clarius.js"],
+        "otherDeviceProfiles": false,
+        "hardwareSdk": false,
+        "optionalBackend": false
+      }
+    },
+    "newRuntimeDependencies": 0,
+    "vendorSdkDistributed": false,
+    "physicalHardware": false,
+    "liveEndpointAcceptance": false
+  }
+}

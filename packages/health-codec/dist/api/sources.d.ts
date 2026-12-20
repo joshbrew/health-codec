@@ -1,0 +1,23 @@
+/** Public exports. Source-specific handle definitions live with their integrations; native history is shared. */
+export { ouraDevice } from '../integrations/oura/device.js';
+export { omronUsDevice } from '../integrations/omron/device.js';
+export { iHealthDevice } from '../integrations/ihealth/device.js';
+export { whoopDevice } from '../integrations/whoop/device.js';
+export { polarAccessLinkDevice } from '../integrations/polar/device.js';
+export { garminPersonalDevice } from '../integrations/garmin/device.js';
+export { googleHealthDevice } from '../integrations/google-health/device.js';
+export { dexcomDevice } from '../integrations/dexcom/device.js';
+export { myFitnessPalDevice } from '../integrations/myfitnesspal/device.js';
+export { biostrapDevice } from '../integrations/biostrap/device.js';
+export { intervalsDevice } from '../integrations/intervals/device.js';
+export { suuntoDevice } from '../integrations/suunto/device.js';
+export { stravaDevice } from '../integrations/strava/device.js';
+export { concept2Device } from '../integrations/concept2/device.js';
+export { wahooDevice } from '../integrations/wahoo/device.js';
+export { trainingPeaksDevice } from '../integrations/trainingpeaks/device.js';
+export { nightscoutDevice } from '../integrations/nightscout/device.js';
+export { rideWithGpsDevice } from '../integrations/ridewithgps/device.js';
+export { ultrahumanDevice } from '../integrations/ultrahuman/device.js';
+export { corosDevice } from '../integrations/coros/device.js';
+export { huaweiDevice } from '../integrations/huawei/device.js';
+export { nativeHealthDevice } from './native-health.js';

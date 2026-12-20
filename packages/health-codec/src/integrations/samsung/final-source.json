@@ -1,0 +1,13 @@
+{
+  "schemaVersion":1,"reviewedAt":"2026-11-01","sensorSdkVersion":"1.4.1","configuredTrackerTypes":12,"publicTrackerTypes":12,
+  "runningRoute":{"tracker":"SWEAT_LOSS","exercise":"RUNNING","nativeCadenceEnum":"STEP_PER_MINUTE","unit":"mL","nativeFields":["SWEAT_LOSS","STATUS"],"hostCadenceRequired":true,"automaticHealthServicesBackend":false,"sdkMaxCadenceSamples":200,"cadenceClock":"watch-system-epoch-ms","explicitFinishBeforeRead":true},
+  "sources":[
+    {"url":"https://developer.samsung.com/health/sensor/guide/tracking-sweat-loss.html","role":"Host-fed running lifecycle:profile,listener,external cadence source,START,epoch mapping,STOP,final callback,then unset. No automatic Health Services backend is supplied."},
+    {"url":"https://developer.samsung.com/health/sensor/api-reference/com/samsung/android/service/health/tracking/HealthTracker.html","role":"Distinct exercise-state/data methods;sorted epoch timestamps and200 native float samples. Ambiguous SDK effects are not treated as transactional."},
+    {"url":"https://developer.samsung.com/health/sensor/api-reference/com/samsung/android/service/health/tracking/data/DataType.html","role":"Actual enum is singular STEP_PER_MINUTE;guide pseudocode is not a second wire format."},
+    {"url":"https://developer.samsung.com/health/sensor/api-reference/com/samsung/android/service/health/tracking/data/ValueKey.SweatLossSet.html","role":"Original milliliter prediction and integral status/combined bit flags retained;zero/error is not converted to successful hydration/intake data."},
+    {"url":"https://developer.samsung.com/health/sensor/guide/permission-request.html","role":"Sweat loss requires both motion recognition and applicable legacy/granular additional-health permission."}
+  ],
+  "directPhoneDataSdkImplemented":false,"proprietaryBinaryCompatibilityEstablished":false,"physicalValidation":false,
+  "softwareScopeComplete":true,"overallSamsungBlanketSupport":false
+}

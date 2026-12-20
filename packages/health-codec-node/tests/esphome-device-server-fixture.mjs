@@ -1,0 +1,2 @@
+import {esphomeNativeDevice} from 'health-codec-node/esphome/device';
+export function createDevices(){return{node:{setup:{},device:esphomeNativeDevice({heartRate:{domain:'sensor',objectId:'pulse'},sleep:{domain:'text_sensor',name:'Sleep'}},{host:'127.0.0.1',port:Number(new URL(import.meta.url).searchParams.get('port')),encryption:{mode:'noise',psk:Uint8Array.from({length:32},(_,i)=>i+1)},targetUserId:'participant',connectionId:'worker-native'})}};}

@@ -1,0 +1,8 @@
+import assert from 'node:assert/strict';
+import {spawnSync} from 'node:child_process';
+import {writeFile} from 'node:fs/promises';
+if(!process.env.HEALTH_CODEC_TESLASUIT_FIXTURE||!process.env.HEALTH_CODEC_TESLASUIT_FIXTURE_HASH)throw Error('Build the original synthetic peer with scripts/build-teslasuit-fixture.ps1 first;no vendor SDK is used.');
+const r=spawnSync(process.execPath,['--test','--test-reporter=tap','packages/health-codec-node/tests/teslasuit-streams.test.mjs'],{cwd:new URL('../../../',import.meta.url),encoding:'utf8',windowsHide:true,timeout:60000});
+assert.equal(r.status,0,r.stdout+r.stderr);assert.match(r.stdout,/# skipped 0/);
+const result={focusedTests:Number(r.stdout.match(/# tests (\d+)/)[1]),passed:true,actualNativeCallbacks:true,callbackFamilies:9,sharedProducerGroups:7,oneReusableBoundedArena:true,awaitedBoundedConsumer:true,boundedCoalescedDiagnostics:true,exactInt64AndUint64:true,sourceNegativeZero:true,sourceStatusAndAvailability:true,noFabricatedDependentGetterStatus:true,allFamiliesThroughCanonicalCoreGetter:true,foreignThreadCallbacks:true,startWaitingForCallbackThread:true,asyncRegistrationStartStop:true,abortWaitsForLateStart:true,ownedStopsExactlyOnce:true,attachedProducersNeverStopped:true,biaNeverStarted:true,lateCallbacksRetained:true,quiescenceClaimed:false,byValueEmgRecord:true,optionalPeer:'koffi@3.3.3',syntheticOnly:true,vendorValidated:false,sdkRuntimeExecuted:false,physicalOutput:false};
+if(process.env.HEALTH_CODEC_TESLASUIT_STREAMS_EVIDENCE)await writeFile(process.env.HEALTH_CODEC_TESLASUIT_STREAMS_EVIDENCE,JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify(result));

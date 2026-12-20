@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "banglejs",
+  "name": "Bangle.js",
+  "kind": "integration",
+  "guide": "../../../BANGLE.md",
+  "routes": [
+    {
+      "kind": "bluetooth",
+      "status": "implemented",
+      "sources": [
+        "bluetooth/bluetooth.ts",
+        "bluetooth/client.ts",
+        "bluetooth/index.ts",
+        "bluetooth/protocol.ts",
+        "device.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/bangle"
+      ]
+    }
+  ],
+  "shared": [],
+  "commonHandles": [
+    {
+      "name": "bangleDevice",
+      "source": "device.ts",
+      "import": "health-codec/api/local"
+    }
+  ]
+}

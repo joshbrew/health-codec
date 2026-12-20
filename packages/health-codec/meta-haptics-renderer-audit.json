@@ -1,0 +1,217 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-11-03",
+  "priority": 10,
+  "candidate": "meta-haptics-assets-renderer",
+  "status": "source-implemented",
+  "selectedRendererComplete": true,
+  "completedWorkItems": 1,
+  "totalWorkItems": 2,
+  "scope": "Meta/OpenXR stage1/2 complete:bounded .haptic1.0.0 and native ACF trees,raw text/metadata and all envelope/transient fields;pure selected browser/worker/Node PCM or amplitude renderer. Float32 oscillator/ramp equations,integer sample clock,caller-owned bounded blocks,no idle polling or per-sample allocations,explicit unclipped output/fade-percent/ducking semantics.19 focused checks,135 compiled pinned native-C cases/212606 samples (max error below0.000001),strict public/installed declarations,actual browser module-worker/transfer and offline core-only package pass.187 folders/269 inert imports/320 common factories;this route is a pipeline,not an acquired device. No Meta/OpenXR SDK/backend/binary downloaded by the API or shipped. OpenXR native output/common handle remains stage2,then parent review;platform routes stay7/8. Physical/runtime acceptance priority1,last.",
+  "source": {
+    "schemaVersion": 1,
+    "reviewedAt": "2026-11-03",
+    "upstream": {
+      "repository": "https://github.com/meta/meta-haptics-sdk",
+      "commit": "41c9dcbe86faafd993244d63510c856b7345e20a",
+      "license": "MIT",
+      "files": [
+        {
+          "path": "core/renderer_c/include/haptic_renderer/continuous_oscillator.h",
+          "gitBlob": "492263ab7848c398e33b079fa67ed61a8ed6d899"
+        },
+        {
+          "path": "core/renderer_c/include/haptic_renderer/emphasis_oscillator.h",
+          "gitBlob": "3ae315e2b47eeb2158348fcd617951d0627f8957"
+        },
+        {
+          "path": "core/renderer_c/include/haptic_renderer/phasor.h",
+          "gitBlob": "e8bacbd6a7b0c5c0be986e2509cb93d797c862e1"
+        },
+        {
+          "path": "core/renderer_c/include/haptic_renderer/ramped_value.h",
+          "gitBlob": "dabc027caa282d3763a90503d0c4842e2d93c0a0"
+        },
+        {
+          "path": "core/renderer_c/include/haptic_renderer/render_mode.h",
+          "gitBlob": "c9460332dc21fadc449baf81743bf271194c4701"
+        },
+        {
+          "path": "core/renderer_c/include/haptic_renderer/renderer.h",
+          "gitBlob": "615bc39937bd88b5a27ad33aa42552576467c9c9"
+        },
+        {
+          "path": "core/renderer_c/src/continuous_oscillator.c",
+          "gitBlob": "89f78ba296ded29e33f16fd7ad0cf6d78c7c22d2"
+        },
+        {
+          "path": "core/renderer_c/src/emphasis_oscillator.c",
+          "gitBlob": "2086cf565874d068a7d0f131c32e7e117cd14488"
+        },
+        {
+          "path": "core/renderer_c/src/phasor.c",
+          "gitBlob": "0dc3608fc40c4798912e78ea0d141772d0b47792"
+        },
+        {
+          "path": "core/renderer_c/src/ramped_value.c",
+          "gitBlob": "589150c24e9fd15ec752b7c8b7f234267798f9d7"
+        },
+        {
+          "path": "core/renderer_c/src/renderer.c",
+          "gitBlob": "acbd86e912f8bdd1678b3c44a3f0877e67d99c26"
+        }
+      ]
+    },
+    "scope": "Meta/OpenXR selected source baseline complete:2/2 stages. Typed app-owned XR_FB_haptic_pcm host/common handle and canonical single-dispatcher adapter;exact native XrResult/rate/zero-partial consumption,4000-sample float32 snapshot and lossless demand pump with explicit range policy. Separate source-only C++17 owner resolves actual SDK function pointers,enforces owner thread/focus/reentry/expiry,thread-safe terminal revocation,per-action/subaction leases and failed-stop quarantine;no SDK calls under lease lock,no polling/worker/server or loader/backend installed.20 new/39 affected JS checks,99 native-owner checks compiled against pinned real headers with simulated dispatch and a real revocation thread;strict321factory/concrete host hints,browser module-worker/MessageChannel and offline core-only installed declarations.6-file native source archive,zero runtime dependencies,core bundle excludes renderer/native backend. App supplies valid enabled-extension context/action bindings and its own transport;no standalone XR app or stock Unity/Unreal/Node bridge claim.187 folders/270 inert imports/321 common factories. Platform routes8/8;parent ownership/stop/resource/server review remains. Physical/runtime/headset and non-Windows ABI acceptance stay priority1,last.",
+    "workItems": [
+      {
+        "id": "assets-renderer",
+        "name": "Native assets and browser/worker DSP",
+        "status": "implemented"
+      },
+      {
+        "id": "openxr-output",
+        "name": "Selected OpenXR host/output and common handle",
+        "status": "implemented"
+      }
+    ],
+    "semantics": {
+      "fade_out_percent": "0..100 according to native C source",
+      "emphasis_ducking": "additional multiplicative continuous gain;0=mute,1=unchanged",
+      "output": "unclipped sum,not measured force",
+      "clock": "integer sample position;not upstream C++ batch-nanosecond rounding",
+      "emptyFrequency": "normalized0.5",
+      "duplicatePoints": "retained;last reached ramp/retrigger wins at sample boundary",
+      "json5": "caller parses explicitly;no eval or forced dependency"
+    },
+    "remaining": [
+      "Parent cross-platform ownership/stop/resource/server review",
+      "Application native context/transport deployment and actual headset/runtime/non-Windows ABI acceptance priority1,last"
+    ],
+    "outputReference": "openxr-source.json"
+  },
+  "validation": {
+    "focusedTests": 19,
+    "commonFactoryBindings": 320,
+    "strictConsumerHints": true,
+    "nativeReference": {
+      "cases": 135,
+      "samples": 212606,
+      "maxAbsoluteError": 7.152557373046875e-7,
+      "tolerance": 0.00003,
+      "pinnedSourceFiles": 11,
+      "nativeCExecuted": true,
+      "compiler": "MSVC /O2 /fp:strict",
+      "runtime": "offline native C reference only",
+      "openXrRuntimeExecuted": false,
+      "physicalOutput": false
+    },
+    "browser": {
+      "samples": 200,
+      "blockInvariant": true,
+      "rawPreserved": true,
+      "terminalClose": true,
+      "sdkLoaded": false,
+      "backendInstalled": false,
+      "openXrRuntimeExecuted": false,
+      "physicalOutput": false,
+      "transferredSamples": 200,
+      "senderDetached": true,
+      "realModuleWorker": true,
+      "browserVersion": "156.0.4314.58"
+    },
+    "bundle": {
+      "bytes": 18580,
+      "modules": [
+        "dist/local/meta-haptics.js"
+      ],
+      "runtimeDependencies": 0,
+      "nativeSdk": false,
+      "otherIntegrations": false,
+      "backendInstalled": false
+    },
+    "installed": {
+      "offlineTarballInstall": "passed",
+      "installedPackages": [
+        "health-codec"
+      ],
+      "optionalBackendsInstalled": false,
+      "workspaceLinks": false,
+      "strictInstalledDeclarations": true,
+      "proof": {
+        "samples": 200,
+        "blockInvariant": true,
+        "rawPreserved": true,
+        "terminalClose": true,
+        "sdkLoaded": false,
+        "backendInstalled": false,
+        "openXrRuntimeExecuted": false,
+        "physicalOutput": false
+      }
+    },
+    "physicalOutput": false
+  },
+  "runtimeContractHashes": {
+    "packages/health-codec/src/integrations/meta-haptics/types.ts": "125ff5d855b253e17c3d16db481268cd64c9c830c0c15fa2dd52308a2f548c44",
+    "packages/health-codec/src/integrations/meta-haptics/reader.ts": "e4c643ba5c8e2a203aefd94275e293969981967f38202d10b9f174e0097f7918",
+    "packages/health-codec/src/integrations/meta-haptics/renderer.ts": "37f6e7ff1b793c30ee78aa5f8c733c93721005808894b4933daa7da1ff18ee22",
+    "packages/health-codec/src/integrations/meta-haptics/README.md": "4007fd144deb9b3f4ab30085eb3f8172a583773c8192ffa69beb29fc37272681",
+    "packages/health-codec/src/integrations/meta-haptics/NOTICE": "d45797c6fef21e259a968f93847e0f698870db0e5fccbff907149b9d2d4b5917",
+    "packages/health-codec/src/local/meta-haptics.ts": "3ca42d45461f5fef262c8609ebc4b7f4e00f89eb31ab08d2ad85ec94bd8c27fd",
+    "packages/health-codec/META-HAPTICS.md": "686550d804038f1a67e242bfc24bd741637062efc7eb28348370ae8ed8221280",
+    "packages/health-codec/README.md": "f05ddc2736de63e89851a5a0d89ad2e2d2feffa98cd789a7b0f5b8f2996360f5",
+    "packages/health-codec/assets/icons/meta-haptics.svg": "ed8e00f937f8ed9933d17a72cbcc283b3b6e38d5cce1c38962f8d03bbdd4c770",
+    "packages/health-codec/package.json": "8c64fb04d26ff2ca718da7b0b22676ba83b3b5008173891ddc348ee2684c4cff",
+    "packages/health-codec/scripts/build.mjs": "9124cdd579e677cb3f57f38e002bef78f72a99adf54f4d571056055f3b234330",
+    "packages/health-codec/scripts/check-package.mjs": "c0671aa8b43ec14df075ae7385c543c76eb006a727d37a1466baa804c54cdd21",
+    "packages/health-codec/scripts/check-meta-haptics.mjs": "33ac242ef2ccb90669aec77180d12ebceb15a462d6e7f5a24f378cbc55640c1c",
+    "packages/health-codec/scripts/check-meta-haptics-reference.mjs": "cec7578aa2f817be6ddc0cafa7f874e726207468b61a735d896005ffc2a7d22c",
+    "packages/health-codec/scripts/check-meta-haptics-bundle.mjs": "580dbe9482d86cda3ca61eb4cca6ae81bed5042cefbdda031796f31df32bf8c6",
+    "packages/health-codec/scripts/check-meta-haptics-browser.mjs": "a62d71b6bfe8a42c7c7084ec3bbbe1d4b896460c381277163dcb419ae12a7fb7",
+    "packages/health-codec/scripts/check-meta-haptics-installed.mjs": "6ba6a9cc5b847ab1e46d664622bd4057d8fca0096f16daa0123a93c3679f2d56",
+    "packages/health-codec/tests/meta-haptics-fixture.mjs": "9d78c4f704ac8f14cbb4e9fd2548b84160097829240af6093d1e3454cda37ff5",
+    "packages/health-codec/tests/meta-haptics-proof.mjs": "aed797d5a017007e1b2cac02427e511a682ee44d1682116d57500fd1b37bd168",
+    "packages/health-codec/tests/meta-haptics-installed.mjs": "06699def82cf25af1f3f291a2a1e075a451d5ae84317236897ba0d3b8c5356ce",
+    "packages/health-codec/tests/meta-haptics-child.mjs": "2a30093e28d46b9cab734ab1e59f7fa08a8f6521c3c3aab4f554ab001169ca0d",
+    "packages/health-codec/tests/meta-haptics-reference.cpp": "ae8fe84f166ef99d3cfbb02740ee6a71f77b3cede748949428d2ee348a09128a",
+    "packages/health-codec/tests/meta-haptics.test.mjs": "bd290eb1cba0c2df975a0799de4edd083aca0a83c3d55c7e1cbdfe59fc55c24b",
+    "packages/health-codec-node/tests/meta-haptics-types.ts": "013d13ef03ecb7e915396e9dcae58cde48f584aae1548778109919449163a91f",
+    "packages/health-codec-node/scripts/installed-package-proof.mjs": "52ca388b3e9d3ff045f428753a94112fdc29f38565f4265c7bb51096e376adec"
+  },
+  "sourceManifestHashes": {
+    "packages/health-codec/src/integrations/meta-haptics/source.json": "57629f4f5a586e33a84948e792cf772d006380a1c105cdce8a28900797305300",
+    "packages/health-codec/src/integrations/meta-haptics/integration.json": "08839440b871452d38ec296c1fd17360ac43e9f29896e55c7605c9a60b95f069"
+  },
+  "implementationRefs": [
+    "packages/health-codec/src/integrations/meta-haptics/types.ts",
+    "packages/health-codec/src/integrations/meta-haptics/reader.ts",
+    "packages/health-codec/src/integrations/meta-haptics/renderer.ts",
+    "packages/health-codec/src/integrations/meta-haptics/README.md",
+    "packages/health-codec/src/integrations/meta-haptics/NOTICE",
+    "packages/health-codec/src/local/meta-haptics.ts",
+    "packages/health-codec/META-HAPTICS.md",
+    "packages/health-codec/README.md",
+    "packages/health-codec/assets/icons/meta-haptics.svg",
+    "packages/health-codec/package.json",
+    "packages/health-codec/scripts/build.mjs",
+    "packages/health-codec/scripts/check-package.mjs",
+    "packages/health-codec/scripts/check-meta-haptics.mjs",
+    "packages/health-codec/scripts/check-meta-haptics-reference.mjs",
+    "packages/health-codec/scripts/check-meta-haptics-bundle.mjs",
+    "packages/health-codec/scripts/check-meta-haptics-browser.mjs",
+    "packages/health-codec/scripts/check-meta-haptics-installed.mjs",
+    "packages/health-codec/tests/meta-haptics-fixture.mjs",
+    "packages/health-codec/tests/meta-haptics-proof.mjs",
+    "packages/health-codec/tests/meta-haptics-installed.mjs",
+    "packages/health-codec/tests/meta-haptics-child.mjs",
+    "packages/health-codec/tests/meta-haptics-reference.cpp",
+    "packages/health-codec/tests/meta-haptics.test.mjs",
+    "packages/health-codec-node/tests/meta-haptics-types.ts",
+    "packages/health-codec-node/scripts/installed-package-proof.mjs"
+  ],
+  "remaining": [
+    "OpenXR native host/action/extension/rate/queue/stop/focus ownership and common commands",
+    "Parent cross-platform ownership/resource/server review",
+    "Physical/runtime acceptance priority1,last"
+  ]
+}

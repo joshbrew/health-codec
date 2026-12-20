@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "id": "artinis",
+  "name": "Artinis OxySoft / Brite Connect LSL",
+  "kind": "integration",
+  "guide": "../../../ARTINIS-AUDIT.md",
+  "routes": [
+    {
+      "kind": "native",
+      "status": "Selected Artinis baseline3/3 complete:typed observed LSL,host-fixed native/browser gateway,scoped standard SNIRF/readonly worker HTTP and final source/model/resource/access audit. Hardened bounded data-only gateway snapshots and late startup fences;actual browser-to-native liblsl proof. Overall partial/contract-gated for proprietary files,direct radio/vendor controls and current model/vendor acceptance;physical acceptance priority1,last.",
+      "sources": [
+        "device.ts",
+        "gateway.ts",
+        "../../../../health-codec-node/src/integrations/artinis/device.mjs"
+      ],
+      "entrypoints": [
+        "health-codec/local/artinis",
+        "health-codec/local/nirs",
+        "health-codec-node/artinis"
+      ]
+    },
+    {
+      "kind": "file",
+      "status": "Explicit host-attested standard SNIRF1.0/1.1;exact SubjectID/tags,scoped native API and optional readonly file/worker HTTP. No proprietary format or vendor-file acceptance.",
+      "sources": [
+        "snirf.ts",
+        "../../../../health-codec-node/src/integrations/artinis/snirf.mjs"
+      ],
+      "entrypoints": [
+        "health-codec/files/artinis",
+        "health-codec-node/artinis/snirf"
+      ]
+    }
+  ],
+  "shared": [
+    {
+      "path": "../nirs/lsl.ts",
+      "description": "Shared exact-UID/units/geometry projection;native LSL transport is separate"
+    },
+    {
+      "path": "../snirf/scoped-device.ts",
+      "description": "One exact-subject/tag-scoped standard recording facade shared by Artinis,OBELAB and NIRx."
+    },
+    {
+      "path": "../../../../health-codec-node/src/integrations/snirf/scoped-device.mjs",
+      "description": "One host-fixed readonly file/bounds setup shared by Artinis,OBELAB and NIRx;optional backend only on open."
+    },
+    {
+      "path": "../nirs/observed.ts",
+      "description": "One bounded exact observed-publisher snapshot/check implementation shared with NIRx;no duplicated field/layout logic."
+    },
+    {
+      "path": "../nirs/pinned-gateway.ts",
+      "description": "One data-only host-pinned browser gateway setup shared by Artinis/NIRx;existing owned worker."
+    },
+    {
+      "path": "../../../../health-codec-node/src/integrations/nirs/pinned-device.mjs",
+      "description": "One host-fixed optional native LSL opener shared by Artinis/NIRx;backend remains lazy."
+    }
+  ],
+  "commonHandles": [
+    {
+      "name": "artinisDevice",
+      "source": "device.ts",
+      "import": "health-codec/local/artinis"
+    },
+    {
+      "name": "artinisGatewayDevice",
+      "source": "gateway.ts",
+      "import": "health-codec/local/artinis"
+    },
+    {
+      "name": "artinisDevice",
+      "source": "../../../../health-codec-node/src/integrations/artinis/device.mjs",
+      "import": "health-codec-node/artinis"
+    },
+    {
+      "name": "artinisSnirfDevice",
+      "source": "snirf.ts",
+      "import": "health-codec/files/artinis"
+    },
+    {
+      "name": "artinisSnirfDevice",
+      "source": "../../../../health-codec-node/src/integrations/artinis/snirf.mjs",
+      "import": "health-codec-node/artinis/snirf"
+    }
+  ]
+}

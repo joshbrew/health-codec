@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-11-01",
+  "increment": "Zepp step2/3 watch and Google common workflow",
+  "sources": [
+    { "url": "https://docs.zepp.com/docs/reference/device-app-api/newAPI/sensor/HeartRate/", "role": "getCurrent only inside registered current callback; registration enables continuous measurement and paired removal stops it. getLast is separate native history. Resting API level3.0." },
+    { "url": "https://docs.zepp.com/docs/reference/device-app-api/newAPI/sensor/Step/", "role": "Native count/target with exact onChange/offChange callback ownership." },
+    { "url": "https://docs.zepp.com/docs/reference/device-app-api/newAPI/sensor/Sleep/", "role": "Native info/stages/constants; minutes relative to local midnight. No implicit updateInfo or UTC sample timestamps." },
+    { "url": "https://docs.zepp.com/docs/reference/device-app-api/newAPI/sensor/Time/", "role": "getTime UTC milliseconds is snapshot capture clock. No undocumented offPerMinute method invented." },
+    { "url": "https://developers.google.com/workspace/drive/api/guides/manage-sharing", "role": "File/parent access roles remain Google-owned; named recipients or explicit public sharing do not establish ownership transfer." },
+    { "url": "https://developers.google.com/workspace/drive/api/guides/resource-keys", "role": "Exact file reads retain required resource keys for link-shared resources." }
+  ],
+  "canonicalSnapshot": "health-codec-zepp/data:health-codec.zepp.snapshot.v1",
+  "genericDataIsMetricProjection": true,
+  "rawIsValidatedSelectedSnapshot": true,
+  "rawIsUnboundedNativeSdkObject": false,
+  "googleBypassPreserved": true,
+  "physicalWatchOrAccountValidation": false
+}

@@ -1,0 +1,168 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-11-04",
+  "repository": "https://github.com/libnifalcon/libnifalcon",
+  "commit": "f7c727aa24403ea10dc1507d7d396eeb7d55564a",
+  "archiveUrl": "https://codeload.github.com/libnifalcon/libnifalcon/tar.gz/f7c727aa24403ea10dc1507d7d396eeb7d55564a",
+  "archiveSha256": "ae1b3e6d879516a21e313f64d740534a644977bab2ce7386c8d9ed90bfea58c3",
+  "files": [
+    {
+      "path": "CMakeLists.txt",
+      "bytes": 4919,
+      "sha256": "29e99cbff3fcc99941ab7c4af7f00c0267f403674ade38bae18caf3c70498a68"
+    },
+    {
+      "path": "README.asciidoc",
+      "bytes": 7303,
+      "sha256": "fc04a20947ec26883fcf28dc9c5bb9656b9f8babea147755fc06d18b37445bf4"
+    },
+    {
+      "path": "COMPILE.txt",
+      "bytes": 2458,
+      "sha256": "cf80c375e6f9df0b75d0616382f5f5dff4864fb435de0c6f507d8fad63d3fa8f"
+    },
+    {
+      "path": "src/core/FalconDevice.cpp",
+      "bytes": 4026,
+      "sha256": "1b224774c81ac365cc6f907bb1f5b140e6354b034037b3bde30fe4e598757498"
+    },
+    {
+      "path": "src/core/FalconFirmware.cpp",
+      "bytes": 4637,
+      "sha256": "45af30d5f4f1dab15bdadf0106cecd2806dedc4ecfe7296a3e895b0c58c679e0"
+    },
+    {
+      "path": "src/firmware/FalconFirmwareNovintSDK.cpp",
+      "bytes": 4705,
+      "sha256": "d6e45ccb60fa3a9a7f2924cd53940bbfbb83594a9df5272f9b7fe83ac84508ae"
+    },
+    {
+      "path": "src/comm/FalconCommFTD2XX.cpp",
+      "bytes": 6889,
+      "sha256": "d3d5ccaca8cd7ef47c83d9a304c81650271674167b851ccffa258155d671ed44"
+    },
+    {
+      "path": "src/comm/FalconCommLibUSB.cpp",
+      "bytes": 20442,
+      "sha256": "48a00d50a2faea94fc2c2206833a6aa7fecbee90eeb6a0035cfa1c4e06a98d36"
+    },
+    {
+      "path": "src/util/FalconDeviceThread.cpp",
+      "bytes": 1168,
+      "sha256": "ac0a9f25b6d1b436cd0a7a0b1e7d8372d8da614b4b3b65e856e424101f6900d9"
+    },
+    {
+      "path": "src/kinematic/FalconKinematicStamper.cpp",
+      "bytes": 13506,
+      "sha256": "a61b8833ff584c9b865f431a3ce44e5f48903bbfa1f3de7de28bb838bbb4bf0b"
+    },
+    {
+      "path": "include/falcon/core/FalconLogger.h",
+      "bytes": 3651,
+      "sha256": "c31d0177fce96eaab4e277d2c770e54187c536b026aa32368326955fd83f726e"
+    },
+    {
+      "path": "include/falcon/comm/FalconCommFTD2XX.h",
+      "bytes": 4934,
+      "sha256": "34784733d9fc3d5ad148b5fae18148784c3657f0eae597adbc1c1592f8df0115"
+    },
+    {
+      "path": "include/falcon/comm/FalconCommLibUSB.h",
+      "bytes": 6061,
+      "sha256": "5b04c32d4606414a7258929092649296e923fd64b389b863a4115b8e279ba405"
+    },
+    {
+      "path": "include/falcon/core/FalconCore.h",
+      "bytes": 1167,
+      "sha256": "d81142cc438a343ed6e5eaf081fccd5d378e276373c18b2791b0496c14cc4cc9"
+    },
+    {
+      "path": "include/falcon/core/FalconComm.h",
+      "bytes": 9228,
+      "sha256": "98010fc165c9d6445360e3bd3ad4d686c61d00acd9d43282a54eb10a16f78e68"
+    },
+    {
+      "path": "include/falcon/core/FalconDevice.h",
+      "bytes": 9349,
+      "sha256": "c4e27746f6690f36261283762fa3adbc0b4d21cb4c940acdb4798f7aa76850a1"
+    },
+    {
+      "path": "include/falcon/core/FalconFirmware.h",
+      "bytes": 9440,
+      "sha256": "8f4cdcf221acaeca55ce62a9c137dbb71dcc30f923d14375d05c1e7134d134a5"
+    },
+    {
+      "path": "include/falcon/core/FalconGrip.h",
+      "bytes": 3508,
+      "sha256": "8bbb4c4cc6461f940fee43700b6d39ae43da96d618583c30e7148d9a12ee5cba"
+    },
+    {
+      "path": "include/falcon/core/FalconKinematic.h",
+      "bytes": 3304,
+      "sha256": "00eddaed30bdfaf5f654109c94801a51087b530d44fb8fc2c039ec2140d2f05e"
+    },
+    {
+      "path": "include/falcon/firmware/FalconFirmwareNovintSDK.h",
+      "bytes": 5754,
+      "sha256": "1fc5582a0aa6a9a6667e85c8519be5c13b2c95c53c4e6e5b0a74b4c3156f32c4"
+    },
+    {
+      "path": "include/falcon/grip/FalconGripFourButton.h",
+      "bytes": 1942,
+      "sha256": "6e42fd172bcebc33fcc7e413579f424a056a26ee5f8837254c37351101b14af8"
+    },
+    {
+      "path": "include/falcon/util/FalconDeviceThread.h",
+      "bytes": 1862,
+      "sha256": "14cea7d3528884f890a779219088eb6734ae5d7f85c3736c138661297654be7f"
+    },
+    {
+      "path": "include/falcon/kinematic/FalconKinematicStamper.h",
+      "bytes": 4368,
+      "sha256": "9e795e947fee13877a4656710db0ddcae55a4dfed77f62ce0afbb0547a37417c"
+    },
+    {
+      "path": "doc/nifalcon_hdal_firmware_protocol.asciidoc",
+      "bytes": 153,
+      "sha256": "e267d3623b481d960b518894dee86aa0864b12ce8b88428071636c1ebe3100d8"
+    },
+    {
+      "path": "doc/nifalcon_firmware.asciidoc",
+      "bytes": 117,
+      "sha256": "c679e7c97e8b7e177e4a6935da051a78fa32634f5215fc846a612d5ba4fe4171"
+    },
+    {
+      "path": "doc/nifalcon_hardware.asciidoc",
+      "bytes": 131,
+      "sha256": "5da40353aaff16b0c2b8269265a5c25e9a84f15e6889ec7b529ffd955beee6c2"
+    },
+    {
+      "path": "doc/nifalcon_grip.asciidoc",
+      "bytes": 109,
+      "sha256": "f35dcab593ccef62399272e55687220759ae5d12dffe1a7aa32a66768234094b"
+    },
+    {
+      "path": "license/LICENSE_LIBNIF_BSD.txt",
+      "bytes": 1511,
+      "sha256": "64624c4087879e3d39c21962fb477897c2a873c8caa7c112389b82e2563a598a"
+    },
+    {
+      "path": "license/LICENSE_NOVINT.txt",
+      "bytes": 10680,
+      "sha256": "8eb70eec25e9195295f488cf6c394806310946eabc8db23900d2653402963b4e"
+    },
+    {
+      "path": "license/LICENSE_GMTL.txt",
+      "bytes": 25255,
+      "sha256": "8010c7494057919db036084b412525a71f0065380fd3610c08c3d8d123ff2b74"
+    },
+    {
+      "path": "license/LICENSE_GMTL_ADDENDUM.txt",
+      "bytes": 2116,
+      "sha256": "be394cf17507c516b6ba28174d4cc9fa5781f032a7ddb8ce2c157768ef17cb9d"
+    }
+  ],
+  "upstreamSourceShipped": false,
+  "firmwareShipped": false,
+  "driversShipped": false
+}

@@ -1,0 +1,6 @@
+export const bp=(extra={})=>({id:'9007199254740993',dateTime:'2026-10-28T12:30:00',dateTimeLocal:'2026-10-28T05:30:00',dateTimeUtcOffset:'-25200',systolic:0,diastolic:0,pulse:0,bloodPressureUnits:'mmHg',pulseUnits:'bpm',possibleAfib:true,deviceType:'manual',extension:{kept:true},...extra});
+export const nativePage=(type='bloodpressure',rows,keys={})=>({status:0,result:{[{bloodpressure:'bloodPressure',activity:'activity',weight:'weight'}[type]]:rows??(type==='bloodpressure'?[bp()]:type==='weight'?[{id:7,weight:'71.6',bodyFatPercentage:'-1.0',restingMetabolism:'-1.0',weightPref:'kg'}]:[{id:9,steps:0,dailyDistance:'0',distanceUnits:'miles',hourlyActivityData:[{hour:'00:00',steps:0,distance:'0.0'}]}]),paginationKey:keys,truncated:false,measurementCount:1},unknown:'preserved'});
+export function omronFixture(respond=()=>nativePage()){
+ const calls=[],permissions=[],request=async input=>{calls.push(structuredClone(input));return{data:await respond(input,calls.length),headers:{}};};
+ return{calls,permissions,options:{environment:'sandbox',providerUserId:'verified-subject',accessToken:'fixture-access',request,authorizeRead:async r=>{permissions.push(r);}},oauth:{environment:'sandbox',clientId:'fixture-client',clientSecret:'fixture-secret',redirectUri:'https://host.example/callback',request}};
+}

@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-11-01",
+  "scope": "Selected public software review complete; overall family remains partial/gated, not physical or every-model acceptance.",
+  "watchBuild": {
+    "minimumApiLevel": "3.0",
+    "layout": "round; runtime width scaling from a 480 reference",
+    "buildTarget": "Amazfit GTR 4",
+    "latestDocumentedGtr4ApiLevel": "3.6",
+    "latestDocumentedGtr4Os": "3.5",
+    "minimumApiComesFromAppManifest": true,
+    "api4ReloadOptionUsed": false,
+    "rebootRestartGuaranteed": false,
+    "squareOrBandLayoutValidated": false,
+    "allRoundModelsValidated": false
+  },
+  "boundaries": [
+    { "id": "zepp-os-watch", "status": "implemented", "scope": "Selected HeartRate/Step/Sleep app, passive App Service, phone outbox and canonical common snapshot client; firmware/permission/model/real account acceptance stays separate." },
+    { "id": "helio-strap-broadcast", "status": "implemented", "scope": "Explicit setting guidance and host-selected standard HRS service probe/decoder. No private history, raw PPG or model identity guarantee." },
+    { "id": "other-watch-models", "status": "partial_gated", "scope": "Actual API_LEVEL >=3.0 and compatible layout/build target are separate requirements. Older API levels cannot use this app; square/band targets need layout work and exact model acceptance." },
+    { "id": "helio-ring", "status": "partial_gated", "scope": "Vendor manual documents phone pairing and fused app data, not this watch app or a public native radio/history contract. Ring identity must not be inferred from a Zepp-published/fused record." },
+    { "id": "helio-strap-pro", "status": "partial_gated", "scope": "Separate HR and waist-motion components; documented heart-rate push does not establish the base Strap's exact GATT/firmware contract or a waist-motion decoder. Probe supported standard services explicitly; private motion/history remain unimplemented." },
+    { "id": "phone-stores", "status": "partial_gated", "scope": "Existing authorized HealthKit/Health Connect infrastructure can read actually shared scoped records. No Zepp-specific publisher/type/category matrix was established; app/account/model fusion must not be labeled as one physical device." },
+    { "id": "partner-cloud", "status": "access_gated", "scope": "Enterprise, application and data approval plus exact authorized schemas are needed. Expected-model research is not a running client. Requested Google bypass stays implemented; no universal polling or account scraping." }
+  ],
+  "sources": [
+    { "url": "https://docs.zepp.com/docs/reference/related-resources/device-list/", "role": "Current model/API_LEVEL/shape table; GTR4 latest API3.6/OS3.5 is not a guarantee for older installed firmware or another model." },
+    { "url": "https://docs.zepp.com/docs/guides/framework/device/compatibility/", "role": "Check actual firmware API_LEVEL against app minVersion; OS version/model marketing alone is insufficient." },
+    { "url": "https://docs.zepp.com/docs/reference/device-app-api/newAPI/app/requestPermission/", "role": "Return0 waits for callback, return2 permits immediate use, other results do not grant permission. Delayed/duplicate results need one owned setup attempt." },
+    { "url": "https://docs.zepp.com/docs/reference/device-app-api/newAPI/app/queryPermission/", "role": "Query values0/1/2 mean unauthorized/unknown/authorized respectively." },
+    { "url": "https://docs.zepp.com/docs/reference/device-app-api/newAPI/app-service/start/", "role": "App Service requires API3.0 and dynamic permission; reload is API4.0. Documented numeric return codes conflict with the boolean Result typedef; preserve explicit documented0 success and defer actual SDK behavior acceptance." },
+    { "url": "https://docs.zepp.com/docs/reference/device-app-api/newAPI/app-service/stop/", "role": "Asynchronous completion with boolean result; immediate return is documented0 success despite the boolean typedef. Disable acquisition intent before teardown." },
+    { "url": "https://docs.zepp.com/docs/reference/device-app-api/newAPI/app-service/getAllAppServices/", "role": "Array of running service filenames, distinct from persisted user intent or a successful permission prompt." },
+    { "url": "https://support.amazfit.com/us/amazfit_helio_ring/files/user-manual.pdf.pdf", "role": "Phone/app pairing and ring/watch data fusion. App summaries may differ from physical device display; no public BLE/raw/export contract established by this manual." },
+    { "url": "https://support.amazfit.com/en/amazfit_helio_strap_pro/docs/XAqjduUc8oe5NUx2HoMcv38RnJb", "role": "Separate HR/waist components, limited workout pairing and heart-rate push with connection limits. Not proof of arbitrary sensor access or base Strap decoder compatibility." },
+    { "url": "https://devopen.zepp.com/docs/getting-started/partner-onboarding", "role": "Verified enterprise/registered app/approved data categories precede production access; health summaries push and activity FIT ping-pull remain distinct." }
+  ],
+  "newCloudClient": false,
+  "newPrivateRadioProtocol": false,
+  "googleBypassPreserved": true,
+  "physicalWatchOrAccountValidation": false,
+  "simulatorOpened": false
+}

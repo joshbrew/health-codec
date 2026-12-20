@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-11-04",
+  "sdkVersion": "3.17.7",
+  "status": "selected-monitoring-baseline-complete",
+  "completedSteps": 4,
+  "totalSteps": 4,
+  "deviceBaselineComplete": true,
+  "selectedMode": "brake-monitor",
+  "nativeReadCount": 21,
+  "controlOutputImplemented": false,
+  "vendorSdkLoaded": false,
+  "vendorRuntimeExecuted": false,
+  "physicalDevice": false,
+  "outputDispatched": false,
+  "contracts": {
+    "jsonOnlyHostRegistry": true,
+    "exactSubjectAndTarget": true,
+    "unlistedAudienceHasNoRegistration": true,
+    "outerDeviceGrantIndependent": true,
+    "remoteSetupCannotRetarget": true,
+    "statusOnlyRemoteCommands": true,
+    "nativeApiHostOnly": true,
+    "authorizeBeforeEgress": true,
+    "mandatoryDerivedSerialResource": true,
+    "allReturnedRegistryOptionsRequired": true,
+    "noResourceRenameByLibraryPathOrReaders": true,
+    "filteredSourceSetupReleasesOnlyAttempt": true,
+    "activeSiblingAliasStillReserved": true,
+    "knownSpawnAndPreopenLoaderFailureNoHandle": true,
+    "noFakeStopAcknowledgementForPreopenFailure": true,
+    "stopCloseIndependent": true,
+    "actualExitNotNativeStop": true,
+    "unconfirmedStartupDisconnectRevokedReadQuarantined": true,
+    "quarantineSurvivesWorkerExitAndReauthorization": true,
+    "canonicalWire": true,
+    "optionalBackendsNotForced": true
+  },
+  "remaining": [
+    "Actual vendor SDK loading/OS/native ABI/driver/model/firmware/physical/throughput acceptance remains priority1,last",
+    "Wider SDK diagnostics/expert/DRD native control and managed output are separate unimplemented routes"
+  ]
+}

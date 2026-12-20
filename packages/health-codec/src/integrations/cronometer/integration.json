@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "id": "cronometer",
+  "name": "cronometer",
+  "kind": "integration",
+  "guide": "../../../CRONOMETER.md",
+  "routes": [
+    {
+      "kind": "file",
+      "status": "implemented",
+      "sources": [
+        "files/cronometer-worker.ts",
+        "files/cronometer.ts"
+      ],
+      "entrypoints": [
+        "health-codec/files/cronometer"
+      ]
+    },
+    {
+      "kind": "cloud",
+      "status": "approval-required",
+      "sources": [
+        "../../../GATED-INTEGRATIONS.md"
+      ],
+      "entrypoints": []
+    }
+  ],
+  "shared": [],
+  "access": {
+    "kind": "pipeline",
+    "description": "Use createCronometerImportClient with awaited onBatch/authorization and publish only after complete; cloud access is approval-gated."
+  }
+}

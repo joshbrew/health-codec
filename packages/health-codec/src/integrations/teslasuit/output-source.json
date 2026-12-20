@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-11-03",
+  "status": "selected-estimated-software-output-implemented",
+  "entrypoint": "health-codec-node/teslasuit/output",
+  "factory": "createTeslasuitOutput",
+  "owner": "owner-source.json",
+  "vendorValidated": false,
+  "abiProfile": "estimated-windows-x64",
+  "profileKinds": [
+    "touch",
+    "asset",
+    "force"
+  ],
+  "selection": {
+    "trustedFixedProfiles": true,
+    "maximumProfiles": 128,
+    "touch": "published-type1..4/exact-uint64-values/up-to256-mapping-channel-pointers",
+    "asset": "borrowed-native-asset+maximumDurationMs;create-unlooped;verify-existence/loop/duration-before-play",
+    "force": "verified-Glove2-only;up-to64-unique-bones;native-float32-angle/percent-hardness/published-lock-direction",
+    "request": "configured-name+holdMs+optional-signal;no-live-target/parameter/pointer-overrides"
+  },
+  "ownership": {
+    "oneControllerPerOwner": true,
+    "oneCueNoPositiveQueue": true,
+    "freshIdentityBeforePositiveAndNegative": true,
+    "lateNativeCalls": "cancel-fences-further-positive;await-inflight-before-exact-owned-negative",
+    "scope": "stop/remove-own-playable-ID;disable-only-own-configured-bones;no-global-player-state/clear",
+    "parentLoss": "actual-IPC-disconnect-closes-owner;output-before-passive-stop/handle-close/SDK-shutdown",
+    "failure": "native/identity/cleanup-uncertainty-quarantines-positive-reuse;no-reset",
+    "borrowedHandles": "caller-retains-valid-asset/channel-lifetime-in-this-SDK",
+    "buffers": "lazy-per-profile/reused/re-encoded-from-immutable-policy-per-cue/process-retained"
+  },
+  "deadlines": {
+    "maxHoldMs": "required1..2147483647;deployment-software-limit,not-clinical",
+    "maxStartMs": "required1..2147483647;pending-prepare-expiration-prevents-play/enable",
+    "hold": "armed-before-positive-dispatch;never-extended-by-late-SDK-ack",
+    "force": "software-watchdog-only;SDK-enable-has-no-duration-argument",
+    "physicalGuarantee": false
+  },
+  "receipts": {
+    "nativeId": "exact-uint64-including0",
+    "operations": "original-status/completion/acceptance/initialized-output-availability-and-original-uint64/bool-value",
+    "data": "typed-host-inputs/configs/counts/native-duration;no-asset/channel-memory-addresses",
+    "cleanup": "separate-identity/stop/remove/uncertainty;core-owned-snapshot-preserves-values",
+    "physicalConfirmation": "not-reported",
+    "history": "current-cue+last-receipt-only;idle-stop-null/no-I/O"
+  },
+  "notImplemented": [
+    "vendor-header/binary/thread-affinity/quiescence-and-physical-validation",
+    "hard-realtime-or-hardware-force-release-guarantee",
+    "automatic-calibration/clinical-parameter-limits",
+    "final-authenticated-server/isolated-bootstrap/source-review"
+  ],
+  "validation": {
+    "focusedTests": 42,
+    "passed": true,
+    "profileKinds": [
+      "touch",
+      "asset",
+      "force"
+    ],
+    "explicitHostProfiles": true,
+    "requestOverridesRejected": true,
+    "oneCueNoPositiveQueue": true,
+    "inertConstruction": true,
+    "nativeBuffersReused": true,
+    "exactUint64IdIncludingZero": true,
+    "originalInitializedOutputs": true,
+    "float32ForceAndNegativeZero": true,
+    "preparedTouchNoDirectFireAndForget": true,
+    "assetFiniteUnloopedAndWithinHold": true,
+    "identityBeforePositiveAndNegative": true,
+    "setupAndHoldDeadlines": true,
+    "latePositiveStoppedOnce": true,
+    "scopedStopRemoveDisable": true,
+    "noGlobalPlayerChanges": true,
+    "quarantineOnUncertainty": true,
+    "ownerStopsOutputBeforeHandleAndSdk": true,
+    "canonicalCoreReceipt": true,
+    "actualParentIpcLoss": true,
+    "callbackJoiningNativeCalls": true,
+    "physicalConfirmation": "not-reported",
+    "vendorValidated": false,
+    "syntheticOnly": true,
+    "sdkRuntimeExecuted": false,
+    "physicalOutput": false
+  },
+  "sources": [
+    {
+      "url": "https://documentation.teslasuit.io/docs/apis/c/subsystems/ts-haptic-api",
+      "notes": "create_touch without playback,finite/nonlooped asset creation,initialized existence/loop/duration getters and per-playable stop/remove. Duration milliseconds;native parameter units are not converted."
+    },
+    {
+      "url": "https://documentation.teslasuit.io/docs/apis/c/subsystems/ts-force-feedback-api",
+      "notes": "Enable configured-bone arrays and disable explicit-bone arrays. Enable has no duration argument;software timer is not a hardware release guarantee."
+    },
+    {
+      "url": "https://documentation.teslasuit.io/docs/apis/c/core/ts-types",
+      "notes": "Native TsHapticParam uint64 values,TsForceFeedbackConfig float/percent/enum fields;vendor ABI remains estimated."
+    }
+  ],
+  "sdkRuntimeExecuted": false,
+  "physicalOutput": false
+}

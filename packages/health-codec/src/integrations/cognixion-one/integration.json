@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "id": "cognixion-one",
+  "name": "cognixion-one",
+  "kind": "integration",
+  "guide": "../../../DEVICE-PROFILES.md",
+  "routes": [
+    {
+      "kind": "bluetooth",
+      "status": "implemented",
+      "sources": [
+        "profile.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/devices"
+      ]
+    },
+    {
+      "kind": "serial",
+      "status": "implemented",
+      "sources": [
+        "profile.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/devices/worker"
+      ]
+    },
+    {
+      "kind": "codec",
+      "status": "implemented",
+      "sources": [
+        "decoder.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/devices"
+      ]
+    }
+  ],
+  "shared": [],
+  "profile": {
+    "id": "cognixion-one",
+    "bluetooth": {
+      "streams": {
+        "data": {
+          "service": "82046698-6313-4bb1-9645-6ba28bf86df5",
+          "characteristic": "8204669a-6313-4bb1-9645-6ba28bf86df5",
+          "delivery": "packet"
+        }
+      },
+      "write": {
+        "service": "82e12914-9afa-4648-bd1b-8e2b3dc6daaf",
+        "characteristic": "82e12915-9afa-4648-bd1b-8e2b3dc6daaf"
+      }
+    },
+    "serial": {
+      "baudRate": 115200,
+      "framing": "cyton"
+    },
+    "reads": {
+      "controlResponse": {
+        "service": "82e12914-9afa-4648-bd1b-8e2b3dc6daaf",
+        "characteristic": "82e12916-9afa-4648-bd1b-8e2b3dc6daaf"
+      }
+    },
+    "startStopCommands": false
+  },
+  "commonHandles": [
+    {
+      "name": "profileBleDevice",
+      "source": "../../api/local-profile-ble.ts",
+      "import": "health-codec/api/local/profile-ble"
+    },
+    {
+      "name": "profileSerialDevice",
+      "source": "../../api/local-profile-serial.ts",
+      "import": "health-codec/api/local/profile-serial"
+    }
+  ]
+}

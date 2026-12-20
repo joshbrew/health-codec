@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "id": "ihealth",
+  "name": "iHealth cloud and selected native SDK",
+  "kind": "integration",
+  "guide": "../../../IHEALTH.md",
+  "routes": [
+    {
+      "kind": "cloud",
+      "status": "implemented-user-routes",
+      "sources": [
+        "cloud/client.ts",
+        "cloud/types.ts",
+        "device.ts"
+      ],
+      "entrypoints": [
+        "health-codec/cloud/ihealth"
+      ]
+    },
+    {
+      "kind": "native",
+      "status": "implemented-selected-injected-mobile-SDK",
+      "sources": [
+        "native/types.ts",
+        "native/runtime.ts",
+        "native/codec.ts",
+        "native/client.ts",
+        "native/device.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/ihealth"
+      ]
+    }
+  ],
+  "shared": [
+    {
+      "path": "../../api/callback.ts",
+      "purpose": "Canonical bounded common getters/events and native cleanup receipts"
+    },
+    {
+      "path": "../../core/index.ts",
+      "purpose": "Explicit participant/device/connection source identity"
+    }
+  ],
+  "commonHandles": [
+    {
+      "name": "iHealthDevice",
+      "source": "device.ts",
+      "import": "health-codec/api/sources"
+    },
+    {
+      "name": "iHealthSdkDevice",
+      "source": "native/device.ts",
+      "import": "health-codec/local/ihealth"
+    }
+  ]
+}

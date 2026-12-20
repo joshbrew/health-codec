@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "id": "hl7-v2",
+  "name": "HL7 v2 ER7 / MLLP / explicit ACK",
+  "kind": "integration",
+  "guide": "../../../HL7-V2.md",
+  "routes": [
+    {
+      "kind": "codec",
+      "status": "Independent bounded ER7/MLLP,explicit ASCII/UTF8/exact ISO8859-1 and original/enhanced ACK policy,v2.5.1/v2.6 same-encoding ACK generation and native MSA/ERR correlation;site/vendor profile and clinical acceptance remain host-owned",
+      "sources": [
+        "codec.ts",
+        "mllp.ts",
+        "ack.ts"
+      ],
+      "entrypoints": [
+        "health-codec/clinical/hl7-v2"
+      ]
+    },
+    {
+      "kind": "native",
+      "status": "Owned demand-driven TCP/verified TLS and authenticated socket adoption implemented; bounded buffers,active deadlines,explicit local-write/unknown-delivery outcomes and worker demo tested; no automatic ACK/replay or site acceptance",
+      "sources": [
+        "../../../../health-codec-node/src/integrations/hl7-v2/link.mjs",
+        "../../../../health-codec-node/src/hl7-v2.mjs",
+        "../../../../health-codec-node/src/hl7-v2.d.ts"
+      ],
+      "entrypoints": [
+        "health-codec-node/hl7-v2"
+      ]
+    }
+  ],
+  "shared": [],
+  "commonHandles": [],
+  "access": {
+    "kind": "protocol",
+    "description": "Use native messages and explicit ACK/site policies; IHE PCD supplies observation-specific common handles."
+  }
+}

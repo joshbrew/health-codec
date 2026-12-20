@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "id": "actronika",
+  "name": "Actronika supplied-host device,finite tools and authenticated server",
+  "kind": "integration",
+  "guide": "../../../ACTRONIKA.md",
+  "routes": [
+    {
+      "kind": "codec",
+      "status": "Stage1/4:pinned vendor1.6.1 functional contract audit,43 native declarations,6 enums,28 status categories and7 bounded copied-record shapes/40 fields. No SDK acquisition,SPN parser or output.",
+      "sources": [
+        "types.ts",
+        "schema.ts",
+        "reader.ts",
+        "catalog.ts",
+        "source.json",
+        "NOTICE"
+      ],
+      "entrypoints": [
+        "health-codec/local/actronika",
+        "health-codec/local/actronika/catalog"
+      ]
+    },
+    {
+      "kind": "native",
+      "status": "Stages1,2,4 and finite portion of3 implemented for an explicitly supplied host. Canonical profile/events/status,SDK-global log opt-in,bounded callbacks/checked cleanup,local finite tools and authenticated worker registry. Native SDK loader remains documentation-gated;no actual SDK/physical-output acceptance.",
+      "sources": [
+        "source.json",
+        "../../../ACTRONIKA.md",
+        "device.ts",
+        "device-types.ts",
+        "effects.ts",
+        "effect-types.ts",
+        "native-source.json",
+        "../../../../health-codec-node/src/integrations/actronika/server.mjs",
+        "../../../../health-codec-node/src/integrations/actronika/server.d.ts",
+        "../../../../health-codec-node/src/integrations/actronika/README.md"
+      ],
+      "entrypoints": [
+        "health-codec/local/actronika",
+        "health-codec-node/actronika/server"
+      ]
+    }
+  ],
+  "shared": [
+    {
+      "path": "../../local/native-record.ts",
+      "description": "Canonical internal bounded owned-data snapshot;shared with HaptX without importing either integration."
+    },
+    {
+      "path": "../../local/haptics-request.ts",
+      "description": "Own-data decode option validation only."
+    },
+    {
+      "path": "../../api/callback.ts",
+      "description": "Canonical bounded callback/consumer lifecycle."
+    }
+  ],
+  "access": {
+    "kind": "device",
+    "description": "Canonical supplied-host profile/events/status plus local finite controls and optional authenticated server. Final supplied-host route reviewed;automatic native SDK loader remains documentation-gated. Core forces no backend."
+  },
+  "commonHandles": [
+    {
+      "name": "actronikaDevice",
+      "import": "health-codec/local/actronika",
+      "source": "device.ts"
+    }
+  ]
+}

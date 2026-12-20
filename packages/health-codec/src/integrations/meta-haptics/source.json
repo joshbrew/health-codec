@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-11-03",
+  "upstream": {
+    "repository": "https://github.com/meta/meta-haptics-sdk",
+    "commit": "41c9dcbe86faafd993244d63510c856b7345e20a",
+    "license": "MIT",
+    "files": [
+      {
+        "path": "core/renderer_c/include/haptic_renderer/continuous_oscillator.h",
+        "gitBlob": "492263ab7848c398e33b079fa67ed61a8ed6d899"
+      },
+      {
+        "path": "core/renderer_c/include/haptic_renderer/emphasis_oscillator.h",
+        "gitBlob": "3ae315e2b47eeb2158348fcd617951d0627f8957"
+      },
+      {
+        "path": "core/renderer_c/include/haptic_renderer/phasor.h",
+        "gitBlob": "e8bacbd6a7b0c5c0be986e2509cb93d797c862e1"
+      },
+      {
+        "path": "core/renderer_c/include/haptic_renderer/ramped_value.h",
+        "gitBlob": "dabc027caa282d3763a90503d0c4842e2d93c0a0"
+      },
+      {
+        "path": "core/renderer_c/include/haptic_renderer/render_mode.h",
+        "gitBlob": "c9460332dc21fadc449baf81743bf271194c4701"
+      },
+      {
+        "path": "core/renderer_c/include/haptic_renderer/renderer.h",
+        "gitBlob": "615bc39937bd88b5a27ad33aa42552576467c9c9"
+      },
+      {
+        "path": "core/renderer_c/src/continuous_oscillator.c",
+        "gitBlob": "89f78ba296ded29e33f16fd7ad0cf6d78c7c22d2"
+      },
+      {
+        "path": "core/renderer_c/src/emphasis_oscillator.c",
+        "gitBlob": "2086cf565874d068a7d0f131c32e7e117cd14488"
+      },
+      {
+        "path": "core/renderer_c/src/phasor.c",
+        "gitBlob": "0dc3608fc40c4798912e78ea0d141772d0b47792"
+      },
+      {
+        "path": "core/renderer_c/src/ramped_value.c",
+        "gitBlob": "589150c24e9fd15ec752b7c8b7f234267798f9d7"
+      },
+      {
+        "path": "core/renderer_c/src/renderer.c",
+        "gitBlob": "acbd86e912f8bdd1678b3c44a3f0877e67d99c26"
+      }
+    ]
+  },
+  "scope": "Meta/OpenXR selected source baseline complete:2/2 stages. Typed app-owned XR_FB_haptic_pcm host/common handle and canonical single-dispatcher adapter;exact native XrResult/rate/zero-partial consumption,4000-sample float32 snapshot and lossless demand pump with explicit range policy. Separate source-only C++17 owner resolves actual SDK function pointers,enforces owner thread/focus/reentry/expiry,thread-safe terminal revocation,per-action/subaction leases and failed-stop quarantine;no SDK calls under lease lock,no polling/worker/server or loader/backend installed.20 new/39 affected JS checks,99 native-owner checks compiled against pinned real headers with simulated dispatch and a real revocation thread;strict321factory/concrete host hints,browser module-worker/MessageChannel and offline core-only installed declarations.6-file native source archive,zero runtime dependencies,core bundle excludes renderer/native backend. App supplies valid enabled-extension context/action bindings and its own transport;no standalone XR app or stock Unity/Unreal/Node bridge claim.187 folders/270 inert imports/321 common factories. Platform routes8/8;parent ownership/stop/resource/server review remains. Physical/runtime/headset and non-Windows ABI acceptance stay priority1,last.",
+  "workItems": [
+    {
+      "id": "assets-renderer",
+      "name": "Native assets and browser/worker DSP",
+      "status": "implemented"
+    },
+    {
+      "id": "openxr-output",
+      "name": "Selected OpenXR host/output and common handle",
+      "status": "implemented"
+    }
+  ],
+  "semantics": {
+    "fade_out_percent": "0..100 according to native C source",
+    "emphasis_ducking": "additional multiplicative continuous gain;0=mute,1=unchanged",
+    "output": "unclipped sum,not measured force",
+    "clock": "integer sample position;not upstream C++ batch-nanosecond rounding",
+    "emptyFrequency": "normalized0.5",
+    "duplicatePoints": "retained;last reached ramp/retrigger wins at sample boundary",
+    "json5": "caller parses explicitly;no eval or forced dependency"
+  },
+  "remaining": [
+    "Parent cross-platform ownership/stop/resource/server review",
+    "Application native context/transport deployment and actual headset/runtime/non-Windows ABI acceptance priority1,last"
+  ],
+  "outputReference": "openxr-source.json"
+}

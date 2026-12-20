@@ -1,0 +1,7 @@
+# Optional Tobii Pro SDK helper
+
+Public entry:`health-codec-node/tobii-pro`. [Core guide](../../../../health-codec/TOBII-PRO.md).
+
+`client.mjs` pins the executable,serial,address,source,streams and limits before starting the existing bounded canonical-wire process transport. `bridge.py` imports host-installed tobii-research2.1.0 only on explicit startup,owns exact callback subscriptions and native cleanup,and preserves SDK dictionary data/int64/nonfinite/image bytes. A raw command-reader thread avoids buffered-stdin finalization deadlock on idle expiry. No vendor binary,Python runtime,radio decoder or alternate wire format is shipped.
+
+Selected PythonSDK2.1 acquisition/discovery/control/calibration baseline3/3 audited. `discovery.mjs` returns bounded reported identities only after helper exit. `control-client.mjs` serializes deliberate granted methods;`controls.py` projects complete SDK public property results,checks identity/capability and owns calibration exit without automatic retry. The final public-surface/model/platform/backend/lifecycle/performance audit is recorded in the core guide. SDK version uses __version__,and the receive transport releases partial allocations at close. Physical acceptance remains priority1,last;EyeLink next. Tests inject an original synthetic SDK only through a trusted absolute helper override. Production has no environment-controlled fake backend or automatic install hook.

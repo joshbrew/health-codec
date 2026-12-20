@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-11-01",
+  "priority": 10,
+  "candidate": "evie",
+  "status": "access_gated",
+  "routeAuditComplete": true,
+  "implemented": false,
+  "selectedBaselineComplete": false,
+  "completedSteps": 1,
+  "totalSteps": 1,
+  "scope": "Priority10 / Movano Evie:source/access audit complete;target access-gated,not implemented. Reviewed the official consumer-app listing and one specific government EvieMED label;search-indexed primary product/security copy is separated from direct page fetch failures. No vendor-supported cloud auth/subject/refresh/paging/polling contract,versioned export schema,exact BLE protocol or phone-store publisher/record map was established. Phone compatibility and sensor lists are not shared-store/raw-data contracts;third-party integration claims are not used as implementation specifications. Clinical EvieMED is distinct from consumer Evie;DI00850047602282 is label metadata,not measurement access or universal model acceptance. Current retail/service availability remains unconfirmed;fetch failures do not imply closure. Added an owned access-gated folder,source observations,per-route requirements and conditional guidance to existing generic store tools without an Evie factory,guessed DTOs,SDK/backend or fake compatibility tests. Advance within priority10 to additional Samsung watch/ring/history routes;physical/accounts stay priority1,last.",
+  "increments": [
+    {
+      "id": "source-and-access-audit",
+      "status": "implemented"
+    }
+  ],
+  "implementation": {
+    "cloudAdapter": false,
+    "phoneStoreProfile": false,
+    "exportReader": false,
+    "bleDecoder": false,
+    "evieMedSdk": false,
+    "nativeRecordMapInvented": false,
+    "retailServiceAvailabilityEstablished": false,
+    "physicalAcceptance": false
+  },
+  "sourceManifestSha256": "37639a58df7491b376db890d27b6a17f1a02cbed97693e149ce46cdbb0dcbda5",
+  "source": {
+    "schemaVersion": 1,
+    "reviewedAt": "2026-11-01",
+    "vendor": "Movano Evie consumer ring and separately identified EvieMED clinical ring",
+    "scope": "Source/access audit only;no functioning device adapter or model acceptance.",
+    "primarySources": [
+      {
+        "id": "consumer-app",
+        "url": "https://apps.apple.com/us/app/evie-ring/id1636846759",
+        "observation": "Developer listing identifies Movano Inc and an iOS companion app. The reviewed description/release notes do not establish native health-store publisher IDs,metric mappings or a developer API.",
+        "access": "page-reviewed",
+        "establishesDataAccess": false
+      },
+      {
+        "id": "consumer-product",
+        "url": "https://eviering.com/products/evie-ring",
+        "observation": "Search-indexed official product copy describes physiological/app metrics and iOS/Android compatibility. It does not establish HealthKit/Health Connect write contracts,raw signal access or a CSV schema. Direct page fetch returned502 during this audit.",
+        "access": "search-indexed-primary-copy;direct-fetch-failed",
+        "establishesDataAccess": false
+      },
+      {
+        "id": "app-privacy",
+        "url": "https://support.eviering.com/hc/en-us/articles/20369378690573-Privacy-Policy",
+        "observation": "Developer privacy link is present in the official app listing. The page could not be retrieved in this audit;no sharing/export entitlement or schema is inferred from the link.",
+        "access": "linked-by-developer;direct-fetch-failed",
+        "establishesDataAccess": false
+      },
+      {
+        "id": "evie-med-label",
+        "url": "https://accessgudid.nlm.nih.gov/devices/00850047602282",
+        "observation": "Government registry identifies one specific EvieMED Ring Size6 Silver kit,DI00850047602282 and catalog EvieMEDKit-6-SFP. Label metadata is not an SDK,wire contract,consumer-ring equivalence or current retail/service availability proof.",
+        "access": "page-reviewed",
+        "establishesDataAccess": false
+      },
+      {
+        "id": "vendor-security",
+        "url": "https://movanohealth.com/security/",
+        "observation": "Search-indexed primary copy discusses cloud storage/security and EvieMED firmware controls,not public authentication,polling,endpoints or BLE characteristics. Direct page fetch returned502 during this audit.",
+        "access": "search-indexed-primary-copy;direct-fetch-failed",
+        "establishesDataAccess": false
+      }
+    ],
+    "excludedEvidence": [
+      "Third-party aggregator/review claims are not used as the implementation specification for Apple Health,Health Connect,CSV or cloud access.",
+      "Fetch failures and cached product copy do not establish that sales,service,firmware or the company have stopped or remain operational.",
+      "Sensor lists,radio compatibility,registry distribution fields and clinical labeling do not establish access to raw data or SDK methods."
+    ],
+    "contracts": {
+      "vendorCloud": "approved-auth-subject-endpoint-schema-refresh-paging-rate-limit-contract-needed",
+      "healthkit": "vendor-write-contract-and-exact-observed-publisher-record-types-needed",
+      "healthConnect": "vendor-write-contract-and-exact-observed-publisher-record-types-needed",
+      "userExport": "versioned-schema-units-timezones-or-authorized-representative-export-needed",
+      "localBluetooth": "exact-services-characteristics-pairing-framing-model-firmware-contract-needed",
+      "evieMed": "separate-exact-clinical-model-sdk-and-authorized-access-contract-needed"
+    },
+    "phoneCompatibilityIsStoreSharing": false,
+    "retailOrServiceAvailabilityEstablished": false,
+    "physicalValidation": false
+  },
+  "clinicalLabel": {
+    "primaryDi": "00850047602282",
+    "model": "EvieMED Ring, Size 6, Silver",
+    "catalog": "EvieMEDKit-6-SFP",
+    "consumerEquivalence": false,
+    "measurementAccess": false,
+    "allModelsVerified": false
+  },
+  "validation": {
+    "structuralAudit": true,
+    "routePointers": true,
+    "zeroRuntimeEntries": true,
+    "zeroFactoryClaims": true,
+    "sourceObservationKindsRetained": true,
+    "vendorCompatibilityTests": 0,
+    "syntheticVendorResponses": 0,
+    "physicalData": false
+  },
+  "implementationRefs": [
+    "packages/health-codec/EVIE.md",
+    "packages/health-codec/evie-audit.json",
+    "packages/health-codec/src/integrations/evie/source.json",
+    "packages/health-codec/src/integrations/evie/integration.json",
+    "packages/health-codec/src/integrations/evie/README.md",
+    "packages/health-codec/scripts/check-evie.mjs"
+  ],
+  "remaining": [
+    "Cloud access requires approved authentication,subject/consent,endpoint/payload,refresh/history/paging/change and allowed polling/rate-limit contracts.",
+    "Apple/Android store sharing needs a vendor-supported write contract or actual authorized exact publisher/native-record evidence;no app IDs,HRV statistics or native metrics are guessed.",
+    "Exports require versioned columns/units/time zones or an authorized representative sample;local BLE requires exact model/firmware,pairing,GATT/framing/data/clock/cleanup contracts.",
+    "EvieMED requires its own clinical model/runtime/SDK/interface and authorized subject/data/log contract;the consumer ring and medical label are not interchangeable.",
+    "Current retail/service state remains unconfirmed. Physical/live-account/platform/model validation remains priority1,last."
+  ],
+  "next": "Priority10 / additional Samsung watch/ring/history routes. Audit existing coverage and current documented access;physical/accounts stay priority1,last."
+}

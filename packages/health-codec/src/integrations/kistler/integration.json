@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "id": "kistler",
+  "name": "Kistler observed single-device BioWare DAT",
+  "kind": "integration",
+  "guide": "../../../KISTLER.md",
+  "routes": [
+    {
+      "kind": "file",
+      "status": "Selected Kistler baseline3/3 complete:bounded observed single-device DAT/native/common/readonly-worker/HTTP routes. Final source/model/resource audit bounds critical connector identity to fixed slots without invoking custom iterators and captures one raw view for metadata decoding.38focused tests,strict hints,4096structural common batches,8192synthetic worker rows/65536values/exact planar ranges and hashes,no idle pulls,actual-exit abort/reopen,independent original500row/4000value reference,actual browser and isolated packages. Overall partial/contract-gated:direct COM,Ethernet,additional exports/calibration and generic server supervision remain named follow-ups. Physical acceptance is priority1,last;priority8/Novel live source audit next.",
+      "sources": [
+        "types.ts",
+        "options.ts",
+        "header.ts",
+        "reader.ts",
+        "device.ts",
+        "../../../../health-codec-node/src/integrations/kistler/options.mjs",
+        "../../../../health-codec-node/src/integrations/kistler/client.mjs",
+        "../../../../health-codec-node/src/integrations/kistler/worker.mjs",
+        "../../../../health-codec-node/src/integrations/kistler/device.mjs"
+      ],
+      "entrypoints": [
+        "health-codec/files/kistler",
+        "health-codec-node/kistler"
+      ]
+    }
+  ],
+  "shared": [
+    {
+      "path": "../../files/binary.ts",
+      "description": "Canonical owned byte snapshots,exact bounded ranges and import errors."
+    },
+    {
+      "path": "../../files/owned-input.ts",
+      "description": "Shared deadline/abort/busy/late completion/close owner;external sources remain host-owned."
+    },
+    {
+      "path": "../../api/pull.ts",
+      "description": "Canonical exclusive finite demand cursor,late setup cancellation and common/raw references."
+    },
+    {
+      "path": "../../../../health-codec-node/src/transports/files/binary-file.mjs",
+      "description": "Readonly regular-file FD owner,identity/size/mtime checks and exact ranges."
+    },
+    {
+      "path": "../../../../health-codec-node/src/transports/files/file-worker.mjs",
+      "description": "Shared one-pending readonly worker lifecycle,deadlines,abort and actual-exit cleanup."
+    }
+  ],
+  "commonHandles": [
+    {
+      "name": "kistlerDatDevice",
+      "source": "device.ts",
+      "import": "health-codec/files/kistler"
+    },
+    {
+      "name": "kistlerDatDevice",
+      "source": "../../../../health-codec-node/src/integrations/kistler/device.mjs",
+      "import": "health-codec-node/kistler"
+    }
+  ]
+}

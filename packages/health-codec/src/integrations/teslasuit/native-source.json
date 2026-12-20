@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-11-03",
+  "status": "estimated-raw-binding-implemented",
+  "entrypoint": "health-codec-node/teslasuit/sdk",
+  "vendorValidated": false,
+  "userRequestedEstimate": true,
+  "abiProfile": "estimated-windows-x64",
+  "nativeFunctions": 138,
+  "recordShapes": 14,
+  "recordFields": 49,
+  "platform": "win32",
+  "architecture": "x64",
+  "pointerBytes": 8,
+  "boolBytes": 1,
+  "enumBytes": 4,
+  "callingConvention": "windows-x64-estimated",
+  "assumption": "Ordinary MSVC x64 natural record alignment,maximum8;vendor packing/compiler/header/callback ABI unavailable.",
+  "optionalPeer": "koffi@3.3.3",
+  "isolation": "dedicated-forked-Node-process-with-IPC;main-app-and-worker-threads-rejected",
+  "load": "explicit-local-absolute-path+streamed-sha256+explicit-estimated-profile;all-symbols-or-error;coalesced-path/digest",
+  "automaticSdkExports": 0,
+  "libraryRetention": "process-lifetime-even-on-partial-symbol-failure;no-unload-or-automatic-uninitialize",
+  "nativeData": "all-original-methods;explicit-bigint-addresses/no-implicit-char/callback-marshalling;caller-owned-memory",
+  "implemented": [
+    "inert-import-and-frozen-estimated-profile",
+    "14-layout/49-offset-FFI-check",
+    "138-concrete-native-bindings",
+    "exact-width-argument-checks",
+    "optional-peer-lazy-loading",
+    "fork-only-and-pinned-binary-selection",
+    "coalesced-retained-library-binding",
+    "strict-by-value-record-marshalling-including-EMG-options",
+    "internal-async-native-lane-for-callback-aware-lifecycle"
+  ],
+  "notImplemented": [
+    "vendor-header/binary/thread-affinity/quiescence-and-physical-validation",
+    "hard-realtime-or-hardware-force-release-guarantee",
+    "automatic-calibration/clinical-parameter-limits",
+    "final-authenticated-server/isolated-bootstrap/source-review"
+  ],
+  "validation": {
+    "focusedTests": 8,
+    "passed": true,
+    "nativeFunctions": 138,
+    "compilerRecordSizes": 14,
+    "compilerFieldOffsets": 49,
+    "rejectedArguments": 19,
+    "coalescedLoads": true,
+    "missingSymbolRejected": true,
+    "partialBindingFailureCached": true,
+    "exactUint64": true,
+    "exactInt64": true,
+    "exactPointer": true,
+    "sourceNegativeZero": true,
+    "hashBeforeNativeLoad": true,
+    "forkedProcessRequired": true,
+    "workerThreadRejected": true,
+    "automaticSdkCalls": 0,
+    "optionalPeer": "koffi@3.3.3",
+    "fixtureCompiler": "MSVC x64",
+    "syntheticOnly": true,
+    "vendorValidated": false,
+    "sdkRuntimeExecuted": false,
+    "physicalOutput": false
+  },
+  "sources": [
+    {
+      "url": "https://documentation.teslasuit.io/docs/software/studio/install",
+      "notes": "Approved developer account required;Studio bundle includes APIs and Control Center;no SDK available locally."
+    },
+    {
+      "url": "https://documentation.teslasuit.io/docs/apis/csharp/introduction/getting-started",
+      "notes": "SDK2.5.1+/hardware4.5+ and managed singleton. A C process-global ownership requirement is an inference from this and C initialization shape,not a vendor-confirmed C ABI contract."
+    },
+    {
+      "url": "https://documentation.teslasuit.io/docs/apis/c/core/ts-core-api",
+      "notes": "Public C declarations and initialization/teardown prose do not establish record packing or callback drain completion."
+    }
+  ],
+  "sourceSnapshot": "source.json#references",
+  "vendorSdkDownloaded": false,
+  "vendorSdkExecuted": false,
+  "physicalOutput": false,
+  "streams": "streams-source.json",
+  "owner": "owner-source.json",
+  "output": "output-source.json"
+}

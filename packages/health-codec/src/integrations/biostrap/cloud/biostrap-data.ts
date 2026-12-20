@@ -1,0 +1,5 @@
+import { CloudError } from '../../../cloud/helpers.js';
+import type { Json } from '../../../cloud/types.js';
+type Obj={[k:string]:Json};
+export const biostrapRedactedKeys=Object.freeze(['access_token','refresh_token','client_secret','authorization','api_key','apikey','password','repeat_password','token','sdk_token','sdk_key','activation_code','invite_link','invitation_link']);
+export function sanitizeBiostrapData(v:Json,depth=0):Json{if(depth>32)throw new CloudError('capacity');if(Array.isArray(v))return v.map(x=>sanitizeBiostrapData(x,depth+1));if(v&&typeof v==='object'){const out:Obj=Object.create(null);for(const[k,x]of Object.entries(v))if(!biostrapRedactedKeys.includes(k.toLowerCase()))out[k]=sanitizeBiostrapData(x,depth+1);return out;}if(typeof v==='string'&&/^https?:\/\//i.test(v)){try{const u=new URL(v);let changed=!!(u.username||u.password);u.username='';u.password='';for(const k of [...u.searchParams.keys()])if(biostrapRedactedKeys.includes(k.toLowerCase())||/signature|credential|security-token|^sig$/i.test(k)){u.searchParams.delete(k);changed=true;}return changed?u.href:v;}catch{/* Preserve opaque source strings. */}}return v;}

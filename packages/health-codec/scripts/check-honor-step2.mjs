@@ -1,0 +1,20 @@
+import assert from 'node:assert/strict';
+import {readFile,stat} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
+import {assertPriorityReached} from './assert-priority-reached.mjs';
+import {assertHonorContract} from './assert-honor-contract.mjs';
+const root=new URL('../../../',import.meta.url),read=async p=>JSON.parse(await readFile(new URL(p,root),'utf8'));
+const a=await read('packages/health-codec/honor-step2-audit.json');assert.equal(a.completedSteps,2);assert.equal(a.totalSteps,3);assert.equal(a.status,'in_progress');assert.deepEqual(a.source,await read('packages/health-codec/src/integrations/honor/account-source.json'));assert.equal(a.previous,'packages/health-codec/honor-step1-audit.json');assert.deepEqual(a.preservedReadContractHashes,(await read(a.previous)).runtimeContractHashes);
+for(const [p,digest]of Object.entries({...a.runtimeContractHashes,...a.preservedReadContractHashes}))await assertHonorContract(p,digest);
+for(const p of a.implementationRefs)await stat(new URL(p,root));
+for(const k of ['confidentialOAuth','oneUseOwnerBoundState','cachedIntrospection','hashedPrivateCacheKeys','originalCacheExpiry','durableRotationBeforeVerification','verification429Resume','explicitRemoteRevoke','sharedScheduler','explicitHostRate','nativeJsonArchive','ownerBoundCursor','noNewVendorFormat','boundedNspStatusHeader'])assert.equal(a.contract[k],true,k);
+for(const k of ['publishedPkceEnforcement','sampleIdentityInvented','deletionInference','normalization','automaticBackendInstall','actualAccount','physicalValidation'])assert.equal(a.contract[k],false,k);
+assert.equal(a.contract.cacheEntryByteBound,65536);assert.equal(a.contract.defaultCachedTokens,128);
+const v=a.validation;assert.equal(v.newTests,23);assert.equal(v.affectedTests,59);assert.equal(v.totalTests,82);assert.equal(v.failures,0);assert.equal(v.skipped,0);
+for(const k of ['strictConsumerHints','coreBuild','actualEncryptedStoreWorker','actualSchedulerStartStop','rotationPersistenceOrder','verificationAfter429','oneRefreshRetry','nspHeaderErrorGate'])assert.equal(v[k],true,k);
+for(const r of [v.browser,v.installed.proof]){for(const k of ['confidentialExchange','cachedIntrospection','signedNativePoll','ownerBoundCursor','nativeJsonPreserved','inertConstruction'])assert.equal(r[k],true,k);assert.equal(r.actualAccount,false);assert.equal(r.physicalDevice,false);assert.equal(r.backendLoaded,false);}
+assert.equal(v.browser.actualModuleWorker,true);assert.equal(v.installed.offlineTarballInstall,'passed');assert.deepEqual(v.installed.installedPackages,['health-codec']);assert.equal(v.installed.optionalBackendsInstalled,false);assert.equal(v.bundle.bytes,28033);assert.deepEqual(v.bundle.modules.slice().sort(),['dist/cloud/honor-account.js','dist/cloud/honor.js','dist/cloud/index.js']);for(const k of ['nativeSdk','nodeStoreBackend','httpGateway','otherDeviceProfiles','forcedDependency'])assert.equal(v.bundle[k],false,k);assert.equal(v.preservedReadBundle.bytes,13492);
+for(const name of ['health-codec-integration-backlog','device-coverage-inventory','device-api-progress','health-codec-typed-unified-progress'])assert.deepEqual((await read('docs/'+name+'.json')).honor_account_work,a);
+const b=await read('docs/health-codec-integration-backlog.json');assertPriorityReached(b.priority_plan,10);const t=b.priority_plan.priorities.find(p=>p.number===10).targets.find(t=>t.id==='honor');assert.ok(['honor_account_work','honor_final_work'].includes(t.work_ref));assert.equal(t.increments[0].status,'implemented');assert.equal(t.increments[1].status,'implemented');assert.equal(t.increments[2].status,t.work_ref==='honor_final_work'?'implemented':'in_progress');
+const pkg=await read('packages/health-codec/package.json');assert.ok(pkg.exports['./cloud/honor/account']);assert.ok(pkg.files.includes('honor-step2-audit.json'));assert.deepEqual(pkg.dependencies??{},{});assert.deepEqual(pkg.optionalDependencies??{},{});
+console.log(JSON.stringify({priority:10,target:'honor',selectedReview:'2/3',checks:82,actualAccount:false,next:a.next}));

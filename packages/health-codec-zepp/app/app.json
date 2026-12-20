@@ -1,0 +1,34 @@
+{
+  "configVersion": "v3",
+  "app": {
+    "appId": 1024001,
+    "appName": "Health Codec",
+    "appType": "app",
+    "version": { "code": 1, "name": "0.1.0" },
+    "icon": "icon.png",
+    "vender": "Health Codec",
+    "description": "Local sensor development workbench"
+  },
+  "permissions": [
+    "data:user.hd.heart_rate", "data:user.hd.step", "data:user.hd.sleep",
+    "data:user.hd.calorie", "data:user.hd.distance", "data:user.hd.stand",
+    "data:user.hd.fat_burning", "data:user.hd.pai", "data:user.hd.spo2",
+    "data:user.hd.stress", "data:user.hd.body_temp",
+    "data:os.device.info", "device:os.bg_service", "device:os.local_storage", "device:os.notification",
+    "device:os.accelerometer", "device:os.gyroscope", "device:os.geolocation", "device:os.barometer", "device:os.compass"
+  ],
+  "runtime": { "apiVersion": { "compatible": "3.0.0", "target": "3.0.0", "minVersion": "3.0" } },
+  "targets": {
+    "round": {
+      "module": {
+        "page": { "pages": ["page/index", "page/privacy", "page/live", "page/care"] },
+        "app-side": { "path": "app-side/index" },
+        "app-service": { "services": ["app-service/collector"] },
+        "setting": { "path": "setting/index" }
+      },
+      "platforms": [{ "st": "r", "dw": 480 }]
+    }
+  },
+  "i18n": { "en-US": { "appName": "Health Codec" } },
+  "defaultLanguage": "en-US"
+}

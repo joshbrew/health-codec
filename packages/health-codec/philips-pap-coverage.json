@@ -1,0 +1,861 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-10-30",
+  "status": "partial_gated",
+  "implementedSubset": "Philips selected plaintext baseline audited6/6 with explicit gates. New card.sessions()/sessionsDevice() and canonical philipsSessionsDevice provide finite typed getProfile/native api through existing workers/HTTP. Explicit .000/.001 anchors and optional .002/.005/.006 details are checked through every chunk/CRC/strict EOF and acknowledged native close. Native fileVersion/family/fv/session IDs and a required host common-clock assertion drive conservative half-open equipment-window association;filenames do not filter chunks. Cross-P-directory streams,reused IDs,duplicate/overlapping anchors,incomplete clocks/masks,nominal overruns and competing same-role/origin details retain all candidates/raw bytes without first-wins,merging or clock repair. Original supporting bodies remain raw;association does not verify individual sample/event containment or clinical duration. Aggregate file/byte/chunk/record/settings/link/comparison budgets,whole-operation deadline/abort and existing exact-path close quarantine apply. 21new+205focused core regressions+12worker HTTP=238checks;25independent Python session vectors,strict session/raw/source/clock/absence hints and all9primary hashes. Final profile/integrity/recovery/ownership/backend audit records explicit format/semantic/DS2/real-acceptance gates. No runtime/backend dependencies;139folders/186inert imports/23hardware/42native model profiles unchanged. Priority3 selected implementation complete with gates;next priority4 Tobii Pro screen trackers,then EyeLink. Physical/account acceptance priority1,last.",
+  "publicEntry": "health-codec/files/philips-pap",
+  "factories": [
+    "openPhilipsPrs1",
+    "connectPhilipsPrs1",
+    "philipsPrs1Device",
+    "readPhilipsProperties",
+    "loadPhilipsProperties",
+    "philipsPropertiesDevice",
+    "createPhilipsCard",
+    "connectPhilipsSignals",
+    "philipsSignalsDevice",
+    "connectPhilipsReports",
+    "philipsReportsDevice",
+    "connectPhilipsEvents",
+    "philipsEventsDevice",
+    "philipsEvents",
+    "philipsSessionsDevice"
+  ],
+  "commonMetrics": [
+    "profile",
+    "respiration",
+    "pressure",
+    "heartRate",
+    "oxygenSaturation",
+    "events"
+  ],
+  "nativeTools": ".api.connection().metadata()/read()/close()",
+  "headerLayouts": [
+    "normal-v2",
+    "normal-v3",
+    "interval-v2",
+    "interval-v3"
+  ],
+  "integrity": {
+    "header": "sum8 over original header before its checksum byte",
+    "v2": "CRC-16/KERMIT,reflected0x8408,seed0,no xorout",
+    "v3": "CRC-32/MPEG-2,0x04c11db7,seed0xffffffff,no xorout,each body byte as[0,0,0,b]",
+    "scope": "payload-only,excluding header and stored CRC",
+    "storedByteOrder": "little-endian",
+    "delivery": "first-header checked at setup;each payload checked before its successful chunk",
+    "onFailure": "strict stop,no resync/skip/trailing repair;previous verified prefix is not whole-file acceptance"
+  },
+  "preserved": [
+    "complete original chunk and offsets",
+    "raw header/body/CRC views",
+    "ordered/duplicate/unknown header pairs",
+    "unknown descriptor kinds/sampleBitsHint/trailing bytes",
+    "native unsigned session/timestamp words",
+    "reported interval count/seconds/nominal duration without asserted completeness",
+    "host source/owner identity and explicit expected pins"
+  ],
+  "limits": {
+    "defaultFileBytes": 8589934592,
+    "hardFileBytes": 9007199254740991,
+    "defaultChunks": 100000,
+    "hardChunks": 1000000,
+    "defaultAndHardChunkBytes": 65535,
+    "defaultHeaderBytes": 2048,
+    "hardHeaderBytes": 4096,
+    "defaultSignals": 32,
+    "hardSignals": 255,
+    "defaultHeaderEntries": 128,
+    "hardHeaderEntries": 255
+  },
+  "source": {
+    "project": "OSCAR",
+    "commit": "58bfe121498d1e0059ac3b697a8c4c0698117110",
+    "scope": "Independent structural/polynomial/scale/unit/native-tag facts only,no source implementation/SDK/patient files redistributed",
+    "references": [
+      {
+        "url": "https://gitlab.com/CrimsonNape/oscar-sql/-/blob/58bfe121498d1e0059ac3b697a8c4c0698117110/oscar/SleepLib/loader_plugins/prs1_parser.cpp",
+        "sha256": "36508b457b49876bb31c016f2976b465fa7566d8ef9be6b3ab60c1ce32c1aa0e",
+        "sourceRedistributed": false
+      },
+      {
+        "url": "https://gitlab.com/CrimsonNape/oscar-sql/-/blob/58bfe121498d1e0059ac3b697a8c4c0698117110/oscar/SleepLib/loader_plugins/prs1_parser.h",
+        "sha256": "52796a6d9c7adb470a429df313d37c41a98dc974a5e20c95dee5e0bc7b14ba6c",
+        "sourceRedistributed": false
+      },
+      {
+        "url": "https://gitlab.com/CrimsonNape/oscar-sql/-/blob/58bfe121498d1e0059ac3b697a8c4c0698117110/oscar/SleepLib/loader_plugins/prs1_loader.cpp",
+        "sha256": "9d6648a23313b121edcd420d89382cb10781c371d4de68d2fb26cb2bd2b93703",
+        "sourceRedistributed": false
+      },
+      {
+        "url": "https://gitlab.com/CrimsonNape/oscar-sql/-/blob/58bfe121498d1e0059ac3b697a8c4c0698117110/oscar/SleepLib/loader_plugins/prs1_loader.h",
+        "sha256": "f47ab0a08a12989ef1071ac0e3924f96c69a7a5cb587040c188e06971383fad4",
+        "sourceRedistributed": false
+      },
+      {
+        "url": "https://gitlab.com/CrimsonNape/oscar-sql/-/blob/58bfe121498d1e0059ac3b697a8c4c0698117110/oscar/SleepLib/schema.cpp",
+        "sha256": "c5fefbd752efba31489601bbad06b151ee416481c2453458aec93cada85c52cc",
+        "sourceRedistributed": false
+      },
+      {
+        "url": "https://gitlab.com/CrimsonNape/oscar-sql/-/blob/58bfe121498d1e0059ac3b697a8c4c0698117110/oscar/SleepLib/loader_plugins/prs1_parser_xpap.cpp",
+        "sha256": "72595fbf2348e08d5881a2d21188f0b830ece8c8e236282f232bda5266ac4636",
+        "sourceRedistributed": false
+      },
+      {
+        "url": "https://gitlab.com/CrimsonNape/oscar-sql/-/blob/58bfe121498d1e0059ac3b697a8c4c0698117110/oscar/SleepLib/loader_plugins/prs1_parser_asv.cpp",
+        "sha256": "533f2a566253f735c27a1a99839f290ff58a1c0243c3267fbbf66b60b99bc7de",
+        "sourceRedistributed": false
+      },
+      {
+        "url": "https://gitlab.com/CrimsonNape/oscar-sql/-/blob/58bfe121498d1e0059ac3b697a8c4c0698117110/oscar/SleepLib/loader_plugins/prs1_parser_vent.cpp",
+        "sha256": "7df1ccaf47cdb6b02b2c31dfd9c8bf6459124b5beac88c80a6f43a9646353bed",
+        "sourceRedistributed": false
+      },
+      {
+        "url": "https://gitlab.com/CrimsonNape/oscar-sql/-/blob/58bfe121498d1e0059ac3b697a8c4c0698117110/oscar/SleepLib/crypto.cpp",
+        "sha256": "7768901856cd7cd3edd67426abb5572f1a03b948f2c00375e28885f192d9d761",
+        "sourceRedistributed": false
+      }
+    ]
+  },
+  "notClaimed": [
+    "full DreamStation/SystemOne/DS2 model or firmware compatibility",
+    "ambiguous actual-header F0V3 events,unverified F3V3fileV3interval variant and verified interval/whole-session timings",
+    "timestamp epoch/timezone/UTC repair",
+    "encrypted DreamStation2 wrapper/key processing",
+    "clinical validity or physical acceptance",
+    "authenticated identity,automatic backup/radix choice or verified clinical/session reconstruction",
+    "unselected descriptors,widths,channels,clock correction or verified elapsed session duration",
+    "uncertain statistics,counters,mode defaults or clinical meaning of reported settings"
+  ],
+  "runtimeDependencies": [],
+  "validation": {
+    "syntheticOnly": true,
+    "physicalDevice": false,
+    "realCard": false,
+    "newFocusedTests": 21,
+    "sharedRegressionTests": 205,
+    "coreFocusedTests": 226,
+    "acquisitionWorkerHttpTests": 12,
+    "totalFocusedChecks": 238,
+    "independentPythonVectors": 7,
+    "independentBoundaryFiles": 3,
+    "independentSignalVectors": 37,
+    "independentSignalBoundaryFiles": 1,
+    "independentReportVectors": 18,
+    "independentHumidifierNativeChunks": 32,
+    "independentHumidifierScalarCases": 65536,
+    "independentModeFlexCases": 30,
+    "independentEventVectors": 17,
+    "strictLiteralSelectorHints": true,
+    "strictPropertiesCardHints": true,
+    "strictSignalModeProfileHints": true,
+    "strictReportSettingsHints": true,
+    "strictEventNativeCanonicalHints": true,
+    "primaryHashesVerified": true,
+    "primaryFiles": 9,
+    "encryptedVectorsExecuted": false,
+    "runtimeDependencies": 0,
+    "vendorBackendInstalled": false,
+    "fullSuiteRerun": false,
+    "independentFixedReportVectors": 37,
+    "independentFixedHumidifierNativeChunks": 128,
+    "independentFixedHumidifierScalarCases": 65536,
+    "independentSeries50ScalarCases": 256,
+    "strictFixedProfileKindSettingsHints": true,
+    "independentAsvReportVectors": 37,
+    "independentAsvScalarRows": 768,
+    "strictAsvProfileGainSettingsHints": true,
+    "fixedF0SourceOffsetRegressionAnchors": true,
+    "independentAsvEventVectors": 30,
+    "independentAsvEventScalarRecords": 2048,
+    "strictAsvEventProfileGainAbsenceHints": true,
+    "independentVentilatorReportVectors": 66,
+    "independentVentilatorHumidityNativeChunks": 128,
+    "independentVentilatorHumidityScalarCases": 65536,
+    "independentVentilatorV6ScalarSettingsSlices": 256,
+    "strictVentilatorReportClockGainAbsenceHints": true,
+    "independentVentilatorEventVectors": 40,
+    "independentVentilatorIntervalWordRows": 131072,
+    "independentVentilatorEventScalarRecords": 1024,
+    "strictVentilatorIntervalTimedEventHints": true,
+    "independentSessionVectors": 25,
+    "strictSessionEvidenceHints": true
+  },
+  "substepsImplemented": 6,
+  "substepsTotal": 6,
+  "next": "Priority4 Tobii Pro screen trackers,then EyeLink. Philips selected plaintext6/6baseline complete with explicit documented format/semantic/DS2/physical gates.",
+  "properties": {
+    "implemented": true,
+    "scope": "Selected plaintext UTF8 TXT/explicit BAK only;no vendor authentication/DS2 decryption",
+    "aliases": 18,
+    "rawSourcePreserved": true,
+    "malformedPolicy": "stop accepted prefix,retain bounded unparsed suffix",
+    "duplicates": "canonical alias-aware ordered evidence;conflicting identity value null",
+    "reported": [
+      "serialNumber",
+      "modelNumber",
+      "productType",
+      "dataFormat",
+      "dataFormatVersion",
+      "family",
+      "familyVersion",
+      "softwareVersion"
+    ],
+    "familyNumbers": "exact unsigned8 decimal or documented xPAP=0/Ventilator=3;native string retained",
+    "defaultLimits": {
+      "bytes": 1048576,
+      "lines": 16384,
+      "lineBytes": 65536
+    },
+    "hardLimits": {
+      "bytes": 16777216,
+      "lines": 131072,
+      "lineBytes": 1048576
+    },
+    "owner": "src/files/owned-input.ts",
+    "common": "finite getProfile with complete syntax/acknowledged cleanup required before readiness"
+  },
+  "card": {
+    "implemented": true,
+    "index": "metadata-only sorted exact host-selected handles,no disk scan/root guessing",
+    "classification": "known TXT/BAK/BIN and P<number>/hex-stem.3decimal or .B2decimal candidates;others unknown",
+    "machineAssociation": "same-selected-directory-only",
+    "backupFallback": false,
+    "encryptedCandidates": "indexed and rejected by plaintext methods",
+    "methods": [
+      "properties",
+      "propertiesDevice",
+      "inspect",
+      "device",
+      "signalsDevice",
+      "reportsDevice",
+      "eventsDevice"
+    ],
+    "extensionPins": true,
+    "sessionPinsFromFilename": false,
+    "filenameRadix": "explicit10/16,first-header comparison only;default unresolved",
+    "reportedIdentityAssignsOwner": false,
+    "source": "host targetUserId/deviceId unchanged;connectionId JSON pair(host connection,path)",
+    "leases": "per-path until acknowledged cleanup;late/forced quarantined",
+    "headerInspection": "first header only,no body CRC/properties read;range view avoids whole-recording copy",
+    "defaultLimits": {
+      "files": 10000,
+      "pathBytes": 512,
+      "totalBytes": 68719476736,
+      "fileBytes": 8589934592
+    },
+    "hardLimits": {
+      "files": 100000,
+      "pathBytes": 4096,
+      "totalBytes": 281474976710656,
+      "fileBytes": 9007199254740991,
+      "pathSegments": 64,
+      "segmentBytes": 255
+    }
+  },
+  "signals": {
+    "implemented": true,
+    "scope": "Selected plaintext .005/.006 V2/V3 interval bodies,not model/firmware acceptance",
+    "profiles": [
+      "f0v2",
+      "f0v3",
+      "f0v4",
+      "f0v5",
+      "f0v6",
+      "f3v0",
+      "f3v3",
+      "f3v6",
+      "f5v0",
+      "f5v1",
+      "f5v2",
+      "f5v3"
+    ],
+    "profileCount": 12,
+    "waveform": {
+      "channels": [
+        "flow",
+        "maskPressure?"
+      ],
+      "flow": "Int8,unitL/min,gain1",
+      "maskPressure": "Uint8,unitcmH2O,gain0.1;0.125 forF5V2/F5V3/F3V6",
+      "firmwareClippingRepaired": false
+    },
+    "oximetry": {
+      "channels": [
+        "pulse",
+        "oxygenSaturation"
+      ],
+      "digital": "Uint8",
+      "units": [
+        "bpm",
+        "%"
+      ],
+      "present": "0..253present;254/255native markers retained and scaled valuesNaN",
+      "spo2Range": "101..253 retained with separate flag;no clamp/drop",
+      "clinicalValidity": false
+    },
+    "admission": "exact family/version/interval header/extension;ordered1or2waveform or2oximetry descriptors;positive interval count/seconds/widths;V3bits8;trailer0;oximetry widths1;payload<=declared capacity",
+    "partialIntervals": "separate actual channel tails,empty arrays and coverage;no padding/stretch",
+    "clock": "original unsigned timestamp word;nominal rate/step from interval header,verifiedElapsedSeconds:null",
+    "common": [
+      "getProfile",
+      "getRespiration(waveform)",
+      "getPressure(waveform)",
+      "getHeartRate(oximetry)",
+      "getOxygenSaturation(oximetry)"
+    ],
+    "cardMethod": "signalsDevice",
+    "cursor": "one exclusive finite cursor,all peer channels in raw;next getter advances,not replay",
+    "ownership": "connection.ts coordinates existing reader/owned-input;projection inside same deadline/abort operation",
+    "compute": "linear actual-byte channel-block walk,no per-sample division/modulo/slices or declared-missing allocations",
+    "defaultLimits": {
+      "samples": 65535,
+      "decodedArrayBytes": 1048576
+    },
+    "hardLimits": {
+      "samples": 65535,
+      "decodedArrayBytes": 8388608
+    },
+    "byteBudgetIncludesOriginalOrHeapOrWire": false,
+    "workerHttp": true,
+    "modelCompatibilityWhitelist": false,
+    "ds2Decryption": false,
+    "clinicalInterpretation": false
+  },
+  "reports": {
+    "implemented": true,
+    "scope": "Selected F0V2/V3/V4 summary/compliance,F0V5 compliance,F0V6 summary/compliance,ASV F5V0/V1/V2/V3 and ventilator F3V0/V3/V6 summaries/settings/alarms;unverified statistics and F3event bodies not claimed",
+    "profiles": [
+      "f0v2",
+      "f0v3",
+      "f0v4",
+      "f0v5",
+      "f0v6",
+      "f5v0",
+      "f5v1",
+      "f5v2",
+      "f5v3",
+      "f3v0",
+      "f3v3",
+      "f3v6"
+    ],
+    "common": "finite getProfile and profile stream,not measured pressure/sleep/clinical events",
+    "native": "connectPhilipsReports ready/metadata/read/close",
+    "cardMethod": "reportsDevice",
+    "framing": "Selected pre-V3 F0/F5/F3 exact fixed body widths,unknown rejection;normalV3 F0V6/F5V3/F3V6 per-chunk header maps/minima with duplicate rejection",
+    "sourceBodyFloors": {
+      "f0v6": {
+        "summary": 51,
+        "compliance": 82
+      },
+      "f5v3": {
+        "summary": 63
+      },
+      "f3v6": {
+        "summary": 47
+      }
+    },
+    "settings": {
+      "knownTags": 32,
+      "opaqueKnownTags": [
+        "01",
+        "43",
+        "44",
+        "48"
+      ],
+      "preserved": "ordered entries/raw/data/extensions and all byCode indices;no scalar last-wins config",
+      "modes": "absent/single/repeated-identical/conflicting;Flex uses only prior unambiguous mode in same slice",
+      "ambiguousEzStart": "enabled:null,original byte and explanation",
+      "pressure": "native bytes plus0.1cmH2O;negative IPAP-minus-EPAP support retained",
+      "ramp": "explicit fields only,no inferred Ramp+",
+      "targetTime": "off/auto sentinels remain null hours;duration40..100 step5 gives4..10h",
+      "flags": "00false/80true/other null;patient access does not synthesize aliases",
+      "unknownTlv": "entire data retained,including structural zero-length unknown;known minima strict,odd/truncated tails reject",
+      "humidity": "all bits,independent levels,reserved bits,nullable unknown presence/mode,range/agreement evidence;no repair",
+      "scope": "F0V6 tagged layout only;older fixed layout described separately"
+    },
+    "timing": "F0/F5/F3V6 sum documented deltas with unknown/clock barriers;fixedF3V0/V3 assign absolute reported low16words,knownDeltaSumSeconds:null,third-byte/backwards ambiguity fenced;no wrap/UTC/verified duration",
+    "opaqueStatistics": "no guessed OA/AHI/counts/pressure/usage totals",
+    "recordViews": "zero-copy into complete checked original chunk",
+    "defaultLimits": {
+      "records": 16384,
+      "settingsAcrossAllSlices": 4096
+    },
+    "hardLimits": {
+      "records": 65535,
+      "settingsAcrossAllSlices": 32767
+    },
+    "lifecycle": "same connection.ts/reader/owned-input operation for CRC+decode,abort/deadline/close and exact card leases",
+    "workerHttp": true,
+    "encryptedDs2Implemented": false,
+    "physicalOrClinicalAcceptance": false,
+    "f0v6NativeHeader": {
+      "fileVersion": 3,
+      "headerType": 0,
+      "family": 0,
+      "familyVersion": 6
+    },
+    "olderF0Implemented": true,
+    "advancedAsvVentilatorImplemented": true,
+    "fixedSettings": {
+      "profiles": [
+        "f0v2",
+        "f0v3",
+        "f0v4",
+        "f0v5"
+      ],
+      "kindProfileCombinations": 7,
+      "layout": "fixed equipment-on bytes,not TLV",
+      "encoding": "F0V23/F0V45 with actual record bounds",
+      "fieldBudgetCounts": {
+        "f0v2": 10,
+        "f0v3": 10,
+        "f0v4": 14,
+        "f0v5": 11
+      },
+      "humidity": "Series50 all256values;Series60 all65536pairs;original flags/reserved/range evidence,no level or mode repair",
+      "pressure": "signed bilevel support preserved;V23 minimum support null;CPAP-Check slots retained without selecting a pressure;no inferred extrema",
+      "menu": "F0V5 null;no read beyond15byte record",
+      "autoTrialDuration": "F0V4 body16/source17 within actual24byte record;null other profiles",
+      "raw": "complete equipment-on/raw plus interpreted/uninterpreted offsets,zero-copy original chunk",
+      "clock": "clock/clear candidates retain native bytes and fence subsequent relative offsets;no correction",
+      "sourceOffsets": "Whole code-prefixed source offset2 is body1;mode/pressure/ramp/Flex/humidity/menu/duration corrected together,not just one field"
+    },
+    "asv": {
+      "implemented": true,
+      "profiles": [
+        "f5v0",
+        "f5v1",
+        "f5v2",
+        "f5v3"
+      ],
+      "kinds": [
+        "summary"
+      ],
+      "family": 5,
+      "fixedBodyBytes": {
+        "f5v0": 18,
+        "f5v1": 19,
+        "f5v2": 19
+      },
+      "pressureGain": {
+        "f5v0": 0.1,
+        "f5v1": 0.1,
+        "f5v2": 0.125,
+        "f5v3": 0.125
+      },
+      "fixedOffsets": "Body-relative:source whole code-prefixed payload offset2 is body1;all17/18decoded fields bounded by actual record",
+      "pressure": "Five encoded slots;no derived IPAP sum/clamp,nullable inferred extrema",
+      "fixedMode": "No mode byte;null encoded mode with format:asv",
+      "backup": "Raw mode/rate/inspiration always preserved;fixed projection gain0.1seconds and range evidence;V3code0unresolved",
+      "flex": "All bits/levels retained,no V1level2 fallback or V2forced-valid interpretation",
+      "taggedSettings": "16activeASVtags;own union,0Apressure/14backup/2Eflex/3DautoOn;opaque2F/39,unknown tags retained",
+      "alarms": "Separate V3TLV0/1/2 with all duplicates/raw/extensions;fixed3raw bytes,confirmed seconds only,low-MVunit unresolved",
+      "statistics": "Opaque original mask-off or V3pressure/patient statistics,not clinical counts",
+      "eventsImplemented": true,
+      "structuralOwner": "Shared tagged-settings.ts bounded cursor/index and records.ts outer cursor",
+      "workerHttp": true
+    },
+    "ventilator": {
+      "implemented": true,
+      "profiles": [
+        "f3v0",
+        "f3v3",
+        "f3v6"
+      ],
+      "kinds": [
+        "summary"
+      ],
+      "family": 3,
+      "fixedBodyBytes": {
+        "f3v0": 25,
+        "f3v3": 27
+      },
+      "fixedSettings": "F3V0inserted byte retained;code-prefixed source coordinates translated to actual-body offsets;unsignedLE16pressure words with gain0.1",
+      "fixedClock": "Absolute low16word assignment,not delta sum;thirdByte/word24Candidate/nonMonotonic flags,unresolved offsets/end null,no wrap repair",
+      "pressure": "Raw EPAP/IPAPminimum/IPAPmaximum slots;derivedSupport:null,no signed coercion/clamp",
+      "humidity": "F3V0Series50,F3V3custom2byte bit layout,F3V6V3;no sourcelevel3 fallback or bit repair",
+      "modes": "Original base/modifier pairs;only compatible source pairs resolve,prior unique TLV context/no defaults or lastwins",
+      "alarms": "FixedV0confirmed apnea/disconnect seconds only;fixedV3triplet unresolved;V6own tagged apnea0/10/20,disconnectoffonly/unknownnonzero,optionalopaque3",
+      "taggedSettings": "20activeF3V6tags,own value union,V6pressure0.125/tidal10mL,all duplicates/raw/extensions preserved",
+      "limits": "Fixed field budget23V0/25V3,sharedV6settings+alarm TLVs;outer record/CRC/owner/abort/deadline/lease rules unchanged",
+      "eventsImplemented": true,
+      "workerHttp": true
+    }
+  },
+  "events": {
+    "implemented": true,
+    "scope": "Selected F0V2/F0V4/F0V6,F5V0/V1/V2/V3normal .002 and F3V0/V3interval/F3V6normal .002;actual-header F0V3timing and F3V3fileV3variant remain unverified",
+    "profiles": [
+      "f0v2",
+      "f0v4",
+      "f0v6",
+      "f5v0",
+      "f5v1",
+      "f5v2",
+      "f5v3",
+      "f3v0",
+      "f3v3",
+      "f3v6"
+    ],
+    "source": "packages/health-codec/philips-format-audit.json",
+    "framing": "Canonical records.ts bounded code-prefixed records or no-prefix16byte intervals;exact count/120s/unit-width geometry foroldF3,header-map minima/duplicate rejection forV3",
+    "oldUnknownCodes": "stop unsupported without generic3byte guessing",
+    "v6UnknownRecords": "opaque raw retained,clock barrier,no later relative onset repair",
+    "canonical": "One HealthEvent/HealthEventBatch projection for timestamped F0/F5/F3V6resolved onsets;oldF3aggregate records retain code:null and empty point-event array,not invented per-count flags",
+    "nativeFields": [
+      "pressure/bilevel/auto-pressure adjustments",
+      "vendor point flags/report lag",
+      "pressure pulse byte with null duration",
+      "periodic-breathing/large-leak u16 word and1x or2x seconds",
+      "uncertain variable breathing retained but not projected",
+      "leak/snore/native statistics with pressure meaning unresolved",
+      "untimed snores-at-pressure u16 count/channel",
+      "legacy humidifier byte",
+      "signed F0V2 clock-adjustment candidate,not applied",
+      "ASV EPAP adjustments with0.1/0.125gain",
+      "ASV100ms timed-breath raw/duration/end-relative onset",
+      "ASV11field native statistical reports with gain/units/nominal interval evidence",
+      "F5V3known-delta unresolved pressure-adjustment candidate",
+      "F3V0/V3 unsigned16pressure/interval aggregates/version-specific counts/alarm masks/absent leak",
+      "F3V6 distinct statistical slots/unknown0/flow/TMV candidates and explicit apnea/low-MV alarm flags",
+      "F3interval nominal120s indices with null verified starts/ends/durations and no synthetic codes"
+    ],
+    "pointDurations": "null,never report lag as apnea duration",
+    "negativeOnsets": "retained",
+    "statisticsPressureMeaning": "unresolved,not inferred from a default mode",
+    "clock": "origin uint32 retained;clockId includes host source/chunk index/session/origin;no UTC/session joining",
+    "unprojected": "unknown/unresolved onsets,clock-adjustment and variable-breathing candidates retained in raw and explicit indices",
+    "common": [
+      "getEvents",
+      "getProfile"
+    ],
+    "native": "connectPhilipsEvents ready/metadata/read/close",
+    "cardMethod": "eventsDevice",
+    "limits": {
+      "defaultRecords": 16384,
+      "hardRecords": 65535,
+      "maxCanonicalEventsPerRecord": 1
+    },
+    "workerHttp": true,
+    "physicalOrClinicalAcceptance": false,
+    "asv": {
+      "implemented": true,
+      "profiles": [
+        "f5v0",
+        "f5v1",
+        "f5v2",
+        "f5v3"
+      ],
+      "source": "philips-format-audit.json",
+      "pressureGain": {
+        "f5v0": 0.1,
+        "f5v1": 0.1,
+        "f5v2": 0.125,
+        "f5v3": 0.125
+      },
+      "timedBreath": "Duration byte100ms;integer-ms onset subtracts duration from report end without rounding/double gain",
+      "statistics": "IPAP average/low/high,EPAP average,total/unintentional leak,respiratory rate,PTB percent,minute ventilation,tidal volume gain10mL and snore count",
+      "absence": "F5V0unintentionalLeak null,no activeV0pulse/noactiveV2large-leak branch in public types",
+      "interval": "Nominal120s from source;verified start/duration null,no boundary event or sample spread",
+      "V3code0F": "Known delta retained,unresolved digital/native pressure candidate unprojected,does not fence later known times",
+      "unknown": "Fixed active codes only;unknown mapped clocks fenced with rawDeltaCandidate retained",
+      "canonicalOwner": "event-batch.ts shared with F0",
+      "workerHttp": true
+    },
+    "ventilator": {
+      "implemented": true,
+      "profiles": [
+        "f3v0",
+        "f3v3",
+        "f3v6"
+      ],
+      "intervalHeader": "F3V0/V3 fileV2/headerType1/family3/ext2;payload multiple16,count matches rows,seconds120,all advertised interleaves1;header-known capacity checked before body read",
+      "intervalRecords": "No code prefix;code:null/headerPairIndex:null/full16byte raw=data,all counts/aggregate alarms retained;no canonical point events",
+      "intervalFields": "Unsigned16IPAP/EPAP gain0.1,total leak/tidal10mL,uncertain peak-flow/nativebyte9,PTB/RR/MV,version-specific alarm/count/reserved/leak slots",
+      "intervalClock": "Nominal per-chunk120s start/end/duration only;verified fields/onsets/delta sum null,counts never spread or turned into boundary flags",
+      "timedHeader": "F3V6 normalV3/headerType0/family3/ext2,mapped active01..0Dwith exact minima;unknown00/0E/0Fand other mappings fence time",
+      "timedFields": "Shared exact100ms TB,onset/lag/2xword durations/RERA/pressure-pulse ambiguity,distinct14byte statistical body with gain0.125/10mL,candidate flow/TMV,delta-only apnea/low-MV alarms",
+      "geometryOwner": "records.ts no-prefix and code-prefixed bounded framers",
+      "clockOwner": "event-batch.ts source/chunk IDs,canonical projection and one shared100ms helper",
+      "workerHttp": true,
+      "unverifiedF3V3FileVersion3": true
+    }
+  },
+  "formatAudit": "philips-format-audit.json",
+  "activeSubstep": null,
+  "step5": [
+    {
+      "id": "mainstay-f0-events",
+      "name": "Mainstay F0V2/V4/V6 native and canonical events",
+      "status": "implemented",
+      "scope": "Three exact native profiles,typed I/O/raw preservation,shared framing/lifecycle and focused worker checks."
+    },
+    {
+      "id": "older-f0-reports",
+      "name": "Older F0V2/V3/V4/V5 reports and settings",
+      "status": "implemented",
+      "scope": "Seven actual-header fixed report combinations:V2/V3/V4 summary/compliance,V5 compliance only. Whole code-prefixed source offsets translated to body-relative fields;modebody1,V4durationbody16. Full F0 fixtures/scalar references regenerated and explicit payload-coordinate anchors added;profile-specific types,clock barriers and worker checks retained.",
+      "implementation_refs": [
+        "packages/health-codec/src/integrations/philips-pap/report-profiles.ts",
+        "packages/health-codec/src/integrations/philips-pap/fixed-report-types.ts",
+        "packages/health-codec/src/integrations/philips-pap/fixed-settings.ts",
+        "packages/health-codec/src/integrations/philips-pap/fixed-reports.ts",
+        "packages/health-codec/tests/philips-fixed-reports.test.mjs",
+        "packages/health-codec/tests/consumer-philips-fixed-reports.ts",
+        "packages/health-codec/tests/fixtures/philips-fixed-reports-reference.py",
+        "packages/health-codec/tests/fixtures/philips-fixed-reports-reference.json",
+        "packages/health-codec/tests/fixtures/philips-fixed-reports.mjs",
+        "packages/health-codec/tests/fixtures/philips-fixed-humidity.bin",
+        "packages/health-codec/tests/fixtures/philips-fixed-humidity-reference.bin",
+        "packages/health-codec/tests/fixtures/philips-fixed-series50.bin",
+        "packages/health-codec/tests/fixtures/philips-fixed-series50-reference.bin"
+      ]
+    },
+    {
+      "id": "advanced-asv-ventilator",
+      "name": "ASV F5 and ventilator F3 report/event bodies",
+      "status": "implemented",
+      "scope": "ASV summaries/events and ventilator summaries/interval/events complete3/3selected advanced-family substeps;native unknowns and source/firmware limits explicit.",
+      "substeps": [
+        {
+          "id": "asv-reports",
+          "name": "ASV F5V0/V1/V2/V3 summary/settings/alarms",
+          "status": "implemented",
+          "scope": "Philips step5 ASV F5V0/V1/V2/V3 summary/settings/alarms implemented through the existing report factory/common getProfile/native/card API. Exact family5/version pins,fixed18/19byte equipment-on bodies versus per-chunk V3 maps,0.1/0.125pressure gains and profile-specific humidity/settings/type hints. Code-prefixed source offsets translated to body-relative fields;five encoded pressure slots retained without inferred IPAP clamps/sums. Raw backup/menu/Flex/alarm bits,nullable unknown modes/units,all16activeV3tags and separate alarm TLVs preserved;no source forced-valid/level2 repairs or F0 tag aliases. Shared bounded TLV cursor/index now serves F0/ASV without duplicating framing. Clock/clear/unknown barriers and raw/CRC/source/owner/deadline/leases preserved.18new+127focused core regressions+8worker HTTP=153checks,37independent ASV vectors and768native scalar rows,strict consumers/build. Philips4/6complete,step5open3/4parts;advanced part in progress:ASV reports done,ASV events then ventilator F3 reports/events next. DS2 decrypt/session/physical scope remains unimplemented;9source pins and139folders/186inert imports/23hardware/42native model profiles unchanged. Physical/account acceptance priority1,last. Follow-up source-coordinate audit corrected the earlier fixed F0V2/V3/V4/V5 settings one-byte shift:source whole-payload index2 is body1,duration source17 is body16. Independent F0native fixtures regenerated and explicit payload-coordinate anchors added;all scalar/common/card/worker regressions pass. SourceV23reserved13 is present asbody12,not an absent field.",
+          "implementation_refs": [
+            "packages/health-codec/src/integrations/philips-pap/asv-report-types.ts",
+            "packages/health-codec/src/integrations/philips-pap/asv-settings.ts",
+            "packages/health-codec/src/integrations/philips-pap/asv-reports.ts",
+            "packages/health-codec/src/integrations/philips-pap/tagged-settings.ts",
+            "packages/health-codec/tests/philips-asv-reports.test.mjs",
+            "packages/health-codec/tests/consumer-philips-asv-reports.ts",
+            "packages/health-codec/tests/fixtures/philips-asv-reports-reference.py",
+            "packages/health-codec/tests/fixtures/philips-asv-reports-reference.json",
+            "packages/health-codec/tests/fixtures/philips-asv-reports.mjs",
+            "packages/health-codec/tests/fixtures/philips-asv-scalars-0.bin",
+            "packages/health-codec/tests/fixtures/philips-asv-scalars-1.bin",
+            "packages/health-codec/tests/fixtures/philips-asv-scalars-2.bin",
+            "packages/health-codec/src/integrations/philips-pap/fixed-settings.ts",
+            "packages/health-codec/tests/fixtures/philips-fixed-reports-reference.py",
+            "packages/health-codec/tests/philips-fixed-reports.test.mjs"
+          ]
+        },
+        {
+          "id": "asv-events",
+          "name": "ASV F5V0/V1/V2/V3 events",
+          "status": "implemented",
+          "scope": "Philips step5 ASV F5V0/V1/V2/V3 events/statistics implemented through the existing getEvents/getProfile/native/card API. Exact actual family5/file/version pins,version-specific active fixed widths or V3map/minima,0.1/0.125pressure gains and profile-specific record/value hints with absent V0leak/noV0pulse/noV2large-leak. Timed breaths preserve100ms bytes/integer-millisecond end-relative onsets;point lag is not duration,periodic/leak words retain2xseconds,negative starts preserved. Full11field ASV statistical data/units/10mL tidal gain/PTB range evidence retained;120s nominal interval never becomes verified boundaries or duplicate clinical events. Shared event-batch.ts now owns one canonical F0/F5 projection. Unknown mapped records fence clocks;active V3code0F retains known delta but unresolved native pressure meaning and no projected onset. Raw/source/CRC/deadline/leases/abort/close preserved.20new+145focused core regressions+9worker HTTP=174checks,30independent ASV event vectors/2048native scalar records,strict public type/build checks. Philips4/6complete,step5open3/4parts;advanced substeps2/3done:ASV reports/events complete,ventilator F3reports/events next. DS2decryption/session reconstruction unimplemented;9primary hashes and139folders/186inert imports/23hardware/42native model profiles unchanged. Physical/account acceptance priority1,last.",
+          "implementation_refs": [
+            "packages/health-codec/src/integrations/philips-pap/asv-events.ts",
+            "packages/health-codec/src/integrations/philips-pap/asv-event-types.ts",
+            "packages/health-codec/src/integrations/philips-pap/event-batch.ts",
+            "packages/health-codec/src/integrations/philips-pap/event-profiles.ts",
+            "packages/health-codec/tests/philips-asv-events.test.mjs",
+            "packages/health-codec/tests/consumer-philips-asv-events.ts",
+            "packages/health-codec/tests/fixtures/philips-asv-events-reference.py",
+            "packages/health-codec/tests/fixtures/philips-asv-events-reference.json",
+            "packages/health-codec/tests/fixtures/philips-asv-events.mjs",
+            "packages/health-codec/tests/fixtures/philips-asv-events-scalars-0.bin",
+            "packages/health-codec/tests/fixtures/philips-asv-events-scalars-1.bin",
+            "packages/health-codec/tests/fixtures/philips-asv-events-scalars-2.bin",
+            "packages/health-codec/tests/fixtures/philips-asv-events-scalars-3.bin"
+          ]
+        },
+        {
+          "id": "ventilator-reports-events",
+          "name": "Ventilator F3V0/V3/V6 report/event bodies",
+          "status": "implemented",
+          "scope": "F3V0/V3/V6summary/settings/alarms and interval/timed event bodies complete for selected source layouts;raw unresolved timing/semantics retained,not repaired.",
+          "substeps": [
+            {
+              "id": "ventilator-reports",
+              "name": "Ventilator F3V0/V3/V6 summary/settings/alarms",
+              "status": "implemented",
+              "scope": "Philips step5 F3V0/V3/V6 ventilator summary/settings/alarms implemented through the existing report/common profile/native/card API. Actual family3/header/version pins,fixed25/27byte equipment-on bodies with V0inserted prefix and complete unsigned16pressure words versus V6mapped20tag settings/alarms. Fixed absolute reported low16times are typed separately from V6deltas;third-byte24bit candidates/backwards words preserved and fenced,no delta summing/wrap repair. AVAPS/base-modifier/Flex/backup/menu/tidal/ramp data retain raw context/absent/unknown fields,0.1/0.125pressure and10mL tidal gains;no derived support/default modes/cross-family alarm meanings. F3V3custom humidity bits retain no-data/conflicts/candidate levels without source repairs.20new+165focused core regressions+10worker HTTP=195checks,strict public types/build,66independent F3report vectors/all65536custom humidity pairs/256V6scalar settings slices. Philips4/6complete,step5open3/4parts,advanced ASV2/3done;F3branch report1/2done,interval/events next. DS2decryption/session reconstruction unimplemented;9primary source pins,139folders/186inert imports/23hardware/42native model profiles unchanged. Physical/account acceptance priority1,last.",
+              "implementation_refs": [
+                "packages/health-codec/src/integrations/philips-pap/ventilator-report-types.ts",
+                "packages/health-codec/src/integrations/philips-pap/ventilator-settings.ts",
+                "packages/health-codec/src/integrations/philips-pap/ventilator-reports.ts",
+                "packages/health-codec/tests/philips-ventilator-reports.test.mjs",
+                "packages/health-codec/tests/consumer-philips-ventilator-reports.ts",
+                "packages/health-codec/tests/fixtures/philips-ventilator-reports-reference.py",
+                "packages/health-codec/tests/fixtures/philips-ventilator-reports-reference.json",
+                "packages/health-codec/tests/fixtures/philips-ventilator-reports.mjs",
+                "packages/health-codec/tests/fixtures/philips-ventilator-humidity.bin",
+                "packages/health-codec/tests/fixtures/philips-ventilator-humidity-reference.bin",
+                "packages/health-codec/tests/fixtures/philips-ventilator-scalars.bin"
+              ]
+            },
+            {
+              "id": "ventilator-interval-events",
+              "name": "Ventilator F3V0/V3 interval and F3V6 timed/statistical/alarm events",
+              "status": "implemented",
+              "scope": "Philips step5 selected family-body/DS2contract-audit work complete. F3V0/V3 interval statistics and F3V6timed/statistical/alarm events now use existing getProfile/getEvents/native/card handles. Interval profiles pin fileV2/headerType1/16byte geometry/120s/exact count and unit descriptor widths before body I/O;retain full unsigned16pressures,version-specific counts/alarm masks/absent leakage/opaque fields with nominal-only clocks. No synthetic record codes,onsets,count-spread flags or interval-boundary events;code:null/raw aggregates and all unresolved verification fields preserved. F3V6normalV3codes retain distinct pressure/statistic offsets,candidate flow/TMVbytes,explicit delta-only alarm flags and source timing barriers. One shared100ms breath conversion and canonical F0/F5/F3V6projection;all CRC/source/limits/deadline/abort/lease/close rules retained.20new+185focused core regressions+11worker HTTP=216checks,40independent vectors/all131072old native pressure-word rows/1024scalar records,strict profile/clock/code/gain/absence hints and build. Step5now4/4parts,advanced3/3,F3branch2/2done;Philips5/6implementation steps,session association/final integrity audit next. Ambiguous F0V3events,unverified F3V3fileV3variant,unknown semantics,DS2decryption and physical/firmware acceptance remain explicit limits,not completed support.9primary hashes,139folders/186inert imports/23hardware/42native model profiles unchanged. Physical/account verification priority1,last.",
+              "implementation_refs": [
+                "packages/health-codec/src/integrations/philips-pap/ventilator-event-types.ts",
+                "packages/health-codec/src/integrations/philips-pap/ventilator-events.ts",
+                "packages/health-codec/tests/philips-ventilator-events.test.mjs",
+                "packages/health-codec/tests/consumer-philips-ventilator-events.ts",
+                "packages/health-codec/tests/fixtures/philips-ventilator-events-reference.py",
+                "packages/health-codec/tests/fixtures/philips-ventilator-events-reference.json",
+                "packages/health-codec/tests/fixtures/philips-ventilator-events.mjs",
+                "packages/health-codec/tests/fixtures/philips-ventilator-interval-words-0.bin",
+                "packages/health-codec/tests/fixtures/philips-ventilator-interval-words-3.bin",
+                "packages/health-codec/tests/fixtures/philips-ventilator-interval-scalars-0.bin",
+                "packages/health-codec/tests/fixtures/philips-ventilator-interval-scalars-3.bin",
+                "packages/health-codec/tests/fixtures/philips-ventilator-event-scalars.bin"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ds2-contract-audit",
+      "name": "DS2 encrypted-wrapper contract audit",
+      "status": "implemented",
+      "scope": "202byte header/crypto/source hazards and host-key/authentication requirements recorded;decryption remains unimplemented."
+    }
+  ],
+  "sessions": {
+    "implemented": true,
+    "scope": "Explicit selected plaintext native-header/time evidence;not complete clinical/whole-night reconstruction",
+    "native": "card.sessions(options)",
+    "common": "card.sessionsDevice(options) / philipsSessionsDevice({source,load});finite getProfile / .api.connection()",
+    "clock": "required shared-device-reported-seconds host assertion;epoch:null",
+    "selection": "explicit .000/.001 anchors,optional .002/.005/.006 details;all chunks at strict EOF;same selected machine,including cross-P directories;no default body scan",
+    "match": "exact fileVersion/family/familyVersion/session ID plus half-open declared equipment window;nominal-only interval extent fence",
+    "ambiguity": "all native candidates retained;overlap,unclosed/unknown clock,duplicate anchor and same-role/origin support remain explicit",
+    "bodyScope": "supporting bodies retained as checked original bytes,not semantically decoded or resampled by association",
+    "defaultLimits": {
+      "files": 128,
+      "chunks": 4096,
+      "nativeBytes": 16777216,
+      "reportRecords": 65536,
+      "settings": 65536,
+      "associations": 65536,
+      "comparisons": 1000000,
+      "operationTimeoutMs": 30000
+    },
+    "hardLimits": {
+      "files": 2048,
+      "chunks": 65536,
+      "nativeBytes": 134217728,
+      "reportRecords": 262144,
+      "settings": 262144,
+      "associations": 1000000,
+      "comparisons": 10000000,
+      "operationTimeoutMs": 300000
+    },
+    "memory": "original retained chunk byte budget,not JS heap/temp/host input size",
+    "delivery": "all selected files strict EOF and clean native close before report/readiness;existing exact-path lease/late-close quarantine",
+    "verifiedDurationSeconds": null
+  },
+  "finalAudit": {
+    "status": "implemented-selected-scope-with-gates",
+    "scope": "Final selected profile/integrity/clock/recovery/source/ownership/backend audit,not blanket model or firmware acceptance",
+    "checks": [
+      {
+        "id": "envelopes-integrity",
+        "result": "checked",
+        "scope": "V2/V3 normal/interval layouts,additive original header checksum,body-only KERMIT/word-expanded MPEG2 CRC;strict stop/no resync/trailing repair."
+      },
+      {
+        "id": "profile-boundaries",
+        "result": "checked",
+        "scope": "12report/10event/12signal selected profiles;actual native header pins,per-chunk mapped layouts,unknown raw fields and F3 nominal-only aggregate clocks remain explicit."
+      },
+      {
+        "id": "session-recovery",
+        "result": "checked",
+        "scope": "All selected chunk headers rather than filename/radix IDs;cross-directory streams and reused IDs retained;no first-wins duplicates/reset correction/UTC/owner inference."
+      },
+      {
+        "id": "ownership-cleanup-resources",
+        "result": "checked",
+        "scope": "Host source preserved with per-file connection IDs;selected canonical owner/strict EOF/native acknowledgement;forced/late close quarantine,abort/deadline and bounded bytes/counts/comparisons."
+      },
+      {
+        "id": "backend-packaging",
+        "result": "checked",
+        "scope": "Browser-safe independent JavaScript;existing optional worker/HTTP hosts;no SDK/Node-native/service backend imported or installed by this route."
+      },
+      {
+        "id": "source-integrity",
+        "result": "checked",
+        "scope": "9cached primary files verified against pinned commit58bfe121498d1e0059ac3b697a8c4c0698117110;facts only,not copied source,key material,SDK or patient data."
+      }
+    ],
+    "remainingGates": [
+      {
+        "id": "actual-f0v3-events",
+        "status": "format-contract-required",
+        "scope": "Actual F0V3 header event duration ambiguity;properties do not override actual headers."
+      },
+      {
+        "id": "f3v3-filev3-interval",
+        "status": "independent-reference-vectors-required",
+        "scope": "Unobserved fileV3 F3V3 interval branch remains unsupported;selected old F3 profiles pin fileV2."
+      },
+      {
+        "id": "unknown-semantics",
+        "status": "documented-semantics-required",
+        "scope": "Opaque/uncertain statistics,pressure/mode defaults,counters,interval end completeness,clinical meaning and unknown firmware/descriptor layouts remain raw or rejected."
+      },
+      {
+        "id": "clock-recovery",
+        "status": "explicit-host-evidence-required",
+        "scope": "Required common-device-clock assertion is not synchronization/authentication. No epoch/DST/reset repair,verified duration,per-event/sample containment,automatic deduplication or whole-night reconstruction."
+      },
+      {
+        "id": "ds2-decrypt",
+        "status": "unimplemented-authenticated-contract-required",
+        "scope": "202byte wrapper contract audit only. Host key/provider/authenticated-good-and-bad vectors/verified decryption path absent;no zero-tag recovery or keys embedded."
+      },
+      {
+        "id": "physical-platform",
+        "status": "deferred-priority1",
+        "scope": "Authorized real cards,hardware/model/firmware/platform acceptance and clinical validation are not established by synthetic tests."
+      }
+    ],
+    "physicalAcceptance": false,
+    "encryptedDs2Executed": false
+  },
+  "step6": {
+    "status": "implemented",
+    "substeps": [
+      {
+        "id": "selected-session-association",
+        "name": "Selected native-header/clock session evidence",
+        "status": "implemented",
+        "scope": "Philips selected plaintext baseline audited6/6 with explicit gates. New card.sessions()/sessionsDevice() and canonical philipsSessionsDevice provide finite typed getProfile/native api through existing workers/HTTP. Explicit .000/.001 anchors and optional .002/.005/.006 details are checked through every chunk/CRC/strict EOF and acknowledged native close. Native fileVersion/family/fv/session IDs and a required host common-clock assertion drive conservative half-open equipment-window association;filenames do not filter chunks. Cross-P-directory streams,reused IDs,duplicate/overlapping anchors,incomplete clocks/masks,nominal overruns and competing same-role/origin details retain all candidates/raw bytes without first-wins,merging or clock repair. Original supporting bodies remain raw;association does not verify individual sample/event containment or clinical duration. Aggregate file/byte/chunk/record/settings/link/comparison budgets,whole-operation deadline/abort and existing exact-path close quarantine apply. 21new+205focused core regressions+12worker HTTP=238checks;25independent Python session vectors,strict session/raw/source/clock/absence hints and all9primary hashes. Final profile/integrity/recovery/ownership/backend audit records explicit format/semantic/DS2/real-acceptance gates. No runtime/backend dependencies;139folders/186inert imports/23hardware/42native model profiles unchanged. Priority3 selected implementation complete with gates;next priority4 Tobii Pro screen trackers,then EyeLink. Physical/account acceptance priority1,last.",
+        "implementation_refs": [
+          "packages/health-codec/src/integrations/philips-pap/session-types.ts",
+          "packages/health-codec/src/integrations/philips-pap/sessions.ts",
+          "packages/health-codec/tests/philips-sessions.test.mjs",
+          "packages/health-codec/tests/consumer-philips-sessions.ts",
+          "packages/health-codec/tests/fixtures/philips-sessions-reference.py",
+          "packages/health-codec/tests/fixtures/philips-sessions-reference.json",
+          "packages/health-codec/tests/fixtures/philips-sessions.mjs",
+          "packages/health-codec-node/tests/fixtures/philips-prs1-server.mjs",
+          "packages/health-codec-node/tests/philips-prs1-server.test.mjs",
+          "packages/health-codec/philips-format-audit.json"
+        ]
+      },
+      {
+        "id": "final-integrity-audit",
+        "name": "Final profile/integrity/clock/recovery/ownership/backend and gate reconciliation",
+        "status": "implemented",
+        "scope": "Final selected profile/integrity/clock/recovery/source/ownership/backend audit,not blanket model or firmware acceptance",
+        "implementation_refs": [
+          "packages/health-codec/philips-format-audit.json",
+          "packages/health-codec/philips-pap-coverage.json",
+          "packages/health-codec/PHILIPS-PAP.md"
+        ]
+      }
+    ]
+  }
+}

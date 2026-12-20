@@ -1,0 +1,508 @@
+{
+  "source": "Siemens Atellica Solution LIS Interface Guide 11312743 Rev.12,2024-11",
+  "url": "https://doclib.siemens-healthineers.com/rest/v1/view?document-id=1086358",
+  "mapping": "Original factual field-position inventory;manufacturer prose and PDF are not redistributed",
+  "records": {
+    "header": {
+      "pages": [
+        59,
+        60,
+        61
+      ],
+      "fields": [
+        {
+          "name": "delimiterCharacters",
+          "position": 2,
+          "doc": "Source repeat/component/escape definitions; field separator is declared by H itself."
+        },
+        {
+          "name": "senderId",
+          "position": 5,
+          "doc": "Configured analyzer sender name; not authenticated device identity."
+        },
+        {
+          "name": "receiverId",
+          "position": 10,
+          "doc": "Configured LIS receiver name; site-specific and case-sensitive at the analyzer."
+        },
+        {
+          "name": "processingId",
+          "position": 12,
+          "doc": "Native production/debug processing indicator."
+        },
+        {
+          "name": "version",
+          "position": 13,
+          "doc": "Native application version string; not a health-codec internal format version."
+        },
+        {
+          "name": "generatedAt",
+          "position": 14,
+          "doc": "Native YYYYMMDDHHMMSS without timezone; no UTC inference."
+        }
+      ]
+    },
+    "patient": {
+      "pages": [
+        62,
+        63,
+        64,
+        65
+      ],
+      "fields": [
+        {
+          "name": "sequence",
+          "position": 2,
+          "doc": "Native record sequence, retained as text; not a global message or patient identifier."
+        },
+        {
+          "name": "practiceAssignedId",
+          "position": 3,
+          "doc": "Practice patient identifier; may recur across specimens and is not the host source owner."
+        },
+        {
+          "name": "laboratoryId",
+          "position": 4,
+          "doc": "Native laboratory identifier."
+        },
+        {
+          "name": "name",
+          "position": 6,
+          "doc": "Family/given/middle components, still escaped and possibly truncated with #."
+        },
+        {
+          "name": "birthDate",
+          "position": 8,
+          "doc": "Native date text, retained even where the source guide describes inconsistent lengths."
+        },
+        {
+          "name": "sex",
+          "position": 9,
+          "doc": "Native patient-sex code; no normalization or inference."
+        },
+        {
+          "name": "attendingPhysician",
+          "position": 14,
+          "doc": "Physician identifier and name components."
+        },
+        {
+          "name": "species",
+          "position": 15,
+          "doc": "Native species label."
+        },
+        {
+          "name": "patientStatus",
+          "position": 25,
+          "doc": "Native patient status code."
+        },
+        {
+          "name": "location",
+          "position": 26,
+          "doc": "Native location text; source truncation markers remain visible."
+        }
+      ]
+    },
+    "order": {
+      "pages": [
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76
+      ],
+      "fields": [
+        {
+          "name": "sequence",
+          "position": 2,
+          "doc": "Native record sequence, retained as text; not a global message or patient identifier."
+        },
+        {
+          "name": "specimenId",
+          "position": 3,
+          "doc": "Sample ID, rack ID and rack-position components; none is an authenticated patient binding."
+        },
+        {
+          "name": "tests",
+          "position": 5,
+          "doc": "Repeated native test identifiers, including dilution and replicate components."
+        },
+        {
+          "name": "priority",
+          "position": 6,
+          "doc": "Native STAT/ASAP/routine priority code."
+        },
+        {
+          "name": "orderedAt",
+          "position": 7,
+          "doc": "Native order date/time with no timezone."
+        },
+        {
+          "name": "collectedAt",
+          "position": 8,
+          "doc": "Native collection date/time with no timezone."
+        },
+        {
+          "name": "actionCodes",
+          "position": 12,
+          "doc": "Native repeated action codes; Q indicates QC and C calibration in outgoing results. This reader sends no orders."
+        },
+        {
+          "name": "receivedAt",
+          "position": 15,
+          "doc": "Native sample-received date/time."
+        },
+        {
+          "name": "specimenDescriptor",
+          "position": 16,
+          "doc": "Specimen type/source/manual-dilution components."
+        },
+        {
+          "name": "instrument",
+          "position": 25,
+          "doc": "Native system and module serial-number components."
+        },
+        {
+          "name": "reportType",
+          "position": 26,
+          "doc": "Native order/final/query/pending/error report code; not a clinical acceptance verdict."
+        }
+      ]
+    },
+    "result": {
+      "pages": [
+        81,
+        82,
+        83,
+        84,
+        85,
+        86
+      ],
+      "fields": [
+        {
+          "name": "sequence",
+          "position": 2,
+          "doc": "Native record sequence, retained as text; not a global message or patient identifier."
+        },
+        {
+          "name": "testId",
+          "position": 3,
+          "doc": "Nine native slots, including LIS code, dilution, replicate, aspect and SetID. Preserve even undocumented aspect strings."
+        },
+        {
+          "name": "value",
+          "position": 4,
+          "doc": "Exact quantitative/qualitative/comparator text, e.g. <0.05; never coerced to a number."
+        },
+        {
+          "name": "units",
+          "position": 5,
+          "doc": "Native units, absent for some qualitative results; never converted."
+        },
+        {
+          "name": "referenceRange",
+          "position": 6,
+          "doc": "Exact native reference-range text; not interpreted as a diagnosis."
+        },
+        {
+          "name": "abnormalFlags",
+          "position": 7,
+          "doc": "Repeated native low/high/panic/measurement-range flags."
+        },
+        {
+          "name": "status",
+          "position": 9,
+          "doc": "Repeated preliminary/final/query/correction/retransmission/manual-validation statuses."
+        },
+        {
+          "name": "operators",
+          "position": 11,
+          "doc": "Performing operator and validator components."
+        },
+        {
+          "name": "completedAt",
+          "position": 13,
+          "doc": "Native YYYYMMDDHHMMSS; timezone is unknown."
+        },
+        {
+          "name": "instrument",
+          "position": 14,
+          "doc": "Source system and module serial numbers; do not merge SetIDs across instruments/messages."
+        }
+      ]
+    },
+    "comment": {
+      "pages": [
+        65,
+        66,
+        67,
+        86,
+        87,
+        88,
+        98,
+        99,
+        100,
+        101,
+        102
+      ],
+      "fields": [
+        {
+          "name": "sequence",
+          "position": 2,
+          "doc": "Native record sequence, retained as text; not a global message or patient identifier."
+        },
+        {
+          "name": "source",
+          "position": 3,
+          "doc": "Native comment source; blank and I have distinct meanings."
+        },
+        {
+          "name": "comment",
+          "position": 4,
+          "doc": "Native code/text components, including QCINFO,CALINFO and analyzer flags; preserve unknown codes."
+        },
+        {
+          "name": "commentType",
+          "position": 5,
+          "doc": "Native generic/instrument/other comment type; context is preserved separately."
+        }
+      ]
+    },
+    "query": {
+      "pages": [
+        89,
+        90,
+        91,
+        92,
+        93,
+        94
+      ],
+      "fields": [
+        {
+          "name": "sequence",
+          "position": 2,
+          "doc": "Native record sequence, retained as text; not a global message or patient identifier."
+        },
+        {
+          "name": "startingIds",
+          "position": 3,
+          "doc": "Native starting patient/sample/rack/position criteria. Reader does not execute the query."
+        },
+        {
+          "name": "endingIds",
+          "position": 4,
+          "doc": "Native ending patient/sample/rack/position criteria."
+        },
+        {
+          "name": "tests",
+          "position": 5,
+          "doc": "Native repeated test criteria or ALL."
+        },
+        {
+          "name": "timeLimitNature",
+          "position": 6,
+          "doc": "Native time-limits indicator."
+        },
+        {
+          "name": "beginDate",
+          "position": 7,
+          "doc": "Native partial or full date criteria; no default timezone or padding."
+        },
+        {
+          "name": "endDate",
+          "position": 8,
+          "doc": "Native partial or full date criteria; no default timezone or padding."
+        },
+        {
+          "name": "requestStatus",
+          "position": 13,
+          "doc": "Native results/worklist/cancellation status. No automatic query response."
+        }
+      ]
+    },
+    "manufacturer-order": {
+      "pages": [
+        76,
+        77,
+        78,
+        79
+      ],
+      "fields": [
+        {
+          "name": "sequence",
+          "position": 2,
+          "doc": "Native record sequence, retained as text; not a global message or patient identifier."
+        },
+        {
+          "name": "identifier",
+          "position": 3,
+          "doc": "Exact SHD/CEN:NG/V1/O identifier."
+        },
+        {
+          "name": "controlName",
+          "position": 4,
+          "doc": "QC control name, only under an order explicitly carrying Q."
+        },
+        {
+          "name": "controlLot",
+          "position": 5,
+          "doc": "QC control lot, retained as text including leading zeros."
+        }
+      ]
+    },
+    "manufacturer-calibration": {
+      "pages": [
+        103,
+        104,
+        105,
+        106
+      ],
+      "fields": [
+        {
+          "name": "sequence",
+          "position": 2,
+          "doc": "Native record sequence, retained as text; not a global message or patient identifier."
+        },
+        {
+          "name": "identifier",
+          "position": 3,
+          "doc": "Exact SHD/CEN:NG/V1/O identifier; distinguished from QC using the parent order C code."
+        },
+        {
+          "name": "calibrationLot",
+          "position": 4,
+          "doc": "Native calibration lot."
+        },
+        {
+          "name": "calibratorName",
+          "position": 5,
+          "doc": "Native calibrator name."
+        },
+        {
+          "name": "reagentLot",
+          "position": 6,
+          "doc": "Native reagent lot."
+        },
+        {
+          "name": "reagentPack",
+          "position": 7,
+          "doc": "Native reagent pack identifier."
+        },
+        {
+          "name": "expiresAt",
+          "position": 8,
+          "doc": "Native calibration-expiry date/time without timezone."
+        }
+      ]
+    },
+    "manufacturer-assay": {
+      "pages": [
+        79,
+        80,
+        81
+      ],
+      "fields": [
+        {
+          "name": "sequence",
+          "position": 2,
+          "doc": "Native record sequence, retained as text; not a global message or patient identifier."
+        },
+        {
+          "name": "identifier",
+          "position": 3,
+          "doc": "Exact SHD/CEN:NG/V1/S identifier."
+        },
+        {
+          "name": "testCode",
+          "position": 4,
+          "doc": "Native manufacturer LIS assay code."
+        },
+        {
+          "name": "specimenType",
+          "position": 5,
+          "doc": "Native specimen type; empty may apply to all supported specimens at the analyzer."
+        },
+        {
+          "name": "action",
+          "position": 6,
+          "doc": "Observed ENABLE/DISABLE value; this reader never changes assay state."
+        },
+        {
+          "name": "instrument",
+          "position": 7,
+          "doc": "Native system and module serial components."
+        }
+      ]
+    },
+    "manufacturer-diagnostic": {
+      "pages": [
+        94,
+        95,
+        96,
+        97
+      ],
+      "fields": [
+        {
+          "name": "sequence",
+          "position": 2,
+          "doc": "Native record sequence, retained as text; not a global message or patient identifier."
+        },
+        {
+          "name": "identifier",
+          "position": 3,
+          "doc": "Exact SHD/CEN:NG/V1/T identifier."
+        },
+        {
+          "name": "diagnosticData",
+          "position": 4,
+          "doc": "Native escaped diagnostics; use opt-in unescaping to inspect restricted character values."
+        }
+      ]
+    },
+    "manufacturer-unknown": {
+      "pages": [
+        97,
+        98
+      ],
+      "fields": [
+        {
+          "name": "sequence",
+          "position": 2,
+          "doc": "Native record sequence, retained as text; not a global message or patient identifier."
+        },
+        {
+          "name": "identifier",
+          "position": 3,
+          "doc": "Unrecognized or context-ambiguous manufacturer record. Extra fields remain in the original record."
+        }
+      ]
+    },
+    "termination": {
+      "pages": [
+        106,
+        107,
+        108
+      ],
+      "fields": [
+        {
+          "name": "sequence",
+          "position": 2,
+          "doc": "Native record sequence, retained as text; not a global message or patient identifier."
+        },
+        {
+          "name": "code",
+          "position": 3,
+          "doc": "Native N/F/I/Q/T/R/E or other completion code; syntactic completion does not assert clinical success."
+        }
+      ]
+    },
+    "unknown": {
+      "pages": [],
+      "fields": []
+    }
+  }
+}

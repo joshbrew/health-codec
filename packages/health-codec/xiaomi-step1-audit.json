@@ -1,0 +1,211 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-11-01",
+  "priority": 10,
+  "candidate": "xiaomi",
+  "status": "in_progress",
+  "completedSteps": 1,
+  "totalSteps": 3,
+  "selectedBaselineComplete": false,
+  "scope": "Priority10 / Xiaomi-Redmi step1/3 complete:public source audit separates documented selected-model Mi Fitness Apple Health/Health Connect sharing,Zepp Life transfers,account downloads,Wear OS Watch2 and partner/legacy Health Cloud references. New xiaomiHealthDevice from health-codec/local/xiaomi requires exact observed publisher IDs and explicit host-observed native record mappings;only configured keys generate typed common getters. Ten possible common metric keys preserve concrete canonical native pages,units,clock/offsets,source metadata and scoped version2 cursors;provider-specific SDNN/RMSSD and scalar/skin-delta meanings stay distinct. Full native history/change/cancellation tools stay on .api;no new wire/record schema or physiological conversion. Shared strict source-profile coordinator handles availability,optional permissions,record budgets,publisher enforcement,cancellation and close. No credentials/login,poller,radio,SDK or backend starts implicitly. Fifty focused checks pass (11 new+39 affected),strict positive/negative consumer hints and full core build pass. Real module-worker,authenticated worker HTTP and isolated offline core-only install prove synthetic scoped data and native typed arrays;43200-byte four-module graph forces no other profile/native backend/Capacitor/cloud client. No exact vendor sync matrix,physical/native phone-store capture,approved cloud entitlement,actual export schema or proprietary BLE/Wear compatibility is inferred. Step2 reviews exact-model local/Wear/export paths;step3 closes remaining model/access gates. Physical/live accounts stay priority1,last.",
+  "increments": [
+    {
+      "id": "source-and-observed-native-store",
+      "status": "implemented"
+    },
+    {
+      "id": "local-wear-and-export-contracts",
+      "status": "in_progress"
+    },
+    {
+      "id": "final-model-modularity-access-audit",
+      "status": "queued"
+    }
+  ],
+  "source": {
+    "schemaVersion": 1,
+    "reviewedAt": "2026-11-01",
+    "scope": "Xiaomi/Redmi step1/3: selected publisher/observed native-store workflow; not every model, exact sync-field matrix, private protocol or approved cloud client.",
+    "sources": [
+      {
+        "url": "https://www.mi.com/global/support/faq/details/KA-728033/",
+        "role": "Smart Band11 Active FAQ explicitly names Health Connect/Strava and iPhone Health sharing, with user-enabled app/cloud sharing. Does not enumerate exact native record identifiers."
+      },
+      {
+        "url": "https://www.mi.com/global/support/faq/details/KA-243012/",
+        "role": "Mi Fitness iOS Health sharing requires selecting categories and authorization; app feature is not a complete native type/export schema."
+      },
+      {
+        "url": "https://www.mi.com/global/support/faq/details/KA-517375/",
+        "role": "Smart Band9 Active requires permissions in Mi Fitness and iPhone Health; distinct model/app acceptance."
+      },
+      {
+        "url": "https://www.mi.com/uk/support/faq/details/KA-231328/",
+        "role": "Zepp Life to Mi Fitness transfer can mix multiple categories and historical sources. App/publisher identity is not physical model identity."
+      },
+      {
+        "url": "https://www.mi.com/sg/support/article/KA-11566/",
+        "role": "Account-owned Mi Fitness download flow exists; no stable archive/member/CSV/JSON schema is published on this support page."
+      },
+      {
+        "url": "https://www.mi.com/uk/support/faq/details/KA-229079/",
+        "role": "Redmi Smart Band2 device export differs from app export; availability depends on model/app. Generic CSV wording is not a parseable schema."
+      },
+      {
+        "url": "https://www.mi.com/global/support/faq/details/KA-235636/",
+        "role": "Watch2 is Wear OS; this does not imply Wear OS on Smart Band/Redmi/S-series products or raw optical access."
+      },
+      {
+        "url": "https://dev.mi.com/docs/micloud/health/android_sdk/",
+        "role": "Older Health Cloud SDK states ecosystem/partner access and app registration; not an unrestricted current Mi Fitness production API or modern model/scope guarantee."
+      }
+    ],
+    "recordMapping": "host-observed-native-types",
+    "publisherIdsHardcoded": false,
+    "exactVendorSyncFieldMapEstablished": false,
+    "exportSchemaEstablished": false,
+    "partnerCloudClientImplemented": false,
+    "privateBleDecoderImplemented": false,
+    "wearOsOnAllModels": false,
+    "rawPpgInferred": false,
+    "physicalValidation": false
+  },
+  "sourceManifestHashes": {
+    "packages/health-codec/src/integrations/xiaomi/source.json": "0758d3d062f23ef29e819e1f919043b9b9029727ddafd2f60a12a1896a76dba7"
+  },
+  "contract": {
+    "entry": "health-codec/local/xiaomi",
+    "factory": "xiaomiHealthDevice",
+    "observedRecordMapping": true,
+    "configuredGettersOnly": true,
+    "nativeApiPreserved": true,
+    "sharedProfileCoordinator": true,
+    "canonicalPageAndCursor": true,
+    "explicitPermissions": true,
+    "publisherScopeEnforced": true,
+    "nativeBudgetsAndCancellation": true,
+    "nativeHrvStatisticRetained": true,
+    "skinDeltasNotCoreTemperature": true,
+    "newRecordSchema": false,
+    "guessedPublisherIds": false,
+    "exactVendorFieldMapEstablished": false,
+    "automaticPolling": false,
+    "cloudLogin": false,
+    "privateBleDecoder": false,
+    "wearOnAllModels": false,
+    "exportSchemaEstablished": false,
+    "physicalValidation": false
+  },
+  "validation": {
+    "newTests": 11,
+    "affectedTests": 39,
+    "totalTests": 50,
+    "failures": 0,
+    "skipped": 0,
+    "coreBuild": true,
+    "strictConsumerHints": true,
+    "browser": {
+      "observedRecordMapping": true,
+      "configuredGettersOnly": true,
+      "nativePublisherScope": true,
+      "canonicalPage": true,
+      "nativeZeroAndClock": true,
+      "fullNativeApi": true,
+      "cleanDisconnect": true,
+      "noImplicitDataOrPrompt": true,
+      "physicalXiaomi": false,
+      "nativePhoneStore": false,
+      "actualModuleWorker": true,
+      "browserVersion": "156.0.4314.58"
+    },
+    "http": {
+      "authenticatedWorkerHttp": true,
+      "unauthorizedRejected": true,
+      "hostPinnedPublisher": true,
+      "nativeZeroAndClock": true,
+      "nativeHrvStatistic": true,
+      "typedSkinDeltas": true,
+      "cleanClose": true,
+      "physicalXiaomi": false,
+      "nativePhoneStore": false
+    },
+    "installed": {
+      "offlineTarballInstall": "passed",
+      "installedPackages": [
+        "health-codec"
+      ],
+      "optionalBackendsInstalled": false,
+      "workspaceLinks": false,
+      "proof": {
+        "observedRecordMapping": true,
+        "configuredGettersOnly": true,
+        "nativePublisherScope": true,
+        "canonicalPage": true,
+        "nativeZeroAndClock": true,
+        "fullNativeApi": true,
+        "cleanDisconnect": true,
+        "noImplicitDataOrPrompt": true,
+        "physicalXiaomi": false,
+        "nativePhoneStore": false
+      }
+    },
+    "bundle": {
+      "bytes": 43200,
+      "modules": [
+        "dist/local/health/index.js",
+        "dist/api/index.js",
+        "dist/api/health-store-profile.js",
+        "dist/local/xiaomi.js"
+      ],
+      "otherDeviceProfiles": false,
+      "vendorCloud": false,
+      "nativeBackends": false,
+      "capacitorRuntime": false
+    },
+    "physicalXiaomi": false,
+    "nativePhoneStore": false,
+    "appleCompiled": false
+  },
+  "runtimeContractHashes": {
+    "packages/health-codec/src/integrations/xiaomi/device.ts": "f98408aa3a64283c92a2a7d72a7c9dafe03978521baf382b8faffbb73cc50f38",
+    "packages/health-codec/src/integrations/xiaomi/types.ts": "644f58d155e54be98fac3adf195372afe5c7c88d9e5239fc9e06b7d225f647f0",
+    "packages/health-codec/src/local/xiaomi.ts": "9eb87491ba4f992737b565c095ef51032031e2eacd32e935501f25d951af3e64",
+    "packages/health-codec/src/api/health-store-profile.ts": "9a2db9326526f8a1aff2183585af7a8b1a89754a09a08197f6caf1b008e65239",
+    "packages/health-codec/src/api/native-health.ts": "abcb5413c4f126fc935b61311658c0fc5e36bb8751c7f765cc231431ad98b6eb",
+    "packages/health-codec/src/local/health/client.ts": "cc53a581db6d3e8dbcf5e373cbb23f6117f340fb4629e6c4c969b86b0a848da3",
+    "packages/health-codec/src/local/health/types.ts": "b20c1db253820ab273084db7f8d93ebac7b4651153be54c5ccddc7ec68b6b777"
+  },
+  "implementationRefs": [
+    "packages/health-codec/src/integrations/xiaomi/device.ts",
+    "packages/health-codec/src/integrations/xiaomi/types.ts",
+    "packages/health-codec/src/local/xiaomi.ts",
+    "packages/health-codec/src/api/health-store-profile.ts",
+    "packages/health-codec/src/api/native-health.ts",
+    "packages/health-codec/src/local/health/client.ts",
+    "packages/health-codec/src/local/health/types.ts",
+    "packages/health-codec/XIAOMI.md",
+    "packages/health-codec/xiaomi-step1-audit.json",
+    "packages/health-codec/src/integrations/xiaomi/source.json",
+    "packages/health-codec/src/integrations/xiaomi/integration.json",
+    "packages/health-codec/src/integrations/xiaomi/README.md",
+    "packages/health-codec/tests/xiaomi.test.mjs",
+    "packages/health-codec/tests/xiaomi-fixture.mjs",
+    "packages/health-codec/tests/xiaomi-proof.mjs",
+    "packages/health-codec/tests/xiaomi-installed.mjs",
+    "packages/health-codec/tests/consumer-xiaomi.ts",
+    "packages/health-codec/scripts/check-xiaomi-step1.mjs",
+    "packages/health-codec/scripts/check-xiaomi-browser.mjs",
+    "packages/health-codec/scripts/check-xiaomi-http.mjs",
+    "packages/health-codec/scripts/check-xiaomi-installed.mjs",
+    "packages/health-codec/scripts/check-xiaomi-bundle.mjs",
+    "packages/health-codec-node/tests/xiaomi-server-fixture.mjs"
+  ],
+  "remaining": [
+    "Step2:review exact Watch2/Wear OS source/sensor/permissions workflow separately from Smart Band/Redmi/S-series/private BLE;implement only established accessible contracts.",
+    "Account-owned Mi Fitness download exists,but actual archive members/columns/units/clocks/schema must be established before a dedicated export parser;do not turn general CSV wording into a guessed format.",
+    "Current partner/API entitlement,auth/refresh,authorized user/scope,delivery/polling contracts and expected responses must precede a cloud client. Older SDK documentation is not a present production guarantee.",
+    "Step3:close app/model/region/phone-store provenance and optional-package/source matrix. No exact all-model sync field map or raw PPG/private history is inferred.",
+    "Physical Xiaomi/Redmi,real source/publisher/type/native-store ingestion,actual permissions,Apple compilation and live accounts remain priority1,last. Synthetic fixtures are not Mi Fitness captures."
+  ],
+  "next": "Priority10 / Xiaomi-Redmi step2/3:exact-model local/Wear and actual export-contract review."
+}

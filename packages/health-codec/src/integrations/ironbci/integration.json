@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "id": "ironbci",
+  "name": "IronBCI32",
+  "kind": "integration",
+  "guide": "../../../SERIAL-EEG-PROFILES.md",
+  "routes": [
+    {
+      "kind": "native",
+      "status": "Version-gated BrainFlow serial profile and actual SDK playback implemented;physical serial/firmware/calibration and controls remain",
+      "sources": [
+        "../../../../health-codec-node/src/integrations/ironbci/brainflow.mjs",
+        "../../../../health-codec-node/src/integrations/brainflow/profiles.mjs"
+      ],
+      "entrypoints": [
+        "health-codec-node/profiles"
+      ]
+    }
+  ],
+  "shared": [
+    {
+      "path": "../../../../health-codec-node/src/integrations/brainflow/native.mjs",
+      "purpose": "Existing isolated native backend;no model-specific runtime dependency"
+    },
+    {
+      "path": "../../api/pull.ts",
+      "purpose": "Common bounded demand-driven reader and lifecycle"
+    }
+  ],
+  "commonHandles": [
+    {
+      "name": "brainFlowProfileDevice",
+      "source": "../../../../health-codec-node/src/integrations/brainflow/profiles.mjs",
+      "import": "health-codec-node/profiles"
+    }
+  ]
+}

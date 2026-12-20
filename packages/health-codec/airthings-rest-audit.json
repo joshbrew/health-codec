@@ -1,0 +1,811 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-11-02",
+  "priority": 10,
+  "candidate": "airthings",
+  "status": "in_progress",
+  "selectedBaselineComplete": false,
+  "completedSteps": 2,
+  "totalSteps": 3,
+  "scope": "Priority10 / Airthings step3a cloud REST/auth/history implemented;step3/3 remains active for Business push feeds and final closeout. Separate Consumer/current account-scoped API and26 Business native GET routes/51 expected schemas provide typed native/common tools,discovery before account pinning,selected latest/history polling and fixed actor/configuration-bound checkpoints. Confidential JSON client credentials use real re-grants without fake refresh tokens;canonical engine adds an explicit opt-in while ordinary OAuth still requires its refresh token. Consumer120/hour and Business conservative app/IP windows,one page per job,loop/page/byte/deadline limits,encrypted store ownership and token rotation are retained. Native null/zero/unknown fields,parallel history arrays and clocks stay unedited.30 new checks plus44 affected cloud regressions pass,with strict installed and301 downstream factory signatures,actual module-worker,authenticated HTTP and offline core-only proofs. Consumer28,135bytes/Business55,063bytes,each three selected modules,no BLE/Atom/other cloud route/backend forced. Local Wave/Atom source hashes remain unchanged. Consumer history,Renew writes,malformed Business thresholds and host-owned code-flow policy are not invented. Next:step3b MQTT Publisher/broker and webhooks,then3c final model/source review;physical/accounts priority1,last.",
+  "increments": [
+    {
+      "id": "airthings-wave-current",
+      "name": "Selected four Wave current contracts and owned typed browser/mobile/common lifecycle",
+      "status": "implemented"
+    },
+    {
+      "id": "airthings-atom-local",
+      "name": "Atom Wave Enhance/Corentium,diagnostics,advertisements and local history review",
+      "status": "implemented"
+    },
+    {
+      "id": "airthings-cloud-final",
+      "name": "Scoped cloud/history/account and final model/source closeout",
+      "status": "in_progress",
+      "substeps": [
+        {
+          "id": "airthings-cloud-rest",
+          "name": "Current Consumer/Business REST,typed native/common APIs,auth and durable selected polling/history",
+          "status": "implemented"
+        },
+        {
+          "id": "airthings-business-push",
+          "name": "Business MQTT Publisher/broker and webhook host boundaries",
+          "status": "queued"
+        },
+        {
+          "id": "airthings-final-closeout",
+          "name": "Final model/source/ownership/backend closeout",
+          "status": "queued"
+        }
+      ]
+    }
+  ],
+  "source": {
+    "schemaVersion": 1,
+    "reviewedAt": "2026-11-02",
+    "integration": "airthings",
+    "scope": "Step3a:Wave/Atom local scope unchanged;separate current Consumer and Business read-only cloud clients,auth and durable polling/history implemented. Business push and final model/source closeout remain;no live/physical acceptance.",
+    "sources": [
+      {
+        "role": "Manufacturer-maintained MIT BLE supported/unsupported model boundaries",
+        "url": "https://github.com/Airthings/airthings-ble/blob/ab83bb2f7360d42343a22d3580ec04e3c75ae858/README.md"
+      },
+      {
+        "role": "Exact Wave signed/offset/scaling/missing-dependency contracts",
+        "url": "https://github.com/Airthings/airthings-ble/blob/ab83bb2f7360d42343a22d3580ec04e3c75ae858/airthings_ble/sensor_decoders.py",
+        "commit": "ab83bb2f7360d42343a22d3580ec04e3c75ae858"
+      },
+      {
+        "role": "Fixed UUIDs/model markers and validation limits",
+        "url": "https://github.com/Airthings/airthings-ble/blob/ab83bb2f7360d42343a22d3580ec04e3c75ae858/airthings_ble/const.py",
+        "commit": "ab83bb2f7360d42343a22d3580ec04e3c75ae858"
+      },
+      {
+        "role": "Wave versus Atom model codes/regions",
+        "url": "https://github.com/Airthings/airthings-ble/blob/ab83bb2f7360d42343a22d3580ec04e3c75ae858/airthings_ble/device_type.py",
+        "commit": "ab83bb2f7360d42343a22d3580ec04e3c75ae858"
+      },
+      {
+        "role": "Manufacturer enumerates discovered characteristics across services;Gen1 service bindings are not guessed",
+        "url": "https://github.com/Airthings/airthings-ble/blob/ab83bb2f7360d42343a22d3580ec04e3c75ae858/airthings_ble/parser.py",
+        "commit": "ab83bb2f7360d42343a22d3580ec04e3c75ae858"
+      },
+      {
+        "role": "Passive manufacturer metadata:serial ranges,SmartLink and coarse battery policy;no sensor packets inferred",
+        "url": "https://github.com/Airthings/airthings-ble/blob/ab83bb2f7360d42343a22d3580ec04e3c75ae858/airthings_ble/advertisement.py",
+        "commit": "ab83bb2f7360d42343a22d3580ec04e3c75ae858"
+      },
+      {
+        "role": "Manufacturer primary sensor-vector tests;software examples,not our physical capture",
+        "url": "https://github.com/Airthings/airthings-ble/blob/ab83bb2f7360d42343a22d3580ec04e3c75ae858/tests/test_wave_gen_1.py",
+        "commit": "ab83bb2f7360d42343a22d3580ec04e3c75ae858"
+      },
+      {
+        "role": "Manufacturer primary sensor-vector tests;software examples,not our physical capture",
+        "url": "https://github.com/Airthings/airthings-ble/blob/ab83bb2f7360d42343a22d3580ec04e3c75ae858/tests/test_wave_plus.py",
+        "commit": "ab83bb2f7360d42343a22d3580ec04e3c75ae858"
+      },
+      {
+        "role": "Manufacturer primary sensor-vector tests;software examples,not our physical capture",
+        "url": "https://github.com/Airthings/airthings-ble/blob/ab83bb2f7360d42343a22d3580ec04e3c75ae858/tests/test_wave_mini.py",
+        "commit": "ab83bb2f7360d42343a22d3580ec04e3c75ae858"
+      },
+      {
+        "role": "Manufacturer primary sensor-vector tests;software examples,not our physical capture",
+        "url": "https://github.com/Airthings/airthings-ble/blob/ab83bb2f7360d42343a22d3580ec04e3c75ae858/tests/test_wave_radon.py",
+        "commit": "ab83bb2f7360d42343a22d3580ec04e3c75ae858"
+      },
+      {
+        "role": "MIT attribution;no reference package dependency",
+        "url": "https://github.com/Airthings/airthings-ble/blob/ab83bb2f7360d42343a22d3580ec04e3c75ae858/LICENSE",
+        "commit": "ab83bb2f7360d42343a22d3580ec04e3c75ae858"
+      },
+      {
+        "role": "Older manufacturer Gen1 characteristic-only reader;does not define a fixed service placement for all characteristics",
+        "url": "https://github.com/Airthings/wave-reader/blob/master/read_wave.py"
+      },
+      {
+        "role": "Older manufacturer packed Wave Plus version1 validation reference",
+        "url": "https://github.com/Airthings/waveplus-reader/blob/master/read_waveplus.py"
+      },
+      {
+        "role": "Atom request framing and two-byte correlation",
+        "url": "https://github.com/Airthings/airthings-ble/blob/ab83bb2f7360d42343a22d3580ec04e3c75ae858/airthings_ble/atom/request.py",
+        "commit": "ab83bb2f7360d42343a22d3580ec04e3c75ae858"
+      },
+      {
+        "role": "Only documented latest/connectivity paths;no history path established",
+        "url": "https://github.com/Airthings/airthings-ble/blob/ab83bb2f7360d42343a22d3580ec04e3c75ae858/airthings_ble/atom/request_path.py",
+        "commit": "ab83bb2f7360d42343a22d3580ec04e3c75ae858"
+      },
+      {
+        "role": "Correlated response envelope and direct/nested CBOR map",
+        "url": "https://github.com/Airthings/airthings-ble/blob/ab83bb2f7360d42343a22d3580ec04e3c75ae858/airthings_ble/atom/response.py",
+        "commit": "ab83bb2f7360d42343a22d3580ec04e3c75ae858"
+      },
+      {
+        "role": "Fragment assembly and exact Wave diagnostic/chip contracts",
+        "url": "https://github.com/Airthings/airthings-ble/blob/ab83bb2f7360d42343a22d3580ec04e3c75ae858/airthings_ble/command_decode.py",
+        "commit": "ab83bb2f7360d42343a22d3580ec04e3c75ae858"
+      },
+      {
+        "role": "Manufacturer verbatim Atom vectors",
+        "url": "https://github.com/Airthings/airthings-ble/blob/ab83bb2f7360d42343a22d3580ec04e3c75ae858/tests/test_atom_response.py",
+        "commit": "ab83bb2f7360d42343a22d3580ec04e3c75ae858"
+      },
+      {
+        "role": "Model-specific Atom fields,missing values and zero radon",
+        "url": "https://github.com/Airthings/airthings-ble/blob/ab83bb2f7360d42343a22d3580ec04e3c75ae858/tests/test_atom_update.py",
+        "commit": "ab83bb2f7360d42343a22d3580ec04e3c75ae858"
+      },
+      {
+        "role": "Out-of-order fragment behavior",
+        "url": "https://github.com/Airthings/airthings-ble/blob/ab83bb2f7360d42343a22d3580ec04e3c75ae858/tests/test_notifications.py",
+        "commit": "ab83bb2f7360d42343a22d3580ec04e3c75ae858"
+      },
+      {
+        "role": "Manufacturer Wave self-check/chip vectors",
+        "url": "https://github.com/Airthings/airthings-ble/blob/ab83bb2f7360d42343a22d3580ec04e3c75ae858/tests/test_command_decode.py",
+        "commit": "ab83bb2f7360d42343a22d3580ec04e3c75ae858"
+      },
+      {
+        "role": "Manufacturer passive metadata vectors",
+        "url": "https://github.com/Airthings/airthings-ble/blob/ab83bb2f7360d42343a22d3580ec04e3c75ae858/tests/test_advertisement.py",
+        "commit": "ab83bb2f7360d42343a22d3580ec04e3c75ae858"
+      }
+    ],
+    "models": [
+      {
+        "id": "wave-gen1",
+        "modelCode": "2900",
+        "route": "Explicit observed per-field service bindings;four required current scalar characteristics and optional calendar/light-motion",
+        "common": [
+          "profile",
+          "temperature"
+        ]
+      },
+      {
+        "id": "wave-mini",
+        "modelCode": "2920",
+        "bytes": 20,
+        "common": [
+          "profile",
+          "temperature",
+          "pressure"
+        ]
+      },
+      {
+        "id": "wave-plus",
+        "modelCode": "2930",
+        "bytes": 20,
+        "sensorVersion": 1,
+        "common": [
+          "profile",
+          "temperature",
+          "pressure"
+        ]
+      },
+      {
+        "id": "wave-radon",
+        "modelCode": "2950",
+        "bytes": 20,
+        "sensorVersion": 1,
+        "common": [
+          "profile",
+          "temperature"
+        ]
+      },
+      {
+        "id": "wave-enhance-eu",
+        "modelCode": "3210",
+        "atom": true,
+        "route": "Host-observed service;correlated bounded fragmented CBOR latest/connectivity",
+        "common": [
+          "profile",
+          "temperature",
+          "pressure"
+        ]
+      },
+      {
+        "id": "wave-enhance-us",
+        "modelCode": "3220",
+        "atom": true,
+        "route": "Host-observed service;correlated bounded fragmented CBOR latest/connectivity",
+        "common": [
+          "profile",
+          "temperature",
+          "pressure"
+        ]
+      },
+      {
+        "id": "corentium-home2",
+        "modelCode": "3250",
+        "atom": true,
+        "route": "Host-observed service;correlated bounded fragmented CBOR latest/connectivity",
+        "common": [
+          "profile",
+          "temperature"
+        ]
+      }
+    ],
+    "pendingModels": [
+      {
+        "models": [
+          "View Plus",
+          "View Pollution",
+          "View Radon",
+          "Hub",
+          "Renew"
+        ],
+        "route": "BLE onboarding/configuration does not establish sensor reads;review separate cloud/device access"
+      }
+    ],
+    "decisions": [
+      "Native model code and optional pinned10-digit serial are checked before sensor reads;advertised name is not authenticated identity.",
+      "Wave Plus/Radon i16 centidegree temperature differs from Mini unsigned centikelvin;Gen1 i16 scalar does not inherit the packed FFFF temperature sentinel.",
+      "Packed missing humidity invalidates temperature per manufacturer firmware tests;raw bits remain alongside explicit null/reason.",
+      "Mini pressure FFFE/50 stays1310.68;Plus pressure has separate maximum1310. No cross-model clamp or fields are inherited.",
+      "Relative illuminance percent is not lux;Gen1 motion is a unitless byte,not a sampled/axis/calibrated acceleration waveform.",
+      "Packed readings retain whole20-byte value;Gen1 retains each characteristic byte value and host receipt separately. Calendar fields do not become UTC.",
+      "No synthetic datetime.now acquisition timestamp is inserted into packed data;only explicit host receipt clock appears in the reading envelope.",
+      "Reuse existing GATT ownership/late completion fencing and common pull demand without modifying shared sources;no implicit sensor read/write/notify/polling/backend.",
+      "Atom is a separate entry with one shared private session/error implementation;Wave-only imports do not include Atom/CBOR,and Atom-only imports do not include Wave layouts.",
+      "Atom service placement is host-observed;21-byte latest write requires host long-write/negotiated MTU support,no invented request-fragment protocol. Correlation is not authentication.",
+      "At most128 fragments,8192 aggregate payload bytes,256 notifications,16 CBOR depth and2048 decoded nodes;conflicting duplicates and invalid positions fail closed;continuations before first/out-of-order supported.",
+      "Absent,native null,range-invalid and zero remain distinct descriptors. Unknown native Map fields,whole message and original notifications are retained;TIM remains opaque.",
+      "Enhance pressure is PRS/6400hPa,temperature(TMP-27315)/100degC,humidity HUM/100;NOI unit is unspecified,native voltage BAT/1000V is not battery percentage. Corentium exposes four native radon averages,not time-series history.",
+      "Wave diagnostics discover their command characteristic only with diagnostics:true;no command/subscription during setup.6D returns native voltage/chip versions;72 is Plus/Radon only. No Gen1 diagnostic contract invented.",
+      "Passive manufacturer0x0334 payload parsing does not scan,mutate connectivity or authenticate device identity. Unknown flags are null,not BLE;SmartLink/stopped are explicit do-not-poll hints.",
+      "Local history review:the pinned manufacturer Atom request enum exposes only latest/connectivity. Neither current radon averages nor chip self-check establishes a local historical archive;no guessed history endpoint/method ships.",
+      "Consumer uses the current account-scoped consumer-api.airthings.com contract and120/hour shared quota,not the older ext-api examples. Consumer is latest-only;Business history stays separate.",
+      "Business read-only client retains26 native routes and51 reachable expected schemas. Deprecated account aliases/malformed threshold path are excluded,not silently rewritten.",
+      "Confidential client-credentials requests are JSON and have no refresh token;the canonical engine now supports explicit trusted-provider re-grants without weakening ordinary OAuth defaults.",
+      "Native responses/unknown fields/null/zero remain intact. History arrays are not padded,reordered or collapsed into a new sensor format;fixed anchors prevent polling from chasing wall-clock changes."
+    ],
+    "claims": {
+      "physicalAirthings": false,
+      "allFirmwareAccepted": false,
+      "gen1ServicePlacementGuessed": false,
+      "atomImplemented": true,
+      "historyImplemented": false,
+      "cloudImplemented": true,
+      "diagnosticCommandsImplemented": true,
+      "passiveSensorDataInferred": false,
+      "smartlinkSameAsBle": false,
+      "nativeBackendInstalled": false,
+      "clinicalMeasurement": false,
+      "passiveMetadataImplemented": true,
+      "cloudRestImplemented": true,
+      "businessPushImplemented": false
+    },
+    "cloudSource": "cloud/source.json"
+  },
+  "modelGroups": [
+    {
+      "id": "wave-gen1",
+      "name": "wave-gen1",
+      "status": "in_progress",
+      "scope": "Selected local current/diagnostic scope implemented where documented;cloud/final review pending,physical acceptance deferred.",
+      "implementation_refs": [
+        "packages/health-codec/AIRTHINGS.md",
+        "packages/health-codec/src/integrations/airthings/source.json"
+      ]
+    },
+    {
+      "id": "wave-mini",
+      "name": "wave-mini",
+      "status": "in_progress",
+      "scope": "Selected local current/diagnostic scope implemented where documented;cloud/final review pending,physical acceptance deferred.",
+      "implementation_refs": [
+        "packages/health-codec/AIRTHINGS.md",
+        "packages/health-codec/src/integrations/airthings/source.json"
+      ]
+    },
+    {
+      "id": "wave-plus",
+      "name": "wave-plus",
+      "status": "in_progress",
+      "scope": "Selected local current/diagnostic scope implemented where documented;cloud/final review pending,physical acceptance deferred.",
+      "implementation_refs": [
+        "packages/health-codec/AIRTHINGS.md",
+        "packages/health-codec/src/integrations/airthings/source.json"
+      ]
+    },
+    {
+      "id": "wave-radon",
+      "name": "wave-radon",
+      "status": "in_progress",
+      "scope": "Selected local current/diagnostic scope implemented where documented;cloud/final review pending,physical acceptance deferred.",
+      "implementation_refs": [
+        "packages/health-codec/AIRTHINGS.md",
+        "packages/health-codec/src/integrations/airthings/source.json"
+      ]
+    },
+    {
+      "id": "wave-enhance-eu",
+      "name": "wave-enhance-eu",
+      "status": "in_progress",
+      "scope": "Selected local current/diagnostic scope implemented where documented;cloud/final review pending,physical acceptance deferred.",
+      "implementation_refs": [
+        "packages/health-codec/AIRTHINGS.md",
+        "packages/health-codec/src/integrations/airthings/source.json"
+      ]
+    },
+    {
+      "id": "wave-enhance-us",
+      "name": "wave-enhance-us",
+      "status": "in_progress",
+      "scope": "Selected local current/diagnostic scope implemented where documented;cloud/final review pending,physical acceptance deferred.",
+      "implementation_refs": [
+        "packages/health-codec/AIRTHINGS.md",
+        "packages/health-codec/src/integrations/airthings/source.json"
+      ]
+    },
+    {
+      "id": "corentium-home2",
+      "name": "corentium-home2",
+      "status": "in_progress",
+      "scope": "Selected local current/diagnostic scope implemented where documented;cloud/final review pending,physical acceptance deferred.",
+      "implementation_refs": [
+        "packages/health-codec/AIRTHINGS.md",
+        "packages/health-codec/src/integrations/airthings/source.json"
+      ]
+    }
+  ],
+  "contract": {
+    "entry": "health-codec/local/airthings",
+    "factory": "airthingsDevice",
+    "waveModels": 4,
+    "packedModels": 3,
+    "gen1ObservedServices": true,
+    "concreteHints": true,
+    "nativeModelFence": true,
+    "optionalSerialFence": true,
+    "noExtraReadinessConfirmation": true,
+    "nativeApi": true,
+    "signedAndOffsetTemperatures": true,
+    "rawMissingDependencies": true,
+    "modelSpecificPressure": true,
+    "relativeLightNotLux": true,
+    "motionNotWaveform": true,
+    "calendarNotUtc": true,
+    "gen1PerFieldReceipt": true,
+    "mandatoryRawHints": true,
+    "sharedGattAndPull": true,
+    "demandOnly": true,
+    "ownedCloseAndLateFence": true,
+    "forcedCloseQuarantine": true,
+    "awaitedCallbacks": true,
+    "explicitCapacitor": true,
+    "physicalAirthings": false,
+    "allFirmwareAccepted": false,
+    "gen1ServicePlacementGuessed": false,
+    "atomImplemented": true,
+    "historyImplemented": false,
+    "cloudImplemented": true,
+    "diagnosticCommandsImplemented": true,
+    "passiveSensorDataInferred": false,
+    "smartlinkSameAsBle": false,
+    "nativeBackendInstalled": false,
+    "clinicalMeasurement": false,
+    "atomEntry": "health-codec/local/airthings/atom",
+    "atomFactory": "airthingsAtomDevice",
+    "atomModels": 3,
+    "observedAtomService": true,
+    "modelSpecificAtomHints": true,
+    "absentNullZeroDistinct": true,
+    "correlatedBoundedCbor": true,
+    "outOfOrderFragments": true,
+    "originalAtomMapsAndFrames": true,
+    "opaqueNativeTime": true,
+    "optionalWaveDiagnostics": true,
+    "readonlyConnectivity": true,
+    "passiveMetadata": true,
+    "oneCanonicalSessionAndError": true,
+    "localHistoryReviewed": true,
+    "passiveMetadataImplemented": true,
+    "cloudRestImplemented": true,
+    "businessPushImplemented": false,
+    "cloudEntriesSeparate": true,
+    "consumerLatestOnly": true,
+    "businessReadRoutes": 26,
+    "businessExpectedSchemas": 51,
+    "discoveryBeforeAccountPinning": true,
+    "typedNativeCloudApi": true,
+    "typedCloudArchives": true,
+    "explicitClientCredentialRegrant": true,
+    "ordinaryOAuthDefaultPreserved": true,
+    "actorBoundCheckpoints": true,
+    "fixedHistoryAnchor": true,
+    "nativeHistoryArrays": true,
+    "quotaAndRetryReuse": true,
+    "oneNativePagePerDemand": true,
+    "noSentinelRefreshTokens": true
+  },
+  "validation": {
+    "newTests": 30,
+    "affectedTests": 44,
+    "totalTests": 74,
+    "failures": 0,
+    "skipped": 0,
+    "coreBuild": true,
+    "strictProfileHints": true,
+    "strictDownstreamFactoryDeclarations": true,
+    "commonFactoryBindings": 301,
+    "unchangedLocalRuntime": true,
+    "browser": {
+      "consumerCurrentHost": true,
+      "business26ReadonlyRoutes": true,
+      "nativeRawNullZero": true,
+      "commonNativeApi": true,
+      "verifiedMembership": true,
+      "boundActorCheckpoint": true,
+      "parallelHistoryArrays": true,
+      "noInventedConsumerHistory": true,
+      "confidentialClientCredentials": true,
+      "inertConstruction": true,
+      "physicalAirthings": false,
+      "liveAccount": false,
+      "nativeBackendInstalled": false,
+      "actualModuleWorker": true,
+      "browserVersion": "156.0.4314.58"
+    },
+    "http": {
+      "authenticatedWorkerHttp": true,
+      "unauthorizedRejected": true,
+      "hostPinnedAccountsAndDevices": true,
+      "nativeNullZeroAndUnknownFields": true,
+      "parallelHistoryArrays": true,
+      "unlistedControlDenied": true,
+      "cleanClose": true,
+      "liveAccount": false,
+      "physicalAirthings": false
+    },
+    "installed": {
+      "offlineTarballInstall": "passed",
+      "installedPackages": [
+        "health-codec"
+      ],
+      "optionalBackendsInstalled": false,
+      "workspaceLinks": false,
+      "proof": {
+        "consumerCurrentHost": true,
+        "business26ReadonlyRoutes": true,
+        "nativeRawNullZero": true,
+        "commonNativeApi": true,
+        "verifiedMembership": true,
+        "boundActorCheckpoint": true,
+        "parallelHistoryArrays": true,
+        "noInventedConsumerHistory": true,
+        "confidentialClientCredentials": true,
+        "inertConstruction": true,
+        "physicalAirthings": false,
+        "liveAccount": false,
+        "nativeBackendInstalled": false,
+        "strictInstalledDeclarations": true
+      }
+    },
+    "bundle": {
+      "consumer": {
+        "bytes": 28135,
+        "modules": [
+          "dist/cloud/index.js",
+          "dist/api/index.js",
+          "dist/cloud/airthings-consumer.js"
+        ]
+      },
+      "business": {
+        "bytes": 55063,
+        "modules": [
+          "dist/cloud/index.js",
+          "dist/api/index.js",
+          "dist/cloud/airthings-business.js"
+        ]
+      },
+      "cloudEntriesSeparate": true,
+      "bleOrAtom": false,
+      "nativeBackends": false,
+      "thirdPartyRuntime": false
+    },
+    "liveAccount": false,
+    "physicalAirthings": false,
+    "nativeBackendInstalled": false
+  },
+  "runtimeContractHashes": {
+    "packages/health-codec/src/integrations/airthings/types.ts": "6eab814f3a105aa034ccd8d3e9ba550cffdd09978cf4a822ad98f934a2015de3",
+    "packages/health-codec/src/integrations/airthings/codec.ts": "9a3519b812399032159744c70dac7adcf6316c05d3f0d295359980a005d69599",
+    "packages/health-codec/src/integrations/airthings/client.ts": "764a6d4699c871effc1566b3f6ba7da53017e4f7286b61a9cc473c265e9d4af5",
+    "packages/health-codec/src/integrations/airthings/device.ts": "25f4631e2ad4e29b125181553e638ad20a8d9b290c778337d93117af6b3895f0",
+    "packages/health-codec/src/local/airthings.ts": "938d084402e652f5addb1083a5068c2033415b8f70989c8d4cec970732479004",
+    "packages/health-codec/src/integrations/airthings/error.ts": "464a2354c46b15605b51c8d065cf49821909cf5dca302dfe5a3f35f955c20fd5",
+    "packages/health-codec/src/integrations/airthings/session.ts": "34629e4aadd0a4368ff214d16e7b824389978b975af4775c0a71e056c3a8682d",
+    "packages/health-codec/src/integrations/airthings/diagnostics.ts": "dac071511920ae4513e4611c9f93664a479397e84223941ea08a235588936165",
+    "packages/health-codec/src/integrations/airthings/advertisement.ts": "0f99bf109f3488bc046c37ae78cfd994c4bbc25be89bd9c5100a2cf691c06418",
+    "packages/health-codec/src/integrations/airthings/atom-types.ts": "05b26273963126a1ea0f0716f8d7e089ddfc7c7bc25b7afc8db5e0b77a410d0c",
+    "packages/health-codec/src/integrations/airthings/atom-cbor.ts": "d67c8f086a6241082a5d0b2dd13d9a05e0148e14ae4946d54befcb30b1c48b80",
+    "packages/health-codec/src/integrations/airthings/atom-codec.ts": "33ecd118eb8529559ed6b5646172cf3aa2803f1086574ab3dd81d295d7d99526",
+    "packages/health-codec/src/integrations/airthings/atom-client.ts": "4a6f6750a40bb8fe7e5844fd0946136831bf39b9b58389b7ace84f6f31023204",
+    "packages/health-codec/src/integrations/airthings/atom-device.ts": "0da0ed03ebe180601cd143b88360a7437c827e4ca46fd8b55dcd47701deeeeed",
+    "packages/health-codec/src/local/airthings/atom.ts": "4d1f37d4cb54ab74fa0c0332d7ad08bd7cbbd6b81243d793a7b4580f2ab5f1b8",
+    "packages/health-codec/src/integrations/airthings/cloud/common.ts": "ee544d0007ad45c697964ce34ada7f3fb1a1bb09a470cd3d65b49e9162779376",
+    "packages/health-codec/src/integrations/airthings/cloud/validation.ts": "be6d55ee1ee8e495f4aad4266f152f234fd187c34e19b54ab848b90e3c19bf4a",
+    "packages/health-codec/src/integrations/airthings/cloud/consumer.ts": "3f98e24438173ded3ef9265f3663db03376e295e572acc73f37b1337a8f249d3",
+    "packages/health-codec/src/integrations/airthings/cloud/business.ts": "9dcb128d706073f65e414fdea117bc3c714e71a18af2914bc5ab14d95114658a",
+    "packages/health-codec/src/integrations/airthings/cloud/business-types.ts": "005742c87fc661214018e241d1d556e1679b4e9325902b219d3e31f8de33b6fb",
+    "packages/health-codec/src/integrations/airthings/cloud/business-routes.ts": "c6b7c2590c6d3b9cc5f86afa2670492a39b9d350681c08f55f065f611690498a",
+    "packages/health-codec/src/integrations/airthings/cloud/auth.ts": "eedb1abd7f7535fe4d556487f85beb8cd27cb7bff0d22f57e76ed553f60e40df",
+    "packages/health-codec/src/integrations/airthings/cloud/bootstrap.ts": "7869a285c3e6a8de7889d001b90b6a33e5e8cb442bb9e603b273ef1568066d9b",
+    "packages/health-codec/src/integrations/airthings/cloud/provider.ts": "2b30ee27431654a9eb873e71aa3e45018376241142744609ae9dee50ad1186f5",
+    "packages/health-codec/src/integrations/airthings/cloud/devices.ts": "16f427ffd4ffc92550dec1a16b4eee302ff43bf8c8c7fda8bcafce2c4b3fac0a",
+    "packages/health-codec/src/integrations/airthings/cloud/archive-types.ts": "41b6bbdcae389fc75aef7f565ee1d1b2cb2425e6399fc444be1c4fe9bda89536",
+    "packages/health-codec/src/cloud/airthings-consumer.ts": "61ba56e36f26c925d4ea0a3e3df7021cad96f79699324207874462657d6b9b96",
+    "packages/health-codec/src/cloud/airthings-business.ts": "cc816686727dbfae4c3419d0cb41f5c21d0cf44b155549bb51610cbc97979286",
+    "packages/health-codec/src/cloud/engine.ts": "400caf87e5a4fec83acec06dde6fba08635ae353fe1e9aae62ed816f87a72cad",
+    "packages/health-codec/src/cloud/types.ts": "07a76fa306d08b16f2873853e25212ccd0cf1c0d311134ad0dba984e7e73be8c"
+  },
+  "reusedRuntimeHashes": {
+    "packages/health-codec/src/transports/bluetooth/command-gatt.ts": "f1f2a991568ec16915ff6bcf58df58c1263b635ba2b3fcc0c886cfd106b85ba1",
+    "packages/health-codec/src/api/pull.ts": "9c779731daf108e797785a8cac7e6779f8918b88d9af417359c14d17eb7a29b7",
+    "packages/health-codec/src/transports/bluetooth/capacitor.ts": "ac85dd09a585f0afed550da0e4c8c8906e5c6afa522b1dd7bc34855c8d10978f"
+  },
+  "sourceManifestHashes": {
+    "packages/health-codec/src/integrations/airthings/source.json": "c72718df7c99d2262da6788a16f81a91007afd3d64d87da1c074bb88a1ed91d2",
+    "packages/health-codec/src/integrations/airthings/integration.json": "dcaff0d2bfff79e25f7688b8daa58c76ef70f1c3a22a184afbbe5937f85cf2d3",
+    "packages/health-codec/src/integrations/airthings/NOTICE": "cbc352dac8c83a9303a6365e14e88f948c43862b9e0f060fade5d5c1b1b39b7c",
+    "packages/health-codec/src/integrations/airthings/cloud/source.json": "19d6bc4986d6ae4ffbb89a7c43987b3493bc333dcbc15e1a468e88bea53615f5",
+    "packages/health-codec/src/integrations/airthings/cloud/business-contract.json": "17f8a6fa85a28787b17f8d707c9ed689ff6e9ef57b0666763be719134ef7431c"
+  },
+  "implementationRefs": [
+    "packages/health-codec/src/integrations/airthings/types.ts",
+    "packages/health-codec/src/integrations/airthings/codec.ts",
+    "packages/health-codec/src/integrations/airthings/client.ts",
+    "packages/health-codec/src/integrations/airthings/device.ts",
+    "packages/health-codec/src/integrations/airthings/integration.json",
+    "packages/health-codec/src/integrations/airthings/README.md",
+    "packages/health-codec/src/integrations/airthings/source.json",
+    "packages/health-codec/src/integrations/airthings/NOTICE",
+    "packages/health-codec/src/local/airthings.ts",
+    "packages/health-codec/AIRTHINGS.md",
+    "packages/health-codec/airthings-audit.json",
+    "packages/health-codec/tests/airthings.test.mjs",
+    "packages/health-codec/tests/airthings-fixture.mjs",
+    "packages/health-codec/tests/consumer-airthings.ts",
+    "packages/health-codec/tests/airthings-proof.mjs",
+    "packages/health-codec/tests/airthings-installed.mjs",
+    "packages/health-codec/scripts/check-airthings.mjs",
+    "packages/health-codec/scripts/check-airthings-browser.mjs",
+    "packages/health-codec/scripts/check-airthings-http.mjs",
+    "packages/health-codec/scripts/check-airthings-installed.mjs",
+    "packages/health-codec/scripts/check-airthings-bundle.mjs",
+    "packages/health-codec-node/tests/airthings-server-fixture.mjs",
+    "packages/health-codec/src/integrations/airthings/error.ts",
+    "packages/health-codec/src/integrations/airthings/session.ts",
+    "packages/health-codec/src/integrations/airthings/diagnostics.ts",
+    "packages/health-codec/src/integrations/airthings/advertisement.ts",
+    "packages/health-codec/src/integrations/airthings/atom-types.ts",
+    "packages/health-codec/src/integrations/airthings/atom-cbor.ts",
+    "packages/health-codec/src/integrations/airthings/atom-codec.ts",
+    "packages/health-codec/src/integrations/airthings/atom-client.ts",
+    "packages/health-codec/src/integrations/airthings/atom-device.ts",
+    "packages/health-codec/src/local/airthings/atom.ts",
+    "packages/health-codec/airthings-wave-audit.json",
+    "packages/health-codec/tests/airthings-local.test.mjs",
+    "packages/health-codec/tests/airthings-local-fixture.mjs",
+    "packages/health-codec/tests/airthings-local-proof.mjs",
+    "packages/health-codec/tests/airthings-local-installed.mjs",
+    "packages/health-codec/tests/consumer-airthings-atom.ts",
+    "packages/health-codec/scripts/check-airthings-local-browser.mjs",
+    "packages/health-codec/scripts/check-airthings-local-http.mjs",
+    "packages/health-codec/scripts/check-airthings-local-installed.mjs",
+    "packages/health-codec/scripts/check-airthings-local-bundle.mjs",
+    "packages/health-codec-node/tests/airthings-local-server-fixture.mjs",
+    "packages/health-codec/src/integrations/airthings/cloud/common.ts",
+    "packages/health-codec/src/integrations/airthings/cloud/validation.ts",
+    "packages/health-codec/src/integrations/airthings/cloud/consumer.ts",
+    "packages/health-codec/src/integrations/airthings/cloud/business.ts",
+    "packages/health-codec/src/integrations/airthings/cloud/business-types.ts",
+    "packages/health-codec/src/integrations/airthings/cloud/business-routes.ts",
+    "packages/health-codec/src/integrations/airthings/cloud/auth.ts",
+    "packages/health-codec/src/integrations/airthings/cloud/bootstrap.ts",
+    "packages/health-codec/src/integrations/airthings/cloud/provider.ts",
+    "packages/health-codec/src/integrations/airthings/cloud/devices.ts",
+    "packages/health-codec/src/integrations/airthings/cloud/archive-types.ts",
+    "packages/health-codec/src/cloud/airthings-consumer.ts",
+    "packages/health-codec/src/cloud/airthings-business.ts",
+    "packages/health-codec/src/cloud/engine.ts",
+    "packages/health-codec/src/cloud/types.ts",
+    "packages/health-codec/src/integrations/airthings/cloud/source.json",
+    "packages/health-codec/src/integrations/airthings/cloud/business-contract.json",
+    "packages/health-codec/AIRTHINGS-CLOUD.md",
+    "packages/health-codec/airthings-local-audit.json",
+    "packages/health-codec/cloud-renewal-audit.json",
+    "packages/health-codec/tests/airthings-cloud.test.mjs",
+    "packages/health-codec/tests/airthings-cloud-engine.test.mjs",
+    "packages/health-codec/tests/airthings-cloud-fixture.mjs",
+    "packages/health-codec/tests/airthings-cloud-proof.mjs",
+    "packages/health-codec/tests/airthings-cloud-installed.mjs",
+    "packages/health-codec/tests/consumer-airthings-cloud.ts",
+    "packages/health-codec/scripts/check-airthings-cloud-browser.mjs",
+    "packages/health-codec/scripts/check-airthings-cloud-http.mjs",
+    "packages/health-codec/scripts/check-airthings-cloud-installed.mjs",
+    "packages/health-codec/scripts/check-airthings-cloud-bundle.mjs",
+    "packages/health-codec/scripts/generate-airthings-business.mjs",
+    "packages/health-codec-node/tests/airthings-cloud-server-fixture.mjs"
+  ],
+  "remaining": [
+    "Step3b:implement documented Business MQTT Publisher/broker and webhook host-source/payload/authentication/reconciliation boundaries,without forcing an MQTT backend.",
+    "Step3c:final model/source/route/ownership review;Consumer history is not published,Renew write scope and malformed threshold URL require clarification.",
+    "Actual accounts/models/firmware/MTU/radio/platform acceptance remains priority1,last."
+  ],
+  "next": "Priority10 / Airthings step3b:Business MQTT Publisher/broker and webhook feeds.",
+  "previousIncrement": {
+    "file": "packages/health-codec/airthings-local-audit.json",
+    "sha256": "b2b8f07ffc529a6dce00dea62ddaf03133d3690efa53182e9f0a8c47ae16d486",
+    "mirrorKey": "airthings_local_work",
+    "supersededFiles": [
+      "packages/health-codec/src/integrations/airthings/source.json",
+      "packages/health-codec/src/integrations/airthings/integration.json"
+    ]
+  },
+  "activeSubstep": "airthings-business-push",
+  "cloudSource": {
+    "schemaVersion": 1,
+    "reviewedAt": "2026-11-02",
+    "scope": "Step3a:current Consumer read-only account/device/latest sensor and Renew-state reads;26 Business GET routes,typed native responses,confidential grants and selected automatic latest/history polling. Step3b Business push feeds and3c final model/source closeout remain.",
+    "sources": [
+      {
+        "role": "Current Consumer OpenAPI1.0.0,latest account-scoped REST contract",
+        "url": "https://consumer-api.airthings.com/openapi.yaml",
+        "sha256": "192f6a0259088fec3a6436a10521a6162d24a6837ade764ebb04a760755e0589"
+      },
+      {
+        "role": "Current Business OpenAPI3.1.0,26 selected GET routes/51 reachable schemas",
+        "url": "https://ext-api.airthings.com/v1/api-docs/business",
+        "sha256": "97a1fe8f24f7cf6c5c760f30bbd1aa43607ca8bf40f4998270a677a90813757e"
+      },
+      {
+        "role": "Manufacturer primary reference",
+        "url": "https://consumer-api-doc.airthings.com/docs/api/authorization"
+      },
+      {
+        "role": "Manufacturer primary reference",
+        "url": "https://consumer-api-doc.airthings.com/docs/api/rate-limit"
+      },
+      {
+        "role": "Manufacturer primary reference",
+        "url": "https://consumer-api-doc.airthings.com/docs/api/getting-started"
+      },
+      {
+        "role": "Manufacturer primary reference",
+        "url": "https://developer-business.airthings.com/docs/api-authorization"
+      },
+      {
+        "role": "Manufacturer primary reference",
+        "url": "https://developer-business.airthings.com/page/terms-and-conditions"
+      },
+      {
+        "role": "Manufacturer primary reference",
+        "url": "https://developer-business.airthings.com/docs/mqtt-publisher-introduction"
+      },
+      {
+        "role": "Manufacturer primary reference",
+        "url": "https://developer-business.airthings.com/docs/mqtt-publisher-topics"
+      },
+      {
+        "role": "Manufacturer primary reference",
+        "url": "https://developer-business.airthings.com/docs/mqtt-getting-started"
+      },
+      {
+        "role": "Manufacturer primary reference",
+        "url": "https://developer-business.airthings.com/docs/mqtt-topics"
+      },
+      {
+        "role": "Manufacturer primary reference",
+        "url": "https://developer-business.airthings.com/docs/webhooks-faq"
+      }
+    ],
+    "consumer": {
+      "origin": "https://consumer-api.airthings.com",
+      "scope": "read:device:current_values",
+      "grant": "client_credentials",
+      "quotaPerHour": 120,
+      "nativeMethods": [
+        "accounts",
+        "devices",
+        "sensors",
+        "remoteControlState"
+      ],
+      "pageRecords": 50,
+      "history": false,
+      "readOnly": true,
+      "issues": [
+        {
+          "route": "PUT Renew remote-control",
+          "reason": "OpenAPI documents a control write but current authorization page states read-only/no writing;not exposed pending scope/permission clarification."
+        },
+        {
+          "route": "GET Renew remote-control schema",
+          "reason": "Unresolved RemoteControlResponse reference;typed union derives from the five explicitly listed response variants."
+        }
+      ]
+    },
+    "business": {
+      "origin": "https://ext-api.airthings.com",
+      "scope": "read:device",
+      "nativeGetRoutes": 26,
+      "expectedSchemas": 51,
+      "historyCollections": [
+        "samples",
+        "hourlyRadon",
+        "mold",
+        "virusRisk",
+        "occupancy",
+        "ventilation",
+        "battery"
+      ],
+      "grant": "client_credentials;documented business refresh-token rotation also supported for host-managed code flow",
+      "issues": [
+        {
+          "route": "//v1/thresholds",
+          "reason": "Malformed double-slash path in current schema is not silently rewritten."
+        },
+        {
+          "route": "Authorization-code callback",
+          "reason": "Host owns approved authorization/state/callback flow;no undocumented PKCE downgrade or invented public redirect adapter."
+        }
+      ]
+    },
+    "polling": {
+      "engine": "canonical CloudEngine",
+      "quotaStore": "canonical host-selected encrypted CloudStore",
+      "clientCredentialRegrantOptIn": true,
+      "onePagePerDemand": true,
+      "defaultSyncIntervalMs": 900000,
+      "maxPagesPerCycle": 100,
+      "maxConfiguredPages": 1000,
+      "consumerSerialLimit": 50,
+      "checkpointBoundTo": [
+        "configuration",
+        "account",
+        "owner",
+        "target user",
+        "upstream subject",
+        "metric",
+        "fixed history anchor"
+      ],
+      "nativeResponseRetained": true,
+      "hostTimeNotDeviceTime": true
+    },
+    "remaining": [
+      {
+        "id": "business-push",
+        "status": "queued",
+        "scope": "MQTT Publisher and broker-hosted feeds;webhook static-header verification/reconciliation,owned callback/source contracts and full payload types. No MQTT SDK is forced."
+      },
+      {
+        "id": "final-closeout",
+        "status": "queued",
+        "scope": "Final model/route/source/ownership/optional backend review,with source-specific gaps and priority1 physical/account acceptance."
+      }
+    ],
+    "claims": {
+      "cloudRestImplemented": true,
+      "automaticPollingImplemented": true,
+      "clientCredentialRegrantImplemented": true,
+      "consumerHistoryImplemented": false,
+      "businessPushImplemented": false,
+      "remoteActuationImplemented": false,
+      "liveAccount": false,
+      "physicalAirthings": false,
+      "nativeBackendInstalled": false
+    }
+  },
+  "sharedRuntimeChange": {
+    "file": "packages/health-codec/cloud-renewal-audit.json",
+    "sha256": "a3147caecc5f0c985a6283ecfc9e8a5c5de52c40a8c16ea4f8a8b9ca27f58a7c",
+    "beforeSha256": "09712d05030c498cb3b6746a6fcee45e0750f9af2669c1cb6760420a823e860c",
+    "afterSha256": "400caf87e5a4fec83acec06dde6fba08635ae353fe1e9aae62ed816f87a72cad"
+  }
+}

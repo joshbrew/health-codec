@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "id": "aranet",
+  "name": "Aranet environmental sensors",
+  "kind": "integration",
+  "guide": "../../../ARANET.md",
+  "routes": [
+    {
+      "kind": "bluetooth",
+      "status": "Selected public software/source review3/3,overall partial/gated:five current/passive layouts,v2 with explicit per-demand cursor reset,opt-in bounded Aranet4/2 v1 notifications and reviewed setting/readback tools. Existing browser/Capacitor/server ownership reused;physical/subzero/wider-v1/cloud/base/export remain.",
+      "sources": [
+        "types.ts",
+        "codec.ts",
+        "client.ts",
+        "device.ts",
+        "source.json",
+        "NOTICE",
+        "quantity.ts",
+        "history-types.ts",
+        "history.ts",
+        "advertisement.ts",
+        "notification-history.ts",
+        "settings.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/aranet"
+      ]
+    }
+  ],
+  "shared": [
+    {
+      "path": "../../transports/bluetooth/command-gatt.ts",
+      "description": "Canonical device lease,native IO fencing and close receipt;no copied BLE backend."
+    },
+    {
+      "path": "../../api/pull.ts",
+      "description": "Canonical common getters,stream demand,awaited callback and native API lifecycle."
+    }
+  ],
+  "commonHandles": [
+    {
+      "name": "aranetDevice",
+      "source": "device.ts",
+      "import": "health-codec/local/aranet"
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-10-27",
+  "integration": "sensel",
+  "publicImports": [
+    "health-codec/local/sensel"
+  ],
+  "profile": "morph-cdc-v1",
+  "documentation": [
+    "https://github.com/sensel/sensel-api/tree/ad66eab0abff1e64cf334f4bf62b87750edf0dd8",
+    "https://github.com/sensel/sensel-api/blob/ad66eab0abff1e64cf334f4bf62b87750edf0dd8/sensel-lib/src/sensel_protocol.h",
+    "https://guide.sensel.com/api/",
+    "https://github.com/CreativeInquiry/Sensel-Morph-Liberation/tree/486b2804ec51c7cab3da2f648e4f40588ac5f1e3",
+    "https://github.com/CreativeInquiry/Sensel-Morph-Liberation/blob/486b2804ec51c7cab3da2f648e4f40588ac5f1e3/docs/communications_protocol.md"
+  ],
+  "sourcePins": {
+    "sdkCommit": "ad66eab0abff1e64cf334f4bf62b87750edf0dd8",
+    "independentDecoderCommit": "486b2804ec51c7cab3da2f648e4f40588ac5f1e3",
+    "referenceDecoderSha256": "e0fb00a41703457c92090872649c8116e8cadfe435e64000c43d74efab17fca3",
+    "referenceCaptureSha256": "7bbe21e8feea88738eb4d481b018e453dc8277e5f354438ff015e4c80d7f9159"
+  },
+  "implemented": [
+    "Independent bounded fixed/variable USB CDC register framing,checksums and original native read/write command builders",
+    "All16 frame masks and16 optional contact layouts,low-grid force RLE/labels,int16 acceleration,raw fixed-point fields and SDK-scaled projections",
+    "Explicit selected serial port,optional native serial pin,model/capability/configuration readback,owned synchronous demand acquisition,stop/settings restoration receipts",
+    "Native clock/counter ambiguity,typed common force/acceleration/activity/events/profile getters and complete host-side .api",
+    "Browser module-worker Web Serial/host serial provider and existing authenticated acquisition-worker HTTP;no SDK/backend downloaded"
+  ],
+  "contractDecisions": [
+    "Force image remains native47x27/93x53 source grid,SDK grams and raw counts;not calibrated pressure,not interpolated185x105",
+    "Compression metadata strict per selected detail;no heuristic fallback when grids/transitions disagree",
+    "SDK contact area and empirical peak coordinates conflict with other docs;raw values and explicitly unspecified SDK views retained without geometry correction",
+    "Acceleration remains signed native counts,no empirical counts/g conversion;timestamps exactu32 native ticks,no UTC/time/rate inference",
+    "Counter modulo256 delta/lower-bound retain ambiguity;no first-frame loss inference or continuity claim",
+    "Setup refuses an already-scanning source before writes;normal close verifies stop/restore while faults/timeouts report uncertainty",
+    "No vendor SDK/source/recording or independent Python/Processing source is bundled;original JS implementation"
+  ],
+  "validation": {
+    "coreTests": 31,
+    "nodeWorkerHttpTests": 1,
+    "focusedTests": 32,
+    "sharedApiRegressions": 45,
+    "totalFocusedTests": 77,
+    "frameMaskCases": 16,
+    "contactMaskCases": 16,
+    "strictCorePublicTypes": true,
+    "strictNodePublicTypes": true,
+    "browserProof": {
+      "actualModuleWorker": true,
+      "webSerialStreams": true,
+      "rawForceAndLabels": true,
+      "rawAcceleration": true,
+      "settingsRestored": true,
+      "optionalBackends": 0,
+      "physicalHardware": false,
+      "browserVersion": "156.0.4314.42"
+    },
+    "referenceProof": {
+      "reference": "CreativeInquiry/Sensel-Morph-Liberation",
+      "commit": "486b2804ec51c7cab3da2f648e4f40588ac5f1e3",
+      "recording": "20260705_001743_full_all_toppings_0002.json",
+      "frames": 515,
+      "pressureCellsCompared": 2538435,
+      "labelCellsCompared": 2538435,
+      "contactsCompared": 937,
+      "allEqual": true,
+      "gridFallback": false,
+      "pressureInterpolation": false,
+      "peakComparison": "raw peak XY;SDK scaled view retained separately",
+      "referenceCodeShipped": false,
+      "recordingShipped": false,
+      "physicalHardware": false
+    },
+    "authenticatedAcquisitionWorkerHttp": true,
+    "physicalSerialDevice": false,
+    "physicalHardware": false,
+    "fullSuiteRerun": false,
+    "archiveBoundary": "packages/health-codec/package-boundary-evidence.json",
+    "isolatedImports": 186,
+    "selectedInstalledPackages": 3,
+    "httpHosts": 45,
+    "senselWorkerHttp": true,
+    "senselIndependentCodec": true,
+    "senselNativeTypedWire": true,
+    "optionalBackendsInstalledInConsumer": 0,
+    "explicitMissingBackendChecks": 17,
+    "implicitDownloads": 0,
+    "allSixArchivesClean": true,
+    "credentialScan": "passed",
+    "iconHashesChecked": 105
+  },
+  "runtimeDependencies": [],
+  "implicitDownloads": 0,
+  "sourceRedistribution": {
+    "originalImplementation": true,
+    "vendorSdk": false,
+    "vendorSource": false,
+    "referenceDecoder": false,
+    "referenceRecording": false
+  },
+  "notImplemented": [
+    "Physical/current device/firmware/USB/platform/driver and sustained-rate acceptance",
+    "Other compression grids/unknown firmware/stale-grid recovery,optional explicit full-sensor interpolation and physical acceleration/pressure calibration",
+    "LED/control/calibration/threshold/firmware writes,async/buffered acquisition,raw Bluetooth/HID",
+    "Optional Node USB serial backend;host must explicitly provide selected compatible transport",
+    "Other pressure-mat vendors and clinical interpretations"
+  ]
+}

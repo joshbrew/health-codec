@@ -1,0 +1,280 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-11-04",
+  "source": "source.json",
+  "profile": "ultraleap-haptics-4.1.1-windows-x64-hdk-rec192",
+  "platform": "Windows x64 little endian",
+  "loader": "ctypes.CDLL absolute trusted DLL,winmode0x1100",
+  "callingConvention": "cdecl",
+  "pointerBytes": 8,
+  "sizeTBytes": 8,
+  "statusBytes": 4,
+  "boolBytes": 1,
+  "versionInfoBytes": 56,
+  "functions": {
+    "ulh_get_version_info": {
+      "returns": "const ulh_version_info*",
+      "parameters": [],
+      "effect": "query"
+    },
+    "ulh_init": {
+      "returns": "ulh_status",
+      "parameters": [
+        "ulh_context** ctx"
+      ],
+      "effect": "lifecycle",
+      "outOrInOut": [
+        "ulh_context** ctx"
+      ]
+    },
+    "ulh_exit": {
+      "returns": "ulh_status",
+      "parameters": [
+        "ulh_context* ctx"
+      ],
+      "effect": "lifecycle"
+    },
+    "ulh_device_info_make_list": {
+      "returns": "ulh_status",
+      "parameters": [
+        "ulh_context* ctx",
+        "ulh_device_info*** device_info_list",
+        "size_t* device_count"
+      ],
+      "effect": "lifecycle",
+      "outOrInOut": [
+        "ulh_device_info*** device_info_list",
+        "size_t* device_count"
+      ]
+    },
+    "ulh_device_info_free_list": {
+      "returns": "ulh_status",
+      "parameters": [
+        "ulh_device_info** device_info_list",
+        "size_t device_count",
+        "bool unref_devices"
+      ],
+      "effect": "lifecycle",
+      "outOrInOut": [
+        "ulh_device_info** device_info_list"
+      ]
+    },
+    "ulh_device_open": {
+      "returns": "ulh_status",
+      "parameters": [
+        "ulh_device_info* device_info",
+        "ulh_device** device"
+      ],
+      "effect": "lifecycle",
+      "outOrInOut": [
+        "ulh_device** device"
+      ]
+    },
+    "ulh_device_get_info": {
+      "returns": "ulh_device_info*",
+      "parameters": [
+        "ulh_device* device"
+      ],
+      "effect": "query"
+    },
+    "ulh_device_close": {
+      "returns": "ulh_status",
+      "parameters": [
+        "ulh_device* device"
+      ],
+      "effect": "lifecycle"
+    },
+    "ulh_device_mock_create": {
+      "returns": "ulh_status",
+      "parameters": [
+        "ulh_context* ctx",
+        "const char* model",
+        "const char* serial",
+        "ulh_device** device"
+      ],
+      "effect": "mock-only",
+      "outOrInOut": [
+        "ulh_device** device"
+      ]
+    },
+    "ulh_device_info_is_mock": {
+      "returns": "ulh_status",
+      "parameters": [
+        "const ulh_device_info* device_info",
+        "bool* is_mock"
+      ],
+      "effect": "query",
+      "outOrInOut": [
+        "bool* is_mock"
+      ]
+    },
+    "ulh_device_is_mock": {
+      "returns": "ulh_status",
+      "parameters": [
+        "const ulh_device* device",
+        "bool* is_mock"
+      ],
+      "effect": "query",
+      "outOrInOut": [
+        "bool* is_mock"
+      ]
+    },
+    "ulh_device_info_get_connection_type": {
+      "returns": "ulh_connection_type",
+      "parameters": [
+        "const ulh_device_info* device_info"
+      ],
+      "effect": "query"
+    },
+    "ulh_device_is_connected": {
+      "returns": "bool",
+      "parameters": [
+        "const ulh_device* device"
+      ],
+      "effect": "query"
+    },
+    "ulh_device_get_identifier": {
+      "returns": "const char*",
+      "parameters": [
+        "const ulh_device* device"
+      ],
+      "effect": "query"
+    },
+    "ulh_device_get_model_name": {
+      "returns": "const char*",
+      "parameters": [
+        "const ulh_device* device"
+      ],
+      "effect": "query"
+    },
+    "ulh_device_get_serial_number": {
+      "returns": "const char*",
+      "parameters": [
+        "const ulh_device* device"
+      ],
+      "effect": "query"
+    },
+    "ulh_device_get_firmware_versions": {
+      "returns": "ulh_status",
+      "parameters": [
+        "const ulh_device* device",
+        "ulh_firmware_versions* versions"
+      ],
+      "effect": "query",
+      "outOrInOut": [
+        "ulh_firmware_versions* versions"
+      ]
+    },
+    "ulh_device_get_control_point_update_frequency": {
+      "returns": "ulh_status",
+      "parameters": [
+        "const ulh_device* device",
+        "uint32_t* frequency"
+      ],
+      "effect": "query",
+      "outOrInOut": [
+        "uint32_t* frequency"
+      ]
+    },
+    "ulh_device_get_recent_control_point": {
+      "returns": "ulh_status",
+      "parameters": [
+        "const ulh_device* device",
+        "ulh_control_point_at_time* cp"
+      ],
+      "effect": "query",
+      "outOrInOut": [
+        "ulh_control_point_at_time* cp"
+      ]
+    },
+    "ulh_device_get_control_point_history": {
+      "returns": "ulh_status",
+      "parameters": [
+        "const ulh_device* device",
+        "ulh_control_point_at_time* buffer",
+        "size_t* size"
+      ],
+      "effect": "query",
+      "outOrInOut": [
+        "ulh_control_point_at_time* buffer",
+        "size_t* size"
+      ],
+      "note": "Oldest-first non-consuming view;count is in/out capacity then written count."
+    },
+    "ulh_device_consume_control_point_history": {
+      "returns": "ulh_status",
+      "parameters": [
+        "const ulh_device* device",
+        "ulh_control_point_at_time* buffer",
+        "size_t* size"
+      ],
+      "effect": "history-mutation",
+      "outOrInOut": [
+        "ulh_control_point_at_time* buffer",
+        "size_t* size"
+      ],
+      "note": "Oldest-first destructive consumption;must have a single coordinated reader."
+    },
+    "ulh_device_clear_control_point_history": {
+      "returns": "ulh_status",
+      "parameters": [
+        "const ulh_device* device"
+      ],
+      "effect": "history-mutation"
+    },
+    "ulh_device_get_control_point_history_max_size": {
+      "returns": "ulh_status",
+      "parameters": [
+        "const ulh_device* device",
+        "size_t* max_size"
+      ],
+      "effect": "query",
+      "outOrInOut": [
+        "size_t* max_size"
+      ]
+    },
+    "ulh_device_set_control_point_history_max_size": {
+      "returns": "ulh_status",
+      "parameters": [
+        "ulh_device* device",
+        "size_t max_size"
+      ],
+      "effect": "history-mutation",
+      "note": "Header says shrinking loses newest points;do not assume conventional oldest-drop behavior."
+    },
+    "ulh_device_hape_get_version": {
+      "returns": "ulh_status",
+      "parameters": [
+        "const ulh_device* device",
+        "ulh_hape_version* version"
+      ],
+      "effect": "query",
+      "outOrInOut": [
+        "ulh_hape_version* version"
+      ]
+    },
+    "ulh_device_hape_is_supported": {
+      "returns": "ulh_status",
+      "parameters": [
+        "const ulh_device* device",
+        "bool* value"
+      ],
+      "effect": "query",
+      "outOrInOut": [
+        "bool* value"
+      ]
+    },
+    "ulh_device_hape_is_emitting": {
+      "returns": "ulh_status",
+      "parameters": [
+        "const ulh_device* device",
+        "bool* value"
+      ],
+      "effect": "query",
+      "outOrInOut": [
+        "bool* value"
+      ]
+    }
+  },
+  "scope": "Independent selected monitoring owner;borrowed strings copied,history buffers bounded. No vendor implementation/header/library shipped or executed. No emission symbol bound. SDK2 separate access gate."
+}

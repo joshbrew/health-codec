@@ -1,0 +1,166 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-10-27",
+  "integration": "xsens",
+  "publicImports": [
+    "health-codec/local/xsens",
+    "health-codec-node/xsens"
+  ],
+  "profile": "mvn2019-cpp68",
+  "sources": [
+    {
+      "repo": "xsens/xsens_mvn_ros2",
+      "commit": "eaddae59d4a37a9e6a4dc4788bfd9336af2637b4",
+      "path": "src/deps/xsens_mvn_sdk/src/datagram.cpp",
+      "sha": "db4e91477564f1a3c402a605b6a042fbbf2a4018"
+    },
+    {
+      "repo": "xsens/xsens_mvn_ros2",
+      "commit": "eaddae59d4a37a9e6a4dc4788bfd9336af2637b4",
+      "path": "src/deps/xsens_mvn_sdk/src/trackerkinematicsdatagram.cpp",
+      "sha": "bbabbed4f4b3c370d6688353dafb6a5a0ba8c984"
+    },
+    {
+      "repo": "xsens/xsens_mvn_ros2",
+      "commit": "eaddae59d4a37a9e6a4dc4788bfd9336af2637b4",
+      "path": "src/deps/xsens_mvn_sdk/src/centerofmassdatagram.cpp",
+      "sha": "cf9e1cc49c6e20fbe00a37ea38303a3c8be94117"
+    },
+    {
+      "repo": "xsens/xsens_mvn_ros2",
+      "commit": "eaddae59d4a37a9e6a4dc4788bfd9336af2637b4",
+      "path": "src/deps/xsens_mvn_sdk/src/metadatagram.cpp",
+      "sha": "18fafd03b7f1f836500d2abdd7251d6a2e0b645a"
+    },
+    {
+      "repo": "xsens/xsens_mvn_ros2",
+      "commit": "eaddae59d4a37a9e6a4dc4788bfd9336af2637b4",
+      "path": "src/deps/xsens_mvn_sdk/src/scaledatagram.cpp",
+      "sha": "6bd7438585d9ccb78c7b179769db447c1aecbfaa"
+    },
+    {
+      "repo": "xsens/xsens_mvn_ros2",
+      "commit": "eaddae59d4a37a9e6a4dc4788bfd9336af2637b4",
+      "path": "src/deps/xsens_mvn_sdk/src/timecodedatagram.cpp",
+      "sha": "926aa35ee087d2302c047f048039641316889523"
+    },
+    {
+      "repo": "xsens/xsens_mvn_ros2",
+      "commit": "eaddae59d4a37a9e6a4dc4788bfd9336af2637b4",
+      "path": "src/deps/xsens_mvn_sdk/src/quaterniondatagram.cpp",
+      "sha": "8b4fcb92feb319e59cc1bcee2afb0ba158652060"
+    },
+    {
+      "repo": "xsens/xsens_mvn_ros2",
+      "commit": "eaddae59d4a37a9e6a4dc4788bfd9336af2637b4",
+      "path": "src/deps/xsens_mvn_sdk/src/angularsegmentkinematicsdatagram.cpp",
+      "sha": "d63fc14aa715acdee52b93bd664eac690361b8bb"
+    },
+    {
+      "repo": "xsens/xsens_mvn_ros2",
+      "commit": "eaddae59d4a37a9e6a4dc4788bfd9336af2637b4",
+      "path": "src/deps/xsens_mvn_sdk/src/linearsegmentkinematicsdatagram.cpp",
+      "sha": "d4c9478e3c8e8a77a2bd6b72def63f83b8f7fb8f"
+    },
+    {
+      "repo": "xsens/xsens_mvn_ros2",
+      "commit": "eaddae59d4a37a9e6a4dc4788bfd9336af2637b4",
+      "path": "src/deps/xsens_mvn_sdk/src/jointanglesdatagram.cpp",
+      "sha": "43c66625e14fa42b6446fb1e1e4b95f2442cc906"
+    }
+  ],
+  "manuals": [
+    {
+      "document": "MV0305P Revision N,September2018",
+      "url": "https://www.xsens.com/hubfs/Downloads/Manuals/MVN_real-time_network_streaming_protocol_specification.pdf"
+    },
+    {
+      "document": "2025 vendor user manual",
+      "url": "https://www.movella.com/hubfs/User_Manual_Xsens%202025.pdf"
+    }
+  ],
+  "nativeTypes": [
+    "01",
+    "02",
+    "03",
+    "05",
+    "12",
+    "13",
+    "20",
+    "21",
+    "22",
+    "23",
+    "24",
+    "25"
+  ],
+  "implemented": [
+    "Independent typed12-layout modern MXTP codec and unknown raw datagrams,original source clocks/fragments/IEEE32 bytes",
+    "Minimal selected common pose/activity,motion,metadata/scaling and canonical event handles;native tools only on .api",
+    "One extracted canonical datagram feed/cross-source lease and built-in selected UDP receiver shared with EmotiBit;fixed-capacity constant-time ring",
+    "Existing acquisition worker/authenticated HTTP reuse;browser worker parses host-selected feeds without a native UDP claim"
+  ],
+  "contractDecisions": [
+    "Modern exact24-byte header/payload length;no pre-2019 autodetection",
+    "Explicit vendor C++68-byte tracker23;older44-byte form rejected",
+    "Native float/quaternion values retained;reference degree-conversion step not copied",
+    "Unknown native units and unmodified frames because source publications disagree",
+    "Type13 full documented count structure;undocumented sentinel/omitted-count forms reject",
+    "No implicit fragment assembly,skeleton labels,loss/UTC/live-versus-playback inference"
+  ],
+  "validation": {
+    "coreTests": 21,
+    "nodeUdpWorkerHttpTests": 7,
+    "focusedTests": 28,
+    "sharedCoreEmotiBitRegressions": 41,
+    "sharedNodeUdpRegressions": 7,
+    "independentPythonVectors": 38,
+    "strictCorePublicTypes": true,
+    "strictNodePublicTypes": true,
+    "browserProof": {
+      "actualModuleWorker": true,
+      "independentVectors": 38,
+      "commonTypedGetters": true,
+      "canonicalEvents": true,
+      "sourceClocks": true,
+      "optionalBackends": 0,
+      "physicalHardware": false,
+      "browserVersion": "156.0.4314.42"
+    },
+    "physicalHardware": false,
+    "fullSuiteRerun": false,
+    "sharedNodeEmotiBitRegressions": 38,
+    "additionalNodeServerWifiRegressions": 31,
+    "totalSharedRegressions": 79,
+    "totalFocusedTests": 107,
+    "archiveBoundary": "packages/health-codec/package-boundary-evidence.json",
+    "isolatedImports": 172,
+    "selectedInstalledPackages": 3,
+    "httpHosts": 37,
+    "xsensMvnWorkerHttp": true,
+    "xsensMvnActualUdp": true,
+    "xsensMvnNoBackend": true,
+    "installedCrossSourceFeedLease": true,
+    "installedNonfiniteWireValues": true,
+    "optionalBackendsInstalledInConsumer": 0,
+    "explicitMissingBackendChecks": 15,
+    "implicitDownloads": 0,
+    "allSixArchivesClean": true,
+    "credentialScan": "passed",
+    "iconHashesChecked": 97
+  },
+  "runtimeDependencies": [],
+  "implicitDownloads": 0,
+  "sourceRedistribution": {
+    "originalImplementation": true,
+    "vendorSdkCode": false,
+    "vendorBinaries": false,
+    "vendorManuals": false
+  },
+  "notImplemented": [
+    "Physical suits,current sender/network/firmware versions,licensed live/playback behavior and sustained/mobile/platform acceptance",
+    "Direct XME suit SDK,MTi serial,DOT BLE and TCP framing routes",
+    "Pre-2019 headers,older44-byte tracker records,extended center-of-mass and undocumented scale sentinels",
+    "Complete skeleton/topology,fragment assembly,unit/frame conversion,sample-rate/counter loss or UTC reconstruction",
+    "MVNX/MVNB files,device controls,calibration and additional native logs"
+  ]
+}

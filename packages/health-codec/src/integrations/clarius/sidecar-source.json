@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-11-01",
+  "repository": "https://github.com/clariusdev/research",
+  "commit": "f6b475cd66c987fc918e86f0f8f496e920e30222",
+  "license": "BSD-3-Clause",
+  "files": {
+    "viewer/data/wirephantom/phantom_rf.yml": {
+      "localSha256": "bda2f6a1cbb4f8af26d75b1ed3b758d4d15ddaffd46012c8d56d002b24d7ff28",
+      "bytes": 10459
+    },
+    "viewer/data/wirephantom/phantom_iq.yml": {
+      "localSha256": "e1735edfedd00a776567f37195b9fdbe4626eeae145d840d0acd77317538ee30",
+      "bytes": 31681
+    },
+    "viewer/data/wirephantom/phantom_env.yml": {
+      "localSha256": "c53101a40215bb23e591a73988eca47ce0105b0630120114b2d1d3cf34432b7d",
+      "bytes": 31774
+    },
+    "viewer/data/wirephantom/phantom_imu.yml": {
+      "localSha256": "b02635beaeb49a82363fb815bb44ec99631ebbb6c617f78f639a718eaa08ea40",
+      "bytes": 33099
+    },
+    "viewer/data/wirephantom/phantom_rf.tgc": {
+      "localSha256": "5caa65d14ecfab107a31279b881d5be983dcfb30522a1db64c06248c703723f0",
+      "bytes": 348
+    },
+    "viewer/data/carotid/carotid_imu.yml": {
+      "localSha256": "6e1d238960a9fcadc5d39275857bfc0bcf3f7d4de9619853e7608e61c29552b6",
+      "bytes": 49135
+    },
+    "viewer/data/carotid/carotid_env.tgc": {
+      "localSha256": "1128285a2b91ab95723e4b0b3dc885719c8e71b25cc2b5e00d1c9af94030656d",
+      "bytes": 636
+    }
+  },
+  "referenceFilesBundled": false,
+  "layoutSource": "docs/raw-data-format.md at same pinned commit",
+  "imuSource": {
+    "repository": "https://github.com/clariusdev/imu",
+    "commit": "d0235c989d7472d9c242c198c4bb34ca6c815932",
+    "paths": [
+      "README.md",
+      "docs/orientation-and-filtering.md",
+      "pyimu/pyimu.py"
+    ],
+    "executed": false
+  },
+  "sourceHashConvention": "SHA256 of local LF-normalized reference text,immutable commit identifies original;no published recordings are included in the package",
+  "nativeFields": {
+    "metadata": [
+      "software version",
+      "iso time/date",
+      "probe",
+      "frames",
+      "frame rate",
+      "transmit frequency",
+      "imaging depth",
+      "focal depth",
+      "tgc",
+      "size",
+      "type",
+      "compression",
+      "sampling rate",
+      "delay samples",
+      "lines",
+      "compound",
+      "roi"
+    ],
+    "imu": [
+      "timestamp",
+      "gyroscope x",
+      "gyroscope y",
+      "gyroscope z",
+      "accelerometer x",
+      "accelerometer y",
+      "accelerometer z",
+      "magnetometer x",
+      "magnetometer y",
+      "magnetometer z",
+      "roll",
+      "pitch",
+      "yaw",
+      "temperature",
+      "orientation",
+      "stationary"
+    ],
+    "orientation": [
+      "q0",
+      "q1",
+      "q2",
+      "q3"
+    ],
+    "line": [
+      "rx element",
+      "tx element",
+      "angle"
+    ]
+  },
+  "dialect": "Native string-keyed YAML block/flow maps,sequences,scalars and Clarius concatenated TGC point syntax;not a general YAML loader. No tags,aliases,anchors,merge keys or multiline scalars.",
+  "unitPolicy": {
+    "acceleration": "g-normalized,gravity retained",
+    "gyroscope": "rad/s",
+    "magnetometer": "unresolved by default;README Gauss vs Cast header normalized earth field. Explicit host label optional;no conversion.",
+    "quaternion": "native q0..q3 retained without normalization or display-axis/model corrections",
+    "eulerAndTemperature": "native numeric fields,units not invented"
+  },
+  "timePolicy": "Exact integer nanosecond values;IMU and per-frame TGC remain separate source streams;no fixed-rate interpolation or index-based join",
+  "hardwareSdkImported": false
+}

@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "id": "native-health-origins",
+  "reviewedAt": "2026-10-23",
+  "publicImport": "health-codec/local/health",
+  "canonicalFields": [
+    "HealthClientOptions.originAppIds",
+    "HealthClientAvailability.originFilterAvailability",
+    "HealthAvailability.originFiltering",
+    "HealthPage.originAppIds",
+    "CursorBase.originAppIds"
+  ],
+  "helpers": [
+    "observeHealthOrigins"
+  ],
+  "nativePredicates": {
+    "healthConnect": [
+      "ReadRecordsRequest.dataOriginFilter",
+      "ChangesTokenRequest.dataOriginFilters"
+    ],
+    "healthKit": [
+      "HKSourceQuery",
+      "HKQuery.predicateForObjects(from: Set<HKSource>)",
+      "HKAnchoredObjectQuery date AND source predicate"
+    ]
+  },
+  "scope": {
+    "publicCursorVersion": 2,
+    "nativeCheckpointVersion": 1,
+    "nativeCheckpointPrefix": "hc-health1:",
+    "ids": "1–32 exact ASCII publisher IDs,sorted,deduplicated and immutable;omitted client filter means all origins",
+    "deletions": "native predicate/token scope,no invented publisher/device metadata",
+    "metadata": "original app,source version,manufacturer,model,recording method when present",
+    "hardwareIdentity": "not established by source app or manufacturer",
+    "oldCursorPolicy": "explicit reconciliation;no relabelled/unscoped cursor reuse",
+    "healthKitSourceRetention": "Filtered checkpoints securely archive selected HKSource objects;restore validates exact publisher IDs and merges newly discovered sources within count/byte bounds;Apple acceptance pending"
+  },
+  "limits": {
+    "originAppIds": 32,
+    "idCharacters": 1024,
+    "nativeCheckpointCharacters": 131072,
+    "observedOriginsDefault": 128,
+    "observedOriginsMax": 10000,
+    "observedChangesMax": 10000,
+    "healthKitResolvedSourcesMax": 1024
+  },
+  "capabilityGate": "filtered reads verify native capability before health-data IO;all filtered pages/token creation must echo canonical scope;out-of-scope upserts fail whole result",
+  "validation": {
+    "javascriptNew": 15,
+    "javascriptAffectedRegressions": 37,
+    "javascriptTotal": 52,
+    "androidNewNative": 4,
+    "androidNativeTotal": 16,
+    "androidActualAppBridgeSmoke": 3,
+    "androidApi": 37,
+    "androidVersion": 17,
+    "healthConnectVersion": "1.1.0",
+    "officialFakeVersion": "1.0.0-alpha03",
+    "filteredChangeFakeLimit": "Official fake lacks origin-filtered tokens;request inspected and deletion response stubbed via official MutableStub",
+    "strictMainAndNativeTypes": "passed",
+    "appleCompilation": false,
+    "physicalWearables": false,
+    "realHealthRecordsRead": false,
+    "fullSuiteRerun": false
+  },
+  "sources": [
+    {
+      "title": "Apple HKSource secure coding and publisher identity",
+      "url": "https://developer.apple.com/documentation/healthkit/hksource"
+    },
+    {
+      "title": "Android raw reads",
+      "url": "https://developer.android.com/health-and-fitness/health-connect/read-data"
+    },
+    {
+      "title": "Android change synchronization",
+      "url": "https://developer.android.com/health-and-fitness/health-connect/sync-data"
+    },
+    {
+      "title": "Apple source predicate",
+      "url": "https://developer.apple.com/documentation/healthkit/hkquery/predicateforobjects%28from%3A%29-89b4t"
+    },
+    {
+      "title": "Apple anchored query predicate applies to additions/deletions",
+      "url": "https://developer.apple.com/documentation/healthkit/hkanchoredobjectquery/init%28type%3Apredicate%3Aanchor%3Alimit%3Aresultshandler%3A%29"
+    },
+    {
+      "title": "Apple read authorization privacy",
+      "url": "https://developer.apple.com/documentation/healthkit/authorizing-access-to-health-data"
+    }
+  ],
+  "remainingAcceptance": [
+    "Xcode compilation and real HealthKit source/deletion/query behavior",
+    "Real granted Health Connect origin-filtered change log/deletion behavior",
+    "Physical vendor app sync/source/device provenance per model and region",
+    "No direct live watchOS sensor or proprietary ring/watch driver added"
+  ]
+}

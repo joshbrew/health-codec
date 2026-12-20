@@ -1,0 +1,19 @@
+{
+  "name": "health-codec-windows-haptics",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Optional app-owned Windows input-thread haptics C# source;no SDK or binary bundled.",
+  "files": [
+    "src",
+    "tests",
+    "scripts",
+    "README.md",
+    "NOTICE",
+    "source.json",
+    "example"
+  ],
+  "scripts": {
+    "check:sdk": "node scripts/check-sdk.mjs"
+  }
+}

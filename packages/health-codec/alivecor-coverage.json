@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-10-28",
+  "status": "access_gated",
+  "implementedAcquisition": false,
+  "publicEntrypoints": [],
+  "routes": [
+    {"id": "mobile-sdk", "status": "access-gated", "needs": ["versioned SDK API/data types", "platform/model and permission matrix", "native recording lifecycle", "distribution terms"]},
+    {"id": "kardiapro-cloud", "status": "access-gated", "needs": ["base URL/auth contract", "tenant/patient grants", "ECG/native raw schema", "pagination/rate limits", "webhook signature/retry rules"]},
+    {"id": "ehr", "status": "access-gated", "needs": ["authorized site-specific interface", "patient matching/consent", "actual conformance testing"]},
+    {"id": "consumer-pdf", "status": "document-workflow-only", "needs": ["explicitly provided report"], "notClaimed": ["raw waveform reconstruction", "medical classification"]},
+    {"id": "native-atc", "status": "format-contract-unavailable", "needs": ["exact permitted native file format and calibration/lead/filter/clock metadata"]}
+  ],
+  "sources": [
+    {"url": "https://alivecor.com/data-integration", "scope": "SDK/API/EHR capabilities and contact route"},
+    {"url": "https://clinicians.alivecor.com/partnerships/AliveCor%20API%20Brief.pdf", "scope": "high-level PDF/raw export,admin,webhook/API-key capabilities;no callable schema"},
+    {"url": "https://alivecor.zendesk.com/hc/en-us/articles/231584088-Can-I-obtain-the-raw-ECG-data", "scope": "vendor raw access workflow"},
+    {"url": "https://alivecor.zendesk.com/hc/en-us/articles/115015772507-How-do-I-view-print-or-share-my-EKG-as-a-PDF", "scope": "consumer report export"}
+  ],
+  "runtimeDependencies": [],
+  "verification": {"publicContractAudit": true,"sdkInstalled": false,"accountAccessed": false,"vendorContacted": false,"physicalAcceptance": false}
+}

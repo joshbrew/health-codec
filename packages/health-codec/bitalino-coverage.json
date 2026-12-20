@@ -1,0 +1,118 @@
+{
+  "reviewedAt": "2026-10-22",
+  "models": [
+    "bitalino-1",
+    "bitalino-2",
+    "bitalino-52"
+  ],
+  "source": {
+    "url": "https://github.com/BITalinoWorld/revolution-python-api",
+    "commit": "7128b3bab800e1143991679b57a0b4fe74fea0ba",
+    "use": "Protocol research and test-only oracle execution; no reference runtime/source bundled"
+  },
+  "entry": "health-codec/local/bitalino",
+  "canonicalFactory": "bitalinoDevice",
+  "routes": [
+    {
+      "transport": "serial",
+      "implementation": "Web Serial,115200/8N1/no flow control",
+      "tested": "synthetic native Web Streams and actual worker",
+      "physicalValidation": false
+    },
+    {
+      "transport": "Bluetooth Classic RFCOMM",
+      "implementation": "through compatible browser serial port; not BLE GATT",
+      "physicalValidation": false
+    },
+    {
+      "transport": "raw TCP",
+      "implementation": "explicit host byte port; not OpenSignals JSON",
+      "tested": "actual ephemeral localhost TCP server and fragmented frames",
+      "physicalValidation": false
+    }
+  ],
+  "acquisition": {
+    "channels": "0..5 explicit ascending hardware mask order",
+    "ratesHz": [
+      1,
+      10,
+      100,
+      1000
+    ],
+    "packedResolutionBits": [
+      10,
+      10,
+      10,
+      10,
+      6,
+      6
+    ],
+    "frameBytes": "ceil((12+sum(selected packed bits))/8)",
+    "integrity": "CRC4 x^4+x+1; final CRC nibble zeroed",
+    "raw": [
+      "all selected ADC counts",
+      "4 digital bit rows",
+      "4-bit counter sequence",
+      "complete wire bytes",
+      "host source identity",
+      "packet receipt time"
+    ],
+    "acquisitionClock": "not transmitted",
+    "calibration": "explicit affine mapping only; default ADC counts",
+    "losses": "strict visible discontinuity failure or explicit report; exact dropped samples null; multiples of 16 undetectable",
+    "resync": "fail closed; no speculative alignment"
+  },
+  "nativeMethods": {
+    "all": [
+      "read",
+      "version(initial idle)",
+      "setBatteryThreshold(initial idle)",
+      "close"
+    ],
+    "original": [
+      "setDigitalOutputs(tuple4,acquiring)"
+    ],
+    "modern": [
+      "getState(initial idle)",
+      "setPwm(0..255)",
+      "setDigitalOutputs(tuple2)"
+    ],
+    "commandAck": false,
+    "stateExtraByte52": "preserved unknown,not discarded"
+  },
+  "lifecycle": {
+    "freshIdlePortRequired": true,
+    "modelAutoDetection": false,
+    "exclusivePortLease": true,
+    "firstReadStarts": true,
+    "getterCompletionStops": false,
+    "disconnect": "best-effort stop and owned transport close with explicit forced/stopCommandSent report",
+    "commandSpacingMs": 100,
+    "defaultBatchSamples": "min(32,rate)",
+    "maxBatchSamples": 4096,
+    "maxChunkBytes": 65536,
+    "defaultWholeOperationDeadlineMs": 15000,
+    "lateOpenCleanup": true,
+    "uncertainCleanupQuarantined": true,
+    "backgroundDrain": false
+  },
+  "typing": {
+    "commonGetters": "inferred from explicit sensor/channel map",
+    "nativeModelMethods": "conditional model type and actual property presence",
+    "raw": "BitalinoBatch with typed arrays and declared clock/loss metadata",
+    "jsdoc": true
+  },
+  "validation": {
+    "focusedTests": 16,
+    "referenceMatchedSyntheticFrames": 1008,
+    "referenceMatchedStateVectors": 2,
+    "actualNodeWorker": true,
+    "actualLoopbackTcp": true,
+    "publicTypeConsumer": true,
+    "fullSuiteRerun": false,
+    "physicalDevice": false,
+    "browserRadio": false,
+    "nativeMobileClassic": false
+  },
+  "runtimeDependencies": 0
+}

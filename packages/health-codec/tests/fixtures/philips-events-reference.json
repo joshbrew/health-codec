@@ -1,0 +1,1309 @@
+{
+  "generator": "Independent Python struct/bitwise CRC and integer onset/duration expectations",
+  "vectors": {
+    "f0v2": {
+      "hex": "025b0000000202ffffffff00000080dd000a0090020a0064030a0050a0040a0007050a0002060a0009070a00030a0a00040b0a0063050c0a00060d0a000e0a000300020f0a00070004100a00090005110a0021041201503412cf9e",
+      "headerHex": "025b0000000202ffffffff00000080dd",
+      "payloadHex": "000a0090020a0064030a0050a0040a0007050a0002060a0009070a00030a0a00040b0a0063050c0a00060d0a000e0a000300020f0a00070004100a00090005110a0021041201503412",
+      "crc": 40655,
+      "headerBytes": 16,
+      "blockBytes": 91,
+      "version": 2,
+      "type": 0,
+      "family": 0,
+      "familyVersion": 2,
+      "extension": 2,
+      "sessionId": 4294967295,
+      "timestampSeconds": 2147483648,
+      "profile": "f0v2",
+      "expected": [
+        {
+          "code": 0,
+          "delta": 10,
+          "sum": 10,
+          "relative": 10,
+          "onset": 10,
+          "duration": null,
+          "dataHex": "0a0090"
+        },
+        {
+          "code": 2,
+          "delta": 10,
+          "sum": 20,
+          "relative": 20,
+          "onset": 20,
+          "duration": null,
+          "dataHex": "0a0064"
+        },
+        {
+          "code": 3,
+          "delta": 10,
+          "sum": 30,
+          "relative": 30,
+          "onset": 30,
+          "duration": null,
+          "dataHex": "0a0050a0"
+        },
+        {
+          "code": 4,
+          "delta": 10,
+          "sum": 40,
+          "relative": 40,
+          "onset": 40,
+          "duration": null,
+          "dataHex": "0a0007"
+        },
+        {
+          "code": 5,
+          "delta": 10,
+          "sum": 50,
+          "relative": 50,
+          "onset": 48,
+          "duration": null,
+          "dataHex": "0a0002"
+        },
+        {
+          "code": 6,
+          "delta": 10,
+          "sum": 60,
+          "relative": 60,
+          "onset": 51,
+          "duration": null,
+          "dataHex": "0a0009"
+        },
+        {
+          "code": 7,
+          "delta": 10,
+          "sum": 70,
+          "relative": 70,
+          "onset": 67,
+          "duration": null,
+          "dataHex": "0a0003"
+        },
+        {
+          "code": 10,
+          "delta": 10,
+          "sum": 80,
+          "relative": 80,
+          "onset": 76,
+          "duration": null,
+          "dataHex": "0a0004"
+        },
+        {
+          "code": 11,
+          "delta": 10,
+          "sum": 90,
+          "relative": 90,
+          "onset": 85,
+          "duration": null,
+          "dataHex": "0a006305"
+        },
+        {
+          "code": 12,
+          "delta": 10,
+          "sum": 100,
+          "relative": 100,
+          "onset": 94,
+          "duration": null,
+          "dataHex": "0a0006"
+        },
+        {
+          "code": 13,
+          "delta": 10,
+          "sum": 110,
+          "relative": 110,
+          "onset": 110,
+          "duration": null,
+          "dataHex": "0a00"
+        },
+        {
+          "code": 14,
+          "delta": 10,
+          "sum": 120,
+          "relative": 120,
+          "onset": null,
+          "duration": null,
+          "dataHex": "0a00030002"
+        },
+        {
+          "code": 15,
+          "delta": 10,
+          "sum": 130,
+          "relative": 130,
+          "onset": 119,
+          "duration": 7,
+          "dataHex": "0a00070004"
+        },
+        {
+          "code": 16,
+          "delta": 10,
+          "sum": 140,
+          "relative": 140,
+          "onset": 126,
+          "duration": 9,
+          "dataHex": "0a00090005"
+        },
+        {
+          "code": 17,
+          "delta": 10,
+          "sum": 150,
+          "relative": 150,
+          "onset": 150,
+          "duration": null,
+          "dataHex": "0a002104"
+        },
+        {
+          "code": 18,
+          "delta": null,
+          "sum": 150,
+          "relative": 150,
+          "onset": 150,
+          "duration": null,
+          "dataHex": "01503412"
+        }
+      ]
+    },
+    "f0v4": {
+      "hex": "025c0000000402ffffffff00000080e0010a0064020a0050a0030a005f040a0007050a0002060a0009070a00030a0a00040b0a0063050c0a00060d0a000e0a000300020f0a00070004100a00090005110a0021046512015034129ac0",
+      "headerHex": "025c0000000402ffffffff00000080e0",
+      "payloadHex": "010a0064020a0050a0030a005f040a0007050a0002060a0009070a00030a0a00040b0a0063050c0a00060d0a000e0a000300020f0a00070004100a00090005110a002104651201503412",
+      "crc": 49306,
+      "headerBytes": 16,
+      "blockBytes": 92,
+      "version": 2,
+      "type": 0,
+      "family": 0,
+      "familyVersion": 4,
+      "extension": 2,
+      "sessionId": 4294967295,
+      "timestampSeconds": 2147483648,
+      "profile": "f0v4",
+      "expected": [
+        {
+          "code": 1,
+          "delta": 10,
+          "sum": 10,
+          "relative": 10,
+          "onset": 10,
+          "duration": null,
+          "dataHex": "0a0064"
+        },
+        {
+          "code": 2,
+          "delta": 10,
+          "sum": 20,
+          "relative": 20,
+          "onset": 20,
+          "duration": null,
+          "dataHex": "0a0050a0"
+        },
+        {
+          "code": 3,
+          "delta": 10,
+          "sum": 30,
+          "relative": 30,
+          "onset": 30,
+          "duration": null,
+          "dataHex": "0a005f"
+        },
+        {
+          "code": 4,
+          "delta": 10,
+          "sum": 40,
+          "relative": 40,
+          "onset": 40,
+          "duration": null,
+          "dataHex": "0a0007"
+        },
+        {
+          "code": 5,
+          "delta": 10,
+          "sum": 50,
+          "relative": 50,
+          "onset": 48,
+          "duration": null,
+          "dataHex": "0a0002"
+        },
+        {
+          "code": 6,
+          "delta": 10,
+          "sum": 60,
+          "relative": 60,
+          "onset": 51,
+          "duration": null,
+          "dataHex": "0a0009"
+        },
+        {
+          "code": 7,
+          "delta": 10,
+          "sum": 70,
+          "relative": 70,
+          "onset": 67,
+          "duration": null,
+          "dataHex": "0a0003"
+        },
+        {
+          "code": 10,
+          "delta": 10,
+          "sum": 80,
+          "relative": 80,
+          "onset": 76,
+          "duration": null,
+          "dataHex": "0a0004"
+        },
+        {
+          "code": 11,
+          "delta": 10,
+          "sum": 90,
+          "relative": 90,
+          "onset": 85,
+          "duration": null,
+          "dataHex": "0a006305"
+        },
+        {
+          "code": 12,
+          "delta": 10,
+          "sum": 100,
+          "relative": 100,
+          "onset": 94,
+          "duration": null,
+          "dataHex": "0a0006"
+        },
+        {
+          "code": 13,
+          "delta": 10,
+          "sum": 110,
+          "relative": 110,
+          "onset": 110,
+          "duration": null,
+          "dataHex": "0a00"
+        },
+        {
+          "code": 14,
+          "delta": 10,
+          "sum": 120,
+          "relative": 120,
+          "onset": null,
+          "duration": null,
+          "dataHex": "0a00030002"
+        },
+        {
+          "code": 15,
+          "delta": 10,
+          "sum": 130,
+          "relative": 130,
+          "onset": 112,
+          "duration": 14,
+          "dataHex": "0a00070004"
+        },
+        {
+          "code": 16,
+          "delta": 10,
+          "sum": 140,
+          "relative": 140,
+          "onset": 117,
+          "duration": 18,
+          "dataHex": "0a00090005"
+        },
+        {
+          "code": 17,
+          "delta": 10,
+          "sum": 150,
+          "relative": 150,
+          "onset": 150,
+          "duration": null,
+          "dataHex": "0a00210465"
+        },
+        {
+          "code": 18,
+          "delta": null,
+          "sum": 150,
+          "relative": 150,
+          "onset": 150,
+          "duration": null,
+          "dataHex": "01503412"
+        }
+      ]
+    },
+    "f0v6": {
+      "hex": "038b0000000602ffffffff000000801201030204030304030503060307030a030b040c030d020e050f051005110512041403150327010a0064020a0050a0030a005f040a0007050a0002060a0009070a00030a0a00040b0a0063050c0a00060d0a000e0a000300020f0a00070004100a00090005110a002104651201503412140a0008150a0009fb6fa7b3",
+      "headerHex": "038b0000000602ffffffff000000801201030204030304030503060307030a030b040c030d020e050f051005110512041403150327",
+      "payloadHex": "010a0064020a0050a0030a005f040a0007050a0002060a0009070a00030a0a00040b0a0063050c0a00060d0a000e0a000300020f0a00070004100a00090005110a002104651201503412140a0008150a0009",
+      "crc": 3014094843,
+      "headerBytes": 53,
+      "blockBytes": 139,
+      "version": 3,
+      "type": 0,
+      "family": 0,
+      "familyVersion": 6,
+      "extension": 2,
+      "sessionId": 4294967295,
+      "timestampSeconds": 2147483648,
+      "profile": "f0v6",
+      "expected": [
+        {
+          "code": 1,
+          "delta": 10,
+          "sum": 10,
+          "relative": 10,
+          "onset": 10,
+          "duration": null,
+          "dataHex": "0a0064"
+        },
+        {
+          "code": 2,
+          "delta": 10,
+          "sum": 20,
+          "relative": 20,
+          "onset": 20,
+          "duration": null,
+          "dataHex": "0a0050a0"
+        },
+        {
+          "code": 3,
+          "delta": 10,
+          "sum": 30,
+          "relative": 30,
+          "onset": 30,
+          "duration": null,
+          "dataHex": "0a005f"
+        },
+        {
+          "code": 4,
+          "delta": 10,
+          "sum": 40,
+          "relative": 40,
+          "onset": 40,
+          "duration": null,
+          "dataHex": "0a0007"
+        },
+        {
+          "code": 5,
+          "delta": 10,
+          "sum": 50,
+          "relative": 50,
+          "onset": 48,
+          "duration": null,
+          "dataHex": "0a0002"
+        },
+        {
+          "code": 6,
+          "delta": 10,
+          "sum": 60,
+          "relative": 60,
+          "onset": 51,
+          "duration": null,
+          "dataHex": "0a0009"
+        },
+        {
+          "code": 7,
+          "delta": 10,
+          "sum": 70,
+          "relative": 70,
+          "onset": 67,
+          "duration": null,
+          "dataHex": "0a0003"
+        },
+        {
+          "code": 10,
+          "delta": 10,
+          "sum": 80,
+          "relative": 80,
+          "onset": 76,
+          "duration": null,
+          "dataHex": "0a0004"
+        },
+        {
+          "code": 11,
+          "delta": 10,
+          "sum": 90,
+          "relative": 90,
+          "onset": 85,
+          "duration": null,
+          "dataHex": "0a006305"
+        },
+        {
+          "code": 12,
+          "delta": 10,
+          "sum": 100,
+          "relative": 100,
+          "onset": 94,
+          "duration": null,
+          "dataHex": "0a0006"
+        },
+        {
+          "code": 13,
+          "delta": 10,
+          "sum": 110,
+          "relative": 110,
+          "onset": 110,
+          "duration": null,
+          "dataHex": "0a00"
+        },
+        {
+          "code": 14,
+          "delta": 10,
+          "sum": 120,
+          "relative": 120,
+          "onset": null,
+          "duration": null,
+          "dataHex": "0a00030002"
+        },
+        {
+          "code": 15,
+          "delta": 10,
+          "sum": 130,
+          "relative": 130,
+          "onset": 112,
+          "duration": 14,
+          "dataHex": "0a00070004"
+        },
+        {
+          "code": 16,
+          "delta": 10,
+          "sum": 140,
+          "relative": 140,
+          "onset": 117,
+          "duration": 18,
+          "dataHex": "0a00090005"
+        },
+        {
+          "code": 17,
+          "delta": 10,
+          "sum": 150,
+          "relative": 150,
+          "onset": 150,
+          "duration": null,
+          "dataHex": "0a00210465"
+        },
+        {
+          "code": 18,
+          "delta": null,
+          "sum": 150,
+          "relative": 150,
+          "onset": 150,
+          "duration": null,
+          "dataHex": "01503412"
+        },
+        {
+          "code": 20,
+          "delta": 10,
+          "sum": 160,
+          "relative": 160,
+          "onset": 152,
+          "duration": null,
+          "dataHex": "0a0008"
+        },
+        {
+          "code": 21,
+          "delta": 10,
+          "sum": 170,
+          "relative": 170,
+          "onset": 161,
+          "duration": null,
+          "dataHex": "0a0009"
+        }
+      ]
+    },
+    "unknownV6": {
+      "hex": "03270000000602ffffffff000000800301038003060341010a0064800100ff060a0003b8bd5634",
+      "headerHex": "03270000000602ffffffff000000800301038003060341",
+      "payloadHex": "010a0064800100ff060a0003",
+      "crc": 878099896,
+      "headerBytes": 23,
+      "blockBytes": 39,
+      "version": 3,
+      "type": 0,
+      "family": 0,
+      "familyVersion": 6,
+      "extension": 2,
+      "sessionId": 4294967295,
+      "timestampSeconds": 2147483648,
+      "profile": "f0v6",
+      "expected": [
+        {
+          "code": 1,
+          "delta": 10,
+          "sum": 10,
+          "relative": 10,
+          "onset": 10,
+          "duration": null,
+          "dataHex": "0a0064"
+        },
+        {
+          "code": 128,
+          "delta": null,
+          "sum": 10,
+          "relative": null,
+          "onset": null,
+          "duration": null,
+          "dataHex": "0100ff"
+        },
+        {
+          "code": 6,
+          "delta": 10,
+          "sum": 20,
+          "relative": null,
+          "onset": null,
+          "duration": null,
+          "dataHex": "0a0003"
+        }
+      ]
+    },
+    "zeroUnknownV6": {
+      "hex": "03240000000602ffffffff00000080030103800006033b010a006480060a000338d27217",
+      "headerHex": "03240000000602ffffffff00000080030103800006033b",
+      "payloadHex": "010a006480060a0003",
+      "crc": 393400888,
+      "headerBytes": 23,
+      "blockBytes": 36,
+      "version": 3,
+      "type": 0,
+      "family": 0,
+      "familyVersion": 6,
+      "extension": 2,
+      "sessionId": 4294967295,
+      "timestampSeconds": 2147483648,
+      "profile": "f0v6",
+      "expected": [
+        {
+          "code": 1,
+          "delta": 10,
+          "sum": 10,
+          "relative": 10,
+          "onset": 10,
+          "duration": null,
+          "dataHex": "0a0064"
+        },
+        {
+          "code": 128,
+          "delta": null,
+          "sum": 10,
+          "relative": null,
+          "onset": null,
+          "duration": null,
+          "dataHex": ""
+        },
+        {
+          "code": 6,
+          "delta": 10,
+          "sum": 20,
+          "relative": null,
+          "onset": null,
+          "duration": null,
+          "dataHex": "0a0003"
+        }
+      ]
+    },
+    "adjustmentV2": {
+      "hex": "021d0000000202ffffffff000000809f020a006401ccff060a0003e909",
+      "headerHex": "021d0000000202ffffffff000000809f",
+      "payloadHex": "020a006401ccff060a0003",
+      "crc": 2537,
+      "headerBytes": 16,
+      "blockBytes": 29,
+      "version": 2,
+      "type": 0,
+      "family": 0,
+      "familyVersion": 2,
+      "extension": 2,
+      "sessionId": 4294967295,
+      "timestampSeconds": 2147483648,
+      "profile": "f0v2",
+      "expected": [
+        {
+          "code": 2,
+          "delta": 10,
+          "sum": 10,
+          "relative": 10,
+          "onset": 10,
+          "duration": null,
+          "dataHex": "0a0064"
+        },
+        {
+          "code": 1,
+          "delta": null,
+          "sum": 10,
+          "relative": null,
+          "onset": null,
+          "duration": null,
+          "dataHex": "ccff"
+        },
+        {
+          "code": 6,
+          "delta": 10,
+          "sum": 20,
+          "relative": null,
+          "onset": null,
+          "duration": null,
+          "dataHex": "0a0003"
+        }
+      ]
+    },
+    "unknownV2": {
+      "hex": "021a0000000202ffffffff000000809c020a0064770000017672",
+      "headerHex": "021a0000000202ffffffff000000809c",
+      "payloadHex": "020a006477000001",
+      "crc": 29302,
+      "headerBytes": 16,
+      "blockBytes": 26,
+      "version": 2,
+      "type": 0,
+      "family": 0,
+      "familyVersion": 2,
+      "extension": 2,
+      "sessionId": 4294967295,
+      "timestampSeconds": 2147483648,
+      "profile": "f0v2",
+      "expected": [
+        {
+          "code": 2,
+          "delta": 10,
+          "sum": 10,
+          "relative": 10,
+          "onset": 10,
+          "duration": null,
+          "dataHex": "0a0064"
+        },
+        {
+          "code": 119,
+          "delta": null,
+          "sum": 10,
+          "relative": null,
+          "onset": null,
+          "duration": null,
+          "dataHex": "000001"
+        }
+      ]
+    },
+    "unknownV4": {
+      "hex": "021a0000000402ffffffff000000809e010a006477000001a6f8",
+      "headerHex": "021a0000000402ffffffff000000809e",
+      "payloadHex": "010a006477000001",
+      "crc": 63654,
+      "headerBytes": 16,
+      "blockBytes": 26,
+      "version": 2,
+      "type": 0,
+      "family": 0,
+      "familyVersion": 4,
+      "extension": 2,
+      "sessionId": 4294967295,
+      "timestampSeconds": 2147483648,
+      "profile": "f0v4",
+      "expected": [
+        {
+          "code": 1,
+          "delta": 10,
+          "sum": 10,
+          "relative": 10,
+          "onset": 10,
+          "duration": null,
+          "dataHex": "0a0064"
+        },
+        {
+          "code": 119,
+          "delta": null,
+          "sum": 10,
+          "relative": null,
+          "onset": null,
+          "duration": null,
+          "dataHex": "000001"
+        }
+      ]
+    },
+    "extensionsV6": {
+      "hex": "03250000000602ffffffff000000800206050b05c9060a0009fefd0b0a006305fca3175f6a",
+      "headerHex": "03250000000602ffffffff000000800206050b05c9",
+      "payloadHex": "060a0009fefd0b0a006305fc",
+      "crc": 1784616867,
+      "headerBytes": 21,
+      "blockBytes": 37,
+      "version": 3,
+      "type": 0,
+      "family": 0,
+      "familyVersion": 6,
+      "extension": 2,
+      "sessionId": 4294967295,
+      "timestampSeconds": 2147483648,
+      "profile": "f0v6",
+      "expected": [
+        {
+          "code": 6,
+          "delta": 10,
+          "sum": 10,
+          "relative": 10,
+          "onset": 1,
+          "duration": null,
+          "dataHex": "0a0009fefd"
+        },
+        {
+          "code": 11,
+          "delta": 10,
+          "sum": 20,
+          "relative": 20,
+          "onset": 15,
+          "duration": null,
+          "dataHex": "0a006305fc"
+        }
+      ]
+    },
+    "shortV6": {
+      "hex": "031a0000000602ffffffff00000080010602aa06010096f51065",
+      "headerHex": "031a0000000602ffffffff00000080010602aa",
+      "payloadHex": "060100",
+      "crc": 1695610262,
+      "headerBytes": 19,
+      "blockBytes": 26,
+      "version": 3,
+      "type": 0,
+      "family": 0,
+      "familyVersion": 6,
+      "extension": 2,
+      "sessionId": 4294967295,
+      "timestampSeconds": 2147483648,
+      "profile": "f0v6",
+      "expected": [
+        {
+          "code": 6,
+          "delta": null,
+          "sum": 0,
+          "relative": 0,
+          "onset": 0,
+          "duration": null,
+          "dataHex": "0100"
+        }
+      ]
+    },
+    "duplicateHeaderV6": {
+      "hex": "031d0000000602ffffffff000000800206030603b8060a0009f9573d63",
+      "headerHex": "031d0000000602ffffffff000000800206030603b8",
+      "payloadHex": "060a0009",
+      "crc": 1664964601,
+      "headerBytes": 21,
+      "blockBytes": 29,
+      "version": 3,
+      "type": 0,
+      "family": 0,
+      "familyVersion": 6,
+      "extension": 2,
+      "sessionId": 4294967295,
+      "timestampSeconds": 2147483648,
+      "profile": "f0v6",
+      "expected": [
+        {
+          "code": 6,
+          "delta": 10,
+          "sum": 10,
+          "relative": 10,
+          "onset": 1,
+          "duration": null,
+          "dataHex": "0a0009"
+        }
+      ]
+    },
+    "duration-f0v2": {
+      "hex": "02660000000202ffffffff00000080e80fffff0000ff1000000000ff0f00000100ff1000000100ff0f0000ff00ff100000ff00ff0f00000001ff1000000001ff0f0000ff7fff100000ff7fff0f00000080ff1000000080ff0f0000ffffff100000ffffffc93e",
+      "headerHex": "02660000000202ffffffff00000080e8",
+      "payloadHex": "0fffff0000ff1000000000ff0f00000100ff1000000100ff0f0000ff00ff100000ff00ff0f00000001ff1000000001ff0f0000ff7fff100000ff7fff0f00000080ff1000000080ff0f0000ffffff100000ffffff",
+      "crc": 16073,
+      "headerBytes": 16,
+      "blockBytes": 102,
+      "version": 2,
+      "type": 0,
+      "family": 0,
+      "familyVersion": 2,
+      "extension": 2,
+      "sessionId": 4294967295,
+      "timestampSeconds": 2147483648,
+      "profile": "f0v2",
+      "expected": [
+        {
+          "code": 15,
+          "delta": 65535,
+          "sum": 65535,
+          "relative": 65535,
+          "onset": 65280,
+          "duration": 0,
+          "dataHex": "ffff0000ff"
+        },
+        {
+          "code": 16,
+          "delta": 0,
+          "sum": 65535,
+          "relative": 65535,
+          "onset": 65280,
+          "duration": 0,
+          "dataHex": "00000000ff"
+        },
+        {
+          "code": 15,
+          "delta": 0,
+          "sum": 65535,
+          "relative": 65535,
+          "onset": 65279,
+          "duration": 1,
+          "dataHex": "00000100ff"
+        },
+        {
+          "code": 16,
+          "delta": 0,
+          "sum": 65535,
+          "relative": 65535,
+          "onset": 65279,
+          "duration": 1,
+          "dataHex": "00000100ff"
+        },
+        {
+          "code": 15,
+          "delta": 0,
+          "sum": 65535,
+          "relative": 65535,
+          "onset": 65025,
+          "duration": 255,
+          "dataHex": "0000ff00ff"
+        },
+        {
+          "code": 16,
+          "delta": 0,
+          "sum": 65535,
+          "relative": 65535,
+          "onset": 65025,
+          "duration": 255,
+          "dataHex": "0000ff00ff"
+        },
+        {
+          "code": 15,
+          "delta": 0,
+          "sum": 65535,
+          "relative": 65535,
+          "onset": 65024,
+          "duration": 256,
+          "dataHex": "00000001ff"
+        },
+        {
+          "code": 16,
+          "delta": 0,
+          "sum": 65535,
+          "relative": 65535,
+          "onset": 65024,
+          "duration": 256,
+          "dataHex": "00000001ff"
+        },
+        {
+          "code": 15,
+          "delta": 0,
+          "sum": 65535,
+          "relative": 65535,
+          "onset": 32513,
+          "duration": 32767,
+          "dataHex": "0000ff7fff"
+        },
+        {
+          "code": 16,
+          "delta": 0,
+          "sum": 65535,
+          "relative": 65535,
+          "onset": 32513,
+          "duration": 32767,
+          "dataHex": "0000ff7fff"
+        },
+        {
+          "code": 15,
+          "delta": 0,
+          "sum": 65535,
+          "relative": 65535,
+          "onset": 32512,
+          "duration": 32768,
+          "dataHex": "00000080ff"
+        },
+        {
+          "code": 16,
+          "delta": 0,
+          "sum": 65535,
+          "relative": 65535,
+          "onset": 32512,
+          "duration": 32768,
+          "dataHex": "00000080ff"
+        },
+        {
+          "code": 15,
+          "delta": 0,
+          "sum": 65535,
+          "relative": 65535,
+          "onset": -255,
+          "duration": 65535,
+          "dataHex": "0000ffffff"
+        },
+        {
+          "code": 16,
+          "delta": 0,
+          "sum": 65535,
+          "relative": 65535,
+          "onset": -255,
+          "duration": 65535,
+          "dataHex": "0000ffffff"
+        }
+      ]
+    },
+    "duration-f0v4": {
+      "hex": "02660000000402ffffffff00000080ea0fffff0000ff1000000000ff0f00000100ff1000000100ff0f0000ff00ff100000ff00ff0f00000001ff1000000001ff0f0000ff7fff100000ff7fff0f00000080ff1000000080ff0f0000ffffff100000ffffffc93e",
+      "headerHex": "02660000000402ffffffff00000080ea",
+      "payloadHex": "0fffff0000ff1000000000ff0f00000100ff1000000100ff0f0000ff00ff100000ff00ff0f00000001ff1000000001ff0f0000ff7fff100000ff7fff0f00000080ff1000000080ff0f0000ffffff100000ffffff",
+      "crc": 16073,
+      "headerBytes": 16,
+      "blockBytes": 102,
+      "version": 2,
+      "type": 0,
+      "family": 0,
+      "familyVersion": 4,
+      "extension": 2,
+      "sessionId": 4294967295,
+      "timestampSeconds": 2147483648,
+      "profile": "f0v4",
+      "expected": [
+        {
+          "code": 15,
+          "delta": 65535,
+          "sum": 65535,
+          "relative": 65535,
+          "onset": 65280,
+          "duration": 0,
+          "dataHex": "ffff0000ff"
+        },
+        {
+          "code": 16,
+          "delta": 0,
+          "sum": 65535,
+          "relative": 65535,
+          "onset": 65280,
+          "duration": 0,
+          "dataHex": "00000000ff"
+        },
+        {
+          "code": 15,
+          "delta": 0,
+          "sum": 65535,
+          "relative": 65535,
+          "onset": 65278,
+          "duration": 2,
+          "dataHex": "00000100ff"
+        },
+        {
+          "code": 16,
+          "delta": 0,
+          "sum": 65535,
+          "relative": 65535,
+          "onset": 65278,
+          "duration": 2,
+          "dataHex": "00000100ff"
+        },
+        {
+          "code": 15,
+          "delta": 0,
+          "sum": 65535,
+          "relative": 65535,
+          "onset": 64770,
+          "duration": 510,
+          "dataHex": "0000ff00ff"
+        },
+        {
+          "code": 16,
+          "delta": 0,
+          "sum": 65535,
+          "relative": 65535,
+          "onset": 64770,
+          "duration": 510,
+          "dataHex": "0000ff00ff"
+        },
+        {
+          "code": 15,
+          "delta": 0,
+          "sum": 65535,
+          "relative": 65535,
+          "onset": 64768,
+          "duration": 512,
+          "dataHex": "00000001ff"
+        },
+        {
+          "code": 16,
+          "delta": 0,
+          "sum": 65535,
+          "relative": 65535,
+          "onset": 64768,
+          "duration": 512,
+          "dataHex": "00000001ff"
+        },
+        {
+          "code": 15,
+          "delta": 0,
+          "sum": 65535,
+          "relative": 65535,
+          "onset": -254,
+          "duration": 65534,
+          "dataHex": "0000ff7fff"
+        },
+        {
+          "code": 16,
+          "delta": 0,
+          "sum": 65535,
+          "relative": 65535,
+          "onset": -254,
+          "duration": 65534,
+          "dataHex": "0000ff7fff"
+        },
+        {
+          "code": 15,
+          "delta": 0,
+          "sum": 65535,
+          "relative": 65535,
+          "onset": -256,
+          "duration": 65536,
+          "dataHex": "00000080ff"
+        },
+        {
+          "code": 16,
+          "delta": 0,
+          "sum": 65535,
+          "relative": 65535,
+          "onset": -256,
+          "duration": 65536,
+          "dataHex": "00000080ff"
+        },
+        {
+          "code": 15,
+          "delta": 0,
+          "sum": 65535,
+          "relative": 65535,
+          "onset": -65790,
+          "duration": 131070,
+          "dataHex": "0000ffffff"
+        },
+        {
+          "code": 16,
+          "delta": 0,
+          "sum": 65535,
+          "relative": 65535,
+          "onset": -65790,
+          "duration": 131070,
+          "dataHex": "0000ffffff"
+        }
+      ]
+    },
+    "duration-f0v6": {
+      "hex": "036d0000000602ffffffff00000080020f0510051f0fffff0000ff1000000000ff0f00000100ff1000000100ff0f0000ff00ff100000ff00ff0f00000001ff1000000001ff0f0000ff7fff100000ff7fff0f00000080ff1000000080ff0f0000ffffff100000ffffff112c43b4",
+      "headerHex": "036d0000000602ffffffff00000080020f0510051f",
+      "payloadHex": "0fffff0000ff1000000000ff0f00000100ff1000000100ff0f0000ff00ff100000ff00ff0f00000001ff1000000001ff0f0000ff7fff100000ff7fff0f00000080ff1000000080ff0f0000ffffff100000ffffff",
+      "crc": 3024301073,
+      "headerBytes": 21,
+      "blockBytes": 109,
+      "version": 3,
+      "type": 0,
+      "family": 0,
+      "familyVersion": 6,
+      "extension": 2,
+      "sessionId": 4294967295,
+      "timestampSeconds": 2147483648,
+      "profile": "f0v6",
+      "expected": [
+        {
+          "code": 15,
+          "delta": 65535,
+          "sum": 65535,
+          "relative": 65535,
+          "onset": 65280,
+          "duration": 0,
+          "dataHex": "ffff0000ff"
+        },
+        {
+          "code": 16,
+          "delta": 0,
+          "sum": 65535,
+          "relative": 65535,
+          "onset": 65280,
+          "duration": 0,
+          "dataHex": "00000000ff"
+        },
+        {
+          "code": 15,
+          "delta": 0,
+          "sum": 65535,
+          "relative": 65535,
+          "onset": 65278,
+          "duration": 2,
+          "dataHex": "00000100ff"
+        },
+        {
+          "code": 16,
+          "delta": 0,
+          "sum": 65535,
+          "relative": 65535,
+          "onset": 65278,
+          "duration": 2,
+          "dataHex": "00000100ff"
+        },
+        {
+          "code": 15,
+          "delta": 0,
+          "sum": 65535,
+          "relative": 65535,
+          "onset": 64770,
+          "duration": 510,
+          "dataHex": "0000ff00ff"
+        },
+        {
+          "code": 16,
+          "delta": 0,
+          "sum": 65535,
+          "relative": 65535,
+          "onset": 64770,
+          "duration": 510,
+          "dataHex": "0000ff00ff"
+        },
+        {
+          "code": 15,
+          "delta": 0,
+          "sum": 65535,
+          "relative": 65535,
+          "onset": 64768,
+          "duration": 512,
+          "dataHex": "00000001ff"
+        },
+        {
+          "code": 16,
+          "delta": 0,
+          "sum": 65535,
+          "relative": 65535,
+          "onset": 64768,
+          "duration": 512,
+          "dataHex": "00000001ff"
+        },
+        {
+          "code": 15,
+          "delta": 0,
+          "sum": 65535,
+          "relative": 65535,
+          "onset": -254,
+          "duration": 65534,
+          "dataHex": "0000ff7fff"
+        },
+        {
+          "code": 16,
+          "delta": 0,
+          "sum": 65535,
+          "relative": 65535,
+          "onset": -254,
+          "duration": 65534,
+          "dataHex": "0000ff7fff"
+        },
+        {
+          "code": 15,
+          "delta": 0,
+          "sum": 65535,
+          "relative": 65535,
+          "onset": -256,
+          "duration": 65536,
+          "dataHex": "00000080ff"
+        },
+        {
+          "code": 16,
+          "delta": 0,
+          "sum": 65535,
+          "relative": 65535,
+          "onset": -256,
+          "duration": 65536,
+          "dataHex": "00000080ff"
+        },
+        {
+          "code": 15,
+          "delta": 0,
+          "sum": 65535,
+          "relative": 65535,
+          "onset": -65790,
+          "duration": 131070,
+          "dataHex": "0000ffffff"
+        },
+        {
+          "code": 16,
+          "delta": 0,
+          "sum": 65535,
+          "relative": 65535,
+          "onset": -65790,
+          "duration": 131070,
+          "dataHex": "0000ffffff"
+        }
+      ]
+    },
+    "emptyV6": {
+      "hex": "03150000000602ffffffff00000080009cffffffff",
+      "headerHex": "03150000000602ffffffff00000080009c",
+      "payloadHex": "",
+      "crc": 4294967295,
+      "headerBytes": 17,
+      "blockBytes": 21,
+      "version": 3,
+      "type": 0,
+      "family": 0,
+      "familyVersion": 6,
+      "extension": 2,
+      "sessionId": 4294967295,
+      "timestampSeconds": 2147483648,
+      "profile": "f0v6",
+      "expected": []
+    },
+    "truncatedV2": {
+      "hex": "02160000000202ffffffff000000809803010050942d",
+      "headerHex": "02160000000202ffffffff0000008098",
+      "payloadHex": "03010050",
+      "crc": 11668,
+      "headerBytes": 16,
+      "blockBytes": 22,
+      "version": 2,
+      "type": 0,
+      "family": 0,
+      "familyVersion": 2,
+      "extension": 2,
+      "sessionId": 4294967295,
+      "timestampSeconds": 2147483648,
+      "profile": "f0v2",
+      "expected": [
+        {
+          "code": 3,
+          "delta": null,
+          "sum": 0,
+          "relative": 0,
+          "onset": 0,
+          "duration": null,
+          "dataHex": "010050"
+        }
+      ]
+    },
+    "snoresUnknownV6": {
+      "hex": "031c0000000602ffffffff00000080011204ba12ffffffff1bdd672f",
+      "headerHex": "031c0000000602ffffffff00000080011204ba",
+      "payloadHex": "12ffffffff",
+      "crc": 795335963,
+      "headerBytes": 19,
+      "blockBytes": 28,
+      "version": 3,
+      "type": 0,
+      "family": 0,
+      "familyVersion": 6,
+      "extension": 2,
+      "sessionId": 4294967295,
+      "timestampSeconds": 2147483648,
+      "profile": "f0v6",
+      "expected": [
+        {
+          "code": 18,
+          "delta": null,
+          "sum": 0,
+          "relative": 0,
+          "onset": 0,
+          "duration": null,
+          "dataHex": "ffffffff"
+        }
+      ]
+    }
+  }
+}

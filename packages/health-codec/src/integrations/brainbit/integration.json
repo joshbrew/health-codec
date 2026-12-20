@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "id": "brainbit",
+  "name": "BrainBit",
+  "kind": "integration",
+  "guide": "../../../BRAINFLOW-PROFILES.md",
+  "routes": [
+    {
+      "kind": "native",
+      "status": "BrainFlow preset reads implemented; device configuration/physical validation pending",
+      "sources": [
+        "../../../../health-codec-node/src/integrations/brainbit/brainflow.mjs",
+        "../../../../health-codec-node/src/integrations/brainflow/profiles.mjs",
+        "../../../../health-codec-node/src/integrations/brainflow/native.mjs"
+      ],
+      "entrypoints": [
+        "health-codec-node/profiles"
+      ]
+    }
+  ],
+  "shared": [],
+  "commonHandles": [
+    {
+      "name": "brainFlowProfileDevice",
+      "source": "../../../../health-codec-node/src/integrations/brainflow/profiles.mjs",
+      "import": "health-codec-node/profiles"
+    }
+  ]
+}

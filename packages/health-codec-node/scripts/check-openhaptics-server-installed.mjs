@@ -1,0 +1,8 @@
+import {writeFile} from 'node:fs/promises';
+import {pathToFileURL} from 'node:url';
+import {resolve} from 'node:path';
+import {runInstalledPackageProof} from './installed-package-proof.mjs';
+const pythonPath=process.env.HEALTH_CODEC_OPENHAPTICS_PYTHON;if(!pythonPath)throw Error('Set explicit HEALTH_CODEC_OPENHAPTICS_PYTHON');
+const binary=(name,env)=>pathToFileURL(resolve(process.env[env]??'.temp/openhaptics-final-native/'+name)).href;
+const result=await runInstalledPackageProof({name:'openhaptics-server',packages:['health-codec','health-codec-node'],pythonPath,typecheck:true,files:[['openhaptics-server-installed.mjs','proof.mjs'],['openhaptics-server-proof.mjs','flow.mjs'],['openhaptics-server-types.ts','consumer.ts'],[binary('monitor.dll','HEALTH_CODEC_OPENHAPTICS_MONITOR'),'monitor.dll'],[binary('fixture.dll','HEALTH_CODEC_OPENHAPTICS_FIXTURE'),'fixture.dll']]});
+if(process.env.HEALTH_CODEC_OPENHAPTICS_SERVER_INSTALLED_EVIDENCE)await writeFile(process.env.HEALTH_CODEC_OPENHAPTICS_SERVER_INSTALLED_EVIDENCE,JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify(result));

@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-11-03",
+  "serviceSchemaVersion": "3.5.0",
+  "documentationVersion": "3.5.x",
+  "status": "protocol-types-codecs-implemented",
+  "completedSteps": 1,
+  "totalSteps": 4,
+  "deviceBaselineComplete": false,
+  "references": [
+    {
+      "url": "https://docs.haply.co/specs/asyncapi/service_ws.yaml",
+      "bytes": 59505,
+      "sha256": "6c461220d1e841b98fce4045e98615154bd45b852f9efb530140bc1ca8c612b1"
+    },
+    {
+      "url": "https://docs.haply.co/specs/openapi/service_http.yaml",
+      "bytes": 76291,
+      "sha256": "aa52adc876391b17f102dff242e25ac07e696ee1c99db7282a158bb8d9fbe8c2"
+    }
+  ],
+  "counts": {
+    "wsSchemas": 45,
+    "httpSchemas": 43,
+    "httpOperations": 50
+  },
+  "generation": {
+    "source": "packages/health-codec/scripts/generate-haply-types.mjs",
+    "schemaFactsOnly": true,
+    "userSuppliedParsedJson": true,
+    "vendorDescriptionsCopied": false,
+    "runtimeDependencies": 0,
+    "executeAddition": "Protocol prose grants execute to each configure/command trigger;missing fields added to the corresponding interface facts. No command is executed."
+  },
+  "conflicts": [
+    {
+      "field": "joint angle units",
+      "guide": "Control Commands describes set_angular_position in degrees.",
+      "schema": "service_ws.yaml describes set_angular_position in radians.",
+      "policy": "Raw values only;no conversion or managed joint-position dispatch until resolved."
+    },
+    {
+      "field": "control persistence",
+      "guide": "Control Commands says per-tick controls are forgotten and device returns idle when sends stop.",
+      "schema": "Inverse3Commands.set_cursor_force describes force remaining active until overwritten or session end.",
+      "policy": "No automatic finite output or physical-stop claim is derived from silence."
+    },
+    {
+      "field": "SettingValue",
+      "schema": "type:object;description says any JSON type.",
+      "policy": "Schema-object contract is retained in explicit validators/types;scalar setting access requires clarification or raw host handling."
+    },
+    {
+      "field": "oneOf wireless state variants",
+      "schema": "Branches are structurally overlapping because most properties are optional.",
+      "policy": "Validate matching alternatives without inferring subtype;actual subtype remains config.type/sub_type and raw source data."
+    },
+    {
+      "field": "preset spelling",
+      "guide": "WebSocket prose example uses defaults.",
+      "schema": "Inverse3Configure.preset enum lists device_defaults.",
+      "policy": "Outbound enum follows the pinned schema;no alias is invented."
+    }
+  ],
+  "documentation": [
+    "https://docs.haply.co/inverseSDK/service/realtime/websocket-protocol/",
+    "https://docs.haply.co/inverseSDK/service/realtime/control-commands/",
+    "https://docs.haply.co/inverseSDK/service/session-configuration/sessions/",
+    "https://docs.haply.co/inverseSDK/service/events/",
+    "https://docs.haply.co/inverseSDK/service/commons/types/",
+    "https://docs.haply.co/inverseSDK/service/migrations/3.5/"
+  ],
+  "remaining": [
+    "Transport/common handles are implemented separately in monitor-source.json;this protocol entry remains inert.",
+    "Managed finite output remains gated by unit/persistence/stop contract conflicts.",
+    "HTTP non-default format modes and scalar SettingValue conflict remain explicit follow-ups.",
+    "Actual vendor service/device/model/firmware/platform and throughput acceptance remains priority1,last."
+  ]
+}

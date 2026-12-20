@@ -1,0 +1,889 @@
+{
+  "schemaVersion": 1,
+  "integration": "brainaccess",
+  "reviewedAt": "2026-10-31",
+  "selectedDirectStep": "3/3",
+  "status": "implemented",
+  "publicEntry": "health-codec-node/brainaccess/sdk",
+  "dataEntry": "health-codec/local/brainaccess/sdk",
+  "api": [
+    "inspectBrainAccessRuntime",
+    "inspectBrainAccessDevice",
+    "discoverBrainAccessSdk",
+    "createBrainAccessSdk",
+    "brainAccessSdkDevice"
+  ],
+  "nativeMethods": [
+    "read",
+    "metadata",
+    "runtime",
+    "getCapturePlan",
+    "getChargingSettings",
+    "getStatus",
+    "getBattery",
+    "getAnnotations",
+    "getCoreConfig",
+    "readLog",
+    "stats",
+    "close"
+  ],
+  "grantedNativeMethods": {
+    "annotate": [
+      "annotate"
+    ],
+    "clearAnnotations": [
+      "clearAnnotations"
+    ],
+    "charging": [
+      "setChargingSettings"
+    ],
+    "stream": [
+      "pause",
+      "resume"
+    ]
+  },
+  "headerAudit": {
+    "schemaVersion": 1,
+    "integration": "brainaccess",
+    "reviewedAt": "2026-10-31",
+    "source": {
+      "url": "https://www.brainaccess.ai/wp-content/uploads/downloads/BrainAccessSDK.zip",
+      "sha256": "4c9a29ebda36e5f11ea71be7c811c9a4370a82fb2e20d927a6a9f40d6f2a7271",
+      "bytes": 1183300,
+      "scope": "Public SDK C headers observed2026-10-31;paired with version3.6.1 exports. Vendor bodies/binaries not redistributed."
+    },
+    "headerFiles": [
+      {
+        "path": "annotation.h",
+        "bytes": 437,
+        "sha256": "0b1a7ba3f0ebc6571b8d55283055db274f291d0e505112a2ed7299b43dc70c07"
+      },
+      {
+        "path": "bacore.h",
+        "bytes": 6448,
+        "sha256": "022f73e2a08d28846ceed53dcef91cd03959b34d3ea183ca3d917aad8e7e858a"
+      },
+      {
+        "path": "battery_info.h",
+        "bytes": 599,
+        "sha256": "c19eae75a58d94033d260d7bc644516a5f214e0a4c40bb994e1089ae73796dd4"
+      },
+      {
+        "path": "ble_device.h",
+        "bytes": 374,
+        "sha256": "30daf8a1e1261f3a79002119f22a96fe3fa05e5e07ae0d11608c88b438da51f7"
+      },
+      {
+        "path": "callbacks.h",
+        "bytes": 2240,
+        "sha256": "e6fc0b7a0f6fec2d338f2ceaa98e802fed50aa1dfd77b21ddae0d327288dd504"
+      },
+      {
+        "path": "charging_settings.h",
+        "bytes": 754,
+        "sha256": "ac5934cf9a25651108740dc79586676277976185f0cdad442f855b06e1a583bc"
+      },
+      {
+        "path": "device_features.h",
+        "bytes": 2240,
+        "sha256": "71cc2c702754f4ac244d51c53801d33c2d0b7df78f828ca55e6d33e736def22d"
+      },
+      {
+        "path": "device_info.h",
+        "bytes": 620,
+        "sha256": "63f50f4d79f46d6259cea9b11f99a0db9e260f2bcb49616fdbc165632a230d34"
+      },
+      {
+        "path": "device_model.h",
+        "bytes": 804,
+        "sha256": "848455ba0feed121ddef713d36b750a335207ffe79635974a9b7cd6829482f4f"
+      },
+      {
+        "path": "dllexport.h",
+        "bytes": 2022,
+        "sha256": "7e8410b46a2c59e372d8817077a82cb079796279faf680859badaaa58c4bc432"
+      },
+      {
+        "path": "eeg_channel.h",
+        "bytes": 1720,
+        "sha256": "db1792e238e0b107e483d81cb541dec2fe1d3febec7847d9dfa6e0085cbd5ce9"
+      },
+      {
+        "path": "eeg_manager.h",
+        "bytes": 33507,
+        "sha256": "2e9bc062d6091448a6b8f1bf6b2b1c5719a55f532be9d44bf28cfb2c6da393ad"
+      },
+      {
+        "path": "error.h",
+        "bytes": 1698,
+        "sha256": "b617c7bc106c587b8f988348f705cf32c7de9376ba4c92bb4ff4a1fe0df5068c"
+      },
+      {
+        "path": "full_battery_info.h",
+        "bytes": 2030,
+        "sha256": "a3ebdc878ccc1b45386d64350b079d67164b85c673a9006cf8d737854d2db736"
+      },
+      {
+        "path": "gain_mode.h",
+        "bytes": 1254,
+        "sha256": "af4250ac2a05c0bbd83f7eb7e013e3c39aa8a1f49453a424f7d5c780721cdd55"
+      },
+      {
+        "path": "impedance_measurement_mode.h",
+        "bytes": 627,
+        "sha256": "12b8ce6d6e3e4ad507906c02b2b4fecea72c4b1bfde97074d77d3ff7277755fb"
+      },
+      {
+        "path": "log_level.h",
+        "bytes": 736,
+        "sha256": "ffb93845d589e815fe8a59402e1cd8f84decc4e4cc9fbe0d2673e67a6360f76c"
+      },
+      {
+        "path": "polarity.h",
+        "bytes": 494,
+        "sha256": "5c6ae6cb8b7f8a756fe4a7fe885b67d028c87717063c071356d8784812d5874e"
+      },
+      {
+        "path": "stream_rate.h",
+        "bytes": 800,
+        "sha256": "afabd482e8afa32acd7ffd7b1e05f19d221204b12e9684935eb260dbc4e85f78"
+      },
+      {
+        "path": "version.h",
+        "bytes": 906,
+        "sha256": "1b03b8a4ea1f49d9278ed1868e8707e1a7af8cba40ab70479130e3d745a61c82"
+      }
+    ],
+    "signatures": {
+      "ba_core_init": {
+        "returns": "ba_init_error",
+        "arguments": ""
+      },
+      "ba_core_get_config": {
+        "returns": "ba_error",
+        "arguments": "sBACORE_Config_t* config"
+      },
+      "ba_core_set_config": {
+        "returns": "ba_error",
+        "arguments": "sBACORE_Config_t* config"
+      },
+      "ba_core_get_version": {
+        "returns": "const ba_version*",
+        "arguments": ""
+      },
+      "ba_core_scan": {
+        "returns": "ba_error",
+        "arguments": "ba_ble_device** device_list, size_t* device_list_size"
+      },
+      "ba_core_close": {
+        "returns": "ba_init_error",
+        "arguments": ""
+      },
+      "ba_core_device_features_has_accel": {
+        "returns": "bool",
+        "arguments": "const ba_device_features* f"
+      },
+      "ba_core_device_features_has_gyro": {
+        "returns": "bool",
+        "arguments": "const ba_device_features* f"
+      },
+      "ba_core_device_features_is_bipolar": {
+        "returns": "bool",
+        "arguments": "const ba_device_features* f"
+      },
+      "ba_core_device_features_electrode_count": {
+        "returns": "uint8_t",
+        "arguments": "const ba_device_features* f"
+      },
+      "ba_core_device_features_get": {
+        "returns": "const ba_device_features*",
+        "arguments": "const ba_device_info* info"
+      },
+      "ba_eeg_manager_new": {
+        "returns": "ba_eeg_manager*",
+        "arguments": ""
+      },
+      "ba_eeg_manager_free": {
+        "returns": "void",
+        "arguments": "ba_eeg_manager* instance"
+      },
+      "ba_eeg_manager_connect": {
+        "returns": "ba_error",
+        "arguments": "ba_eeg_manager* instance, const char* device_name, ba_callback_future_bool callback, void* data"
+      },
+      "ba_eeg_manager_disconnect": {
+        "returns": "void",
+        "arguments": "ba_eeg_manager* instance"
+      },
+      "ba_eeg_manager_is_connected": {
+        "returns": "bool",
+        "arguments": "ba_eeg_manager* instance"
+      },
+      "ba_eeg_manager_start_stream": {
+        "returns": "ba_error",
+        "arguments": "ba_eeg_manager* instance, ba_callback_future_void callback, void* data"
+      },
+      "ba_eeg_manager_stop_stream": {
+        "returns": "ba_error",
+        "arguments": "ba_eeg_manager* instance, ba_callback_future_void callback, void* data"
+      },
+      "ba_eeg_manager_is_streaming": {
+        "returns": "bool",
+        "arguments": "const ba_eeg_manager* instance"
+      },
+      "ba_eeg_manager_get_battery_info": {
+        "returns": "ba_battery_info",
+        "arguments": "ba_eeg_manager* instance"
+      },
+      "ba_eeg_manager_load_config": {
+        "returns": "ba_error",
+        "arguments": "ba_eeg_manager* instance, ba_callback_future_void callback, void* data"
+      },
+      "ba_eeg_manager_get_charging_settings": {
+        "returns": "ba_charging_settings",
+        "arguments": "ba_eeg_manager* instance"
+      },
+      "ba_eeg_manager_set_charging_settings": {
+        "returns": "bool",
+        "arguments": "ba_eeg_manager* instance, ba_charging_settings settings"
+      },
+      "ba_eeg_manager_set_channel_enabled": {
+        "returns": "void",
+        "arguments": "ba_eeg_manager* instance, ba_eeg_channel ch, bool state"
+      },
+      "ba_eeg_manager_set_channel_gain": {
+        "returns": "void",
+        "arguments": "ba_eeg_manager* instance, ba_eeg_channel ch, ba_gain_mode g"
+      },
+      "ba_eeg_manager_set_channel_bias": {
+        "returns": "void",
+        "arguments": "ba_eeg_manager* instance, ba_eeg_channel ch"
+      },
+      "ba_eeg_manager_set_impedance_mode": {
+        "returns": "void",
+        "arguments": "ba_eeg_manager* instance, ba_impedance_measurement_mode mode"
+      },
+      "ba_eeg_manager_set_data_stream_rate": {
+        "returns": "ba_error",
+        "arguments": "ba_eeg_manager* instance, ba_data_stream_rate rate"
+      },
+      "ba_eeg_manager_get_device_info": {
+        "returns": "const ba_device_info*",
+        "arguments": "const ba_eeg_manager* instance"
+      },
+      "ba_eeg_manager_get_channel_index": {
+        "returns": "size_t",
+        "arguments": "const ba_eeg_manager* instance, ba_eeg_channel ch"
+      },
+      "ba_eeg_manager_get_sample_frequency": {
+        "returns": "ba_data_stream_rate",
+        "arguments": "const ba_eeg_manager* instance"
+      },
+      "ba_eeg_manager_set_callback_chunk": {
+        "returns": "void",
+        "arguments": "ba_eeg_manager* instance, ba_callback_chunk callback, void* data"
+      },
+      "ba_eeg_manager_set_callback_battery": {
+        "returns": "void",
+        "arguments": "ba_eeg_manager* instance, ba_callback_battery callback, void* data"
+      },
+      "ba_eeg_manager_set_callback_disconnect": {
+        "returns": "void",
+        "arguments": "ba_eeg_manager* instance, ba_callback_disconnect callback, void* data"
+      },
+      "ba_eeg_manager_annotate": {
+        "returns": "ba_error",
+        "arguments": "ba_eeg_manager* instance, const char* annotation"
+      },
+      "ba_eeg_manager_start_update": {
+        "returns": "ba_error",
+        "arguments": "ba_eeg_manager* instance, ba_callback_ota_update callback, void* data"
+      },
+      "ba_eeg_manager_get_annotations": {
+        "returns": "void",
+        "arguments": "const ba_eeg_manager* instance, ba_annotation** annotations, size_t* annotations_size"
+      },
+      "ba_eeg_manager_clear_annotations": {
+        "returns": "void",
+        "arguments": "ba_eeg_manager* instance"
+      },
+      "ba_gain_mode_to_multiplier": {
+        "returns": "int",
+        "arguments": "ba_gain_mode g"
+      },
+      "ba_multiplier_to_gain_mode": {
+        "returns": "ba_gain_mode",
+        "arguments": "int g"
+      },
+      "ba_is_version_compatible": {
+        "returns": "bool",
+        "arguments": "const ba_version* expected, const ba_version* actual"
+      }
+    },
+    "constants": {
+      "bacore.h": {
+        "BA_INIT_ERROR_UNKNOWN": 255,
+        "BA_INIT_ERROR_OK": 0,
+        "BA_INIT_ERROR_CONFIG_TYPE": 1,
+        "BA_INIT_ERROR_WRONG_ADAPTER_VALUE": 2,
+        "BA_INIT_ERROR_INCOMPATIBLE_VERSION": 3,
+        "BA_INIT_ERROR_NOT_ENABLED": 4,
+        "BA_INIT_ERROR_NOT_FOUND": 5,
+        "BA_INIT_ERROR_CONFIG_PARSE": 6,
+        "BA_INIT_ERROR_INVALID_PATH": 8,
+        "BA_INIT_WARNING_ALREADY_INITIALIZED": 7
+      },
+      "device_model.h": {
+        "BA_DEVICE_MODEL_MINI_V2": 0,
+        "BA_DEVICE_MODEL_MIDI": 1,
+        "BA_DEVICE_MODEL_MAXI": 2,
+        "BA_DEVICE_MODEL_EMG": 3,
+        "BA_DEVICE_MODEL_HALO": 4,
+        "BA_DEVICE_MODEL_HALO_V2": 5,
+        "BA_DEVICE_MODEL_UNKNOWN": 255
+      },
+      "eeg_channel.h": {
+        "BA_EEG_CHANNEL_ID_SAMPLE_NUMBER": 0,
+        "BA_EEG_CHANNEL_ID_ELECTRODE_MEASUREMENT": 1,
+        "BA_EEG_CHANNEL_ID_ELECTRODE_CONTACT_P": 513,
+        "BA_EEG_CHANNEL_ID_ELECTRODE_CONTACT": 1025,
+        "BA_EEG_CHANNEL_ID_ELECTRODE_CONTACT_N": 1537,
+        "BA_EEG_CHANNEL_ID_DIGITAL_INPUT": 2049,
+        "BA_EEG_CHANNEL_ID_GYROSCOPE": 2497,
+        "BA_EEG_CHANNEL_ID_ACCELEROMETER": 2561,
+        "BA_EEG_CHANNEL_ID_STREAMING": 2625
+      },
+      "error.h": {
+        "BA_ERROR_OK": 0,
+        "BA_ERROR_CONNECTION": 1,
+        "BA_ERROR_UNSUPPORTED_DEVICE": 2,
+        "BA_ERROR_WRONG_VALUE": 3,
+        "BA_ERROR_BLUETOOTH_DISABLED": 4,
+        "BA_ERROR_BLUETOOTH_ADAPTER_NOT_FOUND": 5,
+        "BA_ERROR_ADAPTER_OUT_OF_INDEX": 6,
+        "BA_ERROR_UPDATE_FILE_NOT_FOUND": 7,
+        "BA_ERROR_UPDATE_INITIATED_UNSUCCESSFULLY": 8,
+        "BA_ERROR_UPDATE_FAILED_DEVICE_DISCONNECTED": 9,
+        "BA_ERROR_ANNOTATION_UNAVAILABLE_CALIBRATING": 10,
+        "BA_ERROR_NO_DEVICES_FOUND": 11,
+        "BA_ERROR_NOT_ALL_MANAGERS_CLOSED": 12,
+        "BA_ERROR_CORE_NOT_INITIALIZED": 13,
+        "BA_ERROR_PATH_NOT_FOUND": 14,
+        "BA_ERROR_UNKNOWN": 255
+      },
+      "gain_mode.h": {
+        "BA_GAIN_MODE_X1": 0,
+        "BA_GAIN_MODE_X2": 1,
+        "BA_GAIN_MODE_X4": 2,
+        "BA_GAIN_MODE_X6": 3,
+        "BA_GAIN_MODE_X8": 4,
+        "BA_GAIN_MODE_X12": 5,
+        "BA_GAIN_MODE_UNKNOWN": 255
+      },
+      "impedance_measurement_mode.h": {
+        "BA_IMPEDANCE_MEASUREMENT_MODE_OFF": 0,
+        "BA_IMPEDANCE_MEASUREMENT_MODE_HZ_7_8": 1,
+        "BA_IMPEDANCE_MEASUREMENT_MODE_HZ_31_2": 2
+      },
+      "log_level.h": {
+        "BA_LOG_LEVEL_VERBOSE": 0,
+        "BA_LOG_LEVEL_DEBUG": 1,
+        "BA_LOG_LEVEL_INFO": 2,
+        "BA_LOG_LEVEL_WARNING": 3,
+        "BA_LOG_LEVEL_ERROR": 4
+      },
+      "polarity.h": {
+        "BA_POLARITY_NONE": 0,
+        "BA_POLARITY_BOTH": 1,
+        "BA_POLARITY_POSITIVE": 2,
+        "BA_POLARITY_NEGATIVE": 3
+      },
+      "stream_rate.h": {
+        "BA_DATA_STREAM_RATE_16K_HZ": 0,
+        "BA_DATA_STREAM_RATE_8K_HZ": 1,
+        "BA_DATA_STREAM_RATE_4K_HZ": 2,
+        "BA_DATA_STREAM_RATE_2K_HZ": 3,
+        "BA_DATA_STREAM_RATE_1K_HZ": 4,
+        "BA_DATA_STREAM_RATE_500_HZ": 5,
+        "BA_DATA_STREAM_RATE_250_HZ": 6
+      }
+    },
+    "structureFields": {
+      "CoreConfig": [
+        {
+          "name": "log_buffer_size",
+          "cType": "size_t",
+          "arrayLength": null
+        },
+        {
+          "name": "log_path",
+          "cType": "char",
+          "arrayLength": 200
+        },
+        {
+          "name": "log_level",
+          "cType": "ba_log_level",
+          "arrayLength": null
+        },
+        {
+          "name": "append_logs",
+          "cType": "bool",
+          "arrayLength": null
+        },
+        {
+          "name": "timestamps_enabled",
+          "cType": "bool",
+          "arrayLength": null
+        },
+        {
+          "name": "autoflush",
+          "cType": "bool",
+          "arrayLength": null
+        },
+        {
+          "name": "thread_ids_enabled",
+          "cType": "bool",
+          "arrayLength": null
+        },
+        {
+          "name": "chunk_size",
+          "cType": "size_t",
+          "arrayLength": null
+        },
+        {
+          "name": "enable_logs",
+          "cType": "bool",
+          "arrayLength": null
+        },
+        {
+          "name": "update_path",
+          "cType": "char",
+          "arrayLength": 200
+        },
+        {
+          "name": "adapter_index",
+          "cType": "uint8_t",
+          "arrayLength": null
+        }
+      ],
+      "ChargingSettings": [
+        {
+          "name": "enabled_on_while_charging",
+          "cType": "bool",
+          "arrayLength": null
+        },
+        {
+          "name": "sleep_timeout",
+          "cType": "uint8_t",
+          "arrayLength": null
+        }
+      ]
+    },
+    "native64BitLayouts": {
+      "CoreConfig": {
+        "size": 432,
+        "alignment": 8,
+        "offsets": {
+          "log_buffer_size": 0,
+          "log_path": 8,
+          "log_level": 208,
+          "append_logs": 209,
+          "timestamps_enabled": 210,
+          "autoflush": 211,
+          "thread_ids_enabled": 212,
+          "chunk_size": 216,
+          "enable_logs": 224,
+          "update_path": 225,
+          "adapter_index": 425
+        }
+      },
+      "ChargingSettings": {
+        "size": 2,
+        "alignment": 1,
+        "offsets": {
+          "enabled_on_while_charging": 0,
+          "sleep_timeout": 1
+        }
+      }
+    },
+    "reconciledContracts": [
+      "Sampling getter returns uint8 rate code0..6. Published Python wrapper maps the code to Hz;health-codec does the same and preserves requested rate without fallback.",
+      "core_close returns uint8 ba_init_error. Preserve actual status;only0 can contribute to clean shutdown.",
+      "CoreConfig log_level is uint8,not Python c_int. Following bool offsets209..212 matter even though total432-byte size matches.",
+      "ChargingSettings is bool enabled first,unsigned uint8 timeout second. Python unused signed/reversed structure is not authoritative.",
+      "Bias setter has manager and channel only. Do not pass Python wrapper polarity argument.",
+      "C model codes0MINI_V2,1MIDI,2MAXI,3EMG,4HALO,5HALO_V2 are raw SDK model codes,not marketing/product acceptance."
+    ],
+    "supplementalPythonContract": [
+      "get_stream_channel_data_types export/type table from pinned Python3.6.1 callback source;not declared in this header set"
+    ],
+    "excludedOperations": [
+      "OTA requires a separate explicit firmware/model/rollback and signed-image policy;no automatic update or update-path setter",
+      "Full-battery callback/type is declared but no callable full-battery getter exists in shipped manager header;no fabricated method"
+    ],
+    "vendorImported": false,
+    "nativeCoreInitialized": false,
+    "physicalHardware": false
+  },
+  "syntheticResourceAudit": {
+    "schemaVersion": 1,
+    "integration": "brainaccess",
+    "reviewedAt": "2026-10-31",
+    "kind": "synthetic-copy-and-lifetime-only",
+    "pythonVersion": "3.11.0",
+    "platform": "win32",
+    "throughput": {
+      "chunks": 10000,
+      "rows": 13,
+      "samplesPerChunk": 64,
+      "rawBytesPerChunk": 3776,
+      "elapsedSeconds": 0.1400885000039125,
+      "chunksPerSecond": 71383.44689050646,
+      "rawMiBPerSecond": 257.05709024291264,
+      "includes": [
+        "synchronous C-pointer owned copies",
+        "bounded deque admission",
+        "identity verification",
+        "queue consumption"
+      ],
+      "excludes": [
+        "real native SDK",
+        "Bluetooth/driver timing",
+        "pipe serialization",
+        "Node/common projection",
+        "network consumers",
+        "signal processing"
+      ]
+    },
+    "resources": {
+      "copyIterationsWithTracing": 1000,
+      "pauseResumeCyclesWithTracing": 1000,
+      "fixedLifetimeCallbackObjects": 5,
+      "activeFutureRecordsAfterTransitions": 0,
+      "queueChunksAtEnd": 0,
+      "queueBytesAtEnd": 0,
+      "pythonTracedRetainedGrowthBytes": 4024,
+      "pythonTracedPeakBytes": 175126,
+      "nativeSdkHeapBoundClaimed": false,
+      "processRssBoundClaimed": false,
+      "managerCallsInSteadyStateCallback": 0,
+      "perSampleMessages": 0,
+      "cleanShutdown": true
+    },
+    "physicalHardware": false,
+    "vendorSdkLoaded": false
+  },
+  "installedPackageProof": {
+    "offlineTarballInstall": "passed",
+    "installedPackages": [
+      "health-codec",
+      "health-codec-node"
+    ],
+    "optionalBackendsInstalled": false,
+    "workspaceLinks": false,
+    "proof": {
+      "isolatedCtypesCallbacks": true,
+      "commonNativeHandles": true,
+      "exactAllSdkDtypes": true,
+      "smallAndWideBigints": true,
+      "ownedNativeBuffers": true,
+      "acknowledgedCleanup": true,
+      "acquisitionWorkerHttp": true,
+      "readOnlyNativeMethods": true,
+      "grantScopedControls": true,
+      "controlAllowlistHttp": true,
+      "fixedPlanResume": true,
+      "optionalBackendsInstalled": 0,
+      "vendorSdkLoaded": false,
+      "physicalHardware": false
+    }
+  },
+  "actualNativeLibraryInspection": {
+    "file": "bacore.dll",
+    "sha256": "ebe99332fd78946c144804d7d3df844d89a8721e05856aa6a32bf25272ab1213",
+    "runtime": {
+      "profile": "brainaccess-c-3.6.1",
+      "coreVersion": {
+        "major": 3,
+        "minor": 6,
+        "patch": 1
+      },
+      "sizeTBits": 64,
+      "byteOrder": "little",
+      "platform": "win32",
+      "vendorPythonImported": false,
+      "symbols": [
+        "ba_core_get_version",
+        "ba_core_init",
+        "ba_core_close",
+        "ba_core_get_config",
+        "ba_core_set_config",
+        "ba_core_scan",
+        "ba_eeg_manager_new",
+        "ba_eeg_manager_free",
+        "ba_eeg_manager_connect",
+        "ba_eeg_manager_disconnect",
+        "ba_eeg_manager_is_connected",
+        "ba_eeg_manager_is_streaming",
+        "ba_eeg_manager_start_stream",
+        "ba_eeg_manager_stop_stream",
+        "ba_eeg_manager_load_config",
+        "ba_eeg_manager_set_channel_enabled",
+        "ba_eeg_manager_set_channel_gain",
+        "ba_eeg_manager_set_channel_bias",
+        "ba_eeg_manager_set_impedance_mode",
+        "ba_eeg_manager_set_data_stream_rate",
+        "ba_eeg_manager_get_device_info",
+        "ba_eeg_manager_get_sample_frequency",
+        "ba_eeg_manager_get_channel_index",
+        "ba_eeg_manager_get_stream_channel_data_types",
+        "ba_eeg_manager_get_battery_info",
+        "ba_eeg_manager_get_annotations",
+        "ba_eeg_manager_annotate",
+        "ba_eeg_manager_clear_annotations",
+        "ba_eeg_manager_get_charging_settings",
+        "ba_eeg_manager_set_charging_settings",
+        "ba_eeg_manager_set_callback_chunk",
+        "ba_eeg_manager_set_callback_battery",
+        "ba_eeg_manager_set_callback_disconnect",
+        "ba_core_device_features_get",
+        "ba_core_device_features_has_gyro",
+        "ba_core_device_features_has_accel",
+        "ba_core_device_features_is_bipolar",
+        "ba_core_device_features_electrode_count"
+      ],
+      "structSizes": {
+        "Version": 3,
+        "DeviceInfo": 24,
+        "Battery": 3,
+        "ChargingSettings": 2,
+        "BleDevice": 16,
+        "Annotation": 16,
+        "CoreConfig": 432
+      }
+    },
+    "baCoreInitCalled": false,
+    "managerCreated": false,
+    "physicalHardware": false,
+    "scope": "Version/export lookup only;other SDK structure calls/device/driver/platform acceptance remain unverified"
+  },
+  "source": {
+    "archive": {
+      "url": "https://pypi.org/project/brainaccess/3.6.1/",
+      "archive": "brainaccess-3.6.1.tar.gz",
+      "sha256": "1e8b5f219ebe579f3a1233e895bfeeeb4ed9b419463d83292be8629f0f817111",
+      "license": "Proprietary;no vendor bodies/runtime/recordings redistributed"
+    },
+    "sourceFileCount": 19,
+    "sourceFiles": [
+      {
+        "path": "LICENSE.md",
+        "bytes": 11356,
+        "sha256": "d97702e4ac66e47cc70218ceb4a2ff36f40c4353851451c4e18f34221ae0b46c"
+      },
+      {
+        "path": "brainaccess/core/__init__.py",
+        "bytes": 14750,
+        "sha256": "cb7f49b0a77eae144f5502258c2d40f32186b9355761b068a7bf33fde744ed2c"
+      },
+      {
+        "path": "brainaccess/core/eeg_manager.py",
+        "bytes": 31615,
+        "sha256": "225bbe4a56b301134a4078895eebbfe1b79dff72af2ed1afb043ba99ed92a6a4"
+      },
+      {
+        "path": "brainaccess/core/eeg_channel.py",
+        "bytes": 1571,
+        "sha256": "8747c48d0b50046043fe6bad2d30736cb6d4e9a076454ac061f504ea046844ca"
+      },
+      {
+        "path": "brainaccess/core/device_features.py",
+        "bytes": 3073,
+        "sha256": "820d4321c15dd5e289f25ab82004fa566e51928f4b3c87c78e359ed54b58bf75"
+      },
+      {
+        "path": "brainaccess/core/version.py",
+        "bytes": 1786,
+        "sha256": "19c36bf0b04933e94929843d6a98bbcc055ac09f6fcade9e5d120704d28c0a26"
+      },
+      {
+        "path": "brainaccess/core/device_info.py",
+        "bytes": 1363,
+        "sha256": "910eb885a6e738afa09e5c9aa19a96cfad673af4c955899f339c6e49cf49eb71"
+      },
+      {
+        "path": "brainaccess/core/battery_info.py",
+        "bytes": 836,
+        "sha256": "362d427ef939fc817ccfdf54df27cf72eec009e82996cedc6d7b17943349b641"
+      },
+      {
+        "path": "brainaccess/core/annotation.py",
+        "bytes": 904,
+        "sha256": "4cb6fa33c6958aa68e1fd38950b3776ec37a8e3e709850d39eca523e84760f53"
+      },
+      {
+        "path": "brainaccess/core/ble_device.py",
+        "bytes": 853,
+        "sha256": "e5642fd606bf8f9b178a33ea127db43ab0fbda4f12440f17fbe5d57ebf100757"
+      },
+      {
+        "path": "brainaccess/core/sBacore_config_t.py",
+        "bytes": 1960,
+        "sha256": "32b4c2b1a214d3a6389ea4b92335d7e1676a6008bd932f5e06156aa97fabebcd"
+      },
+      {
+        "path": "brainaccess/core/device_model.py",
+        "bytes": 686,
+        "sha256": "623345ce22e2bd9ac813168cbb9047f2067935f0acf6ad0a5e2300dc7ecdfe8e"
+      },
+      {
+        "path": "brainaccess/core/stream_rate.py",
+        "bytes": 1864,
+        "sha256": "ceff3be2227950614056900e35c49aa5bb7ad34e62e8e5799ed6802a3ce2ef4c"
+      },
+      {
+        "path": "brainaccess/core/gain_mode.py",
+        "bytes": 1902,
+        "sha256": "3e2608187bedd5323c53b0d7524ca3a5810a896edadd305ac7cd36da9dcc949b"
+      },
+      {
+        "path": "brainaccess/core/polarity.py",
+        "bytes": 580,
+        "sha256": "e76ffa4af42b50394047c08ff8e26cd09b55816198db013c2714fdbda09f9d46"
+      },
+      {
+        "path": "brainaccess/core/log_level.py",
+        "bytes": 699,
+        "sha256": "234cc98f58453c32ca474ade4e8b94fd77a81918c3bdaa2ee1e34c8aee4a11af"
+      },
+      {
+        "path": "brainaccess/core/impedance_measurement_mode.py",
+        "bytes": 728,
+        "sha256": "e4cb9383e729356865064a982c3760c5fa701751d909dd18bed6f13f1e2a3f99"
+      },
+      {
+        "path": "brainaccess/utils/exceptions.py",
+        "bytes": 4238,
+        "sha256": "73fd753e2f7b46a691896e1bd9f71da0bd9d5fdda20454e9d7a41ffaf38ba790"
+      },
+      {
+        "path": "brainaccess/libload.py",
+        "bytes": 1429,
+        "sha256": "99c919d6b57e36f5f590eae1ea925ca982ec6b38adeeb2981f05174baa945006"
+      }
+    ],
+    "cReference": "https://www.brainaccess.ai/documentation/c-api/3.6.1/module.html",
+    "pythonReference": "https://www.brainaccess.ai/documentation/python-api/3.6.1/_modules/brainaccess/core/eeg_manager.html"
+  },
+  "contracts": {
+    "profile": "brainaccess-c-3.6.1",
+    "sizeTBits": 64,
+    "byteOrder": "little",
+    "platforms": [
+      "win32",
+      "linux"
+    ],
+    "nativeManagerOwner": "one process main thread;callbacks copy only after first dtype-table read",
+    "startReadiness": "connect+config+start callbacks,state checks and first copied data",
+    "settingPlan": "immutable explicit enabled/disabled channels,gain multipliers,bias,impedance and requested rate;optional core/log patch readback before manager creation;plan provenance not per-channel verification",
+    "samplingFrequencyGetter": "C uint8 enum0..6 mapped to16000..250Hz,as the published Python method does;exact requested-rate check,no fallback",
+    "controls": "literal grants expose exact methods;dynamic lists optional hints;backend independently validates grants;remote mapping/allowlist separate",
+    "resume": "stop callback/state and counted FIFO discard;reapply complete specified plan;config/start/first-data barriers and unchanged full row/type/rate check before release",
+    "futureCallbacks": "two permanent callbacks + unique integer tokens;ignore stale/duplicate completions;five callbacks retained per manager,not per operation",
+    "rowMap": "complete observed indices against known IDs plus caller-declared extras;unresolved rows fail",
+    "nativeCallbackTypeQueries": "once on first data,following pinned Python callback contract;later callbacks make no manager calls",
+    "nativeQueue": "O(1),count/retained-byte bounds,no overwrite;admitted counts are not native packet/loss counts",
+    "requests": "one native request at a time,16 bounded pending operations;one raw reader;status reads coexist without stealing data",
+    "standaloneRecordingStopped": false,
+    "automaticPolling": false,
+    "automaticRetryOrReconnect": false,
+    "data": "all SDK dtypes and exact counters/source clocks/raw rows;no waveform/IMU conversion or inferred UTC/sample-loss/impedance"
+  },
+  "bounds": {
+    "defaultQueuedChunks": 256,
+    "maxQueuedChunks": 8192,
+    "defaultQueuedBytes": 8388608,
+    "maxQueuedBytes": 67108864,
+    "defaultChunkBytes": 1048576,
+    "maxChunkBytes": 4194304,
+    "defaultSamples": 4096,
+    "maxSamples": 65536,
+    "defaultValues": 262144,
+    "maxValues": 1048576,
+    "maxRows": 256,
+    "maxPipeFrameBytes": 8388608,
+    "transitionTimeoutMs": 5000,
+    "parentTimeoutMs": 30000,
+    "closeTimeoutMs": 15000,
+    "idleLeaseMs": 30000,
+    "maxPendingOperations": 16,
+    "discoveryDefaultDevices": 64,
+    "discoveryMaxDevices": 256,
+    "annotationMaxNativeRecords": 4096,
+    "annotationPageRecords": 256,
+    "annotationMaxBytesPerRecord": 1024,
+    "logPageDefaultBytes": 65536,
+    "logPageMaxBytes": 1048576,
+    "totalNativeDriverOrProcessHeapBound": false
+  },
+  "cleanup": {
+    "normal": "stop callback/state check,unregister callbacks,disconnect,5sWindows/1sLinux settle,free once,core-close call and actual process exit",
+    "uncertain": "keep callback/manager references quarantined,never free an unresolved native transition;owned process exits/is terminated after parent grace",
+    "coreCloseStatus": "exact uint8 C status,0 required for clean;null if no call",
+    "deviceRecordingStopped": false
+  },
+  "reconciledContracts": [
+    "Sampling getter returns uint8 rate code0..6. Published Python wrapper maps the code to Hz;health-codec does the same and preserves requested rate without fallback.",
+    "core_close returns uint8 ba_init_error. Preserve actual status;only0 can contribute to clean shutdown.",
+    "CoreConfig log_level is uint8,not Python c_int. Following bool offsets209..212 matter even though total432-byte size matches.",
+    "ChargingSettings is bool enabled first,unsigned uint8 timeout second. Python unused signed/reversed structure is not authoritative.",
+    "Bias setter has manager and channel only. Do not pass Python wrapper polarity argument.",
+    "C model codes0MINI_V2,1MIDI,2MAXI,3EMG,4HALO,5HALO_V2 are raw SDK model codes,not marketing/product acceptance."
+  ],
+  "ambiguities": [
+    "Callback dtype-table export is pinned from Python3.6.1 source and actual DLL but absent from shipped C headers;actual ABI/model/driver/platform acceptance remains priority1"
+  ],
+  "models": {
+    "BA_DEVICE_MODEL_MINI_V2": 0,
+    "BA_DEVICE_MODEL_MIDI": 1,
+    "BA_DEVICE_MODEL_MAXI": 2,
+    "BA_DEVICE_MODEL_EMG": 3,
+    "BA_DEVICE_MODEL_HALO": 4,
+    "BA_DEVICE_MODEL_HALO_V2": 5,
+    "BA_DEVICE_MODEL_UNKNOWN": 255
+  },
+  "excludedOperations": [
+    "OTA requires a separate explicit firmware/model/rollback and signed-image policy;no automatic update or update-path setter",
+    "Full-battery callback/type is declared but no callable full-battery getter exists in shipped manager header;no fabricated method"
+  ],
+  "validation": {
+    "nativeNodeTests": 27,
+    "nativeWorkerHttp": 1,
+    "existingSdkSourceHttp": 1,
+    "sharedProcessRegressions": 3,
+    "canonicalPythonWireRegressions": 2,
+    "pythonLifetimeChecks": 16,
+    "coreSdkSourceChecks": 20,
+    "coreLslRegressions": 15,
+    "offlineTwoPackageInstall": 1,
+    "actualVersionExportInspection": 1,
+    "headerFactsAndIndependentLayouts": 1,
+    "syntheticResourceProof": 1,
+    "totalFocusedChecks": 89,
+    "strictNodeAndCoreConsumerHints": "passed",
+    "runtimeDependenciesCore": 0,
+    "vendorPythonImported": false,
+    "numpyOrAnalysisPackageRequired": false,
+    "optionalBackendsBundled": false,
+    "vendorSourceBodiesBundled": false,
+    "physicalHardware": false,
+    "fullSuiteRerun": false
+  },
+  "remaining": [
+    "Verified direct BLE byte protocol/golden vectors;no independent BLE decoder claimed",
+    "Physical/current firmware/driver/platform/radio timing and sustained acceptance priority1,last",
+    "Other publisher/recording formats and computed impedance contracts remain separate",
+    "OTA requires a separate explicit firmware/model/rollback and signed-image policy;no automatic update or update-path setter",
+    "Full-battery callback/type is declared but no callable full-battery getter exists in shipped manager header;no fabricated method"
+  ]
+}

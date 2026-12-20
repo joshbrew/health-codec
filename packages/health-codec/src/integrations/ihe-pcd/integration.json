@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "id": "ihe-pcd",
+  "name": "IHE DEV/PCD-01 observations / WCM integer waveforms",
+  "kind": "integration",
+  "guide": "../../../IHE-PCD.md",
+  "routes": [
+    {
+      "kind": "codec",
+      "status": "Typed PCD-01/ORU_R01 reports,all20 OBX field projections,scoped numeric hierarchy,CWE/EI/CX/native data,14 WCM attributes,three timing rules,exact count/rational helpers and report-once selection;not a full profile/clinical validator",
+      "sources": [
+        "types.ts",
+        "config.ts",
+        "fields.ts",
+        "attributes.ts",
+        "codec.ts",
+        "waveforms.ts",
+        "numeric.ts",
+        "select.ts",
+        "device.ts",
+        "../../clinical/ihe-pcd.ts"
+      ],
+      "entrypoints": [
+        "health-codec/clinical/ihe-pcd"
+      ]
+    },
+    {
+      "kind": "native",
+      "status": "Existing built-in-only HL7 TCP/verified TLS and accepted-socket route;one owned demand-driven cursor,abort/deadline/cleanup,native explicit2.6 ACK and worker HTTP synthetically tested;site/device/profile/clinical acceptance pending",
+      "sources": [
+        "../../../../health-codec-node/src/integrations/ihe-pcd/client.mjs",
+        "../../../../health-codec-node/src/ihe-pcd.mjs",
+        "../../../../health-codec-node/src/ihe-pcd.d.ts"
+      ],
+      "entrypoints": [
+        "health-codec-node/ihe-pcd"
+      ]
+    }
+  ],
+  "shared": [
+    {
+      "path": "../hl7-v2/codec.ts",
+      "description": "Lossless structural ER7 parser and owned native bytes"
+    },
+    {
+      "path": "../hl7-v2/ack.ts",
+      "description": "Canonical explicit ACK policy/generation/correlation;2.6 general envelope added without automatic sending"
+    },
+    {
+      "path": "../../../../health-codec-node/src/integrations/hl7-v2/link.mjs",
+      "description": "Owned demand-driven MLLP/TCP/verified TLS"
+    },
+    {
+      "path": "../../api/index.ts",
+      "description": "Common lifecycle/events stream and canonical api tools"
+    }
+  ],
+  "commonHandles": [
+    {
+      "name": "pcdDevice",
+      "source": "device.ts",
+      "import": "health-codec/clinical/ihe-pcd"
+    },
+    {
+      "name": "pcdDevice",
+      "source": "../../../../health-codec-node/src/integrations/ihe-pcd/client.mjs",
+      "import": "health-codec-node/ihe-pcd"
+    }
+  ]
+}

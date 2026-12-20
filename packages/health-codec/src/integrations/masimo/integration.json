@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "id": "masimo",
+  "name": "Masimo selected Radical-7 service ASCII1",
+  "kind": "integration",
+  "guide": "../../../MASIMO.md",
+  "routes": [
+    {
+      "kind": "serial",
+      "status": "Independent selected13928/4649A-0307 ASCII1 decoder/read-only owner/common getters implemented;synthetic/reference validation,physical/current firmware pending;consumer BLE/cloud/export contracts unresolved",
+      "sources": ["types.ts", "codec.ts", "client.ts", "device.ts", "../../local/byte-session.ts"],
+      "entrypoints": ["health-codec/local/masimo"]
+    },
+    {
+      "kind": "native-history",
+      "status": "Existing generic HealthKit workflow for records actually published by authorized app;host-confirmed native publisher/permissions/platform acceptance required,no vendor-specific waveform claim",
+      "sources": ["../../local/health/index.ts", "../../api/native-health.ts"],
+      "entrypoints": ["health-codec/local/health", "health-codec/api/sources"]
+    }
+  ],
+  "shared": [
+    {"path": "../../../../health-codec-node/examples/masimo-devices.mjs", "purpose": "Trusted selected TCP bridge registration for existing optional worker/HTTP server"},
+    {"path": "../../transports/serial/byte-port.ts", "purpose": "Optional selected owned Web Serial transport,no configuration writes from the adapter"},
+    {"path": "../../local/byte-session.ts", "purpose": "One canonical ownership/deadline/cleanup registry shared with Nonin"}
+  ],
+  "commonHandles": [
+    {"name": "masimoAscii1Device", "source": "device.ts", "import": "health-codec/local/masimo"}
+  ]
+}

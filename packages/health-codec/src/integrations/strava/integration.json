@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "id": "strava",
+  "name": "strava",
+  "kind": "integration",
+  "guide": "../../../STRAVA.md",
+  "routes": [
+    {
+      "kind": "cloud",
+      "status": "implemented",
+      "sources": [
+        "cloud/expected-strava.ts",
+        "cloud/strava.ts",
+        "device.ts"
+      ],
+      "entrypoints": [
+        "health-codec/cloud/strava"
+      ]
+    }
+  ],
+  "shared": [],
+  "commonHandles": [
+    {
+      "name": "stravaDevice",
+      "source": "device.ts",
+      "import": "health-codec/api/sources"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+export async function runProof({entry,fixture}){
+ const {decodeManusStruct,manusFingerPowers,manusEnums,decodeManusVibrationReceipt}=await import(entry),{landscape,ergonomics,rawDevice,timestamp}=await import(fixture);
+ const check=(v,m)=>{if(!v)throw Error(m);},profile=decodeManusStruct('Landscape',landscape),raw=decodeManusStruct('RawDeviceData',rawDevice),ergo=decodeManusStruct('ErgonomicsStream',ergonomics),clock=decodeManusStruct('ManusTimestamp','{"time":18446744073709551615}');
+ check(profile.data.settings.license.netSeats===2,'seats');check(raw.data.sensorData.length===2,'sensors');check(Object.is(raw.data.sensorData[0].position.x,-0),'signed zero');check(ergo.data.data[0].data.length===40,'ergonomics');check(clock.data.time===timestamp.time,'uint64');check(manusFingerPowers([0,.25,.5,.75,1])[4]===1,'powers');check(manusEnums.DeviceFamilyType.DeviceFamilyType_MetagloveAirHaptic===12,'family');
+ const receipt=decodeManusVibrationReceipt({gloveId:42,cueId:1n,expiresMonotonicNs:18446744073709551615n,sdkCode:0,accepted:true,powers:[0,.1,0,0,0],physicalConfirmation:'not-reported'});check(receipt.cueId===1n&&receipt.physicalConfirmation==='not-reported','pure native receipt');
+ return{namedDataWorkflow:true,landscape:true,rawTransforms:true,ergonomics40:true,exactUint64:true,signedZero:true,purePowerValidation:true,pureNativeHapticReceipts:true,transportOpened:false,sdkRuntimeExecuted:false,physicalOutput:false};
+}

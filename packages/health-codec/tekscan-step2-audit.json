@@ -1,0 +1,258 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-11-01",
+  "priority": 8,
+  "target": "tekscan",
+  "status": "in_progress",
+  "completedSteps": 2,
+  "totalSteps": 3,
+  "adapterImplemented": true,
+  "scope": "Selected Tekscan step2/3:canonical typed common profile/activity/explicit-unit pressure handles,full native .api connection and host-pinned optional readonly Node file worker/HTTP. One exclusive demand cursor,finite EOF,data-only source/expected/mapping snapshots and acknowledged/forced worker exit receipts.30focused checks,strict core/Node hints,public-fixture reference and actual browser-to-worker HTTP preserve original status,BigInt,nonfinites,clocks and shared frame references. No SDK/.NET/.FSX/direct-radio/current vendor acceptance claim;final source/model/resource/access audit next.",
+  "sources": [
+    {
+      "url": "https://www.tekscan.com/products-solutions/software/pressure-mapping-software-development-kit-sdk",
+      "boundary": "Manufacturer live SDK context;not complete method declarations/lifetime/error/calibration contract."
+    },
+    {
+      "url": "https://www.tekscan.com/products-solutions/software/data-reader-toolkit-drt",
+      "boundary": "Separate Windows/.NET .FSX reader route;not a public raw .FSX grammar."
+    },
+    {
+      "url": "https://www.tekscan.com/products-solutions/systems/f-scan-system",
+      "boundary": "Current F-Scan GO/FootVIEW route/export context,not universal grammar or device acceptance."
+    },
+    {
+      "url": "https://www.tekscan.com/products-solutions/systems/i-scan-system",
+      "boundary": "Separate I-Scan product/export context,not cross-model native schema."
+    },
+    {
+      "url": "https://www.nitta.co.jp/resources/manual/sensor/F-Scan_GO_User_Manual.pdf",
+      "version": "96-26-001 revision1.0;software10.0",
+      "reviewedPrintedPages": [
+        30,
+        31,
+        32
+      ],
+      "boundary": "Original vendor-authored manual,including visually reviewed header/matrix examples. Public source inspected,not packaged or treated as full current-export contract."
+    },
+    {
+      "url": "https://github.com/Telfer/pressuRe/blob/f847da53df27edbdf95a948c93426372207261fb/R/pressuRe_functions.R",
+      "commit": "f847da53df27edbdf95a948c93426372207261fb",
+      "gitBlob": "d82bcf74fdec8f6a4de8a5fd82a190bff1b2ec33",
+      "reviewedLines": [
+        390,
+        514
+      ],
+      "boundary": "Original-author consumer inspected only. No R code copied/executed. Status substitution,unit conversion,rotation and inactive-sensor removal not adopted."
+    },
+    {
+      "url": "https://github.com/Telfer/pressuRe/blob/f847da53df27edbdf95a948c93426372207261fb/inst/extdata/fscan_testL.asf",
+      "commit": "f847da53df27edbdf95a948c93426372207261fb",
+      "gitBlob": "ff3bab620d8c497afeaae99ed007301c61aadadb",
+      "boundary": "Development-only public original fixture;exact bytes/hash verified. Not packaged."
+    },
+    {
+      "url": "https://github.com/Telfer/pressuRe/blob/f847da53df27edbdf95a948c93426372207261fb/inst/extdata/iscan_test.csv",
+      "commit": "f847da53df27edbdf95a948c93426372207261fb",
+      "gitBlob": "fcde5282b5d5ccfe7bc962aa122ae0b132ce41fb",
+      "boundary": "Development-only public original fixture;exact bytes/hash verified. Not packaged."
+    },
+    {
+      "url": "https://github.com/SobinovLab/tekscan_pressure_sensor_server/blob/425d971274f4fa4448e6a22f483b3a69e4356e94/Hardware_Demo.m",
+      "commit": "425d971274f4fa4448e6a22f483b3a69e4356e94",
+      "gitBlob": "2268333f30751f05531437f1a428e483ec4fa6d6",
+      "boundary": "Public vendor-authored 2018 rev2 example hosted by a research lab. Inspected only;no SDK binary or calibration/control code run or bundled."
+    },
+    {
+      "url": "https://github.com/SobinovLab/tekscan_pressure_sensor_server/blob/425d971274f4fa4448e6a22f483b3a69e4356e94/C%23Example/ReadFSXDemo.cs",
+      "commit": "425d971274f4fa4448e6a22f483b3a69e4356e94",
+      "gitBlob": "637d60098c39ae55b647f75504a17c738992d4ac",
+      "boundary": "Public vendor-authored 2013 example includes calibration/equilibration effects and mutating calls;not a complete modern readonly ABI."
+    },
+    {
+      "url": "https://github.com/SobinovLab/tekscan_pressure_sensor_server/blob/425d971274f4fa4448e6a22f483b3a69e4356e94/protocol%20buffers/tekscan_server.proto",
+      "commit": "425d971274f4fa4448e6a22f483b3a69e4356e94",
+      "gitBlob": "e5c8613bbc3b2fdd22998925cb57a24dc2c94b33",
+      "boundary": "Research TPSS summary/control RPC contract,not full native sensor matrices,source clock or current vendor SDK."
+    },
+    {
+      "url": "https://github.com/SobinovLab/tekscan_pressure_sensor_server/blob/425d971274f4fa4448e6a22f483b3a69e4356e94/TPSS%20WPFdNCore/TPSS/TekscanServerService.cs",
+      "commit": "425d971274f4fa4448e6a22f483b3a69e4356e94",
+      "gitBlob": "a23cf503daa61dcb0ffffbb9e7c0670e2c8e372d",
+      "boundary": "Original research service inspected only;shared mutable state/busy waits do not establish production cancellation,auth or hardware lifecycle."
+    }
+  ],
+  "publicEntries": [
+    "health-codec/files/tekscan",
+    "health-codec-node/tekscan"
+  ],
+  "common": {
+    "factory": "tekscanMovieDevice",
+    "routes": [
+      "profile",
+      "activity",
+      "pressure"
+    ],
+    "pressureSelection": "explicit supported physical-unit declaration,exact header match;raw counts not pressure",
+    "profileConsumesFrames": false,
+    "rawReferencesShared": true,
+    "concreteNativeHints": true,
+    "sourceDriftFenced": true,
+    "lateSetupFenced": true,
+    "finiteFrameStreams": true,
+    "eofGetter": "closed source-error without empty polling",
+    "oneExclusiveCursor": true
+  },
+  "native": {
+    "opener": "openTekscanMovieFile",
+    "emptyDeviceSetup": true,
+    "hostPinned": [
+      "absolute path",
+      "source",
+      "expected native version/hardware/sensor",
+      "parser and worker bounds"
+    ],
+    "registrationInert": true,
+    "readOnlyRegularFile": true,
+    "fdIdentitySizeMtimeCheckedPerRange": true,
+    "workerMetadataSentOnce": true,
+    "oneWorker": true,
+    "maxPending": 1,
+    "noIdleFrameReads": true,
+    "noPerFrameWorkers": true,
+    "closeReceipt": [
+      "forced",
+      "workerExited"
+    ],
+    "normalCloseAcknowledged": true,
+    "forcedTerminationAwaitsExit": true,
+    "physicalTeardownLatencyGuarantee": false,
+    "optionalBackendDependencies": 0
+  },
+  "transport": {
+    "canonicalHttpSocketServer": true,
+    "actualBrowserHttpVerified": true,
+    "objectReferenceDeduplication": true,
+    "arbitraryRemotePaths": false,
+    "arbitraryNativeCommands": false,
+    "tekscanSpecificSocketHardwareAcceptance": false
+  },
+  "resources": {
+    "maxRows": 4096,
+    "maxColumns": 4096,
+    "defaultCells": 262144,
+    "maxCells": 1048576,
+    "defaultFrames": 1000000,
+    "maxFrames": 10000000,
+    "defaultHeaderBytes": 65536,
+    "maxHeaderBytes": 1048576,
+    "defaultFrameBytes": 8388608,
+    "maxFrameBytes": 33554432,
+    "defaultTokenCodeUnits": 64,
+    "maxTokenCodeUnits": 4096,
+    "maxFrameHeaderFields": 1024,
+    "exclusiveReader": true,
+    "retainedMatrices": 1,
+    "lookaheadFrameHeaders": 1,
+    "perCellWorkers": 0,
+    "backgroundPolling": 0,
+    "totalProcessRamBoundClaim": false,
+    "optionalBackendDependencies": 0,
+    "sourceTextCodeUnits": 256,
+    "workerOldGenerationLimitMb": 128,
+    "defaultRequestTimeoutMs": 30000,
+    "maxRequestTimeoutMs": 300000,
+    "defaultCloseTimeoutMs": 2000,
+    "maxCloseTimeoutMs": 30000,
+    "frameStructuredCloneBoundary": true,
+    "projectionMatrixCopies": 0
+  },
+  "validation": {
+    "parserRegressions": 15,
+    "newCoreDeviceConfigurationTests": 7,
+    "newNodeWorkerHttpLifecycleTests": 8,
+    "totalFocusedTests": 30,
+    "strictCoreAndNodeHints": true,
+    "referenceFiles": 2,
+    "referenceFrames": 514,
+    "referenceCells": 500556,
+    "independentReferenceRegression": true,
+    "actualBrowserHttp": {
+      "actualBrowserReadonlyHttp": true,
+      "profileRows": 2,
+      "source": "authorized-owner",
+      "unit": "PSI",
+      "sharedFrame": true,
+      "nativeB": true,
+      "negativeZero": true,
+      "nan": true,
+      "infinity": true,
+      "bigintExact": true,
+      "blank": true,
+      "missingElapsed": true,
+      "finiteLastFrame": true,
+      "physicalHardware": false,
+      "optionalBackendsInstalled": 0,
+      "browserVersion": "156.0.4314.50"
+    },
+    "coreBrowserRegression": {
+      "nativeBlobInput": true,
+      "unicodeMetadata": true,
+      "nativeB": true,
+      "zero": 0,
+      "negativeZero": true,
+      "nan": true,
+      "infinity": true,
+      "bigintExact": true,
+      "blank": true,
+      "nativeUnit": "PSI",
+      "explicitElapsed": 0,
+      "missingElapsed": true,
+      "eof": true,
+      "rawRow": "B,0,-0",
+      "optionalBackendsInstalled": 0,
+      "physicalHardware": false,
+      "browserVersion": "156.0.4314.50"
+    },
+    "acknowledgedWorkerCleanup": true,
+    "forcedAbortAndDeadlineExitChecked": true,
+    "readonlyFileHashUnchanged": true,
+    "isolatedCoreNodeInstall": true,
+    "optionalBackendsInstalled": 0,
+    "workspaceLinks": false,
+    "physicalHardware": false,
+    "currentVendorRecording": false
+  },
+  "remaining": [
+    "Step3:final source/model/resource/access audit of selected movie/common/readonly worker routes.",
+    "Exact SDK/DRT declarations and versioned unit/calibration/status/clock/lifetime contracts remain separate before direct bindings.",
+    "Current exporter variants,graph/table/composite/native .FSX,direct radio and other product/model formats remain separate contracts.",
+    "Physical/current vendor recording/model/firmware/platform/permission/calibration/timing and sustained acceptance remains priority1,last."
+  ],
+  "implementationRefs": [
+    "packages/health-codec/TEKSCAN.md",
+    "packages/health-codec/tekscan-step2-audit.json",
+    "packages/health-codec/src/files/tekscan.ts",
+    "packages/health-codec/src/integrations/tekscan/device.ts",
+    "packages/health-codec/src/integrations/tekscan/options.ts",
+    "packages/health-codec/src/integrations/tekscan/movie.ts",
+    "packages/health-codec/src/integrations/tekscan/types.ts",
+    "packages/health-codec/tests/tekscan-device.test.mjs",
+    "packages/health-codec/tests/consumer-tekscan.ts",
+    "packages/health-codec-node/src/tekscan.mjs",
+    "packages/health-codec-node/src/tekscan.d.ts",
+    "packages/health-codec-node/src/integrations/tekscan/options.mjs",
+    "packages/health-codec-node/src/integrations/tekscan/client.mjs",
+    "packages/health-codec-node/src/integrations/tekscan/worker.mjs",
+    "packages/health-codec-node/src/integrations/tekscan/device.mjs",
+    "packages/health-codec-node/src/transports/files/binary-file.mjs",
+    "packages/health-codec-node/tests/tekscan.test.mjs",
+    "packages/health-codec-node/tests/tekscan-types.ts",
+    "packages/health-codec-node/tests/tekscan-server-fixture.mjs",
+    "packages/health-codec-node/tests/tekscan-installed-proof.mjs",
+    "packages/health-codec-node/examples/tekscan-devices.mjs",
+    "packages/health-codec-node/scripts/check-tekscan-installed.mjs",
+    "packages/health-codec-node/scripts/check-tekscan-http-browser.mjs",
+    "packages/health-codec/scripts/check-tekscan-routes-audit.mjs"
+  ]
+}

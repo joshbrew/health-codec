@@ -1,0 +1,160 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-11-03",
+  "integration": "android-haptics",
+  "status": "implemented",
+  "viewFeedbackSourceImplemented": true,
+  "sdkCompiled": true,
+  "dexCompiled": true,
+  "androidRuntimeExecuted": false,
+  "physicalAndroid": false,
+  "scope": "Android/Wear selected source baseline complete:6/6 stages. One canonical UI/direct/manager WebView transport with protocol-bound tokens/IDs/credits,large actuator messages on the existing native worker,main-thread delivery,exact-origin/top-frame handoff,focus/detach/lifecycle scopes and one binding per session. SDK/Binder calls no longer hold the admission/lifecycle lock. Typed minimal common/native APIs,all effect/query families,raw IEEE754/long/null/order/Duration fidelity,explicit native opt-in demo.23 new/188 Android JS checks plus13 JSON-consumer regressions,91 host-JVM vectors (83 pure and8 actual worker scheduling using isolated test-only ABI substitutes),strict319factory consumers,SDK37.2/D8,desktop browser/worker/iframe and core-only offline install checks. No SDK/backend installed or shipped;no Gradle/Android runtime/physical output claim. Platform6/8;next Windows,then Meta/OpenXR and parent final review.",
+  "sources": [
+    {
+      "title": "HapticFeedbackConstants",
+      "url": "https://developer.android.com/reference/android/view/HapticFeedbackConstants?hl=en",
+      "sha256": "2187f38fdc5adcdc9d9fb733acfe492302170326ba5b1798adcf43db52accf94"
+    },
+    {
+      "title": "haptics-apis",
+      "url": "https://developer.android.com/develop/ui/views/haptics/haptics-apis?hl=en",
+      "sha256": "4df4b7a456a754455cbf98cc6cd5d5ecd299b27eb536fe13bc1fc0c580e8c755"
+    },
+    {
+      "title": "Vibrator",
+      "url": "https://developer.android.com/reference/android/os/Vibrator?hl=en",
+      "sha256": "650165cae15076cdde9b61d915a2bdb3a7c232fd30969ada353a59f91fe938cf"
+    },
+    {
+      "title": "VibratorManager",
+      "url": "https://developer.android.com/reference/android/os/VibratorManager?hl=en",
+      "sha256": "8f7e52d197fcf9240fb4d482f814b38fa22092e862c970ab36877c3635195148"
+    },
+    {
+      "title": "VibrationEffect",
+      "url": "https://developer.android.com/reference/android/os/VibrationEffect?hl=en",
+      "sha256": "2cfe1f08d63cb6e105af700566e5afc89085816257f54f79d797907b7902f6a6"
+    },
+    {
+      "title": "VibrationEffect.BasicEnvelopeBuilder",
+      "url": "https://developer.android.com/reference/android/os/VibrationEffect.BasicEnvelopeBuilder?hl=en",
+      "sha256": "cc7501e6c972a930fe330632d1a8b1a223891a83876fa8759f892279ba6eaf88"
+    },
+    {
+      "title": "VibrationEffect.WaveformEnvelopeBuilder",
+      "url": "https://developer.android.com/reference/android/os/VibrationEffect.WaveformEnvelopeBuilder?hl=en",
+      "sha256": "61e1f067bf30c3cede6bec0ad1492d5e4df333a0bbbe7ebca19665bb2d90347c"
+    },
+    {
+      "title": "VibrationEffect.Builder",
+      "url": "https://developer.android.com/reference/android/os/VibrationEffect.Builder?hl=en",
+      "sha256": "d552f806c8d73caa2b5ca260d2e2b6ecac1a2a661473094d02cffac6d7f0337f"
+    },
+    {
+      "title": "CombinedVibration",
+      "url": "https://developer.android.com/reference/android/os/CombinedVibration?hl=en",
+      "sha256": "1fef5d2921a6a722f21b05f541b372d941c509927eb55c7ef96d8acd62f6d29b"
+    },
+    {
+      "title": "build",
+      "url": "https://developer.android.com/build?hl=en",
+      "sha256": "9c82d4e5ab67ee9b9135d8cce328d5d47aaa558a5c8a9519a8a80a40e3e845b2"
+    }
+  ],
+  "contract": {
+    "publicViewCueNames": 21,
+    "nativeFlagBits": [
+      1,
+      2
+    ],
+    "nativeKeyboardAlias": true,
+    "nativeBooleanPreserved": true,
+    "noHapticsNegativeOne": true,
+    "longPressZero": true,
+    "minimumSdk": 26,
+    "sdkAvailabilityNotHardwareSupport": true,
+    "watchFeatureNotOsCertification": true,
+    "maximumPendingNativeRequests": 16,
+    "receiverDeadline": true,
+    "maximumFutureDeadlineMs": 60000,
+    "nativeWallAndUptimeSeparate": true,
+    "lifecycleEpochFence": true,
+    "exactSessionCleanup": true,
+    "nativeRequestSnapshot": true,
+    "physicalStop": false,
+    "completion": false,
+    "mandatoryNativeAuthorization": true,
+    "injectedTransport": true,
+    "unsafeGlobalInterfaceInstalled": false,
+    "automaticReplay": false,
+    "sharedCueOwner": true,
+    "coreNativeDependency": false,
+    "sharedStockNativeTransportSupportsActuators": true
+  },
+  "workItems": [
+    {
+      "id": "view-feedback",
+      "status": "implemented",
+      "scope": "21 public UI cues,SDK gates,raw native flags/boolean,host policy,receiver expiry/native clocks,shared bounded owner and optional Java host. SDK37.0/DEX26 compilation passes;runtime/device acceptance unverified."
+    },
+    {
+      "id": "native-frame-transport",
+      "status": "implemented",
+      "scope": "Stock exact-origin main-frame token/ready port handoff,bounded strict JSON/IDs/credits,SDK lifecycle/late setup fences,typed concrete ports,desktop browser/worker checks and SDK/D8-checked native app example. Android runtime/output acceptance remains priority1,last."
+    },
+    {
+      "id": "vibrator-effects",
+      "status": "implemented",
+      "scope": "One-shot/waveform/all4 predefined/all8 primitive/repeating effects;SDK gates;raw ordered support/durations and Android30 reliability;audio/vibration namespaces;native worker/process lease/lifecycle/expiry/cancel cleanup;typed common/native handles. Injected or explicit protocol-bound stock actuator WebView transport. SDK/D8 source compiled,Android runtime/output unverified."
+    },
+    {
+      "id": "multi-vibrator",
+      "status": "implemented",
+      "scope": "SDK31 manager discovery/default and per-ID capabilities/support queries,native all/parallel effects,manager-specific attributes,shared direct/manager worker and process lease,exact topology/generation/expiry/cancel gates,typed common/native handles.31 new/128 focused JS and10 real shared-lease JVM checks;SDK37/D8 source compiled. Injected or stock actuator WebView transport;Android runtime/output unverified."
+    },
+    {
+      "id": "envelopes-timeline",
+      "status": "implemented",
+      "scope": "SDK36 Basic/Waveform envelopes,native frequency/envelope limits/interpolation/ranges;SDK37.2 Builder copy/addPreset/addEnvelope/addEvents/getEvents/setRepeatingEffect and native preset support/Duration fields. Private SDK_INT_FULL gates,depth/aggregate budgets,NaN/Infinity/64-bit precision retained in canonical transport.37 new/165 focused JS checks,12 new real JVM number vectors,actual stable SDK37.2/D8/API metadata checked;runtime/output unverified."
+    },
+    {
+      "id": "android-final-review",
+      "status": "implemented",
+      "scope": "Android/Wear selected source baseline complete:6/6 stages. One canonical UI/direct/manager WebView transport with protocol-bound tokens/IDs/credits,large actuator messages on the existing native worker,main-thread delivery,exact-origin/top-frame handoff,focus/detach/lifecycle scopes and one binding per session. SDK/Binder calls no longer hold the admission/lifecycle lock. Typed minimal common/native APIs,all effect/query families,raw IEEE754/long/null/order/Duration fidelity,explicit native opt-in demo.23 new/188 Android JS checks plus13 JSON-consumer regressions,91 host-JVM vectors (83 pure and8 actual worker scheduling using isolated test-only ABI substitutes),strict319factory consumers,SDK37.2/D8,desktop browser/worker/iframe and core-only offline install checks. No SDK/backend installed or shipped;no Gradle/Android runtime/physical output claim. Platform6/8;next Windows,then Meta/OpenXR and parent final review."
+    }
+  ],
+  "remaining": [
+    "Next:Windows input haptics",
+    "Then Meta/OpenXR haptic rendering and parent ownership/resource/server source review",
+    "Priority1,last:Gradle/AAR/APK/Android runtime/OEM/phone/watch/settings/background/lifecycle/topology/clock/output/latency acceptance"
+  ],
+  "transportSourceImplemented": true,
+  "transport": {
+    "source": "transport-source.json",
+    "guide": "../../../ANDROID-WEBVIEW.md",
+    "sourceImplemented": true,
+    "androidRuntimeExecuted": false
+  },
+  "vibratorSourceImplemented": true,
+  "vibrator": {
+    "source": "vibrator-source.json",
+    "guide": "../../../ANDROID-VIBRATOR.md",
+    "sourceImplemented": true,
+    "androidRuntimeExecuted": false
+  },
+  "managerSourceImplemented": true,
+  "manager": {
+    "source": "manager-source.json",
+    "guide": "../../../ANDROID-VIBRATOR-MANAGER.md",
+    "sourceImplemented": true,
+    "androidRuntimeExecuted": false
+  },
+  "envelopeSourceImplemented": true,
+  "envelopes": {
+    "source": "envelope-source.json",
+    "guide": "../../../ANDROID-ENVELOPES.md",
+    "sourceImplemented": true,
+    "androidRuntimeExecuted": false
+  },
+  "selectedBaselineComplete": true
+}

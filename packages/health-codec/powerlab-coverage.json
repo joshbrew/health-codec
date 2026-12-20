@@ -1,0 +1,169 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-10-26",
+  "integration": "powerlab",
+  "publicCore": "health-codec/local/powerlab",
+  "publicNative": "health-codec-node/powerlab",
+  "boundary": "Existing Windows LabChart8 COM read-only document/range/basic-callback route;not direct PowerLab hardware or Lightning output",
+  "source": {
+    "repository": "adinstruments/LabChart8Scripts",
+    "commit": "d8f4e790e2f2f06e84bfb058a20a518900f38c18",
+    "documentationSnapshots": [
+      {
+        "url": "https://github.com/adinstruments/LabChart8Scripts/blob/d8f4e790e2f2f06e84bfb058a20a518900f38c18/example_scripts/python/dynamic_guidelines/dynamic_guidelines.py",
+        "gitBlobSha": "975d084ad156124e52ee730f14191d1b91b6071f",
+        "auditTextSha256": "e61567cdd2ec9846e0f9838b5d95bf18268fdde4b99b0f6dbe9096b347ddab42",
+        "normalization": "UTF-8/LF audit text;Git blob hash identifies original source",
+        "redistributed": false
+      },
+      {
+        "url": "https://github.com/adinstruments/LabChart8Scripts/blob/d8f4e790e2f2f06e84bfb058a20a518900f38c18/example_scripts/python/event_listeners_template/event_listeners_template.py",
+        "gitBlobSha": "0c18e55d5d441255bb271be59502057b61694a13",
+        "auditTextSha256": "b25a8c5fced15a845220ad72d3429a8bac99ab9b8455ea47fb2c860feb49814f",
+        "normalization": "UTF-8/LF audit text;Git blob hash identifies original source",
+        "redistributed": false
+      },
+      {
+        "url": "https://github.com/adinstruments/LabChart8Scripts/blob/d8f4e790e2f2f06e84bfb058a20a518900f38c18/example_scripts/vbscript/event_listener.vbs",
+        "gitBlobSha": "8bf1143f9a988b4ddd0d99948e2f06561a2f9b03",
+        "auditTextSha256": "29080fd8856285fd135230584af7a984b343ac57bb2b59aa346ea409c1f5a51b",
+        "normalization": "UTF-8/LF audit text;Git blob hash identifies original source",
+        "redistributed": false
+      },
+      {
+        "url": "https://github.com/adinstruments/LabChart8Scripts/blob/d8f4e790e2f2f06e84bfb058a20a518900f38c18/example_scripts/C%23/Class1.cs",
+        "gitBlobSha": "129afd23441230c3a112b1176997102da24a542e",
+        "auditTextSha256": "7a7e29bf58d7982542deb26115166af7e4518a02c830de719c0968948f16246f",
+        "normalization": "UTF-8/LF audit text;Git blob hash identifies original source",
+        "redistributed": false
+      }
+    ],
+    "lightningDeviceSdkTree": "a4d91422488a88b1829541f2a91faa3d146a8d7e",
+    "lightningOrientation": "Hardware input into Lightning;not a general recording-output API",
+    "pywin32Version": "312",
+    "pywin32GetActiveObjectSourceGitBlob": "b4aae20a8c3c95b7fd3a764d2c2212880862f5f8",
+    "vendorCodeSdkRuntimeRedistributed": false
+  },
+  "nativeMethods": {
+    "GetRecordLength": {
+      "arguments": [
+        "oneBasedRecordNumber"
+      ],
+      "result": "integer ticks"
+    },
+    "GetRecordSecsPerTick": {
+      "arguments": [
+        "zeroBasedRecordIndex"
+      ],
+      "result": "positive finite seconds per tick"
+    },
+    "GetChannelData": {
+      "arguments": [
+        "fixed mode0",
+        "oneBasedChannelNumber",
+        "oneBasedRecordNumber",
+        "oneBasedStartTick",
+        "tickCount"
+      ],
+      "result": "original numeric COM return order;no unit/raw-ADC/resampling inference"
+    }
+  },
+  "documentProperties": {
+    "FullName": "string;pinned existing saved document",
+    "Name": "string",
+    "NumberOfChannels": "integer",
+    "NumberOfRecords": "integer",
+    "IsSampling": "boolean"
+  },
+  "callbacks": [
+    "OnStartSampling",
+    "OnStartSamplingBlock",
+    "OnNewSamples",
+    "OnFinishSamplingBlock",
+    "OnFinishSampling",
+    "OnSelectionChange",
+    "OnCommentAdded"
+  ],
+  "commonMetrics": [
+    "eeg",
+    "ecg",
+    "eog",
+    "emg",
+    "ppg",
+    "eda",
+    "temperature",
+    "pressure",
+    "bloodPressure",
+    "respiration",
+    "heartRate",
+    "hrv",
+    "oxygenSaturation",
+    "nirs",
+    "accelerometer"
+  ],
+  "coreRuntimeDependencies": [],
+  "nativeHostRequirements": [
+    "Windows",
+    "explicit existing Python3.10–3.15",
+    "host-installed pywin32==312",
+    "licensed/registered/running LabChart8 and selected open saved document"
+  ],
+  "implicitDownloads": 0,
+  "validation": {
+    "focusedTests": 24,
+    "coreTests": 8,
+    "isolatedPythonTests": 15,
+    "workerHttpTests": 1,
+    "strictCorePublicTypes": true,
+    "strictNodePublicTypes": true,
+    "browserProof": {
+      "actualModuleWorker": true,
+      "typedFloat64": true,
+      "originalComValues": true,
+      "nativeTickRequestDistinct": true,
+      "noUtcOrSampleRateInference": true,
+      "canonicalCommentClock": true,
+      "clocklessCallbacksRemainRaw": true,
+      "structuredClone": true,
+      "optionalBackends": 0,
+      "browserNativeCom": false,
+      "physicalHardware": false,
+      "browserVersion": "156.0.4314.42"
+    },
+    "realPywin32UnavailableSourceGate": {
+      "code": "backend-missing",
+      "hresult": -2147221005,
+      "pywin32": "312",
+      "labChartRegistered": false,
+      "applicationLaunched": false,
+      "physicalHardware": false
+    },
+    "oneComSta": true,
+    "canonicalWireV1": true,
+    "canonicalHealthEventBatch": true,
+    "bufferedStdinShutdownRaceFixed": true,
+    "noSourceWrites": true,
+    "physicalHardware": false,
+    "licensedLabChart": false,
+    "fullSuiteRerun": false,
+    "archiveBoundary": "packages/health-codec/package-boundary-evidence.json",
+    "isolatedImports": 158,
+    "selectedInstalledPackages": 3,
+    "httpHosts": 28,
+    "powerLabWorkerHttp": true,
+    "powerLabPythonSta": true,
+    "powerLabMissingBackendGate": true,
+    "explicitMissingBackendChecks": 13,
+    "allSixArchivesClean": true,
+    "credentialScan": "passed",
+    "iconHashesChecked": 87,
+    "closeFailureDiagnosticPreserved": true,
+    "optionalBackendsInstalledInConsumer": 0
+  },
+  "notImplemented": [
+    "Licensed/current LabChart8/PowerLab model/platform,source clock/return-grid and sustained throughput acceptance",
+    "Actual registered type-library contracts for additional metadata,units,names,record dates,data modes,advanced event/log enumeration and controls",
+    "Direct PowerLab USB/hardware SDK and raw ADC/filter provenance",
+    "Native ADICHT/Simple File SDK,additional export readers and separately verified Lightning output route"
+  ]
+}

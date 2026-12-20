@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-11-03",
+  "status": "selected-source-device-server-baseline-implemented",
+  "entrypoint": "health-codec-node/senso",
+  "factory": "connectSenso",
+  "primaryContractRef": "source.json#references",
+  "protocolRoutes": {
+    "driver": [
+      "TCP Data Provider"
+    ],
+    "dk3": [
+      "TCP processing feed",
+      "UDP JSON feed"
+    ]
+  },
+  "startup": [
+    "own-data immutable options",
+    "explicit unicast peer/local bind",
+    "fixed Node worker and run nonce",
+    "socket readiness",
+    "actual MAC/hand/optional version observed",
+    "first selected frame fits owned queue"
+  ],
+  "data": [
+    "one credited observation per read",
+    "original typed native frame/bytes/text",
+    "exact source timestamp string",
+    "host wall receipt separate from decode-monotonic bigint",
+    "known foreign MACs filtered",
+    "selected hand/version changes fail"
+  ],
+  "metadata": "unknown packets excluded unless explicit endpointMetadata;broader observations tagged endpoint-metadata,not selected evidence",
+  "writes": "DK3 ping;scan/adapters require endpoint metadata. Driver finite named-finger vibration/own stop requires explicit host policy. No orientation/configure/connect/disconnect/arbitrary writer.",
+  "keepalive": "explicit UDP opt-in/initial ping/non-overlapping worker ticks/coalesced busy ticks/no inferred pong contract",
+  "threading": "builtin socket I/O/framing/filter/queues and finite driver timers run in fixed worker;one raw buffer transfer,one read/query,one effect and reserved inspect/stop",
+  "boundedness": "canonical paused TCP owner and bounded UDP owner;independent raw/selected queues;visible overflow/no eviction;absolute startup/read budgets and active-demand partial-frame budget",
+  "cleanup": "run-matched native socket receipt plus observed worker exit0;forced/malformed/missing cleanup quarantines module reservation and existing native-session registry;output-enabled owners additionally require terminal output receipt with no sticky write/stop uncertainty",
+  "ownership": "per transport/normalized endpoint/MAC/module realm;not OS-global or cryptographic identity",
+  "implementation": "independent JS using canonical internal transports;no vendor SDK/sample/runtime imported or redistributed",
+  "validation": {
+    "focusedTests": 79,
+    "outputTests": 15,
+    "acquisitionAndFaultTests": 34,
+    "commonTests": 17,
+    "actualTcp": true,
+    "actualUdp": true,
+    "actualWorkers": true,
+    "strictSelectedSourceHints": true,
+    "offlineCoreNodeWithoutOptionalPeers": true,
+    "workerFaultQuarantine": true,
+    "finiteDriverOutput": true,
+    "vendorNetworkExecuted": false,
+    "physicalOutput": false,
+    "serverTests": 13
+  },
+  "remaining": [
+    "DK3 finite timing-stop contract",
+    "direct BLE contract gaps",
+    "physical model/firmware/runtime acceptance"
+  ],
+  "serverSource": "server-source.json"
+}

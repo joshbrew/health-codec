@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "id": "haply",
+  "name": "Haply Inverse3.5 selected monitoring and native protocols",
+  "kind": "integration",
+  "guide": "../../../HAPLY-SERVER.md",
+  "routes": [
+    {
+      "kind": "codec",
+      "status": "Stage1 native protocol/types toolbox implemented independently of selected monitoring;no actuator executor.",
+      "sources": [
+        "types.ts",
+        "native-types.ts",
+        "schema-types.ts",
+        "ws-schema.ts",
+        "http-schema.ts",
+        "http-operations.ts",
+        "http-operation-info.ts",
+        "input.ts",
+        "validate.ts",
+        "ws.ts",
+        "http.ts",
+        "source.json",
+        "NOTICE",
+        "error.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/haply"
+      ]
+    },
+    {
+      "kind": "native",
+      "status": "Selected monitoring software baseline4/4 implemented:browser/Node22 native sockets,typed common handles,and optional authenticated HTTP/socket registry with independent scope grants and retained cleanup uncertainty. No actuator writer,SDK/service launch or required backend. Managed output and vendor/runtime/physical acceptance remain gated.",
+      "sources": [
+        "error.ts",
+        "connection.ts",
+        "connection-options.ts",
+        "connection-types.ts",
+        "device.ts",
+        "monitor-source.json",
+        "server-source.json",
+        "../../../../health-codec-node/src/integrations/haply/server.mjs",
+        "../../../../health-codec-node/src/integrations/haply/server.d.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/haply/connection",
+        "health-codec/local/haply/device",
+        "health-codec-node/haply/server"
+      ]
+    }
+  ],
+  "shared": [
+    {
+      "path": "../../files/json.ts",
+      "reason": "Canonical bounded exact JSON parser"
+    },
+    {
+      "path": "../../local/native-record.ts",
+      "reason": "Canonical own-data snapshot without getter execution"
+    }
+  ],
+  "commonHandles": [
+    {
+      "name": "haplyDevice",
+      "source": "device.ts",
+      "import": "health-codec/local/haply/device"
+    },
+    {
+      "name": "haplyEventsDevice",
+      "source": "device.ts",
+      "import": "health-codec/local/haply/device"
+    }
+  ]
+}

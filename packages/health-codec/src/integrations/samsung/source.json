@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-11-01",
+  "sources": [
+    {
+      "url": "https://developer.samsung.com/health/health-connect-faq.html",
+      "role": "Phone Health Connect sharing and indirect Galaxy Watch data path;native synchronization timing follows the Samsung app/device policy."
+    },
+    {
+      "url": "https://developer.samsung.com/health/blog/en/accessing-samsung-health-data-through-health-connect",
+      "role": "Explicit17-family native record mapping;total calories,distance,power,speed and VO2max relate to exercise,not the all-day activity tracker. Sharing scope can change by app version."
+    },
+    {
+      "url": "https://developer.samsung.com/health/data/release-note.html",
+      "role": "Direct Data SDK1.1.0 released2026-03-12;phone SDK and runtime requirements are separate from Health Connect."
+    },
+    {
+      "url": "https://developer.samsung.com/health/data/guide/features/data-types.html",
+      "role": "Direct SDK distinguishes record/changes,aggregate-only types,associated sleep data and read-only profile information."
+    },
+    {
+      "url": "https://developer.samsung.com/health/data/overview.html",
+      "role": "Direct SDK requires Samsung Health6.30.2+,Android10+,Java17+;emulators not supported. No proprietary runtime accepted/downloaded in this increment."
+    },
+    {
+      "url": "https://developer.samsung.com/health/sensor/release-note.html",
+      "role": "Sensor SDK1.4.1 is a separate watch SDK;native service version,tracker/model capability and permission requirements remain independent."
+    },
+    {
+      "url": "https://developer.samsung.com/health/sensor/guide/data-specifications.html",
+      "role": "Twelve public tracker types including exclusive foreground on-demand constraints;existing seven configured native profiles and five unimplemented tracker routes need their own live-coverage audit."
+    }
+  ],
+  "healthConnectRecords": {
+    "steps": "StepsRecord",
+    "bloodGlucose": "BloodGlucoseRecord",
+    "bloodOxygen": "OxygenSaturationRecord",
+    "bloodPressure": "BloodPressureRecord",
+    "exercise": "ExerciseSessionRecord",
+    "totalEnergy": "TotalCaloriesBurnedRecord",
+    "distance": "DistanceRecord",
+    "heartRate": "HeartRateRecord",
+    "power": "PowerRecord",
+    "speed": "SpeedRecord",
+    "vo2Max": "Vo2MaxRecord",
+    "nutrition": "NutritionRecord",
+    "sleep": "SleepSessionRecord",
+    "bodyMass": "WeightRecord",
+    "bodyFat": "BodyFatRecord",
+    "basalMetabolicRate": "BasalMetabolicRateRecord",
+    "height": "HeightRecord"
+  },
+  "exerciseAssociatedRecords": [
+    "totalEnergy",
+    "distance",
+    "power",
+    "speed",
+    "vo2Max"
+  ],
+  "allDayTotalsReconstructed": false,
+  "publisherIsPhysicalDevice": false,
+  "directDataSdk": {
+    "reviewedVersion": "1.1.0",
+    "releaseDate": "2026-03-12",
+    "implemented": false,
+    "emulatorSupported": false,
+    "nativeSdkAcceptedOrDownloaded": false
+  },
+  "liveSensorSdk": {
+    "reviewedVersion": "1.4.1",
+    "existingConfiguredProfiles": 7,
+    "publicTrackerTypes": 12,
+    "pendingTrackerRoutes": [
+      "BIA_ON_DEMAND",
+      "MF_BIA_ON_DEMAND",
+      "SKIN_TEMPERATURE_ON_DEMAND",
+      "SPO2_ON_DEMAND",
+      "SWEAT_LOSS"
+    ],
+    "runtimeValidated": false
+  },
+  "physicalValidation": false
+}

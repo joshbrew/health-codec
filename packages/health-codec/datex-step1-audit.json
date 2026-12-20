@@ -1,0 +1,184 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-11-01",
+  "priority": 9,
+  "target": "bedside-monitors",
+  "selectedProfile": "ge-datex",
+  "status": "in_progress",
+  "completedSteps": 1,
+  "totalSteps": 3,
+  "currentStep": 2,
+  "increments": [
+    {
+      "id": "Public source/model separation and passive DRI/framing foundation",
+      "status": "implemented"
+    },
+    {
+      "id": "Remaining native layouts and typed common feed workflow",
+      "status": "in_progress"
+    },
+    {
+      "id": "Approved startup/transport and final model/resource audit",
+      "status": "queued"
+    }
+  ],
+  "newPublicImports": 1,
+  "newIntegrationFolders": 1,
+  "newRuntimeDependencies": 0,
+  "scope": "Priority9/bedside monitors:GE Datex reference-layout foundation1/3 complete. Independent typed40-byte DRI record/eight-descriptor/26named waveform and strict bounded incremental serial receive decoder implemented;raw bytes,signed words,native status/reserved fields,r_time and unknown records retained.15focused checks,independent256records/all65536signed words/all256checksum values,strict public hints,actual browser module-worker and isolated core-only install pass. No backend dependency/download or startup/write/physical/all-model claim. Original GE bed messages differ from Datex;Solar/Dash mapping remains separate. IntelliVue selected baseline3/3 remains complete. Next:remaining native/numeric/alarm layouts and typed common feed,then approved startup/model/resource audit.",
+  "sources": [
+    {
+      "url": "https://github.com/UN-GCPDS/python-pycollect/blob/c6cfdc1d204d412a07dc9dfce30e2a84324b71c2/pycollect/headers.py",
+      "commit": "c6cfdc1d204d412a07dc9dfce30e2a84324b71c2",
+      "reviewedTextSha256": "82a5b96c4757de8c5e05f26007693123cc3280137741d91271754600efc4ea14",
+      "reviewedTextBytes": 37406
+    },
+    {
+      "url": "https://github.com/UN-GCPDS/python-pycollect/blob/c6cfdc1d204d412a07dc9dfce30e2a84324b71c2/pycollect/dataconstants.py",
+      "commit": "c6cfdc1d204d412a07dc9dfce30e2a84324b71c2",
+      "reviewedTextSha256": "634a894edaacb813b5890da55b957b8713c910d81fe19515225183f4ce811979",
+      "reviewedTextBytes": 2989
+    },
+    {
+      "url": "https://github.com/UN-GCPDS/python-pycollect/blob/c6cfdc1d204d412a07dc9dfce30e2a84324b71c2/pycollect/decode.py",
+      "commit": "c6cfdc1d204d412a07dc9dfce30e2a84324b71c2",
+      "reviewedTextSha256": "ba93f1d8060dbbb774dca6b7050edc55294637fbe5e98f3ba0eb821bdc6ad4ba",
+      "reviewedTextBytes": 32768
+    },
+    {
+      "url": "https://github.com/UN-GCPDS/python-pycollect/blob/c6cfdc1d204d412a07dc9dfce30e2a84324b71c2/pycollect/device.py",
+      "commit": "c6cfdc1d204d412a07dc9dfce30e2a84324b71c2",
+      "reviewedTextSha256": "8cf2e113a8304a8f6a88b764abd8973a7940bb88b0df5e16bc96049ae3d625af",
+      "reviewedTextBytes": 15503
+    },
+    {
+      "url": "https://github.com/BySlin/VSCaptureWave/blob/8d19948ea3b6d2c263dac7c57522d88859d9b331/VSCapture/Class1.cs",
+      "commit": "8d19948ea3b6d2c263dac7c57522d88859d9b331",
+      "reviewedTextSha256": "9d47622cdf485db324f335d8b8053eb20be72ad47ad8d3374ba9b85dc4734345",
+      "reviewedTextBytes": 39092
+    },
+    {
+      "url": "https://github.com/BySlin/VSCaptureWave/blob/8d19948ea3b6d2c263dac7c57522d88859d9b331/VSCapture/Class2.cs",
+      "commit": "8d19948ea3b6d2c263dac7c57522d88859d9b331",
+      "reviewedTextSha256": "5a5baa0d4d4f41e9f05adcfc2c407f6470d705c8204443ec0ad40d0892d50f30",
+      "reviewedTextBytes": 22635
+    },
+    {
+      "url": "https://github.com/mdpnp/mdpnp/blob/ea30b5d9ea91292353c36e87852dff84c32a3e23/devices/ge/src/main/java/org/mdpnp/devices/ge/serial/GESerial.java",
+      "commit": "ea30b5d9ea91292353c36e87852dff84c32a3e23",
+      "reviewedTextSha256": "26834bb72f8a0c95118b582528a7e595b3b5f15d6353c9b37649541de4c5385b",
+      "reviewedTextBytes": 12020
+    },
+    {
+      "url": "https://github.com/mdpnp/mdpnp/blob/ea30b5d9ea91292353c36e87852dff84c32a3e23/interop-lab/demo-devices/src/main/java/org/mdpnp/devices/ge/serial/DemoGESerial.java",
+      "commit": "ea30b5d9ea91292353c36e87852dff84c32a3e23",
+      "reviewedTextSha256": "427922e35600eca68a3592751ef325ec8734d7973793c72c36cfe8c053064723",
+      "reviewedTextBytes": 10680
+    },
+    {
+      "url": "https://vitaldb.net/docs/?documentId=VitalRecorder%2FSupported_Devices.md",
+      "kind": "original-tool-device-list-discovery-only",
+      "reviewedAt": "2026-11-01"
+    },
+    {
+      "url": "https://vitaldb.net/docs/?documentId=VitalRecorder%2Fconnection-guide%2Fdevices%2FREADME.md",
+      "kind": "original-tool-connector-list-discovery-only",
+      "reviewedAt": "2026-11-01"
+    }
+  ],
+  "contract": {
+    "profile": "datex-dri-40byte",
+    "byteOrder": "little-endian",
+    "headerBytes": 40,
+    "maxRecordBytes": 1490,
+    "maxSubrecords": 8,
+    "waveHeaderBytes": 6,
+    "waveIdentifiers": 26,
+    "checksum": "additive-unescaped-record-mod256",
+    "reservedChecksumEscaped": true,
+    "implicitScaling": false,
+    "implicitUtc": false,
+    "physiologicalRecords": "opaque",
+    "unknownRecords": "opaque",
+    "transportStartup": false,
+    "automaticWrites": false,
+    "referenceThresholdValidity": "not inferred",
+    "manufacturerRecordSpecificationRead": false
+  },
+  "sourceFindings": {
+    "geBedMessageHeaderBytes": 60,
+    "geBedMessageParameterFieldBytes": 68,
+    "geBedMessageReferenceGuardBytes": 67,
+    "geBedMessageTrailingIntegrity": "unverified",
+    "geDemoModel": "Serial Device",
+    "datexReferenceWriterChecksumConflict": true,
+    "referenceRuntimeUsed": false
+  },
+  "validation": {
+    "focusedTests": 15,
+    "strictPublicTypes": true,
+    "reference": {
+      "independentRecords": 256,
+      "signedWords": 65536,
+      "checksumOctets": 256,
+      "recordAndWireBytes": 287502,
+      "sha256": "7040f9de0eca95f0702f43d8e4f85336044ed42ced9c92fe39c74aed53fd2ba8",
+      "synthetic": true,
+      "physicalHardware": false,
+      "optionalBackends": 0
+    },
+    "actualBrowserWorker": {
+      "actualModuleWorker": true,
+      "rawTypedBytes": true,
+      "signedWords": true,
+      "splitEscapes": true,
+      "optionalBackendsInstalled": 0,
+      "physicalHardware": false,
+      "browserVersion": "156.0.4314.58"
+    },
+    "isolatedCoreInstall": {
+      "offlineTarballInstall": "passed",
+      "installedPackages": [
+        "health-codec"
+      ],
+      "optionalBackendsInstalled": false,
+      "workspaceLinks": false,
+      "proof": {
+        "nativeRecord": true,
+        "serialFraming": true,
+        "ownedRaw": true,
+        "signedWords": true,
+        "physicalHardware": false
+      }
+    },
+    "physicalHardware": false,
+    "optionalBackendsInstalled": 0
+  },
+  "remaining": [
+    "GE step2 active:review adequate native physiological/alarm/network/command source shapes,then expose typed common getters and .api over an explicit authorized feed. Preserve raw/native clocks/status/source identity;do not guess scaling or per-model channel availability.",
+    "GE step3 queued:establish the exact selected model/software serial settings,request/stop/checksum contract and bounded common/worker transport lifecycle. Source writers conflict on checksum/escaping;do not send their bytes without a reviewed contract.",
+    "Solar/Dash big-endian bed-message layout is a separate route. Resolve the68-byte parameter versus67-byte guard,unknown trailing integrity word,framing and units/model provenance before claiming it. Current B-series/CARESCAPE/Canvas startup likewise needs exact model documentation.",
+    "Dräger and Mindray bedside-family audits remain queued. Physical/current firmware/clinical acceptance stays priority1,last;no all-model or real-time alarm claim."
+  ],
+  "implementationRefs": [
+    "packages/health-codec/DATEX.md",
+    "packages/health-codec/datex-step1-audit.json",
+    "packages/health-codec/src/clinical/datex.ts",
+    "packages/health-codec/src/integrations/ge-datex/types.ts",
+    "packages/health-codec/src/integrations/ge-datex/validation.ts",
+    "packages/health-codec/src/integrations/ge-datex/codec.ts",
+    "packages/health-codec/src/integrations/ge-datex/framing.ts",
+    "packages/health-codec/src/integrations/ge-datex/NOTICE.md",
+    "packages/health-codec/src/integrations/ge-datex/integration.json",
+    "packages/health-codec/src/integrations/ge-datex/README.md",
+    "packages/health-codec/tests/datex.test.mjs",
+    "packages/health-codec/tests/consumer-datex.ts",
+    "packages/health-codec/tests/fixtures/datex.mjs",
+    "packages/health-codec/tests/datex-proof.mjs",
+    "packages/health-codec/scripts/check-datex-reference.mjs",
+    "packages/health-codec/scripts/reference-datex.py",
+    "packages/health-codec/scripts/check-datex-browser.mjs",
+    "packages/health-codec/scripts/check-datex-package.mjs",
+    "packages/health-codec/scripts/check-datex-audit.mjs"
+  ]
+}

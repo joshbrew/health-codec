@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-11-04",
+  "status": "common-device-workflow-implemented",
+  "completedSteps": 3,
+  "totalSteps": 4,
+  "commonFactory": "openHapticsDevice",
+  "commonImport": "health-codec-node/openhaptics/device",
+  "contracts": {
+    "inertRegistration": true,
+    "pinnedHostSetup": true,
+    "startupSignalDetachedAtReady": true,
+    "typedSelectedParameters": true,
+    "activityAll49Formats": true,
+    "coherentNativeFramePerGetter": true,
+    "forceTorqueOnlySelectedCommandParameters": true,
+    "noMeasuredLoadOrCalibratedTemperatureClaim": true,
+    "noAcquisitionClockInvented": true,
+    "noPrimingCachePrefetchHeartbeat": true,
+    "sharedReaderCredit": true,
+    "awaitedCallbackPerNativeBatch": true,
+    "nativeErrorsDeliveredWithoutRetryLoop": true,
+    "reservedStatusNoNativePoll": true,
+    "callbackAbortRace": true,
+    "privateCallbackErrorsSanitized": true,
+    "profileStatusSelectionAndCleanupSnapshotsOwned": true,
+    "nativeClosedPromiseNoLifecyclePolling": true,
+    "fullSelectedNativeApiPreserved": true,
+    "originalStartupFrameFailureAndCleanupEvidence": true,
+    "forcedDisconnectRejects": true,
+    "onlySelectedBackendIncluded": true
+  },
+  "validation": {
+    "deviceChecks": 27,
+    "affectedNativeHostChecks": 75,
+    "combinedChecks": 102,
+    "actualNodeModuleWorker": true,
+    "compiledNativeCallback": true,
+    "syntheticSdk": true,
+    "vendorSdkLoaded": false,
+    "physicalDevice": false,
+    "outputDispatched": false,
+    "schedulerStarted": false
+  },
+  "remaining": [
+    "Stage4 authenticated worker/server hosting,resource ownership and retained uncertain cleanup review",
+    "Actual vendor SDK/driver/model/firmware/Linux runtime/physical/throughput acceptance remains priority1,last",
+    "Wider HDU/QuickHaptics/HL rendering,header-only formats and managed output remain separate routes"
+  ]
+}

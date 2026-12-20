@@ -1,0 +1,5 @@
+import {writeFile} from 'node:fs/promises';import {pathToFileURL} from 'node:url';import {resolve} from 'node:path';import {runInstalledPackageProof} from './installed-package-proof.mjs';
+const pythonPath=process.env.HEALTH_CODEC_NOVINT_PYTHON;if(!pythonPath)throw Error('Set explicit HEALTH_CODEC_NOVINT_PYTHON');
+const d2xx=pathToFileURL(resolve(process.env.HEALTH_CODEC_NOVINT_DRIVER_FIXTURE??'.temp/novint-falcon-driver/driver.dll')).href,usb=pathToFileURL(resolve(process.env.HEALTH_CODEC_NOVINT_LIBUSB_FIXTURE??'.temp/novint-falcon-libusb-driver/driver.dll')).href;
+const result=await runInstalledPackageProof({name:'novint-falcon-common',packages:['health-codec','health-codec-node'],pythonPath,typecheck:true,files:[['novint-falcon-device-installed.mjs','proof.mjs'],['novint-falcon-device-proof.mjs','flow.mjs'],['novint-falcon-device-types.ts','consumer.ts'],[d2xx,'normal.dll'],[usb,'usb-normal.dll']]});
+if(process.env.HEALTH_CODEC_NOVINT_DEVICE_INSTALLED_EVIDENCE)await writeFile(process.env.HEALTH_CODEC_NOVINT_DEVICE_INSTALLED_EVIDENCE,JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify(result));

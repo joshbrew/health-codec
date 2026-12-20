@@ -1,0 +1,88 @@
+import { type GazepointMessage, type GazepointGetMap, type GazepointSetMap, type GazepointReply } from "./types.js";
+export declare const gazepointRecordFields: {
+    readonly CNT: "integer";
+    readonly TIME: "number";
+    readonly TIME_TICK: "bigint";
+    readonly FPOGX: "number";
+    readonly FPOGY: "number";
+    readonly FPOGS: "number";
+    readonly FPOGD: "number";
+    readonly FPOGID: "integer";
+    readonly FPOGV: "flag";
+    readonly LPOGX: "number";
+    readonly LPOGY: "number";
+    readonly LPOGV: "flag";
+    readonly RPOGX: "number";
+    readonly RPOGY: "number";
+    readonly RPOGV: "flag";
+    readonly BPOGX: "number";
+    readonly BPOGY: "number";
+    readonly BPOGV: "flag";
+    readonly LPCX: "number";
+    readonly LPCY: "number";
+    readonly LPD: "number";
+    readonly LPS: "number";
+    readonly LPV: "flag";
+    readonly RPCX: "number";
+    readonly RPCY: "number";
+    readonly RPD: "number";
+    readonly RPS: "number";
+    readonly RPV: "flag";
+    readonly LEYEX: "number";
+    readonly LEYEY: "number";
+    readonly LEYEZ: "number";
+    readonly LPUPILD: "number";
+    readonly LPUPILV: "flag";
+    readonly REYEX: "number";
+    readonly REYEY: "number";
+    readonly REYEZ: "number";
+    readonly RPUPILD: "number";
+    readonly RPUPILV: "flag";
+    readonly CX: "number";
+    readonly CY: "number";
+    readonly CS: "integer";
+    readonly USER: "string";
+    readonly APOGX: "number";
+    readonly APOGY: "number";
+    readonly APOGV: "flag";
+    readonly BKID: "integer";
+    readonly BKDUR: "number";
+    readonly BKPMIN: "integer";
+    readonly LPMM: "number";
+    readonly LPMMV: "flag";
+    readonly RPMM: "number";
+    readonly RPMMV: "flag";
+    readonly DIAL: "number";
+    readonly DIALV: "flag";
+    readonly GSR: "integer";
+    readonly GSRV: "flag";
+    readonly HR: "integer";
+    readonly HRV: "flag";
+    readonly HRP: "integer";
+    readonly TTL0: "integer";
+    readonly TTL1: "integer";
+    readonly TTLV: "flag";
+    readonly PIXX: "number";
+    readonly PIXY: "number";
+    readonly PIXS: "number";
+    readonly PIXV: "flag";
+};
+export declare function gazeInteger(v: number, min: number, max: number): number;
+/** Restricted self-closing Open Gaze XML, not a general document parser. No DTD/entities/network/DOM. Rejects malformed known data; unknown attributes stay exact strings. */
+export declare function decodeGazepointMessage(bytes: Uint8Array, maxMessageBytes?: number): GazepointMessage;
+/** One fixed assembly buffer, arbitrary TCP fragmentation/coalescing. false pauses exactly after the yielded CRLF message. No unbounded message list. */
+export declare function createGazepointDecoder(options?: {
+    readonly maxMessageBytes?: number;
+}): {
+    feed(bytes: Uint8Array, emit: (message: GazepointMessage) => boolean | void): number;
+    stats: () => {
+        messages: number;
+        pendingBytes: number;
+    };
+    clear(): void;
+};
+export declare const gazepointCommandIds: readonly (keyof GazepointGetMap)[];
+export declare function encodeGazepointCommand<I extends keyof GazepointGetMap>(method: "GET", id: I): Uint8Array;
+export declare function encodeGazepointCommand<I extends keyof GazepointSetMap>(method: "SET", id: I, parameters: GazepointSetMap[I]): Uint8Array;
+/** Validate a matched ACK against its documented native output shape. Extra/newer attributes remain on raw. NACK is a terminal command fault at the session layer. */
+export declare function gazepointReply<I extends keyof GazepointGetMap>(id: I, message: GazepointMessage): GazepointReply<I>;

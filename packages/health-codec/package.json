@@ -1,0 +1,2298 @@
+{
+  "name": "health-codec",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Independent, modular health data acquisition and streaming signal processing for JavaScript.",
+  "type": "module",
+  "sideEffects": [
+    "./dist/workers/*",
+    "./dist/analysis/*worker.js"
+  ],
+  "exports": {
+    "./local/manus": {
+      "types": "./dist/local/manus.d.ts",
+      "import": "./dist/local/manus.js"
+    },
+    "./local/manus/catalog": {
+      "types": "./dist/local/manus-catalog.d.ts",
+      "import": "./dist/local/manus-catalog.js"
+    },
+    "./clinical/openigtlink": {
+      "types": "./dist/clinical/openigtlink.d.ts",
+      "import": "./dist/clinical/openigtlink.js"
+    },
+    "./cloud/ridewithgps": {
+      "types": "./dist/cloud/ridewithgps.d.ts",
+      "import": "./dist/cloud/ridewithgps.js"
+    },
+    "./cloud/intervals": {
+      "types": "./dist/cloud/intervals.d.ts",
+      "import": "./dist/cloud/intervals.js"
+    },
+    "./cloud/concept2": {
+      "types": "./dist/cloud/concept2.d.ts",
+      "import": "./dist/cloud/concept2.js"
+    },
+    "./cloud/wahoo": {
+      "types": "./dist/cloud/wahoo.d.ts",
+      "import": "./dist/cloud/wahoo.js"
+    },
+    "./cloud/strava": {
+      "types": "./dist/cloud/strava.d.ts",
+      "import": "./dist/cloud/strava.js"
+    },
+    "./cloud/garmin/business": {
+      "types": "./dist/cloud/garmin-business.d.ts",
+      "import": "./dist/cloud/garmin-business.js"
+    },
+    "./cloud/garmin/personal": {
+      "types": "./dist/cloud/garmin-personal.d.ts",
+      "import": "./dist/cloud/garmin-personal.js"
+    },
+    "./files/fit": {
+      "types": "./dist/files/fit.d.ts",
+      "import": "./dist/files/fit.js"
+    },
+    "./files/fit/worker": {
+      "types": "./dist/files/fit-worker.d.ts",
+      "import": "./dist/files/fit-worker.js"
+    },
+    ".": {
+      "types": "./dist/core/index.d.ts",
+      "import": "./dist/core/index.js"
+    },
+    "./cloud": {
+      "types": "./dist/cloud/index.d.ts",
+      "import": "./dist/cloud/index.js"
+    },
+    "./cloud/node": {
+      "types": "./dist/cloud/node.d.ts",
+      "import": "./dist/cloud/node.js"
+    },
+    "./cloud/withings": {
+      "types": "./dist/cloud/withings.d.ts",
+      "import": "./dist/cloud/withings.js"
+    },
+    "./cloud/oura": {
+      "types": "./dist/cloud/oura.d.ts",
+      "import": "./dist/cloud/oura.js"
+    },
+    "./cloud/whoop": {
+      "types": "./dist/cloud/whoop.d.ts",
+      "import": "./dist/cloud/whoop.js"
+    },
+    "./cloud/whoop/partner": {
+      "types": "./dist/cloud/whoop-partner.d.ts",
+      "import": "./dist/cloud/whoop-partner.js"
+    },
+    "./cloud/polar": {
+      "types": "./dist/cloud/polar-accesslink.d.ts",
+      "import": "./dist/cloud/polar-accesslink.js"
+    },
+    "./analysis": {
+      "types": "./dist/analysis/index.d.ts",
+      "import": "./dist/analysis/index.js"
+    },
+    "./analysis/browser": {
+      "types": "./dist/analysis/browser.d.ts",
+      "import": "./dist/analysis/browser.js"
+    },
+    "./analysis/node": {
+      "types": "./dist/analysis/node.d.ts",
+      "import": "./dist/analysis/node.mjs"
+    },
+    "./analysis/webgpu": {
+      "types": "./dist/analysis/webgpu.d.ts",
+      "import": "./dist/analysis/webgpu.js"
+    },
+    "./analysis/onnx": {
+      "types": "./dist/analysis/onnx.d.ts",
+      "import": "./dist/analysis/onnx.js"
+    },
+    "./processing": {
+      "types": "./dist/processing/index.d.ts",
+      "import": "./dist/processing/index.js"
+    },
+    "./browser": {
+      "types": "./dist/workers/browser.d.ts",
+      "import": "./dist/workers/browser.js"
+    },
+    "./node": {
+      "types": "./dist/node/index.d.ts",
+      "import": "./dist/node/index.js"
+    },
+    "./local/serial": {
+      "types": "./dist/local/serial.d.ts",
+      "import": "./dist/local/serial.js"
+    },
+    "./local/serial-worker": {
+      "types": "./dist/local/serial-worker.d.ts",
+      "import": "./dist/local/serial-worker.js"
+    },
+    "./local": {
+      "types": "./dist/local/index.d.ts",
+      "import": "./dist/local/index.js"
+    },
+    "./local/capacitor": {
+      "types": "./dist/local/capacitor.d.ts",
+      "import": "./dist/local/capacitor.js"
+    },
+    "./local/devices": {
+      "types": "./dist/local/devices/index.d.ts",
+      "import": "./dist/local/devices/index.js"
+    },
+    "./local/devices/worker": {
+      "types": "./dist/local/devices/worker.d.ts",
+      "import": "./dist/local/devices/worker.js"
+    },
+    "./local/heart-rate": {
+      "types": "./dist/local/heart-rate.d.ts",
+      "import": "./dist/local/heart-rate.js"
+    },
+    "./local/standard": {
+      "types": "./dist/local/standard/index.d.ts",
+      "import": "./dist/local/standard/index.js"
+    },
+    "./local/health": {
+      "types": "./dist/local/health/index.d.ts",
+      "import": "./dist/local/health/index.js"
+    },
+    "./local/polar": {
+      "types": "./dist/local/polar/index.d.ts",
+      "import": "./dist/local/polar/index.js"
+    },
+    "./local/bangle": {
+      "types": "./dist/local/bangle/index.d.ts",
+      "import": "./dist/local/bangle/index.js"
+    },
+    "./local/wear": {
+      "types": "./dist/local/wear/index.d.ts",
+      "import": "./dist/local/wear/index.js"
+    },
+    "./bridges": {
+      "types": "./dist/bridges/index.d.ts",
+      "import": "./dist/bridges/index.js"
+    },
+    "./bridges/browser": {
+      "types": "./dist/bridges/browser.d.ts",
+      "import": "./dist/bridges/browser.js"
+    },
+    "./bridges/gateway": {
+      "types": "./dist/bridges/gateway-client.d.ts",
+      "import": "./dist/bridges/gateway-client.js"
+    },
+    "./cloud/nightscout": {
+      "types": "./dist/cloud/nightscout.d.ts",
+      "import": "./dist/cloud/nightscout.js"
+    },
+    "./cloud/nightscout-storage": {
+      "types": "./dist/cloud/nightscout-storage.d.ts",
+      "import": "./dist/cloud/nightscout-storage.js"
+    },
+    "./cloud/google-health": {
+      "types": "./dist/cloud/google-health.d.ts",
+      "import": "./dist/cloud/google-health.js"
+    },
+    "./cloud/google-health-webhooks": {
+      "types": "./dist/cloud/google-health-webhooks.d.ts",
+      "import": "./dist/cloud/google-health-webhooks.js"
+    },
+    "./cloud/google-health-admin": {
+      "types": "./dist/cloud/google-health-admin.d.ts",
+      "import": "./dist/cloud/google-health-admin.js"
+    },
+    "./cloud/suunto": {
+      "types": "./dist/cloud/suunto.d.ts",
+      "import": "./dist/cloud/suunto.js"
+    },
+    "./cloud/suunto-webhooks": {
+      "types": "./dist/cloud/suunto-webhooks.d.ts",
+      "import": "./dist/cloud/suunto-webhooks.js"
+    },
+    "./cloud/trainingpeaks": {
+      "types": "./dist/cloud/trainingpeaks.d.ts",
+      "import": "./dist/cloud/trainingpeaks.js"
+    },
+    "./cloud/trainingpeaks-admin": {
+      "types": "./dist/cloud/trainingpeaks-admin.d.ts",
+      "import": "./dist/cloud/trainingpeaks-admin.js"
+    },
+    "./cloud/biostrap": {
+      "types": "./dist/cloud/biostrap.d.ts",
+      "import": "./dist/cloud/biostrap.js"
+    },
+    "./cloud/biostrap-admin": {
+      "types": "./dist/cloud/biostrap-admin.d.ts",
+      "import": "./dist/cloud/biostrap-admin.js"
+    },
+    "./cloud/biostrap-node": {
+      "types": "./dist/cloud/biostrap-node.d.ts",
+      "import": "./dist/cloud/biostrap-node.js"
+    },
+    "./cloud/dexcom": {
+      "types": "./dist/cloud/dexcom.d.ts",
+      "import": "./dist/cloud/dexcom.js"
+    },
+    "./cloud/dexcom-node": {
+      "types": "./dist/cloud/dexcom-node.d.ts",
+      "import": "./dist/cloud/dexcom-node.js"
+    },
+    "./files/cronometer": {
+      "types": "./dist/files/cronometer.d.ts",
+      "import": "./dist/files/cronometer.js"
+    },
+    "./files/cronometer-worker": {
+      "types": "./dist/files/cronometer-worker.d.ts",
+      "import": "./dist/files/cronometer-worker.js"
+    },
+    "./workers/cronometer-browser": {
+      "types": "./dist/workers/cronometer-browser.d.ts",
+      "import": "./dist/workers/cronometer-browser.js"
+    },
+    "./cloud/myfitnesspal": {
+      "types": "./dist/cloud/myfitnesspal.d.ts",
+      "import": "./dist/cloud/myfitnesspal.js"
+    },
+    "./cloud/myfitnesspal-admin": {
+      "types": "./dist/cloud/myfitnesspal-admin.d.ts",
+      "import": "./dist/cloud/myfitnesspal-admin.js"
+    },
+    "./files/myfitnesspal": {
+      "types": "./dist/files/myfitnesspal.d.ts",
+      "import": "./dist/files/myfitnesspal.js"
+    },
+    "./files/myfitnesspal-worker": {
+      "types": "./dist/files/myfitnesspal-worker.d.ts",
+      "import": "./dist/files/myfitnesspal-worker.js"
+    },
+    "./workers/myfitnesspal-browser": {
+      "types": "./dist/workers/myfitnesspal-browser.d.ts",
+      "import": "./dist/workers/myfitnesspal-browser.js"
+    },
+    "./api": {
+      "types": "./dist/api/index.d.ts",
+      "import": "./dist/api/index.js"
+    },
+    "./api/sources": {
+      "types": "./dist/api/sources.d.ts",
+      "import": "./dist/api/sources.js"
+    },
+    "./api/local-sources": {
+      "types": "./dist/api/local-sources.d.ts",
+      "import": "./dist/api/local-sources.js"
+    },
+    "./api/bridges": {
+      "types": "./dist/api/bridges.d.ts",
+      "import": "./dist/api/bridges.js"
+    },
+    "./api/local": {
+      "types": "./dist/api/local.d.ts",
+      "import": "./dist/api/local.js"
+    },
+    "./api/local/heart-rate": {
+      "types": "./dist/api/local-heart-rate.d.ts",
+      "import": "./dist/api/local-heart-rate.js"
+    },
+    "./api/local/serial": {
+      "types": "./dist/api/local-serial.d.ts",
+      "import": "./dist/api/local-serial.js"
+    },
+    "./api/local/standard-ble": {
+      "types": "./dist/api/local-standard-ble.d.ts",
+      "import": "./dist/api/local-standard-ble.js"
+    },
+    "./api/local/profile-ble": {
+      "types": "./dist/api/local-profile-ble.d.ts",
+      "import": "./dist/api/local-profile-ble.js"
+    },
+    "./api/local/profile-serial": {
+      "types": "./dist/api/local-profile-serial.d.ts",
+      "import": "./dist/api/local-profile-serial.js"
+    },
+    "./files/binary": {
+      "types": "./dist/files/binary.d.ts",
+      "import": "./dist/files/binary.js"
+    },
+    "./files/edf": {
+      "types": "./dist/files/edf.d.ts",
+      "import": "./dist/files/edf.js"
+    },
+    "./files/xdf": {
+      "types": "./dist/files/xdf.d.ts",
+      "import": "./dist/files/xdf.js"
+    },
+    "./files/xml": {
+      "types": "./dist/files/xml.d.ts",
+      "import": "./dist/files/xml.js"
+    },
+    "./files/health-xml": {
+      "types": "./dist/files/health-xml.d.ts",
+      "import": "./dist/files/health-xml.js"
+    },
+    "./files/recording-worker": {
+      "types": "./dist/files/recording-worker.d.ts",
+      "import": "./dist/files/recording-worker.js"
+    },
+    "./local/ports": {
+      "types": "./dist/local/ports.d.ts",
+      "import": "./dist/local/ports.js"
+    },
+    "./local/ant": {
+      "types": "./dist/local/ant.d.ts",
+      "import": "./dist/local/ant.js"
+    },
+    "./rpc/wire": {
+      "types": "./dist/rpc/wire.d.ts",
+      "import": "./dist/rpc/wire.js"
+    },
+    "./rpc/types": {
+      "types": "./dist/rpc/types.d.ts",
+      "import": "./dist/rpc/types.js"
+    },
+    "./api/remote": {
+      "types": "./dist/api/remote.d.ts",
+      "import": "./dist/api/remote.js"
+    },
+    "./cloud/ultrahuman": {
+      "types": "./dist/cloud/ultrahuman.d.ts",
+      "import": "./dist/cloud/ultrahuman.js"
+    },
+    "./cloud/coros": {
+      "types": "./dist/cloud/coros.d.ts",
+      "import": "./dist/cloud/coros.js"
+    },
+    "./local/neurosity": {
+      "types": "./dist/local/neurosity.d.ts",
+      "import": "./dist/local/neurosity.js"
+    },
+    "./local/bitalino": {
+      "types": "./dist/local/bitalino.d.ts",
+      "import": "./dist/local/bitalino.js"
+    },
+    "./local/movesense": {
+      "types": "./dist/local/movesense.d.ts",
+      "import": "./dist/local/movesense.js"
+    },
+    "./local/emotiv": {
+      "types": "./dist/local/emotiv.d.ts",
+      "import": "./dist/local/emotiv.js"
+    },
+    "./local/neurosky": {
+      "types": "./dist/local/neurosky.d.ts",
+      "import": "./dist/local/neurosky.js"
+    },
+    "./local/serial-port": {
+      "types": "./dist/local/serial-port.d.ts",
+      "import": "./dist/local/serial-port.js"
+    },
+    "./files/empatica": {
+      "types": "./dist/files/empatica.d.ts",
+      "import": "./dist/files/empatica.js"
+    },
+    "./files/avro": {
+      "types": "./dist/files/avro.d.ts",
+      "import": "./dist/files/avro.js"
+    },
+    "./cloud/empatica": {
+      "types": "./dist/cloud/empatica.d.ts",
+      "import": "./dist/cloud/empatica.js"
+    },
+    "./local/neon": {
+      "types": "./dist/local/neon.d.ts",
+      "import": "./dist/local/neon.js"
+    },
+    "./local/pupil-core": {
+      "types": "./dist/local/pupil-core.d.ts",
+      "import": "./dist/local/pupil-core.js"
+    },
+    "./cloud/huawei": {
+      "types": "./dist/cloud/huawei.d.ts",
+      "import": "./dist/cloud/huawei.js"
+    },
+    "./local/nirs": {
+      "types": "./dist/local/nirs.d.ts",
+      "import": "./dist/local/nirs.js"
+    },
+    "./files/snirf": {
+      "types": "./dist/files/snirf.d.ts",
+      "import": "./dist/files/snirf.js"
+    },
+    "./local/trigno": {
+      "types": "./dist/local/trigno.d.ts",
+      "import": "./dist/local/trigno.js"
+    },
+    "./local/shimmer": {
+      "types": "./dist/local/shimmer.d.ts",
+      "import": "./dist/local/shimmer.js"
+    },
+    "./local/ads1299": {
+      "types": "./dist/local/ads1299.d.ts",
+      "import": "./dist/local/ads1299.js"
+    },
+    "./local/brainalive": {
+      "types": "./dist/local/brainalive.d.ts",
+      "import": "./dist/local/brainalive.js"
+    },
+    "./local/aavaa": {
+      "types": "./dist/local/aavaa.d.ts",
+      "import": "./dist/local/aavaa.js"
+    },
+    "./clinical/fhir": {
+      "types": "./dist/clinical/fhir.d.ts",
+      "import": "./dist/clinical/fhir.js"
+    },
+    "./clinical/smart": {
+      "types": "./dist/clinical/smart.d.ts",
+      "import": "./dist/clinical/smart.js"
+    },
+    "./clinical/epic": {
+      "types": "./dist/clinical/epic.d.ts",
+      "import": "./dist/clinical/epic.js"
+    },
+    "./clinical/hl7-v2": {
+      "types": "./dist/clinical/hl7-v2.d.ts",
+      "import": "./dist/clinical/hl7-v2.js"
+    },
+    "./clinical/bulk": {
+      "types": "./dist/clinical/bulk.d.ts",
+      "import": "./dist/clinical/bulk.js"
+    },
+    "./clinical/dicomweb": {
+      "types": "./dist/clinical/dicomweb.d.ts",
+      "import": "./dist/clinical/dicomweb.js"
+    },
+    "./files/nifti": {
+      "types": "./dist/files/nifti.d.ts",
+      "import": "./dist/files/nifti.js"
+    },
+    "./clinical/ismrmrd": {
+      "types": "./dist/clinical/ismrmrd.d.ts",
+      "import": "./dist/clinical/ismrmrd.js"
+    },
+    "./files/ismrmrd-hdf5": {
+      "types": "./dist/files/ismrmrd-hdf5.d.ts",
+      "import": "./dist/files/ismrmrd-hdf5.js"
+    },
+    "./clinical/ismrmrd/xml": {
+      "types": "./dist/clinical/ismrmrd-xml.d.ts",
+      "import": "./dist/clinical/ismrmrd-xml.js"
+    },
+    "./clinical/mrd": {
+      "types": "./dist/clinical/mrd.d.ts",
+      "import": "./dist/clinical/mrd.js"
+    },
+    "./files/bids": {
+      "types": "./dist/files/bids.d.ts",
+      "import": "./dist/files/bids.js"
+    },
+    "./clinical/openice": {
+      "types": "./dist/clinical/openice.d.ts",
+      "import": "./dist/clinical/openice.js"
+    },
+    "./clinical/sdc": {
+      "types": "./dist/clinical/sdc.d.ts",
+      "import": "./dist/clinical/sdc.js"
+    },
+    "./clinical/ihe-pcd": {
+      "types": "./dist/clinical/ihe-pcd.d.ts",
+      "import": "./dist/clinical/ihe-pcd.js"
+    },
+    "./clinical/arrus": {
+      "types": "./dist/clinical/arrus.d.ts",
+      "import": "./dist/clinical/arrus.js"
+    },
+    "./files/wfdb": {
+      "types": "./dist/files/wfdb.d.ts",
+      "import": "./dist/files/wfdb.js"
+    },
+    "./local/nonin": {
+      "types": "./dist/local/nonin.d.ts",
+      "import": "./dist/local/nonin.js"
+    },
+    "./clinical/astm": {
+      "types": "./dist/clinical/astm.d.ts",
+      "import": "./dist/clinical/astm.js"
+    },
+    "./clinical/atellica": {
+      "types": "./dist/clinical/atellica.d.ts",
+      "import": "./dist/clinical/atellica.js"
+    },
+    "./local/gazepoint": {
+      "types": "./dist/local/gazepoint.d.ts",
+      "import": "./dist/local/gazepoint.js"
+    },
+    "./local/emotibit": {
+      "types": "./dist/local/emotibit.d.ts",
+      "import": "./dist/local/emotibit.js"
+    },
+    "./clinical/cobas-c311": {
+      "types": "./dist/clinical/cobas-c311.d.ts",
+      "import": "./dist/clinical/cobas-c311.js"
+    },
+    "./local/brainproducts": {
+      "types": "./dist/local/brainproducts.d.ts",
+      "import": "./dist/local/brainproducts.js"
+    },
+    "./local/dsi": {
+      "types": "./dist/local/dsi.d.ts",
+      "import": "./dist/local/dsi.js"
+    },
+    "./local/neuroelectrics": {
+      "types": "./dist/local/neuroelectrics.d.ts",
+      "import": "./dist/local/neuroelectrics.js"
+    },
+    "./local/tmsi": {
+      "types": "./dist/local/tmsi.d.ts",
+      "import": "./dist/local/tmsi.js"
+    },
+    "./local/brainaccess": {
+      "types": "./dist/local/brainaccess.d.ts",
+      "import": "./dist/local/brainaccess.js"
+    },
+    "./local/biopac": {
+      "types": "./dist/local/biopac.d.ts",
+      "import": "./dist/local/biopac.js"
+    },
+    "./local/powerlab": {
+      "types": "./dist/local/powerlab.d.ts",
+      "import": "./dist/local/powerlab.js"
+    },
+    "./local/noraxon": {
+      "types": "./dist/local/noraxon.d.ts",
+      "import": "./dist/local/noraxon.js"
+    },
+    "./files/edf-device": {
+      "types": "./dist/files/edf-device.d.ts",
+      "import": "./dist/files/edf-device.js"
+    },
+    "./local/nexus": {
+      "types": "./dist/local/nexus.d.ts",
+      "import": "./dist/local/nexus.js"
+    },
+    "./local/movisens": {
+      "types": "./dist/local/movisens.d.ts",
+      "import": "./dist/local/movisens.js"
+    },
+    "./local/vernier": {
+      "types": "./dist/local/vernier.d.ts",
+      "import": "./dist/local/vernier.js"
+    },
+    "./files/unisens": {
+      "types": "./dist/files/unisens.d.ts",
+      "import": "./dist/files/unisens.js"
+    },
+    "./local/mentalab": {
+      "types": "./dist/local/mentalab.d.ts",
+      "import": "./dist/local/mentalab.js"
+    },
+    "./local/tobii-glasses3": {
+      "import": "./dist/local/tobii-glasses3.js",
+      "types": "./dist/local/tobii-glasses3.d.ts"
+    },
+    "./local/xsens": {
+      "types": "./dist/local/xsens.d.ts",
+      "import": "./dist/local/xsens.js"
+    },
+    "./local/datagrams": {
+      "types": "./dist/local/datagrams.d.ts",
+      "import": "./dist/local/datagrams.js"
+    },
+    "./local/vicon": {
+      "types": "./dist/local/vicon.d.ts",
+      "import": "./dist/local/vicon.js"
+    },
+    "./local/osc": {
+      "types": "./dist/local/osc.d.ts",
+      "import": "./dist/local/osc.js"
+    },
+    "./local/optitrack": {
+      "types": "./dist/local/optitrack.d.ts",
+      "import": "./dist/local/optitrack.js"
+    },
+    "./local/metawear": {
+      "types": "./dist/local/metawear.d.ts",
+      "import": "./dist/local/metawear.js"
+    },
+    "./local/command-gatt": {
+      "types": "./dist/local/command-gatt.d.ts",
+      "import": "./dist/local/command-gatt.js"
+    },
+    "./local/bertec": {
+      "types": "./dist/local/bertec.d.ts",
+      "import": "./dist/local/bertec.js"
+    },
+    "./local/phidgets": {
+      "types": "./dist/local/phidgets.d.ts",
+      "import": "./dist/local/phidgets.js"
+    },
+    "./local/moticon": {
+      "types": "./dist/local/moticon.d.ts",
+      "import": "./dist/local/moticon.js"
+    },
+    "./local/novel": {
+      "types": "./dist/local/novel.d.ts",
+      "import": "./dist/local/novel.js"
+    },
+    "./local/sensel": {
+      "types": "./dist/local/sensel.d.ts",
+      "import": "./dist/local/sensel.js"
+    },
+    "./local/viatom": {
+      "types": "./dist/local/viatom.d.ts",
+      "import": "./dist/local/viatom.js"
+    },
+    "./cloud/omron": {
+      "types": "./dist/cloud/omron.d.ts",
+      "import": "./dist/cloud/omron.js"
+    },
+    "./local/and-medical": {
+      "types": "./dist/local/and-medical.d.ts",
+      "import": "./dist/local/and-medical.js"
+    },
+    "./cloud/ihealth": {
+      "types": "./dist/cloud/ihealth.d.ts",
+      "import": "./dist/cloud/ihealth.js"
+    },
+    "./local/ihealth": {
+      "types": "./dist/local/ihealth.d.ts",
+      "import": "./dist/local/ihealth.js"
+    },
+    "./local/masimo": {
+      "types": "./dist/local/masimo.d.ts",
+      "import": "./dist/local/masimo.js"
+    },
+    "./files/resmed": {
+      "types": "./dist/files/resmed.d.ts",
+      "import": "./dist/files/resmed.js"
+    },
+    "./local/viatom/bp2w": {
+      "types": "./dist/local/viatom/bp2w.d.ts",
+      "import": "./dist/local/viatom/bp2w.js"
+    },
+    "./local/viatom/lpbp2w": {
+      "types": "./dist/local/viatom/lpbp2w.d.ts",
+      "import": "./dist/local/viatom/lpbp2w.js"
+    },
+    "./local/viatom/airbp": {
+      "types": "./dist/local/viatom/airbp.d.ts",
+      "import": "./dist/local/viatom/airbp.js"
+    },
+    "./local/viatom/bp3": {
+      "types": "./dist/local/viatom/bp3.d.ts",
+      "import": "./dist/local/viatom/bp3.js"
+    },
+    "./local/viatom/bpm188": {
+      "types": "./dist/local/viatom/bpm188.d.ts",
+      "import": "./dist/local/viatom/bpm188.js"
+    },
+    "./local/viatom/pc60": {
+      "types": "./dist/local/viatom/pc60.d.ts",
+      "import": "./dist/local/viatom/pc60.js"
+    },
+    "./local/viatom/pc66": {
+      "types": "./dist/local/viatom/pc66.d.ts",
+      "import": "./dist/local/viatom/pc66.js"
+    },
+    "./local/viatom/pc68": {
+      "types": "./dist/local/viatom/pc68.d.ts",
+      "import": "./dist/local/viatom/pc68.js"
+    },
+    "./local/viatom/pf-pod": {
+      "types": "./dist/local/viatom/pf-pod.d.ts",
+      "import": "./dist/local/viatom/pf-pod.js"
+    },
+    "./local/viatom/pf10aw1": {
+      "types": "./dist/local/viatom/pf10aw1.d.ts",
+      "import": "./dist/local/viatom/pf10aw1.js"
+    },
+    "./local/viatom/oxysmart": {
+      "types": "./dist/local/viatom/oxysmart.d.ts",
+      "import": "./dist/local/viatom/oxysmart.js"
+    },
+    "./local/viatom/sp20": {
+      "types": "./dist/local/viatom/sp20.d.ts",
+      "import": "./dist/local/viatom/sp20.js"
+    },
+    "./local/viatom/oxy-models": {
+      "types": "./dist/local/viatom/oxy-models.d.ts",
+      "import": "./dist/local/viatom/oxy-models.js"
+    },
+    "./local/viatom/oxy-s3": {
+      "types": "./dist/local/viatom/oxy-s3.d.ts",
+      "import": "./dist/local/viatom/oxy-s3.js"
+    },
+    "./local/viatom/oxy-s2": {
+      "types": "./dist/local/viatom/oxy-s2.d.ts",
+      "import": "./dist/local/viatom/oxy-s2.js"
+    },
+    "./local/viatom/oxy-si": {
+      "types": "./dist/local/viatom/oxy-si.d.ts",
+      "import": "./dist/local/viatom/oxy-si.js"
+    },
+    "./local/viatom/oxy-fe60": {
+      "types": "./dist/local/viatom/oxy-fe60.d.ts",
+      "import": "./dist/local/viatom/oxy-fe60.js"
+    },
+    "./local/viatom/oxy2-models": {
+      "types": "./dist/local/viatom/oxy2-models.d.ts",
+      "import": "./dist/local/viatom/oxy2-models.js"
+    },
+    "./local/viatom/ecg-models": {
+      "types": "./dist/local/viatom/ecg-models.d.ts",
+      "import": "./dist/local/viatom/ecg-models.js"
+    },
+    "./local/viatom/pulsebit": {
+      "types": "./dist/local/viatom/pulsebit.d.ts",
+      "import": "./dist/local/viatom/pulsebit.js"
+    },
+    "./local/viatom/ecn": {
+      "types": "./dist/local/viatom/ecn.d.ts",
+      "import": "./dist/local/viatom/ecn.js"
+    },
+    "./local/viatom/aoj20a": {
+      "types": "./dist/local/viatom/aoj20a.d.ts",
+      "import": "./dist/local/viatom/aoj20a.js"
+    },
+    "./local/viatom/ap20": {
+      "types": "./dist/local/viatom/ap20.d.ts",
+      "import": "./dist/local/viatom/ap20.js"
+    },
+    "./local/viatom/bioland": {
+      "types": "./dist/local/viatom/bioland.d.ts",
+      "import": "./dist/local/viatom/bioland.js"
+    },
+    "./local/viatom/pc100": {
+      "types": "./dist/local/viatom/pc100.d.ts",
+      "import": "./dist/local/viatom/pc100.js"
+    },
+    "./local/viatom/pc300": {
+      "types": "./dist/local/viatom/pc300.d.ts",
+      "import": "./dist/local/viatom/pc300.js"
+    },
+    "./local/viatom/poctor": {
+      "types": "./dist/local/viatom/poctor.d.ts",
+      "import": "./dist/local/viatom/poctor.js"
+    },
+    "./local/viatom/ad5": {
+      "types": "./dist/local/viatom/ad5.d.ts",
+      "import": "./dist/local/viatom/ad5.js"
+    },
+    "./local/viatom/md1000": {
+      "types": "./dist/local/viatom/md1000.d.ts",
+      "import": "./dist/local/viatom/md1000.js"
+    },
+    "./local/viatom/fhr666": {
+      "types": "./dist/local/viatom/fhr666.d.ts",
+      "import": "./dist/local/viatom/fhr666.js"
+    },
+    "./local/viatom/vcomin": {
+      "types": "./dist/local/viatom/vcomin.d.ts",
+      "import": "./dist/local/viatom/vcomin.js"
+    },
+    "./local/viatom/vtm20f": {
+      "types": "./dist/local/viatom/vtm20f.d.ts",
+      "import": "./dist/local/viatom/vtm20f.js"
+    },
+    "./local/viatom/lem": {
+      "types": "./dist/local/viatom/lem.d.ts",
+      "import": "./dist/local/viatom/lem.js"
+    },
+    "./local/viatom/lpm311": {
+      "types": "./dist/local/viatom/lpm311.d.ts",
+      "import": "./dist/local/viatom/lpm311.js"
+    },
+    "./local/viatom/ventilator": {
+      "types": "./dist/local/viatom/ventilator.d.ts",
+      "import": "./dist/local/viatom/ventilator.js"
+    },
+    "./local/viatom/bbsm-bs1": {
+      "types": "./dist/local/viatom/bbsm-bs1.d.ts",
+      "import": "./dist/local/viatom/bbsm-bs1.js"
+    },
+    "./files/philips-pap": {
+      "types": "./dist/files/philips-pap.d.ts",
+      "import": "./dist/files/philips-pap.js"
+    },
+    "./local/tobii-pro": {
+      "types": "./dist/local/tobii-pro.d.ts",
+      "import": "./dist/local/tobii-pro.js"
+    },
+    "./local/eyelink": {
+      "types": "./dist/local/eyelink.d.ts",
+      "import": "./dist/local/eyelink.js"
+    },
+    "./local/realsense": {
+      "types": "./dist/local/realsense.d.ts",
+      "import": "./dist/local/realsense.js"
+    },
+    "./local/orbbec": {
+      "types": "./dist/local/orbbec.d.ts",
+      "import": "./dist/local/orbbec.js"
+    },
+    "./local/mediapipe": {
+      "types": "./dist/local/mediapipe.d.ts",
+      "import": "./dist/local/mediapipe.js"
+    },
+    "./workers/mediapipe-browser": {
+      "types": "./dist/workers/mediapipe-browser.d.ts",
+      "import": "./dist/workers/mediapipe-browser.js"
+    },
+    "./local/webgazer": {
+      "types": "./dist/local/webgazer.d.ts",
+      "import": "./dist/local/webgazer.js"
+    },
+    "./local/webgazer-frame": {
+      "types": "./dist/local/webgazer-frame.d.ts",
+      "import": "./dist/local/webgazer-frame.js"
+    },
+    "./local/mentalab/wire": {
+      "types": "./dist/local/mentalab-wire.d.ts",
+      "import": "./dist/local/mentalab-wire.js"
+    },
+    "./local/brainaccess/sdk": {
+      "types": "./dist/local/brainaccess-sdk.d.ts",
+      "import": "./dist/local/brainaccess-sdk.js"
+    },
+    "./local/tmsi/sdk": {
+      "types": "./dist/local/tmsi-sdk.d.ts",
+      "import": "./dist/local/tmsi-sdk.js"
+    },
+    "./local/tmsi/saga": {
+      "types": "./dist/local/tmsi-saga.d.ts",
+      "import": "./dist/local/tmsi-saga.js"
+    },
+    "./local/tmsi/apex": {
+      "types": "./dist/local/tmsi-apex.d.ts",
+      "import": "./dist/local/tmsi-apex.js"
+    },
+    "./local/dsi/sdk": {
+      "types": "./dist/local/dsi-sdk.d.ts",
+      "import": "./dist/local/dsi-sdk.js"
+    },
+    "./local/neuroelectrics/tcp": {
+      "types": "./dist/local/neuroelectrics-tcp.d.ts",
+      "import": "./dist/local/neuroelectrics-tcp.js"
+    },
+    "./local/neuroelectrics/lsl": {
+      "types": "./dist/local/neuroelectrics-lsl.d.ts",
+      "import": "./dist/local/neuroelectrics-lsl.js"
+    },
+    "./files/neuroelectrics-nedf": {
+      "types": "./dist/files/neuroelectrics-nedf.d.ts",
+      "import": "./dist/files/neuroelectrics-nedf.js"
+    },
+    "./local/smarting": {
+      "types": "./dist/local/smarting.d.ts",
+      "import": "./dist/local/smarting.js"
+    },
+    "./files/biograph": {
+      "types": "./dist/files/biograph.d.ts",
+      "import": "./dist/files/biograph.js"
+    },
+    "./files/heartmath-emdb": {
+      "types": "./dist/files/heartmath-emdb.d.ts",
+      "import": "./dist/files/heartmath-emdb.js"
+    },
+    "./local/obelab": {
+      "types": "./dist/local/obelab.d.ts",
+      "import": "./dist/local/obelab.js"
+    },
+    "./files/obelab": {
+      "types": "./dist/files/obelab.d.ts",
+      "import": "./dist/files/obelab.js"
+    },
+    "./local/mendi": {
+      "types": "./dist/local/mendi.d.ts",
+      "import": "./dist/local/mendi.js"
+    },
+    "./local/moxy": {
+      "types": "./dist/local/moxy.d.ts",
+      "import": "./dist/local/moxy.js"
+    },
+    "./local/artinis": {
+      "types": "./dist/local/artinis.d.ts",
+      "import": "./dist/local/artinis.js"
+    },
+    "./files/artinis": {
+      "types": "./dist/files/artinis.d.ts",
+      "import": "./dist/files/artinis.js"
+    },
+    "./local/nirx": {
+      "types": "./dist/local/nirx.d.ts",
+      "import": "./dist/local/nirx.js"
+    },
+    "./files/nirx": {
+      "types": "./dist/files/nirx.d.ts",
+      "import": "./dist/files/nirx.js"
+    },
+    "./files/tekscan": {
+      "types": "./dist/files/tekscan.d.ts",
+      "import": "./dist/files/tekscan.js"
+    },
+    "./files/amti": {
+      "types": "./dist/files/amti.d.ts",
+      "import": "./dist/files/amti.js"
+    },
+    "./files/kistler": {
+      "types": "./dist/files/kistler.d.ts",
+      "import": "./dist/files/kistler.js"
+    },
+    "./local/moticon-endpoint": {
+      "types": "./dist/local/moticon-endpoint.d.ts",
+      "import": "./dist/local/moticon-endpoint.js"
+    },
+    "./clinical/intellivue": {
+      "types": "./dist/clinical/intellivue.d.ts",
+      "import": "./dist/clinical/intellivue.js"
+    },
+    "./clinical/datex": {
+      "types": "./dist/clinical/datex.d.ts",
+      "import": "./dist/clinical/datex.js"
+    },
+    "./clinical/mindray-a-series": {
+      "types": "./dist/clinical/mindray-a-series.d.ts",
+      "import": "./dist/clinical/mindray-a-series.js"
+    },
+    "./clinical/sysmex-cs2500": {
+      "types": "./dist/clinical/sysmex-cs2500.d.ts",
+      "import": "./dist/clinical/sysmex-cs2500.js"
+    },
+    "./clinical/sysmex-cn": {
+      "types": "./dist/clinical/sysmex-cn.d.ts",
+      "import": "./dist/clinical/sysmex-cn.js"
+    },
+    "./local/openlifu": {
+      "types": "./dist/local/openlifu.d.ts",
+      "import": "./dist/local/openlifu.js"
+    },
+    "./files/openlifu": {
+      "types": "./dist/files/openlifu.d.ts",
+      "import": "./dist/files/openlifu.js"
+    },
+    "./files/clarius": {
+      "types": "./dist/files/clarius.d.ts",
+      "import": "./dist/files/clarius.js"
+    },
+    "./local/clarius": {
+      "types": "./dist/local/clarius.d.ts",
+      "import": "./dist/local/clarius.js"
+    },
+    "./local/cephasonics": {
+      "types": "./dist/local/cephasonics.d.ts",
+      "import": "./dist/local/cephasonics.js"
+    },
+    "./files/telemed": {
+      "types": "./dist/files/telemed.d.ts",
+      "import": "./dist/files/telemed.js"
+    },
+    "./local/interson": {
+      "types": "./dist/local/interson.d.ts",
+      "import": "./dist/local/interson.js"
+    },
+    "./local/ringconn": {
+      "types": "./dist/local/ringconn.d.ts",
+      "import": "./dist/local/ringconn.js"
+    },
+    "./local/circular": {
+      "types": "./dist/local/circular.d.ts",
+      "import": "./dist/local/circular.js"
+    },
+    "./local/samsung": {
+      "types": "./dist/local/samsung.d.ts",
+      "import": "./dist/local/samsung.js"
+    },
+    "./local/samsung/running": {
+      "types": "./dist/local/samsung-running.d.ts",
+      "import": "./dist/local/samsung-running.js"
+    },
+    "./local/helio-strap": {
+      "types": "./dist/local/helio-strap.d.ts",
+      "import": "./dist/local/helio-strap.js"
+    },
+    "./local/xiaomi": {
+      "types": "./dist/local/xiaomi.d.ts",
+      "import": "./dist/local/xiaomi.js"
+    },
+    "./local/xiaomi/heart-rate": {
+      "types": "./dist/local/xiaomi/heart-rate.d.ts",
+      "import": "./dist/local/xiaomi/heart-rate.js"
+    },
+    "./local/wear/device": {
+      "types": "./dist/local/wear/device.d.ts",
+      "import": "./dist/local/wear/device.js"
+    },
+    "./files/tcx": {
+      "types": "./dist/files/tcx.d.ts",
+      "import": "./dist/files/tcx.js"
+    },
+    "./cloud/honor": {
+      "types": "./dist/cloud/honor.d.ts",
+      "import": "./dist/cloud/honor.js"
+    },
+    "./cloud/honor/account": {
+      "types": "./dist/cloud/honor-account.d.ts",
+      "import": "./dist/cloud/honor-account.js"
+    },
+    "./local/oneplus": {
+      "types": "./dist/local/oneplus.d.ts",
+      "import": "./dist/local/oneplus.js"
+    },
+    "./local/oppo": {
+      "types": "./dist/local/oppo.d.ts",
+      "import": "./dist/local/oppo.js"
+    },
+    "./local/aranet": {
+      "types": "./dist/local/aranet.d.ts",
+      "import": "./dist/local/aranet.js"
+    },
+    "./local/airthings": {
+      "types": "./dist/local/airthings.d.ts",
+      "import": "./dist/local/airthings.js"
+    },
+    "./local/airthings/atom": {
+      "types": "./dist/local/airthings/atom.d.ts",
+      "import": "./dist/local/airthings/atom.js"
+    },
+    "./cloud/airthings-consumer": {
+      "types": "./dist/cloud/airthings-consumer.d.ts",
+      "import": "./dist/cloud/airthings-consumer.js"
+    },
+    "./cloud/airthings-business": {
+      "types": "./dist/cloud/airthings-business.d.ts",
+      "import": "./dist/cloud/airthings-business.js"
+    },
+    "./cloud/airthings-push": {
+      "types": "./dist/cloud/airthings-push.d.ts",
+      "import": "./dist/cloud/airthings-push.js"
+    },
+    "./local/home-assistant": {
+      "types": "./dist/local/home-assistant.d.ts",
+      "import": "./dist/local/home-assistant.js"
+    },
+    "./local/home-assistant/rest": {
+      "types": "./dist/local/home-assistant/rest.d.ts",
+      "import": "./dist/local/home-assistant/rest.js"
+    },
+    "./local/esphome/web": {
+      "types": "./dist/local/esphome/web.d.ts",
+      "import": "./dist/local/esphome/web.js"
+    },
+    "./local/esphome/events": {
+      "types": "./dist/local/esphome/events.d.ts",
+      "import": "./dist/local/esphome/events.js"
+    },
+    "./local/esphome/native": {
+      "types": "./dist/local/esphome/native.d.ts",
+      "import": "./dist/local/esphome/native.js"
+    },
+    "./local/gamepad": {
+      "types": "./dist/local/gamepad.d.ts",
+      "import": "./dist/local/gamepad.js"
+    },
+    "./local/webxr": {
+      "types": "./dist/local/webxr.d.ts",
+      "import": "./dist/local/webxr.js"
+    },
+    "./local/web-vibration": {
+      "types": "./dist/local/web-vibration.d.ts",
+      "import": "./dist/local/web-vibration.js"
+    },
+    "./local/capacitor-haptics": {
+      "types": "./dist/local/capacitor-haptics.d.ts",
+      "import": "./dist/local/capacitor-haptics.js"
+    },
+    "./files/ahap": {
+      "types": "./dist/files/ahap.d.ts",
+      "import": "./dist/files/ahap.js"
+    },
+    "./local/apple-haptics": {
+      "types": "./dist/local/apple-haptics.d.ts",
+      "import": "./dist/local/apple-haptics.js"
+    },
+    "./local/apple-uikit": {
+      "types": "./dist/local/apple-uikit.d.ts",
+      "import": "./dist/local/apple-uikit.js"
+    },
+    "./local/apple-watchkit": {
+      "types": "./dist/local/apple-watchkit.d.ts",
+      "import": "./dist/local/apple-watchkit.js"
+    },
+    "./local/apple-appkit": {
+      "types": "./dist/local/apple-appkit.d.ts",
+      "import": "./dist/local/apple-appkit.js"
+    },
+    "./local/apple-gamecontroller": {
+      "types": "./dist/local/apple-gamecontroller.d.ts",
+      "import": "./dist/local/apple-gamecontroller.js"
+    },
+    "./local/android-view-feedback": {
+      "types": "./dist/local/android-view-feedback.d.ts",
+      "import": "./dist/local/android-view-feedback.js"
+    },
+    "./local/android-vibrator": {
+      "types": "./dist/local/android-vibrator.d.ts",
+      "import": "./dist/local/android-vibrator.js"
+    },
+    "./local/android-vibrator-manager": {
+      "types": "./dist/local/android-vibrator-manager.d.ts",
+      "import": "./dist/local/android-vibrator-manager.js"
+    },
+    "./local/android-actuator-transport": {
+      "types": "./dist/local/android-actuator-transport.d.ts",
+      "import": "./dist/local/android-actuator-transport.js"
+    },
+    "./local/windows-input-haptics": {
+      "types": "./dist/local/windows-input-haptics.d.ts",
+      "import": "./dist/local/windows-input-haptics.js"
+    },
+    "./local/meta-haptics": {
+      "types": "./dist/local/meta-haptics.d.ts",
+      "import": "./dist/local/meta-haptics.js"
+    },
+    "./local/openxr-pcm": {
+      "types": "./dist/local/openxr-pcm.d.ts",
+      "import": "./dist/local/openxr-pcm.js"
+    },
+    "./local/haptics-lifecycle": {
+      "types": "./dist/local/haptics-lifecycle.d.ts",
+      "import": "./dist/local/haptics-lifecycle.js"
+    },
+    "./local/bhaptics": {
+      "types": "./dist/local/bhaptics.d.ts",
+      "import": "./dist/local/bhaptics.js"
+    },
+    "./local/senseglove": {
+      "types": "./dist/local/senseglove.d.ts",
+      "import": "./dist/local/senseglove.js"
+    },
+    "./local/senso": {
+      "types": "./dist/local/senso.d.ts",
+      "import": "./dist/local/senso.js"
+    },
+    "./local/weart": {
+      "types": "./dist/local/weart.d.ts",
+      "import": "./dist/local/weart.js"
+    },
+    "./api/pull": {
+      "types": "./dist/api/pull.d.ts",
+      "import": "./dist/api/pull.js"
+    },
+    "./api/callback": {
+      "types": "./dist/api/callback.d.ts",
+      "import": "./dist/api/callback.js"
+    },
+    "./local/haptx": {
+      "types": "./dist/local/haptx.d.ts",
+      "import": "./dist/local/haptx.js"
+    },
+    "./local/actronika": {
+      "types": "./dist/local/actronika.d.ts",
+      "import": "./dist/local/actronika.js"
+    },
+    "./local/actronika/catalog": {
+      "types": "./dist/local/actronika-catalog.d.ts",
+      "import": "./dist/local/actronika-catalog.js"
+    },
+    "./local/teslasuit": {
+      "types": "./dist/local/teslasuit.d.ts",
+      "import": "./dist/local/teslasuit.js"
+    },
+    "./local/teslasuit/catalog": {
+      "types": "./dist/local/teslasuit-catalog.d.ts",
+      "import": "./dist/local/teslasuit-catalog.js"
+    },
+    "./local/haply": {
+      "types": "./dist/local/haply.d.ts",
+      "import": "./dist/local/haply.js"
+    },
+    "./local/haply/connection": {
+      "types": "./dist/local/haply-connection.d.ts",
+      "import": "./dist/local/haply-connection.js"
+    },
+    "./local/haply/device": {
+      "types": "./dist/local/haply-device.d.ts",
+      "import": "./dist/local/haply-device.js"
+    },
+    "./local/force-dimension": {
+      "types": "./dist/local/force-dimension.d.ts",
+      "import": "./dist/local/force-dimension.js"
+    },
+    "./local/openhaptics": {
+      "types": "./dist/local/openhaptics.d.ts",
+      "import": "./dist/local/openhaptics.js"
+    },
+    "./local/novint-falcon": {
+      "types": "./dist/local/novint-falcon.d.ts",
+      "import": "./dist/local/novint-falcon.js"
+    },
+    "./local/ultraleap-haptics": {
+      "types": "./dist/local/ultraleap-haptics.d.ts",
+      "import": "./dist/local/ultraleap-haptics.js"
+    }
+  },
+  "files": [
+    "RECIPES.md",
+    "SUPPORT.md",
+    "REFERENCE.md",
+    "src/integrations/README.md",
+    "src/integrations/*/README.md",
+    "src/integrations/*/integration.json",
+    "ANALYSIS.md",
+    "MANUS.md",
+    "manus-audit.json",
+    "src/integrations/manus",
+    "dist",
+    "README.md",
+    "POLAR.md",
+    "BANGLE.md",
+    "WEAR.md",
+    "BRIDGES.md",
+    "STANDARD-BLE.md",
+    "CLOUD.md",
+    "WITHINGS.md",
+    "withings-coverage.json",
+    "OURA.md",
+    "oura-coverage.json",
+    "WHOOP.md",
+    "POLAR-ACCESSLINK.md",
+    "polar-accesslink-coverage.json",
+    "whoop-coverage.json",
+    "COVERAGE.md",
+    "CAPACITOR-BLE.md",
+    "DEVICE-PROFILES.md",
+    "device-migration-coverage.json",
+    "assets",
+    "cloud-provider-completion-template.json",
+    "watch",
+    "reference-audit.json",
+    "examples",
+    "FIT.md",
+    "GARMIN.md",
+    "garmin-coverage.json",
+    "GARMIN-PERSONAL.md",
+    "garmin-personal-coverage.json",
+    "GARMIN-BUSINESS.md",
+    "garmin-business-coverage.json",
+    "STRAVA.md",
+    "strava-coverage.json",
+    "WAHOO.md",
+    "wahoo-coverage.json",
+    "CONCEPT2.md",
+    "concept2-coverage.json",
+    "INTERVALS.md",
+    "intervals-coverage.json",
+    "RIDEWITHGPS.md",
+    "ridewithgps-coverage.json",
+    "NIGHTSCOUT.md",
+    "nightscout-coverage.json",
+    "GOOGLE-HEALTH.md",
+    "google-health-coverage.json",
+    "SUUNTO.md",
+    "suunto-coverage.json",
+    "TRAININGPEAKS.md",
+    "trainingpeaks-coverage.json",
+    "BIOSTRAP.md",
+    "biostrap-coverage.json",
+    "DEXCOM.md",
+    "dexcom-coverage.json",
+    "CRONOMETER.md",
+    "cronometer-coverage.json",
+    "MYFITNESSPAL.md",
+    "myfitnesspal-coverage.json",
+    "provider-type-coverage.json",
+    "API.md",
+    "LOCAL-API.md",
+    "model-generation-report.json",
+    "INTEGRATIONS.md",
+    "HEALTH-HISTORY.md",
+    "SAMSUNG-HISTORY.md",
+    "GATED-INTEGRATIONS.md",
+    "FILES.md",
+    "integration-catalog.json",
+    "TRANSPORTS.md",
+    "QUICKSTART.md",
+    "SERVER.md",
+    "INTEGRATION-AUDIT.md",
+    "ULTRAHUMAN.md",
+    "ultrahuman-coverage.json",
+    "COROS.md",
+    "coros-coverage.json",
+    "ZEPP.md",
+    "zepp-coverage.json",
+    "NEUROSITY.md",
+    "neurosity-coverage.json",
+    "BRAINFLOW-PROFILES.md",
+    "emotibit-coverage.json",
+    "brainbit-coverage.json",
+    "callibri-coverage.json",
+    "unicorn-coverage.json",
+    "mentalab-coverage.json",
+    "brainflow-profiles-coverage.json",
+    "BITALINO.md",
+    "bitalino-coverage.json",
+    "PLUX.md",
+    "plux-coverage.json",
+    "MOVESENSE.md",
+    "movesense-coverage.json",
+    "EMOTIV.md",
+    "emotiv-coverage.json",
+    "NEUROSKY.md",
+    "neurosky-coverage.json",
+    "EMPATICA.md",
+    "empatica-coverage.json",
+    "NEON.md",
+    "neon-coverage.json",
+    "PUPIL-CORE.md",
+    "pupil-core-coverage.json",
+    "CONSUMER-COVERAGE.md",
+    "consumer-coverage.json",
+    "HEALTH-ORIGINS.md",
+    "health-origins-coverage.json",
+    "HUAWEI.md",
+    "huawei-coverage.json",
+    "polar-local-coverage.json",
+    "NIRS.md",
+    "nirs-coverage.json",
+    "SNIRF.md",
+    "snirf-coverage.json",
+    "TRIGNO.md",
+    "trigno-coverage.json",
+    "SHIMMER.md",
+    "shimmer-coverage.json",
+    "SHIMMER-SDK.md",
+    "MUSE-ATHENA.md",
+    "muse-athena-coverage.json",
+    "GALEA.md",
+    "ANT-NEURO.md",
+    "PIEEG.md",
+    "medical-profiles-coverage.json",
+    "ADS1299.md",
+    "ads1299-coverage.json",
+    "OYMOTION.md",
+    "ENOPHONE.md",
+    "SYNCHRONI.md",
+    "extended-medical-coverage.json",
+    "BRAINALIVE.md",
+    "AAVAA.md",
+    "safe-eeg-coverage.json",
+    "CLINICAL.md",
+    "FHIR.md",
+    "EPIC.md",
+    "SMART.md",
+    "FHIR-R4-NOTICE.md",
+    "clinical-coverage.json",
+    "fhir-coverage.json",
+    "HL7-V2.md",
+    "hl7-v2-coverage.json",
+    "BULK-DATA.md",
+    "fhir-bulk-coverage.json",
+    "DICOMWEB.md",
+    "dicomweb-coverage.json",
+    "BACKENDS.md",
+    "package-boundary-evidence.json",
+    "OPENIGTLINK.md",
+    "IMAGING.md",
+    "openigtlink-coverage.json",
+    "imaging-coverage.json",
+    "NIFTI.md",
+    "nifti-coverage.json",
+    "ISMRMRD.md",
+    "ismrmrd-coverage.json",
+    "ISMRMRD-HDF5.md",
+    "ismrmrd-hdf5-coverage.json",
+    "ISMRMRD-XML.md",
+    "ismrmrd-xml-coverage.json",
+    "src/integrations/ismrmrd/schema",
+    "MRD.md",
+    "mrd-coverage.json",
+    "src/integrations/mrd/schema",
+    "BIDS.md",
+    "bids-coverage.json",
+    "src/integrations/bids/schema.json",
+    "src/integrations/bids/LICENSE",
+    "OPENICE.md",
+    "openice-coverage.json",
+    "src/integrations/openice/schema/ice.idl",
+    "src/integrations/openice/schema/types.json",
+    "src/integrations/openice/schema/LICENSE",
+    "src/integrations/openice/schema/published-types.xml",
+    "SDC.md",
+    "sdc-coverage.json",
+    "src/integrations/sdc/schema",
+    "IHE-PCD.md",
+    "ihe-pcd-coverage.json",
+    "ARRUS.md",
+    "arrus-coverage.json",
+    "WFDB.md",
+    "wfdb-coverage.json",
+    "NONIN.md",
+    "nonin-coverage.json",
+    "ASTM.md",
+    "ATELLICA.md",
+    "astm-coverage.json",
+    "atellica-coverage.json",
+    "src/integrations/atellica/fields.json",
+    "GAZEPOINT.md",
+    "gazepoint-coverage.json",
+    "EMOTIBIT.md",
+    "COBAS-C311.md",
+    "cobas-c311-coverage.json",
+    "src/integrations/cobas-c311/fields.json",
+    "BRAINPRODUCTS.md",
+    "brainproducts-coverage.json",
+    "DSI.md",
+    "dsi-coverage.json",
+    "NEUROELECTRICS.md",
+    "neuroelectrics-coverage.json",
+    "TMSI.md",
+    "tmsi-coverage.json",
+    "BRAINACCESS.md",
+    "brainaccess-coverage.json",
+    "BIOPAC.md",
+    "biopac-coverage.json",
+    "POWERLAB.md",
+    "powerlab-coverage.json",
+    "NORAXON.md",
+    "noraxon-coverage.json",
+    "src/integrations/noraxon/NOTICE.md",
+    "NEXUS.md",
+    "nexus-coverage.json",
+    "PROCOMP.md",
+    "MOVISENS.md",
+    "movisens-coverage.json",
+    "HEARTMATH.md",
+    "VERNIER.md",
+    "vernier-coverage.json",
+    "UNISENS.md",
+    "unisens-coverage.json",
+    "MENTALAB.md",
+    "SMARTING.md",
+    "SERIAL-EEG-PROFILES.md",
+    "BIOLISTENER.md",
+    "eeg-expansion-coverage.json",
+    "TOBII-GLASSES3.md",
+    "TOBII-GLASSES3-API.md",
+    "tobii-glasses3-coverage.json",
+    "XSENS.md",
+    "xsens-coverage.json",
+    "VICON.md",
+    "vicon-coverage.json",
+    "OPTITRACK.md",
+    "optitrack-coverage.json",
+    "METAWEAR.md",
+    "metawear-coverage.json",
+    "BERTEC.md",
+    "bertec-coverage.json",
+    "PHIDGETS.md",
+    "phidgets-coverage.json",
+    "MOTICON.md",
+    "moticon-coverage.json",
+    "scripts/check-moticon-browser.mjs",
+    "NOVEL.md",
+    "novel-coverage.json",
+    "scripts/check-novel-browser.mjs",
+    "SENSEL.md",
+    "sensel-coverage.json",
+    "scripts/check-sensel-browser.mjs",
+    "VIATOM.md",
+    "viatom-coverage.json",
+    "scripts/check-viatom-browser.mjs",
+    "VIATOM-HID.md",
+    "VIATOM-CIPHER.md",
+    "VIATOM-ECG.md",
+    "VIATOM-MONITOR-CODECS.md",
+    "VIATOM-MONITOR.md",
+    "VIATOM-ECG-RECORDINGS.md",
+    "VIATOM-ECG-LOGS.md",
+    "VIATOM-PC80.md",
+    "VIATOM-PC80-NATIVE.md",
+    "VIATOM-PC80-RECORDINGS.md",
+    "VIATOM-CHECKME-LE.md",
+    "VIATOM-CHECKME-LE-NATIVE.md",
+    "VIATOM-CHECKME-POD.md",
+    "VIATOM-CHECKME-MONITOR.md",
+    "VIATOM-CHECKME-PRO.md",
+    "VIATOM-CHECKME-PRO-NATIVE.md",
+    "VIATOM-CHECKME-PRO-LIVE.md",
+    "VIATOM-CHECKME-PRO-RECORDINGS.md",
+    "VIATOM-BP2.md",
+    "VIATOM-BP2-NATIVE.md",
+    "VIATOM-BP2-RECORDINGS.md",
+    "VIATOM-CHECKME-PRO-NAMES.md",
+    "VIATOM-SUPPORT.md",
+    "VIATOM-MODEL-INVENTORY.md",
+    "OMRON.md",
+    "omron-coverage.json",
+    "AND-MEDICAL.md",
+    "and-medical-coverage.json",
+    "IHEALTH.md",
+    "ihealth-coverage.json",
+    "IHEALTH-NATIVE.md",
+    "MASIMO.md",
+    "masimo-coverage.json",
+    "ALIVECOR.md",
+    "alivecor-coverage.json",
+    "RESMED.md",
+    "resmed-coverage.json",
+    "resmed-format-audit.json",
+    "VIATOM-BP2W.md",
+    "VIATOM-LP-BP2W.md",
+    "VIATOM-AIRBP.md",
+    "VIATOM-BP3.md",
+    "VIATOM-BPM188.md",
+    "VIATOM-PC60.md",
+    "VIATOM-PC66.md",
+    "VIATOM-PC68.md",
+    "VIATOM-PF-POD.md",
+    "VIATOM-PF10AW1.md",
+    "VIATOM-OXYSMART.md",
+    "VIATOM-SP20.md",
+    "VIATOM-OXY-MODELS.md",
+    "VIATOM-OXY-S3.md",
+    "VIATOM-OXY-S2.md",
+    "VIATOM-OXY-SI.md",
+    "VIATOM-OXY-FE60.md",
+    "VIATOM-OXY2-MODELS.md",
+    "VIATOM-OXY2-AUTOMATIC.md",
+    "VIATOM-OXY-MODEL-COVERAGE.md",
+    "VIATOM-OXY2-ENCRYPTED.md",
+    "VIATOM-OXY2-PPG-FILES.md",
+    "VIATOM-OXY-A5.md",
+    "VIATOM-OXY-S3-RECORDINGS.md",
+    "VIATOM-OXY-S2-SI-FILES.md",
+    "VIATOM-ECG-MODELS.md",
+    "VIATOM-PULSEBIT-FILES.md",
+    "VIATOM-PULSEBIT-NATIVE.md",
+    "VIATOM-ECG-AXIS.md",
+    "VIATOM-ECN.md",
+    "VIATOM-ECG-CONFIG.md",
+    "VIATOM-AOJ20A.md",
+    "VIATOM-AP20.md",
+    "VIATOM-BIOLAND.md",
+    "VIATOM-PC100.md",
+    "VIATOM-PC300.md",
+    "VIATOM-POCTOR.md",
+    "VIATOM-AD5.md",
+    "VIATOM-PC300-MODELS.md",
+    "VIATOM-MD1000.md",
+    "VIATOM-FHR666.md",
+    "VIATOM-VCOMIN.md",
+    "VIATOM-VTM20F.md",
+    "VIATOM-LEM.md",
+    "VIATOM-LPM311.md",
+    "VIATOM-VENTILATOR.md",
+    "VIATOM-BBSM-BS1.md",
+    "PHILIPS-PAP.md",
+    "philips-pap-coverage.json",
+    "philips-format-audit.json",
+    "TOBII-PRO.md",
+    "tobii-pro-coverage.json",
+    "tobii-pro-audit.json",
+    "EYELINK.md",
+    "eyelink-coverage.json",
+    "eyelink-audit.json",
+    "REALSENSE.md",
+    "realsense-coverage.json",
+    "realsense-benchmark.json",
+    "realsense-audit.json",
+    "ORBBEC.md",
+    "orbbec-coverage.json",
+    "ORBBEC-LEGACY.md",
+    "orbbec-audit.json",
+    "orbbec-benchmark.json",
+    "MEDIAPIPE.md",
+    "mediapipe-coverage.json",
+    "mediapipe-browser-validation.json",
+    "WEBGAZER.md",
+    "webgazer-coverage.json",
+    "webgazer-browser-validation.json",
+    "MENTALAB-WIRE.md",
+    "mentalab-wire-browser-validation.json",
+    "MENTALAB-NATIVE.md",
+    "mentalab-native-audit.json",
+    "BRAINACCESS-SDK.md",
+    "brainaccess-sdk-source-audit.json",
+    "brainaccess-sdk-browser-validation.json",
+    "BRAINACCESS-NATIVE.md",
+    "brainaccess-native-validation.json",
+    "brainaccess-c-header-audit.json",
+    "brainaccess-native-benchmark.json",
+    "TMSI-SDK.md",
+    "tmsi-sdk-source-audit.json",
+    "tmsi-sdk-browser-validation.json",
+    "TMSI-SAGA.md",
+    "tmsi-saga-native-audit.json",
+    "TMSI-APEX.md",
+    "tmsi-apex-native-audit.json",
+    "TMSI-SAGA-MANAGEMENT.md",
+    "tmsi-saga-management-audit.json",
+    "TMSI-APEX-MANAGEMENT.md",
+    "tmsi-apex-management-audit.json",
+    "TMSI-AUDIT.md",
+    "tmsi-final-audit.json",
+    "DSI-SDK.md",
+    "dsi-sdk-source-audit.json",
+    "ULTRASOUND.md",
+    "DSI-NATIVE.md",
+    "dsi-sdk-acquisition-audit.json",
+    "DSI-MANAGEMENT.md",
+    "dsi-sdk-final-audit.json",
+    "NEUROELECTRICS-TCP.md",
+    "neuroelectrics-tcp-audit.json",
+    "NEUROELECTRICS-LSL.md",
+    "neuroelectrics-lsl-audit.json",
+    "neuroelectrics-format-audit.json",
+    "NEUROELECTRICS-NEDF.md",
+    "neuroelectrics-nedf-audit.json",
+    "NEUROELECTRICS-AUDIT.md",
+    "neuroelectrics-final-audit.json",
+    "smarting-coverage.json",
+    "SMARTING-MARKERS-RECORDINGS.md",
+    "smarting-step2-audit.json",
+    "SMARTING-AUDIT.md",
+    "smarting-final-audit.json",
+    "PROCOMP-BIOGRAPH.md",
+    "procomp-step1-audit.json",
+    "procomp-step2-audit.json",
+    "PROCOMP-AUDIT.md",
+    "procomp-final-audit.json",
+    "procomp-native-contract.json",
+    "HEARTMATH-SOURCE-AUDIT.md",
+    "heartmath-source-audit.json",
+    "HEARTMATH-EMDB.md",
+    "heartmath-step1-audit.json",
+    "heartmath-step2-audit.json",
+    "HEARTMATH-AUDIT.md",
+    "heartmath-final-audit.json",
+    "OBELAB.md",
+    "obelab-step1-audit.json",
+    "OBELAB-SNIRF.md",
+    "obelab-step2-audit.json",
+    "OBELAB-AUDIT.md",
+    "obelab-final-audit.json",
+    "MENDI.md",
+    "mendi-step1-audit.json",
+    "src/integrations/mendi/NOTICE.md",
+    "MENDI-BLE.md",
+    "mendi-step2-audit.json",
+    "MENDI-AUDIT.md",
+    "mendi-final-audit.json",
+    "MOXY.md",
+    "moxy-step1-audit.json",
+    "moxy-step2-audit.json",
+    "MOXY-AUDIT.md",
+    "moxy-final-audit.json",
+    "ARTINIS.md",
+    "artinis-step1-audit.json",
+    "artinis-step2-audit.json",
+    "ARTINIS-AUDIT.md",
+    "artinis-final-audit.json",
+    "NIRX.md",
+    "nirx-step1-audit.json",
+    "nirx-step2-audit.json",
+    "NIRX-AUDIT.md",
+    "nirx-final-audit.json",
+    "TEKSCAN.md",
+    "tekscan-step1-audit.json",
+    "tekscan-step2-audit.json",
+    "TEKSCAN-AUDIT.md",
+    "tekscan-final-audit.json",
+    "BERTEC-CONTROLS.md",
+    "bertec-controls-audit.json",
+    "BERTEC-AUDIT.md",
+    "bertec-final-audit.json",
+    "AMTI.md",
+    "amti-step1-audit.json",
+    "AMTI-ROUTES.md",
+    "amti-step2-audit.json",
+    "AMTI-AUDIT.md",
+    "amti-final-audit.json",
+    "KISTLER.md",
+    "kistler-step1-audit.json",
+    "KISTLER-ROUTES.md",
+    "kistler-step2-audit.json",
+    "KISTLER-AUDIT.md",
+    "kistler-final-audit.json",
+    "NOVEL-LIVE.md",
+    "novel-live-audit.json",
+    "MOTICON-ENDPOINT.md",
+    "moticon-endpoint-step1-audit.json",
+    "MOTICON-ENDPOINT-TCP.md",
+    "moticon-endpoint-step2-audit.json",
+    "MOTICON-ENDPOINT-AUDIT.md",
+    "moticon-endpoint-final-audit.json",
+    "INTELLIVUE.md",
+    "intellivue-step1-audit.json",
+    "src/integrations/philips-intellivue/NOTICE.md",
+    "INTELLIVUE-METADATA.md",
+    "intellivue-step2-data-audit.json",
+    "INTELLIVUE-COMMON.md",
+    "intellivue-step2-common-audit.json",
+    "DEVICE-ACCESS.md",
+    "DEVICE-ACCESS-COVERAGE.md",
+    "INTELLIVUE-CONTROL.md",
+    "intellivue-step2-control-audit.json",
+    "INTELLIVUE-ACTIVE.md",
+    "intellivue-step2-active-audit.json",
+    "INTELLIVUE-AUDIT.md",
+    "intellivue-final-audit.json",
+    "DATEX.md",
+    "datex-step1-audit.json",
+    "DATEX-COMMON.md",
+    "datex-step2-audit.json",
+    "DATEX-CONTROL.md",
+    "datex-step3-control-audit.json",
+    "DATEX-ACTIVE.md",
+    "datex-step3-active-audit.json",
+    "DATEX-AUDIT.md",
+    "datex-final-audit.json",
+    "DRAEGER.md",
+    "draeger-source-audit.json",
+    "MINDRAY.md",
+    "mindray-source-audit.json",
+    "MINDRAY-A-SERIES.md",
+    "mindray-a-series-step1-audit.json",
+    "mindray-a-series-observations-audit.json",
+    "mindray-a-series-alerts-audit.json",
+    "mindray-a-series-feed-audit.json",
+    "mindray-a-series-serial-feed-audit.json",
+    "mindray-a-series-final-audit.json",
+    "SYSMEX-CS2500.md",
+    "sysmex-cs2500-audit.json",
+    "src/integrations/sysmex-cs2500/fields.json",
+    "sysmex-cs2500-feed-audit.json",
+    "sysmex-cs2500-final-audit.json",
+    "src/integrations/sysmex-cs2500/profiles/ous302.json",
+    "SYSMEX-CS2500-OUS.md",
+    "sysmex-cs2500-ous-audit.json",
+    "SYSMEX-CN.md",
+    "sysmex-cn-audit.json",
+    "src/integrations/sysmex-cn/fields.json",
+    "SYSMEX-CN-FEED.md",
+    "sysmex-cn-feed-audit.json",
+    "src/integrations/sysmex-cn/references.json",
+    "SYSMEX-CN-AUDIT.md",
+    "sysmex-cn-final-audit.json",
+    "OPENLIFU.md",
+    "openlifu-audit.json",
+    "src/integrations/openlifu/source.json",
+    "src/integrations/openlifu/NOTICE.md",
+    "OPENLIFU-SERIAL.md",
+    "openlifu-step2-audit.json",
+    "OPENLIFU-EXPORTS.md",
+    "OPENLIFU-AUDIT.md",
+    "openlifu-final-audit.json",
+    "src/integrations/openlifu/exports-source.json",
+    "CLARIUS.md",
+    "clarius-step1-audit.json",
+    "src/integrations/clarius/source.json",
+    "src/integrations/clarius/NOTICE.md",
+    "CLARIUS-SIDECARS.md",
+    "clarius-step2-audit.json",
+    "src/integrations/clarius/sidecar-source.json",
+    "CLARIUS-CAST.md",
+    "clarius-cast-receive-audit.json",
+    "CLARIUS-NATIVE.md",
+    "clarius-final-audit.json",
+    "CEPHASONICS.md",
+    "cephasonics-audit.json",
+    "src/integrations/cephasonics/source.json",
+    "src/integrations/cephasonics/NOTICE.md",
+    "TELEMED.md",
+    "telemed-channel-audit.json",
+    "src/integrations/telemed/source.json",
+    "src/integrations/telemed/NOTICE.md",
+    "TELEMED-RF.md",
+    "telemed-rf-audit.json",
+    "src/integrations/telemed/rf-source.json",
+    "TELEMED-NATIVE-AUDIT.md",
+    "telemed-final-audit.json",
+    "src/integrations/telemed/native-source.json",
+    "INTERSON.md",
+    "interson-step1-audit.json",
+    "src/integrations/interson/source.json",
+    "src/integrations/interson/NOTICE.md",
+    "INTERSON-SOURCE.md",
+    "interson-step2-audit.json",
+    "interson-final-audit.json",
+    "RINGCONN.md",
+    "ringconn-audit.json",
+    "CIRCULAR.md",
+    "circular-audit.json",
+    "EVIE.md",
+    "evie-audit.json",
+    "src/integrations/evie/source.json",
+    "src/integrations/evie/integration.json",
+    "src/integrations/evie/README.md",
+    "SAMSUNG-SOURCE.md",
+    "src/integrations/samsung/source.json",
+    "samsung-history-audit.json",
+    "SAMSUNG-LIVE.md",
+    "samsung-live-audit.json",
+    "src/integrations/samsung/live-source.json",
+    "SAMSUNG-RUNNING.md",
+    "samsung-final-audit.json",
+    "src/integrations/samsung/final-source.json",
+    "HELIO-STRAP.md",
+    "zepp-depth-step1-audit.json",
+    "src/integrations/helio-strap/source.json",
+    "src/integrations/zepp/source.json",
+    "zepp-depth-step2-audit.json",
+    "src/integrations/zepp/workflow-source.json",
+    "ZEPP-MODELS.md",
+    "zepp-final-audit.json",
+    "src/integrations/zepp/final-source.json",
+    "XIAOMI.md",
+    "xiaomi-step1-audit.json",
+    "src/integrations/xiaomi/source.json",
+    "XIAOMI-LOCAL.md",
+    "xiaomi-step2-audit.json",
+    "src/integrations/xiaomi/local-source.json",
+    "TCX.md",
+    "XIAOMI-FINAL.md",
+    "xiaomi-final-audit.json",
+    "src/integrations/tcx/source.json",
+    "src/integrations/xiaomi/final-source.json",
+    "HONOR.md",
+    "honor-step1-audit.json",
+    "src/integrations/honor/source.json",
+    "HONOR-ACCOUNT.md",
+    "honor-step2-audit.json",
+    "src/integrations/honor/account-source.json",
+    "HONOR-FINAL.md",
+    "honor-final-audit.json",
+    "src/integrations/honor/final-source.json",
+    "ONEPLUS.md",
+    "oneplus-audit.json",
+    "src/integrations/oneplus/source.json",
+    "OPPO.md",
+    "oppo-audit.json",
+    "src/integrations/oppo/source.json",
+    "ARANET.md",
+    "aranet-audit.json",
+    "src/integrations/aranet/source.json",
+    "src/integrations/aranet/NOTICE",
+    "aranet-current-audit.json",
+    "aranet-history-audit.json",
+    "AIRTHINGS.md",
+    "airthings-audit.json",
+    "src/integrations/airthings/source.json",
+    "src/integrations/airthings/NOTICE",
+    "airthings-wave-audit.json",
+    "AIRTHINGS-CLOUD.md",
+    "airthings-local-audit.json",
+    "src/integrations/airthings/cloud/source.json",
+    "src/integrations/airthings/cloud/business-contract.json",
+    "cloud-renewal-audit.json",
+    "AIRTHINGS-PUSH.md",
+    "airthings-rest-audit.json",
+    "src/integrations/airthings/cloud/push-source.json",
+    "src/integrations/airthings/final-source.json",
+    "HOME-ASSISTANT.md",
+    "home-assistant-audit.json",
+    "src/integrations/home-assistant/source.json",
+    "src/integrations/home-assistant/NOTICE",
+    "HOME-ASSISTANT-REST.md",
+    "home-assistant-step1-audit.json",
+    "src/integrations/home-assistant/rest-source.json",
+    "HOME-ASSISTANT-FINAL.md",
+    "home-assistant-step2-audit.json",
+    "src/integrations/home-assistant/final-source.json",
+    "ESPHOME.md",
+    "esphome-audit.json",
+    "src/integrations/esphome/source.json",
+    "src/integrations/esphome/NOTICE",
+    "esphome-web-audit.json",
+    "src/integrations/esphome/event-source.json",
+    "ESPHOME-NATIVE.md",
+    "esphome-events-audit.json",
+    "src/integrations/esphome/native-source.json",
+    "src/integrations/esphome/NATIVE-NOTICE",
+    "ESPHOME-TRANSPORT.md",
+    "esphome-native-wire-audit.json",
+    "src/integrations/esphome/transport-source.json",
+    "ESPHOME-DEVICE.md",
+    "esphome-native-transport-audit.json",
+    "src/integrations/esphome/device-source.json",
+    "ESPHOME-FINAL.md",
+    "esphome-native-device-audit.json",
+    "src/integrations/esphome/final-source.json",
+    "GAMEPAD.md",
+    "gamepad-audit.json",
+    "browser-haptics-audit.json",
+    "src/integrations/gamepad/source.json",
+    "src/integrations/gamepad/NOTICE",
+    "WEBXR.md",
+    "webxr-audit.json",
+    "src/integrations/webxr/source.json",
+    "src/integrations/webxr/NOTICE",
+    "WEB-VIBRATION.md",
+    "web-vibration-audit.json",
+    "src/integrations/web-vibration/source.json",
+    "src/integrations/web-vibration/NOTICE",
+    "CAPACITOR-HAPTICS.md",
+    "capacitor-haptics-audit.json",
+    "src/integrations/capacitor-haptics/source.json",
+    "src/integrations/capacitor-haptics/NOTICE",
+    "APPLE-HAPTICS.md",
+    "apple-haptics-audit.json",
+    "src/integrations/apple-haptics/source.json",
+    "src/integrations/apple-haptics/NOTICE",
+    "APPLE-UIKIT.md",
+    "apple-uikit-audit.json",
+    "src/integrations/apple-haptics/uikit-source.json",
+    "APPLE-WATCHKIT.md",
+    "apple-watchkit-audit.json",
+    "src/integrations/apple-haptics/watchkit-source.json",
+    "APPLE-APPKIT.md",
+    "apple-appkit-audit.json",
+    "src/integrations/apple-haptics/appkit-source.json",
+    "APPLE-GAMECONTROLLER.md",
+    "apple-gamecontroller-audit.json",
+    "src/integrations/apple-haptics/gamecontroller-source.json",
+    "APPLE-FINAL.md",
+    "apple-final-audit.json",
+    "src/integrations/apple-haptics/final-source.json",
+    "ANDROID-HAPTICS.md",
+    "android-haptics-audit.json",
+    "src/integrations/android-haptics/source.json",
+    "src/integrations/android-haptics/NOTICE",
+    "ANDROID-WEBVIEW.md",
+    "android-view-transport-audit.json",
+    "src/integrations/android-haptics/transport-source.json",
+    "ANDROID-VIBRATOR.md",
+    "android-vibrator-audit.json",
+    "src/integrations/android-haptics/vibrator-source.json",
+    "ANDROID-VIBRATOR-MANAGER.md",
+    "android-manager-audit.json",
+    "src/integrations/android-haptics/manager-source.json",
+    "ANDROID-ENVELOPES.md",
+    "android-envelope-audit.json",
+    "src/integrations/android-haptics/envelope-source.json",
+    "ANDROID-FINAL.md",
+    "android-final-audit.json",
+    "src/integrations/android-haptics/final-source.json",
+    "WINDOWS-HAPTICS.md",
+    "windows-input-audit.json",
+    "assets/icons/windows-haptics.svg",
+    "src/integrations/windows-haptics/source.json",
+    "src/integrations/windows-haptics/NOTICE",
+    "WINDOWS-WEBVIEW.md",
+    "windows-frame-audit.json",
+    "src/integrations/windows-haptics/frame-source.json",
+    "META-HAPTICS.md",
+    "meta-haptics-renderer-audit.json",
+    "src/integrations/meta-haptics",
+    "OPENXR-PCM.md",
+    "openxr-pcm-audit.json",
+    "HAPTICS.md",
+    "haptics-final-audit.json",
+    "BHAPTICS.md",
+    "bhaptics-audit.json",
+    "src/integrations/bhaptics",
+    "SENSEGLOVE.md",
+    "senseglove-audit.json",
+    "src/integrations/senseglove",
+    "WEART.md",
+    "weart-protocol-audit.json",
+    "src/integrations/weart",
+    "MANUS-NATIVE.md",
+    "MANUS-DEVICE.md",
+    "MANUS-HAPTICS.md",
+    "MANUS-COMMANDS.md",
+    "MANUS-GATEWAY.md",
+    "HAPTX.md",
+    "haptx-audit.json",
+    "src/integrations/haptx",
+    "ACTRONIKA.md",
+    "actronika-audit.json",
+    "src/integrations/actronika",
+    "src/local/native-record.ts",
+    "TESLASUIT.md",
+    "teslasuit-audit.json",
+    "src/integrations/teslasuit",
+    "SENSO.md",
+    "senso-audit.json",
+    "src/integrations/senso",
+    "SENSO-DEVICE.md",
+    "SENSO-SERVER.md",
+    "WEARABLE-HAPTICS.md",
+    "wearable-haptics-audit.json",
+    "HAPLY.md",
+    "haply-audit.json",
+    "src/integrations/haply",
+    "HAPLY-MONITORING.md",
+    "HAPLY-SERVER.md",
+    "FORCE-DIMENSION.md",
+    "force-dimension-audit.json",
+    "src/integrations/force-dimension",
+    "FORCE-DIMENSION-MONITORING.md",
+    "FORCE-DIMENSION-DEVICE.md",
+    "FORCE-DIMENSION-SERVER.md",
+    "OPENHAPTICS.md",
+    "openhaptics-audit.json",
+    "src/integrations/openhaptics",
+    "OPENHAPTICS-DEVICE.md",
+    "OPENHAPTICS-SERVER.md",
+    "NOVINT-FALCON.md",
+    "novint-falcon-audit.json",
+    "src/integrations/novint-falcon",
+    "ULTRALEAP-HAPTICS.md",
+    "ULTRALEAP-HAPTICS-DEVICE.md",
+    "ultraleap-haptics-audit.json",
+    "src/integrations/ultraleap-haptics",
+    "ULTRALEAP-HAPTICS-SERVER.md"
+  ],
+  "scripts": {
+    "check:package": "node scripts/check-package.mjs",
+    "build": "node scripts/build.mjs",
+    "test": "node scripts/test.mjs",
+    "bench": "node scripts/bench.mjs",
+    "bench:polar": "node scripts/bench-polar.mjs",
+    "check:integrations": "node scripts/check-integrations.mjs",
+    "test:nonin": "node --test tests/nonin.test.mjs",
+    "check:nonin": "node scripts/check-nonin.mjs",
+    "test:astm": "node --test tests/astm.test.mjs tests/atellica.test.mjs tests/cobas-c311.test.mjs",
+    "check:astm": "node scripts/check-astm.mjs",
+    "test:neuroelectrics": "node --test tests/neuroelectrics.test.mjs tests/neuroelectrics-tcp.test.mjs tests/neuroelectrics-lsl.test.mjs tests/neuroelectrics-nedf.test.mjs",
+    "test:tmsi": "node --test tests/tmsi.test.mjs tests/dsi.test.mjs",
+    "test:brainaccess": "node --test tests/brainaccess.test.mjs tests/dsi.test.mjs tests/tmsi.test.mjs",
+    "test:biopac": "node --test tests/biopac.test.mjs tests/biopac-binary.test.mjs",
+    "check:biopac:browser": "node scripts/check-biopac-browser.mjs",
+    "test:powerlab": "node --test tests/powerlab.test.mjs",
+    "check:powerlab:browser": "node scripts/check-powerlab-browser.mjs",
+    "test:mentalab": "node --test tests/mentalab.test.mjs",
+    "check:mentalab:browser": "node scripts/check-mentalab-browser.mjs",
+    "test:tobii-glasses3": "node --test tests/tobii-glasses3.test.mjs",
+    "check:tobii-glasses3:browser": "node scripts/check-tobii-glasses3-browser.mjs",
+    "test:xsens": "node --test tests/xsens.test.mjs",
+    "check:xsens:browser": "node scripts/check-xsens-browser.mjs",
+    "test:vicon": "node --test tests/vicon.test.mjs",
+    "check:vicon:browser": "node scripts/check-vicon-browser.mjs",
+    "test:optitrack": "node --test tests/optitrack.test.mjs",
+    "check:optitrack:browser": "node scripts/check-optitrack-browser.mjs",
+    "check:neuroelectrics": "node scripts/check-neuroelectrics-audit.mjs",
+    "test:smarting": "node --test tests/smarting.test.mjs tests/smarting-markers.test.mjs tests/smarting-recording-interop.test.mjs",
+    "check:smarting": "node scripts/check-smarting-audit.mjs",
+    "test:procomp": "node --test tests/biograph.test.mjs",
+    "check:procomp": "node scripts/check-procomp-audit.mjs",
+    "check:procomp:browser": "node scripts/check-biograph-browser.mjs",
+    "test:heartmath": "node --test tests/heartmath-emdb.test.mjs",
+    "check:heartmath": "node scripts/check-heartmath-audit.mjs",
+    "check:heartmath:browser": "node scripts/check-heartmath-browser.mjs",
+    "test:tekscan": "node --test tests/tekscan.test.mjs tests/tekscan-device.test.mjs tests/tekscan-final.test.mjs",
+    "test:bertec": "node --test tests/bertec.test.mjs tests/bertec-final.test.mjs",
+    "test:amti": "node --test tests/amti.test.mjs tests/amti-device.test.mjs tests/amti-final.test.mjs",
+    "test:kistler": "node --test tests/kistler.test.mjs tests/kistler-device.test.mjs tests/kistler-final.test.mjs",
+    "test:moticon-endpoint": "node --test tests/moticon-endpoint.test.mjs",
+    "check:moticon-endpoint:audit": "node scripts/check-moticon-endpoint-audit.mjs && node scripts/check-moticon-endpoint-step2-audit.mjs && node scripts/check-moticon-endpoint-final-audit.mjs",
+    "test:intellivue": "node --test tests/intellivue.test.mjs tests/intellivue-metadata.test.mjs tests/intellivue-device.test.mjs tests/intellivue-control.test.mjs tests/intellivue-active.test.mjs tests/datagrams-duplex.test.mjs tests/api-long-stream.test.mjs tests/api.test.mjs tests/intellivue-final.test.mjs",
+    "check:intellivue:audit": "node scripts/check-intellivue-audit.mjs && node scripts/check-intellivue-data-audit.mjs && node scripts/check-intellivue-common-audit.mjs && node scripts/check-intellivue-control-audit.mjs && node scripts/check-intellivue-active-audit.mjs && node scripts/check-intellivue-final-audit.mjs",
+    "check:device-access": "node scripts/update-device-access.mjs --check && node scripts/check-device-bundle.mjs",
+    "test:stream-callback": "node --test tests/api-stream-callback.test.mjs",
+    "check:intellivue:control": "node scripts/check-intellivue-control-reference.mjs",
+    "test:datex": "node --test tests/datex.test.mjs tests/datex-physiology.test.mjs tests/datex-device.test.mjs tests/datex-control.test.mjs tests/datex-active.test.mjs tests/datex-final.test.mjs",
+    "check:datex:reference": "node scripts/check-datex-reference.mjs",
+    "check:datex:package": "node scripts/check-datex-package.mjs",
+    "check:datex:audit": "node scripts/check-datex-audit.mjs && node scripts/check-datex-common-audit.mjs && node scripts/check-datex-control-audit.mjs && node scripts/check-datex-active-audit.mjs && node scripts/check-datex-final-audit.mjs",
+    "check:datex:physiology": "node scripts/check-datex-physiology-reference.mjs",
+    "check:datex:control": "node scripts/check-datex-control-reference.mjs",
+    "check:datex:control:package": "node scripts/check-datex-control-package.mjs",
+    "check:datex:active:package": "node scripts/check-datex-active-package.mjs",
+    "check:datex:active:browser": "node scripts/check-datex-active-browser.mjs",
+    "check:datex:final:package": "node scripts/check-datex-final-package.mjs",
+    "check:datex:final:browser": "node scripts/check-datex-final-browser.mjs",
+    "check:draeger:audit": "node scripts/check-draeger-audit.mjs",
+    "test:hl7": "node --test tests/hl7-v2.test.mjs tests/hl7-latin1.test.mjs tests/hl7-ack.test.mjs tests/ihe-pcd.test.mjs",
+    "check:mindray:audit": "node scripts/check-mindray-audit.mjs",
+    "check:hl7:latin1:browser": "node scripts/check-hl7-latin1-browser.mjs",
+    "test:mindray:a-series": "node --test tests/mindray-a-series.test.mjs tests/mindray-a-series-observations.test.mjs tests/mindray-a-series-alerts.test.mjs tests/mindray-a-series-device.test.mjs tests/mindray-a-series-serial-feed.test.mjs tests/mindray-a-series-final.test.mjs",
+    "check:mindray:a-series:audit": "node scripts/check-a-series-audit.mjs",
+    "check:mindray:a-series:reference": "node scripts/check-mindray-a-series-reference.mjs",
+    "check:mindray:a-series:browser": "node scripts/check-mindray-a-series-browser.mjs",
+    "check:mindray:a-series:package": "node scripts/check-mindray-a-series-package.mjs",
+    "check:mindray:a-series:observations:audit": "node scripts/check-a-series-observations-audit.mjs",
+    "check:mindray:a-series:alerts:audit": "node scripts/check-a-series-alerts-audit.mjs",
+    "check:mindray:a-series:catalog:reference": "node scripts/check-a-series-catalog-reference.mjs",
+    "check:mindray:a-series:feed:audit": "node scripts/check-a-series-feed-audit.mjs",
+    "check:mindray:a-series:serial-feed:audit": "node scripts/check-a-series-serial-feed-audit.mjs",
+    "check:mindray:a-series:final:audit": "node scripts/check-a-series-final-audit.mjs",
+    "check:mindray:a-series:bundle": "node scripts/check-a-series-final-bundle.mjs",
+    "test:sysmex:cs2500": "node --test tests/sysmex-cs2500.test.mjs tests/sysmex-cs2500-device.test.mjs tests/sysmex-cs2500-final.test.mjs",
+    "check:sysmex:cs2500": "node scripts/check-sysmex-cs2500.mjs",
+    "check:sysmex:cs2500:feed": "node scripts/check-sysmex-cs2500-feed.mjs",
+    "check:sysmex:cs2500:final": "node scripts/check-sysmex-cs2500-final.mjs",
+    "test:sysmex:cs2500:ous": "node --test tests/sysmex-cs2500-ous.test.mjs",
+    "check:sysmex:cs2500:ous": "node scripts/check-sysmex-cs2500-ous.mjs",
+    "test:sysmex:cn": "node --test tests/sysmex-cn.test.mjs tests/sysmex-cn-views.test.mjs tests/sysmex-cn-device.test.mjs tests/sysmex-cn-final.test.mjs",
+    "check:sysmex:cn": "node scripts/check-sysmex-cn.mjs",
+    "check:sysmex:cn:feed": "node scripts/check-sysmex-cn-feed.mjs",
+    "check:sysmex:cn:final": "node scripts/check-sysmex-cn-final.mjs",
+    "test:openlifu": "node --test tests/openlifu.test.mjs",
+    "check:openlifu": "node scripts/check-openlifu.mjs",
+    "test:openlifu-session": "node --test tests/openlifu-session.test.mjs",
+    "check:openlifu-session": "node scripts/check-openlifu-session.mjs",
+    "test:openlifu-exports": "node --test tests/openlifu-exports.test.mjs",
+    "check:openlifu-final": "node scripts/check-openlifu-final.mjs",
+    "test:clarius": "node --test tests/clarius.test.mjs",
+    "check:clarius": "node scripts/check-clarius.mjs",
+    "test:clarius-sidecar": "node --test tests/clarius-sidecar.test.mjs",
+    "check:clarius-sidecar": "node scripts/check-clarius-sidecar.mjs",
+    "test:clarius-cast": "node --test tests/clarius-cast.test.mjs",
+    "check:clarius-cast": "node scripts/check-clarius-cast.mjs",
+    "check:clarius:final": "node scripts/check-clarius-final.mjs",
+    "test:cephasonics": "node --test tests/cephasonics.test.mjs",
+    "check:cephasonics": "node scripts/check-cephasonics.mjs",
+    "test:telemed-channel": "node --test tests/telemed-channel.test.mjs",
+    "check:telemed-channel": "node scripts/check-telemed-channel.mjs",
+    "check:telemed-rf": "node scripts/check-telemed-rf.mjs",
+    "check:telemed-final": "node scripts/check-telemed-final.mjs",
+    "check:interson": "node scripts/check-interson.mjs",
+    "check:interson-source": "node scripts/check-interson-source.mjs",
+    "check:interson-final": "node scripts/check-interson-final.mjs",
+    "test:ringconn": "node --test tests/ringconn.test.mjs",
+    "check:ringconn": "node scripts/check-ringconn.mjs",
+    "test:circular": "node --test tests/circular.test.mjs",
+    "check:circular": "node scripts/check-circular.mjs",
+    "check:evie": "node scripts/check-evie.mjs",
+    "test:samsung-history": "node --test tests/samsung-history.test.mjs",
+    "check:samsung-history": "node scripts/check-samsung-history.mjs",
+    "check:samsung-live": "node scripts/check-samsung-live.mjs",
+    "test:wear-lifecycle": "node --test tests/wear-lifecycle.test.mjs",
+    "test:samsung-running": "node --test tests/samsung-running.test.mjs",
+    "check:samsung-final": "node scripts/check-samsung-final.mjs",
+    "test:helio-strap": "node --test tests/helio-strap.test.mjs",
+    "check:zepp-depth-step1": "node scripts/check-zepp-depth-step1.mjs",
+    "check:zepp-depth-step2": "node scripts/check-zepp-depth-step2.mjs",
+    "check:zepp-final": "node scripts/check-zepp-final.mjs",
+    "test:xiaomi": "node --test tests/xiaomi.test.mjs",
+    "check:xiaomi-step1": "node scripts/check-xiaomi-step1.mjs",
+    "check:xiaomi-step2": "node scripts/check-xiaomi-step2.mjs",
+    "test:xiaomi-local": "node --test tests/xiaomi-heart-rate.test.mjs tests/xiaomi-wear-route.test.mjs",
+    "test:tcx": "node --test tests/tcx.test.mjs",
+    "check:xiaomi-final": "node scripts/check-xiaomi-final.mjs",
+    "test:honor": "node --test tests/honor.test.mjs tests/honor-account.test.mjs tests/honor-records.test.mjs",
+    "check:honor-step1": "node scripts/check-honor-step1.mjs",
+    "check:honor-step2": "node scripts/check-honor-step2.mjs",
+    "check:honor-final": "node scripts/check-honor-final.mjs",
+    "test:oneplus": "node --test tests/oneplus.test.mjs",
+    "check:oneplus": "node scripts/check-oneplus.mjs",
+    "test:oppo": "node --test tests/oppo.test.mjs",
+    "check:oppo": "node scripts/check-oppo.mjs",
+    "test:aranet": "node --test tests/aranet.test.mjs tests/aranet-history.test.mjs tests/aranet-advertisement.test.mjs tests/aranet-notification.test.mjs tests/aranet-settings.test.mjs",
+    "check:aranet": "node scripts/check-aranet.mjs",
+    "test:airthings": "node --test tests/airthings.test.mjs tests/airthings-local.test.mjs",
+    "check:airthings": "node scripts/check-airthings.mjs",
+    "test:airthings:cloud": "node --test tests/airthings-cloud.test.mjs tests/airthings-cloud-engine.test.mjs",
+    "test:airthings:push": "node --test tests/airthings-push.test.mjs tests/airthings-push-engine.test.mjs",
+    "test:esphome:events": "node --test tests/esphome-events.test.mjs",
+    "test:esphome:native": "node --test tests/esphome-native.test.mjs",
+    "test:gamepad": "node --test tests/gamepad.test.mjs",
+    "test:webxr": "node --test tests/webxr.test.mjs",
+    "test:web-vibration": "node --test tests/web-vibration.test.mjs",
+    "test:capacitor-haptics": "node --test tests/capacitor-haptics.test.mjs",
+    "test:meta-haptics": "node --test tests/meta-haptics.test.mjs",
+    "check:meta-haptics": "node scripts/check-meta-haptics.mjs",
+    "test:haptics:cleanup": "node --test tests/haptics-cleanup.test.mjs",
+    "check:haptics:final": "node scripts/check-haptics-final.mjs",
+    "test:bhaptics": "node --test tests/bhaptics.test.mjs",
+    "check:bhaptics": "node scripts/check-bhaptics.mjs",
+    "check:bhaptics:bundles": "node scripts/check-bhaptics.mjs --bundles",
+    "check:bhaptics:browser": "node scripts/check-bhaptics-browser.mjs",
+    "check:bhaptics:installed": "node scripts/check-bhaptics-installed.mjs",
+    "test:senseglove": "node --test tests/senseglove.test.mjs tests/senseglove-ownership.test.mjs",
+    "check:senseglove": "node scripts/check-senseglove.mjs",
+    "check:senseglove:tests": "node scripts/check-senseglove-tests.mjs",
+    "check:senseglove:bundles": "node scripts/check-senseglove.mjs --bundles",
+    "check:senseglove:browser": "node scripts/check-senseglove-browser.mjs",
+    "check:senseglove:installed": "node scripts/check-senseglove-installed.mjs",
+    "check:senseglove:native": "node scripts/check-senseglove-native.mjs",
+    "check:senseglove:source-package": "node scripts/check-senseglove.mjs --source-package",
+    "test:weart": "node --test tests/weart.test.mjs",
+    "check:weart": "node scripts/check-weart.mjs",
+    "check:weart:tests": "node scripts/check-weart.mjs --tests",
+    "check:weart:bundles": "node scripts/check-weart.mjs --bundles",
+    "check:weart:reference": "node scripts/check-weart-reference.mjs",
+    "check:weart:browser": "node scripts/check-weart-browser.mjs",
+    "check:weart:installed": "node scripts/check-weart-installed.mjs",
+    "test:manus": "node --test tests/manus.test.mjs",
+    "check:manus": "node scripts/check-manus.mjs",
+    "check:manus:tests": "node scripts/check-manus.mjs --tests",
+    "check:manus:bundles": "node scripts/check-manus.mjs --bundles",
+    "check:manus:reference": "node scripts/check-manus-reference.mjs",
+    "check:manus:installed": "node scripts/check-manus-installed.mjs",
+    "check:manus:browser": "node scripts/check-manus-browser.mjs",
+    "check:manus:native": "node scripts/check-manus-native.mjs",
+    "check:manus:source-package": "node scripts/check-manus-source-package.mjs",
+    "check:manus:device": "node scripts/check-manus-device.mjs",
+    "check:manus:device:tests": "node scripts/check-manus-device.mjs --tests",
+    "check:manus:haptics:tests": "node scripts/check-manus.mjs --haptics-tests",
+    "check:manus:commands": "node scripts/check-manus-commands.mjs",
+    "check:manus:commands:tests": "node scripts/check-manus-commands.mjs --tests",
+    "check:manus:review": "node scripts/check-manus-review.mjs",
+    "check:manus:review:coordinator": "node scripts/check-manus-review.mjs --coordinator",
+    "check:manus:review:server": "node scripts/check-manus-review.mjs --server",
+    "check:manus:review:remote": "node scripts/check-manus-review.mjs --remote",
+    "check:manus:review:server-regressions": "node scripts/check-manus-review.mjs --server-regressions",
+    "check:haptx": "node scripts/check-haptx.mjs",
+    "test:haptx": "node --test tests/haptx.test.mjs",
+    "check:haptx:tests": "node scripts/check-haptx.mjs --tests",
+    "check:haptx:reference": "node scripts/check-haptx.mjs --reference",
+    "check:haptx:bundles": "node scripts/check-haptx.mjs --bundles",
+    "check:haptx:installed": "node scripts/check-haptx-installed.mjs",
+    "check:haptx:browser": "node scripts/check-haptx-browser.mjs",
+    "check:haptx:device-tests": "node scripts/check-haptx.mjs --device-tests",
+    "test:actronika": "node --test tests/actronika.test.mjs",
+    "check:actronika": "node scripts/check-actronika.mjs",
+    "check:actronika:installed": "node scripts/check-actronika-installed.mjs",
+    "check:actronika:browser": "node scripts/check-actronika-browser.mjs",
+    "test:actronika:device": "node --test tests/actronika-device.test.mjs",
+    "check:actronika:device-tests": "node scripts/check-actronika.mjs --device-tests",
+    "test:actronika:effects": "node --test tests/actronika-effects.test.mjs",
+    "check:actronika:effects-tests": "node scripts/check-actronika.mjs --effects-tests",
+    "test:teslasuit": "node --test tests/teslasuit.test.mjs",
+    "check:teslasuit": "node scripts/check-teslasuit.mjs",
+    "check:teslasuit:browser": "node scripts/check-teslasuit-browser.mjs",
+    "check:teslasuit:installed": "node scripts/check-teslasuit-installed.mjs",
+    "test:teslasuit:device": "node --test tests/teslasuit-device.test.mjs",
+    "check:teslasuit:device-tests": "node scripts/check-teslasuit.mjs --device-tests",
+    "test:senso": "node --test tests/senso.test.mjs",
+    "check:senso": "node scripts/check-senso.mjs",
+    "check:senso:tests": "node scripts/check-senso.mjs --tests",
+    "check:senso:bundles": "node scripts/check-senso.mjs --bundles",
+    "check:senso:reference": "node scripts/check-senso.mjs --reference",
+    "check:senso:installed": "node scripts/check-senso-installed.mjs",
+    "check:senso:browser": "node scripts/check-senso-browser.mjs",
+    "check:wearable-haptics": "node scripts/check-wearable-haptics.mjs",
+    "test:haply": "node --test tests/haply.test.mjs",
+    "check:haply": "node scripts/check-haply.mjs",
+    "check:haply:browser": "node scripts/check-haply-browser.mjs",
+    "check:haply:installed": "node scripts/check-haply-installed.mjs",
+    "test:haply:monitor": "node --test tests/haply-monitor.test.mjs",
+    "check:haply:monitor": "node scripts/check-haply-monitor.mjs",
+    "check:haply:monitor:browser": "node scripts/check-haply-monitor-browser.mjs",
+    "check:haply:monitor:installed": "node scripts/check-haply-monitor-installed.mjs",
+    "test:force-dimension": "node --test tests/force-dimension.test.mjs",
+    "check:force-dimension": "node scripts/check-force-dimension.mjs",
+    "check:force-dimension:browser": "node scripts/check-force-dimension-browser.mjs",
+    "check:force-dimension:installed": "node scripts/check-force-dimension-installed.mjs",
+    "test:openhaptics": "node --test tests/openhaptics.test.mjs",
+    "check:openhaptics": "node scripts/check-openhaptics.mjs",
+    "check:openhaptics:browser": "node scripts/check-openhaptics-browser.mjs",
+    "check:openhaptics:installed": "node scripts/check-openhaptics-installed.mjs",
+    "test:novint-falcon": "node --test tests/novint-falcon.test.mjs",
+    "check:novint-falcon": "node scripts/check-novint-falcon.mjs",
+    "check:novint-falcon:reference": "node scripts/check-novint-falcon-reference.mjs",
+    "check:novint-falcon:browser": "node scripts/check-novint-falcon-browser.mjs",
+    "check:novint-falcon:installed": "node scripts/check-novint-falcon-installed.mjs",
+    "test:ultraleap-haptics": "node --test tests/ultraleap-haptics.test.mjs",
+    "check:ultraleap-haptics": "node scripts/check-ultraleap-haptics.mjs",
+    "check:ultraleap-haptics:installed": "node scripts/check-ultraleap-haptics-installed.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "typescript": "^7.0.2",
+    "uplot-webgpu": "0.2.0",
+    "dynamic-signal-filter": "file:../dynamic-signal-filter"
+  }
+}

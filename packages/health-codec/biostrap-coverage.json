@@ -1,0 +1,5692 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-10-21",
+  "provider": "Biostrap / Sensor Bio",
+  "primarySource": "https://developers.sensorbio.com/swagger_3_0.json",
+  "sources": [
+    {
+      "url": "https://developers.sensorbio.com/swagger_3_0.json",
+      "sha256": "5c8c7e7e7c671cb2ea132d7649c429a708602fed0a1a351e261bb7d8e0be3828"
+    },
+    {
+      "url": "https://staging.docs.api-beta.biostrap.com/static/swagger.json",
+      "sha256": "26321448b939517601ea8a4afe4cedaf300058ad64274a83855447e7a2215ebb"
+    },
+    {
+      "url": "https://developers.sensorbio.com/sdk-samples/oauth/oauth_demo.ts",
+      "sha256": "9d6aac103d464d47c3c499f85fd5fe7eac2525012c1deeed0a5380ea59392c6d"
+    },
+    {
+      "url": "https://developers.sensorbio.com/sdk-samples/org-api-key/org_demo.ts",
+      "sha256": "a79b179a4616450cfc18f9a32dbd302588b8a253623e32bc094c00118af2ed5d"
+    }
+  ],
+  "counts": {
+    "currentPaths": 33,
+    "currentOperations": 33,
+    "currentReadOperations": 24,
+    "implementedJsonReads": 21,
+    "retiredOptInReads": 2,
+    "explicitPostHelpers": 2,
+    "currentSchemas": 97,
+    "currentFieldEntries": 344,
+    "legacyPaths": 25,
+    "legacySchemas": 90
+  },
+  "operations": [
+    {
+      "method": "POST",
+      "path": "/sdk/v1/token",
+      "id": "exchangeSDKToken",
+      "parameters": [],
+      "requestBody": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/SDKTokenRequestBody"
+            }
+          }
+        }
+      },
+      "responses": {
+        "200": {
+          "$ref": "#/components/responses/sdkTokenResponse",
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          },
+          "description": "Response with status code 200"
+        },
+        "400": {
+          "$ref": "#/components/responses/sdkTokenBadRequestResponse",
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          },
+          "description": "Response with status code 400"
+        },
+        "401": {
+          "$ref": "#/components/responses/sdkTokenUnauthorizedResponse",
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          },
+          "description": "Response with status code 401"
+        },
+        "403": {
+          "$ref": "#/components/responses/sdkTokenForbiddenResponse",
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          },
+          "description": "Response with status code 403"
+        }
+      },
+      "security": [
+        {
+          "organization sdkkey": []
+        },
+        {
+          "organization apikey": []
+        }
+      ],
+      "disposition": "explicit host-authorized single-use SDK token mint"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/activities",
+      "id": "getActivities",
+      "parameters": [
+        {
+          "x-go-name": "LastTimestamp",
+          "description": "Last timestamp (with millisecond precision) of previous\npage (or 0 if first page).",
+          "name": "last-timestamp",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "format": "int64"
+          }
+        },
+        {
+          "maximum": 50,
+          "x-go-name": "Limit",
+          "description": "Maximum amount of results per page.",
+          "name": "limit",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "format": "int64"
+          }
+        },
+        {
+          "x-go-name": "UserID",
+          "description": "This parameter is required for Organization (API Key) requests,\nthe user_id is implicit in OAuth2 user requests",
+          "name": "user_id",
+          "in": "query",
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": null,
+      "responses": {
+        "200": {
+          "$ref": "#/components/responses/activitiesResponse",
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          },
+          "description": "Response with status code 200"
+        },
+        "400": {
+          "$ref": "#/components/responses/activitiesParameterErrorResponse",
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          },
+          "description": "Response with status code 400"
+        }
+      },
+      "security": [
+        {
+          "organization apikey": []
+        },
+        {
+          "applications oauth2": []
+        }
+      ],
+      "disposition": "implemented JSON read"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/biometrics",
+      "id": "getBiometrics",
+      "parameters": [
+        {
+          "x-go-name": "LastTimestamp",
+          "description": "Last timestamp (with millisecond precision) of previous\npage (or 0 if first page).",
+          "name": "last-timestamp",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "format": "int64"
+          }
+        },
+        {
+          "maximum": 50,
+          "x-go-name": "Limit",
+          "description": "Maximum amount of results per page.",
+          "name": "limit",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "format": "int64"
+          }
+        },
+        {
+          "x-go-name": "UserID",
+          "description": "This parameter is required for Organization (API Key) requests,\nthe user_id is implicit in OAuth2 user requests",
+          "name": "user_id",
+          "in": "query",
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": null,
+      "responses": {
+        "200": {
+          "$ref": "#/components/responses/biometricsResponse",
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          },
+          "description": "Response with status code 200"
+        },
+        "400": {
+          "$ref": "#/components/responses/genericParameterErrorResponse",
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          },
+          "description": "Response with status code 400"
+        }
+      },
+      "security": [
+        {
+          "organization apikey": []
+        },
+        {
+          "applications oauth2": []
+        }
+      ],
+      "disposition": "implemented JSON read"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/calorie/details",
+      "id": "getCalorieDetails",
+      "parameters": [
+        {
+          "x-go-name": "UserID",
+          "description": "This parameter is required for Organization (API Key) requests,\nthe user_id is implicit in OAuth2 user requests",
+          "name": "user_id",
+          "in": "query",
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "example": -420,
+          "x-go-name": "UserTimezoneOffsetInMins",
+          "description": "UserTimezoneOffsetInMins is used to find the user's resting calories for the\ncurrent day if this falls in the requested date range.\nIf this value is sent as 0 or not sent, in that case the resting calories\nfor the current day will get calculated based on the GMT timezone.\n\nNOTE: this field is only required when the provided date is equal to the current dayy\nand if it is not sent, the only issue will be with the resting calories calcuation\nof the current day.\n\nFor eg: -420 for -07:00, i.e 7 hour west of GMT, in other words, Pacific Time",
+          "name": "user_timezone_offset_in_mins",
+          "in": "query",
+          "schema": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        {
+          "example": "2021-07-12",
+          "x-go-name": "Date",
+          "description": "Date in YYYYY-MM-DD format (eg: 2021-07-12 for July 12, 2021) for the calorie details,\n\nif granularity=day, it return calories for the given date.\n\nif graunalarity>day, it returns calorie details in a date range with the end date being this given date.",
+          "name": "date",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "example": "week",
+          "x-go-name": "Granularity",
+          "description": "Granularity of Calorie details,\npossible values = [day, week, month, year]\n\nif granularity=day, it returns calorie details for the given date.\n\nif granularity=week or granularity=month, it returns calorie details in a date range\nwith end date = given date and start date = <6, 29> days in the past from the end date (i.e the given date)\nwhich is a total of <7, 30> days of data for granularity = <week, month> respectively.\n\nif granularity=year, it returns monthly calorie details for the last 12 months.",
+          "name": "granularity",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "enum": [
+              "day",
+              "week",
+              "month",
+              "year"
+            ]
+          }
+        }
+      ],
+      "requestBody": null,
+      "responses": {
+        "200": {
+          "$ref": "#/components/responses/calorieDetailsResponse",
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          },
+          "description": "Response with status code 200"
+        },
+        "400": {
+          "$ref": "#/components/responses/calorieDetailsParameterErrorResponse",
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          },
+          "description": "Response with status code 400"
+        }
+      },
+      "security": [
+        {
+          "organization apikey": []
+        },
+        {
+          "applications oauth2": []
+        }
+      ],
+      "disposition": "implemented JSON read"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/device-info",
+      "id": "getUserDeviceInfo",
+      "parameters": [
+        {
+          "x-go-name": "UserID",
+          "description": "This parameter is required for Organization (API Key) requests,\nthe user_id is implicit in OAuth2 user requests",
+          "name": "user_id",
+          "in": "query",
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": null,
+      "responses": {
+        "200": {
+          "$ref": "#/components/responses/userDeviceInfoResponse",
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          },
+          "description": "Response with status code 200"
+        },
+        "400": {
+          "$ref": "#/components/responses/genericParameterErrorResponse",
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          },
+          "description": "Response with status code 400"
+        }
+      },
+      "security": [
+        {
+          "organization apikey": []
+        },
+        {
+          "applications oauth2": []
+        }
+      ],
+      "disposition": "implemented JSON read"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/insights",
+      "id": "getInsights",
+      "parameters": [
+        {
+          "example": "2018-10-24",
+          "x-go-name": "Date",
+          "description": "The date to filter with, in ISO 8601 format.",
+          "name": "date",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "x-go-name": "UserID",
+          "description": "This parameter is required for Organization (API Key) requests,\nthe user_id is implicit in OAuth2 user requests",
+          "name": "user_id",
+          "in": "query",
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": null,
+      "responses": {
+        "200": {
+          "$ref": "#/components/responses/insightsResponse",
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          },
+          "description": "Response with status code 200"
+        },
+        "400": {
+          "$ref": "#/components/responses/genericParameterErrorResponse",
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          },
+          "description": "Response with status code 400"
+        }
+      },
+      "security": [
+        {
+          "organization apikey": []
+        },
+        {
+          "applications oauth2": []
+        }
+      ],
+      "disposition": "implemented JSON read"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/monitoring",
+      "id": "getMonitoringInfo",
+      "parameters": [
+        {
+          "x-go-name": "UserID",
+          "description": "This parameter is required for Organization (API Key) requests,\nthe user_id is implicit in OAuth2 user requests",
+          "name": "user_id",
+          "in": "query",
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": null,
+      "responses": {
+        "200": {
+          "$ref": "#/components/responses/monitoringInfoResponse",
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          },
+          "description": "Response with status code 200"
+        }
+      },
+      "security": [
+        {
+          "organization apikey": []
+        },
+        {
+          "applications oauth2": []
+        }
+      ],
+      "disposition": "implemented JSON read"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/organizations/data-download/raw/send-request",
+      "id": "requestRawDataDownload",
+      "parameters": [
+        {
+          "x-go-name": "TargetEmail",
+          "description": "TargetEmail is the email address to which the success/failure of the download\njob request is sent along with the actual url link to download the data from.",
+          "name": "target_email",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "example": "2022-07-15T02:34:51-06:30",
+          "x-go-name": "StartTimeRFC3339",
+          "description": "StartTimeRFC3339 is the time range to download the data for, in RFC339 format.",
+          "name": "start_time",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "example": "2022-07-15T18:34:51-06:30",
+          "x-go-name": "EndTimeRFC3339",
+          "description": "EndTimeRFC3339 is the end of the time range to download the data for, in RFC339 format.",
+          "name": "end_time",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "maximum": 10,
+          "example": [
+            "abcdefgh123456789",
+            "pqrstubwx987654321"
+          ],
+          "x-go-name": "UserIDs",
+          "description": "UserIDs is the list of user ID strings to download the data for.",
+          "name": "user_ids",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        {
+          "example": "[accel,ppg]",
+          "x-go-name": "DataToDownload",
+          "description": "DataToDownload is a list of string enums indicating the type of data to download.\n\nPossible values are [\"accel\", \"gyro\", \"ppg\"] for\naccelerometer, gyroscope, and ppg waveform data, respectively.",
+          "name": "data_to_download",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "enum": [
+              "accel",
+              "gyro",
+              "ppg"
+            ]
+          }
+        },
+        {
+          "example": "[csv,parquet]",
+          "x-go-name": "OutputFileFormats",
+          "description": "OutputFileFormats is a list of string enums indicating the file formats in which the data download file will be sent as.\n\nPossible values are [\"csv\", \"parquet\"]\nNOTE: parquet files could be 2 to -10 times smaller than csv files.",
+          "name": "output_file_formats",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "enum": [
+              "csv",
+              "parquet"
+            ]
+          }
+        },
+        {
+          "x-go-name": "AnonymizeIDs",
+          "description": "AnonymizeIDs is a boolean flag which determines what user label is used\nWhere True means Sensor Bio pseudo-random internal user identifier\nFalse means Sensor Bio email ID (does not need to be an email, can be assigned a custom string ID on account creation)\nNOTE: Default is False",
+          "name": "anonymize_ids",
+          "in": "query",
+          "schema": {
+            "type": "boolean"
+          }
+        }
+      ],
+      "requestBody": null,
+      "responses": {
+        "200": {
+          "$ref": "#/components/responses/requestRawDataDownloadResponse",
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          },
+          "description": "Response with status code 200"
+        },
+        "400": {
+          "$ref": "#/components/responses/genericParameterErrorResponse",
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          },
+          "description": "Response with status code 400"
+        }
+      },
+      "security": [
+        {
+          "organization apikey": []
+        }
+      ],
+      "disposition": "explicit host-authorized export/email request"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/organizations/device-subscriptions/all",
+      "id": "getDeviceSubscriptions",
+      "parameters": [
+        {
+          "minimum": 1,
+          "default": 1,
+          "example": 1,
+          "x-go-name": "Page",
+          "description": "Page number for pagination",
+          "name": "page",
+          "in": "query",
+          "schema": {
+            "type": "integer",
+            "format": "int64"
+          }
+        },
+        {
+          "maximum": 100,
+          "minimum": 1,
+          "default": 50,
+          "example": 30,
+          "x-go-name": "Limit",
+          "description": "Number of items per page",
+          "name": "limit",
+          "in": "query",
+          "schema": {
+            "type": "integer",
+            "format": "int64"
+          }
+        },
+        {
+          "example": "active",
+          "x-go-name": "Status",
+          "description": "Filter by subscription status.\n\"revoked\" is accepted as a synonym for \"cancelled\" (both match cancelled subscriptions).",
+          "name": "status",
+          "in": "query",
+          "schema": {
+            "type": "string",
+            "enum": [
+              "preorder",
+              "pending",
+              "active",
+              "cancelled",
+              "payment_failed",
+              "expired",
+              "removed",
+              "revoked"
+            ]
+          }
+        }
+      ],
+      "requestBody": null,
+      "responses": {
+        "200": {
+          "$ref": "#/components/responses/getDeviceSubscriptionsResponse",
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          },
+          "description": "Response with status code 200"
+        }
+      },
+      "security": [
+        {
+          "organization apikey": []
+        }
+      ],
+      "disposition": "implemented JSON read"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/organizations/device-subscriptions/create",
+      "id": "createDeviceSubscription",
+      "parameters": [],
+      "requestBody": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/CreateDeviceSubscriptionRequestBody"
+            }
+          }
+        },
+        "required": true
+      },
+      "responses": {
+        "201": {
+          "$ref": "#/components/responses/createDeviceSubscriptionResponse",
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          },
+          "description": "Response with status code 201"
+        }
+      },
+      "security": [
+        {
+          "organization apikey": []
+        }
+      ],
+      "disposition": "excluded credential/provisioning/association mutation or activation-code QR export"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/organizations/device-subscriptions/qr-codes.pdf",
+      "id": "downloadDeviceSubscriptionsQRCodesPDF",
+      "parameters": [],
+      "requestBody": null,
+      "responses": {},
+      "security": [
+        {
+          "organization apikey": []
+        }
+      ],
+      "disposition": "excluded credential/provisioning/association mutation or activation-code QR export"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/organizations/device-subscriptions/subscription/{lookupID}",
+      "id": "getDeviceSubscription",
+      "parameters": [
+        {
+          "example": "sub_123abc",
+          "x-go-name": "LookupID",
+          "description": "Lookup identifier - can be actual subscription ID, \"by-client-id\", or \"by-email\"\n\nUse actual subscription ID when available, or special identifiers:\n- \"by-client-id\" when using client_subscription_id query parameter\n- \"by-email\" when using subscription_purchaser_email query parameter",
+          "name": "lookupID",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": null,
+      "responses": {
+        "200": {
+          "$ref": "#/components/responses/getDeviceSubscriptionResponse",
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          },
+          "description": "Response with status code 200"
+        }
+      },
+      "security": [
+        {
+          "organization apikey": []
+        }
+      ],
+      "disposition": "implemented JSON read"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/organizations/device-subscriptions/subscription/{subscriptionID}/qr-code.pdf",
+      "id": "getDeviceSubscriptionQRCodePDF",
+      "parameters": [],
+      "requestBody": null,
+      "responses": {},
+      "security": [
+        {
+          "organization apikey": []
+        }
+      ],
+      "disposition": "excluded credential/provisioning/association mutation or activation-code QR export"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/organizations/device-subscriptions/subscription/{subscriptionID}/qr-code.png",
+      "id": "getDeviceSubscriptionQRCodePNG",
+      "parameters": [],
+      "requestBody": null,
+      "responses": {},
+      "security": [
+        {
+          "organization apikey": []
+        }
+      ],
+      "disposition": "excluded credential/provisioning/association mutation or activation-code QR export"
+    },
+    {
+      "method": "PUT",
+      "path": "/v1/organizations/device-subscriptions/update",
+      "id": "updateDeviceSubscription",
+      "parameters": [
+        {
+          "example": "sub_123abc",
+          "x-go-name": "SubscriptionID",
+          "description": "Subscription ID to update (backend-generated ID)\nEither subscription_id or client_subscription_id must be provided\nIf both are provided, subscription_id takes priority",
+          "name": "subscription_id",
+          "in": "query",
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "minLength": 6,
+          "example": "client-sub-12345",
+          "x-go-name": "ClientSubscriptionID",
+          "description": "Client subscription ID to update (your system's ID within your organization)\nEither subscription_id or client_subscription_id must be provided\nsubscription_id takes priority if both are provided\nMust be unique within your organization (not globally unique)\n\nWith 6 characters using alphanumeric (36 characters: a-z, 0-9), clients can generate\nover 2 billion unique IDs (36^6 = 2,176,782,336). Clients are free to use any unique\nID generation method as long as they maintain uniqueness within their organization.",
+          "name": "client_subscription_id",
+          "in": "query",
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "example": "active",
+          "x-go-name": "SubscriptionStatus",
+          "description": "Updated subscription status.\nAllowed transitions are enforced by the subscription state machine:\n- preorder -> pending\n- pending  -> preorder, payment_failed, cancelled, expired, removed\n(pending -> active is only allowed from end users' end when they activate using the access code by signing up in the app)\n- payment_failed -> active, cancelled, expired, removed\n- cancelled -> active, payment_failed, expired, removed\n- expired -> active, cancelled, payment_failed, removed\n- removed -> active, cancelled, expired, payment_failed\n- active -> cancelled, expired, removed, payment_failed\nWhen setting active, the subscription_end_time must be in the future (provide new dates if needed).\n\"revoked\" is accepted as a synonym for \"cancelled\": it is normalized to, stored as, and returned as \"cancelled\".",
+          "name": "subscription_status",
+          "in": "query",
+          "schema": {
+            "type": "string",
+            "enum": [
+              "preorder",
+              "pending",
+              "active",
+              "cancelled",
+              "payment_failed",
+              "expired",
+              "removed",
+              "revoked"
+            ]
+          }
+        },
+        {
+          "example": "NEW12345",
+          "x-go-name": "ActivationCode",
+          "description": "Updated activation code",
+          "name": "activation_code",
+          "in": "query",
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "example": "2024-01-01T00:00:00Z",
+          "x-go-name": "SubscriptionStartTime",
+          "description": "Updated subscription start time\n\nformat: date-time",
+          "name": "subscription_start_time",
+          "in": "query",
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "example": "2024-12-31T23:59:59Z",
+          "x-go-name": "SubscriptionEndTime",
+          "description": "Updated subscription end time\n\nformat: date-time",
+          "name": "subscription_end_time",
+          "in": "query",
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "example": "yearly",
+          "x-go-name": "SubscriptionBillingPeriod",
+          "description": "Updated billing period",
+          "name": "subscription_billing_period",
+          "in": "query",
+          "schema": {
+            "type": "string",
+            "enum": [
+              "monthly",
+              "yearly"
+            ]
+          }
+        },
+        {
+          "example": "new-purchaser@example.com",
+          "x-go-name": "SubscriptionPurchaserEmail",
+          "description": "Updated purchaser email",
+          "name": "subscription_purchaser_email",
+          "in": "query",
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "maxLength": 25,
+          "example": "SN-987654321",
+          "x-go-name": "DeviceSerialNumber",
+          "description": "Rotate or clear the recorded device serial number. Primary use case\nis device replacement: set this to the new device's serial, the\nnext time the end-user app links a device the serial-match check\nruns against this new value. Send an empty string to clear the\nserial entirely (which disables serial enforcement on this\nsubscription). Omit the field to leave the current value\nunchanged.",
+          "name": "device_serial_number",
+          "in": "query",
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "example": "Subscription renewed for 2025",
+          "x-go-name": "ChangeReason",
+          "description": "Optional human-readable reason for the change, for audit purposes.\nRecommended for billing-critical changes such as status, start/end time, or billing period.\nNot mandatory (unlike the web-dashboard admin API), so existing integrations are unaffected.",
+          "name": "change_reason",
+          "in": "query",
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": null,
+      "responses": {
+        "200": {
+          "$ref": "#/components/responses/updateDeviceSubscriptionResponse",
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          },
+          "description": "Response with status code 200"
+        }
+      },
+      "security": [
+        {
+          "organization apikey": []
+        }
+      ],
+      "disposition": "excluded credential/provisioning/association mutation or activation-code QR export"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/organizations/invite-user",
+      "id": "postInviteUser",
+      "parameters": [],
+      "requestBody": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/SendInvitationRequestBody"
+            }
+          }
+        }
+      },
+      "responses": {
+        "200": {
+          "$ref": "#/components/responses/sendInvitationResponse",
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          },
+          "description": "Response with status code 200"
+        }
+      },
+      "security": [
+        {
+          "organization apikey": []
+        }
+      ],
+      "disposition": "excluded credential/provisioning/association mutation or activation-code QR export"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/organizations/job-status",
+      "id": "getDataDownloadJobStatus",
+      "parameters": [],
+      "requestBody": null,
+      "responses": {
+        "200": {
+          "$ref": "#/components/responses/jobStatusResponse",
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          },
+          "description": "Response with status code 200"
+        },
+        "400": {
+          "$ref": "#/components/responses/genericParameterErrorResponse",
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          },
+          "description": "Response with status code 400"
+        }
+      },
+      "security": [
+        {
+          "organization apikey": []
+        }
+      ],
+      "disposition": "implemented JSON read"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/organizations/login-qr-code",
+      "id": "postLoginQRCode",
+      "parameters": [
+        {
+          "x-go-name": "EmailOrAccountID",
+          "description": "EmailOrAccountID is the unique identifier used to create/register a user into\nSensor Bio system.",
+          "name": "email_or_account_id",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "x-go-name": "Password",
+          "description": "Password is the password used to create/register a user into\nSensor Bio system.",
+          "name": "password",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "example": "sensr",
+          "x-go-name": "AppSource",
+          "description": "The app_source if provided will make sure the login token is sent for\nlogging into the correct app.\nIf not provided, it will default to \"sensr\"\nPossible values are: Please contact sensr admin to know what your app's value would be",
+          "name": "app_source",
+          "in": "query",
+          "schema": {
+            "type": "string",
+            "enum": [
+              "sensr",
+              "vitalscience"
+            ]
+          }
+        }
+      ],
+      "requestBody": null,
+      "responses": {
+        "200": {
+          "$ref": "#/components/responses/postLoginQRCodeResponse",
+          "content": {
+            "application/json": {
+              "schema": {}
+            },
+            "image/png": {
+              "schema": {}
+            }
+          },
+          "description": "Response with status code 200"
+        }
+      },
+      "security": [
+        {
+          "organization apikey": []
+        }
+      ],
+      "disposition": "excluded credential/provisioning/association mutation or activation-code QR export"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/organizations/login-tokens",
+      "id": "postLoginToken",
+      "parameters": [
+        {
+          "x-go-name": "Email",
+          "description": "email is the unique identifier user to create/register a user into\nthe Sensor Bio platform.",
+          "name": "email",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "x-go-name": "Password",
+          "description": "password is the password used to create/register a user into\nSensor Bio system.",
+          "name": "password",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "example": "sensr",
+          "x-go-name": "AppSource",
+          "description": "The app_source if provided will make sure the login token is sent for\nlogging into the correct app.\nIf not provided, it will default to \"sensr\"\nPossible values are: Please contact Sensor Bio tech or support to know what your app's value would be",
+          "name": "app_source",
+          "in": "query",
+          "schema": {
+            "type": "string",
+            "enum": [
+              "sensr",
+              "vitalscience"
+            ]
+          }
+        }
+      ],
+      "requestBody": null,
+      "responses": {
+        "200": {
+          "$ref": "#/components/responses/requestLoginTokenResponse",
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          },
+          "description": "Response with status code 200"
+        }
+      },
+      "security": [
+        {
+          "organization apikey": []
+        }
+      ],
+      "disposition": "excluded credential/provisioning/association mutation or activation-code QR export"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/organizations/sign-user-up",
+      "id": "postSignUpOrganizationUser",
+      "parameters": [
+        {
+          "x-go-name": "Email",
+          "name": "email",
+          "in": "query",
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "x-go-name": "Password",
+          "name": "password",
+          "in": "query",
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "x-go-name": "RepeatPassword",
+          "name": "repeat_password",
+          "in": "query",
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "x-go-name": "Name",
+          "name": "name",
+          "in": "query",
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "x-go-name": "Birthday",
+          "name": "birthday",
+          "in": "query",
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "x-go-name": "Gender",
+          "name": "gender",
+          "in": "query",
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "x-go-name": "PrefersImperialUnits",
+          "name": "prefers_imperial_units",
+          "in": "query",
+          "schema": {
+            "type": "boolean"
+          }
+        },
+        {
+          "x-go-name": "Height",
+          "name": "height",
+          "in": "query",
+          "schema": {
+            "type": "number",
+            "format": "float"
+          }
+        },
+        {
+          "x-go-name": "Weight",
+          "name": "weight",
+          "in": "query",
+          "schema": {
+            "type": "number",
+            "format": "float"
+          }
+        },
+        {
+          "x-go-name": "CityCountry",
+          "name": "city_country",
+          "in": "query",
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "x-go-name": "PhoneNumber",
+          "name": "phone_number",
+          "in": "query",
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "x-go-name": "ActivationCode",
+          "description": "ActivationCode (SB-1577): device-subscription activation code. REQUIRED when\nthe calling org holds a device-subscription license and is NOT configured for\ncode-less API onboarding (api_codeless); the request is rejected with an\ninvalid-activation-code error if it is missing or invalid. Ignored for\nunlicensed or api_codeless orgs (they auto-provision, or provision nothing).",
+          "name": "activation_code",
+          "in": "query",
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": null,
+      "responses": {
+        "200": {
+          "$ref": "#/components/responses/registerOrganizationUserResponse",
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          },
+          "description": "Response with status code 200"
+        }
+      },
+      "security": [
+        {
+          "organization apikey": []
+        }
+      ],
+      "disposition": "excluded credential/provisioning/association mutation or activation-code QR export"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/organizations/user-device-lock",
+      "id": "postLockUnlockDeviceToUser",
+      "parameters": [
+        {
+          "x-go-name": "UserID",
+          "description": "UserID of the Organization User",
+          "name": "user_id",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "example": "dt_kairos_wb",
+          "x-go-name": "DeviceType",
+          "description": "DeviceType is the type of the device.\n\nPossible device type strings are [\"dt_kairos_wb\", \"dt_biostrap_wristband\"]",
+          "name": "device_type",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "enum": [
+              "dt_kairos_wb",
+              "dt_biostrap_wristband",
+              ""
+            ]
+          }
+        },
+        {
+          "example": "62134192413234",
+          "x-go-name": "DeviceMacAddressOrIDEncoded",
+          "description": "DeviceMacAddressOrIDEncoded is the encoded Mac Address of the device or the encoded Device ID of the user.\n\nIn most general cases, it will be an encoded Mac Address that you receive\neither by calling a different API or by scanning the Sensor Bio devices\nwhich will have physical barcaode labeled on the device.",
+          "name": "device_mac_address_or_id_encoded",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "example": "lock",
+          "x-go-name": "Operation",
+          "description": "Operation is the operation of the association requested.\n\nPossible values are [\"lock\", \"unlock\"]\nif operation=lock, lock the provided device_type, device_mac_address_or_id to the user_id\nif operation=unlock, unlock the provided device_type, device_mac_address_or_id from the user_id",
+          "name": "operation",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "enum": [
+              "lock",
+              "unlock"
+            ]
+          }
+        }
+      ],
+      "requestBody": null,
+      "responses": {
+        "200": {
+          "$ref": "#/components/responses/postLockUnlockDeviceToUserResponse",
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          },
+          "description": "Response with status code 200"
+        }
+      },
+      "security": [
+        {
+          "organization apikey": []
+        }
+      ],
+      "disposition": "excluded credential/provisioning/association mutation or activation-code QR export"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/organizations/users",
+      "id": "getOrganizationUsers",
+      "parameters": [
+        {
+          "minimum": 1,
+          "x-go-name": "Page",
+          "description": "Page to request from the total list",
+          "name": "page",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "format": "int64"
+          }
+        },
+        {
+          "maximum": 100,
+          "minimum": 1,
+          "x-go-name": "ItemsPerPage",
+          "description": "Items per page",
+          "name": "items_per_page",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "format": "int64"
+          }
+        },
+        {
+          "x-go-name": "SearchPattern",
+          "description": "Query to perform within the list, can be an email or the name of the user.",
+          "name": "q",
+          "in": "query",
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": null,
+      "responses": {
+        "200": {
+          "$ref": "#/components/responses/userListResponse",
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          },
+          "description": "Response with status code 200"
+        }
+      },
+      "security": [
+        {
+          "organization apikey": []
+        }
+      ],
+      "disposition": "implemented JSON read"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/organizations/users/ids",
+      "id": "getOrganizationUserIDs",
+      "parameters": [],
+      "requestBody": null,
+      "responses": {
+        "200": {
+          "$ref": "#/components/responses/userIDListResponse",
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          },
+          "description": "Response with status code 200"
+        }
+      },
+      "security": [
+        {
+          "organization apikey": []
+        }
+      ],
+      "disposition": "implemented JSON read"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/scores",
+      "id": "getScores",
+      "parameters": [
+        {
+          "example": "2018-10-24",
+          "x-go-name": "Date",
+          "description": "The date to filter with, in ISO 8601 format.",
+          "name": "date",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "x-go-name": "UserID",
+          "description": "This parameter is required for Organization (API Key) requests,\nthe user_id is implicit in OAuth2 user requests",
+          "name": "user_id",
+          "in": "query",
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": null,
+      "responses": {
+        "200": {
+          "$ref": "#/components/responses/scoresResponse",
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          },
+          "description": "Response with status code 200"
+        },
+        "400": {
+          "$ref": "#/components/responses/genericParameterErrorResponse",
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          },
+          "description": "Response with status code 400"
+        }
+      },
+      "security": [
+        {
+          "organization apikey": []
+        },
+        {
+          "applications oauth2": []
+        }
+      ],
+      "disposition": "implemented JSON read"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/scores/recovery/details",
+      "id": "getRecoveryScoreDetails",
+      "parameters": [
+        {
+          "x-go-name": "UserID",
+          "description": "This parameter is required for Organization (API Key) requests,\nthe user_id is implicit in OAuth2 user requests",
+          "name": "user_id",
+          "in": "query",
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "example": "2021-07-12",
+          "x-go-name": "Date",
+          "description": "Date in YYYYY-MM-DD format (eg: 2021-07-12 for July 12, 2021) for the Recovery Score details,\n\nif granularity=day, it return RecoveryScores for the given date.\n\nif graunalarity>day, it returns RecoveryScore details in a date range with the end date being this given date.",
+          "name": "date",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "example": "week",
+          "x-go-name": "Granularity",
+          "description": "Granularity of Recovery Score details,\npossible values = [day, week, month, year]\n\nif granularity=day, it returns RecoveryScore details for the given date.\n\nif granularity=week or granularityy=month, it returns RecoveryScore details in a date range\nwith end date = given date, and start date = <6, 29> days in the past from the end date (i.e the given date)\nwhich is a total of <7, 30> days of data for granularity = <week, month> respectively.\n\nif granularity=year, it returns monthly RecoveryScore details for the last 12 months.",
+          "name": "granularity",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "enum": [
+              "day",
+              "week",
+              "month",
+              "year"
+            ]
+          }
+        }
+      ],
+      "requestBody": null,
+      "responses": {
+        "200": {
+          "$ref": "#/components/responses/recoveryScoreDetailsResponse",
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          },
+          "description": "Response with status code 200"
+        },
+        "400": {
+          "$ref": "#/components/responses/recoveryScoreDetailsParameterErrorResponse",
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          },
+          "description": "Response with status code 400"
+        }
+      },
+      "security": [
+        {
+          "organization apikey": []
+        },
+        {
+          "applications oauth2": []
+        }
+      ],
+      "disposition": "implemented JSON read"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/sleep",
+      "id": "getSleepStats",
+      "parameters": [
+        {
+          "example": "2018-10-24",
+          "x-go-name": "Date",
+          "description": "The date to filter with, in ISO 8601 format.",
+          "name": "date",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "x-go-name": "UserID",
+          "description": "This parameter is required for Organization (API Key) requests,\nthe user_id is implicit in OAuth2 user requests",
+          "name": "user_id",
+          "in": "query",
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": null,
+      "responses": {
+        "200": {
+          "$ref": "#/components/responses/sleepStatsResponse",
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          },
+          "description": "Response with status code 200"
+        },
+        "400": {
+          "$ref": "#/components/responses/genericParameterErrorResponse",
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          },
+          "description": "Response with status code 400"
+        }
+      },
+      "security": [
+        {
+          "organization apikey": []
+        },
+        {
+          "applications oauth2": []
+        }
+      ],
+      "disposition": "implemented JSON read"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/sleep/details/day",
+      "id": "getDailySleepDetails",
+      "parameters": [
+        {
+          "x-go-name": "UserID",
+          "description": "This parameter is required for Organization (API Key) requests,\nthe user_id is implicit in OAuth2 user requests",
+          "name": "user_id",
+          "in": "query",
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "example": "2021-07-12",
+          "x-go-name": "Date",
+          "description": "Date in YYYYY-MM-DD format (eg: 2021-07-12 for July 12, 2021) for the sleep details,",
+          "name": "date",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": null,
+      "responses": {
+        "200": {
+          "$ref": "#/components/responses/dailySleepDetailsResponse",
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          },
+          "description": "Response with status code 200"
+        },
+        "400": {
+          "$ref": "#/components/responses/dailySleepDetailsParameterErrorResponse",
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          },
+          "description": "Response with status code 400"
+        }
+      },
+      "security": [
+        {
+          "organization apikey": []
+        },
+        {
+          "applications oauth2": []
+        }
+      ],
+      "disposition": "implemented JSON read"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/sleep/details/granular",
+      "id": "getGranularSleepDetails",
+      "parameters": [
+        {
+          "x-go-name": "UserID",
+          "description": "This parameter is required for Organization (API Key) requests,\nthe user_id is implicit in OAuth2 user requests",
+          "name": "user_id",
+          "in": "query",
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "example": "2021-07-12",
+          "x-go-name": "Date",
+          "description": "Date in YYYYY-MM-DD format (eg: 2021-07-12 for July 12, 2021) for the sleep details,\n\nit returns sleep details in a date range.\nwith the end date being this given date.",
+          "name": "date",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "example": "week",
+          "x-go-name": "Granularity",
+          "description": "Granularity of step details,\npossible values = [week, month, year]\n\nNOTE: if granularity=day, it will rerturn bad request error for the invalid parameter\n\nit returns step details in a date range\nwith end date = given date and start date = <6, 29, 364> days in the past from the end date (i.e the given date)\nwhich is a total of <7, 30, 365> days of data for granularity = <week, month, year> respectively.",
+          "name": "granularity",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "enum": [
+              "week",
+              "month",
+              "year"
+            ]
+          }
+        }
+      ],
+      "requestBody": null,
+      "responses": {
+        "200": {
+          "$ref": "#/components/responses/granularSleepDetailsResponse",
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          },
+          "description": "Response with status code 200"
+        },
+        "400": {
+          "$ref": "#/components/responses/granularSleepDetailsParameterErrorResponse",
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          },
+          "description": "Response with status code 400"
+        }
+      },
+      "security": [
+        {
+          "organization apikey": []
+        },
+        {
+          "applications oauth2": []
+        }
+      ],
+      "disposition": "implemented JSON read"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/step/details",
+      "id": "getStepDetails",
+      "parameters": [
+        {
+          "x-go-name": "UserID",
+          "description": "This parameter is required for Organization (API Key) requests,\nthe user_id is implicit in OAuth2 user requests",
+          "name": "user_id",
+          "in": "query",
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "example": "2021-07-12",
+          "x-go-name": "Date",
+          "description": "Date in YYYYY-MM-DD format (eg: 2021-07-12 for July 12, 2021) for the step details,\n\nif granularity=day, it return steps for the given date.\n\nif graunalarity>day, it returns step details in a date or month range\nwith the end date or end month being this given date (or month corresponding to the given date).",
+          "name": "date",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "example": "week",
+          "x-go-name": "Granularity",
+          "description": "Granularity of step details,\npossible values = [day, week, month, year]\n\nif granularity=day, it returns step details for the given date.\n\nif granularity=week or granularity=month, it returns step details in a date range\nwith end date = given date and start date = <6, 29> days in the past from the end date (i.e the given date)\nwhich is a total of <7, 30> days of data or granularity = <week, month> respectively.\n\nif granularity=year, it returns monthly step details for the last 12 months.",
+          "name": "granularity",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "enum": [
+              "day",
+              "week",
+              "month",
+              "year"
+            ]
+          }
+        }
+      ],
+      "requestBody": null,
+      "responses": {
+        "200": {
+          "$ref": "#/components/responses/stepDetailsResponse",
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          },
+          "description": "Response with status code 200"
+        },
+        "400": {
+          "$ref": "#/components/responses/stepDetailsParameterErrorResponse",
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          },
+          "description": "Response with status code 400"
+        }
+      },
+      "security": [
+        {
+          "organization apikey": []
+        },
+        {
+          "applications oauth2": []
+        }
+      ],
+      "disposition": "implemented JSON read"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/steps",
+      "id": "getSteps",
+      "parameters": [
+        {
+          "x-go-name": "LastTimestamp",
+          "description": "Last timestamp (with millisecond precision) of previous\npage (or 0 if first page).",
+          "name": "last-timestamp",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "format": "int64"
+          }
+        },
+        {
+          "maximum": 50,
+          "x-go-name": "Limit",
+          "description": "Maximum amount of results per page.",
+          "name": "limit",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "format": "int64"
+          }
+        },
+        {
+          "x-go-name": "UserID",
+          "description": "This parameter is required for Organization (API Key) requests,\nthe user_id is implicit in OAuth2 user requests",
+          "name": "user_id",
+          "in": "query",
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": null,
+      "responses": {
+        "200": {
+          "$ref": "#/components/responses/stepsResponse",
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          },
+          "description": "Response with status code 200"
+        },
+        "400": {
+          "$ref": "#/components/responses/stepsParameterErrorResponse",
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          },
+          "description": "Response with status code 400"
+        }
+      },
+      "security": [
+        {
+          "organization apikey": []
+        },
+        {
+          "applications oauth2": []
+        }
+      ],
+      "disposition": "implemented JSON read"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/timeseries/activity-normalized",
+      "id": "getTimeseriesActivityNormalized",
+      "parameters": [
+        {
+          "x-go-name": "UserID",
+          "description": "This parameter is required for Organization (API Key) requests,\nthe user_id is implicit in OAuth2 user requests",
+          "name": "user_id",
+          "in": "query",
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "example": 1688169601000,
+          "x-go-name": "StartTimestampMs",
+          "description": "StartTimestampMs is the start of the timestamp range from when the timeseries to be fetched.",
+          "name": "start_timestamp_ms",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "format": "int64"
+          }
+        },
+        {
+          "example": 1688212799000,
+          "x-go-name": "EndTimestampMs",
+          "description": "EndTimestampMs is the end of the timestamp range upto which the timeseries is to be fetched.",
+          "name": "end_timestamp_ms",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "format": "int64"
+          }
+        },
+        {
+          "example": -420,
+          "x-go-name": "TimezoneOffsetMins",
+          "description": "Timezone offset in minutes\nFor example if timezone is Pacific Standard Time, which is -07:00\ni.e 7 hours west of GMT, will be represented by -420 minutes.",
+          "name": "timezone_offset_mins",
+          "in": "query",
+          "schema": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      ],
+      "requestBody": null,
+      "responses": {
+        "200": {
+          "$ref": "#/components/responses/timeseriesActivitiesResponse",
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          },
+          "description": "Response with status code 200"
+        },
+        "400": {
+          "$ref": "#/components/responses/genericParameterErrorResponse",
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          },
+          "description": "Response with status code 400"
+        }
+      },
+      "security": [
+        {
+          "organization apikey": []
+        },
+        {
+          "applications oauth2": []
+        }
+      ],
+      "disposition": "implemented only with explicit retired-access opt-in"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/timeseries/biometrics/cm",
+      "id": "getTimeseriesBiometricsContinuousMode",
+      "parameters": [
+        {
+          "x-go-name": "UserID",
+          "description": "This parameter is required for Organization (API Key) requests,\nthe user_id is implicit in OAuth2 user requests",
+          "name": "user_id",
+          "in": "query",
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "example": 1688169601000,
+          "x-go-name": "StartTimestampMs",
+          "description": "StartTimestampMs is the start of the timestamp range from when the timeseries to be fetched.\nNOTE: This timestamp should be greater than the user's jointed at timestamp.",
+          "name": "start_timestamp_ms",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "format": "int64"
+          }
+        },
+        {
+          "example": 1688212799000,
+          "x-go-name": "EndTimestampMs",
+          "description": "EndTimestampMs is the end of the timestamp range upto which the timeseries is to be fetched.\nNOTE: This timestamp should be greater than the user's jointed at timestamp and greater than the StartTimestampMs.",
+          "name": "end_timestamp_ms",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "format": "int64"
+          }
+        },
+        {
+          "x-go-name": "MetricFilter",
+          "description": "If present, it will only return the biometric as specified in the filter instead of all the biometrics\nPossible Values for the Metric: [\"heart_rate\", \"hrv\", \"spo2\", \"resp_rate\", \"ibi\"]",
+          "name": "metric_filter",
+          "in": "query",
+          "schema": {
+            "type": "string",
+            "enum": [
+              "heart_rate",
+              "hrv",
+              "spo2",
+              "resp_rate",
+              "ibi"
+            ]
+          }
+        }
+      ],
+      "requestBody": null,
+      "responses": {
+        "200": {
+          "$ref": "#/components/responses/timeseriesBiometricsResponse",
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          },
+          "description": "Response with status code 200"
+        },
+        "400": {
+          "$ref": "#/components/responses/genericParameterErrorResponse",
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          },
+          "description": "Response with status code 400"
+        }
+      },
+      "security": [
+        {
+          "organization apikey": []
+        },
+        {
+          "applications oauth2": []
+        }
+      ],
+      "disposition": "implemented only with explicit retired-access opt-in"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/user",
+      "id": "getUser",
+      "parameters": [
+        {
+          "x-go-name": "UserID",
+          "description": "This parameter is required for Organization (API Key) requests,\nthe user_id is implicit in OAuth2 user requests",
+          "name": "user_id",
+          "in": "query",
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": null,
+      "responses": {
+        "200": {
+          "$ref": "#/components/responses/userResponse",
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          },
+          "description": "Response with status code 200"
+        },
+        "404": {
+          "$ref": "#/components/responses/userNotFoundResponse",
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          },
+          "description": "Response with status code 404"
+        }
+      },
+      "security": [
+        {
+          "organization apikey": []
+        },
+        {
+          "applications oauth2": []
+        }
+      ],
+      "disposition": "implemented JSON read"
+    }
+  ],
+  "schemas": {
+    "ActivitiesResponseBody": {
+      "required": [],
+      "properties": [
+        {
+          "path": "data",
+          "type": "array",
+          "format": null,
+          "ref": null,
+          "enum": null,
+          "description": null
+        },
+        {
+          "path": "links",
+          "type": null,
+          "format": null,
+          "ref": "#/components/schemas/PaginationLinks",
+          "enum": null,
+          "description": null
+        }
+      ]
+    },
+    "Activity": {
+      "required": [],
+      "properties": [
+        {
+          "path": "active_time",
+          "type": "integer",
+          "format": "int32",
+          "ref": null,
+          "enum": null,
+          "description": null
+        },
+        {
+          "path": "activity_equipment",
+          "type": "string",
+          "format": null,
+          "ref": null,
+          "enum": null,
+          "description": null
+        },
+        {
+          "path": "activity_variation",
+          "type": "string",
+          "format": null,
+          "ref": null,
+          "enum": null,
+          "description": null
+        },
+        {
+          "path": "bad_reps",
+          "type": "integer",
+          "format": "int32",
+          "ref": null,
+          "enum": null,
+          "description": null
+        },
+        {
+          "path": "breaks",
+          "type": "integer",
+          "format": "int32",
+          "ref": null,
+          "enum": null,
+          "description": null
+        },
+        {
+          "path": "calories",
+          "type": "integer",
+          "format": "int32",
+          "ref": null,
+          "enum": null,
+          "description": null
+        },
+        {
+          "path": "cardio_metrics",
+          "type": null,
+          "format": null,
+          "ref": "#/components/schemas/CardioMetrics",
+          "enum": null,
+          "description": null
+        },
+        {
+          "path": "consistency",
+          "type": "integer",
+          "format": "int32",
+          "ref": null,
+          "enum": null,
+          "description": null
+        },
+        {
+          "path": "distance",
+          "type": "integer",
+          "format": "int32",
+          "ref": null,
+          "enum": null,
+          "description": null
+        },
+        {
+          "path": "duration",
+          "type": "integer",
+          "format": "int32",
+          "ref": null,
+          "enum": null,
+          "description": null
+        },
+        {
+          "path": "end_time",
+          "type": "integer",
+          "format": "int64",
+          "ref": null,
+          "enum": null,
+          "description": null
+        },
+        {
+          "path": "form",
+          "type": null,
+          "format": null,
+          "ref": "#/components/schemas/ActivityFormQuality",
+          "enum": null,
+          "description": null
+        },
+        {
+          "path": "good_reps",
+          "type": "integer",
+          "format": "int32",
+          "ref": null,
+          "enum": null,
+          "description": null
+        },
+        {
+          "path": "is_corrected",
+          "type": "boolean",
+          "format": null,
+          "ref": null,
+          "enum": null,
+          "description": null
+        },
+        {
+          "path": "likely_name",
+          "type": "string",
+          "format": null,
+          "ref": null,
+          "enum": null,
+          "description": null
+        },
+        {
+          "path": "muscle_target",
+          "type": null,
+          "format": null,
+          "ref": "#/components/schemas/ActivityMuscleTarget",
+          "enum": null,
+          "description": null
+        },
+        {
+          "path": "potential_matches",
+          "type": "array",
+          "format": null,
+          "ref": null,
+          "enum": null,
+          "description": null
+        },
+        {
+          "path": "rep_unit",
+          "type": null,
+          "format": null,
+          "ref": "#/components/schemas/ActivityRepUnit",
+          "enum": null,
+          "description": null
+        },
+        {
+          "path": "rep_velocity",
+          "type": "number",
+          "format": "float",
+          "ref": null,
+          "enum": null,
+          "description": null
+        },
+        {
+          "path": "reps",
+          "type": "integer",
+          "format": "int32",
+          "ref": null,
+          "enum": null,
+          "description": null
+        },
+        {
+          "path": "rps",
+          "type": "number",
+          "format": "float",
+          "ref": null,
+          "enum": null,
+          "description": null
+        },
+        {
+          "path": "score",
+          "type": "integer",
+          "format": "int32",
+          "ref": null,
+          "enum": null,
+          "description": null
+        },
+        {
+          "path": "start_time",
+          "type": "integer",
+          "format": "int64",
+          "ref": null,
+          "enum": null,
+          "description": null
+        },
+        {
+          "path": "swimming_metrics",
+          "type": null,
+          "format": null,
+          "ref": "#/components/schemas/SwimMetrics",
+          "enum": null,
+          "description": null
+        },
+        {
+          "path": "weight",
+          "type": "number",
+          "format": "float",
+          "ref": null,
+          "enum": null,
+          "description": null
+        },
+        {
+          "path": "weight_unit",
+          "type": null,
+          "format": null,
+          "ref": "#/components/schemas/ActivityWeightUnit",
+          "enum": null,
+          "description": null
+        }
+      ]
+    },
+    "ActivityFormQuality": {
+      "required": [],
+      "properties": []
+    },
+    "ActivityMuscleTarget": {
+      "required": [],
+      "properties": []
+    },
+    "ActivityRepUnit": {
+      "required": [],
+      "properties": []
+    },
+    "ActivityWeightUnit": {
+      "required": [],
+      "properties": []
+    },
+    "Activity_FormQuality": {
+      "required": [],
+      "properties": []
+    },
+    "Activity_MuscleTarget": {
+      "required": [],
+      "properties": []
+    },
+    "Activity_RepUnit": {
+      "required": [],
+      "properties": []
+    },
+    "Activity_WeightUnit": {
+      "required": [],
+      "properties": []
+    },
+    "AdditionalBiometrics": {
+      "required": [],
+      "properties": [
+        {
+          "path": "ae",
+          "type": "number",
+          "format": "float",
+          "ref": null,
+          "enum": null,
+          "description": "Arterial Elasticity"
+        },
+        {
+          "path": "arterial_health_score",
+          "type": "number",
+          "format": "float",
+          "ref": null,
+          "enum": null,
+          "description": "Arterial Health Score"
+        },
+        {
+          "path": "pe",
+          "type": "number",
+          "format": "float",
+          "ref": null,
+          "enum": null,
+          "description": "Peripheral Elasticity"
+        }
+      ]
+    },
+    "AnonymousMonitoringInfo": {
+      "required": [
+        "subject_id"
+      ],
+      "properties": [
+        {
+          "path": "subject_id",
+          "type": "string",
+          "format": null,
+          "ref": null,
+          "enum": null,
+          "description": "The subject's ID."
+        }
+      ]
+    },
+    "AnonymousMonitoringInfoResponseBody": {
+      "required": [],
+      "properties": [
+        {
+          "path": "data",
+          "type": "array",
+          "format": null,
+          "ref": null,
+          "enum": null,
+          "description": null
+        }
+      ]
+    },
+    "BiometricsResponseBody": {
+      "required": [],
+      "properties": [
+        {
+          "path": "data",
+          "type": "array",
+          "format": null,
+          "ref": null,
+          "enum": null,
+          "description": null
+        },
+        {
+          "path": "links",
+          "type": null,
+          "format": null,
+          "ref": "#/components/schemas/PaginationLinks",
+          "enum": null,
+          "description": null
+        }
+      ]
+    },
+    "CalorieDetailMetric": {
+      "required": [],
+      "properties": [
+        {
+          "path": "name",
+          "type": "string",
+          "format": null,
+          "ref": null,
+          "enum": [
+            "Resting Calories",
+            "Workout Calories",
+            "Active Calories",
+            "Step Calories",
+            "Total Calories"
+          ],
+          "description": "Name is the metric name. Possible values are [Resting Calories, Workout Calories,\nActive Calories, Step Calories, Total Calories]."
+        },
+        {
+          "path": "timeseries",
+          "type": "array",
+          "format": null,
+          "ref": null,
+          "enum": null,
+          "description": "Timeseries is a list of individual time value item for the specific calorie detail metric."
+        },
+        {
+          "path": "type",
+          "type": "string",
+          "format": null,
+          "ref": null,
+          "enum": [
+            "Resting Calories",
+            "Workout Calories",
+            "Active Calories",
+            "Step Calories",
+            "Total Calories"
+          ],
+          "description": "Type is the metric type. Possible values are [Resting Calories, Workout Calories,\nActive Calories, Step Calories, Total Calories]."
+        },
+        {
+          "path": "unit",
+          "type": "string",
+          "format": null,
+          "ref": null,
+          "enum": null,
+          "description": "Unit is the CalorieDetailMetric Type's unit which is either in metric or imperial system\nbased on what the user has selected in the app.\n\nNOTE: for Type which is unitless, the unit field will be empty."
+        },
+        {
+          "path": "value",
+          "type": "number",
+          "format": "float",
+          "ref": null,
+          "enum": null,
+          "description": "Value is either the sum or avg of the set of all the calorie\nmetric in the date range based on the granularity"
+        },
+        {
+          "path": "value_is_an_avg",
+          "type": "boolean",
+          "format": null,
+          "ref": null,
+          "enum": null,
+          "description": "ValueIsAnAvg will be true only when the Value above is an avg of the set in the date range.\nExample for granularity > day, the values are the avg of the set of value in each of those days."
+        }
+      ]
+    },
+    "CalorieDetailsResponseBody": {
+      "required": [],
+      "properties": [
+        {
+          "path": "calories_goal_achieved_percentage",
+          "type": "integer",
+          "format": "int32",
+          "ref": null,
+          "enum": null,
+          "description": "CaloriesGoalAchievedPercentage is the percentage of calories burnt\nbased on a previously set goal.\n\nNOTE: If goal is not set, the percentage will be 100."
+        },
+        {
+          "path": "daily_calories_goal",
+          "type": "integer",
+          "format": "int32",
+          "ref": null,
+          "enum": null,
+          "description": "DailyCaloriesGoal is the number of calories to burn set as a goal in the app by the user."
+        },
+        {
+          "path": "date",
+          "type": "string",
+          "format": null,
+          "ref": null,
+          "enum": null,
+          "description": "Date of Detail Metrics in YYYY-MM-DD format"
+        },
+        {
+          "path": "granularity",
+          "type": "string",
+          "format": null,
+          "ref": null,
+          "enum": [
+            "day",
+            "week",
+            "month",
+            "year"
+          ],
+          "description": "Granularity of Calorie Details.\nPossible values: [day, week, month, year]"
+        },
+        {
+          "path": "metrics",
+          "type": "array",
+          "format": null,
+          "ref": null,
+          "enum": null,
+          "description": "Metrics is the list of different type of Calorie details"
+        }
+      ]
+    },
+    "CardioMetrics": {
+      "required": [],
+      "properties": [
+        {
+          "path": "cadence",
+          "type": "integer",
+          "format": "int32",
+          "ref": null,
+          "enum": null,
+          "description": null
+        },
+        {
+          "path": "calories_per_minute",
+          "type": "array",
+          "format": null,
+          "ref": null,
+          "enum": null,
+          "description": null
+        },
+        {
+          "path": "distance_per_minute",
+          "type": "array",
+          "format": null,
+          "ref": null,
+          "enum": null,
+          "description": null
+        },
+        {
+          "path": "environment",
+          "type": null,
+          "format": null,
+          "ref": "#/components/schemas/CardioMetricsEnvironment",
+          "enum": null,
+          "description": null
+        },
+        {
+          "path": "is_trivial",
+          "type": "boolean",
+          "format": null,
+          "ref": null,
+          "enum": null,
+          "description": null
+        },
+        {
+          "path": "rep_per_minute",
+          "type": "array",
+          "format": null,
+          "ref": null,
+          "enum": null,
+          "description": null
+        }
+      ]
+    },
+    "CardioMetricsEnvironment": {
+      "required": [],
+      "properties": []
+    },
+    "CardioMetrics_Environment": {
+      "required": [],
+      "properties": []
+    },
+    "CardioStats": {
+      "required": [],
+      "properties": [
+        {
+          "path": "additional_biometrics",
+          "type": null,
+          "format": null,
+          "ref": "#/components/schemas/AdditionalBiometrics",
+          "enum": null,
+          "description": null
+        },
+        {
+          "path": "bpm",
+          "type": "number",
+          "format": "float",
+          "ref": null,
+          "enum": null,
+          "description": "Heartbeats per minute."
+        },
+        {
+          "path": "brpm",
+          "type": "number",
+          "format": "float",
+          "ref": null,
+          "enum": null,
+          "description": "Breaths per minute."
+        },
+        {
+          "path": "hrv",
+          "type": "number",
+          "format": "float",
+          "ref": null,
+          "enum": null,
+          "description": "Heart rate variability (rMSSD)."
+        },
+        {
+          "path": "resting_bpm",
+          "type": "number",
+          "format": "float",
+          "ref": null,
+          "enum": null,
+          "description": "Resting HR is present for Slee's Biometrics aggregate\nand not for each individual biometrics datapoin throughout the day."
+        },
+        {
+          "path": "resting_hrv",
+          "type": "number",
+          "format": "float",
+          "ref": null,
+          "enum": null,
+          "description": "Resting HRV is present for Sleep's Biometrics aggregatre\nand not for each individual biometrics datapoint throughout the day."
+        },
+        {
+          "path": "spo2",
+          "type": "number",
+          "format": "float",
+          "ref": null,
+          "enum": null,
+          "description": "Arterial oxygen saturation.\nThe unit is the percentage of oxygenated haemoglobin in\na red blood cell."
+        },
+        {
+          "path": "state",
+          "type": "string",
+          "format": null,
+          "ref": null,
+          "enum": null,
+          "description": "Describes wether this was an automated recording\nwhile the user was resting or sleeping, or if it was\nmanually requested by the user from an MA session.\nPossible values are \"resting\", \"sleeping\" and \"manual\"."
+        },
+        {
+          "path": "timestamp",
+          "type": "integer",
+          "format": "int64",
+          "ref": null,
+          "enum": null,
+          "description": null
+        },
+        {
+          "path": "tz_offset_mins",
+          "type": "integer",
+          "format": "int32",
+          "ref": null,
+          "enum": null,
+          "description": "Timezone offset in minutes\nFor example if timezone is Pacific Standard Time, which is -07:00\ni.e 7 hours west of GMT, will be represented by -420 minutes."
+        }
+      ]
+    },
+    "CreateDeviceSubscriptionRequestBody": {
+      "required": [
+        "device_type",
+        "subscription_start_time",
+        "subscription_billing_period"
+      ],
+      "properties": [
+        {
+          "path": "activation_code",
+          "type": "string",
+          "format": null,
+          "ref": null,
+          "enum": null,
+          "description": "Custom activation code: must be exactly 8 uppercase alphanumeric characters (A-Z, 0-9).\nAuto-generated if not provided."
+        },
+        {
+          "path": "client_subscription_id",
+          "type": "string",
+          "format": null,
+          "ref": null,
+          "enum": null,
+          "description": "The client's own subscription ID for tracking purposes within your organization\nOptional - if not provided, you can use the returned subscription_id for future operations\nMust be unique within your organization (not globally unique)"
+        },
+        {
+          "path": "device_info_metadata",
+          "type": "object",
+          "format": null,
+          "ref": null,
+          "enum": null,
+          "description": "Additional device metadata (max 20 keys, 64-char keys, 512-char values)"
+        },
+        {
+          "path": "device_serial_number",
+          "type": "string",
+          "format": null,
+          "ref": null,
+          "enum": null,
+          "description": "Optional device serial number.\n\nwhen set, this subscription becomes serial-enforced, so the\nend-user's mobile app must supply a matching serial during signup\n(CreateUser) and again every time the app links a device\n(UpdateUserDeviceInfo). The *presence* of a non-empty serial here\nis the implicit enforcement signal; there is no separate flag.\nLeave omitted/empty for subscriptions where any device is allowed."
+        },
+        {
+          "path": "device_type",
+          "type": "string",
+          "format": null,
+          "ref": null,
+          "enum": [
+            "sensr_v1",
+            "sensr_v2"
+          ],
+          "description": "The type of device for this subscription"
+        },
+        {
+          "path": "override_window",
+          "type": "boolean",
+          "format": null,
+          "ref": null,
+          "enum": null,
+          "description": "OverrideWindow, when true, keeps the caller-sent subscription_start_time /\nsubscription_end_time / subscription_billing_period even when the org has a\nservice period. Default (false/absent): the org's service period wins and\nthe window + billing are derived from it (SB-1486 item 2)."
+        },
+        {
+          "path": "subscription_billing_period",
+          "type": "string",
+          "format": null,
+          "ref": null,
+          "enum": [
+            "monthly",
+            "yearly"
+          ],
+          "description": "Billing period for the subscription"
+        },
+        {
+          "path": "subscription_end_time",
+          "type": "string",
+          "format": null,
+          "ref": null,
+          "enum": null,
+          "description": "When the subscription ends (calculated from start_time + billing_period if not provided)\n\nformat: date-time"
+        },
+        {
+          "path": "subscription_purchaser_email",
+          "type": "string",
+          "format": null,
+          "ref": null,
+          "enum": null,
+          "description": "Email of subscription purchaser\n\nformat: email"
+        },
+        {
+          "path": "subscription_start_time",
+          "type": "string",
+          "format": null,
+          "ref": null,
+          "enum": null,
+          "description": "When the subscription starts\n\nformat: date-time"
+        },
+        {
+          "path": "subscription_status",
+          "type": "string",
+          "format": null,
+          "ref": null,
+          "enum": [
+            "preorder",
+            "pending"
+          ],
+          "description": "Initial subscription status: must be \"preorder\" or \"pending\" for new subscriptions.\nDefaults to \"pending\" when omitted."
+        }
+      ]
+    },
+    "DailySleepDetailsResponseBody": {
+      "required": [],
+      "properties": [
+        {
+          "path": "all_sleeps_stage_markers",
+          "type": "array",
+          "format": null,
+          "ref": null,
+          "enum": null,
+          "description": "AllSleepsStageMarkers provides the start and end time markers of the sleep stages for all the sleeps of the day."
+        },
+        {
+          "path": "all_sleeps_time_details",
+          "type": "array",
+          "format": null,
+          "ref": null,
+          "enum": null,
+          "description": "AllSleepsTimeDetails is the list of time details of a sleep for all the sleeps of the day."
+        },
+        {
+          "path": "date",
+          "type": "string",
+          "format": null,
+          "ref": null,
+          "enum": null,
+          "description": "Date of Detail Metrics in YYYY-MM-DD format"
+        },
+        {
+          "path": "main_sleep_detail_metrics",
+          "type": null,
+          "format": null,
+          "ref": "#/components/schemas/SleepDetailMetrics",
+          "enum": null,
+          "description": null
+        },
+        {
+          "path": "main_sleep_stages_percentages",
+          "type": null,
+          "format": null,
+          "ref": "#/components/schemas/SleepStagesPercentages",
+          "enum": null,
+          "description": null
+        },
+        {
+          "path": "sleep_stages",
+          "type": "array",
+          "format": null,
+          "ref": null,
+          "enum": null,
+          "description": "SleepStages is the list of all the stages associated with all the sleeps of the day"
+        }
+      ]
+    },
+    "DateSleepDetailMetrics": {
+      "required": [],
+      "properties": [
+        {
+          "path": "awake_duration_in_mins",
+          "type": "integer",
+          "format": "int32",
+          "ref": null,
+          "enum": null,
+          "description": "AwakeDurationInMins is the number of minutes spent awake during the sleep."
+        },
+        {
+          "path": "date",
+          "type": "string",
+          "format": null,
+          "ref": null,
+          "enum": null,
+          "description": "Date in RFC3339 format"
+        },
+        {
+          "path": "deep_sleep_duration_in_mins",
+          "type": "integer",
+          "format": "int32",
+          "ref": null,
+          "enum": null,
+          "description": "DeepSleepDurationInMins is the number of minutes spent in deep sleep."
+        },
+        {
+          "path": "fall_asleep_latency_in_mins",
+          "type": "integer",
+          "format": "int32",
+          "ref": null,
+          "enum": null,
+          "description": "FallAsleepLatencyInMins is total the number of minutes passed before falling asleep.\n\nNOTE: if no time is spent in falling asleep, i.e the sleep onset happens immediately, then\nin that case, the FallAsleepLatencyInMins field will not be present in the response."
+        },
+        {
+          "path": "light_sleep_duration_in_mins",
+          "type": "integer",
+          "format": "int32",
+          "ref": null,
+          "enum": null,
+          "description": "LightSleepDurationInMins is the number of minutes spent in light sleep."
+        },
+        {
+          "path": "number_of_awakenings",
+          "type": "integer",
+          "format": "int32",
+          "ref": null,
+          "enum": null,
+          "description": "NumberOfAwakenings is the total number of awakening moments/events during the sleep."
+        },
+        {
+          "path": "rem_sleep_duration_in_mins",
+          "type": "integer",
+          "format": "int32",
+          "ref": null,
+          "enum": null,
+          "description": "REMSleepDurationInMins is the number of minutes spent in REM sleep."
+        },
+        {
+          "path": "sleep_score",
+          "type": "integer",
+          "format": "int32",
+          "ref": null,
+          "enum": null,
+          "description": "SleepScore is the score associated with the sleep.\n\nNOTE: if there was some issue generating score for the sleep or the score\nwas not generated due to non-compliance or not meeting the scoring prerequisites,\nthen in that case, SleepScore field will not be present in the response."
+        },
+        {
+          "path": "total_sleep_duration_in_mins",
+          "type": "integer",
+          "format": "int32",
+          "ref": null,
+          "enum": null,
+          "description": "TotalSleepDurationInMins is the total number of minutes spent in light and deep sleep together."
+        },
+        {
+          "path": "total_time_in_bed_in_mins",
+          "type": "integer",
+          "format": "int32",
+          "ref": null,
+          "enum": null,
+          "description": "TotalTimeInBedInMins is the total number of minutes spent in bed which is different from TotalSleepDurationInMins."
+        }
+      ]
+    },
+    "DateSleepStagesPercentages": {
+      "required": [],
+      "properties": [
+        {
+          "path": "awake",
+          "type": "integer",
+          "format": "int32",
+          "ref": null,
+          "enum": null,
+          "description": "Awake is the percentage of awake sleep stages of the main sleep of the given Date"
+        },
+        {
+          "path": "date",
+          "type": "string",
+          "format": null,
+          "ref": null,
+          "enum": null,
+          "description": "Date in RFC3339 format"
+        },
+        {
+          "path": "deep",
+          "type": "integer",
+          "format": "int32",
+          "ref": null,
+          "enum": null,
+          "description": "Deep is the percentage of deep sleep stages of the main sleep of the given Date"
+        },
+        {
+          "path": "light",
+          "type": "integer",
+          "format": "int32",
+          "ref": null,
+          "enum": null,
+          "description": "Light is the percentage of light sleep stages of the main sleep of the given Date"
+        },
+        {
+          "path": "rem",
+          "type": "integer",
+          "format": "int32",
+          "ref": null,
+          "enum": null,
+          "description": "REM is percentage of rem sleep stages in the sleep"
+        }
+      ]
+    },
+    "DeviceSubscriptionResponse": {
+      "required": [
+        "subscription_id",
+        "organization_id",
+        "device_type",
+        "subscription_start_time",
+        "subscription_end_time",
+        "subscription_billing_period",
+        "subscription_status",
+        "created_at",
+        "updated_at"
+      ],
+      "properties": [
+        {
+          "path": "activated_at",
+          "type": "string",
+          "format": null,
+          "ref": null,
+          "enum": null,
+          "description": "When the subscription was activated by a user (ISO 8601 format)\nnull when subscription is not yet activated\n\nformat: date-time"
+        },
+        {
+          "path": "activation_code",
+          "type": "string",
+          "format": null,
+          "ref": null,
+          "enum": null,
+          "description": "Activation code for linking subscription to user account\nnull when not provided, auto-generated during creation"
+        },
+        {
+          "path": "client_subscription_id",
+          "type": "string",
+          "format": null,
+          "ref": null,
+          "enum": null,
+          "description": "Client's custom subscription identifier within their organization\nnull when not provided during creation, never omitted from response\nMinimum 6 characters when provided, unique within organization"
+        },
+        {
+          "path": "created_at",
+          "type": "string",
+          "format": null,
+          "ref": null,
+          "enum": null,
+          "description": "When the subscription record was created (ISO 8601 format)\nAlways present, for audit and tracking purposes\n\nformat: date-time"
+        },
+        {
+          "path": "device_info_metadata",
+          "type": "object",
+          "format": null,
+          "ref": null,
+          "enum": null,
+          "description": "Additional key-value metadata about the device\nEmpty object {} when no metadata, omitted when not applicable"
+        },
+        {
+          "path": "device_serial_number",
+          "type": "string",
+          "format": null,
+          "ref": null,
+          "enum": null,
+          "description": "the recorded device serial number for this subscription.\nPresent when the subscription is serial-enforced; null/omitted when\nany device is allowed. Mobile and integration callers can read this\nto know whether they need to capture and supply a serial at signup."
+        },
+        {
+          "path": "device_type",
+          "type": "string",
+          "format": null,
+          "ref": null,
+          "enum": [
+            "sensr_v1",
+            "sensr_v2"
+          ],
+          "description": "Type of device for this subscription\nAlways present, determines device compatibility"
+        },
+        {
+          "path": "organization_id",
+          "type": "string",
+          "format": null,
+          "ref": null,
+          "enum": null,
+          "description": "Organization identifier that owns this subscription\nAlways present, matches authenticated organization"
+        },
+        {
+          "path": "subscription_billing_period",
+          "type": "string",
+          "format": null,
+          "ref": null,
+          "enum": [
+            "monthly",
+            "yearly"
+          ],
+          "description": "Billing cycle for this subscription\nAlways present, affects end time calculation"
+        },
+        {
+          "path": "subscription_end_time",
+          "type": "string",
+          "format": null,
+          "ref": null,
+          "enum": null,
+          "description": "When the subscription period ends (ISO 8601 format)\nAlways present, auto-calculated if not provided during creation\n\nformat: date-time"
+        },
+        {
+          "path": "subscription_id",
+          "type": "string",
+          "format": null,
+          "ref": null,
+          "enum": null,
+          "description": "Backend-generated unique subscription identifier (UUID format)\nAlways present, globally unique across all organizations"
+        },
+        {
+          "path": "subscription_purchaser_email",
+          "type": "string",
+          "format": null,
+          "ref": null,
+          "enum": null,
+          "description": "Email address of the subscription purchaser\nnull when not provided during creation\n\nformat: email"
+        },
+        {
+          "path": "subscription_start_time",
+          "type": "string",
+          "format": null,
+          "ref": null,
+          "enum": null,
+          "description": "When the subscription period starts (ISO 8601 format)\nAlways present, defines subscription validity start\n\nformat: date-time"
+        },
+        {
+          "path": "subscription_status",
+          "type": "string",
+          "format": null,
+          "ref": null,
+          "enum": [
+            "preorder",
+            "pending",
+            "active",
+            "cancelled",
+            "payment_failed",
+            "expired",
+            "removed",
+            "suspended"
+          ],
+          "description": "Current status of the subscription\nAlways present, controls subscription behavior"
+        },
+        {
+          "path": "updated_at",
+          "type": "string",
+          "format": null,
+          "ref": null,
+          "enum": null,
+          "description": "When the subscription record was last updated (ISO 8601 format)\nAlways present, updates on any field modification\n\nformat: date-time"
+        },
+        {
+          "path": "user_id",
+          "type": "string",
+          "format": null,
+          "ref": null,
+          "enum": null,
+          "description": "User ID associated with this subscription after activation\nnull when subscription is not yet activated by a user"
+        }
+      ]
+    },
+    "DeviceSubscriptionsListResponse": {
+      "required": [
+        "subscriptions"
+      ],
+      "properties": [
+        {
+          "path": "pagination_results",
+          "type": null,
+          "format": null,
+          "ref": "#/components/schemas/PaginationResults",
+          "enum": null,
+          "description": null
+        },
+        {
+          "path": "subscriptions",
+          "type": "array",
+          "format": null,
+          "ref": null,
+          "enum": null,
+          "description": "Array of device subscription objects\nEach subscription follows the DeviceSubscriptionResponse model"
+        }
+      ]
+    },
+    "ErrorResponse": {
+      "required": [],
+      "properties": [
+        {
+          "path": "detail",
+          "type": "string",
+          "format": null,
+          "ref": null,
+          "enum": null,
+          "description": null
+        },
+        {
+          "path": "status",
+          "type": "integer",
+          "format": "int64",
+          "ref": null,
+          "enum": null,
+          "description": "The HTTP status code for this error."
+        },
+        {
+          "path": "title",
+          "type": "string",
+          "format": null,
+          "ref": null,
+          "enum": null,
+          "description": null
+        }
+      ]
+    },
+    "File": {
+      "required": [],
+      "properties": []
+    },
+    "GenericParameterError": {
+      "required": [],
+      "properties": [
+        {
+          "path": "detail",
+          "type": "string",
+          "format": null,
+          "ref": null,
+          "enum": null,
+          "description": null
+        },
+        {
+          "path": "source",
+          "type": null,
+          "format": null,
+          "ref": "#/components/schemas/ParameterErrorSource",
+          "enum": null,
+          "description": null
+        },
+        {
+          "path": "status",
+          "type": "integer",
+          "format": "int64",
+          "ref": null,
+          "enum": null,
+          "description": "The HTTP status code for this error."
+        },
+        {
+          "path": "title",
+          "type": "string",
+          "format": null,
+          "ref": null,
+          "enum": null,
+          "description": null
+        }
+      ]
+    },
+    "Goals": {
+      "required": [
+        "steps",
+        "sleep",
+        "calories",
+        "workout"
+      ],
+      "properties": [
+        {
+          "path": "calories",
+          "type": "integer",
+          "format": "int64",
+          "ref": null,
+          "enum": null,
+          "description": "Calories to burn per day"
+        },
+        {
+          "path": "sleep",
+          "type": "integer",
+          "format": "int64",
+          "ref": null,
+          "enum": null,
+          "description": "Seconds of sleep per day"
+        },
+        {
+          "path": "steps",
+          "type": "integer",
+          "format": "int64",
+          "ref": null,
+          "enum": null,
+          "description": "Steps to walk per day"
+        },
+        {
+          "path": "workout",
+          "type": "integer",
+          "format": "int64",
+          "ref": null,
+          "enum": null,
+          "description": "Seconds of workout per day"
+        }
+      ]
+    },
+    "GranularSleepDetailsResponseBody": {
+      "required": [],
+      "properties": [
+        {
+          "path": "avg_sleep_detail_metrics",
+          "type": null,
+          "format": null,
+          "ref": "#/components/schemas/SleepDetailMetrics",
+          "enum": null,
+          "description": null
+        },
+        {
+          "path": "avg_sleep_stages_percentages",
+          "type": null,
+          "format": null,
+          "ref": "#/components/schemas/SleepStagesPercentages",
+          "enum": null,
+          "description": null
+        },
+        {
+          "path": "date",
+          "type": "string",
+          "format": null,
+          "ref": null,
+          "enum": null,
+          "description": "Date of Detail Metrics in YYYY-MM-DD format"
+        },
+        {
+          "path": "granularity",
+          "type": "string",
+          "format": null,
+          "ref": null,
+          "enum": [
+            "week",
+            "month",
+            "year"
+          ],
+          "description": "Granularity of Sleep Details.\nPossible values: [week, month, year]"
+        },
+        {
+          "path": "sleep_detail_metric_date_datapoints",
+          "type": "array",
+          "format": null,
+          "ref": null,
+          "enum": null,
+          "description": "SleepDetailMetricsDateDatapoints provides the date wise sleep metrics for all the sleeps in the requested date range."
+        },
+        {
+          "path": "sleep_stages_date_infos",
+          "type": "array",
+          "format": null,
+          "ref": null,
+          "enum": null,
+          "description": "SleepStagesDateInfos provides the date wise sleep stages percentages info for all the sleeps in the requested date range."
+        }
+      ]
+    },
+    "Insight": {
+      "required": [],
+      "properties": [
+        {
+          "path": "comment",
+          "type": "string",
+          "format": null,
+          "ref": null,
+          "enum": null,
+          "description": null
+        },
+        {
+          "path": "content",
+          "type": "string",
+          "format": null,
+          "ref": null,
+          "enum": null,
+          "description": null
+        },
+        {
+          "path": "graph",
+          "type": null,
+          "format": null,
+          "ref": null,
+          "enum": null,
+          "description": null
+        },
+        {
+          "path": "insight_type",
+          "type": null,
+          "format": null,
+          "ref": "#/components/schemas/InsightType",
+          "enum": null,
+          "description": null
+        },
+        {
+          "path": "name",
+          "type": "string",
+          "format": null,
+          "ref": null,
+          "enum": null,
+          "description": null
+        },
+        {
+          "path": "priority",
+          "type": "integer",
+          "format": "int32",
+          "ref": null,
+          "enum": null,
+          "description": null
+        },
+        {
+          "path": "title",
+          "type": "string",
+          "format": null,
+          "ref": null,
+          "enum": null,
+          "description": null
+        }
+      ]
+    },
+    "InsightType": {
+      "required": [],
+      "properties": []
+    },
+    "Insight_INSIGHT_TYPE": {
+      "required": [],
+      "properties": []
+    },
+    "Insights": {
+      "required": [],
+      "properties": [
+        {
+          "path": "insights",
+          "type": "object",
+          "format": null,
+          "ref": null,
+          "enum": null,
+          "description": null
+        }
+      ]
+    },
+    "InsightsResponseBody": {
+      "required": [],
+      "properties": [
+        {
+          "path": "data",
+          "type": null,
+          "format": null,
+          "ref": "#/components/schemas/Insights",
+          "enum": null,
+          "description": null
+        }
+      ]
+    },
+    "JobStatusResponseBody": {
+      "required": [],
+      "properties": [
+        {
+          "path": "job_id",
+          "type": "string",
+          "format": null,
+          "ref": null,
+          "enum": null,
+          "description": "Job ID is the unique ID associated with data download job request which\ncan be tracked using a the Get Data Download Job Status API.\nThe Job ID tracks the current status of the of the download upto when\nthe data-download file's downloadable url link is emailed to the target_email\nsent in the request api."
+        },
+        {
+          "path": "job_type",
+          "type": "string",
+          "format": null,
+          "ref": null,
+          "enum": [
+            "bulk_data_download"
+          ],
+          "description": "JobType denotes what is the kind of job this is.\n\nPossible values are [\"bulk_data_download\"]"
+        },
+        {
+          "path": "latest_status",
+          "type": "string",
+          "format": null,
+          "ref": null,
+          "enum": [
+            "start",
+            "complete",
+            "failed",
+            "in_queue",
+            "processing",
+            "data_file_generating",
+            "data_file_generation_failed",
+            "emailing_job_result",
+            "email_job_result_failed",
+            "processing_err"
+          ],
+          "description": "Status denotes the lask known / latest status of the job identified by the job_id\n\nPossible values are [\"start\", \"complete\", \"failed\", \"in_queue\", \"processing\", \"data_file_generating\", \"data_file_generation_failed\", \"emailing_job_result\", \"email_job_result_failed\", \"processing_err\"]\nWhere:\nstart = the job has started\ncomplete = the job is finished\nfailed = the job has failed due to some reason\nin_queue = the job has started and has been sent to a queue awaiting proccessing\nprocessing = the job is being processed now after being taken from the queue\ndata_file_generating = if the job involves generating some kind of data files, then those data files are geing generated\ndata_file_generation_failed = the data file generation if it was being generated has failed due some error\nemailing_job_result = if the job involves sending some email, the email is being sent now\nemail_job_result_failed = if the job involves sending some email, the email failed.\nprocessing_err = the job while being processed failed due to some error.\nNOTE: in some cases processing_err and failed are interchangeably used and both mean the same thing."
+        },
+        {
+          "path": "status_updated_at_ts",
+          "type": "integer",
+          "format": "int64",
+          "ref": null,
+          "enum": null,
+          "description": "StatusUpdatedAtTs provides the unix timestamp at which the given status of the job was updated"
+        }
+      ]
+    },
+    "LockUnlockDeviceToUserResponseBody": {
+      "required": [],
+      "properties": [
+        {
+          "path": "status",
+          "type": "string",
+          "format": null,
+          "ref": null,
+          "enum": [
+            "success",
+            "failed"
+          ],
+          "description": "Status is the status of the lock or unlock request.\nPossible values are [success, failed]."
+        },
+        {
+          "path": "status_message",
+          "type": "string",
+          "format": null,
+          "ref": null,
+          "enum": null,
+          "description": "StatusMessage gives a descriptive message of the status if the staus is failed.\nIn case of status = success, no status_message will be sent."
+        }
+      ]
+    },
+    "LoginTokenResponseBody": {
+      "required": [],
+      "properties": [
+        {
+          "path": "token",
+          "type": "string",
+          "format": null,
+          "ref": null,
+          "enum": null,
+          "description": null
+        }
+      ]
+    },
+    "MonitoringInfo": {
+      "required": [
+        "subject_id",
+        "subject_email",
+        "subject_name"
+      ],
+      "properties": [
+        {
+          "path": "subject_email",
+          "type": "string",
+          "format": null,
+          "ref": null,
+          "enum": null,
+          "description": "The subject's email address."
+        },
+        {
+          "path": "subject_id",
+          "type": "string",
+          "format": null,
+          "ref": null,
+          "enum": null,
+          "description": "The subject's ID."
+        },
+        {
+          "path": "subject_name",
+          "type": "string",
+          "format": null,
+          "ref": null,
+          "enum": null,
+          "description": "The subject's name."
+        },
+        {
+          "path": "subject_photo_url",
+          "type": "string",
+          "format": null,
+          "ref": null,
+          "enum": null,
+          "description": "URL to the subject's profile photo, if any."
+        }
+      ]
+    },
+    "MonitoringInfoResponseBody": {
+      "required": [],
+      "properties": [
+        {
+          "path": "data",
+          "type": "array",
+          "format": null,
+          "ref": null,
+          "enum": null,
+          "description": null
+        }
+      ]
+    },
+    "PaginationLinks": {
+      "required": [],
+      "properties": [
+        {
+          "path": "next",
+          "type": "string",
+          "format": null,
+          "ref": null,
+          "enum": null,
+          "description": "URL to next page"
+        },
+        {
+          "path": "prev",
+          "type": "string",
+          "format": null,
+          "ref": null,
+          "enum": null,
+          "description": "URL to previous page"
+        }
+      ]
+    },
+    "PaginationResults": {
+      "required": [],
+      "properties": [
+        {
+          "path": "availabe_pages",
+          "type": "integer",
+          "format": "int64",
+          "ref": null,
+          "enum": null,
+          "description": null
+        },
+        {
+          "path": "items_per_page",
+          "type": "integer",
+          "format": "int64",
+          "ref": null,
+          "enum": null,
+          "description": null
+        },
+        {
+          "path": "page",
+          "type": "integer",
+          "format": "int64",
+          "ref": null,
+          "enum": null,
+          "description": null
+        },
+        {
+          "path": "total_items",
+          "type": "integer",
+          "format": "int64",
+          "ref": null,
+          "enum": null,
+          "description": null
+        }
+      ]
+    },
+    "ParameterErrorSource": {
+      "required": [],
+      "properties": [
+        {
+          "path": "parameter",
+          "type": "string",
+          "format": null,
+          "ref": null,
+          "enum": null,
+          "description": "The query string parameter that caused the error"
+        },
+        {
+          "path": "reason",
+          "type": "string",
+          "format": null,
+          "ref": null,
+          "enum": null,
+          "description": null
+        }
+      ]
+    },
+    "PhysicalStats": {
+      "required": [],
+      "properties": [
+        {
+          "path": "distance",
+          "type": "number",
+          "format": "float",
+          "ref": null,
+          "enum": null,
+          "description": "Meters walked in that minute."
+        },
+        {
+          "path": "steps",
+          "type": "integer",
+          "format": "int32",
+          "ref": null,
+          "enum": null,
+          "description": "Number of steps walked in that minute."
+        },
+        {
+          "path": "timestamp",
+          "type": "integer",
+          "format": "int64",
+          "ref": null,
+          "enum": null,
+          "description": "Timestamp is precise to the minute."
+        },
+        {
+          "path": "total_step_calories",
+          "type": "number",
+          "format": "float",
+          "ref": null,
+          "enum": null,
+          "description": "Calories burnt from walking in that minute."
+        }
+      ]
+    },
+    "ProtoSurveyType": {
+      "required": [],
+      "properties": []
+    },
+    "PublicapimodelsSurveyType": {
+      "required": [],
+      "properties": []
+    },
+    "RecoveryScoreDetailsResponseBody": {
+      "required": [],
+      "properties": [
+        {
+          "path": "date",
+          "type": "string",
+          "format": null,
+          "ref": null,
+          "enum": null,
+          "description": "Date of Detail Metrics in YYYY-MM-DD format"
+        },
+        {
+          "path": "granularity",
+          "type": "string",
+          "format": null,
+          "ref": null,
+          "enum": [
+            "day",
+            "week",
+            "month",
+            "year"
+          ],
+          "description": "Granularity of Recovery Score Details.\nPossible values: [day, week, month, year]"
+        },
+        {
+          "path": "in_calibration_mode",
+          "type": "boolean",
+          "format": null,
+          "ref": null,
+          "enum": null,
+          "description": "Deprecated: always omitted from the response. The\nconcept of \"calibration mode\" is no longer surfaced. Clients should\nstop reading this field. The struct field is retained as nil-only\nfor JSON wire-format backwards compatibility"
+        },
+        {
+          "path": "score",
+          "type": "number",
+          "format": "float",
+          "ref": null,
+          "enum": null,
+          "description": "Score is the actual recovery score.\nIf granularity = day, it returns the day's score\nif granularity = week, month or year, it returns the avg of the last 7, 30 or 365 days."
+        },
+        {
+          "path": "score_baseline",
+          "type": "number",
+          "format": "float",
+          "ref": null,
+          "enum": null,
+          "description": "ScoreBaseline is the avg of the last 30 days of Recovery Scores.\n\nNOTE: it returns avgs based on valid scores, if a user has not recorded sleep\nfor a day and does not have a recovery score or has some bad biometrics which\nresulted into no recover scory so we don't count these days in the final baseline calculation."
+        },
+        {
+          "path": "score_datapoints",
+          "type": "array",
+          "format": null,
+          "ref": null,
+          "enum": null,
+          "description": "ScoreDatapoints are the list of recovery score values for each date in the date range\nif granularity = week or month.\nif granularity = year, its the monthly average of each month for the last 12 months.\nif granularity = day, there will be just item in this list if recovery score exists for\nthe given date.\n\nNOTE: for no cases, the Time component will exist, it will always be a date and value pair."
+        },
+        {
+          "path": "score_improvement_over_baseline_percentage",
+          "type": "number",
+          "format": "float",
+          "ref": null,
+          "enum": null,
+          "description": "ScoreImprovementOverBaselinePercentage is the improvement of Score over ScoreBaseline in percentage."
+        }
+      ]
+    },
+    "RegisterOrganizationUserResponseBody": {
+      "required": [],
+      "properties": [
+        {
+          "path": "login_id",
+          "type": "string",
+          "format": null,
+          "ref": null,
+          "enum": null,
+          "description": null
+        },
+        {
+          "path": "user_id",
+          "type": "string",
+          "format": null,
+          "ref": null,
+          "enum": null,
+          "description": null
+        }
+      ]
+    },
+    "RequestRawDataDownloadResponseBody": {
+      "required": [],
+      "properties": [
+        {
+          "path": "job_id",
+          "type": "string",
+          "format": null,
+          "ref": null,
+          "enum": null,
+          "description": "Job ID is the unique ID associated with data download job request which\ncan be tracked using a the Get Data Download Job Status API.\nThe Job ID tracks the current status of the of the download upto when\nthe data-download file's downloadable url link is emailed to the target_email\nsent in the request api."
+        }
+      ]
+    },
+    "SDKTokenRequestBody": {
+      "required": [],
+      "properties": [
+        {
+          "path": "expires_in_seconds",
+          "type": "integer",
+          "format": "int64",
+          "ref": null,
+          "enum": null,
+          "description": "ExpiresInSeconds optionally shortens or lengthens the token's lifetime\nwithin [SDKTokenMinTTL, SDKTokenMaxTTL]. Omit for the default."
+        },
+        {
+          "path": "sdk_key_id",
+          "type": "string",
+          "format": null,
+          "ref": null,
+          "enum": null,
+          "description": "SDKKeyID selects which of the organization's SDK keys the token should be\nanchored to. Only meaningful on the APIKey path, and only required when the\norg has more than one usable SDK key. On the SDKKey path the presented key\nis the anchor and this field is ignored."
+        }
+      ]
+    },
+    "SDKTokenResponseBody": {
+      "required": [],
+      "properties": [
+        {
+          "path": "expires_at",
+          "type": "string",
+          "format": "date-time",
+          "ref": null,
+          "enum": null,
+          "description": null
+        },
+        {
+          "path": "expires_in_seconds",
+          "type": "integer",
+          "format": "int64",
+          "ref": null,
+          "enum": null,
+          "description": null
+        },
+        {
+          "path": "organization_id",
+          "type": "string",
+          "format": null,
+          "ref": null,
+          "enum": null,
+          "description": "OrganizationID is echoed because the SDK must send it alongside the token."
+        },
+        {
+          "path": "sdk_key_id",
+          "type": "string",
+          "format": null,
+          "ref": null,
+          "enum": null,
+          "description": "SDKKeyID is the key this token (and the session it creates) is anchored to."
+        },
+        {
+          "path": "sdk_token",
+          "type": "string",
+          "format": null,
+          "ref": null,
+          "enum": null,
+          "description": "SDKToken is the raw single-use token. Returned exactly once and never\nretrievable again, because it is stored only as a hash."
+        }
+      ]
+    },
+    "ScoresResponseBody": {
+      "required": [],
+      "properties": [
+        {
+          "path": "data",
+          "type": null,
+          "format": null,
+          "ref": "#/components/schemas/ScoresResponseData",
+          "enum": null,
+          "description": null
+        }
+      ]
+    },
+    "ScoresResponseData": {
+      "required": [],
+      "properties": [
+        {
+          "path": "activity",
+          "type": "object",
+          "format": null,
+          "ref": null,
+          "enum": null,
+          "description": null
+        },
+        {
+          "path": "recovery",
+          "type": "object",
+          "format": null,
+          "ref": null,
+          "enum": null,
+          "description": null
+        },
+        {
+          "path": "sleep",
+          "type": "object",
+          "format": null,
+          "ref": null,
+          "enum": null,
+          "description": null
+        }
+      ]
+    },
+    "SendInvitationRequestBody": {
+      "required": [],
+      "properties": [
+        {
+          "path": "return_invitation_links",
+          "type": "boolean",
+          "format": null,
+          "ref": null,
+          "enum": null,
+          "description": null
+        },
+        {
+          "path": "users",
+          "type": "array",
+          "format": null,
+          "ref": null,
+          "enum": null,
+          "description": null
+        },
+        {
+          "path": "users[].email",
+          "type": "string",
+          "format": null,
+          "ref": null,
+          "enum": null,
+          "description": null
+        },
+        {
+          "path": "users[].name",
+          "type": "string",
+          "format": null,
+          "ref": null,
+          "enum": null,
+          "description": null
+        }
+      ]
+    },
+    "SendInvitationResponseBody": {
+      "required": [],
+      "properties": [
+        {
+          "path": "invitation_links_to_send",
+          "type": "array",
+          "format": null,
+          "ref": null,
+          "enum": null,
+          "description": null
+        },
+        {
+          "path": "pending_to_create_account",
+          "type": "array",
+          "format": null,
+          "ref": null,
+          "enum": null,
+          "description": null
+        },
+        {
+          "path": "pending_to_join_org",
+          "type": "array",
+          "format": null,
+          "ref": null,
+          "enum": null,
+          "description": null
+        }
+      ]
+    },
+    "SendInvitationResponseInviteLink": {
+      "required": [],
+      "properties": [
+        {
+          "path": "email",
+          "type": "string",
+          "format": null,
+          "ref": null,
+          "enum": null,
+          "description": null
+        },
+        {
+          "path": "link",
+          "type": "string",
+          "format": null,
+          "ref": null,
+          "enum": null,
+          "description": null
+        }
+      ]
+    },
+    "SleepAccounting": {
+      "required": [],
+      "properties": [
+        {
+          "path": "circadian_score",
+          "type": "integer",
+          "format": "int32",
+          "ref": null,
+          "enum": null,
+          "description": null
+        },
+        {
+          "path": "current_day",
+          "type": null,
+          "format": null,
+          "ref": "#/components/schemas/SleepAccountingItem",
+          "enum": null,
+          "description": null
+        },
+        {
+          "path": "day_before_previous_day",
+          "type": null,
+          "format": null,
+          "ref": "#/components/schemas/SleepAccountingItem",
+          "enum": null,
+          "description": null
+        },
+        {
+          "path": "previous_day",
+          "type": null,
+          "format": null,
+          "ref": "#/components/schemas/SleepAccountingItem",
+          "enum": null,
+          "description": null
+        },
+        {
+          "path": "sleep_debt_in_mins",
+          "type": "integer",
+          "format": "int32",
+          "ref": null,
+          "enum": null,
+          "description": null
+        }
+      ]
+    },
+    "SleepAccountingItem": {
+      "required": [],
+      "properties": [
+        {
+          "path": "achieved_mins",
+          "type": "integer",
+          "format": "int32",
+          "ref": null,
+          "enum": null,
+          "description": null
+        },
+        {
+          "path": "debt_mins",
+          "type": "integer",
+          "format": "int32",
+          "ref": null,
+          "enum": null,
+          "description": null
+        },
+        {
+          "path": "no_data_present",
+          "type": "boolean",
+          "format": null,
+          "ref": null,
+          "enum": null,
+          "description": null
+        },
+        {
+          "path": "recommended_mins",
+          "type": "integer",
+          "format": "int32",
+          "ref": null,
+          "enum": null,
+          "description": null
+        }
+      ]
+    },
+    "SleepDetailMetrics": {
+      "required": [],
+      "properties": [
+        {
+          "path": "awake_duration_in_mins",
+          "type": "integer",
+          "format": "int32",
+          "ref": null,
+          "enum": null,
+          "description": "AwakeDurationInMins is the number of minutes spent awake during the sleep."
+        },
+        {
+          "path": "deep_sleep_duration_in_mins",
+          "type": "integer",
+          "format": "int32",
+          "ref": null,
+          "enum": null,
+          "description": "DeepSleepDurationInMins is the number of minutes spent in deep sleep."
+        },
+        {
+          "path": "fall_asleep_latency_in_mins",
+          "type": "integer",
+          "format": "int32",
+          "ref": null,
+          "enum": null,
+          "description": "FallAsleepLatencyInMins is total the number of minutes passed before falling asleep.\n\nNOTE: if no time is spent in falling asleep, i.e the sleep onset happens immediately, then\nin that case, the FallAsleepLatencyInMins field will not be present in the response."
+        },
+        {
+          "path": "light_sleep_duration_in_mins",
+          "type": "integer",
+          "format": "int32",
+          "ref": null,
+          "enum": null,
+          "description": "LightSleepDurationInMins is the number of minutes spent in light sleep."
+        },
+        {
+          "path": "number_of_awakenings",
+          "type": "integer",
+          "format": "int32",
+          "ref": null,
+          "enum": null,
+          "description": "NumberOfAwakenings is the total number of awakening moments/events during the sleep."
+        },
+        {
+          "path": "rem_sleep_duration_in_mins",
+          "type": "integer",
+          "format": "int32",
+          "ref": null,
+          "enum": null,
+          "description": "REMSleepDurationInMins is the number of minutes spent in REM sleep."
+        },
+        {
+          "path": "sleep_score",
+          "type": "integer",
+          "format": "int32",
+          "ref": null,
+          "enum": null,
+          "description": "SleepScore is the score generated for the sleep.\n\nNOTE: if there was some issue generating score for the sleep or the score\nwas not generated due to non-compliance or not meeting the scoring prerequisites,\nthen in that case, SleepScore field will not be present in the response or if present\nit could be a zero score value."
+        },
+        {
+          "path": "total_sleep_duration_in_mins",
+          "type": "integer",
+          "format": "int32",
+          "ref": null,
+          "enum": null,
+          "description": "TotalSleepDurationInMins is the total number of minutes spent in light and deep sleep together."
+        },
+        {
+          "path": "total_time_in_bed_in_mins",
+          "type": "integer",
+          "format": "int32",
+          "ref": null,
+          "enum": null,
+          "description": "TotalTimeInBedInMins is the total number of minutes spent in bed which is different from TotalSleepDurationInMins."
+        }
+      ]
+    },
+    "SleepDisturbanceGraph": {
+      "required": [],
+      "properties": [
+        {
+          "path": "mild",
+          "type": null,
+          "format": null,
+          "ref": "#/components/schemas/SleepDisturbanceGraphStageInfo",
+          "enum": null,
+          "description": null
+        },
+        {
+          "path": "moderate",
+          "type": null,
+          "format": null,
+          "ref": "#/components/schemas/SleepDisturbanceGraphStageInfo",
+          "enum": null,
+          "description": null
+        },
+        {
+          "path": "none",
+          "type": null,
+          "format": null,
+          "ref": "#/components/schemas/SleepDisturbanceGraphStageInfo",
+          "enum": null,
+          "description": null
+        },
+        {
+          "path": "severe",
+          "type": null,
+          "format": null,
+          "ref": "#/components/schemas/SleepDisturbanceGraphStageInfo",
+          "enum": null,
+          "description": null
+        },
+        {
+          "path": "stages",
+          "type": "array",
+          "format": null,
+          "ref": null,
+          "enum": null,
+          "description": null
+        }
+      ]
+    },
+    "SleepDisturbanceGraphStageInfo": {
+      "required": [],
+      "properties": [
+        {
+          "path": "minutes_spent_in_stage",
+          "type": "integer",
+          "format": "int32",
+          "ref": null,
+          "enum": null,
+          "description": null
+        },
+        {
+          "path": "percentage",
+          "type": "number",
+          "format": "float",
+          "ref": null,
+          "enum": null,
+          "description": null
+        }
+      ]
+    },
+    "SleepDisturbanceStageSegment": {
+      "required": [],
+      "properties": [
+        {
+          "path": "disturbance",
+          "type": "string",
+          "format": null,
+          "ref": null,
+          "enum": null,
+          "description": null
+        },
+        {
+          "path": "point",
+          "type": null,
+          "format": null,
+          "ref": "#/components/schemas/TimeValuePoint",
+          "enum": null,
+          "description": null
+        }
+      ]
+    },
+    "SleepDisturbances": {
+      "required": [],
+      "properties": [
+        {
+          "path": "arm",
+          "type": null,
+          "format": null,
+          "ref": "#/components/schemas/SleepDisturbanceGraph",
+          "enum": null,
+          "description": null
+        },
+        {
+          "path": "leg",
+          "type": null,
+          "format": null,
+          "ref": "#/components/schemas/SleepDisturbanceGraph",
+          "enum": null,
+          "description": null
+        },
+        {
+          "path": "snoring",
+          "type": null,
+          "format": null,
+          "ref": "#/components/schemas/SleepDisturbanceGraph",
+          "enum": null,
+          "description": null
+        }
+      ]
+    },
+    "SleepMetric": {
+      "required": [],
+      "properties": [
+        {
+          "path": "Name",
+          "type": "string",
+          "format": null,
+          "ref": null,
+          "enum": null,
+          "description": null
+        },
+        {
+          "path": "Value",
+          "type": "object",
+          "format": null,
+          "ref": null,
+          "enum": null,
+          "description": "Reference to #/definitions/SleepMetricValue (recursive reference removed)"
+        }
+      ]
+    },
+    "SleepMetricValue": {
+      "required": [],
+      "properties": [
+        {
+          "path": "timestamp",
+          "type": "integer",
+          "format": "int64",
+          "ref": null,
+          "enum": null,
+          "description": null
+        },
+        {
+          "path": "timezone",
+          "type": "integer",
+          "format": "int32",
+          "ref": null,
+          "enum": null,
+          "description": null
+        },
+        {
+          "path": "unit",
+          "type": "string",
+          "format": null,
+          "ref": null,
+          "enum": null,
+          "description": null
+        },
+        {
+          "path": "value",
+          "type": "number",
+          "format": "float",
+          "ref": null,
+          "enum": null,
+          "description": null
+        },
+        {
+          "path": "value_type",
+          "type": "string",
+          "format": null,
+          "ref": null,
+          "enum": null,
+          "description": null
+        }
+      ]
+    },
+    "SleepScore": {
+      "required": [],
+      "properties": [
+        {
+          "path": "message",
+          "type": "string",
+          "format": null,
+          "ref": null,
+          "enum": null,
+          "description": "An explanation accompanying score."
+        },
+        {
+          "path": "meta",
+          "type": "object",
+          "format": null,
+          "ref": null,
+          "enum": null,
+          "description": "Values used to compute the score."
+        },
+        {
+          "path": "value",
+          "type": "integer",
+          "format": "int32",
+          "ref": null,
+          "enum": null,
+          "description": "The numeric value for the score."
+        }
+      ]
+    },
+    "SleepStage": {
+      "required": [],
+      "properties": []
+    },
+    "SleepStageInterval": {
+      "required": [],
+      "properties": [
+        {
+          "path": "end_time",
+          "type": "string",
+          "format": null,
+          "ref": null,
+          "enum": null,
+          "description": "EndTime in RFC3339 format of the sleep stage with the above Status"
+        },
+        {
+          "path": "start_time",
+          "type": "string",
+          "format": null,
+          "ref": null,
+          "enum": null,
+          "description": "StartTime in RFC3339 format of the sleep stage with the above Status"
+        },
+        {
+          "path": "status",
+          "type": "string",
+          "format": null,
+          "ref": null,
+          "enum": [
+            "light",
+            "deep",
+            "awake",
+            "rem"
+          ],
+          "description": "Status is the sleep stage status"
+        }
+      ]
+    },
+    "SleepStagesPercentages": {
+      "required": [],
+      "properties": [
+        {
+          "path": "awake",
+          "type": "integer",
+          "format": "int32",
+          "ref": null,
+          "enum": null,
+          "description": "Awake is the percentage of awake sleep stages in the sleep"
+        },
+        {
+          "path": "deep",
+          "type": "integer",
+          "format": "int32",
+          "ref": null,
+          "enum": null,
+          "description": "Deep is the percentage of deep sleep stages in the sleep"
+        },
+        {
+          "path": "light",
+          "type": "integer",
+          "format": "int32",
+          "ref": null,
+          "enum": null,
+          "description": "Light is the percentage of light sleep stages in the sleep"
+        },
+        {
+          "path": "rem",
+          "type": "integer",
+          "format": "int32",
+          "ref": null,
+          "enum": null,
+          "description": "REM is percentage of rem sleep stages in the sleep"
+        }
+      ]
+    },
+    "SleepStagesTimeInterval": {
+      "required": [],
+      "properties": [
+        {
+          "path": "end_time",
+          "type": "string",
+          "format": null,
+          "ref": null,
+          "enum": null,
+          "description": "EndTime in RFC3339 format of the sleep's last identified stage"
+        },
+        {
+          "path": "start_time",
+          "type": "string",
+          "format": null,
+          "ref": null,
+          "enum": null,
+          "description": "StartTime in RFC3339 format of the sleep's first identified stage"
+        }
+      ]
+    },
+    "SleepStats": {
+      "required": [],
+      "properties": [
+        {
+          "path": "arousal_count",
+          "type": "integer",
+          "format": "int32",
+          "ref": null,
+          "enum": null,
+          "description": "Number of times the user woke up."
+        },
+        {
+          "path": "avg_heart_rate",
+          "type": "integer",
+          "format": "int32",
+          "ref": null,
+          "enum": null,
+          "description": "Average heart rate for the entire session."
+        },
+        {
+          "path": "awake_time_mins",
+          "type": "integer",
+          "format": "int32",
+          "ref": null,
+          "enum": null,
+          "description": "Minutes awake."
+        },
+        {
+          "path": "biometrics",
+          "type": null,
+          "format": null,
+          "ref": "#/components/schemas/CardioStats",
+          "enum": null,
+          "description": null
+        },
+        {
+          "path": "deep_sleep_mins",
+          "type": "integer",
+          "format": "int32",
+          "ref": null,
+          "enum": null,
+          "description": "Minutes spent in deep sleep."
+        },
+        {
+          "path": "disturbances",
+          "type": null,
+          "format": null,
+          "ref": "#/components/schemas/SleepDisturbances",
+          "enum": null,
+          "description": null
+        },
+        {
+          "path": "end_timestamp",
+          "type": "integer",
+          "format": "int64",
+          "ref": null,
+          "enum": null,
+          "description": "End of sleep session."
+        },
+        {
+          "path": "fall_asleep_mins",
+          "type": "integer",
+          "format": "int32",
+          "ref": null,
+          "enum": null,
+          "description": "Minutes spent trying to fall asleep."
+        },
+        {
+          "path": "light_sleep_mins",
+          "type": "integer",
+          "format": "int32",
+          "ref": null,
+          "enum": null,
+          "description": "Minutes spent in light sleep."
+        },
+        {
+          "path": "meta",
+          "type": "object",
+          "format": null,
+          "ref": null,
+          "enum": null,
+          "description": "Metadata related to the recording."
+        },
+        {
+          "path": "metrics",
+          "type": "array",
+          "format": null,
+          "ref": null,
+          "enum": null,
+          "description": "Sleep metrics data."
+        },
+        {
+          "path": "rem_sleep_mins",
+          "type": "integer",
+          "format": "int32",
+          "ref": null,
+          "enum": null,
+          "description": "Minutes spent in deep sleep."
+        },
+        {
+          "path": "score",
+          "type": null,
+          "format": null,
+          "ref": "#/components/schemas/SleepScore",
+          "enum": null,
+          "description": null
+        },
+        {
+          "path": "sleep_accounting",
+          "type": null,
+          "format": null,
+          "ref": "#/components/schemas/SleepAccounting",
+          "enum": null,
+          "description": null
+        },
+        {
+          "path": "sleep_onset",
+          "type": "integer",
+          "format": "int64",
+          "ref": null,
+          "enum": null,
+          "description": "Timestamp for the first time the user fell asleep."
+        },
+        {
+          "path": "stages",
+          "type": "array",
+          "format": null,
+          "ref": null,
+          "enum": null,
+          "description": "An array containing the different stages the user\nwas in during the session.\nThe values contained in the array can be \"awake\",\n\"light_sleep\", \"deep_sleep\" and \"unknown\"."
+        },
+        {
+          "path": "start_timestamp",
+          "type": "integer",
+          "format": "int64",
+          "ref": null,
+          "enum": null,
+          "description": "Beginning of sleep session."
+        },
+        {
+          "path": "survey",
+          "type": null,
+          "format": null,
+          "ref": "#/components/schemas/Survey",
+          "enum": null,
+          "description": null
+        },
+        {
+          "path": "tz_offset",
+          "type": "integer",
+          "format": "int32",
+          "ref": null,
+          "enum": null,
+          "description": null
+        },
+        {
+          "path": "wakeup_time",
+          "type": "integer",
+          "format": "int64",
+          "ref": null,
+          "enum": null,
+          "description": "Timestamp for the last time the user woke up."
+        }
+      ]
+    },
+    "SleepStatsResponseBody": {
+      "required": [],
+      "properties": [
+        {
+          "path": "data",
+          "type": "array",
+          "format": null,
+          "ref": null,
+          "enum": null,
+          "description": null
+        }
+      ]
+    },
+    "SleepTags": {
+      "required": [],
+      "properties": []
+    },
+    "SleepTimeDetails": {
+      "required": [],
+      "properties": [
+        {
+          "path": "end_ts_millis",
+          "type": "integer",
+          "format": "int64",
+          "ref": null,
+          "enum": null,
+          "description": "EndTsMillis is the utc timestamp in millisecond granularity of the end time of the sleep"
+        },
+        {
+          "path": "slee_wakeup_ts_millis",
+          "type": "integer",
+          "format": "int64",
+          "ref": null,
+          "enum": null,
+          "description": "SleeWakeupTsMillis is the utc timestamp in millisecond granularity of the wake up time for the sleep"
+        },
+        {
+          "path": "sleep_onset_ts_millis",
+          "type": "integer",
+          "format": "int64",
+          "ref": null,
+          "enum": null,
+          "description": "SleepOnsetTsMillis is the utc timestamp in millisecond granularity of the onset time of the sleep\nIf there is no latency in sleep, both start time and onset time will be the same"
+        },
+        {
+          "path": "sleep_tz_offset_in_mins",
+          "type": "integer",
+          "format": "int32",
+          "ref": null,
+          "enum": null,
+          "description": "SleepTzOffsetInMins is the timezone offset in minutes.\nFor eg: -420 for -07:00, i.e 7 hour west of GMT, in other words, Pacific Time"
+        },
+        {
+          "path": "start_ts_millis",
+          "type": "integer",
+          "format": "int64",
+          "ref": null,
+          "enum": null,
+          "description": "StartTsMillis is the utc timestamp in millisecond granularity of the start time of the sleep"
+        }
+      ]
+    },
+    "StepDetailMetric": {
+      "required": [],
+      "properties": [
+        {
+          "path": "name",
+          "type": "string",
+          "format": null,
+          "ref": null,
+          "enum": [
+            "Calories",
+            "Duration",
+            "Distance",
+            "Steps"
+          ],
+          "description": "Name is the metric name. Possible values are [Calories, Duration, Distance, Steps]."
+        },
+        {
+          "path": "timeseries",
+          "type": "array",
+          "format": null,
+          "ref": null,
+          "enum": null,
+          "description": "Timeseries is a list of individual time value item for the specific step detail metric."
+        },
+        {
+          "path": "type",
+          "type": "string",
+          "format": null,
+          "ref": null,
+          "enum": [
+            "Calories",
+            "Duration",
+            "Distance",
+            "Steps"
+          ],
+          "description": "Type is the metric type. Possible values are [Calories, Duration, Distance, Steps]."
+        },
+        {
+          "path": "unit",
+          "type": "string",
+          "format": null,
+          "ref": null,
+          "enum": null,
+          "description": "Unit is the StepDetailMetric Type's unit which is either in metric or imperial system\nbased on what the user has selected in the app.\n\nNOTE: for Type which is unitless like steps iteslf, the unit field will be empty."
+        },
+        {
+          "path": "value",
+          "type": "number",
+          "format": "float",
+          "ref": null,
+          "enum": null,
+          "description": "Value is either the sum or avg of the set of all the step\nmetric in the date range based on the granularity"
+        },
+        {
+          "path": "value_is_an_avg",
+          "type": "boolean",
+          "format": null,
+          "ref": null,
+          "enum": null,
+          "description": "ValueIsAnAvg will be true only when the Value above is an avg of the set in the date range.\nExample for granularity > day, the values are the avg of the set of value in each of those days."
+        }
+      ]
+    },
+    "StepDetailsResponseBody": {
+      "required": [],
+      "properties": [
+        {
+          "path": "daily_steps_goal",
+          "type": "integer",
+          "format": "int32",
+          "ref": null,
+          "enum": null,
+          "description": "DailyStepsGoal is the number of steps set as a goal in the app by the user."
+        },
+        {
+          "path": "date",
+          "type": "string",
+          "format": null,
+          "ref": null,
+          "enum": null,
+          "description": "Date of Detail Metrics in YYYY-MM-DD format"
+        },
+        {
+          "path": "granularity",
+          "type": "string",
+          "format": null,
+          "ref": null,
+          "enum": [
+            "day",
+            "week",
+            "month",
+            "year"
+          ],
+          "description": "Granularity of Step Details.\nPossible values: [day, week, month, year]"
+        },
+        {
+          "path": "metrics",
+          "type": "array",
+          "format": null,
+          "ref": null,
+          "enum": null,
+          "description": "Metrics is the list of different type of step details"
+        },
+        {
+          "path": "steps_goal_achieved_percentage",
+          "type": "integer",
+          "format": "int32",
+          "ref": null,
+          "enum": null,
+          "description": "StepsGoalAchievedPercentage is the percentage of steps completed\nbased on a previously set goal.\n\nNOTE: If goal is not set, the percentage will be 100."
+        }
+      ]
+    },
+    "StepsResponseBody": {
+      "required": [],
+      "properties": [
+        {
+          "path": "data",
+          "type": "array",
+          "format": null,
+          "ref": null,
+          "enum": null,
+          "description": null
+        },
+        {
+          "path": "links",
+          "type": null,
+          "format": null,
+          "ref": "#/components/schemas/PaginationLinks",
+          "enum": null,
+          "description": null
+        }
+      ]
+    },
+    "Survey": {
+      "required": [],
+      "properties": [
+        {
+          "path": "date",
+          "type": "integer",
+          "format": "int32",
+          "ref": null,
+          "enum": null,
+          "description": null
+        },
+        {
+          "path": "questions",
+          "type": "array",
+          "format": null,
+          "ref": null,
+          "enum": null,
+          "description": null
+        },
+        {
+          "path": "survey_id",
+          "type": "string",
+          "format": null,
+          "ref": null,
+          "enum": null,
+          "description": null
+        },
+        {
+          "path": "survey_type",
+          "type": null,
+          "format": null,
+          "ref": "#/components/schemas/PublicapimodelsSurveyType",
+          "enum": null,
+          "description": null
+        },
+        {
+          "path": "timestamp",
+          "type": "integer",
+          "format": "int64",
+          "ref": null,
+          "enum": null,
+          "description": null
+        }
+      ]
+    },
+    "SurveyQuestion": {
+      "required": [],
+      "properties": [
+        {
+          "path": "answer_percentage",
+          "type": "array",
+          "format": null,
+          "ref": null,
+          "enum": null,
+          "description": null
+        },
+        {
+          "path": "answer_strings",
+          "type": "number",
+          "format": "float",
+          "ref": null,
+          "enum": null,
+          "description": null
+        },
+        {
+          "path": "id",
+          "type": "integer",
+          "format": "int32",
+          "ref": null,
+          "enum": null,
+          "description": null
+        },
+        {
+          "path": "question_text",
+          "type": "string",
+          "format": null,
+          "ref": null,
+          "enum": null,
+          "description": null
+        }
+      ]
+    },
+    "SwimMetrics": {
+      "required": [],
+      "properties": [
+        {
+          "path": "average_lap_time",
+          "type": "integer",
+          "format": "int32",
+          "ref": null,
+          "enum": null,
+          "description": null
+        },
+        {
+          "path": "calories_per_lap",
+          "type": "array",
+          "format": null,
+          "ref": null,
+          "enum": null,
+          "description": null
+        },
+        {
+          "path": "laps",
+          "type": "number",
+          "format": "float",
+          "ref": null,
+          "enum": null,
+          "description": null
+        },
+        {
+          "path": "length_time",
+          "type": "array",
+          "format": null,
+          "ref": null,
+          "enum": null,
+          "description": null
+        },
+        {
+          "path": "pool_length",
+          "type": "integer",
+          "format": "int32",
+          "ref": null,
+          "enum": null,
+          "description": null
+        },
+        {
+          "path": "strokes_per_lap",
+          "type": "integer",
+          "format": "int32",
+          "ref": null,
+          "enum": null,
+          "description": null
+        }
+      ]
+    },
+    "TimeTzWrapper": {
+      "required": [],
+      "properties": [
+        {
+          "path": "timestamp",
+          "type": "integer",
+          "format": "int64",
+          "ref": null,
+          "enum": null,
+          "description": null
+        },
+        {
+          "path": "timezone",
+          "type": "integer",
+          "format": "int32",
+          "ref": null,
+          "enum": null,
+          "description": null
+        }
+      ]
+    },
+    "TimeValuePoint": {
+      "required": [],
+      "properties": [
+        {
+          "path": "timestamp",
+          "type": "integer",
+          "format": "int64",
+          "ref": null,
+          "enum": null,
+          "description": null
+        },
+        {
+          "path": "timezone",
+          "type": "integer",
+          "format": "int32",
+          "ref": null,
+          "enum": null,
+          "description": null
+        },
+        {
+          "path": "value",
+          "type": "number",
+          "format": "float",
+          "ref": null,
+          "enum": null,
+          "description": null
+        }
+      ]
+    },
+    "TimeseriesActivitiesData": {
+      "required": [
+        "value"
+      ],
+      "properties": [
+        {
+          "path": "timestamp_ms",
+          "type": "integer",
+          "format": "int64",
+          "ref": null,
+          "enum": null,
+          "description": "Timestamp with millisecond precision."
+        },
+        {
+          "path": "timezone_offset_mins",
+          "type": "integer",
+          "format": "int32",
+          "ref": null,
+          "enum": null,
+          "description": "Timezone offset in minutes\nFor example if timezone is Pacific Standard Time, which is -07:00\ni.e 7 hours west of GMT, will be represented by -420 minutes."
+        },
+        {
+          "path": "value",
+          "type": "integer",
+          "format": "int64",
+          "ref": null,
+          "enum": null,
+          "description": "Activity value, it is a unitless normalized value."
+        }
+      ]
+    },
+    "TimeseriesActivitiesResponseBody": {
+      "required": [],
+      "properties": [
+        {
+          "path": "data",
+          "type": "array",
+          "format": null,
+          "ref": null,
+          "enum": null,
+          "description": null
+        }
+      ]
+    },
+    "TimeseriesBiometricsData": {
+      "required": [],
+      "properties": [
+        {
+          "path": "hr_bpm",
+          "type": "number",
+          "format": "float",
+          "ref": null,
+          "enum": null,
+          "description": "HeartRate in beats per minute."
+        },
+        {
+          "path": "hrv_ms",
+          "type": "number",
+          "format": "float",
+          "ref": null,
+          "enum": null,
+          "description": "Heart rate variability (rMSSD) in Ms."
+        },
+        {
+          "path": "ibi_ms",
+          "type": "number",
+          "format": "float",
+          "ref": null,
+          "enum": null,
+          "description": "Inter Beat Interval in milliseconds."
+        },
+        {
+          "path": "resp_rate_brpm",
+          "type": "number",
+          "format": "float",
+          "ref": null,
+          "enum": null,
+          "description": "Respiratory Rate in breaths per minute(brpm)."
+        },
+        {
+          "path": "spo2_pct",
+          "type": "number",
+          "format": "float",
+          "ref": null,
+          "enum": null,
+          "description": "Arterial oxygen saturation.\nThe unit is the percentage of oxygenated haemoglobin in\na red blood cell."
+        },
+        {
+          "path": "state",
+          "type": "string",
+          "format": null,
+          "ref": null,
+          "enum": [
+            "continuous",
+            "passive",
+            "daytime_passive",
+            "daytime_continuous",
+            "sleep_passive",
+            "sleep_continuous",
+            "activity_passive",
+            "activity_continuous"
+          ],
+          "description": "Describes whether this was an automated recording\nwhile the user was resting or sleeping, or if it was\ncaptured during an activity session including spot checks.\nPossible values are \"continuous\", \"passive\", \"daytime_passive\",\n\"daytime_continuous\", \"sleep_passive\", \"sleep_continuous\",\n\"activity_passive\", \"activity_continuous\"."
+        },
+        {
+          "path": "timestamp_ms",
+          "type": "integer",
+          "format": "int64",
+          "ref": null,
+          "enum": null,
+          "description": "Timestamp with millisecond precision."
+        },
+        {
+          "path": "timezone_offset_mins",
+          "type": "integer",
+          "format": "int32",
+          "ref": null,
+          "enum": null,
+          "description": "Timezone offset in minutes\nFor example if timezone is Pacific Standard Time, which is -07:00\ni.e 7 hours west of GMT, will be represented by -420 minutes."
+        }
+      ]
+    },
+    "TimeseriesBiometricsResponseBody": {
+      "required": [],
+      "properties": [
+        {
+          "path": "data",
+          "type": "array",
+          "format": null,
+          "ref": null,
+          "enum": null,
+          "description": null
+        }
+      ]
+    },
+    "TimeseriesItem": {
+      "required": [],
+      "properties": [
+        {
+          "path": "date",
+          "type": "string",
+          "format": null,
+          "ref": null,
+          "enum": null,
+          "description": "Date in RFC3339 format"
+        },
+        {
+          "path": "time",
+          "type": "string",
+          "format": null,
+          "ref": null,
+          "enum": null,
+          "description": "Time in RFC3339 format\n\nNOTE: If timeseries is based on granularity > day, Time field will not be present."
+        },
+        {
+          "path": "value",
+          "type": "number",
+          "format": "float",
+          "ref": null,
+          "enum": null,
+          "description": "Value is the actual value corresponding to the above Time or Date."
+        }
+      ]
+    },
+    "UserDeviceInfo": {
+      "required": [
+        "type"
+      ],
+      "properties": [
+        {
+          "path": "battery_percentage",
+          "type": "integer",
+          "format": "int32",
+          "ref": null,
+          "enum": null,
+          "description": "Latest Battery percentage left for the device."
+        },
+        {
+          "path": "last_battery_info_updated_at_ts",
+          "type": "integer",
+          "format": "int64",
+          "ref": null,
+          "enum": null,
+          "description": "Last updated timestamp (with milisecond precision) for the battery information"
+        },
+        {
+          "path": "last_data_uploaded_at_ts",
+          "type": "integer",
+          "format": "int64",
+          "ref": null,
+          "enum": null,
+          "description": "Last updated timestamp (with milisecond precision) for the data uploaded from this device."
+        },
+        {
+          "path": "last_updated_at_tz_offset_mins",
+          "type": "integer",
+          "format": "int32",
+          "ref": null,
+          "enum": null,
+          "description": "Timezone offset (in minutes format) when the device connected to our server.\nFor example, a timezone value of -7:00 will be returned as -420, i.e 420 minutes west of GMT\nThis timezone can be used to find the exact time for both the battery info and the data upload\nusing their respective timestamps receivied in the response.\nFor example, last_battery_info_updated_at_ts and last_updated_at_tz_offset_mins can\ntogether give you the last battery info updated at time.\nSimilarly, last_data_uploaded_at_ts and last_updated_at_tz_offset_mins can together\ngive you the last data uploaded at time."
+        },
+        {
+          "path": "type",
+          "type": "string",
+          "format": null,
+          "ref": null,
+          "enum": [
+            "wristband",
+            "activity_pod",
+            "heart_rate_monitor",
+            "skin_temperature_sensor",
+            "ethos_wristband",
+            "ring",
+            "alter_wristband",
+            "kairos_wristband"
+          ],
+          "description": "The type of the device.\nPossible device types are [\"wristband\", \"activity_pod\", \"heart_rate_monitor\", \"skin_temperature_sensor\", \"ethos_wristband\", \"ring\", \"alter_wristband\", \"kairos_wristband\"]"
+        }
+      ]
+    },
+    "UserDeviceInfoResponseBody": {
+      "required": [],
+      "properties": [
+        {
+          "path": "devices",
+          "type": "array",
+          "format": null,
+          "ref": null,
+          "enum": null,
+          "description": "This list can be an empty list if there are no devices associated with the user, or the user has not linked/attached any device till now."
+        }
+      ]
+    },
+    "UserIDListResponseBody": {
+      "required": [],
+      "properties": [
+        {
+          "path": "user_ids",
+          "type": "array",
+          "format": null,
+          "ref": null,
+          "enum": null,
+          "description": null
+        }
+      ]
+    },
+    "UserListResponseBody": {
+      "required": [],
+      "properties": [
+        {
+          "path": "pagination",
+          "type": null,
+          "format": null,
+          "ref": "#/components/schemas/PaginationResults",
+          "enum": null,
+          "description": null
+        },
+        {
+          "path": "users",
+          "type": "array",
+          "format": null,
+          "ref": null,
+          "enum": null,
+          "description": null
+        }
+      ]
+    },
+    "UserNotFoundResponseBody": {
+      "required": [],
+      "properties": [
+        {
+          "path": "detail",
+          "type": "string",
+          "format": null,
+          "ref": null,
+          "enum": null,
+          "description": null
+        },
+        {
+          "path": "status",
+          "type": "integer",
+          "format": "int64",
+          "ref": null,
+          "enum": null,
+          "description": "The HTTP status code for this error."
+        },
+        {
+          "path": "title",
+          "type": "string",
+          "format": null,
+          "ref": null,
+          "enum": null,
+          "description": null
+        }
+      ]
+    },
+    "UserResponseBody": {
+      "required": [],
+      "properties": [
+        {
+          "path": "data",
+          "type": null,
+          "format": null,
+          "ref": "#/components/schemas/UserResponseData",
+          "enum": null,
+          "description": null
+        }
+      ]
+    },
+    "UserResponseData": {
+      "required": [
+        "id",
+        "name",
+        "email",
+        "birthday",
+        "gender",
+        "height",
+        "weight",
+        "goals"
+      ],
+      "properties": [
+        {
+          "path": "birthday",
+          "type": "string",
+          "format": null,
+          "ref": null,
+          "enum": null,
+          "description": null
+        },
+        {
+          "path": "email",
+          "type": "string",
+          "format": null,
+          "ref": null,
+          "enum": null,
+          "description": null
+        },
+        {
+          "path": "gender",
+          "type": "string",
+          "format": null,
+          "ref": null,
+          "enum": null,
+          "description": "'male', 'female' or 'undisclosed'"
+        },
+        {
+          "path": "goals",
+          "type": null,
+          "format": null,
+          "ref": "#/components/schemas/Goals",
+          "enum": null,
+          "description": null
+        },
+        {
+          "path": "height",
+          "type": "number",
+          "format": "float",
+          "ref": null,
+          "enum": null,
+          "description": "In centimeters"
+        },
+        {
+          "path": "id",
+          "type": "string",
+          "format": null,
+          "ref": null,
+          "enum": null,
+          "description": null
+        },
+        {
+          "path": "name",
+          "type": "string",
+          "format": null,
+          "ref": null,
+          "enum": null,
+          "description": null
+        },
+        {
+          "path": "photo_url",
+          "type": "string",
+          "format": null,
+          "ref": null,
+          "enum": null,
+          "description": "User photo URL"
+        },
+        {
+          "path": "weight",
+          "type": "number",
+          "format": "float",
+          "ref": null,
+          "enum": null,
+          "description": "In kilograms"
+        }
+      ]
+    },
+    "ValueUnitWrapper": {
+      "required": [],
+      "properties": [
+        {
+          "path": "unit",
+          "type": "string",
+          "format": null,
+          "ref": null,
+          "enum": null,
+          "description": null
+        },
+        {
+          "path": "value",
+          "type": "number",
+          "format": "float",
+          "ref": null,
+          "enum": null,
+          "description": null
+        },
+        {
+          "path": "value_type",
+          "type": "string",
+          "format": null,
+          "ref": null,
+          "enum": null,
+          "description": null
+        }
+      ]
+    },
+    "WorkoutStats": {
+      "required": [],
+      "properties": [
+        {
+          "path": "activities",
+          "type": "array",
+          "format": null,
+          "ref": null,
+          "enum": null,
+          "description": null
+        },
+        {
+          "path": "name",
+          "type": "string",
+          "format": null,
+          "ref": null,
+          "enum": null,
+          "description": null
+        },
+        {
+          "path": "timestamp",
+          "type": "integer",
+          "format": "int64",
+          "ref": null,
+          "enum": null,
+          "description": null
+        }
+      ]
+    }
+  },
+  "legacyOperations": [
+    {
+      "method": "get",
+      "path": "/activities",
+      "id": "getActivities",
+      "disposition": "historical reference only; current Sensor Bio contract takes precedence; no legacy-origin fallback"
+    },
+    {
+      "method": "get",
+      "path": "/biometrics",
+      "id": "getBiometrics",
+      "disposition": "historical reference only; current Sensor Bio contract takes precedence; no legacy-origin fallback"
+    },
+    {
+      "method": "get",
+      "path": "/calorie/details",
+      "id": "getCalorieDetails",
+      "disposition": "historical reference only; current Sensor Bio contract takes precedence; no legacy-origin fallback"
+    },
+    {
+      "method": "get",
+      "path": "/device-info",
+      "id": "getUserDeviceInfo",
+      "disposition": "historical reference only; current Sensor Bio contract takes precedence; no legacy-origin fallback"
+    },
+    {
+      "method": "get",
+      "path": "/insights",
+      "id": "getInsights",
+      "disposition": "historical reference only; current Sensor Bio contract takes precedence; no legacy-origin fallback"
+    },
+    {
+      "method": "get",
+      "path": "/monitoring",
+      "id": "getMonitoringInfo",
+      "disposition": "historical reference only; current Sensor Bio contract takes precedence; no legacy-origin fallback"
+    },
+    {
+      "method": "post",
+      "path": "/organizations/data-download/raw/send-request",
+      "id": "requestRawDataDownload",
+      "disposition": "historical reference only; current Sensor Bio contract takes precedence; no legacy-origin fallback"
+    },
+    {
+      "method": "post",
+      "path": "/organizations/invite-user",
+      "id": "postInviteUser",
+      "disposition": "historical reference only; current Sensor Bio contract takes precedence; no legacy-origin fallback"
+    },
+    {
+      "method": "get",
+      "path": "/organizations/job-status",
+      "id": "getJobStatus",
+      "disposition": "historical reference only; current Sensor Bio contract takes precedence; no legacy-origin fallback"
+    },
+    {
+      "method": "post",
+      "path": "/organizations/login-qr-code",
+      "id": "postLoginQRCode",
+      "disposition": "historical reference only; current Sensor Bio contract takes precedence; no legacy-origin fallback"
+    },
+    {
+      "method": "post",
+      "path": "/organizations/login-tokens",
+      "id": "postLoginToken",
+      "disposition": "historical reference only; current Sensor Bio contract takes precedence; no legacy-origin fallback"
+    },
+    {
+      "method": "post",
+      "path": "/organizations/sign-user-up",
+      "id": "postSignUpOrganizationUser",
+      "disposition": "historical reference only; current Sensor Bio contract takes precedence; no legacy-origin fallback"
+    },
+    {
+      "method": "post",
+      "path": "/organizations/user-device-lock",
+      "id": "postLockUnlockDeviceToUser",
+      "disposition": "historical reference only; current Sensor Bio contract takes precedence; no legacy-origin fallback"
+    },
+    {
+      "method": "get",
+      "path": "/organizations/users",
+      "id": "getOrganizationUsers",
+      "disposition": "historical reference only; current Sensor Bio contract takes precedence; no legacy-origin fallback"
+    },
+    {
+      "method": "get",
+      "path": "/organizations/users/ids",
+      "id": "getOrganizationUserIDs",
+      "disposition": "historical reference only; current Sensor Bio contract takes precedence; no legacy-origin fallback"
+    },
+    {
+      "method": "get",
+      "path": "/scores",
+      "id": "getScores",
+      "disposition": "historical reference only; current Sensor Bio contract takes precedence; no legacy-origin fallback"
+    },
+    {
+      "method": "get",
+      "path": "/scores/recovery/details",
+      "id": "getRecoveryScoreDetails",
+      "disposition": "historical reference only; current Sensor Bio contract takes precedence; no legacy-origin fallback"
+    },
+    {
+      "method": "get",
+      "path": "/sleep",
+      "id": "getSleepStats",
+      "disposition": "historical reference only; current Sensor Bio contract takes precedence; no legacy-origin fallback"
+    },
+    {
+      "method": "get",
+      "path": "/sleep/details/day",
+      "id": "getDailySleepDetails",
+      "disposition": "historical reference only; current Sensor Bio contract takes precedence; no legacy-origin fallback"
+    },
+    {
+      "method": "get",
+      "path": "/sleep/details/granular",
+      "id": "getGranularSleepDetails",
+      "disposition": "historical reference only; current Sensor Bio contract takes precedence; no legacy-origin fallback"
+    },
+    {
+      "method": "get",
+      "path": "/step/details",
+      "id": "getStepDetails",
+      "disposition": "historical reference only; current Sensor Bio contract takes precedence; no legacy-origin fallback"
+    },
+    {
+      "method": "get",
+      "path": "/steps",
+      "id": "getSteps",
+      "disposition": "historical reference only; current Sensor Bio contract takes precedence; no legacy-origin fallback"
+    },
+    {
+      "method": "get",
+      "path": "/timeseries/activities-normalized",
+      "id": "getTimeseriesActivityNormalized",
+      "disposition": "historical reference only; current Sensor Bio contract takes precedence; no legacy-origin fallback"
+    },
+    {
+      "method": "get",
+      "path": "/timeseries/biometrics/cm",
+      "id": "getTimeseriesBiometricsContinuousMode",
+      "disposition": "historical reference only; current Sensor Bio contract takes precedence; no legacy-origin fallback"
+    },
+    {
+      "method": "get",
+      "path": "/user",
+      "id": "getUser",
+      "disposition": "historical reference only; current Sensor Bio contract takes precedence; no legacy-origin fallback"
+    }
+  ],
+  "conflicts": [
+    {
+      "item": "Brand/domains",
+      "evidence": "Current introduction says api.getsensr.io/auth.getsensr.io retired September30,2026; current api.sensorbio.com/auth.sensorbio.com used. Old api-beta.biostrap.com and Biostrap OAuth origins not used."
+    },
+    {
+      "item": "OAuth",
+      "evidence": "Current detailed docs and current downloadable OAuth demo document authorization_code/refresh_token with no enforced scopes. Official Biostrap/sensr-mcp-server README says external authorization_code unsupported. Implement latest detailed reference, authenticated client enablement remains unvalidated."
+    },
+    {
+      "item": "HTTP/2",
+      "evidence": "Current API requires HTTP/2/464 on HTTP1. Its generic statement that fetch automatically uses HTTP2 does not hold for Node default fetch. Official TS demo uses undici allowH2; new optional Node transport instead uses built-in node:http2, no undici runtime dependency."
+    },
+    {
+      "item": "Timeseries retirement",
+      "evidence": "Both current timeseries endpoints explicitly retired September30,2026. Current date is later; disabled unless host explicitly confirms an ongoing entitlement. No replacement private route invented."
+    },
+    {
+      "item": "Timestamps",
+      "evidence": "Current prose declares UTC milliseconds; PhysicalStats.timestamp and SleepStats start/end examples show seconds-like values. Raw examples retained in audit, no magnitude-based conversion. Pagination follows current millisecond contract, out-of-range checkpoints fail."
+    },
+    {
+      "item": "Schema conversion",
+      "evidence": "Top-level info.version/title and components.securitySchemes are incomplete; response refs coexist with empty local content schemas; bounds live on parameter objects rather than schema. Resolve component refs and actual parameter bounds; auth and origins come from detailed introduction."
+    },
+    {
+      "item": "Subscription lookups",
+      "evidence": "Operation description adds by-user-id/client-id/email/activation-code, but parameter list includes lookupID only. Implement safe documented ID/user/client/email reads; activation-code lookup and QR exports excluded as credential-bearing account access surfaces."
+    },
+    {
+      "item": "Empty responses",
+      "evidence": "Introduction says successful204 or200 empty varies by route, even where response tables list only200. Data client preserves null/empty responses; identity proof must remain nonempty."
+    },
+    {
+      "item": "Raw-export device eligibility",
+      "evidence": "Current raw request and job status marked deprecated and EVO-only. Sensor Bio v1/v2 and newer waveform export is planned, not implemented in published route. Explicit legacy flag and one-week maximum applied; no newer-device raw claim."
+    }
+  ],
+  "access": {
+    "organization": "APIKey header, explicit selected user_id, host member authorization plus authenticated exact profile proof. Org-wide directory/subscription/job reads require a separate host organization policy.",
+    "oauth": "Confidential form exchange/refresh on auth.sensorbio.com, authenticated /v1/user subject, coarse local biostrap:read capability only; omit unenforced upstream scope parameter. No documented PKCE enforcement or remote revoke endpoint.",
+    "expiry": "Fresh HTTPS token exp claim is documented authoritative6hours while expires_in says1hour. Local seal prevents caller token-claim substitution; no unsigned JWT-as-identity validator.",
+    "quotas": "No published quota found; conservative local policy with shared Retry-After gates. No hard vendor allowance inferred.",
+    "native": "Current public native iOS/Android SDK docs exist; backend SDK token helper supported. Proprietary native/radio integration and actual waveform/device validation remain separate work.",
+    "rawExport": {
+      "status": "deprecated; EVO-only, not supported for Sensor Bio v1/v2 or newer devices",
+      "hostOptIn": "legacyEvoAccess:true and explicit per-call recipient/member authorization",
+      "limits": {
+        "users": 10,
+        "rangeDays": 7,
+        "downloadLinkHours": 5
+      },
+      "formats": [
+        "csv",
+        "parquet"
+      ],
+      "sensors": [
+        "ppg",
+        "accel",
+        "gyro"
+      ],
+      "wire": "Current OpenAPI query parameters used; example also contains body variant. Authenticated live acceptance pending; no fallback."
+    }
+  },
+  "polling": {
+    "sensors": "Native per-day UTC page snapshots, preserve duplicate rows and units; validated next-link checkpoint only, canonical fixed origin/paths/selected member/limit. No raw URL fetch, no timestamp conversion, bounded pages and ambiguous-boundary failure.",
+    "calendar": "Host supplies per-user IANA timezone; daily raw snapshots plus current weekly sleep trend. Initial durable floor and rolling overlap/full passes; no inferred missing-data deletion.",
+    "ownership": "Core host ownership/generation/read/purge authorization remains mandatory. API organization rights do not imply task/Drive sharing permission."
+  },
+  "exclusions": [
+    "Legacy Biostrap/getsensr origin auto-fallback",
+    "Credential-bearing QR images/PDFs and activation-code lookup",
+    "Device subscription purchase/create/update, account/signup/login/invite/device-lock writes",
+    "Automatic export/email sends, binary download URL following, SDK token caching or account provisioning",
+    "Invented webhook verification/delivery registration, exact-object deletion proof, gap-free mirror, native SDK/radio/waveform validation"
+  ],
+  "supplementalParameters": [
+    {
+      "operation": "getDataDownloadJobStatus",
+      "parameter": "job_id",
+      "evidence": "Current export description explicitly shows ?job_id={job_id}; current negative example checks missing/invalid query; historical schema required parameter. Converted current GET omits parameters."
+    },
+    {
+      "operation": "getDeviceSubscription",
+      "parameters": [
+        "client_subscription_id",
+        "subscription_purchaser_email",
+        "user_id"
+      ],
+      "evidence": "Current operation description; schema lists lookupID only. Selected-user query is pinned by client; activation-code lookup excluded."
+    }
+  ],
+  "validation": {
+    "focusedTests": 44,
+    "apiAndSqlite": 35,
+    "actualTlsHttp2": 9,
+    "publicTransportHandshake": {
+      "origins": [
+        "https://api.sensorbio.com",
+        "https://auth.sensorbio.com"
+      ],
+      "tlsVerified": true,
+      "alpn": [
+        "h2",
+        "h2"
+      ],
+      "accountHttpRequests": 0,
+      "credentialsUsed": false
+    },
+    "authenticatedLive": false,
+    "hardware": false
+  },
+  "implementation": "Independent acquisition and built-in Node HTTP2 transport; official examples used only as documentation references, no SDK/MCP/legacy package imports or copied implementation."
+}

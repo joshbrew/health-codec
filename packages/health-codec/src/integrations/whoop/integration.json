@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "id": "whoop",
+  "name": "whoop",
+  "kind": "integration",
+  "guide": "../../../WHOOP.md",
+  "routes": [
+    {
+      "kind": "cloud",
+      "status": "implemented",
+      "sources": [
+        "cloud/expected-whoop.ts",
+        "cloud/whoop-partner.ts",
+        "cloud/whoop.ts",
+        "device.ts"
+      ],
+      "entrypoints": [
+        "health-codec/cloud/whoop"
+      ]
+    }
+  ],
+  "shared": [],
+  "commonHandles": [
+    {
+      "name": "whoopDevice",
+      "source": "device.ts",
+      "import": "health-codec/api/sources"
+    }
+  ]
+}

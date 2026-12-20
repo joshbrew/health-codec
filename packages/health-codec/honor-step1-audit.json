@@ -1,0 +1,199 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-11-02",
+  "priority": 10,
+  "candidate": "honor",
+  "status": "in_progress",
+  "completedSteps": 1,
+  "totalSteps": 3,
+  "scope": "Priority10 / HONOR step1/3 complete:four isolated public-spec signed HTTPS read routes (sampleSets,sportStat,healthRecord,sportRecord),nine sample/eight daily/two health/five workout selectors and common HR/sleep/steps/activity getters. HONOR hosts/scopes/HMAC are distinct from Huawei. Host resolves fresh authorized account/subject/token per call;secret stays in the privileged host closure and key imports lazily once. Native success envelopes/headers,unknown extensions,zero/null/missing,integer-text clocks and mixed seconds/ms/units remain exact. Concrete typed public HR/steps/sleep/cycle/full nested workout projections and positive/negative hints;other sample/statistic field schemas deliberately remain unknown rather than guessed. App/user approval,REST-versus-scope platform inconsistencies,first-link today-only sleep and model/region gates documented. Request selectors/ranges/identity/scope/expiry,error sanitization,abort fencing and iterative bounded validation tested.45 focused checks pass (15 new+30 affected),strict consumers/core build pass;actual module-worker and offline core-only install pass. Selected13492-byte/three-module graph forces no native SDK,HTTP/store backend or other device. No live account/physical acceptance claim. Step2:account auth/verification/refresh and owner-bound polling;step3:native/model/store/export/access closeout. Physical/accounts remain priority1,last.",
+  "increments": [
+    {
+      "id": "honor-cloud-reads",
+      "name": "Signed native cloud reads, concrete public outputs and common handle",
+      "status": "implemented"
+    },
+    {
+      "id": "honor-auth-polling",
+      "name": "Account authorization, token verification/refresh and owner-bound polling",
+      "status": "in_progress"
+    },
+    {
+      "id": "honor-access-closeout",
+      "name": "Native realtime/model/store/export and modularity/access closeout",
+      "status": "queued"
+    }
+  ],
+  "source": {
+    "schemaVersion": 1,
+    "reviewedAt": "2026-11-02",
+    "integration": "honor",
+    "scope": "Public HONOR cloud read contracts, selected implementation step1/3; app approval and actual account/device acceptance remain separate.",
+    "sources": [
+      {
+        "role": "Sample endpoint, nine selectors, HMAC, seven-day window and 180-day horizon; only HR response is described",
+        "url": "https://developer.honor.com/cn/docs/11005/guides/code-guide/web/request-sampleData"
+      },
+      {
+        "role": "Daily statistics, eight selectors, seven-day horizon; only steps response is described",
+        "url": "https://developer.honor.com/cn/docs/11005/guides/code-guide/web/request-statisticdata"
+      },
+      {
+        "role": "Sleep and menstrual-cycle response, mixed clocks, 30-day horizon, initial authorization today-only",
+        "url": "https://developer.honor.com/cn/docs/11005/guides/code-guide/web/request-health-record"
+      },
+      {
+        "role": "Five workout kinds, native nested shapes/units, seven-day requests, 90-day horizon",
+        "url": "https://developer.honor.com/cn/docs/11005/guides/code-guide/web/request-sports-record"
+      },
+      {
+        "role": "Approval, consent/revocation; Android/Web eligibility table disagrees with REST pages on some health categories",
+        "url": "https://developer.honor.com/cn/docs/11005/guides/scope"
+      },
+      {
+        "role": "Account token introspection exists; deferred to authentication increment, never substitute a Huawei endpoint",
+        "url": "https://developer.honor.com/cn/docs/11001/reference/web-parse-at"
+      },
+      {
+        "role": "App availability depends on country/platform; not a model sensor or API guarantee",
+        "url": "https://www.honor.com/uk/support/content/en-us15824237/"
+      },
+      {
+        "role": "User-controlled health/exercise cloud-sync settings; does not imply third-party entitlement",
+        "url": "https://www.honor.com/uk/support/content/en-us15824238/"
+      }
+    ],
+    "boundaries": [
+      "HONOR is not Huawei: own hosts, scopes, signed JSON POST contracts and credential/subject handling.",
+      "REST pages list categories the scope table marks Android-only, notably sleep/stress/body temperature/VO2/cycles. Approved app/platform entitlement controls actual access; method availability is not an approval claim.",
+      "The scope list omits weight/height despite sampleSets listing them. Follow the approved app contract; do not fabricate an entitlement.",
+      "Sample/statistic payloads other than public HR/steps examples remain unknown extensions. No guessed glucose/BP/weight field names or units.",
+      "No public unrestricted vendor BLE/history/raw PPG/ECG/HRV protocol established. Do not inherit Huawei models or generic phone-store compatibility.",
+      "Host-only client contains the app signing secret in a closure. Browser bundle compatibility proves JS/WebCrypto portability, not permission to ship that secret in a frontend.",
+      "Each call obtains a trusted CloudContext; host owns authentication, token refresh, owner/subject authorization, approved origins, byte/time bounds, quotas and transport cancellation. No new transport or timer.",
+      "Native response envelope and headers remain unchanged after bounded documented-field checks; runtime validation is not an exhaustive vendor schema validator.",
+      "No actual HONOR account/device/firmware/API entitlement has been validated; physical/accounts remain priority1,last."
+    ]
+  },
+  "contract": {
+    "publicEntry": "health-codec/cloud/honor",
+    "factory": "honorDevice",
+    "nativeReadRoutes": 4,
+    "sampleSelectors": 9,
+    "statisticSelectors": 8,
+    "healthSelectors": 2,
+    "workoutSelectors": 5,
+    "commonGetters": [
+      "getHeartRate",
+      "getSleep",
+      "getSteps",
+      "getActivity"
+    ],
+    "nativeApi": true,
+    "hostOnlySigningSecret": true,
+    "lazyWebCryptoKey": true,
+    "hostContextPerCall": true,
+    "requestIdentityNotPublic": true,
+    "preservesNativeBodyAndHeaders": true,
+    "preservesSourceClocksUnits": true,
+    "unknownSchemasNotGuessed": true,
+    "boundedTraversal": true,
+    "abortFence": true,
+    "automaticLogin": false,
+    "automaticRefresh": false,
+    "poller": false,
+    "nativeSdk": false,
+    "actualAccount": false,
+    "physicalValidation": false
+  },
+  "validation": {
+    "newTests": 15,
+    "affectedTests": 30,
+    "totalTests": 45,
+    "failures": 0,
+    "skipped": 0,
+    "strictConsumerHints": true,
+    "coreBuild": true,
+    "browser": {
+      "publicEntry": "health-codec/cloud/honor",
+      "signedNativeRead": true,
+      "commonGetter": true,
+      "nativeIdentity": true,
+      "zeroNullExtensions": true,
+      "sourceClockPreserved": true,
+      "inertSetup": true,
+      "actualAccount": false,
+      "actualDevice": false,
+      "backendLoaded": false,
+      "actualModuleWorker": true,
+      "browserVersion": "156.0.4314.58"
+    },
+    "installed": {
+      "offlineTarballInstall": "passed",
+      "installedPackages": [
+        "health-codec"
+      ],
+      "optionalBackendsInstalled": false,
+      "workspaceLinks": false,
+      "proof": {
+        "publicEntry": "health-codec/cloud/honor",
+        "signedNativeRead": true,
+        "commonGetter": true,
+        "nativeIdentity": true,
+        "zeroNullExtensions": true,
+        "sourceClockPreserved": true,
+        "inertSetup": true,
+        "actualAccount": false,
+        "actualDevice": false,
+        "backendLoaded": false
+      }
+    },
+    "bundle": {
+      "bytes": 13492,
+      "modules": [
+        "dist/cloud/index.js",
+        "dist/api/index.js",
+        "dist/cloud/honor.js"
+      ],
+      "otherDeviceProfiles": false,
+      "nativeSdk": false,
+      "httpBackend": false,
+      "cloudStoreBackend": false,
+      "forcedDependency": false
+    }
+  },
+  "runtimeContractHashes": {
+    "packages/health-codec/src/integrations/honor/cloud/client.ts": "f1e248dd4d1070bfa5070cd03e7496dc7a31ddf187ea1c00e3d171e61f6030ac",
+    "packages/health-codec/src/integrations/honor/cloud/models.ts": "482a89534c9965c6f2e9c60c562de3cbd5b69062c2f4872018b3fe30dd514f93",
+    "packages/health-codec/src/integrations/honor/device.ts": "eb54087a9962ac0d041018acd3699823bdd3f857b4c54a6c1a3240f8ea0f044f",
+    "packages/health-codec/src/cloud/honor.ts": "a9ba24f38cae8fce96f979d5e1e0e04b93833fb8a453a06ef1826b60febc3433",
+    "packages/health-codec/src/integrations/honor/source.json": "6c06b0ce3364e6e1ba2ff754c65971658cf53d253eeebf096027338fe571a2fe"
+  },
+  "implementationRefs": [
+    "packages/health-codec/src/integrations/honor/cloud/client.ts",
+    "packages/health-codec/src/integrations/honor/cloud/models.ts",
+    "packages/health-codec/src/integrations/honor/device.ts",
+    "packages/health-codec/src/integrations/honor/integration.json",
+    "packages/health-codec/src/integrations/honor/source.json",
+    "packages/health-codec/src/integrations/honor/README.md",
+    "packages/health-codec/src/cloud/honor.ts",
+    "packages/health-codec/HONOR.md",
+    "packages/health-codec/honor-step1-audit.json",
+    "packages/health-codec/tests/honor.test.mjs",
+    "packages/health-codec/tests/consumer-honor.ts",
+    "packages/health-codec/tests/honor-proof.mjs",
+    "packages/health-codec/tests/honor-installed.mjs",
+    "packages/health-codec/scripts/check-honor-step1.mjs",
+    "packages/health-codec/scripts/check-honor-browser.mjs",
+    "packages/health-codec/scripts/check-honor-installed.mjs",
+    "packages/health-codec/scripts/check-honor-bundle.mjs"
+  ],
+  "remaining": [
+    "Account login/code exchange,token verification/refresh,revocation and owner-bound automatic polling remain next;this increment requires a host-supplied authorized CloudContext.",
+    "Resolve approved app/platform/scope eligibility:REST examples and scope table disagree on some health categories;weight/height scopes are absent from the scope table. No entitlement inferred.",
+    "Non-HR sample and non-steps statistic response schemas are not publicly established by these REST examples;preserve unknown native payloads until exact documentation/captures exist.",
+    "Review Android Health Kit realtime API and native SDK lifecycle separately;no generic BLE/raw optical/history or Huawei compatibility inferred.",
+    "Actual cloud account/device/model/firmware/region/app data acceptance remains priority1,last."
+  ],
+  "next": "Priority10 / HONOR step2/3:account auth/verification/refresh and owner-bound polling."
+}

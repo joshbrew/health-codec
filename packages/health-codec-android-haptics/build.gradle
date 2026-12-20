@@ -1,0 +1,11 @@
+// Optional app-selected Android library. Host supplies the Android Gradle plugin and SDK.
+apply plugin: 'com.android.library'
+android {
+    namespace 'org.healthcodec.haptics'
+    compileSdk {
+        version = release(37) { minorApiLevel = 2 }
+    }
+    defaultConfig { minSdkVersion 26 }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_1_8; targetCompatibility JavaVersion.VERSION_1_8 }
+}
+// No AndroidX,Capacitor,Wear Services or external SDK dependency.

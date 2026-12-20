@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-11-03",
+  "integration": "android-haptics",
+  "route": "envelopes-frequency-timeline",
+  "status": "source-implemented",
+  "sdkCompiled": true,
+  "dexCompiled": true,
+  "androidRuntimeExecuted": false,
+  "physicalAndroid": false,
+  "scope": "SDK36 Basic/Waveform envelopes,native frequency/envelope limits/interpolation/ranges;SDK37.2 Builder copy/addPreset/addEnvelope/addEvents/getEvents/setRepeatingEffect and native preset support/Duration fields. Private SDK_INT_FULL gates,depth/aggregate budgets,NaN/Infinity/64-bit precision retained in canonical transport.37 new/165 focused JS checks,12 new real JVM number vectors,actual stable SDK37.2/D8/API metadata checked;runtime/output unverified.",
+  "sources": [
+    {
+      "title": "VibrationEffect.BasicEnvelopeBuilder",
+      "url": "https://developer.android.com/reference/android/os/VibrationEffect.BasicEnvelopeBuilder"
+    },
+    {
+      "title": "VibrationEffect.WaveformEnvelopeBuilder",
+      "url": "https://developer.android.com/reference/android/os/VibrationEffect.WaveformEnvelopeBuilder"
+    },
+    {
+      "title": "VibrationEffect.Builder",
+      "url": "https://developer.android.com/reference/android/os/VibrationEffect.Builder"
+    },
+    {
+      "title": "VibrationEffect.Preset",
+      "url": "https://developer.android.com/reference/android/os/VibrationEffect.Preset"
+    },
+    {
+      "title": "VibrationEffect.Envelope",
+      "url": "https://developer.android.com/reference/android/os/VibrationEffect.Envelope"
+    },
+    {
+      "title": "VibrationEffect.Event",
+      "url": "https://developer.android.com/reference/android/os/VibrationEffect.Event"
+    },
+    {
+      "title": "Vibrator",
+      "url": "https://developer.android.com/reference/android/os/Vibrator"
+    },
+    {
+      "title": "VibratorFrequencyProfile",
+      "url": "https://developer.android.com/reference/android/os/vibrator/VibratorFrequencyProfile"
+    },
+    {
+      "title": "VibratorEnvelopeEffectInfo",
+      "url": "https://developer.android.com/reference/android/os/vibrator/VibratorEnvelopeEffectInfo"
+    }
+  ],
+  "sdkAcquisition": {
+    "catalog": "https://dl.google.com/android/repository/repository2-3.xml",
+    "url": "https://dl.google.com/android/repository/platform-37.2_r02.zip",
+    "bytes": 68094624,
+    "publishedSha1": "d52b3062af96f7c4dfdca5a479cd1db33ae83762",
+    "sha256": "17af98ec1427a1fed9ea278184aba71e53b87eca103655602f9fc64ef11ea4d3",
+    "apiVersionsSha256": "03553ed82088a2764877aad933ca195891f4807ba4d2bfdac6ea03f8cd38b03b",
+    "workspaceOnly": true,
+    "installedSdkReplaced": false,
+    "shipped": false
+  },
+  "contract": {
+    "envelopeMinimumSdk": 36,
+    "timelineMinimumSdkFull": 3700002,
+    "resonanceMinimumSdk": 34,
+    "minorSdkSnapshot": true,
+    "capabilitiesAndSnapshotsMinorConsistent": true,
+    "canonicalEffectTree": true,
+    "bothNativeEnvelopeBuilders": true,
+    "nativeTimelineCopyConstructor": true,
+    "nativeTimelinePreset": true,
+    "nativeTimelineEnvelope": true,
+    "nativeTimelineEventCopy": true,
+    "nativeTimelineRepeatLast": true,
+    "noInventedEventAccessors": true,
+    "nativePresetSupportAndEstimatedDuration": true,
+    "nativeDurationSecondsNanosPreserved": true,
+    "unsupportedDurationOmitted": true,
+    "nativeFrequencyInterpolationAndRanges": true,
+    "nativeSparseOrderPreserved": true,
+    "nativeNullsPreserved": true,
+    "nativeFloatMarkers": [
+      "NaN",
+      "Infinity",
+      "-Infinity"
+    ],
+    "unsafeLongCanonicalDecimal": true,
+    "maxEnvelopeControlPoints": 256,
+    "maxTimelineElements": 256,
+    "maxEffectDepth": 8,
+    "maxEffectEntries": 8192,
+    "maxFrequencyMapEntries": 4096,
+    "maxFrequencyQueries": 64,
+    "basicExplicitZeroEnd": true,
+    "waveformEndpointUnchanged": true,
+    "nativeDefaultsOmitted": true,
+    "hardwareMaxSizeNotDtoLimit": true,
+    "noWaveformFallbackInvented": true,
+    "basicTimelineFallbackNotSuppressed": true,
+    "nativeTimingAndAnchoringValidation": true,
+    "privateRequestSnapshot": true,
+    "nativeWorker": true,
+    "sharedActuatorLease": true,
+    "nativeOutputAcknowledgementNotCompletion": true,
+    "completion": false,
+    "physicalOutput": "unknown",
+    "jsInterpolation": false,
+    "jsScheduling": false,
+    "automaticReplay": false,
+    "coreNativeDependency": false,
+    "stockViewFrameChannelSupportsActuator": false
+  },
+  "remaining": [
+    "Next:Windows input haptics",
+    "Then Meta/OpenXR haptic rendering and parent ownership/resource/server source review",
+    "Priority1,last:Gradle/AAR/APK/Android runtime/OEM/phone/watch/settings/background/lifecycle/topology/clock/output/latency acceptance"
+  ],
+  "currentTransportGuide": "../../../ANDROID-FINAL.md"
+}

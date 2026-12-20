@@ -1,0 +1,64 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../dist/examples/signal-chart.css"><title>health-codec · Signal lab</title>
+<style>
+:root{font-family:Inter,system-ui,sans-serif;color:#202039;background:#f4f3fa}*{box-sizing:border-box}body{margin:0}main{max-width:1060px;margin:48px auto;padding:0 24px}header{display:flex;justify-content:space-between;gap:16px;margin-bottom:34px}.brand{font-weight:800;font-size:24px;letter-spacing:-1px}.brand span{color:#6b46d4}.tag{font-size:12px;padding:7px 11px;border:1px solid #ccc5e5;border-radius:20px;color:#554775}h1{font-size:clamp(30px,5vw,44px);letter-spacing:-1.8px;margin:8px 0 12px;line-height:1.1}p{color:#625f78;line-height:1.6;margin:0;max-width:690px}.eyebrow{font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:#6b46d4}.controls{display:flex;flex-wrap:wrap;align-items:end;gap:14px;margin:26px 0 18px}label{font-size:12px;font-weight:700;display:grid;gap:7px}select,button{font:inherit;padding:11px 15px;border-radius:10px;min-height:44px}select{background:white;color:#302544;border:1px solid #d3cee4;min-width:230px}button{border:0;background:#6640cd;color:white;font-weight:700;cursor:pointer;box-shadow:0 3px 10px #6640cd24}button:disabled{opacity:.55;cursor:wait}:focus-visible{outline:3px solid #9b7ef1;outline-offset:3px}.status{font-size:12px;color:#51516b;background:#eae7f4;border-radius:8px;padding:11px 14px;margin-bottom:20px;min-height:40px}.status.ok{background:#e3f3ed;color:#17664e}.status.error{background:#ffe5e5;color:#943535}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:20px 0}.metric{border:1px solid #ded9ed;background:#fff;border-radius:13px;padding:17px}.metric strong{display:block;font-size:22px;margin-top:8px;letter-spacing:-.5px}.metric span{color:#706982;font-size:11px;text-transform:uppercase;letter-spacing:.8px}.plot{background:#fff;border:1px solid #dfdaed;border-radius:16px;padding:22px;margin:16px 0}.plot-head{display:flex;justify-content:space-between;gap:16px}.plot h2{font-size:15px;margin:0 0 6px}.plot p{font-size:12px}.legend{white-space:nowrap;font-size:11px;color:#68617c;display:flex;gap:14px}.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}.raw{background:#b6afcb}.clean{background:#7950df}#chart{display:block;width:100%;min-height:280px;margin-top:16px;overflow:hidden}.uplot{font-family:system-ui,sans-serif}.note{font-size:12px;line-height:1.6;color:#746b85;margin-top:20px}.footer{display:flex;justify-content:space-between;gap:20px;padding:24px 0;font-size:12px;border-top:1px solid #ddd6eb;margin-top:24px}a{color:#6640cd}@media(max-width:620px){main{margin:24px auto;padding:0 16px}.metrics{gap:8px}.metric{padding:12px}.metric strong{font-size:18px}.plot{padding:15px}.plot-head{display:block}.legend{margin-top:12px}.footer{flex-direction:column}.controls>label,.controls>button{width:100%}}
+</style></head><body><main>
+<header><div class="brand">health<span>·</span>codec</div><span class="tag">Independent JavaScript API</span></header>
+<div class="eyebrow">Signal lab / synthetic data</div><h1>Raw signals. Clear processing.</h1>
+<p>Explore one processing pipeline for electrical, optical, and motion data. Every sample below is generated locally and processed in a browser worker.</p>
+<div class="controls"><label>Signal example<select id="mode"><option value="eeg">EEG · 250 Hz</option><option value="ppg">PPG · 100 Hz</option><option value="emg">EMG · 2,000 Hz</option><option value="motion">Accelerometer · 100 Hz</option></select></label><button id="run">Run sample through worker</button></div>
+<div id="status" class="status" role="status">Ready. Choose a signal and run a six-second synthetic recording.</div>
+<div class="metrics"><div class="metric"><span>Sampling rate</span><strong id="rate">—</strong></div><div class="metric"><span>Channel / unit</span><strong id="unit">—</strong></div><div class="metric"><span>Processed batches</span><strong id="batches">—</strong></div></div>
+<section class="plot"><div class="plot-head"><div><h2 id="plot-title">Signal preview</h2><p id="pipeline">No sample has run yet.</p></div><div class="legend"><span><i class="raw"></i>Raw</span><span><i class="clean"></i>Processed</span></div></div><div id="chart" role="img" aria-label="Raw and processed synthetic signal over time">Run a sample to view the uplot-webgpu chart.</div><p id="caption">Both traces share one amplitude scale. Filter startup transients are retained.</p></section>
+<p class="note">Presets are editable starting points, not clinical validation. Filtering changes timing and waveform shape. Samples are neither uploaded nor added to wellness records.</p>
+<section class="plot"><h2>Serial acquisition pipeline</h2><p>Test fixed-size framing across split byte reads, two channels, in-worker filtering, and consumer acknowledgments. This simulation runs in a dedicated worker and never opens a physical port.</p><div class="controls"><button id="serial-run">Run serial simulation</button></div><p id="serial-status" role="status">Synthetic serial test is ready.</p></section>
+<div class="footer"><span>Module worker · Typed arrays · Explicit buffer ownership</span><a href="heart-rate.html">Heart-rate connection example →</a></div>
+</main><script type="module">
+import { createBrowserSignalProcessor } from '../dist/workers/browser.js';
+import { filterPresets } from '../dist/processing/index.js';
+import { connectSerial } from '../dist/local/serial.js';
+const $=id=>document.getElementById(id);
+const modes={
+ eeg:{name:'EEG',fs:250,unit:'µV',filters:filterPresets.eeg({mainsHz:60}),text:'0.5–40 Hz edge cascade + 60 Hz notch',signal:t=>12*Math.sin(2*Math.PI*10*t)+6*Math.sin(2*Math.PI*60*t)+8*Math.sin(2*Math.PI*.2*t)},
+ ppg:{name:'PPG',fs:100,unit:'a.u.',filters:filterPresets.ppg(),text:'0.5–8 Hz edge cascade',signal:t=>2+Math.sin(2*Math.PI*1.2*t)+.2*Math.sin(2*Math.PI*2.4*t)+.5*Math.sin(2*Math.PI*.2*t)+.15*Math.sin(2*Math.PI*32*t)},
+ emg:{name:'EMG',fs:2000,unit:'mV',filters:[...filterPresets.emg({mainsHz:60}),...filterPresets.emgEnvelope()],text:'20–450 Hz edge cascade + 60 Hz notch + 50-sample RMS',signal:t=>(.4+.25*Math.sin(2*Math.PI*.5*t))*(Math.sin(2*Math.PI*80*t)+.5*Math.sin(2*Math.PI*170*t))+.2*Math.sin(2*Math.PI*60*t)},
+ motion:{name:'Accelerometer',fs:100,unit:'m/s²',filters:filterPresets.accelerometer(),text:'20 Hz Butterworth lowpass · gravity retained',signal:t=>9.81+1.2*Math.sin(2*Math.PI*2*t)+.4*Math.sin(2*Math.PI*37*t)}
+};
+let active,chart;
+async function draw(raw,output,rate){
+ try{
+  if(!chart){const {createSignalChart}=await import('../dist/examples/signal-chart.js');chart=createSignalChart($('chart'));}
+  await chart.render(raw,output,rate);
+  $('caption').textContent+=' Rendered with uplot-webgpu.';
+ }catch(error){$('chart').textContent=`Chart unavailable: ${error.message}. Signal processing completed independently.`;}
+}
+$('run').onclick=async()=>{
+ const mode=modes[$('mode').value];$('run').disabled=$('mode').disabled=true;$('status').className='status';$('status').textContent='Processing synthetic blocks in a module worker…';
+ try{
+  active=createBrowserSignalProcessor({channels:{signal:mode.filters}},{maxInFlight:2});await active.ready;
+  const raw=Float64Array.from({length:mode.fs*6},(_,i)=>mode.signal(i/mode.fs)),output=new Float64Array(raw.length);let batches=0,invalid=0;
+  for(let offset=0;offset<raw.length;offset+=128){const result=await active.process({source:{targetUserId:'synthetic-demo',connectionId:'sample',deviceId:'generator',transport:'synthetic'},streamId:'signal',sequence:batches,sampleRateHz:mode.fs,startTimeMs:offset*1000/mode.fs,clockId:'synthetic:sample',channels:[{key:'signal',unit:mode.unit,values:raw.slice(offset,offset+128)}]},{transfer:true});output.set(result.channels[0].values,offset);invalid+=result.processing.invalidSamples+result.processing.overflowSamples;batches++;}
+  $('rate').textContent=`${mode.fs.toLocaleString()} Hz`;$('unit').textContent=`1 / ${mode.unit}`;$('batches').textContent=batches;$('plot-title').textContent=`${mode.name} · six-second recording`;$('pipeline').textContent=mode.text;
+  $('status').className='status ok';$('status').textContent=`Browser worker complete · ${raw.length.toLocaleString()} samples · ${batches} batches · ${invalid} invalid values · input transferred explicitly`;
+  $('caption').textContent=`Raw and processed traces share one ${mode.unit} scale. Causal delay and startup transients remain visible.`;await draw(raw,output,mode.fs);
+ }catch(error){$('status').className='status error';$('status').textContent=error.message;}
+ finally{active?.close();active=undefined;$('run').disabled=$('mode').disabled=false;}
+};
+addEventListener('pagehide',()=>{active?.close();chart?.destroy();});
+let serialConnection;
+$('serial-run').onclick=async()=>{
+ $('serial-run').disabled=true;$('serial-status').textContent='Decoding simulated serial bytes in a worker…';let samples=0,batches=0,invalid=0;
+ try{
+  const connection=await connectSerial({targetUserId:'synthetic-demo',connectionId:'serial-sample',deviceId:'simulated-device',
+   open:{baudRate:115200},profile:'interleaved',settings:{sampleRateHz:100,channels:[{key:'red',unit:'count'},{key:'ir',unit:'count'}],format:'int16',littleEndian:true},
+   processing:{channels:{red:filterPresets.ppg(),ir:filterPresets.ppg()}},batchSamples:32,maxInFlight:2,
+   port:{getInfo:()=>({usbVendorId:65535,usbProductId:1}),readable:null,async open(){throw Error('Demo must not open a port in the UI thread');},async close(){}},
+   workerUrl:new URL('../dist/workers/serial-simulator.js',import.meta.url),
+   onBlock(block){samples+=block.channels[0].values.length;batches++;invalid+=block.processing.invalidSamples+block.processing.overflowSamples;},
+   onError(error){$('serial-status').textContent=`Simulation error: ${error.message}`;},
+   onDisconnect(reason){if(reason==='ended')$('serial-status').textContent=`Serial worker complete · ${samples} frames · 2 channels · ${batches} batches · ${invalid} invalid values · synthetic hardware only`;$('serial-run').disabled=false;serialConnection=undefined;}
+  });serialConnection=connection;
+ }catch(error){$('serial-status').textContent=error.message;$('serial-run').disabled=false;}
+};
+addEventListener('pagehide',()=>serialConnection?.close());
+</script></body></html>

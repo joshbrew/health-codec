@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "id": "vicon",
+  "name": "Vicon Tracker OSC",
+  "kind": "integration",
+  "guide": "../../../VICON.md",
+  "routes": [
+    {
+      "kind": "codec",
+      "status": "Six-family checked Tracker4.3 OSC profile,typed native pose/centroids/devices/frame/timecode and raw bundles;physical/current source validation pending",
+      "sources": [
+        "types.ts",
+        "codec.ts",
+        "client.ts",
+        "device.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/vicon"
+      ]
+    },
+    {
+      "kind": "native",
+      "status": "Passive selected built-in UDP and existing acquisition-worker/authenticated HTTP;no SDK/backend",
+      "sources": [
+        "../../../../health-codec-node/src/integrations/vicon/device.mjs",
+        "../../../../health-codec-node/src/integrations/vicon/device.d.ts"
+      ],
+      "entrypoints": [
+        "health-codec-node/vicon"
+      ]
+    }
+  ],
+  "shared": [
+    {
+      "path": "../../local/osc.ts",
+      "purpose": "Canonical OSC framing/numeric/fast-float decoder shared with EmotiBit"
+    },
+    {
+      "path": "../../local/datagrams.ts",
+      "purpose": "Canonical cross-vendor feed ownership/deadline/late-close lifecycle"
+    },
+    {
+      "path": "../../api/pull.ts",
+      "purpose": "Shared common exclusive readers and grouped data/raw"
+    },
+    {
+      "path": "../../../../health-codec-node/src/transports/network/udp.mjs",
+      "purpose": "Canonical selected-peer fixed-capacity UDP ring"
+    }
+  ],
+  "commonHandles": [
+    {
+      "name": "viconOscDevice",
+      "source": "device.ts",
+      "import": "health-codec/local/vicon"
+    },
+    {
+      "name": "viconOscUdpDevice",
+      "source": "../../../../health-codec-node/src/integrations/vicon/device.mjs",
+      "import": "health-codec-node/vicon"
+    }
+  ]
+}

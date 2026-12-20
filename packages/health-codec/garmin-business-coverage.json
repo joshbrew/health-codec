@@ -1,0 +1,258 @@
+{
+  "reviewedAt": "2026-10-21",
+  "scope": "Public OAuth/account control only; not a complete Business health-data adapter",
+  "implementedExports": [
+    "health-codec/cloud/garmin/business"
+  ],
+  "logicalOperations": 6,
+  "uniqueMethodUrlRoutes": 5,
+  "pollableControlMetrics": [
+    "account",
+    "permissions"
+  ],
+  "sensorDataMetricsImplemented": [],
+  "liveValidation": false,
+  "sources": {
+    "oauth": "https://developerportal.garmin.com/sites/default/files/OAuth2PKCE.pdf",
+    "oauthSha256": "9cc6f2a902c65ea7fdd03f786d5a8aeed27ef5e13a18ad6883a65d42499c768d",
+    "portal": "https://developerportal.garmin.com/developer-programs/connect-developer-api",
+    "approvedReference": "https://developerportal.garmin.com/developer-programs/programs-docs",
+    "approvedReferenceAccess": "HTTP403 without approved portal session; no credentials used"
+  },
+  "tiers": {
+    "starter": {
+      "delivery": "push only",
+      "historicalData": false,
+      "userCapacity": 1000
+    },
+    "enterprise": {
+      "delivery": "push or ping/pull",
+      "history": "advertised 1 month+ subject to contract",
+      "userCapacity": "unlimited advertised"
+    }
+  },
+  "fixedOAuthScopes": [
+    "PARTNER_WRITE",
+    "PARTNER_READ",
+    "CONNECT_READ",
+    "CONNECT_WRITE"
+  ],
+  "userPermissionsAreSeparate": true,
+  "surfaces": [
+    {
+      "id": "authorize",
+      "method": "GET",
+      "url": "https://connect.garmin.com/oauth2Confirm",
+      "status": "implemented-fixture-tested",
+      "methodName": "CloudEngine.beginAuthorization",
+      "parameters": [
+        "response_type=code",
+        "client_id",
+        "code_challenge",
+        "code_challenge_method=S256",
+        "redirect_uri",
+        "state"
+      ],
+      "note": "Single-use state and S256 required locally. Fixed scope query is omitted; internal scope ceiling retained."
+    },
+    {
+      "id": "exchange-code",
+      "method": "POST",
+      "url": "https://connectapi.garmin.com/di-oauth2-service/oauth/token",
+      "status": "implemented-fixture-tested",
+      "methodName": "CloudEngine.completeAuthorization",
+      "parameters": [
+        "grant_type=authorization_code",
+        "client_id",
+        "client_secret",
+        "code",
+        "code_verifier",
+        "redirect_uri"
+      ],
+      "responseFields": [
+        "access_token",
+        "refresh_token",
+        "token_type",
+        "expires_in",
+        "scope",
+        "jti",
+        "refresh_token_expires_in"
+      ],
+      "note": "Form body only; token metadata retained encrypted, not in public snapshots."
+    },
+    {
+      "id": "refresh",
+      "method": "POST",
+      "url": "https://connectapi.garmin.com/di-oauth2-service/oauth/token",
+      "status": "implemented-fixture-tested",
+      "methodName": "CloudProvider.refresh via durable engine",
+      "parameters": [
+        "grant_type=refresh_token",
+        "client_id",
+        "client_secret",
+        "refresh_token"
+      ],
+      "responseFields": [
+        "access_token",
+        "refresh_token",
+        "token_type",
+        "expires_in",
+        "scope",
+        "jti",
+        "refresh_token_expires_in"
+      ],
+      "note": "New refresh token required; persist before re-verification, never replay uncertain rotation."
+    },
+    {
+      "id": "identity",
+      "method": "GET",
+      "url": "https://apis.garmin.com/wellness-api/rest/user/id",
+      "status": "implemented-fixture-tested",
+      "methodName": "client.identity / provider.verify / account snapshot",
+      "responseFields": [
+        "userId",
+        "all unknown future fields"
+      ],
+      "note": "Opaque Business subject, not a Personal numeric ID."
+    },
+    {
+      "id": "permissions",
+      "method": "GET",
+      "url": "https://apis.garmin.com/wellness-api/rest/user/permissions",
+      "status": "implemented-fixture-tested",
+      "methodName": "client.permissions / provider.verify / permissions snapshot",
+      "responseShape": "array of permission strings; future values/order/duplicates retained",
+      "documentedExamples": [
+        "ACTIVITY_EXPORT",
+        "WORKOUT_IMPORT",
+        "HEALTH_EXPORT",
+        "COURSE_IMPORT",
+        "MCT_EXPORT"
+      ],
+      "note": "User permission changes are distinct from fixed OAuth scope labels."
+    },
+    {
+      "id": "delete-registration",
+      "method": "DELETE",
+      "url": "https://apis.garmin.com/wellness-api/rest/user/registration",
+      "status": "implemented-fixture-tested",
+      "methodName": "client.deleteRegistration(expectedUserId)",
+      "note": "Explicit host-authorized removal; identity rechecked first. engine.disconnect remains local-only."
+    }
+  ],
+  "remainingSurfaces": [
+    {
+      "surface": "Health API summaries/intraday/raw",
+      "status": "approval-or-credential-gated",
+      "knownFamilies": [
+        "HR",
+        "sleep",
+        "steps/intensity/calories",
+        "stress",
+        "Pulse Ox",
+        "Body Battery",
+        "respiration",
+        "body composition",
+        "blood pressure",
+        "epochs",
+        "Enterprise enhanced beat intervals"
+      ],
+      "missing": [
+        "routes/full schema",
+        "units/status/quality/source/clock field contract",
+        "exact model/entitlement/retention",
+        "pagination/backfill/edits/deletions",
+        "quotas"
+      ],
+      "source": "https://developer.garmin.com/gc-developer-program/enterprise/health-api/"
+    },
+    {
+      "surface": "Activity summaries/details/files",
+      "status": "approval-or-credential-gated",
+      "knownFamilies": [
+        "activity summaries/details",
+        "FIT",
+        "GPX",
+        "TCX"
+      ],
+      "missing": [
+        "JSON field contract",
+        "download auth/origin/byte/expiry rules",
+        "edits/deletions/retention"
+      ],
+      "source": "https://developer.garmin.com/gc-developer-program/enterprise/activity-api/"
+    },
+    {
+      "surface": "Women’s health",
+      "status": "approval-or-credential-gated",
+      "knownFamilies": [
+        "cycle schedule/phase",
+        "pregnancy-related records"
+      ],
+      "missing": [
+        "routes/schema/clock/quality contract",
+        "per-user permissions and changes"
+      ],
+      "source": "https://developer.garmin.com/gc-developer-program/enterprise/womens-health-api/"
+    },
+    {
+      "surface": "Push/ping and lifecycle notifications",
+      "status": "approval-or-credential-gated",
+      "knownFamilies": [
+        "data delivery",
+        "User_Permission change notifications",
+        "deregistration/lifecycle"
+      ],
+      "missing": [
+        "actual payload and authentication",
+        "freshness/replay/dedupe",
+        "acknowledgement/retry policy",
+        "allowed callback-download origins and token routing"
+      ],
+      "note": "No verifyWebhook implementation or inferred HMAC envelope."
+    },
+    {
+      "surface": "Training/Courses/Golf",
+      "status": "approval-or-credential-gated",
+      "note": "Separate product/write entitlements and public contracts required; no automatic writes or writes inferred from fixed OAuth labels."
+    },
+    {
+      "surface": "Device inventories/logs/annotations/surveys and any additional raw signals",
+      "status": "unreviewed",
+      "note": "Full approved catalog unavailable; neither presence nor absence of endpoints assumed."
+    }
+  ],
+  "sourceConflicts": [
+    "PDF prose says three-month access tokens; response examples use expires_in=86400 with refresh_token_expires_in≈90 days. Use actual durations, preserve originals.",
+    "PDF JSON samples have typographic syntax errors; accept only valid JSON at runtime.",
+    "Personal key/token endpoints and old OAuth1 routes are not substituted for Business contracts."
+  ],
+  "security": {
+    "pkce": "S256",
+    "state": "durable single-use host-bound flow",
+    "scopeQuery": "omitted; internal fixed ceiling kept",
+    "credentials": "host-sealed metadata plus worker-encrypted storage",
+    "refreshLeewaySeconds": 600,
+    "defaultLocalAppBudget": [
+      {
+        "limit": 60,
+        "windowMs": 60000
+      },
+      {
+        "limit": 2000,
+        "windowMs": 86400000
+      }
+    ],
+    "notVendorQuotaClaim": true,
+    "remoteDisconnect": "explicit identity-checked DELETE; local disconnect alone is not upstream removal",
+    "personalTestKeyUsed": false
+  },
+  "validation": "461 JavaScript tests passed: 20 new Garmin Business account-control checks plus 441 existing. Strict dependency-free ESM/declarations/public consumers and synthetic SQLite example passed. Public OAuth PDF reviewed: six logical operations across five method/URL routes, PKCE/fixed scopes, numeric token/refresh lifetimes, rotation, opaque subject, user permissions and explicit registration deletion. Actual encrypted SQLite workers test tamper resistance and post-rotation verification/backoff. No live Business application/consent/credentials, feed callbacks, sensor history, exports or Business/native hardware validated. Personal test key was not used or embedded; actual package credential-prefix/exclusion check passed.",
+  "packaging": {
+    "files": 186,
+    "esmTypesDocsAuditAndSyntheticExampleIncluded": true,
+    "personalCredentialPrefixScanPassed": true,
+    "temporarySourcesAndDatabasesExcluded": true,
+    "published": false
+  }
+}

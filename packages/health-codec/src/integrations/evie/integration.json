@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "id": "evie",
+  "name": "Movano Evie / separate EvieMED access audit",
+  "kind": "integration",
+  "guide": "../../../EVIE.md",
+  "routes": [
+    {
+      "kind": "cloud",
+      "status": "access-gated:public usable authentication,subject targeting,endpoint/payload,refresh,paging and polling contracts not established;no client or synthetic vendor payload is advertised",
+      "sources": ["source.json", "../../../EVIE.md"],
+      "entrypoints": []
+    },
+    {
+      "kind": "native-history",
+      "status": "vendor-sharing-unverified:app/phone compatibility is not a documented HealthKit/Health Connect publisher/record contract;existing generic store tools remain conditional on actual authorized observed records",
+      "sources": ["source.json", "README.md"],
+      "entrypoints": []
+    },
+    {
+      "kind": "file",
+      "status": "schema-needed:versioned export columns/units/time zones or an authorized representative sample are required before a typed export reader",
+      "sources": ["source.json"],
+      "entrypoints": []
+    },
+    {
+      "kind": "bluetooth",
+      "status": "protocol-needed:exact model/firmware,pairing,GATT services/characteristics,framing and data layouts are not established;no raw PPG/accelerometer or native decoder claimed",
+      "sources": ["source.json"],
+      "entrypoints": []
+    },
+    {
+      "kind": "native",
+      "status": "EvieMED-is-separate:the reviewed specific medical device label does not supply a clinical SDK/data contract or establish consumer Evie compatibility",
+      "sources": ["source.json"],
+      "entrypoints": []
+    }
+  ],
+  "shared": [
+    {"path": "../../local/health/client.ts", "description": "Existing generic native-store client may read authorized observed publisher records;this pointer does not claim Evie sharing support."},
+    {"path": "../../local/health/origins.ts", "description": "Bounded observation of exact native publishers;no guessed brand/package IDs or physical identity inference."}
+  ],
+  "access": {"kind": "access-gated", "description": "Source/access review complete;no Evie factory,metric getter,SDK,export reader or radio/cloud connection is implemented."},
+  "commonHandles": []
+}

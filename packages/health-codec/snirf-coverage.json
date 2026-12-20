@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "id": "snirf",
+  "reviewedAt": "2026-10-23",
+  "publicImports": [
+    "health-codec/files/snirf",
+    "health-codec-node/snirf"
+  ],
+  "nativeTools": ".api.connection()",
+  "commonMetric": "nirs",
+  "commonGetter": "getNirs",
+  "routes": {
+    "stableVersions": [
+      "1.0",
+      "1.1"
+    ],
+    "hdf5": "Optional h5wasm0.10.3,owned Node worker or host-supplied structural browser backend",
+    "protocols": [
+      "file",
+      "HDF5 hyperslabs"
+    ],
+    "liveVendorAccess": false
+  },
+  "nativeShapes": [
+    "Separate subjects/data series",
+    "Float32/Float64 row-major matrices and original native per-channel data type/index/unit/extension fields",
+    "Explicit or start/spacing file-relative time",
+    "Probe wavelength/geometry/labels/frequency/time-delay/correlation/moment parameters",
+    "Independent auxiliary matrix,time and timeOffset",
+    "Stimulus name/trial matrix/extra columns/labels",
+    "All dataset headers and bounded extension reads,including native int64"
+  ],
+  "ownership": {
+    "prefetch": false,
+    "concurrentRequests": 1,
+    "finiteEof": true,
+    "cancellation": "Closes owned backend/Node worker",
+    "transfer": "Optical/time buffers transferred;per-series metadata sent once",
+    "snapshot": "No live SWMR or writes"
+  },
+  "validation": {
+    "mainFocusedTests": 17,
+    "actualHdf5WorkerTests": 10,
+    "officialExamples": 2,
+    "independentH5pyFiles": 4,
+    "strictMainAndNodeTypes": true,
+    "browserWorkerFsTested": false,
+    "physicalVendorFiles": false,
+    "clinicalAcceptance": false,
+    "fullSuiteRerun": false
+  },
+  "remaining": [
+    "Physical/vendor/model file acceptance",
+    "Browser WORKERFS end-to-end acceptance",
+    "Development measurementLists array encoding",
+    "Unsupported HDF5 dtype/filter families",
+    "No writing,live SWMR,calibration or clinical inference"
+  ],
+  "sources": [
+    {
+      "url": "https://github.com/fNIRS/snirf/blob/811c16ee730275d196b0ad910157ee632460bd57/snirf_specification.md",
+      "revision": "811c16ee730275d196b0ad910157ee632460bd57",
+      "sha256": "8a34a932f63fa47d1e4b29be3914be22db30328d8d7144c5d44a5ead8dbda178"
+    },
+    {
+      "url": "https://github.com/usnistgov/h5wasm",
+      "version": "0.10.3",
+      "notice": "Optional Node src/integrations/snirf/H5WASM-NOTICE.txt"
+    },
+    {
+      "file": "minimum_example.snirf",
+      "url": "https://github.com/fNIRS/snirf-samples/blob/e584d530a0903da250953df8a96affff547f039d/test/minimum_example.snirf",
+      "sha256": "060c9034c6cf29d2d3bef6fc88601291bbe7733803e3ae0a4a63cb79683f3c2b",
+      "license": "Public domain;OFFICIAL-SAMPLES-LICENSE.md retained"
+    },
+    {
+      "file": "Simple_Probe.snirf",
+      "url": "https://github.com/fNIRS/snirf-samples/blob/e584d530a0903da250953df8a96affff547f039d/basic/Simple_Probe.snirf",
+      "sha256": "4673f295c2acba2f85beb80fcf9a1e5498a92c02b4c7d10b110c0331d30149db",
+      "license": "Public domain;OFFICIAL-SAMPLES-LICENSE.md retained"
+    }
+  ]
+}

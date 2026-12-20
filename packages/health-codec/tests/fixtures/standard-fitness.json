@@ -1,0 +1,1139 @@
+[
+  {
+    "machine": "indoor-bike",
+    "layout": "current",
+    "bytes": [
+      254,
+      31,
+      128,
+      13,
+      51,
+      12,
+      181,
+      0,
+      177,
+      0,
+      86,
+      52,
+      18,
+      7,
+      22,
+      255,
+      210,
+      0,
+      65,
+      1,
+      138,
+      2,
+      11,
+      142,
+      72,
+      210,
+      4,
+      55,
+      2
+    ],
+    "expected": {
+      "speed": [
+        34.56,
+        "km/h"
+      ],
+      "averageSpeed": [
+        31.23,
+        "km/h"
+      ],
+      "cadence": [
+        90.5,
+        "rpm"
+      ],
+      "averageCadence": [
+        88.5,
+        "rpm"
+      ],
+      "totalDistance": [
+        1193046,
+        "m"
+      ],
+      "resistance": [
+        7,
+        "level"
+      ],
+      "power": [
+        -234,
+        "W"
+      ],
+      "averagePower": [
+        210,
+        "W"
+      ],
+      "totalEnergy": [
+        321,
+        "kcal"
+      ],
+      "energyPerHour": [
+        650,
+        "kcal/h"
+      ],
+      "energyPerMinute": [
+        11,
+        "kcal/min"
+      ],
+      "heartRate": [
+        142,
+        "bpm"
+      ],
+      "metabolicEquivalent": [
+        7.2,
+        "MET"
+      ],
+      "elapsedTime": [
+        1234,
+        "s"
+      ],
+      "remainingTime": [
+        567,
+        "s"
+      ]
+    }
+  },
+  {
+    "machine": "treadmill",
+    "layout": "current",
+    "bytes": [
+      254,
+      31,
+      210,
+      4,
+      76,
+      4,
+      85,
+      248,
+      6,
+      221,
+      255,
+      23,
+      0,
+      123,
+      0,
+      45,
+      0,
+      135,
+      0,
+      140,
+      0,
+      65,
+      1,
+      138,
+      2,
+      11,
+      142,
+      72,
+      210,
+      4,
+      55,
+      2,
+      136,
+      255,
+      89,
+      1
+    ],
+    "expected": {
+      "speed": [
+        12.34,
+        "km/h"
+      ],
+      "totalDistance": [
+        456789,
+        "m"
+      ],
+      "inclination": [
+        -3.5,
+        "%"
+      ],
+      "rampAngle": [
+        2.3,
+        "deg"
+      ],
+      "positiveElevationGain": [
+        12.3,
+        "m"
+      ],
+      "negativeElevationGain": [
+        4.5,
+        "m"
+      ],
+      "pace": [
+        135,
+        "s/500m"
+      ],
+      "averagePace": [
+        140,
+        "s/500m"
+      ],
+      "forceOnBelt": [
+        -120,
+        "N"
+      ],
+      "power": [
+        345,
+        "W"
+      ],
+      "totalEnergy": [
+        321,
+        "kcal"
+      ],
+      "energyPerHour": [
+        650,
+        "kcal/h"
+      ],
+      "energyPerMinute": [
+        11,
+        "kcal/min"
+      ],
+      "heartRate": [
+        142,
+        "bpm"
+      ],
+      "metabolicEquivalent": [
+        72,
+        "MET"
+      ],
+      "elapsedTime": [
+        1234,
+        "s"
+      ],
+      "remainingTime": [
+        567,
+        "s"
+      ]
+    }
+  },
+  {
+    "machine": "cross-trainer",
+    "layout": "current",
+    "bytes": [
+      254,
+      255,
+      0,
+      108,
+      3,
+      253,
+      2,
+      57,
+      48,
+      0,
+      123,
+      0,
+      120,
+      0,
+      200,
+      1,
+      78,
+      0,
+      12,
+      0,
+      246,
+      255,
+      25,
+      0,
+      7,
+      241,
+      255,
+      150,
+      0,
+      65,
+      1,
+      138,
+      2,
+      11,
+      142,
+      72,
+      210,
+      4,
+      55,
+      2
+    ],
+    "expected": {
+      "speed": [
+        8.76,
+        "km/h"
+      ],
+      "stepsPerMinute": [
+        123,
+        "steps/min"
+      ],
+      "averageStepRate": [
+        120,
+        "steps/min"
+      ],
+      "strideCount": [
+        45.6,
+        "strides"
+      ],
+      "positiveElevationGain": [
+        78,
+        "m"
+      ],
+      "negativeElevationGain": [
+        12,
+        "m"
+      ],
+      "resistance": [
+        7,
+        "level"
+      ],
+      "power": [
+        -15,
+        "W"
+      ],
+      "totalEnergy": [
+        321,
+        "kcal"
+      ],
+      "energyPerHour": [
+        650,
+        "kcal/h"
+      ],
+      "energyPerMinute": [
+        11,
+        "kcal/min"
+      ],
+      "heartRate": [
+        142,
+        "bpm"
+      ],
+      "metabolicEquivalent": [
+        7.2,
+        "MET"
+      ],
+      "elapsedTime": [
+        1234,
+        "s"
+      ],
+      "remainingTime": [
+        567,
+        "s"
+      ]
+    }
+  },
+  {
+    "machine": "rower",
+    "layout": "current",
+    "bytes": [
+      254,
+      31,
+      65,
+      210,
+      4,
+      61,
+      110,
+      178,
+      0,
+      121,
+      0,
+      124,
+      0,
+      191,
+      254,
+      220,
+      0,
+      7,
+      65,
+      1,
+      138,
+      2,
+      11,
+      142,
+      72,
+      210,
+      4,
+      55,
+      2
+    ],
+    "expected": {
+      "strokeRate": [
+        32.5,
+        "strokes/min"
+      ],
+      "strokeCount": [
+        1234,
+        "strokes"
+      ],
+      "averageStrokeRate": [
+        30.5,
+        "strokes/min"
+      ],
+      "totalDistance": [
+        45678,
+        "m"
+      ],
+      "pace": [
+        121,
+        "s/500m"
+      ],
+      "averagePace": [
+        124,
+        "s/500m"
+      ],
+      "resistance": [
+        7,
+        "level"
+      ],
+      "power": [
+        -321,
+        "W"
+      ],
+      "totalEnergy": [
+        321,
+        "kcal"
+      ],
+      "energyPerHour": [
+        650,
+        "kcal/h"
+      ],
+      "energyPerMinute": [
+        11,
+        "kcal/min"
+      ],
+      "heartRate": [
+        142,
+        "bpm"
+      ],
+      "metabolicEquivalent": [
+        7.2,
+        "MET"
+      ],
+      "elapsedTime": [
+        1234,
+        "s"
+      ],
+      "remainingTime": [
+        567,
+        "s"
+      ]
+    }
+  },
+  {
+    "machine": "stair-climber",
+    "layout": "current",
+    "bytes": [
+      254,
+      3,
+      15,
+      0,
+      100,
+      0,
+      90,
+      0,
+      45,
+      0,
+      120,
+      0,
+      65,
+      1,
+      138,
+      2,
+      11,
+      142,
+      72,
+      210,
+      4,
+      55,
+      2
+    ],
+    "expected": {
+      "floors": [
+        15,
+        "floors"
+      ],
+      "stepsPerMinute": [
+        100,
+        "steps/min"
+      ],
+      "averageStepRate": [
+        90,
+        "steps/min"
+      ],
+      "positiveElevationGain": [
+        45,
+        "m"
+      ],
+      "strideCount": [
+        120,
+        "strides"
+      ],
+      "totalEnergy": [
+        321,
+        "kcal"
+      ],
+      "energyPerHour": [
+        650,
+        "kcal/h"
+      ],
+      "energyPerMinute": [
+        11,
+        "kcal/min"
+      ],
+      "heartRate": [
+        142,
+        "bpm"
+      ],
+      "metabolicEquivalent": [
+        7.2,
+        "MET"
+      ],
+      "elapsedTime": [
+        1234,
+        "s"
+      ],
+      "remainingTime": [
+        567,
+        "s"
+      ]
+    }
+  },
+  {
+    "machine": "step-climber",
+    "layout": "current",
+    "bytes": [
+      254,
+      1,
+      11,
+      0,
+      41,
+      9,
+      100,
+      0,
+      90,
+      0,
+      33,
+      0,
+      65,
+      1,
+      138,
+      2,
+      11,
+      142,
+      72,
+      210,
+      4,
+      55,
+      2
+    ],
+    "expected": {
+      "floors": [
+        11,
+        "floors"
+      ],
+      "stepCount": [
+        2345,
+        "steps"
+      ],
+      "stepsPerMinute": [
+        100,
+        "steps/min"
+      ],
+      "positiveElevationGain": [
+        33,
+        "m"
+      ],
+      "totalEnergy": [
+        321,
+        "kcal"
+      ],
+      "energyPerHour": [
+        650,
+        "kcal/h"
+      ],
+      "energyPerMinute": [
+        11,
+        "kcal/min"
+      ],
+      "heartRate": [
+        142,
+        "bpm"
+      ],
+      "metabolicEquivalent": [
+        7.2,
+        "MET"
+      ],
+      "elapsedTime": [
+        1234,
+        "s"
+      ],
+      "remainingTime": [
+        567,
+        "s"
+      ]
+    }
+  },
+  {
+    "machine": "indoor-bike",
+    "layout": "legacy",
+    "bytes": [
+      254,
+      31,
+      128,
+      13,
+      51,
+      12,
+      181,
+      0,
+      177,
+      0,
+      86,
+      52,
+      18,
+      181,
+      255,
+      22,
+      255,
+      210,
+      0,
+      65,
+      1,
+      138,
+      2,
+      11,
+      142,
+      72,
+      210,
+      4,
+      55,
+      2
+    ],
+    "expected": {
+      "speed": [
+        34.56,
+        "km/h"
+      ],
+      "averageSpeed": [
+        31.23,
+        "km/h"
+      ],
+      "cadence": [
+        90.5,
+        "rpm"
+      ],
+      "averageCadence": [
+        88.5,
+        "rpm"
+      ],
+      "totalDistance": [
+        1193046,
+        "m"
+      ],
+      "resistance": [
+        -7.5,
+        "level"
+      ],
+      "power": [
+        -234,
+        "W"
+      ],
+      "averagePower": [
+        210,
+        "W"
+      ],
+      "totalEnergy": [
+        321,
+        "kcal"
+      ],
+      "energyPerHour": [
+        650,
+        "kcal/h"
+      ],
+      "energyPerMinute": [
+        11,
+        "kcal/min"
+      ],
+      "heartRate": [
+        142,
+        "bpm"
+      ],
+      "metabolicEquivalent": [
+        7.2,
+        "MET"
+      ],
+      "elapsedTime": [
+        1234,
+        "s"
+      ],
+      "remainingTime": [
+        567,
+        "s"
+      ]
+    }
+  },
+  {
+    "machine": "treadmill",
+    "layout": "legacy",
+    "bytes": [
+      254,
+      31,
+      210,
+      4,
+      76,
+      4,
+      85,
+      248,
+      6,
+      221,
+      255,
+      23,
+      0,
+      123,
+      0,
+      45,
+      0,
+      21,
+      24,
+      65,
+      1,
+      138,
+      2,
+      11,
+      142,
+      72,
+      210,
+      4,
+      55,
+      2,
+      136,
+      255,
+      89,
+      1
+    ],
+    "expected": {
+      "speed": [
+        12.34,
+        "km/h"
+      ],
+      "totalDistance": [
+        456789,
+        "m"
+      ],
+      "inclination": [
+        -3.5,
+        "%"
+      ],
+      "rampAngle": [
+        2.3,
+        "deg"
+      ],
+      "positiveElevationGain": [
+        12.3,
+        "m"
+      ],
+      "negativeElevationGain": [
+        4.5,
+        "m"
+      ],
+      "pace": [
+        2.1,
+        "min/km"
+      ],
+      "averagePace": [
+        2.4,
+        "min/km"
+      ],
+      "forceOnBelt": [
+        -120,
+        "N"
+      ],
+      "power": [
+        345,
+        "W"
+      ],
+      "totalEnergy": [
+        321,
+        "kcal"
+      ],
+      "energyPerHour": [
+        650,
+        "kcal/h"
+      ],
+      "energyPerMinute": [
+        11,
+        "kcal/min"
+      ],
+      "heartRate": [
+        142,
+        "bpm"
+      ],
+      "metabolicEquivalent": [
+        7.2,
+        "MET"
+      ],
+      "elapsedTime": [
+        1234,
+        "s"
+      ],
+      "remainingTime": [
+        567,
+        "s"
+      ]
+    }
+  },
+  {
+    "machine": "cross-trainer",
+    "layout": "legacy",
+    "bytes": [
+      254,
+      255,
+      0,
+      108,
+      3,
+      253,
+      2,
+      57,
+      48,
+      0,
+      123,
+      0,
+      120,
+      0,
+      200,
+      1,
+      78,
+      0,
+      12,
+      0,
+      246,
+      255,
+      25,
+      0,
+      181,
+      255,
+      241,
+      255,
+      150,
+      0,
+      65,
+      1,
+      138,
+      2,
+      11,
+      142,
+      72,
+      210,
+      4,
+      55,
+      2
+    ],
+    "expected": {
+      "speed": [
+        8.76,
+        "km/h"
+      ],
+      "stepsPerMinute": [
+        123,
+        "steps/min"
+      ],
+      "averageStepRate": [
+        120,
+        "steps/min"
+      ],
+      "strideCount": [
+        45.6,
+        "strides"
+      ],
+      "positiveElevationGain": [
+        78,
+        "m"
+      ],
+      "negativeElevationGain": [
+        12,
+        "m"
+      ],
+      "resistance": [
+        -7.5,
+        "level"
+      ],
+      "power": [
+        -15,
+        "W"
+      ],
+      "totalEnergy": [
+        321,
+        "kcal"
+      ],
+      "energyPerHour": [
+        650,
+        "kcal/h"
+      ],
+      "energyPerMinute": [
+        11,
+        "kcal/min"
+      ],
+      "heartRate": [
+        142,
+        "bpm"
+      ],
+      "metabolicEquivalent": [
+        7.2,
+        "MET"
+      ],
+      "elapsedTime": [
+        1234,
+        "s"
+      ],
+      "remainingTime": [
+        567,
+        "s"
+      ]
+    }
+  },
+  {
+    "machine": "rower",
+    "layout": "legacy",
+    "bytes": [
+      254,
+      31,
+      65,
+      210,
+      4,
+      61,
+      110,
+      178,
+      0,
+      121,
+      0,
+      124,
+      0,
+      191,
+      254,
+      220,
+      0,
+      181,
+      255,
+      65,
+      1,
+      138,
+      2,
+      11,
+      142,
+      72,
+      210,
+      4,
+      55,
+      2
+    ],
+    "expected": {
+      "strokeRate": [
+        32.5,
+        "strokes/min"
+      ],
+      "strokeCount": [
+        1234,
+        "strokes"
+      ],
+      "averageStrokeRate": [
+        30.5,
+        "strokes/min"
+      ],
+      "totalDistance": [
+        45678,
+        "m"
+      ],
+      "pace": [
+        121,
+        "s/500m"
+      ],
+      "averagePace": [
+        124,
+        "s/500m"
+      ],
+      "resistance": [
+        -7.5,
+        "level"
+      ],
+      "power": [
+        -321,
+        "W"
+      ],
+      "totalEnergy": [
+        321,
+        "kcal"
+      ],
+      "energyPerHour": [
+        650,
+        "kcal/h"
+      ],
+      "energyPerMinute": [
+        11,
+        "kcal/min"
+      ],
+      "heartRate": [
+        142,
+        "bpm"
+      ],
+      "metabolicEquivalent": [
+        7.2,
+        "MET"
+      ],
+      "elapsedTime": [
+        1234,
+        "s"
+      ],
+      "remainingTime": [
+        567,
+        "s"
+      ]
+    }
+  },
+  {
+    "machine": "stair-climber",
+    "layout": "legacy",
+    "bytes": [
+      254,
+      3,
+      15,
+      0,
+      100,
+      0,
+      90,
+      0,
+      45,
+      0,
+      120,
+      0,
+      65,
+      1,
+      138,
+      2,
+      11,
+      142,
+      72,
+      210,
+      4,
+      55,
+      2
+    ],
+    "expected": {
+      "floors": [
+        15,
+        "floors"
+      ],
+      "stepsPerMinute": [
+        100,
+        "steps/min"
+      ],
+      "averageStepRate": [
+        90,
+        "steps/min"
+      ],
+      "positiveElevationGain": [
+        45,
+        "m"
+      ],
+      "strideCount": [
+        120,
+        "strides"
+      ],
+      "totalEnergy": [
+        321,
+        "kcal"
+      ],
+      "energyPerHour": [
+        650,
+        "kcal/h"
+      ],
+      "energyPerMinute": [
+        11,
+        "kcal/min"
+      ],
+      "heartRate": [
+        142,
+        "bpm"
+      ],
+      "metabolicEquivalent": [
+        7.2,
+        "MET"
+      ],
+      "elapsedTime": [
+        1234,
+        "s"
+      ],
+      "remainingTime": [
+        567,
+        "s"
+      ]
+    }
+  },
+  {
+    "machine": "step-climber",
+    "layout": "legacy",
+    "bytes": [
+      254,
+      1,
+      11,
+      0,
+      41,
+      9,
+      100,
+      0,
+      90,
+      0,
+      33,
+      0,
+      65,
+      1,
+      138,
+      2,
+      11,
+      142,
+      72,
+      210,
+      4,
+      55,
+      2
+    ],
+    "expected": {
+      "floors": [
+        11,
+        "floors"
+      ],
+      "stepCount": [
+        2345,
+        "steps"
+      ],
+      "stepsPerMinute": [
+        100,
+        "steps/min"
+      ],
+      "positiveElevationGain": [
+        33,
+        "m"
+      ],
+      "totalEnergy": [
+        321,
+        "kcal"
+      ],
+      "energyPerHour": [
+        650,
+        "kcal/h"
+      ],
+      "energyPerMinute": [
+        11,
+        "kcal/min"
+      ],
+      "heartRate": [
+        142,
+        "bpm"
+      ],
+      "metabolicEquivalent": [
+        7.2,
+        "MET"
+      ],
+      "elapsedTime": [
+        1234,
+        "s"
+      ],
+      "remainingTime": [
+        567,
+        "s"
+      ]
+    }
+  }
+]

@@ -1,0 +1,797 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-11-04",
+  "priority": 10,
+  "target": "force-feedback-haptics",
+  "candidate": "openhaptics",
+  "status": "selected-monitoring-baseline-complete",
+  "completedSteps": 4,
+  "totalSteps": 4,
+  "activeStep": null,
+  "deviceBaselineComplete": true,
+  "nativeBackendImplemented": true,
+  "vendorSdkExecuted": false,
+  "deviceConnected": false,
+  "schedulerStarted": false,
+  "outputDispatched": false,
+  "vendorCodeRedistributed": false,
+  "scope": "OpenHaptics selected software monitoring4/4 complete:pinned HD/HL contracts,49-format optional stopped-scheduler native monitor,typed common workflow,and authenticated HTTP/socket hosting. Exact subject+target audiences,host-pinned canonical-wire config,mandatory SHA256(exact serial bytes) service reservation independent of config/path aliases,status-only remote commands,and retained unconfirmed startup/force-off/device-close/crash/revoked-read cleanup after actual process/worker exit.61 fresh checks:19 server+15 shared resource/cleanup/haptics+27 common;actual Edge module worker and strict offline HTTP install pass using our compiled synthetic HDAPI. Native .api stays local;raw bytes/bigints/negative zero/errors and coherent frame semantics remain. No vendor SDK/device/servo/output/Linux-runtime acceptance claimed. Advance priority10 to Novint/libnifalcon source audit.",
+  "source": {
+    "schemaVersion": 1,
+    "reviewedAt": "2026-11-04",
+    "vendorPage": "https://www.3dsystems.com/haptics-devices/openhaptics",
+    "sources": [
+      {
+        "profile": "windows-3.5.0-x64",
+        "archiveLabel": "3.5.0 Windows",
+        "url": "https://s3.amazonaws.com/dl.3dsystems.com/binaries/Sensable/OH/3.5/OpenHaptics_Developer_Edition_v3.5.0.zip",
+        "headerVersion": {
+          "hd": [
+            3,
+            30,
+            0
+          ],
+          "hl": [
+            3,
+            30
+          ]
+        },
+        "counts": {
+          "hdFunctions": 36,
+          "hlFunctions": 86,
+          "macros": 126,
+          "hlVariables": 120,
+          "callbacks": 8
+        },
+        "files": [
+          {
+            "path": "include/HD/hd.h",
+            "bytes": 865,
+            "sha256": "fed06431bc7c5c55dee6d6b3dae44915f02317b53d60fbce4b0a783ada01d965"
+          },
+          {
+            "path": "include/HD/hdDefines.h",
+            "bytes": 12102,
+            "sha256": "86a36ad4520b4dbd486c20194107f56a93ab8bb166dc44081fb3fcb342cd4b9a"
+          },
+          {
+            "path": "include/HD/hdDevice.h",
+            "bytes": 4111,
+            "sha256": "b00d9dedccd05b862161b93025c2a36950771395e37607a1ac1d842395403d83"
+          },
+          {
+            "path": "include/HD/hdScheduler.h",
+            "bytes": 3522,
+            "sha256": "07000ab030245bea719607c2226691d63221fddbaf0d4d163e1a437d157e3102"
+          },
+          {
+            "path": "include/HD/hdExport.h",
+            "bytes": 1273,
+            "sha256": "db02fe3519e2291e61521083b002a727ef18d3629c5008c5c151a272a4057ca9"
+          },
+          {
+            "path": "include/HD/hdCompilerConfig.h",
+            "bytes": 899,
+            "sha256": "ebde9689bdc3a3f29058a7ef25ddba92295f5fc4da9330495f081085fb60ad6d"
+          },
+          {
+            "path": "include/HL/hl.h",
+            "bytes": 7535,
+            "sha256": "5e84ebb7b310d9403ea64b75049cbf3ef86505b52fa4450093f9fef81781dc43"
+          },
+          {
+            "path": "include/HL/hlDefines.h",
+            "bytes": 6693,
+            "sha256": "b87075c45f14e5bc1c78108ac50b804b2a5a0c868f726782f619a89c46cdf57c"
+          },
+          {
+            "path": "include/HL/hlTypes.h",
+            "bytes": 3355,
+            "sha256": "b748d54f0349f9676a2527b56032acef3fced9f7d15555d6a9b81e7a05d913d1"
+          },
+          {
+            "path": "include/HL/hlExport.h",
+            "bytes": 1247,
+            "sha256": "cb4f0642875867067bcba49e5c58a2ca4009d1e991f676080f6126b3186d699b"
+          },
+          {
+            "path": "include/HL/hlCompilerConfig.h",
+            "bytes": 879,
+            "sha256": "8393e54f191f6f579e45e666e11a69f861131f65710d27ed95649c62ccf7623a"
+          },
+          {
+            "path": "docs/OpenHaptics_Toolkit_API_Reference_Guide.pdf",
+            "bytes": 649660,
+            "sha256": "50369c2f8900b0a084625f588701740203faccbd63ac1044f0f79c2278fb43fc"
+          },
+          {
+            "path": "docs/OpenHaptics_Toolkit_ProgrammersGuide.pdf",
+            "bytes": 10074407,
+            "sha256": "47b9cba18a7bc301f364aa0474dd96286b3d1666b195ae7dd94f89741fdee3db"
+          },
+          {
+            "path": "docs/OpenHapticsDeveloperEditionLicense.txt",
+            "bytes": 10465,
+            "sha256": "5ca1a11f5510c7aea8fec11be79b50a0889645520662e938a13825b8392037b2"
+          }
+        ]
+      },
+      {
+        "profile": "linux-3.4-0-amd64",
+        "archiveLabel": "3.4-0 Linux amd64",
+        "url": "https://s3.amazonaws.com/dl.3dsystems.com/binaries/support/downloads/KB%20Files/Open%20Haptics/openhaptics_3.4-0-developer-edition-amd64.tar.gz",
+        "headerVersion": {
+          "hd": [
+            3,
+            30,
+            0
+          ],
+          "hl": [
+            3,
+            30
+          ]
+        },
+        "counts": {
+          "hdFunctions": 36,
+          "hlFunctions": 86,
+          "macros": 126,
+          "hlVariables": 120,
+          "callbacks": 8
+        },
+        "files": [
+          {
+            "path": "usr/include/HD/hd.h",
+            "bytes": 838,
+            "sha256": "8decafa82fd3ab687ecce011f8242838cc9d467f4d6d032ac9709badbdb74b24"
+          },
+          {
+            "path": "usr/include/HD/hdDefines.h",
+            "bytes": 11877,
+            "sha256": "1f20db22f82fed90aa744abe71ed1c3b4f5a86c4493e53b69ff45a58ec17cc05"
+          },
+          {
+            "path": "usr/include/HD/hdDevice.h",
+            "bytes": 4005,
+            "sha256": "29688ec2b76affec1176521d65049055a40e6fd651e9c8aeedc75c35075f41dc"
+          },
+          {
+            "path": "usr/include/HD/hdScheduler.h",
+            "bytes": 3426,
+            "sha256": "ce70c29468617f72c9d7a351bc3dfec77e7de2350cd1341e6425fa4f1d07a23e"
+          },
+          {
+            "path": "usr/include/HD/hdExport.h",
+            "bytes": 1224,
+            "sha256": "6243dba766e952b0fd625b549d551f1132efe85f67f95ed2c4d07fa0193b5fb9"
+          },
+          {
+            "path": "usr/include/HD/hdCompilerConfig.h",
+            "bytes": 868,
+            "sha256": "185dc5b89308e2ea6d604e6dc7f4d3c7c24c856a4e912722f3940a51d9c7bfe9"
+          },
+          {
+            "path": "usr/include/HL/hl.h",
+            "bytes": 7356,
+            "sha256": "07e2880e12bfe74b71963b5532dd79df82f2671275a322804b5fd9c372590382"
+          },
+          {
+            "path": "usr/include/HL/hlDefines.h",
+            "bytes": 6474,
+            "sha256": "d0fd5ced271811fc651f8852605f21b3d32f5d8b8b02ccc1aaf73b90e5b12c5a"
+          },
+          {
+            "path": "usr/include/HL/hlTypes.h",
+            "bytes": 3247,
+            "sha256": "eab65ea8b673712f5861068a86a779ed5507baa27ed5f06053f2b93279243d3c"
+          },
+          {
+            "path": "usr/include/HL/hlExport.h",
+            "bytes": 1198,
+            "sha256": "51310a8d611756f70b86807f8136956646a1728fa1fc79dc32f6b09d159ed278"
+          },
+          {
+            "path": "usr/include/HL/hlCompilerConfig.h",
+            "bytes": 847,
+            "sha256": "70726cdf8417ba95be9d580411c765a3277c0fefa942740583fb321546768eaa"
+          },
+          {
+            "path": "opt/OpenHaptics/Developer/3.4-0/doc/OpenHaptics_RefGuide.pdf",
+            "bytes": 1778565,
+            "sha256": "c21fe7b42481ec28ca619be1a50e35e0d7d6863d60e2260e6a13194fde9def1d"
+          },
+          {
+            "path": "opt/OpenHaptics/Developer/3.4-0/doc/OpenHapticsDeveloperEditionLicense.txt",
+            "bytes": 10346,
+            "sha256": "e5d6bd3ed9166101a87b0c8170c6a1f589645cc856c8a755c5097d32a922f874"
+          }
+        ]
+      }
+    ],
+    "scope": "Pinned archive ABI facts;not runtime/native ABI,model,licensing or physical acceptance. Headers,manual prose and SDK implementations are not redistributed."
+  },
+  "validation": {
+    "focusedTests": 60,
+    "independentParameterVectors": 49,
+    "strictSourceAndConcreteTypes": true,
+    "headerFunctionsPerProfile": 122,
+    "headerSymbolsAndHashes": true,
+    "manualVisualReview": {
+      "windowsPdfPages": [
+        64,
+        65,
+        67,
+        68
+      ],
+      "transformsAndUnitsNotAutomaticallyNormalized": true
+    },
+    "browser": {
+      "profiles": 2,
+      "nativeFunctionsPerProfile": 122,
+      "selectedParameters": 49,
+      "negativeZero": true,
+      "losslessLinuxLong": true,
+      "errorPointersNotPromoted": true,
+      "sourceClocksPreserved": true,
+      "optionalBackendImported": false,
+      "vendorSdkLoaded": false,
+      "schedulerStarted": false,
+      "deviceConnected": false,
+      "outputDispatched": false,
+      "moduleWorker": true,
+      "browserVersion": "156.0.4314.58"
+    },
+    "installed": {
+      "offlineTarballInstall": "passed",
+      "installedPackages": [
+        "health-codec"
+      ],
+      "optionalBackendsInstalled": false,
+      "workspaceLinks": false,
+      "strictInstalledDeclarations": true,
+      "proof": {
+        "profiles": 2,
+        "nativeFunctionsPerProfile": 122,
+        "selectedParameters": 49,
+        "negativeZero": true,
+        "losslessLinuxLong": true,
+        "errorPointersNotPromoted": true,
+        "sourceClocksPreserved": true,
+        "optionalBackendImported": false,
+        "vendorSdkLoaded": false,
+        "schedulerStarted": false,
+        "deviceConnected": false,
+        "outputDispatched": false
+      }
+    },
+    "bundles": {
+      "toolbox": {
+        "bytes": 144128,
+        "inputs": 2,
+        "runtimeDependencies": 0,
+        "optionalBackendImported": false
+      },
+      "decoder": {
+        "bytes": 14087,
+        "inputs": 2,
+        "runtimeDependencies": 0,
+        "optionalBackendImported": false
+      }
+    },
+    "runtimeDependencies": 0
+  },
+  "findings": [
+    {
+      "field": "artifact and version macros",
+      "source": "Windows3.5.0 and Linux3.4-0 both define HD3,30,0 and HL3,30.",
+      "policy": "Pin archive/header facts separately from actual returned runtime identity;no inferred3.4/3.5 equality."
+    },
+    {
+      "field": "HD vs HL enum ABI",
+      "source": "HDenum is unsigned int;HLenum is const char* and its constants are exported variables.",
+      "policy": "No guessed numeric HL IDs or fabricated string/pointer values."
+    },
+    {
+      "field": "error semantics",
+      "source": "HD getter functions return void;hdGetError pops native LIFO structs until HD_SUCCESS.",
+      "policy": "Only complete empty error capture promotes typed values;failed/incomplete buffers remain raw."
+    },
+    {
+      "field": "C long widths",
+      "source": "Selected x64 Windows long32 vs Linux amd64 long64.",
+      "policy": "Lossless bigint decoder with target-width checks;unsafe JS numbers rejected."
+    },
+    {
+      "field": "transform layout",
+      "source": "Current table says column-major;last table says row-major.",
+      "policy": "Keep16 flat values and reported layout;no automatic transpose/equivalence."
+    },
+    {
+      "field": "reported units",
+      "source": "Current/last angular and gimbal units,torque read/write units,and impulse units conflict;stiffness/damping/motor-temperature tables use0..1.",
+      "policy": "Preserve reported metadata and raw values;no physical interpretation,normalization or actuator dispatch inferred."
+    },
+    {
+      "field": "header-only formats",
+      "source": "Firmware identifier mismatch,Jacobian/nominal torque/last command formats lack matched explicit shape contracts.",
+      "policy": "Keep symbols in ABI catalog but omit unsafe shape guesses from selected decoder."
+    }
+  ],
+  "remaining": [
+    "Vendor SDK/driver/model/firmware/native ABI/Linux runtime/physical/throughput acceptance remains priority1,last",
+    "HDU/QuickHaptics/full HL rendering,wider header-only formats and managed output remain separate routes"
+  ],
+  "next": "Priority10 / Novint/libnifalcon:inspect public native/model/protocol/firmware/driver/license contracts,then select feasible optional monitoring/common/server routes without inventing actuator or physical acceptance.",
+  "implementationRefs": [
+    "packages/health-codec/src/integrations/openhaptics/integration.json",
+    "packages/health-codec/src/integrations/openhaptics/native-catalog.ts",
+    "packages/health-codec/src/integrations/openhaptics/NOTICE",
+    "packages/health-codec/src/integrations/openhaptics/README.md",
+    "packages/health-codec/src/integrations/openhaptics/reads.ts",
+    "packages/health-codec/src/integrations/openhaptics/source.json",
+    "packages/health-codec/src/local/openhaptics.ts",
+    "packages/health-codec/OPENHAPTICS.md",
+    "packages/health-codec/assets/icons/openhaptics.svg",
+    "packages/health-codec/tests/openhaptics.test.mjs",
+    "packages/health-codec/tests/openhaptics-types.ts",
+    "packages/health-codec/tests/openhaptics-proof.mjs",
+    "packages/health-codec/tests/openhaptics-installed.mjs",
+    "packages/health-codec/tests/openhaptics-installed-types.ts",
+    "packages/health-codec/tests/fixtures/openhaptics.mjs",
+    "packages/health-codec/scripts/generate-openhaptics.mjs",
+    "packages/health-codec/scripts/check-openhaptics.mjs",
+    "packages/health-codec/scripts/check-openhaptics-reference.mjs",
+    "packages/health-codec/scripts/check-openhaptics-browser.mjs",
+    "packages/health-codec/scripts/check-openhaptics-installed.mjs",
+    "packages/health-codec-node/src/integrations/openhaptics/bridge.py",
+    "packages/health-codec-node/src/integrations/openhaptics/client.mjs",
+    "packages/health-codec-node/src/integrations/openhaptics/contract.inc",
+    "packages/health-codec-node/src/integrations/openhaptics/contract.json",
+    "packages/health-codec-node/src/integrations/openhaptics/monitor.cpp",
+    "packages/health-codec-node/src/integrations/openhaptics/monitor.h",
+    "packages/health-codec-node/src/integrations/openhaptics/options.mjs",
+    "packages/health-codec-node/src/integrations/openhaptics/read-plan.inc",
+    "packages/health-codec-node/src/integrations/openhaptics/read-plan.json",
+    "packages/health-codec-node/src/integrations/openhaptics/README.md",
+    "packages/health-codec-node/src/openhaptics.mjs",
+    "packages/health-codec-node/src/openhaptics.d.ts",
+    "packages/health-codec-node/OPENHAPTICS.md",
+    "packages/health-codec-node/tests/openhaptics.test.mjs",
+    "packages/health-codec-node/tests/openhaptics-types.ts",
+    "packages/health-codec-node/tests/openhaptics-fixture.cpp",
+    "packages/health-codec-node/tests/openhaptics-installed.mjs",
+    "packages/health-codec-node/scripts/build-openhaptics.mjs",
+    "packages/health-codec-node/scripts/generate-openhaptics-plan.mjs",
+    "packages/health-codec-node/scripts/check-openhaptics.mjs",
+    "packages/health-codec-node/scripts/check-openhaptics-native.mjs",
+    "packages/health-codec-node/scripts/check-openhaptics-installed.mjs",
+    "packages/health-codec-node/src/integrations/openhaptics/device.mjs",
+    "packages/health-codec-node/src/openhaptics-device.mjs",
+    "packages/health-codec-node/src/openhaptics-device.d.ts",
+    "packages/health-codec/OPENHAPTICS-DEVICE.md",
+    "packages/health-codec/src/integrations/openhaptics/device-source.json",
+    "packages/health-codec-node/examples/openhaptics-common.mjs",
+    "packages/health-codec-node/tests/openhaptics-device.test.mjs",
+    "packages/health-codec-node/tests/openhaptics-device-types.ts",
+    "packages/health-codec-node/tests/openhaptics-device-proof.mjs",
+    "packages/health-codec-node/tests/openhaptics-device-worker.mjs",
+    "packages/health-codec-node/tests/openhaptics-device-installed.mjs",
+    "packages/health-codec-node/tests/openhaptics-test-runtime.mjs",
+    "packages/health-codec-node/scripts/check-openhaptics-device.mjs",
+    "packages/health-codec-node/scripts/check-openhaptics-device-installed.mjs",
+    "packages/health-codec-node/src/integrations/openhaptics/server.mjs",
+    "packages/health-codec-node/src/integrations/openhaptics/server.d.ts",
+    "packages/health-codec/src/integrations/openhaptics/server-source.json",
+    "packages/health-codec/OPENHAPTICS-SERVER.md",
+    "packages/health-codec/tests/openhaptics-server-browser-proof.mjs",
+    "packages/health-codec-node/examples/openhaptics-server.mjs",
+    "packages/health-codec-node/tests/openhaptics-server.test.mjs",
+    "packages/health-codec-node/tests/openhaptics-server-proof.mjs",
+    "packages/health-codec-node/tests/openhaptics-server-types.ts",
+    "packages/health-codec-node/tests/openhaptics-server-installed.mjs",
+    "packages/health-codec-node/scripts/check-openhaptics-server.mjs",
+    "packages/health-codec-node/scripts/check-openhaptics-server-browser.mjs",
+    "packages/health-codec-node/scripts/check-openhaptics-server-installed.mjs"
+  ],
+  "runtimeContractHashes": {
+    "packages/health-codec/src/integrations/openhaptics/integration.json": "c44d2c3113427f2411885a49a1e293dfa7a4b8e65b2b2bbf6a2b56bfe0533982",
+    "packages/health-codec/src/integrations/openhaptics/native-catalog.ts": "490cbe378ee3bc9397ef5e72fee3393293bd6d9306041973d3588feb142dfc71",
+    "packages/health-codec/src/integrations/openhaptics/NOTICE": "fc56b57f0679280bf9d5b628a06836532c902472dc705ae329884fc4d05d3ba8",
+    "packages/health-codec/src/integrations/openhaptics/README.md": "c544b7efe399a454a5217d44cadf9f565ee9f8dfd39c7fbd06ee4b0405307958",
+    "packages/health-codec/src/integrations/openhaptics/reads.ts": "c1a6545f3b0d5fd0b8af8b23ff39d67d60b9eefb81ff5753d12602f7cd2a7382",
+    "packages/health-codec/src/integrations/openhaptics/source.json": "1bfb5f4fa1c8f9c8b81c00a203dd51a9149f131b2908e9d1f89ac9da7c730719",
+    "packages/health-codec/src/local/openhaptics.ts": "8286b71fc5b892b6fd6919729e6c32448e5de0ddaa9ac4054544bf223ead2a45",
+    "packages/health-codec/OPENHAPTICS.md": "cf85a6f345f48ec7337f61a36bdd57e2a509d91c8d1adb48582d40da99899c7b",
+    "packages/health-codec/assets/icons/openhaptics.svg": "4bd3fc4275fce06646d2a81f4656b2fb998d8a8165693fe600abf7563b7fe11b",
+    "packages/health-codec/tests/openhaptics.test.mjs": "e3e5a229cb0cfad69969b782c1bc60aa8fa3c92f7e4318b0cd59ef9dd12ac0e6",
+    "packages/health-codec/tests/openhaptics-types.ts": "8b90935a6c70a30775f500568bd8e6a7095a3d622ee23b49a28e2ae7446405a3",
+    "packages/health-codec/tests/openhaptics-proof.mjs": "4533d7e5e704e05de1f5bc352418109bd14dea9644a5a6869bc0866c762e36fe",
+    "packages/health-codec/tests/openhaptics-installed.mjs": "8910ec57b146b8c41df5531d5de17779812b21561eaac98197f141dd93b3e598",
+    "packages/health-codec/tests/openhaptics-installed-types.ts": "262c3a28958dbd5db7e18377f5fdd137a6840f87370043993d6fb54cc53a3d59",
+    "packages/health-codec/tests/fixtures/openhaptics.mjs": "2eeca02cb60745b4672082dc8220c40fdc56f028deea7f64470648dd782356e9",
+    "packages/health-codec/scripts/generate-openhaptics.mjs": "1f6b212a02629eba04f2ed2e0af8fd8836857f7de9601f8ab090927980f37945",
+    "packages/health-codec/scripts/check-openhaptics.mjs": "2dcff1daf01a474819420d49ff3ea8016669c2976f01f2d6326f51047edad3e8",
+    "packages/health-codec/scripts/check-openhaptics-reference.mjs": "80e7e26b2c6f2f8832160ab03e8614479d3fce54a641d31d88b4ff32102b4407",
+    "packages/health-codec/scripts/check-openhaptics-browser.mjs": "4dc87871ac7aec205e4e5194f9d6a47c6bfec1fdf130dc4c148427159a20dc8a",
+    "packages/health-codec/scripts/check-openhaptics-installed.mjs": "00b167a1f8b4b8339ee89075047fd2bbcc22594a50461be1a6338282ab90cdcb",
+    "packages/health-codec/package.json": "8c64fb04d26ff2ca718da7b0b22676ba83b3b5008173891ddc348ee2684c4cff",
+    "packages/health-codec/scripts/build.mjs": "9124cdd579e677cb3f57f38e002bef78f72a99adf54f4d571056055f3b234330",
+    "packages/health-codec/README.md": "f05ddc2736de63e89851a5a0d89ad2e2d2feffa98cd789a7b0f5b8f2996360f5",
+    "packages/health-codec-node/src/integrations/openhaptics/bridge.py": "4e08091405b12ec6b9d22a63fdb73369a5f530acd8a29643b046d93e93b8d567",
+    "packages/health-codec-node/src/integrations/openhaptics/client.mjs": "2b3d5586028f41964b547d6dba159542c536a2347b7b87d6138bb4d70c1ca4f6",
+    "packages/health-codec-node/src/integrations/openhaptics/contract.inc": "fcb863c75dbaff2d5301eccdcc9bdc9d5835810b458510d8d2bb012d31673188",
+    "packages/health-codec-node/src/integrations/openhaptics/contract.json": "a67bda5b0b987e060d94ee65778770a5c89160cb400b82bb015daa34297724e9",
+    "packages/health-codec-node/src/integrations/openhaptics/monitor.cpp": "32d62e73303a5b9ec672af402206d4470d9503de964a68bdae1e9db66a8d05a9",
+    "packages/health-codec-node/src/integrations/openhaptics/monitor.h": "c2435217827a470f65aef9efb2f94519419aa0a6baa03f4ec1de15885f0ac0ae",
+    "packages/health-codec-node/src/integrations/openhaptics/options.mjs": "c6c5356c340300f861ea42d28858c608024d410098567a2ec7fe868fba1c18f9",
+    "packages/health-codec-node/src/integrations/openhaptics/read-plan.inc": "19e0d9ba2581c7d8fa7b4011d09db5be8f1f024810ddadbba6e98affa5aa306f",
+    "packages/health-codec-node/src/integrations/openhaptics/read-plan.json": "99a7d226e56ccaaa0533dcbcd4e6215a4d4474867da98f59ae02a9f87e304577",
+    "packages/health-codec-node/src/integrations/openhaptics/README.md": "3baf942d6c163dc39882c7b929806f54cb98becdb52be10d12b3d22db606cd28",
+    "packages/health-codec-node/src/openhaptics.mjs": "ed12ee1e9390003b09162b3377fb8560a238c538a6f769b529e57b6171f389ea",
+    "packages/health-codec-node/src/openhaptics.d.ts": "d8523c350e5033b45dc955bcc4547941ff1b8f99e7590dbd137db0fb3d6cbf0f",
+    "packages/health-codec-node/OPENHAPTICS.md": "425d9aee14c4de1ebcdbcc84bfa1b81b28ff31a7a8f8b893962579f4ea3bda16",
+    "packages/health-codec-node/tests/openhaptics.test.mjs": "dea50ffbb1a7155bdfb29c13ec80504dabde85b8de322b0d112424ec52855363",
+    "packages/health-codec-node/tests/openhaptics-types.ts": "beb3371f3fea530646ec493b6100185cc051d35a689ca04ea5d9ac1f3f6fbf20",
+    "packages/health-codec-node/tests/openhaptics-fixture.cpp": "e42087b660f1aeb8e5df559e0debf54e9a20a185963e5071af14eb4f1e1407e6",
+    "packages/health-codec-node/tests/openhaptics-installed.mjs": "134e7010fdb18c47886a7726ae03c9c508483f01b383bf251de410d1d093824d",
+    "packages/health-codec-node/scripts/build-openhaptics.mjs": "d616fbaa29a3c682b290ccb25e0dc9724eebf7990399a0e9bdfc9ff70f80c6f6",
+    "packages/health-codec-node/scripts/generate-openhaptics-plan.mjs": "51d1655654fab3d98a778881349236798d0fbdd2726d01e36c90f7134758895d",
+    "packages/health-codec-node/scripts/check-openhaptics.mjs": "52c3d6c998bc53ebc11a64862bd09c3cf99b9f902235cd739e1faa6dc41372c6",
+    "packages/health-codec-node/scripts/check-openhaptics-native.mjs": "41b7365fb60f16d3de1e3276313c68782bf7c42ad98ceaa7cd305c4787a4902d",
+    "packages/health-codec-node/scripts/check-openhaptics-installed.mjs": "284ba3221c4cb3b11c374208457e76fb52805a07b79fbd689e3d37f182bce2a6",
+    "packages/health-codec-node/package.json": "1362813b71214658f59f2898ea6188a0e4307bd9fb1c4188e8f667c65099d1d4",
+    "packages/health-codec-node/README.md": "afd5c1a9f6a6b029805d1e5dd93c95e928b068c31ee5942dc38a576796d7e201",
+    "packages/health-codec-node/tests/tsconfig.json": "80c1cfb30b75d763b1fea60ad2f29201946e510124616bfc417c7b910e92d588",
+    "packages/health-codec/integration-catalog.json": "87508fe68b5c17893537f1d83b55796cfec3c68a9a275637d906f40f179d50cc",
+    "packages/health-codec-node/src/integrations/openhaptics/device.mjs": "1ef4dec4812070fe31796b0e530ca7fde81ca3c500e2df40b5cf8687df973db0",
+    "packages/health-codec-node/src/openhaptics-device.mjs": "d6f791b22d4c46c995a1bd260b63c5eff1774c18fe615079ac5ee96e0cab450c",
+    "packages/health-codec-node/src/openhaptics-device.d.ts": "5ff9b4ce762c21b3b19a4ca557a33b875e0c634a7b7605051cef2b9687cb0c1f",
+    "packages/health-codec/OPENHAPTICS-DEVICE.md": "42944e2935909002c1980eaeb8bb34208c2479197c05405bef2b3c01cbab383d",
+    "packages/health-codec/src/integrations/openhaptics/device-source.json": "f461a728a756bf4e1e5da0fe34337a474bc828edebcad1060c15a1188969475a",
+    "packages/health-codec-node/examples/openhaptics-common.mjs": "b727476fd51d64fc4ed583c29872ac1f6c749f37599cbe032c7bb4c56ee31d4c",
+    "packages/health-codec-node/tests/openhaptics-device.test.mjs": "afd07c6e3d823dcbf45af327c70baeffd83e8c1b0483123751b65a881aa33687",
+    "packages/health-codec-node/tests/openhaptics-device-types.ts": "7fef4eaa816dd1b6fb87b44498af99e12432bb264307ad5a8e72915441a219aa",
+    "packages/health-codec-node/tests/openhaptics-device-proof.mjs": "636c631c0f3714bb402b8dad010d2304e7ef5dc46e41dbce19545c117c7e5173",
+    "packages/health-codec-node/tests/openhaptics-device-worker.mjs": "3b987a0cf01dcf16c87d995785ab59859b670c119e863e7d7c1d3ac8975ee0de",
+    "packages/health-codec-node/tests/openhaptics-device-installed.mjs": "670a23cb8c15ff2fb84ec2d2fd34f5c2ecdaba98c48aa40472641dc6fb3850c4",
+    "packages/health-codec-node/tests/openhaptics-test-runtime.mjs": "567eee3eabea3ca4cb2e9b131efd466ed5c97a973395d5f9012c13d025c2e9e9",
+    "packages/health-codec-node/scripts/check-openhaptics-device.mjs": "a47c031e433103f6134e19015a452c1941de934af10934561f71de4eda79eaf7",
+    "packages/health-codec-node/scripts/check-openhaptics-device-installed.mjs": "e3ee966e1acbb54ce7f28b3ec8f4b3a9bb93ea31d186d0dd101afcd701d83861",
+    "packages/health-codec-node/src/integrations/openhaptics/server.mjs": "135d999dba7e146d7fc020bef4cb864b026df42a6ec8a4194283f34788086493",
+    "packages/health-codec-node/src/integrations/openhaptics/server.d.ts": "023b7833ccdd764a8378f879e092e311a2adbf3022fc3323da6e4440ea1319fb",
+    "packages/health-codec/src/integrations/openhaptics/server-source.json": "a50b03f71804e25195d89be578d2818ce4d72b60c1e76ff68b7029bcd1341609",
+    "packages/health-codec/OPENHAPTICS-SERVER.md": "fdb8b6f3d2c3f696a138b92cfa22e66259d9f521ab6401ceba3930de7ba937fa",
+    "packages/health-codec/tests/openhaptics-server-browser-proof.mjs": "11042a28eec220c844ed76e465c6c683e5038c701be8fff36de50a02081df229",
+    "packages/health-codec-node/examples/openhaptics-server.mjs": "cc8e1d1862510e97d77f9f049f2a5c604f0e1431a2e155b82c1073bf99b253f1",
+    "packages/health-codec-node/tests/openhaptics-server.test.mjs": "fcb9b41905c8ce11824f8a354c7032dbc0fea812043a269e9c9611b5eab18820",
+    "packages/health-codec-node/tests/openhaptics-server-proof.mjs": "d1b75a84ea645f37d9bdf418f3afd13e186c04c199154d60bf4c25537465f739",
+    "packages/health-codec-node/tests/openhaptics-server-types.ts": "3dba7c5daa0994f83474517d0d6de1678fc0e4d418d6718ac416a7b1578b4bd3",
+    "packages/health-codec-node/tests/openhaptics-server-installed.mjs": "e988965e5a73ac330e721de7b1ace3e174092ebb887fa2c61ccb20bfae83cd50",
+    "packages/health-codec-node/scripts/check-openhaptics-server.mjs": "4d677a1a5909d24470e57b4291471e47e19d4ddbf2f4659370fa25918e86f927",
+    "packages/health-codec-node/scripts/check-openhaptics-server-browser.mjs": "49276afc089bd37809cf31069a54b30143688fae003476dd6d0bcaaaaaa85f20",
+    "packages/health-codec-node/scripts/check-openhaptics-server-installed.mjs": "78760ccb6263c49118b6fd15e8c37017b5868939ad5a2dcd3253bfbd3659ffd6",
+    "packages/health-codec-node/src/server/index.mjs": "29e1c7b76af0665bc67127c71bef594e19a9fe1d8de25f51aa1f5f5c24f8c8a4",
+    "packages/health-codec-node/src/server/device-worker.mjs": "f37eeba5fc2adc7a3738f8035684baceb9a71f725eb7dcdf0f8740bf1edd08bd"
+  },
+  "stage2": {
+    "status": "implemented",
+    "mode": "stopped-scheduler-monitor",
+    "nativeCallback": true,
+    "applicationServoCallbacks": false,
+    "schedulerStarted": false,
+    "selectedNativeFormats": 49,
+    "nativeContract": {
+      "schemaVersion": 1,
+      "contract": "health-codec-openhaptics-monitor:1:01441d02541c4b52f7ed5f29a4341de76e9115eaeefd10c8e764b7522636be99",
+      "sha256": "01441d02541c4b52f7ed5f29a4341de76e9115eaeefd10c8e764b7522636be99"
+    },
+    "runtimeDependencies": 0,
+    "vendorSdkExecuted": false,
+    "deviceConnected": false,
+    "outputDispatched": false,
+    "validation": {
+      "focusedTests": 75,
+      "selectedParameterVectors": 49,
+      "windowsNativeCompiled": true,
+      "pinnedHeaderHashCheck": true,
+      "nativeFfiStructSizes": true,
+      "nativeSourceAndPlanHandshake": true,
+      "nativeThreadCallback": true,
+      "actualNodeModuleWorker": true,
+      "strictConcreteTypes": true,
+      "canonicalHealthWire": true,
+      "installed": {
+        "offlineTarballInstall": "passed",
+        "installedPackages": [
+          "health-codec",
+          "health-codec-node"
+        ],
+        "optionalBackendsInstalled": false,
+        "workspaceLinks": false,
+        "strictInstalledDeclarations": true,
+        "proof": {
+          "compiledNativeCallback": true,
+          "nativeContractMatched": true,
+          "syntheticSdk": true,
+          "vendorSdkLoaded": false,
+          "canonicalWire": true,
+          "longCounts": "bigint",
+          "optionalBackendsInstalled": false
+        }
+      },
+      "linuxNativeRuntimeExercised": false
+    },
+    "implementationRefs": [
+      "packages/health-codec-node/src/integrations/openhaptics/bridge.py",
+      "packages/health-codec-node/src/integrations/openhaptics/client.mjs",
+      "packages/health-codec-node/src/integrations/openhaptics/contract.inc",
+      "packages/health-codec-node/src/integrations/openhaptics/contract.json",
+      "packages/health-codec-node/src/integrations/openhaptics/monitor.cpp",
+      "packages/health-codec-node/src/integrations/openhaptics/monitor.h",
+      "packages/health-codec-node/src/integrations/openhaptics/options.mjs",
+      "packages/health-codec-node/src/integrations/openhaptics/read-plan.inc",
+      "packages/health-codec-node/src/integrations/openhaptics/read-plan.json",
+      "packages/health-codec-node/src/integrations/openhaptics/README.md",
+      "packages/health-codec-node/src/openhaptics.mjs",
+      "packages/health-codec-node/src/openhaptics.d.ts",
+      "packages/health-codec-node/OPENHAPTICS.md",
+      "packages/health-codec-node/tests/openhaptics.test.mjs",
+      "packages/health-codec-node/tests/openhaptics-types.ts",
+      "packages/health-codec-node/tests/openhaptics-fixture.cpp",
+      "packages/health-codec-node/tests/openhaptics-installed.mjs",
+      "packages/health-codec-node/scripts/build-openhaptics.mjs",
+      "packages/health-codec-node/scripts/generate-openhaptics-plan.mjs",
+      "packages/health-codec-node/scripts/check-openhaptics.mjs",
+      "packages/health-codec-node/scripts/check-openhaptics-native.mjs",
+      "packages/health-codec-node/scripts/check-openhaptics-installed.mjs"
+    ]
+  },
+  "stage3": {
+    "status": "implemented",
+    "commonFactory": "openHapticsDevice",
+    "commonImport": "health-codec-node/openhaptics/device",
+    "source": {
+      "schemaVersion": 1,
+      "reviewedAt": "2026-11-04",
+      "status": "common-device-workflow-implemented",
+      "completedSteps": 3,
+      "totalSteps": 4,
+      "commonFactory": "openHapticsDevice",
+      "commonImport": "health-codec-node/openhaptics/device",
+      "contracts": {
+        "inertRegistration": true,
+        "pinnedHostSetup": true,
+        "startupSignalDetachedAtReady": true,
+        "typedSelectedParameters": true,
+        "activityAll49Formats": true,
+        "coherentNativeFramePerGetter": true,
+        "forceTorqueOnlySelectedCommandParameters": true,
+        "noMeasuredLoadOrCalibratedTemperatureClaim": true,
+        "noAcquisitionClockInvented": true,
+        "noPrimingCachePrefetchHeartbeat": true,
+        "sharedReaderCredit": true,
+        "awaitedCallbackPerNativeBatch": true,
+        "nativeErrorsDeliveredWithoutRetryLoop": true,
+        "reservedStatusNoNativePoll": true,
+        "callbackAbortRace": true,
+        "privateCallbackErrorsSanitized": true,
+        "profileStatusSelectionAndCleanupSnapshotsOwned": true,
+        "nativeClosedPromiseNoLifecyclePolling": true,
+        "fullSelectedNativeApiPreserved": true,
+        "originalStartupFrameFailureAndCleanupEvidence": true,
+        "forcedDisconnectRejects": true,
+        "onlySelectedBackendIncluded": true
+      },
+      "validation": {
+        "deviceChecks": 27,
+        "affectedNativeHostChecks": 75,
+        "combinedChecks": 102,
+        "actualNodeModuleWorker": true,
+        "compiledNativeCallback": true,
+        "syntheticSdk": true,
+        "vendorSdkLoaded": false,
+        "physicalDevice": false,
+        "outputDispatched": false,
+        "schedulerStarted": false
+      },
+      "remaining": [
+        "Stage4 authenticated worker/server hosting,resource ownership and retained uncertain cleanup review",
+        "Actual vendor SDK/driver/model/firmware/Linux runtime/physical/throughput acceptance remains priority1,last",
+        "Wider HDU/QuickHaptics/HL rendering,header-only formats and managed output remain separate routes"
+      ]
+    },
+    "validation": {
+      "focusedTests": 27,
+      "affectedNativeHostChecks": 75,
+      "combinedChecks": 102,
+      "actualNodeModuleWorker": true,
+      "strictConcreteTypes": true,
+      "installed": {
+        "offlineTarballInstall": "passed",
+        "installedPackages": [
+          "health-codec",
+          "health-codec-node"
+        ],
+        "optionalBackendsInstalled": false,
+        "workspaceLinks": false,
+        "strictInstalledDeclarations": true,
+        "proof": {
+          "commonSetupProfileAndGetters": true,
+          "typedNativeApi": true,
+          "sequentialGenericMetricBatch": true,
+          "coherentFramePerGetter": true,
+          "nativeErrorsNotReinterpreted": true,
+          "awaitedCallbackPerBatch": true,
+          "demandDrivenStream": true,
+          "normalConsumerStopKeepsSession": true,
+          "actualProcessExit": true,
+          "compiledNativeCallback": true,
+          "syntheticSdk": true,
+          "optionalBackendInstalled": false,
+          "vendorSdkLoaded": false,
+          "physicalDevice": false,
+          "schedulerStarted": false,
+          "outputDispatched": false
+        }
+      },
+      "runnableDemo": {
+        "readings": 2,
+        "compiledNativeCallback": true,
+        "actualProcessExit": true,
+        "nativeCleanupAcknowledged": true,
+        "syntheticSdk": true,
+        "vendorSdkLoaded": false
+      }
+    },
+    "implementationRefs": [
+      "packages/health-codec-node/src/integrations/openhaptics/device.mjs",
+      "packages/health-codec-node/src/openhaptics-device.mjs",
+      "packages/health-codec-node/src/openhaptics-device.d.ts",
+      "packages/health-codec/OPENHAPTICS-DEVICE.md",
+      "packages/health-codec/src/integrations/openhaptics/device-source.json",
+      "packages/health-codec-node/examples/openhaptics-common.mjs",
+      "packages/health-codec-node/tests/openhaptics-device.test.mjs",
+      "packages/health-codec-node/tests/openhaptics-device-types.ts",
+      "packages/health-codec-node/tests/openhaptics-device-proof.mjs",
+      "packages/health-codec-node/tests/openhaptics-device-worker.mjs",
+      "packages/health-codec-node/tests/openhaptics-device-installed.mjs",
+      "packages/health-codec-node/tests/openhaptics-test-runtime.mjs",
+      "packages/health-codec-node/scripts/check-openhaptics-device.mjs",
+      "packages/health-codec-node/scripts/check-openhaptics-device-installed.mjs"
+    ]
+  },
+  "controlOutputImplemented": false,
+  "stage4": {
+    "status": "implemented",
+    "source": {
+      "schemaVersion": 1,
+      "reviewedAt": "2026-11-04",
+      "status": "selected-monitoring-baseline-complete",
+      "completedSteps": 4,
+      "totalSteps": 4,
+      "commonFactory": "openHapticsDevice",
+      "serverFactory": "openHapticsServerModule",
+      "serverImport": "health-codec-node/openhaptics/server",
+      "scope": "49 selected native getter formats through an optional stopped-scheduler native monitor;no full HD/HL executor or managed output.",
+      "contracts": {
+        "inertCanonicalWireConfig": true,
+        "serialByteIdentityPreserved": true,
+        "sha256SerialResourceIndependentOfPathsAndNames": true,
+        "exactSubjectAndTargetAudience": true,
+        "outerDeviceGrantRequired": true,
+        "remoteSetupPinned": true,
+        "nativeApiHostOnly": true,
+        "statusOnlyRemoteCommands": true,
+        "filteredSourceCannotSquatOnSerial": true,
+        "exclusiveServiceReservation": true,
+        "cleanupUncertaintyQuarantinedAfterActualExit": true,
+        "restoredAuthorizationCannotClearQuarantine": true,
+        "confirmedPreopenFailureRecoverable": true,
+        "nativeFrameFailureDiagnosticsRetained": true,
+        "reauthorizeBeforeEgress": true,
+        "all49NativeFormatsAccessible": true,
+        "rawBytesBigintsNegativeZeroAndErrorsRetained": true,
+        "noAcquisitionClockOrMeasurementInterpretationInvented": true,
+        "noSchedulerStartOrActuatorExecutor": true,
+        "httpWithoutOptionalBackends": true,
+        "socketsExplicitOptionalBackend": true,
+        "canonicalWireCliConfigNoAlternateSerialFormat": true
+      },
+      "validation": {
+        "newServerChecks": 19,
+        "sharedResourceCleanupHapticsChecks": 15,
+        "affectedCommonChecks": 27,
+        "focusedChecks": 61,
+        "actualHttpAndSocketWorkers": true,
+        "actualBrowserModuleWorker": true,
+        "strictRemoteHints": true,
+        "offlineInstalledHttp": true,
+        "compiledNativeCallback": true,
+        "syntheticSdk": true,
+        "vendorSdkLoaded": false,
+        "physicalDevice": false,
+        "schedulerStarted": false,
+        "outputDispatched": false
+      },
+      "remaining": [
+        "Vendor SDK/driver/model/firmware/native ABI/Linux runtime/physical/throughput acceptance remains priority1,last",
+        "Wider HDU/QuickHaptics/HL rendering,header-only formats and managed output remain separate routes"
+      ],
+      "next": "Novint/libnifalcon selected source audit"
+    },
+    "validation": {
+      "focusedTests": 61,
+      "newServerTests": 19,
+      "sharedChecks": 15,
+      "affectedCommonChecks": 27,
+      "actualHttpAndSocketWorkers": true,
+      "browser": {
+        "browserAuthenticatedHttp": true,
+        "acquisitionAndHttpWorkers": true,
+        "pinnedSetup": true,
+        "nativeApiHostOnly": true,
+        "typedBytesBigintsAndNegativeZero": true,
+        "sequentialGenericMetricBatch": true,
+        "demandDrivenStream": true,
+        "outputDenied": true,
+        "compiledNativeCallback": true,
+        "syntheticSdk": true,
+        "vendorSdkLoaded": false,
+        "physicalDevice": false,
+        "moduleWorker": true,
+        "browserVersion": "156.0.4314.58"
+      },
+      "installed": {
+        "offlineTarballInstall": "passed",
+        "installedPackages": [
+          "health-codec",
+          "health-codec-node"
+        ],
+        "optionalBackendsInstalled": false,
+        "workspaceLinks": false,
+        "strictInstalledDeclarations": true,
+        "proof": {
+          "authenticatedWorkerServer": true,
+          "sockets": false,
+          "pinnedRemoteSetup": true,
+          "exactSubjectAndTarget": true,
+          "mandatoryByteSerialReservation": true,
+          "nativeApiHostOnly": true,
+          "statusOnlyCommands": true,
+          "canonicalRawBytesBigintsAndNegativeZero": true,
+          "sequentialMetricBatch": true,
+          "demandDrivenStream": true,
+          "nativeCleanupConfirmed": true,
+          "compiledNativeCallback": true,
+          "syntheticSdk": true,
+          "vendorSdkLoaded": false,
+          "physicalDevice": false,
+          "schedulerStarted": false,
+          "outputDispatched": false
+        }
+      },
+      "strictRemoteAndRegistryTypes": true,
+      "cliSyntaxChecked": true,
+      "canonicalWireConfiguration": true,
+      "compiledNativeCallback": true,
+      "syntheticSdk": true,
+      "vendorSdkLoaded": false,
+      "physicalDevice": false,
+      "outputDispatched": false
+    },
+    "implementationRefs": [
+      "packages/health-codec-node/src/integrations/openhaptics/server.mjs",
+      "packages/health-codec-node/src/integrations/openhaptics/server.d.ts",
+      "packages/health-codec/src/integrations/openhaptics/server-source.json",
+      "packages/health-codec/OPENHAPTICS-SERVER.md",
+      "packages/health-codec/tests/openhaptics-server-browser-proof.mjs",
+      "packages/health-codec-node/examples/openhaptics-server.mjs",
+      "packages/health-codec-node/tests/openhaptics-server.test.mjs",
+      "packages/health-codec-node/tests/openhaptics-server-proof.mjs",
+      "packages/health-codec-node/tests/openhaptics-server-types.ts",
+      "packages/health-codec-node/tests/openhaptics-server-installed.mjs",
+      "packages/health-codec-node/scripts/check-openhaptics-server.mjs",
+      "packages/health-codec-node/scripts/check-openhaptics-server-browser.mjs",
+      "packages/health-codec-node/scripts/check-openhaptics-server-installed.mjs"
+    ]
+  }
+}

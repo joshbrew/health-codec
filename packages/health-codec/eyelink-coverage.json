@@ -1,0 +1,207 @@
+{
+  "schemaVersion": 1,
+  "id": "eyelink",
+  "status": "implemented",
+  "completedSteps": 3,
+  "totalSteps": 3,
+  "implemented": "Public PyLink2.2.596.0 primary owned link,finite configuration/native controls,optional custom-display calibration and pinned EDF workflows;audited declared scope",
+  "entrypoints": [
+    "health-codec/local/eyelink",
+    "health-codec-node/eyelink"
+  ],
+  "recordKinds": [
+    "sample",
+    "eyeEvent",
+    "raw",
+    "message",
+    "button",
+    "input",
+    "lost"
+  ],
+  "sdkAudit": {
+    "distribution": "sr_research_pylink-2.2.596.0-cp311-cp311-win_amd64.whl",
+    "wheelSha256": "ae37f834e58ad02ce4b23200ee066556db2ce0026439aa60c6a3ac6742d9c87d",
+    "sourceHashes": {
+      "pylink/tracker.py": "98daa917881b4a7c334fb2703a2be5a0679879384d4b1dcb4bf04a507d4937d1",
+      "pylink/eyelink.py": "d0a4707aeb14d654c06fd71a8d4118c7e7e19dcd01f0342df4b35ddebaf3fbea",
+      "pylink/constants.py": "d70495060db525d305ae1780d7e9c356ef69898a378231d702c8be52969841e8",
+      "pylink/__version__.py": "1e9985c6afb12b512bf926db86ec27993038e432142945b431794a0709574a57"
+    },
+    "mode": "Static AST plus native doc-signature/hash audit only;vendor SDK not installed/imported/executed",
+    "vendorCodeBundled": false,
+    "nativeBinary": {
+      "path": "pylink/pylink_c.cp311-win_amd64.pyd",
+      "sha256": "ad78053de7462f25534ff480785692c046e8e2876ecc816a32b0774925a9e388"
+    },
+    "nativeMethods": {
+      "close": {
+        "signature": "close()",
+        "documentationSha256": "21b7e2a0feb265f3e532f5df167ec1af9abf5bd520efc8127f035f34681b7eaa"
+      },
+      "stopRecording": {
+        "signature": "stopRecording()",
+        "documentationSha256": "77debad0316be65489d881ac7d09204088c0568e698122a4795127f441885421"
+      },
+      "open": {
+        "signature": "open(eyelink_address = '100.1.1.1', busytest=0)",
+        "documentationSha256": "062c9f6610d33fda1f14f58390a354e441392e09d07b98c01107bb19d522c3e5"
+      },
+      "getCurrentMode": {
+        "signature": "getCurrentMode()",
+        "documentationSha256": "d970af6290d8c1e590946c3ec54c3dbf83d0dcbaa57fbc639a95e2babb788f6d"
+      },
+      "startRecording": {
+        "signature": "startRecording(File_samples, File_events, Link_samples, Link_events)",
+        "documentationSha256": "1e8107efe81c59ce82a710917a0e2ab652a81511996bc0f0bf5956d42a31ce59"
+      },
+      "isRecording": {
+        "signature": "isRecording()",
+        "documentationSha256": "50286d340c179b8323b4e8ccee27265344c1930fc804fbc4ccaac1f8e9ea334b"
+      },
+      "isConnected": {
+        "signature": "isConnected()",
+        "documentationSha256": "aed89d763fe67c3034d32e4d31beb28b910a30ee1745289dec9fb43575bc8f50"
+      },
+      "getNextData": {
+        "signature": "getNextData()",
+        "documentationSha256": "da9d41eccfe2c21397872663231a5406b8cc76fa4f54a05cb0c701572c74ac41"
+      },
+      "getDataCount": {
+        "signature": "getDataCount(samples, events)",
+        "documentationSha256": "06cfed62edd5bbf6ea3d70b32da075d420fd47d728211ed4b0804af1376aa4a4"
+      },
+      "getTrackerVersionString": {
+        "signature": "getTrackerVersionString()",
+        "documentationSha256": "9345e997e038cc49fa05849596a1f9821ce3a3f82c3515f81d20647c1e810e39"
+      },
+      "getFloatData": {
+        "signature": "getFloatData()",
+        "documentationSha256": "ba42e50b5cf82db10c32691f825fe1d04c85412fa2943a271a95289f90efa486"
+      }
+    }
+  },
+  "sources": [
+    {
+      "kind": "official-sdk-release",
+      "url": "https://www.sr-research.com/support/thread-13.html",
+      "reviewed_at": "2026-10-30",
+      "notes": "SDK2.2.596 July2026 release;SDK components and PyLink documentation/examples."
+    },
+    {
+      "kind": "official-pylink-standalone",
+      "url": "https://www.sr-research.com/support/thread-48.html",
+      "reviewed_at": "2026-10-30",
+      "notes": "Public SR Research standalone PyLink distribution and live link samples/events examples;native runtime remains separate."
+    }
+  ],
+  "limits": {
+    "recordsPerBatch": 64,
+    "headValues": 64,
+    "buttonListValues": 8,
+    "messageUtf16Units": 4096
+  },
+  "remaining": [
+    "Separate enablePCRSample/raw pupil-corneal-reflection delivery/association contract not established;do not enable or fabricate a direct stream. Standard raw pupil centres and injected rawSample format retained.",
+    "Host supplies licensed SDK/runtime and optional genuine EyeLinkCustomDisplay renderer;no bundled GUI backend.",
+    "SDK/platform/model/firmware/real GUI/live timing/loss/recovery/permission acceptance remains priority1,last."
+  ],
+  "validation": {
+    "status": "passed",
+    "coreFocusedTests": 18,
+    "simulatedSdkProcessTests": 27,
+    "authenticatedWorkerHttpTests": 1,
+    "sharedProcessRegressions": 3,
+    "offlineInstalledPackageProof": 1,
+    "totalFocusedChecks": 50,
+    "coreBuildAndAllCoreConsumerTypes": "passed",
+    "strictNodeConsumerTypes": "passed",
+    "sdkContract": "Static AST inheritance/getter tuples/constants/four source hashes,23native documentation signatures/hashes,two graphics functions,Python sendMessage return and native setup zero-argument wrapper call audited;SDK not executed",
+    "catalog": "141 integration folders/188 inert core imports/23 hardware profiles/42 native model profiles/zero core runtime dependencies;all pointers valid",
+    "offlineTarballInstall": {
+      "passed": true,
+      "packages": [
+        "health-codec",
+        "health-codec-node"
+      ],
+      "workspaceLinks": false,
+      "optionalBackendsInstalled": false,
+      "vendorSdkExecuted": false,
+      "workflows": [
+        "configuration",
+        "custom-display calibration",
+        "acquisition",
+        "message native result",
+        "owned EDF transfer",
+        "cleanup"
+      ]
+    },
+    "package": "passed:required owned files present;credential/vendor/cache/test artifact checks passed;not published",
+    "physicalAcceptance": "priority1,last",
+    "corePackageFiles": 1846,
+    "nodePackageFiles": 289
+  },
+  "nativeAcquisition": {
+    "entry": "health-codec-node/eyelink",
+    "sdkVersion": "2.2.596.0",
+    "connection": "public EyeLinkListener.open(exactIPv4,1);primary idle only",
+    "recording": "required immutable host grant owned-link:startRecording(0,0,1,1)",
+    "sdkDefaultsApplied": false,
+    "edfWrites": false,
+    "recordKinds": [
+      "sample",
+      "eyeEvent",
+      "message",
+      "button",
+      "input",
+      "lost"
+    ],
+    "rawOptics": "core typed injected shape only;direct SDK access contract remains step3",
+    "threading": "helper main SDK thread;single bounded stdin mailbox;no added acquisition ring or background collector",
+    "wire": "existing health-wire v1/4-byteLE private pipe;4MiB/4096 nodes/depth32",
+    "limits": {
+      "defaultBatchRecords": 16,
+      "hardBatchRecords": 32,
+      "defaultQueuedThreshold": 4096,
+      "hardQueuedThreshold": 16384,
+      "defaultLeaseMs": 30000,
+      "hardLeaseMs": 60000,
+      "defaultTimeoutMs": 10000,
+      "hardTimeoutMs": 120000,
+      "defaultCloseTimeoutMs": 2000,
+      "hardCloseTimeoutMs": 30000
+    },
+    "loss": "SDK63 marker remains original record;observed marker count not lost-sample estimate",
+    "ownership": "host source/exact IPv4 pinned;local lease until actual helper exit;SDK busytest guards other primary owners",
+    "close": "single stop attempt after partial/successful owned start,close returned connection only;acknowledged native close code and forced/process state retained;forced termination cannot prove remote recording stopped",
+    "remote": "existing authenticated worker/HTTP/socket handles with host-pinned setup;no arbitrary native dispatcher/path/grant escalation"
+  },
+  "nativeControls": {
+    "defaultGrants": [],
+    "grants": [
+      "configuration",
+      "messages",
+      "calibration",
+      "files"
+    ],
+    "api": "canonical .api.connection()",
+    "methods": [
+      "status",
+      "configure",
+      "message",
+      "startRecording",
+      "stopRecording",
+      "calibrate",
+      "driftCorrect",
+      "openDataFile",
+      "closeDataFile",
+      "transferDataFile"
+    ],
+    "manualStart": "recording:manual-link opens idle without recording;owned-link retains explicit granted automatic link-only start",
+    "configuration": "Finite typed command builder;idle;one fixed ordered application,no arbitrary strings,rollback or retry;last acknowledged pupil selection separate from initial profile",
+    "calibration": "Idle;optional trusted module lazy createDisplay(tracker,sdk)/closeDisplay(display);public EyeLinkCustomDisplay/openGraphicsEx/zero-argument doTrackerSetup/closeGraphics;native result/message;external drift target draw0/allowSetup0",
+    "edf": "One pinned uppercase DOS8.EDF and existing directory;owned file flags only;SDK remote open may replace current file under host grant;EDF-only opt0;native count/regular-file/size admission;64KiB SHA256;atomic hard-link no-replace publication;post-download budget not SDK disk quota",
+    "cleanup": "One attempt after partial startup and failed explicit stop/file/graphics close;native statuses and recording/EDF/graphics/connection/forced/process receipts preserved;forced termination may leave private staging/unconfirmed remote state",
+    "remote": "No arbitrary native controls exposed by common service;trusted host handlers can use explicit typed methods under existing authorization"
+  },
+  "audit": "eyelink-audit.json"
+}

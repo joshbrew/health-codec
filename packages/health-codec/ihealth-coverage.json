@@ -1,0 +1,302 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-10-28",
+  "integration": "ihealth",
+  "implementationStage": "global-user-cloud-and-selected-mobile-sdk",
+  "cloudRouteComplete": true,
+  "targetComplete": true,
+  "vendorWideCoverage": false,
+  "guide": "IHEALTH.md",
+  "publicImports": [
+    "health-codec/cloud/ihealth",
+    "health-codec/api/sources",
+    "health-codec/local/ihealth"
+  ],
+  "commonHandles": [
+    "iHealthDevice",
+    "iHealthSdkDevice"
+  ],
+  "measurementFamilies": [
+    "bloodPressure",
+    "weight",
+    "glucose",
+    "oxygenSaturation",
+    "activity",
+    "sleep",
+    "food",
+    "sport",
+    "temperature",
+    "heartRate"
+  ],
+  "additionalReads": [
+    "profile"
+  ],
+  "implemented": [
+    "Typed native records/envelopes for all ten documented user measurement lists and profile",
+    "Common getters and canonical .api with native sport reads",
+    "Per-request host authorization,pinned user/token/client/SC/per-API SV/grants",
+    "Explicit bounded pagination with fixed origin/port/path/user/metric/query/credential validation",
+    "Credential-stripped native JSON and next/previous URL metadata",
+    "Native GET code/refresh grants,callback query state and explicit POST unbinding",
+    "Parsed notification hints without sender/auth/deletion claims",
+    "Documented native unit-code labels without implicit conversion",
+    "Selected native BP3L/BP5S/HS2/PO3 SDK client/common handles and actual host native-module tools",
+    "Lazy NativeEventEmitter runtime binding without React Native/vendor imports",
+    "Native packet/field/history/IDPS projection with preserved source clocks and exact copied SDK events",
+    "SDK-wide lease,connected preflight,per-command host policy,bounded queues/cleanup,late callbacks and final-snapshot fence"
+  ],
+  "validation": {
+    "focusedTests": 20,
+    "sharedRegressionTests": 21,
+    "strictPublicTypes": true,
+    "syntheticOnly": true,
+    "liveAccount": false,
+    "physicalDevice": false,
+    "nativeSdkInstalled": false,
+    "nativeFocusedTests": 25,
+    "nativeSharedRegressionTests": 43,
+    "strictNativePublicHints": true,
+    "simulatedNativeModelPlatformBindings": 8,
+    "reactNativeLoaded": false,
+    "nativePlatformBuild": false,
+    "vendorSdkInstalled": false
+  },
+  "sourcePins": [
+    {
+      "url": "https://developer.ihealthlabs.com/documentation",
+      "bundleUrl": "https://developer.ihealthlabs.com/assets/index-ndfhzCp8.js",
+      "sha256": "8a50ee85471e23725ca486db09117d6144951b8a2498bda5cff69f80de5951e6",
+      "purpose": "Public documentation tab data,APIName/route/list/field tables,OAuth,units,PubSub/unbinding"
+    },
+    {
+      "url": "https://github.com/ihealth-webmaster/OpenAPI-V2/blob/master/Library/ConnectToiHealthlabs.cs",
+      "gitBlobSha1": "a335c6e9be64609d70458a49c38e877db6159c2c",
+      "sha256": "3cd8c937ce87d41bb750077ecbca340c97c69295a0f718266da9d7d9f31e698d",
+      "purpose": "Reference GET exchange/response_type refresh;inspected only,no source/runtime redistributed"
+    },
+    {
+      "url": "https://chenxuewei-ihealth.github.io/ihealthlabs-sdk-docs/docs/react-native/quickstart/",
+      "purpose": "Current SDK v2 event,Android license and iOS permission/build distinctions"
+    },
+    {
+      "url": "https://github.com/MyVitals/iHealth-rn-sdk",
+      "purpose": "Current SDK public source candidate;not installed or implemented as an adapter"
+    }
+  ],
+  "nextImplementation": null,
+  "remaining": [
+    {
+      "route": "More native SDK models,direct BLE and broader concurrent native acquisitions",
+      "status": "follow-up-outside-selected-baseline",
+      "note": "Current native baseline is four models/one manager-owned workflow. Other SDK devices/gateways remain separate contracts;do not infer model aliases."
+    },
+    {
+      "route": "Application-wide routes,push measurements/subscription management and regional contracts",
+      "status": "not-implemented",
+      "note": "User-scoped reads and notification-hint parser do not claim these contracts."
+    },
+    {
+      "route": "Automatic CloudEngine provider/token vault/polling scheduler",
+      "status": "not-supplied-by-this-client",
+      "note": "Host authorized jobs can call bounded request/response client;do not claim built-in automated ingestion."
+    },
+    {
+      "route": "Real account/callback,physical/mobile and throughput/recovery acceptance",
+      "priority": 1
+    }
+  ],
+  "runtimeDependencies": 0,
+  "implicitDownloads": 0,
+  "implicitTimers": 0,
+  "rawPolicy": "Native record fields/clocks/units preserved;known credentials removed recursively and pagination URLs stripped after exact validation",
+  "regions": [
+    "documented global host only"
+  ],
+  "vendorSourceRedistributed": false,
+  "targetScope": "selected-mainstay-baseline",
+  "nativeRouteComplete": true,
+  "nativeGuide": "IHEALTH-NATIVE.md",
+  "nativeSdk": {
+    "models": [
+      "BP3L",
+      "BP5S",
+      "HS2",
+      "PO3"
+    ],
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "transport": "proprietary Bluetooth via explicitly host-linked native mobile SDK",
+    "wireDecoderClaimed": false,
+    "reactNativeImportedByPackage": false,
+    "vendorSdkInstalledByPackage": false,
+    "oneSessionPerManager": true,
+    "oneWorkflowPerConnection": true,
+    "workflows": [
+      "measurement",
+      "history",
+      "observe"
+    ],
+    "unscopedEventsExplicit": true,
+    "profileConstantsValidatedBeforeConnect": true,
+    "clockSideEffectsExplicit": true,
+    "closeWaitBounded": true,
+    "forcedCloseQuarantines": true,
+    "finalNativeSnapshot": true,
+    "maxFinalSnapshots": 2,
+    "rawSdkEventsPreserved": true,
+    "historyAccumulatedByAdapter": false,
+    "nativeVendorHistoryAllocationBoundedByAdapter": false,
+    "sourceCommit": "2bd39df24f0572ba849f53d4f51e47e2a17f1970",
+    "sourceUrl": "https://github.com/MyVitals/iHealth-rn-sdk/tree/2bd39df24f0572ba849f53d4f51e47e2a17f1970",
+    "reviewedFiles": [
+      {
+        "path": "ios/ReactNativeIOSLibrary/Communication_SDK/Headers/BPMacroFile.h",
+        "gitBlobSha1": "465de503b82afa9e2b6fe41370273b288755f7ec",
+        "sha256": "434d920bc700860d04e75626f3aa305d1450240138a8c30752e389d66c2a611a"
+      },
+      {
+        "path": "android/src/main/java/com/ihealth/ihealthlibrary/BP3LModule.java",
+        "gitBlobSha1": "f96f192a39af2f7769ed247cafd17a9081cca3c2",
+        "sha256": "45626c2831771c1fb7d4c0461472c52b01466fe7671421bb3ece6a398042ddd7"
+      },
+      {
+        "path": "android/src/main/java/com/ihealth/ihealthlibrary/BP5SModule.java",
+        "gitBlobSha1": "829f7c52b05e5cd0c1f995ff5ac054b00ca9a0b1",
+        "sha256": "2a2a82738dd3b4c95dc591c4b7651b21168a7b312d5d8775f5f8e99e9ab05c4b"
+      },
+      {
+        "path": "android/src/main/java/com/ihealth/ihealthlibrary/BPProfileModule.java",
+        "gitBlobSha1": "49cebac0a7913f59ae26307e84df655b35ef0540",
+        "sha256": "370d2fee9aff6875f5e4c4648c518de81ea8a789ebb02b19cd7e26986330f317"
+      },
+      {
+        "path": "android/src/main/java/com/ihealth/ihealthlibrary/HS2Module.java",
+        "gitBlobSha1": "06b8f6982e752c5fd79d3ab5be8a05000d4e572b",
+        "sha256": "41f9c4fb6491a98c187dd64a8af2d79a4217aa7c35ad5bcd319947e2cc073d55"
+      },
+      {
+        "path": "android/src/main/java/com/ihealth/ihealthlibrary/HSProfileModule.java",
+        "gitBlobSha1": "75c79307c7747caa4c479f3cdb7863251d3ec941",
+        "sha256": "0f0358fbd51ceefcb0acaf4f9433bb90b4c9378c0955c3fc6588f2f746377b29"
+      },
+      {
+        "path": "android/src/main/java/com/ihealth/ihealthlibrary/PO3Module.java",
+        "gitBlobSha1": "afd378b0508c1359616d5755ac1fff26db6fc67a",
+        "sha256": "167ea017a67afc3cc538c19a81feb701d73f9f4ce980e4953a4424599d704a46"
+      },
+      {
+        "path": "android/src/main/java/com/ihealth/ihealthlibrary/POProfileModule.java",
+        "gitBlobSha1": "ca6a962e8bda229a86da5f15842dc9b593feb3a5",
+        "sha256": "e1186d837688145f3aa16d483896290de2f5cae212b59c1f77756f501fe99208"
+      },
+      {
+        "path": "android/src/main/java/com/ihealth/ihealthlibrary/iHealthDeviceManagerModule.java",
+        "gitBlobSha1": "2486bb2758968093fe0a3bd2b0bdded430a60268",
+        "sha256": "7c545c5e861e0fbbbfaf6c78b360e6ed0c1995ee14df390f6371b53b4030c928"
+      },
+      {
+        "path": "ios/ReactNativeIOSLibrary/BP3LModule.m",
+        "gitBlobSha1": "798308b672881110761ac52defe9547a7d93ba52",
+        "sha256": "6caa0e7eb3aa25b7239671bf4f4d9f730bf81ac398b2c09af285c36447f0abdf"
+      },
+      {
+        "path": "ios/ReactNativeIOSLibrary/BP5SModule.m",
+        "gitBlobSha1": "265e474cb5c05668b4dc344f28a5cfa550f0ba1d",
+        "sha256": "a590fc0df3728db2364ac70921a85e17731173872636c146c188df95a4ba19d3"
+      },
+      {
+        "path": "ios/ReactNativeIOSLibrary/BPProfileModule.m",
+        "gitBlobSha1": "ac29a850e7719b08b5b3a6e85871489db412f913",
+        "sha256": "84cdd978e07cc0726910b0006948488cd338540f59cdc4bce780ed71324a9cf5"
+      },
+      {
+        "path": "ios/ReactNativeIOSLibrary/HS2Module.m",
+        "gitBlobSha1": "2aa8ce5f6341dfc2452de2e32fafd71c31974a94",
+        "sha256": "eb50ddf92f039a0e56579a969a2135e72320c3ab4ef8610f15ecbe99cb46772e"
+      },
+      {
+        "path": "ios/ReactNativeIOSLibrary/HSProfileModule.m",
+        "gitBlobSha1": "8b2002e3df65fed25f2913e5be9a305d2c4cab55",
+        "sha256": "86472b7373a2e7aa55cf4422a22a22fa3f72f905e97ea12fce6441215fef13fc"
+      },
+      {
+        "path": "ios/ReactNativeIOSLibrary/PO3Module.m",
+        "gitBlobSha1": "8cff868fd26bf612159654b4d6e3c33b00d7f2a1",
+        "sha256": "7deed8e329d9cf9817a1c3bde658da4dbc1a28d0f3dce686e60c295fe32f3ee6"
+      },
+      {
+        "path": "ios/ReactNativeIOSLibrary/POProfileModule.m",
+        "gitBlobSha1": "cc121959e61f802c8ee632c83097499730fd9a45",
+        "sha256": "8bd1bf634495914edb85ebc871ee5e2ef4e5e221d2052d07d8f29d4be4ad7519"
+      },
+      {
+        "path": "ios/ReactNativeIOSLibrary/iHealthDeviceManagerModule.m",
+        "gitBlobSha1": "7621c487594f68834d8ad6b6e0b1405718cf73bc",
+        "sha256": "a671cde61ce13118aa3ece1d61f948c197642aadaa3d6874a11458c9eb54f2c7"
+      },
+      {
+        "path": "module/BP3LModule.js",
+        "gitBlobSha1": "d1250dd2c7edf80b147b24a84a87aa39ed0d1476",
+        "sha256": "bd9da3e338f951b9aecc1abf1e5bd9c6107ce09f15c914df7239d7c192326436"
+      },
+      {
+        "path": "module/BP5SModule.js",
+        "gitBlobSha1": "9bcb3826f1aae4800874c4653c3511b35bd585fb",
+        "sha256": "4b1f37236f3b0fc746e7c981fb3664e3f9fca0605f3fc9d3e7b71a0b2ff6495f"
+      },
+      {
+        "path": "module/BPProfileModule.js",
+        "gitBlobSha1": "2019dbda8a5ddb58d493639f55e02e059db394db",
+        "sha256": "3cac811a739cf63493d3012edaafc0d545027c254c2aeea8e3b2b35cf79b2bed"
+      },
+      {
+        "path": "module/HS2Module.js",
+        "gitBlobSha1": "c592e341599df2fbc8950bc9f1a8c1429a299244",
+        "sha256": "676d45fc8aefc35f63983323527a1dc7e6c812cbce3e4d8ff127b6a00b704547"
+      },
+      {
+        "path": "module/HSProfileModule.js",
+        "gitBlobSha1": "88ebc10231fe39686570578580e8bf2952b32f15",
+        "sha256": "05151398f55ddba2c501db8a149c937ec1a59d28e91c571caccb4f36ffa9003c"
+      },
+      {
+        "path": "module/PO3Module.js",
+        "gitBlobSha1": "628e0b9fdc8475f8ed9a508b45f3b8849348123e",
+        "sha256": "efb7b14cc7047740bfa70b83c02233616819d6c2fcd6c87c6b57d3871bf0283b"
+      },
+      {
+        "path": "module/POProfileModule.js",
+        "gitBlobSha1": "ae25c517e135d2a95ea9c16fc01a4de71be1cade",
+        "sha256": "a6a09c3da5c7b10c643cdb3e4b0fd932def0b5ec6d44c5e8b0cb8c0541b86db8"
+      },
+      {
+        "path": "module/iHealthDeviceManagerModule.js",
+        "gitBlobSha1": "b76a52ac17ed653709267cab0c688e9d122ec6f4",
+        "sha256": "1a5680848496484b32cbf2f5686a19101b7b0bc236220081edd85b0654c655b8"
+      },
+      {
+        "path": "src/NativeBP3LModule.ts",
+        "gitBlobSha1": "c75604e7124a481933875854a9936859d1ac00e8",
+        "sha256": "8da7e39016362d2d8cca62e5aa8e9401e1d678e940cf3a07dc307aaf70e062d7"
+      },
+      {
+        "path": "src/NativeBP5SModule.ts",
+        "gitBlobSha1": "29cb8d6c71d98d141cdbb3e69a30107cbc6297fe",
+        "sha256": "52b8bd04a5efc8b6891b63c0bb21bb5137c750c06b6be785edc5ede0904884df"
+      },
+      {
+        "path": "src/NativeHS2Module.ts",
+        "gitBlobSha1": "f7a5e2194a77d55ad71ebbc2eee28e23ea4424ec",
+        "sha256": "c4c7a90ada9e5709e116b4da184b2178131319963b99cfbbd84a19887cb62f0d"
+      },
+      {
+        "path": "src/NativePO3Module.ts",
+        "gitBlobSha1": "05c7d7daea095cd3f173373954f8d4eda4164bf9",
+        "sha256": "dc6d60446621a1055fa267018fb9b08947820757ece07e8d67640e1c8e5ea9a3"
+      }
+    ],
+    "fieldAndActionDispatchCompiledOnce": true
+  }
+}

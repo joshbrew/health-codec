@@ -1,0 +1,488 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-11-03",
+  "priority": 10,
+  "candidate": "browser-mobile-haptics-final",
+  "status": "source-implemented",
+  "selectedBaselineComplete": true,
+  "scope": "Browser/mobile/platform haptics selected source baseline complete:3/3 parent steps and8/8 platform routes. Final shared review fixes failed browser cancellation/reset and Capacitor selection-end handoffs,late stop acknowledgement,unknown native-open cleanup,Apple callback/audio/error accounting and native startup abort semantics. Canonical on-demand unreleased/unconfirmed lease snapshots distinguish concurrent healthy setup from actual uncertainty. Worker server checks failed setups without returned connections,keeps physical/native resource quarantines without time expiry,retains command/user ownership and exact typed PCM over HTTP.19 new/400 targeted checks pass (268 core,101 native-lifecycle,31 server),strict321factory/concrete hints,all8 actual browser-worker protocol workflows and offline core+Node installation/HTTP pass.8 selected bundle graphs plus lifecycle entry install no SDK/backend and import no other device backend.187 folders/271 inert imports/321 factories. No physical/native runtime or SDK rerun inferred from source hashes;priority1 acceptance remains last. Advance priority10 to wearable/local actuator haptics;force-feedback and mid-air ultrasound remain separate queued targets.",
+  "contracts": {
+    "inertSetup": true,
+    "nativeApiPreserved": true,
+    "platformSpecificStop": true,
+    "sharedCanonicalPool": true,
+    "unknownOpenQuarantine": true,
+    "lateStopAckPreserved": true,
+    "selectionCleanupQuarantine": true,
+    "audioReleaseReconciled": true,
+    "callbackFailureContained": true,
+    "healthyConcurrentSetupPreserved": true,
+    "workerChecksUnreturnedConnections": true,
+    "resourceQuarantinesExpire": false,
+    "typedPcmHttp": true,
+    "noAutomaticReplay": true,
+    "noBackendInstall": true
+  },
+  "validation": {
+    "tests": {
+      "groups": {
+        "core": {
+          "tests": 268,
+          "passed": 268,
+          "failed": 0,
+          "skipped": 0,
+          "files": 10
+        },
+        "nativeLifecycle": {
+          "tests": 101,
+          "passed": 101,
+          "failed": 0,
+          "skipped": 0,
+          "files": 6,
+          "nameFilter": "late|abort|close|cleanup|lease|owner|reject|malform"
+        },
+        "server": {
+          "tests": 31,
+          "passed": 31,
+          "failed": 0,
+          "skipped": 0,
+          "files": 3
+        }
+      },
+      "passed": 400,
+      "newFocusedTests": 19,
+      "fixtureOnly": true,
+      "physicalOutput": false
+    },
+    "browser": {
+      "platformWorkflows": 8,
+      "fixtureOnly": true,
+      "commonWorkflows": true,
+      "sharedLeaseAccounting": true,
+      "deliberateFailedCancelQuarantined": true,
+      "unreleasedDelta": 1,
+      "unconfirmedDelta": 1,
+      "results": {
+        "gamepad": {
+          "inertRegistration": true,
+          "setupHasNoOutput": true,
+          "explicitDualAndTrigger": true,
+          "nativeReceiptsAndRawProfile": true,
+          "unknownCapabilityMetadata": true,
+          "pendingPlayFenced": true,
+          "ownedResetAndCleanup": true,
+          "optionalBackendsInstalled": false,
+          "physicalGamepad": false
+        },
+        "webxr": {
+          "inertRegistration": true,
+          "setupHasNoOutput": true,
+          "explicitPulseAndEffect": true,
+          "nativeBooleanAndEnumDistinct": true,
+          "anonymousIdentityAndRawInput": true,
+          "borrowedSessionNeverEnded": true,
+          "sessionVisibilityAndCleanup": true,
+          "oneSharedActuatorLeasePool": true,
+          "optionalBackendsInstalled": false,
+          "physicalXr": false
+        },
+        "web-vibration": {
+          "inertRegistration": true,
+          "setupHasNoOutput": true,
+          "patternsAndTrailingPausePreserved": true,
+          "nativeBooleanNotCompletion": true,
+          "rawNavigatorAndCapabilities": true,
+          "referenceLimitsSeparate": true,
+          "explicitZeroCancellation": true,
+          "ownedCleanup": true,
+          "optionalBackendsInstalled": false,
+          "physicalVibration": false
+        },
+        "capacitor-haptics": {
+          "inertRegistration": true,
+          "setupHasNoOutput": true,
+          "allSixMethods": true,
+          "rawAcknowledgementsAndPlugin": true,
+          "noPhysicalStopInvented": true,
+          "selectionCleanupDistinct": true,
+          "lateSelectionQuarantined": true,
+          "ownedCleanup": true,
+          "optionalBackendsInstalled": false,
+          "physicalCapacitor": false
+        },
+        "apple-haptics": {
+          "fixtureOnly": true,
+          "nativeApple": false,
+          "noSetupOutput": true,
+          "advancedPlayerCommands": true,
+          "rawNativeBridge": true,
+          "ownedCallbacks": true,
+          "commonCommands": true,
+          "webKitProtocolFixture": true,
+          "optionalBackendInstalled": false
+        },
+        "android-view": {
+          "fixtureOnly": true,
+          "nativeAndroidRuntime": false,
+          "physicalAndroid": false,
+          "optionalBackendInstalled": false,
+          "inertRegistration": true,
+          "noSetupOutput": true,
+          "all21PublicCues": true,
+          "nativeZeroFalseAliasPreserved": true,
+          "commonCommands": true,
+          "rawBridgeExtensions": true,
+          "noStopInvented": true,
+          "nativeEnvelopeFixture": true,
+          "receiverDeadline": true,
+          "nativeClocksRetained": true
+        },
+        "windows-input": {
+          "fixtureOnly": true,
+          "windowsSdkRuntimeExecuted": false,
+          "physicalOutput": false,
+          "optionalBackendInstalled": false,
+          "noSetupOutput": true,
+          "canonicalHostIdentity": true,
+          "nativeExtensionsRetained": true,
+          "allFourOverloads": true,
+          "omittedIntensityDistinctFromZero": true,
+          "fullTimeSpanTicks": true,
+          "signedNativeFeedbackTicks": true,
+          "nativeBooleanFalsePreserved": true,
+          "nativeNullsAndFutureEnum": true,
+          "commonCommands": true,
+          "acknowledgedCleanup": true
+        },
+        "openxr-pcm": {
+          "fixtureOnly": true,
+          "realMessageChannel": true,
+          "commonDevice": true,
+          "canonicalRpcIdentity": true,
+          "concreteNativeExtensions": true,
+          "exactPartialTail": true,
+          "zeroWritePreserved": true,
+          "samples": 200,
+          "acknowledgedCleanup": true,
+          "openXrRuntimeExecuted": false,
+          "physicalOutput": false,
+          "backendInstalled": false
+        }
+      },
+      "backendInstalled": false,
+      "nativeRuntimeExecuted": false,
+      "physicalOutput": false,
+      "browserVersion": "156.0.4314.58"
+    },
+    "installed": {
+      "offlineTarballInstall": "passed",
+      "installedPackages": [
+        "health-codec",
+        "health-codec-node"
+      ],
+      "optionalBackendsInstalled": false,
+      "workspaceLinks": false,
+      "strictInstalledDeclarations": true,
+      "proof": {
+        "platformWorkflows": 8,
+        "fixtureOnly": true,
+        "commonWorkflows": true,
+        "sharedLeaseAccounting": true,
+        "deliberateFailedCancelQuarantined": true,
+        "unreleasedDelta": 1,
+        "unconfirmedDelta": 1,
+        "results": {
+          "gamepad": {
+            "inertRegistration": true,
+            "setupHasNoOutput": true,
+            "explicitDualAndTrigger": true,
+            "nativeReceiptsAndRawProfile": true,
+            "unknownCapabilityMetadata": true,
+            "pendingPlayFenced": true,
+            "ownedResetAndCleanup": true,
+            "optionalBackendsInstalled": false,
+            "physicalGamepad": false
+          },
+          "webxr": {
+            "inertRegistration": true,
+            "setupHasNoOutput": true,
+            "explicitPulseAndEffect": true,
+            "nativeBooleanAndEnumDistinct": true,
+            "anonymousIdentityAndRawInput": true,
+            "borrowedSessionNeverEnded": true,
+            "sessionVisibilityAndCleanup": true,
+            "oneSharedActuatorLeasePool": true,
+            "optionalBackendsInstalled": false,
+            "physicalXr": false
+          },
+          "web-vibration": {
+            "inertRegistration": true,
+            "setupHasNoOutput": true,
+            "patternsAndTrailingPausePreserved": true,
+            "nativeBooleanNotCompletion": true,
+            "rawNavigatorAndCapabilities": true,
+            "referenceLimitsSeparate": true,
+            "explicitZeroCancellation": true,
+            "ownedCleanup": true,
+            "optionalBackendsInstalled": false,
+            "physicalVibration": false
+          },
+          "capacitor-haptics": {
+            "inertRegistration": true,
+            "setupHasNoOutput": true,
+            "allSixMethods": true,
+            "rawAcknowledgementsAndPlugin": true,
+            "noPhysicalStopInvented": true,
+            "selectionCleanupDistinct": true,
+            "lateSelectionQuarantined": true,
+            "ownedCleanup": true,
+            "optionalBackendsInstalled": false,
+            "physicalCapacitor": false
+          },
+          "apple-haptics": {
+            "fixtureOnly": true,
+            "nativeApple": false,
+            "noSetupOutput": true,
+            "advancedPlayerCommands": true,
+            "rawNativeBridge": true,
+            "ownedCallbacks": true,
+            "commonCommands": true,
+            "webKitProtocolFixture": true,
+            "optionalBackendInstalled": false
+          },
+          "android-view": {
+            "fixtureOnly": true,
+            "nativeAndroidRuntime": false,
+            "physicalAndroid": false,
+            "optionalBackendInstalled": false,
+            "inertRegistration": true,
+            "noSetupOutput": true,
+            "all21PublicCues": true,
+            "nativeZeroFalseAliasPreserved": true,
+            "commonCommands": true,
+            "rawBridgeExtensions": true,
+            "noStopInvented": true,
+            "nativeEnvelopeFixture": true,
+            "receiverDeadline": true,
+            "nativeClocksRetained": true
+          },
+          "windows-input": {
+            "fixtureOnly": true,
+            "windowsSdkRuntimeExecuted": false,
+            "physicalOutput": false,
+            "optionalBackendInstalled": false,
+            "noSetupOutput": true,
+            "canonicalHostIdentity": true,
+            "nativeExtensionsRetained": true,
+            "allFourOverloads": true,
+            "omittedIntensityDistinctFromZero": true,
+            "fullTimeSpanTicks": true,
+            "signedNativeFeedbackTicks": true,
+            "nativeBooleanFalsePreserved": true,
+            "nativeNullsAndFutureEnum": true,
+            "commonCommands": true,
+            "acknowledgedCleanup": true
+          },
+          "openxr-pcm": {
+            "fixtureOnly": true,
+            "realMessageChannel": true,
+            "commonDevice": true,
+            "canonicalRpcIdentity": true,
+            "concreteNativeExtensions": true,
+            "exactPartialTail": true,
+            "zeroWritePreserved": true,
+            "samples": 200,
+            "acknowledgedCleanup": true,
+            "openXrRuntimeExecuted": false,
+            "physicalOutput": false,
+            "backendInstalled": false
+          }
+        },
+        "backendInstalled": false,
+        "nativeRuntimeExecuted": false,
+        "physicalOutput": false,
+        "workerHttp": true,
+        "exactFloat32": true,
+        "confirmedServiceCleanup": true
+      }
+    },
+    "bundles": {
+      "selectedPlatformBundles": 8,
+      "lifecycleEntry": true,
+      "runtimeDependencies": 0,
+      "backendInstalled": false,
+      "bundles": [
+        {
+          "entry": "gamepad",
+          "bytes": 17411,
+          "modules": [
+            "dist/local/haptics-owner.js",
+            "dist/api/index.js",
+            "dist/local/gamepad.js"
+          ],
+          "nativeBackend": false
+        },
+        {
+          "entry": "webxr",
+          "bytes": 18462,
+          "modules": [
+            "dist/local/haptics-owner.js",
+            "dist/api/index.js",
+            "dist/local/webxr.js"
+          ],
+          "nativeBackend": false
+        },
+        {
+          "entry": "web-vibration",
+          "bytes": 15846,
+          "modules": [
+            "dist/local/haptics-owner.js",
+            "dist/api/index.js",
+            "dist/local/web-vibration.js"
+          ],
+          "nativeBackend": false
+        },
+        {
+          "entry": "capacitor-haptics",
+          "bytes": 18053,
+          "modules": [
+            "dist/api/index.js",
+            "dist/local/haptics-owner.js",
+            "dist/local/capacitor-haptics.js"
+          ],
+          "nativeBackend": false
+        },
+        {
+          "entry": "apple-haptics",
+          "bytes": 32618,
+          "modules": [
+            "dist/files/ahap-json.js",
+            "dist/local/haptics-owner.js",
+            "dist/files/ahap.js",
+            "dist/api/index.js",
+            "dist/local/apple-haptics.js"
+          ],
+          "nativeBackend": false
+        },
+        {
+          "entry": "android-view-feedback",
+          "bytes": 31269,
+          "modules": [
+            "dist/local/haptics-owner.js",
+            "dist/local/haptics-cue-session.js",
+            "dist/api/index.js",
+            "dist/local/haptics-port.js",
+            "dist/local/android-view-feedback.js"
+          ],
+          "nativeBackend": false
+        },
+        {
+          "entry": "windows-input-haptics",
+          "bytes": 36918,
+          "modules": [
+            "dist/local/haptics-owner.js",
+            "dist/local/haptics-cue-session.js",
+            "dist/api/index.js",
+            "dist/local/haptics-port.js",
+            "dist/local/windows-input-haptics.js"
+          ],
+          "nativeBackend": false
+        },
+        {
+          "entry": "openxr-pcm",
+          "bytes": 16898,
+          "modules": [
+            "dist/local/haptics-owner.js",
+            "dist/local/haptics-cue-session.js",
+            "dist/api/index.js",
+            "dist/local/openxr-pcm.js"
+          ],
+          "nativeBackend": false
+        },
+        {
+          "entry": "haptics-lifecycle",
+          "bytes": 212,
+          "modules": [
+            "dist/local/haptics-owner.js"
+          ],
+          "nativeBackend": false
+        }
+      ]
+    },
+    "commonFactoryBindings": 321,
+    "physicalOutput": false,
+    "nativeRuntimesExecuted": false
+  },
+  "runtimeContractHashes": {
+    "packages/health-codec/src/local/haptics-owner.ts": "b48d91fbaeb0e3090a2f882284902edcafe5800186559f608a4874c94b532dfe",
+    "packages/health-codec/src/local/haptics-cue-session.ts": "000cb2918e07e13b4bb09963fc50cba640478d4d32a94336595edd7c9ec4f6e5",
+    "packages/health-codec/src/local/haptics-lifecycle.ts": "db952b0b8732120085eeaa8efe44c7cba01dce6b25308fc8874045d6de3b9070",
+    "packages/health-codec/src/integrations/apple-haptics/native-client.ts": "58761dac37059f1f0da28ac02f19af073c5cd64ffe8277cb9f0110759bda2b74",
+    "packages/health-codec/src/integrations/capacitor-haptics/client.ts": "6d9b8e43afbf6b7291402fc44bb64423df2ade299967bf4e9a668930848e03f4",
+    "packages/health-codec/src/integrations/meta-haptics/openxr-client.ts": "9864d85cf5f35b60730e59758d60e151d62182c0ea2d7fadb180a096820b54c4",
+    "packages/health-codec/HAPTICS.md": "a3124362711582938c1689560979264065f6ef19a99d4e3720d27cf563ce3cd3",
+    "packages/health-codec/README.md": "f05ddc2736de63e89851a5a0d89ad2e2d2feffa98cd789a7b0f5b8f2996360f5",
+    "packages/health-codec/SERVER.md": "02f411f4f1b81ce1fc8a6ca4d3a2dd35aa8741f351e78d970636d75cdf3f99b6",
+    "packages/health-codec/GAMEPAD.md": "1241de6554440add515d0d06041a644c478a45712ba81d4aae2a3050a91f5cf9",
+    "packages/health-codec/WEBXR.md": "392695f8742c6bb1d9c76f5359da1d6fc135d4419d7aa6efd0360dceb591725c",
+    "packages/health-codec/WEB-VIBRATION.md": "6fc80d382e052bd86140b89460c77d6946086de53b5b909927aad623184e2acd",
+    "packages/health-codec/CAPACITOR-HAPTICS.md": "43c784c3d83d5b86003d2d8c1ec71b111b93d9d155177ce1b1037315faa603be",
+    "packages/health-codec/package.json": "8c64fb04d26ff2ca718da7b0b22676ba83b3b5008173891ddc348ee2684c4cff",
+    "packages/health-codec/scripts/build.mjs": "9124cdd579e677cb3f57f38e002bef78f72a99adf54f4d571056055f3b234330",
+    "packages/health-codec/scripts/check-package.mjs": "c0671aa8b43ec14df075ae7385c543c76eb006a727d37a1466baa804c54cdd21",
+    "packages/health-codec/scripts/check-haptics-final.mjs": "7af8d8b2085d094d7521d8bcc720a53c7e53892a794e8cd114f1ed468ef5d147",
+    "packages/health-codec/scripts/check-haptics-tests.mjs": "bbea3b57205a036ebd02c5621a9d75c65a266722cdd390aa1014bfa5bce3de51",
+    "packages/health-codec/scripts/check-haptics-bundles.mjs": "c7db87f11a84977b7c2f71c3c02f99b17bef64a04f43f7bce16ff86561a75f26",
+    "packages/health-codec/scripts/check-haptics-browser.mjs": "80c6ed502414d41df4e25879de52b1a68fecaf8a2e0e7096b438657f501be75f",
+    "packages/health-codec/scripts/check-haptics-installed.mjs": "7e33107b3981e15ec2f9699adbd927f0a6d9d0cc1ba40f9ffb23fef4683a1537",
+    "packages/health-codec/tests/haptics-cleanup.test.mjs": "40e979f8924c446503b8922ef538e61a559f2a97fbf3380966456c1695c268cf",
+    "packages/health-codec/tests/haptics-final-proof.mjs": "5b0e48642eaa608023bc9310151a6481979dd899c29ee540c41fc94c5da32026",
+    "packages/health-codec/tests/haptics-final-installed.mjs": "3c3f39882c4f1c64d377ad2e9c0bc214f26678273508deee72df77ac4d7bc37c",
+    "packages/health-codec/tests/capacitor-haptics.test.mjs": "5d091c5e978725c85bcc13f64c1a990e5b27dbab03de30d98166f9ba193bfde7",
+    "packages/health-codec/tests/apple-haptics.test.mjs": "2952ca89f3fd14068a1a53c4418b49c462fe5f08d25cdd13c59cb791e78d79c6",
+    "packages/health-codec-node/src/server/index.mjs": "29e1c7b76af0665bc67127c71bef594e19a9fe1d8de25f51aa1f5f5c24f8c8a4",
+    "packages/health-codec-node/src/server.d.ts": "65c53b42610d59f3f406ed355e404569d3a64b09e6a0beec0399dda78064d34b",
+    "packages/health-codec-node/src/server/device-worker.mjs": "f37eeba5fc2adc7a3738f8035684baceb9a71f725eb7dcdf0f8740bf1edd08bd",
+    "packages/health-codec-node/tests/haptics-server.test.mjs": "2da4eef831eddb7f589051c46b34795ce19af4a7dab49cdc94e733dd5449a12c",
+    "packages/health-codec-node/tests/haptics-server-fixture.mjs": "5450998284b4bd46ed28ab5e57f73eedfe1901deb5445c288e393ede486fc2ab",
+    "packages/health-codec-node/tests/haptics-final-types.ts": "4a40092bdd0bad7fcab84cc46a1662c52aea2821f67eeb14b87fede0861b7bfa"
+  },
+  "implementationRefs": [
+    "packages/health-codec/src/local/haptics-owner.ts",
+    "packages/health-codec/src/local/haptics-cue-session.ts",
+    "packages/health-codec/src/local/haptics-lifecycle.ts",
+    "packages/health-codec/src/integrations/apple-haptics/native-client.ts",
+    "packages/health-codec/src/integrations/capacitor-haptics/client.ts",
+    "packages/health-codec/src/integrations/meta-haptics/openxr-client.ts",
+    "packages/health-codec/HAPTICS.md",
+    "packages/health-codec/README.md",
+    "packages/health-codec/SERVER.md",
+    "packages/health-codec/GAMEPAD.md",
+    "packages/health-codec/WEBXR.md",
+    "packages/health-codec/WEB-VIBRATION.md",
+    "packages/health-codec/CAPACITOR-HAPTICS.md",
+    "packages/health-codec/package.json",
+    "packages/health-codec/scripts/build.mjs",
+    "packages/health-codec/scripts/check-package.mjs",
+    "packages/health-codec/scripts/check-haptics-final.mjs",
+    "packages/health-codec/scripts/check-haptics-tests.mjs",
+    "packages/health-codec/scripts/check-haptics-bundles.mjs",
+    "packages/health-codec/scripts/check-haptics-browser.mjs",
+    "packages/health-codec/scripts/check-haptics-installed.mjs",
+    "packages/health-codec/tests/haptics-cleanup.test.mjs",
+    "packages/health-codec/tests/haptics-final-proof.mjs",
+    "packages/health-codec/tests/haptics-final-installed.mjs",
+    "packages/health-codec/tests/capacitor-haptics.test.mjs",
+    "packages/health-codec/tests/apple-haptics.test.mjs",
+    "packages/health-codec-node/src/server.mjs",
+    "packages/health-codec-node/src/server.d.ts",
+    "packages/health-codec-node/src/server/device-worker.mjs",
+    "packages/health-codec-node/tests/haptics-server.test.mjs",
+    "packages/health-codec-node/tests/haptics-server-fixture.mjs",
+    "packages/health-codec-node/tests/haptics-final-types.ts"
+  ],
+  "remaining": [
+    "Actual physical/native-runtime/mobile permissions/current firmware/non-Windows ABI acceptance is priority1,last",
+    "Embedding apps provide valid native contexts,authorized transport deployment and cross-process resource coordination;selected imports never install or start them implicitly"
+  ]
+}

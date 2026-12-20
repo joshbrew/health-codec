@@ -1,0 +1,24 @@
+import assert from'node:assert/strict';
+import{readFile,stat}from'node:fs/promises';
+import{createHash}from'node:crypto';
+import{assertPriorityReached}from'./assert-priority-reached.mjs';
+const core=new URL('../',import.meta.url),root=new URL('../../../',import.meta.url),read=async(p,b=core)=>JSON.parse(await readFile(new URL(p,b),'utf8'));
+const a=await read('samsung-live-audit.json'),s=await read('src/integrations/samsung/live-source.json'),pkg=await read('package.json'),backlog=await read('docs/health-codec-integration-backlog.json',root);
+assert.equal(a.completedSteps,2);assert.equal(a.totalSteps,3);assert.equal(a.selectedBaselineComplete,false);assert.equal(a.status,'in_progress');assert.deepEqual(a.source,s);
+assert.equal(a.sourceManifestSha256,createHash('sha256').update(await readFile(new URL('src/integrations/samsung/live-source.json',core))).digest('hex'));
+const c=a.contract;assert.equal(c.configuredTrackerTypes,11);assert.equal(c.publicTrackerTypes,12);assert.equal(c.biaFields,12);assert.equal(c.mfBiaFields,10);assert.equal(c.channelsPerBatchMax,8);assert.equal(c.nativeBiaBmrUnit,'kcal');assert.equal(c.nativeMfBiaUnit,'native');
+for(const k of ['explicitUserProfile','boundedCalls','cooperativeSignals','startupCleanupReceipt','unconfirmedRestartBlocked','nativeCleanupOwnerPreserved','rawClocksRetained'])assert.equal(c[k],true);
+for(const k of ['mfBiaUnitInferred','profileRetainedAfterStop','lateReadAdvancesAck','perPointHandlerTasks','sweatLossImplemented','proprietarySdkLoaded','physicalSamsungAccepted'])assert.equal(c[k],false);
+assert.equal(c.nonCooperativeNormalSlots,1);assert.equal(c.independentCleanupSlots,1);assert.deepEqual(s.remainingTrackerTypes,['SWEAT_LOSS']);assert.equal(s.sdkBinaryCompatibilityEstablished,false);
+const kotlin=await readFile(new URL('packages/health-codec-wear/core/src/main/java/org/healthcodec/wear/SamsungSensors.kt',root),'utf8');const configured=[...kotlin.matchAll(/"samsung\.[^"]+" to Profile\(/g)].length;assert.ok(configured>=11&&configured<=12);if(configured===12)assert.equal(a.supersededBy,'packages/health-codec/samsung-final-audit.json');
+for(const type of s.addedTrackerTypes)assert.ok(kotlin.includes('"'+type+'"'));
+const v=a.validation;assert.equal(v.jsTests,61);assert.equal(v.newJsTests+v.affectedJsTests,61);assert.equal(v.nativeTests,27);assert.equal(v.newNativeTests+v.existingNativeTests,27);assert.equal(v.totalTests,88);assert.equal(v.skipped,0);assert.equal(v.failures,0);assert.equal(v.nativeSdkBinaryCompatibilityEstablished,false);
+for(const k of ['strictBuildAndHints','nodeConsumerHints','wearPluginBuild','nativePhoneWatchBuild','nativeStructuralDoublesOnly'])assert.equal(v[k],true);
+assert.equal(v.fixture.sha256,createHash('sha256').update(await readFile(new URL(v.fixture.path,root))).digest('hex'));assert.equal(v.fixture.synthetic,true);assert.equal(v.fixture.actualAdapterAndEngine,true);
+for(const p of [v.browser,v.installed.proof]){assert.equal(p.syntheticNativeProfiles,4);assert.equal(p.nativeChannels,20);assert.equal(p.exactMetadata,8);assert.equal(p.exactBigintClocks,true);assert.equal(p.cleanClose,true);assert.equal(p.physicalSamsung,false);assert.equal(p.proprietarySdkLoaded,false);}
+assert.equal(v.browser.actualModuleWorker,true);assert.equal(v.http.authenticatedWorkerHttp,true);assert.equal(v.http.unauthorizedRejected,true);assert.equal(v.http.nativeBmrKcal,true);assert.equal(v.installed.offlineTarballInstall,'passed');assert.deepEqual(v.installed.installedPackages,['health-codec']);assert.equal(v.installed.optionalBackendsInstalled,false);
+for(const[p,h]of Object.entries(a.runtimeContractHashes))assert.equal(createHash('sha256').update(await readFile(new URL(p,root))).digest('hex'),h,p);
+for(const n of ['health-codec-integration-backlog','device-coverage-inventory','device-api-progress','health-codec-typed-unified-progress'])assert.deepEqual((await read('docs/'+n+'.json',root)).samsung_live_work,a);
+assertPriorityReached(backlog.priority_plan,10);const t=backlog.priority_plan.priorities.find(p=>p.number===10).targets.find(t=>t.id==='samsung-depth');assert.ok(['in_progress','partial_gated','implemented'].includes(t.status));for(const id of ['history-and-source-access','live-watch-coverage-lifecycle'])assert.equal(t.increments.find(i=>i.id===id).status,'implemented');
+for(const p of a.implementationRefs)await stat(new URL(p,root));for(const p of ['SAMSUNG-LIVE.md','samsung-live-audit.json','src/integrations/samsung/live-source.json'])assert.ok(pkg.files.includes(p));assert.deepEqual(pkg.dependencies??{},{});assert.deepEqual(pkg.optionalDependencies??{},{});
+console.log(JSON.stringify({priority:10,target:'samsung-depth',completed:'2/3',configuredTrackers:11,publicTrackers:12,checks:88,sweatLoss:false,physicalSamsung:false,next:a.next}));

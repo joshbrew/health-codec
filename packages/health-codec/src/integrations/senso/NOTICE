@@ -1,0 +1,7 @@
+The implementation independently describes functional Senso network contracts
+and observed I/O shapes from public vendor documentation and samples reviewed
+2026-11-03. No vendor documentation prose,sample implementation,SDK,driver,
+firmware,native library or calibration data is redistributed.
+
+Senso names identify the source technology and do not imply endorsement.
+Vendor software and hardware remain subject to their applicable terms.

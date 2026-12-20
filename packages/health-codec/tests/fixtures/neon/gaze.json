@@ -1,0 +1,136 @@
+[
+  {
+    "class": "GazeData",
+    "format": "!ffB",
+    "length": 9,
+    "hex": "3e8000003fa00000ff",
+    "expected": {
+      "x": 0.25,
+      "y": 1.25,
+      "worn": true
+    }
+  },
+  {
+    "class": "DualMonocularGazeData",
+    "format": "!ffBff",
+    "length": 17,
+    "hex": "3e8000003fa00000ff4010000040500000",
+    "expected": {
+      "left": {
+        "x": 0.25,
+        "y": 1.25
+      },
+      "right": {
+        "x": 2.25,
+        "y": 3.25
+      },
+      "worn": true
+    }
+  },
+  {
+    "class": "EyestateGazeData",
+    "format": "!ffBffffffffffffff",
+    "length": 65,
+    "hex": "3e8000003fa00000ff40100000405000004088000040a8000040c8000040e800004104000041140000412400004134000041440000415400004164000041740000",
+    "expected": {
+      "x": 0.25,
+      "y": 1.25,
+      "worn": true,
+      "pupil_diameter_left": 2.25,
+      "eyeball_center_left_x": 3.25,
+      "eyeball_center_left_y": 4.25,
+      "eyeball_center_left_z": 5.25,
+      "optical_axis_left_x": 6.25,
+      "optical_axis_left_y": 7.25,
+      "optical_axis_left_z": 8.25,
+      "pupil_diameter_right": 9.25,
+      "eyeball_center_right_x": 10.25,
+      "eyeball_center_right_y": 11.25,
+      "eyeball_center_right_z": 12.25,
+      "optical_axis_right_x": 13.25,
+      "optical_axis_right_y": 14.25,
+      "optical_axis_right_z": 15.25
+    }
+  },
+  {
+    "class": "EyestateEyelidGazeData",
+    "format": "!ffBffffffffffffffffffff",
+    "length": 89,
+    "hex": "3e8000003fa00000ff40100000405000004088000040a8000040c8000040e80000410400004114000041240000413400004144000041540000416400004174000041820000418a000041920000419a000041a2000041aa0000",
+    "expected": {
+      "x": 0.25,
+      "y": 1.25,
+      "worn": true,
+      "pupil_diameter_left": 2.25,
+      "eyeball_center_left_x": 3.25,
+      "eyeball_center_left_y": 4.25,
+      "eyeball_center_left_z": 5.25,
+      "optical_axis_left_x": 6.25,
+      "optical_axis_left_y": 7.25,
+      "optical_axis_left_z": 8.25,
+      "pupil_diameter_right": 9.25,
+      "eyeball_center_right_x": 10.25,
+      "eyeball_center_right_y": 11.25,
+      "eyeball_center_right_z": 12.25,
+      "optical_axis_right_x": 13.25,
+      "optical_axis_right_y": 14.25,
+      "optical_axis_right_z": 15.25,
+      "eyelid_angle_top_left": 16.25,
+      "eyelid_angle_bottom_left": 17.25,
+      "eyelid_aperture_left": 18.25,
+      "eyelid_angle_top_right": 19.25,
+      "eyelid_angle_bottom_right": 20.25,
+      "eyelid_aperture_right": 21.25
+    }
+  },
+  {
+    "class": "EyestateEyelidDualMonoGazeData",
+    "format": "!ffBffffffffffffffffffffffff",
+    "length": 105,
+    "hex": "3e8000003fa00000ff40100000405000004088000040a8000040c8000040e80000410400004114000041240000413400004144000041540000416400004174000041820000418a000041920000419a000041a2000041aa000041b2000041ba000041c2000041ca0000",
+    "expected": {
+      "x": 0.25,
+      "y": 1.25,
+      "worn": true,
+      "pupil_diameter_left": 2.25,
+      "eyeball_center_left_x": 3.25,
+      "eyeball_center_left_y": 4.25,
+      "eyeball_center_left_z": 5.25,
+      "optical_axis_left_x": 6.25,
+      "optical_axis_left_y": 7.25,
+      "optical_axis_left_z": 8.25,
+      "pupil_diameter_right": 9.25,
+      "eyeball_center_right_x": 10.25,
+      "eyeball_center_right_y": 11.25,
+      "eyeball_center_right_z": 12.25,
+      "optical_axis_right_x": 13.25,
+      "optical_axis_right_y": 14.25,
+      "optical_axis_right_z": 15.25,
+      "eyelid_angle_top_left": 16.25,
+      "eyelid_angle_bottom_left": 17.25,
+      "eyelid_aperture_left": 18.25,
+      "eyelid_angle_top_right": 19.25,
+      "eyelid_angle_bottom_right": 20.25,
+      "eyelid_aperture_right": 21.25,
+      "mono_left_x": 22.25,
+      "mono_left_y": 23.25,
+      "mono_right_x": 24.25,
+      "mono_right_y": 25.25
+    }
+  },
+  {
+    "class": "BinoAndDualMonoGazeData",
+    "format": "!ffBffff",
+    "length": 25,
+    "hex": "3e8000003fa00000ff40100000405000004088000040a80000",
+    "expected": {
+      "x": 0.25,
+      "y": 1.25,
+      "worn": true,
+      "mono_left_x": 2.25,
+      "mono_left_y": 3.25,
+      "mono_right_x": 4.25,
+      "mono_right_y": 5.25
+    }
+  }
+]

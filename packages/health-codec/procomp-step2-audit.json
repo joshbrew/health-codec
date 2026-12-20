@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "id": "procomp-step2",
+  "reviewedAt": "2026-10-31",
+  "status": "implemented-selected-file-gateway-route",
+  "completedSteps": 2,
+  "totalSteps": 3,
+  "sourcesRef": "procomp-step1-audit.json#sources",
+  "historicalBrowserProofRef": "procomp-step1-audit.json#browserProof",
+  "route": {
+    "coreEntry": "health-codec/files/biograph",
+    "nodeEntry": "health-codec-node/procomp/biograph",
+    "factory": "bioGraphFileDevice",
+    "protocol": "file",
+    "access": "Trusted absolute host-fixed regular-file path;empty setup only,explicit metric/unit/export mode;authenticated grant source context for server.",
+    "data": "Same canonical parser:header lines/bytes,CSV cells,relative seconds and native numeric projection alongside typed common metric.",
+    "clock": "Existing target-user/connection/device scoped export-relative clock,no UTC/merging/resampling.",
+    "resourceOwner": "Existing shared async pinned regular-file owner + canonical owned-file/pull lifetime,existing HTTP coordinator/session workers;no new backend or poller.",
+    "controls": "No device commands or remote native byte/file-path access exposed.",
+    "acceptance": "Synthetic actual file/HTTP/offline package proof only;not vendor recording/current export/runtime/model acceptance."
+  },
+  "validation": {
+    "nodeFocusedChecks": 6,
+    "coreRegressionChecks": 15,
+    "offlineTarballChecks": 1,
+    "currentTurnFocusedChecks": 22,
+    "distinctSelectedChecksThroughStep2": 23,
+    "strictNodeHints": true,
+    "physicalHardware": false,
+    "vendorRecording": false,
+    "vendorRuntimeLoaded": false,
+    "optionalBackendsInstalled": 0
+  },
+  "installedPackageProof": {
+    "offlineTarballInstall": "passed",
+    "installedPackages": [
+      "health-codec",
+      "health-codec-node"
+    ],
+    "optionalBackendsInstalled": false,
+    "workspaceLinks": false,
+    "proof": {
+      "actualNodeFiles": true,
+      "authenticatedWorkerHttp": true,
+      "sourceAndLayoutPinned": true,
+      "originalHeadersAndCells": true,
+      "relativeSecondsOnly": true,
+      "intervalDuplicates": true,
+      "finiteEof": true,
+      "awaitedBusinessHook": true,
+      "noRemoteNativeCommands": true,
+      "canonicalWireOnly": true,
+      "cleanHostClose": true,
+      "optionalBackendsInstalled": 0,
+      "physicalHardware": false,
+      "unicode": "Participant: Zoë 東京"
+    }
+  },
+  "remaining": [
+    "Step3 final source/native SDK/control/resource audit.",
+    "Current authorized COM runtime/version/architecture/lifetime and sensor semantics still required before a native binding.",
+    "TCP physiological framing/control/timing spec and reference vectors still required.",
+    "Other text/database schemas and actual deidentified export-version fixtures not inferred.",
+    "Physical/current hardware/export/runtime acceptance priority1,last."
+  ],
+  "implementationRefs": [
+    "packages/health-codec/PROCOMP-BIOGRAPH.md",
+    "packages/health-codec/procomp-step2-audit.json",
+    "packages/health-codec/src/integrations/procomp/integration.json",
+    "packages/health-codec-node/src/procomp-biograph.mjs",
+    "packages/health-codec-node/src/procomp-biograph.d.ts",
+    "packages/health-codec-node/src/integrations/procomp/biograph.mjs",
+    "packages/health-codec-node/src/transports/files/binary-file.mjs",
+    "packages/health-codec-node/examples/procomp-biograph-devices.mjs",
+    "packages/health-codec-node/tests/procomp-biograph.test.mjs",
+    "packages/health-codec-node/tests/procomp-biograph-types.ts",
+    "packages/health-codec-node/tests/procomp-biograph-source.mjs",
+    "packages/health-codec-node/tests/procomp-biograph-server-fixture.mjs",
+    "packages/health-codec-node/tests/procomp-biograph-http-proof.mjs",
+    "packages/health-codec-node/tests/procomp-biograph-proof.mjs",
+    "packages/health-codec-node/scripts/check-procomp-biograph.mjs"
+  ]
+}

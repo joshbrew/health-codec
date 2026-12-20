@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "id": "sensel",
+  "name": "Sensel Morph independent USB CDC",
+  "kind": "integration",
+  "guide": "../../../SENSEL.md",
+  "routes": [
+    {
+      "kind": "serial",
+      "status": "Independent selected CDC sync acquisition,identity/configuration readback,stop/restore receipts;browser/host serial provider,no SDK. Physical/current platforms remain",
+      "sources": [
+        "types.ts",
+        "client.ts",
+        "device.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/sensel"
+      ]
+    },
+    {
+      "kind": "codec",
+      "status": "All16 content/contact masks,bounded native RLE force/label source grids,raw contact/acceleration/timestamps and common getters;515 public frames equal pinned reference",
+      "sources": [
+        "types.ts",
+        "codec.ts",
+        "device.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/sensel"
+      ]
+    }
+  ],
+  "shared": [
+    {
+      "path": "../../api/pull.ts",
+      "purpose": "One canonical typed exclusive demand cursor and raw/common projections"
+    },
+    {
+      "path": "../../transports/serial/byte-port.ts",
+      "purpose": "Granted Web Serial ownership,async streams,deadlines and native close fencing"
+    },
+    {
+      "path": "../../rpc/wire.ts",
+      "purpose": "Existing typed native wire representation for worker/server use"
+    }
+  ],
+  "commonHandles": [
+    {
+      "name": "senselDevice",
+      "source": "device.ts",
+      "import": "health-codec/local/sensel"
+    }
+  ]
+}

@@ -1,0 +1,162 @@
+{
+  "updated_at": "2026-10-22",
+  "status": "feasible mainstays implemented; external validation gates remain",
+  "objective": "Complete all remaining mainstays before adding new device families",
+  "order": [
+    "Common local bindings including careful BrainFlow/LSL review",
+    "Remaining standard BLE profiles",
+    "HealthKit/Health Connect catalog expansion and Samsung history route audit",
+    "Access-gated cloud mainstays:Libre,Eight Sleep,Cronometer,Garmin Business",
+    "File import coverage",
+    "Transport coverage",
+    "Account/hardware validation and explicit task-manager/Drive integration"
+  ],
+  "current": "Existing integration sweep complete; canonical .api tools, integration-owned factories and more precise native packet hints",
+  "items": [
+    {
+      "id": "common-bindings",
+      "status": "implemented;physical/platform validation remains separate",
+      "remaining": [],
+      "evidence": "Strict public types;18 new main pull/family tests;31 native/gateway and1 shipped browser worker to native test passed with no skips. Original clocks,all seven LSL formats,int64/strings,BrainFlow presets/row projections,cancellation,ownership and cleanup covered."
+    },
+    {
+      "id": "standard-ble",
+      "status": "implemented;physical validation remains separate",
+      "remaining": [],
+      "evidence": "17 new protocol/control tests,38 earlier standard BLE regressions and53 decoder/Capacitor/worker regressions passed. Published CGM CRC vector verified;GSS/glucose normative unit conflicts documented."
+    },
+    {
+      "id": "native-history",
+      "status": "history implementation complete;Samsung direct SDK and Apple validation gated",
+      "remaining": [
+        "Samsung direct history SDK requires owner-accepted SDK agreement and compatible physical phone;public documentation audited;Health Connect ingestion available",
+        "Apple Xcode/device validation"
+      ],
+      "evidence": "Health Connect32 families and HealthKit66 catalog families;12 Android SDK tests pass;all32 actual SDK synthetic fixtures normalize in JS.10 expansion tests,19 store regressions,6 common-source regressions and public types pass. HealthKit source uncompiled on Windows."
+    },
+    {
+      "id": "gated-cloud",
+      "status": "deferred by user;implementation requires approval",
+      "remaining": [],
+      "scope_decision": "User confirmed no approved documents and authorized exclusions/placeholders on2026-10-22. See packages/health-codec/GATED-INTEGRATIONS.md. Existing account controls and exports retained."
+    },
+    {
+      "id": "files",
+      "status": "implemented;real vendor export/browser validation remains separate",
+      "remaining": [],
+      "evidence": "25 focused EDF/BDF/XDF/XML/GPX/TCX tests pass, including actual Node workers. pyedflib0.1.42 output fixtures and pyxdf1.17.5 seven-format cross-checks pass. Raw clocks/counts/metadata,strict bounds,source backpressure and cancellation preserved;no third-party runtime dependencies."
+    },
+    {
+      "id": "transports",
+      "status": "feasible shared transports implemented;ANT+ profiles and physical/mobile validation gated",
+      "remaining": [
+        "ANT+ licensed device profile/network configuration and actual receiver validation",
+        "Physical USB/HID/RFCOMM sensors and mobile native adapters"
+      ],
+      "evidence": "16 HID/USB/ANT framing/RFCOMM worker tests,6 actual TCP loopback tests,53 existing decoder/nativeBLE/serial-worker regressions and public types pass. No universal device/driver compatibility claimed. See TRANSPORTS.md."
+    },
+    {
+      "id": "app-and-validation",
+      "status": "implemented and validated with synthetic native SDKs, Android emulator and isolated browser; live gates remain",
+      "remaining": [
+        "Physical sensors and USB/HID/RFCOMM/ANT+ receiver validation",
+        "Live account and Google Drive upload/permission validation where authorized",
+        "Apple Xcode/device and Samsung direct SDK agreement/physical phone"
+      ],
+      "evidence": "Owner-bound connection panel, memory-only preview, confirmed scalar/units/provenance into existing check-in and Drive sync queue; isolated Edge real CORS/owner rejection/repeated reads/navigation cleanup/mobile checks pass. Earlier Android SDK/emulator fixtures and app smoke checks passed. No raw/token persistence or live Google write."
+    }
+  ],
+  "repository_organization": {
+    "requested": "Devices in their own folders with clear protocol pointers",
+    "status": "implemented",
+    "integrationFolders": 53,
+    "registeredHardwareProfiles": 23,
+    "inertPublicImportsValidated": 70,
+    "guide": "packages/health-codec/INTEGRATIONS.md",
+    "catalog": "packages/health-codec/integration-catalog.json",
+    "validation": "Strict main/optional native public types;195 focused facade/source/export/file/Oura/WHOOP tests and53 decoder/Capacitor/worker tests pass. Native LSL/BrainFlow source moves validated separately."
+  },
+  "latest_user_steering": "Keep LSL/BrainFlow/gateway thorough;few-line consistent device workflows and backend integration;ship a demo server with HTTP/socket handles and worker threading.",
+  "server": {
+    "status": "implemented",
+    "guide": "packages/health-codec/SERVER.md",
+    "features": [
+      "inert typed device registry and host-owned setup/login mapping",
+      "common named getters/read/getData/start/stream over HTTP or sockets",
+      "dedicated HTTP/socket worker and per-session device workers",
+      "source owner/principal separation and authorization before/after reads",
+      "optional request mapping and awaited business hooks",
+      "bounded requests/streams/results, idle cleanup and worker deadlines",
+      "physical-resource leases and quarantine after unconfirmed cleanup",
+      "independent monotonic native watchdog for blocked FFI calls",
+      "exact typed arrays, int64, strings, native clocks and deduplicated raw/projection wire"
+    ],
+    "validation": {
+      "wireTests": 6,
+      "serverTests": 20,
+      "newNativeServerTests": 4,
+      "existingNativeGatewayRegressions": 32,
+      "appBoundaryTests": 2,
+      "publicTypes": "passed",
+      "browser": "isolated Edge desktop/mobile; synthetic data only",
+      "fullSuiteRerun": false,
+      "optionalPackageFiles": 27,
+      "mainPackageFiles": 492,
+      "iconsVerified": 30,
+      "appBrowserTest": "tests/device-collection.browser.mjs (npm run test:device-collection)",
+      "safeAppBuild": "Direct esbuild production build and tinybuild plain-IIFE development path pass without clearing shared .temp caches",
+      "workflowTests": 16,
+      "combinedNativeGatewayServerTests": 56
+    }
+  },
+  "validation_gates": [
+    "Four cloud mainstays deferred by user until approved specifications/access",
+    "Apple build and Samsung direct SDK/physical phone",
+    "Physical hardware/mobile transport/ANT+ device profiles",
+    "Live accounts and actual Drive uploads",
+    "Non-Windows native ABI, sustained throughput and multi-host timing"
+  ],
+  "streamlining": {
+    "status": "implemented",
+    "guide": "packages/health-codec/QUICKSTART.md",
+    "changes": [
+      "same typed start on local device and coordinator, retaining native .api access",
+      "remote start is one atomic server request and coalesces identical concurrent starts",
+      "URL-based client connection preserves explicit custom transports",
+      "source-defined typed commands with common authorization, deadlines and generation fencing",
+      "remote commands are host-allowlisted and preserve exact native outputs",
+      "BrainFlow describe/insertMarker and LSL describe/clockCorrection validated through native SDKs",
+      "capabilities reuse authenticated registration hints without extra network calls",
+      "stream settings sent once, cancellation remains separate from native data",
+      "remote batch signal handling and ordinary native signal fields preserved",
+      "pending/failed native shutdown cannot be bypassed by start",
+      "quickstart/server docs included in package and public-entry/guide presence checked"
+    ],
+    "validation": "16 new workflow tests;37 focused workflow/core checks,56 optional SDK/gateway/server checks with zero skips,strict main/optional/app types,Edge collection flow and492-file package checks pass. Main registered1054;full suite not rerun."
+  },
+  "integration_sweep": {
+    "status": "implemented",
+    "guide": "packages/health-codec/INTEGRATION-AUDIT.md",
+    "changes": [
+      "Native tools exposed only on .api; no alias, deprecation path or fallback",
+      "Sixteen configured cloud bindings and Bangle/Polar/Wear/BrainFlow/LSL factories owned by their integration folders",
+      "Known profile getter/decode-worker packet hints; BrainFlow Float64 rows/preset descriptors; honest dynamic firmware/LSL fields",
+      "Ride with GPS common binding added; native history reads fenced to immutable setup metric selection",
+      "All 53 folder route/source/handle/export pointers checked; 23 profiles and 70 public imports verified"
+    ],
+    "validation": {
+      "commonApiTests": 84,
+      "decoderCapacitorWorkerTests": 53,
+      "nativeGatewayServerTests": 56,
+      "totalFocusedTests": 193,
+      "strictPublicTypes": "passed",
+      "integrationFolders": 53,
+      "registeredHardwareProfiles": 23,
+      "inertPublicImports": 70,
+      "mainPackageFiles": 516,
+      "runtimeDependencies": 0,
+      "fullSuiteRerun": false,
+      "published": false
+    }
+  }
+}

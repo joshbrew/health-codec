@@ -1,0 +1,150 @@
+{
+  "schemaVersion": 1,
+  "integration": "empatica",
+  "reviewedAt": "2026-10-22",
+  "guide": "EMPATICA.md",
+  "independent": true,
+  "runtimeDependencies": 0,
+  "imports": [
+    "health-codec/files/empatica",
+    "health-codec/files/avro",
+    "health-codec/cloud/empatica",
+    "health-codec/files/recording-worker"
+  ],
+  "sourceAudit": [
+    {
+      "url": "https://www.empatica.com/research/e4-sunset",
+      "sha256": "f7a8313bbea68d40f5196da642e38a68668366853f2b2e0bb43c7451d80ae6ab",
+      "bytes": 645882,
+      "checked": "2026-10-22"
+    },
+    {
+      "url": "https://www.empatica.com/blog/decoding-wearable-sensor-signals-what-to-expect-from-your-e4-data/",
+      "sha256": "40362fc2a63d0d45317f4e832efd2c138e12ef078a0699369fc27cc31987ad58",
+      "bytes": 537408,
+      "checked": "2026-10-22"
+    },
+    {
+      "url": "https://www.empatica.com/cloud-api",
+      "sha256": "6470871612ba69b8a093d0f9cb36b08b1738269e84e165ea92867ba92f99b2fd",
+      "bytes": 719256,
+      "checked": "2026-10-22"
+    },
+    {
+      "url": "https://manuals.empatica.com/ehmp/careportal/data_access/v2.7e/en.pdf",
+      "sha256": "fd70b9f0274f46ac734c2f882fa30c17f28be9a7cc9dcbfaa62da7e4918197bb",
+      "bytes": 729795,
+      "checked": "2026-10-22"
+    },
+    {
+      "url": "https://avro.apache.org/docs/1.12.0/specification/",
+      "sha256": "228954567d4bde1e2cbe5f6d81ee383ab4a7077fc8bd5686a78576fd81336f8c",
+      "bytes": 163426,
+      "checked": "2026-10-22"
+    }
+  ],
+  "routes": {
+    "e4": {
+      "status": "archive-reader-implemented",
+      "formats": [
+        "ACC",
+        "BVP",
+        "EDA",
+        "TEMP",
+        "HR",
+        "IBI"
+      ],
+      "retirementDate": "2025-02-14",
+      "activeVendorSdkOrStreaming": false,
+      "zipExtraction": "host-owned",
+      "otherFiles": "info text retained by host; tags/unknown CSV layouts available as positional cells without guessed timestamp contracts"
+    },
+    "embraceplus": {
+      "status": "file-reader-and-host-object-driver-implemented",
+      "rawSensors": [
+        "accelerometer",
+        "gyroscope",
+        "temperature",
+        "eda",
+        "bvp",
+        "steps",
+        "tags",
+        "systolicPeaks"
+      ],
+      "rawWriterSchema": "embedded and authoritative; known sensor subtree validated; full actual vendor schemas/recordings not validated",
+      "avroCodecs": {
+        "null": "implemented",
+        "deflate": "bounded platform raw-DEFLATE; unavailable platforms fail explicitly",
+        "other": "explicit bounded host callback; Snappy hook must verify CRC32"
+      },
+      "biomarkerKinds": 30,
+      "reportKinds": 9,
+      "otherTypedTables": [
+        "metadata",
+        "demographics"
+      ],
+      "cloud": "host-approved study bucket/prefix and credentials; no signed-in account discovery or provisioning; no live requests tested",
+      "restAdministration": "approval-and-documentation-required; not implemented"
+    },
+    "otherModels": {
+      "EmbraceMini": "separate model/access audit required",
+      "Embrace2": "not implemented",
+      "EpiMonitor": "not implemented"
+    }
+  },
+  "commonFactories": [
+    "empaticaE4Device",
+    "empaticaBiomarkerDevice",
+    "empaticaRawDevice"
+  ],
+  "preservation": [
+    "native row/header cells",
+    "source rates and independent clocks",
+    "bigint microsecond/nanosecond epochs",
+    "all writer-schema fields and metadata bytes",
+    "encoded compressed blocks",
+    "blank/missing/zero distinction",
+    "future missing reasons/classification strings",
+    "duplicate report columns",
+    "no automatic unit/clock reconstruction or clinical classification"
+  ],
+  "storage": {
+    "readOnly": true,
+    "authorization": "host-owned; before/after reads/listings and around ingestion",
+    "scope": "immutable owner/target user/bucket/exact prefix",
+    "consistency": "If-Match + returned ETag for every exact range; list is not a transactional snapshot",
+    "polling": "explicit sequential bounded pass; checkpoint caller-owned; at-least-once idempotent ingestion; no timers or remote deletes"
+  },
+  "workers": {
+    "sharedRecordingRuntime": true,
+    "formats": [
+      "avro",
+      "embraceplus",
+      "empatica-e4",
+      "empatica-biomarker",
+      "empatica-report"
+    ],
+    "backpressure": "one acknowledged batch; owned data transfer; no per-sample messages",
+    "validation": "actual Node worker_threads synthetic imports; browser platform unvalidated"
+  },
+  "validation": {
+    "newFocusedTests": 41,
+    "affectedRegressionTests": 57,
+    "independentFixtures": "Apache Avro Python 1.12.0 writer + reader; original synthetic schemas/data and deterministic sync markers",
+    "limitsAndMalformedInput": true,
+    "commonWireRoundtrip": true,
+    "strictPublicTypes": "passed",
+    "actualVendorRecordings": false,
+    "physicalDevices": false,
+    "liveCloud": false,
+    "realAwsHttp": false,
+    "fullSuiteRerun": false
+  },
+  "remaining": [
+    "approved study credentials and production schema/codec/file validation",
+    "physical E4/EmbracePlus and browser/platform behavior",
+    "current approved vendor REST documentation before implementing account/study writes",
+    "independent model/entitlement audits for EmbraceMini/EpiMonitor/Embrace2"
+  ],
+  "published": false
+}

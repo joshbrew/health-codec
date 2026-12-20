@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "id": "realsense",
+  "name": "RealSense direct SDK sensor callbacks",
+  "kind": "integration",
+  "guide": "../../../REALSENSE.md",
+  "routes": [
+    {
+      "kind": "codec",
+      "status": "Typed fixed-layout SDK data/calibration/notifications and explicit acquisition provenance;conditional common handles preserve borrowed immutable owned bytes,with no backend import.",
+      "sources": [
+        "types.ts",
+        "codec.ts",
+        "device.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/realsense"
+      ]
+    },
+    {
+      "kind": "native",
+      "status": "Selected SDK2.59.1 baseline3/3 implemented/audited:direct exact callbacks/discovery/calibration/clocks,bounded cleanup,owned recording with post-exit format/hash/no-replace receipts,paused playback/initial seek,scalar option grants,explicit model/runtime/resource limits,full-HD worker HTTP and real offline package proof. Physical/vendor-runtime acceptance priority1,last.",
+      "sources": [
+        "../../../../health-codec-node/src/integrations/realsense/client.mjs",
+        "../../../../health-codec-node/src/integrations/realsense/bridge.py",
+        "../../../../health-codec-node/src/integrations/realsense/buffers.py",
+        "../../../../health-codec-node/src/integrations/realsense/control-client.mjs",
+        "../../../../health-codec-node/src/integrations/realsense/controls.py",
+        "../../../../health-codec-node/src/integrations/realsense/files.mjs"
+      ],
+      "entrypoints": [
+        "health-codec-node/realsense"
+      ]
+    }
+  ],
+  "shared": [
+    {
+      "path": "../../api/pull.ts",
+      "purpose": "Canonical exclusive demand reader/raw retention/backoff/cleanup"
+    },
+    {
+      "path": "../../rpc/wire.ts",
+      "purpose": "One lossless native/HTTP wire format"
+    },
+    {
+      "path": "../../../../health-codec-node/src/transports/process/wire-process.mjs",
+      "purpose": "Existing bounded owned process lifecycle"
+    },
+    {
+      "path": "../../../../health-codec-node/src/transports/process/python/health_wire.py",
+      "purpose": "Existing canonical Python framing/values"
+    },
+    {
+      "path": "../../../../health-codec-node/src/transports/files/recording-file.mjs",
+      "purpose": "Shared owned staging/post-exit format/hash/no-replace file publication;vendor options remain separate"
+    }
+  ],
+  "commonHandles": [
+    {
+      "name": "realSenseSourceDevice",
+      "source": "device.ts",
+      "import": "health-codec/local/realsense"
+    },
+    {
+      "name": "realSenseDevice",
+      "source": "../../../../health-codec-node/src/integrations/realsense/client.mjs",
+      "import": "health-codec-node/realsense"
+    }
+  ]
+}

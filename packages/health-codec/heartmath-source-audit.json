@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "id": "heartmath-source-audit",
+  "reviewedAt": "2026-10-31",
+  "status": "source-verification-in-progress",
+  "adapterImplemented": false,
+  "publicEntries": [],
+  "sources": [
+    {
+      "file": "emwave2-export.py",
+      "url": "https://github.com/matttrent/emwave2-export/blob/23faeb28eaec074d9553d76d636ad6a5c45640cf/emwave2-export.py",
+      "bytes": 7784,
+      "sha256": "13a9b9c2eda16808f9702fdfa9f6655c45c64f21dd6014dd9eda064338af02f3",
+      "boundary": "Historical DB9/session exporter;native struct order and scaled EP output are not ingestion defaults.",
+      "executed": false,
+      "packaged": false
+    },
+    {
+      "file": "emwave.emdb.txt",
+      "url": "https://github.com/quentinsence/hrv/blob/8e579c815af6bf11854670f4baa504687dabb953/emwave.emdb.txt",
+      "bytes": 4696,
+      "sha256": "82de21930734396118c232fcf61e209c6ab56ceafde8196f08be4ca5368bebb3",
+      "boundary": "Original schema notes;unknown units/fields stay explicit,no current vendor-schema claim.",
+      "executed": false,
+      "packaged": false
+    },
+    {
+      "file": "hrv.r",
+      "url": "https://github.com/quentinsence/hrv/blob/8e579c815af6bf11854670f4baa504687dabb953/hrv.r",
+      "bytes": 9215,
+      "sha256": "b582426f3686becf52b1a31af5471b6a055db7e778cbbd7e9891c20579b691ae",
+      "boundary": "Original reader/endian mapping;nonpositive-value filtering and derived metrics not copied.",
+      "executed": false,
+      "packaged": false
+    }
+  ],
+  "manufacturerSources": [
+    {
+      "url": "https://kb.heartmath.com/en/is-there-a-heartmath-sdk-or-api-for-developers",
+      "boundary": "No public hardware SDK/API."
+    },
+    {
+      "url": "https://kb.heartmath.com/en/emwave-pro/sampled-vs-live-ibi-data",
+      "boundary": "Per-beat LiveIBI versus500ms SampledIBI,4byte integer description;container/endian/current units not inferred."
+    },
+    {
+      "url": "https://help.heartmath.com/emwave-pro/exporting-emwave-pro-session-data/",
+      "boundary": "V2 XML/RR export workflow,not a complete schema."
+    },
+    {
+      "url": "https://cdn.quantumintech.com/emwave-pro-library/export_sessions.html",
+      "boundary": "Session JSON and XML workflow,not actual expected shapes."
+    },
+    {
+      "url": "https://help.heartmath.com/emwave-pro/how-to-convert-an-emwave-pro-data-file-export-in-json-format-to-an-excel-readable-format/",
+      "boundary": "Unix timestamp discussion,not all per-field timing contracts."
+    }
+  ],
+  "selectedNext": "Reconcile exact historical DB9 native session/schema/array/endian/owner contracts before independent typed decoder;then optional read-only worker-owned database route.",
+  "unverified": [
+    "Current JSON/XML/RR/assessment CSV exact schemas/fixtures",
+    "Current database versions and Pulse availability/calibration/rates",
+    "Flag alignment/unknown fields/clock semantics",
+    "Proprietary live hardware protocol and coherence algorithm"
+  ],
+  "guide": "HEARTMATH-SOURCE-AUDIT.md",
+  "historicalRecord": true,
+  "currentImplementationRef": "heartmath-final-audit.json",
+  "initialImplementationRef": "heartmath-step1-audit.json"
+}

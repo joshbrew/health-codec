@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-11-01",
+  "priority": 7,
+  "target": "artinis-depth",
+  "status": "in_progress",
+  "completedSteps": 1,
+  "totalSteps": 3,
+  "adapterImplemented": true,
+  "scope": "Selected Artinis depth1/3:canonical typed observed-LSL config/factory and optional bounded publisher descriptor pins,owned pre-read validation,full raw channels/XML/clocks/precision and shared NIRS batch-label checks. No label-based optode/quantity inference,direct radio/vendor SDK,physical/current model or recording acceptance claim. Native/gateway/scoped recording depth and final audit next.",
+  "sources": [
+    {
+      "url": "https://artinis.com/oxysoft",
+      "boundary": "Manufacturer live LSL and separate standard recording/export route,not universal channel/metadata/radio contract."
+    },
+    {
+      "url": "https://artinis.com/brite-connect",
+      "boundary": "Manufacturer Brite-family LSL/event/recording route,not all-model direct radio/SDK contract."
+    },
+    {
+      "url": "https://artinis.com/blogpost-all/2021/fnirs-analysis-toolbox-oxysoft",
+      "boundary": "Version-specific acquisition manual accompanies installed/shipped software;processing provenance must be established for actual setup."
+    },
+    {
+      "url": "https://github.com/lpollonini/phoebe/blob/f3baf397486c0cb6d5f89bc8f14420c5f5cc4868/subfunctions/parse_fnirs_channels_oxysoft.m",
+      "commit": "f3baf397486c0cb6d5f89bc8f14420c5f5cc4868",
+      "gitBlob": "074d361b2fe81635c82db33682949c9d9f8c4025",
+      "boundary": "Original-author historical label-assumption consumer inspected only;not copied/executed/packaged or treated as universal vendor contract."
+    }
+  ],
+  "publicEntries": [
+    "health-codec/local/artinis",
+    "health-codec/local/nirs"
+  ],
+  "contract": {
+    "canonicalFactory": "artinisDevice",
+    "configFactory": "artinisConfig",
+    "metric": "nirs",
+    "nativeTools": ".api",
+    "publisherRequired": false,
+    "minimumProfile": "explicit UID/channel/unit",
+    "publisherFence": "all observed canonical descriptor fields,all channel keys/units/labels/order and opaque XML",
+    "hostSoftwareDeclaration": [
+      "OxySoft",
+      "Brite Connect"
+    ],
+    "firmwareAttestation": false,
+    "labelMeaningInference": false,
+    "physicalModelProfilesAdded": 0
+  },
+  "resources": {
+    "maxPublisherChannels": 4096,
+    "maxPublisherTextCodeUnits": 131072,
+    "xmlMaxCodeUnits": 131072,
+    "publisherChecksPerSetup": 1,
+    "publisherChecksPerFrame": 0,
+    "addedWaveformCopies": 0,
+    "backgroundPolling": 0,
+    "perFrameWorkers": 0,
+    "optionalBackendDependencies": 0
+  },
+  "validation": {
+    "newTests": 10,
+    "sharedNirsAndObelabRegressions": 28,
+    "totalFocusedTests": 38,
+    "strictCoreAndNodeTypes": true,
+    "browserWorkerFrames": 4096,
+    "readsBeforeGet": 0,
+    "idlePrefetchReads": 0,
+    "rawUnselectedChannelsPreserved": true,
+    "isolatedCoreOnlyInstall": true,
+    "optionalBackendsInstalled": 0,
+    "physicalHardware": false
+  },
+  "remaining": [
+    "Exact optional native/gateway workflow and scoped standard recordings;model/version/ownership/metadata pipeline boundaries",
+    "Final source/model/resource/access audit;undocumented radio/proprietary files remain unimplemented",
+    "Physical/current acquisition acceptance remains priority1,last"
+  ],
+  "implementationRefs": [
+    "packages/health-codec/ARTINIS.md",
+    "packages/health-codec/artinis-step1-audit.json",
+    "packages/health-codec/src/local/artinis.ts",
+    "packages/health-codec/src/integrations/artinis/device.ts",
+    "packages/health-codec/src/integrations/artinis/integration.json",
+    "packages/health-codec/src/integrations/artinis/README.md",
+    "packages/health-codec/src/integrations/nirs/lsl.ts",
+    "packages/health-codec/tests/artinis.test.mjs",
+    "packages/health-codec/tests/fixtures/artinis.mjs",
+    "packages/health-codec/tests/consumer-artinis.ts",
+    "packages/health-codec/scripts/check-artinis-browser.mjs",
+    "packages/health-codec/scripts/check-artinis-installed.mjs",
+    "packages/health-codec/scripts/check-artinis-audit.mjs",
+    "packages/health-codec/assets/icons/artinis.svg"
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "sdkVersion": "3.17.7",
+  "reviewedAt": "2026-11-04",
+  "url": "https://www.forcedimension.com/software/sdk",
+  "archive": "https://downloads.forcedimension.com/sdk/sdk-3.17.7-linux-x86_64-gcc.tar.gz",
+  "sources": [
+    {
+      "path": "include/dhdc.h",
+      "bytes": 24919,
+      "sha256": "a2966f07c4f6242eeaf275a7cefe5a3d2114e03cb1825c5d9239018decb5c067"
+    },
+    {
+      "path": "include/drdc.h",
+      "bytes": 7430,
+      "sha256": "4752c05342f18e3e96edb06a21499b24433474f05edca0b7cb468e9be7b3d163"
+    },
+    {
+      "path": "doc/dhd/dhdc_8h.html",
+      "bytes": 540131,
+      "sha256": "1aec2d274760923aa0127b4dae9a7f757e010167d30dda66c713c1f5408e749c"
+    },
+    {
+      "path": "doc/drd/drdc_8h.html",
+      "bytes": 166558,
+      "sha256": "12039c5b3c492e64aa0109b8139bd6e5ccba8f9cc1525b6ba1314db7dc622c03"
+    },
+    {
+      "path": "doc/licenses/license.txt",
+      "bytes": 8398,
+      "sha256": "087277474ea0e7db7224ccd55d4f33a5bbbe3d39804828e45099b78bb3e888d3"
+    }
+  ],
+  "counts": {
+    "dhd": 166,
+    "drd": 67,
+    "constants": 90,
+    "errors": 23
+  },
+  "scope": "ABI facts only;not a native binding,SDK redistribution,model acceptance or actuator executor."
+}

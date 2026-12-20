@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "id": "sysmex-cn",
+  "name": "Sysmex CN-series9.03 typed ASTM reports",
+  "kind": "integration",
+  "guide": "../../../SYSMEX-CN.md",
+  "routes": [
+    {
+      "kind": "codec",
+      "status": "Selected CN9.03 receive-only software3/3:130typed fields,four explicit model labels,146default references/20platelet evaluations,CAL/LOT/QC/MDA/mixing/image views and final model/resource audit. No firmware/region/physical/all-model or clinical inference.",
+      "sources": [
+        "fields.json",
+        "models.ts",
+        "field-map.ts",
+        "parser.ts",
+        "results.ts",
+        "references.json",
+        "reference.ts",
+        "views.ts"
+      ],
+      "entrypoints": [
+        "health-codec/clinical/sysmex-cn"
+      ]
+    },
+    {
+      "kind": "serial",
+      "status": "Selected3/3 canonical owned common/native serial or passive mirror;explicit host UART/ACK policy,own-data startup cancellation and source/model pins;Web Serial simulation and cleanup proof,physical acceptance pending.",
+      "sources": [
+        "client.ts",
+        "device.ts",
+        "../../transports/serial/byte-port.ts"
+      ],
+      "entrypoints": [
+        "health-codec/clinical/sysmex-cn",
+        "health-codec/local/serial-port"
+      ]
+    },
+    {
+      "kind": "native",
+      "status": "Selected3/3 optional Node accepted plain TCP IPU-client/host-server and worker HTTP;concrete port/socket hints,model-specific demo source labels,listener failed-bind/abort/rebind and offline proofs. No vendor backend download or physical acceptance.",
+      "sources": [
+        "client.ts",
+        "device.ts",
+        "../../../../health-codec-node/src/transports/network/tcp-port.mjs",
+        "../../../../health-codec-node/examples/sysmex-cn-devices.mjs"
+      ],
+      "entrypoints": [
+        "health-codec/clinical/sysmex-cn",
+        "health-codec-node/ports",
+        "health-codec-node/server"
+      ]
+    }
+  ],
+  "shared": [
+    {
+      "path": "../astm/application.ts",
+      "purpose": "Canonical bounded H/L application parser,raw text/field splitting and field projection"
+    },
+    {
+      "path": "../astm/types.ts",
+      "purpose": "Canonical native field/record/report/limit/error types"
+    },
+    {
+      "path": "../astm/message-client.ts",
+      "purpose": "Canonical complete-report cursor,raw frames,budgets and cleanup receipt"
+    },
+    {
+      "path": "../astm/client.ts",
+      "purpose": "Canonical byte source ownership,deadlines/cancellation,awaited callbacks and explicit ACK policy"
+    },
+    {
+      "path": "../../api/pull.ts",
+      "purpose": "Canonical typed setup,getEvents/stream,disconnect and native .api lifetime"
+    }
+  ],
+  "commonHandles": [
+    {
+      "name": "sysmexCnDevice",
+      "source": "device.ts",
+      "import": "health-codec/clinical/sysmex-cn"
+    }
+  ]
+}

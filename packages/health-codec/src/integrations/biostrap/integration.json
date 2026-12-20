@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "id": "biostrap",
+  "name": "biostrap",
+  "kind": "integration",
+  "guide": "../../../BIOSTRAP.md",
+  "routes": [
+    {
+      "kind": "cloud",
+      "status": "implemented",
+      "sources": [
+        "cloud/biostrap-admin.ts",
+        "cloud/biostrap-data.ts",
+        "cloud/biostrap-node.d.ts",
+        "cloud/biostrap-node.mjs",
+        "cloud/biostrap-routes.ts",
+        "cloud/biostrap.ts",
+        "cloud/expected-biostrap.ts",
+        "device.ts"
+      ],
+      "entrypoints": [
+        "health-codec/cloud/biostrap"
+      ]
+    }
+  ],
+  "shared": [],
+  "commonHandles": [
+    {
+      "name": "biostrapDevice",
+      "source": "device.ts",
+      "import": "health-codec/api/sources"
+    }
+  ]
+}

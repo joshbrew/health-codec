@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">health-codec local test</string>
+    <string name="title_activity_main">health-codec local test</string>
+    <string name="package_name">org.healthcodec.smoke</string>
+    <string name="custom_url_scheme">org.healthcodec.smoke</string>
+</resources>

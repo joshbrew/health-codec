@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-11-01",
+  "manufacturer": "TELEMED",
+  "primaryPage": "https://pcultrasound.com/research/research_tools/",
+  "baseManifest": "source.json",
+  "baseManifestSha256": "f66717d4b478b1236fd04ddd10af0ffef387072ecf4ad123662b99a5e76acebf",
+  "archive": {
+    "url": "https://www.pcultrasound.com/resources/research/files/ArtUs_RF_Tools/sample_RF_bin_files.zip",
+    "bytes": 314520006,
+    "sha256": "d6cad81d3d7abdf7dfa413e3d6288a0e6a5369ab4079a654ac6af9d95be08892"
+  },
+  "recordings": {
+    "beamformed-samples/sample_RF_bin_files/12.07.03_19-02-2019_L15-7H40-A5.bin": {
+      "bytes": 37710744,
+      "sha256": "3e8bef427f2e9b506a8b2147dd752fcaf45a45558899ba9d2b66121681ae68e6",
+      "format": "untagged-rf"
+    },
+    "beamformed-samples/sample_RF_bin_files/12.07.08_19-02-2019_L15-7H40-A5.bin": {
+      "bytes": 37167500,
+      "sha256": "c01f149158f22b8425c05d9a9d27ad645b0134beb49ed6b8a00a1b1c2338622f",
+      "format": "untagged-rf"
+    },
+    "beamformed-samples/sample_RF_bin_files/15.26.45_13-03-2019_L15-7H40-A5.bin": {
+      "bytes": 49583868,
+      "sha256": "67fbb32718bec25e7a19f83880ce384500e140050bc4b001a83c06dea067fd5c",
+      "format": "untagged-rf"
+    },
+    "beamformed-samples/sample_RF_bin_files/15.33.49_21-02-2019_L15-7H40-A5.bin": {
+      "bytes": 86004204,
+      "sha256": "34b47d0ab0fa50133730d49646b4761f9c353ce2c8ab79480b967eba8d457e6b",
+      "format": "untagged-rf"
+    },
+    "beamformed-samples/sample_RF_bin_files/16.18.05_27-10-2017_C5-2H60-A5.bin": {
+      "bytes": 121372344,
+      "sha256": "3522482eb05a12e0d040178e286255690445aed370aeec49f328a70202dd788d",
+      "format": "untagged-rf"
+    },
+    "beamformed-samples/sample_RF_bin_files/16.34.00_27-10-2017_L18-10H30-A4.bin": {
+      "bytes": 69402434,
+      "sha256": "14a37e74730c62400877ecdc5792433c897d3dbdd9949a54e9e41b47ea18e2e3",
+      "format": "untagged-rf"
+    },
+    "beamformed-samples/sample_RF_bin_files/16.57.50_27-10-2017_P5-1S15-A6.bin": {
+      "bytes": 84849316,
+      "sha256": "73d7e8a5433ce99044e62bed76652c9b98287d35e72f4ad2159b4bdade1974fc",
+      "format": "untagged-rf"
+    },
+    "beamformed-samples/sample_RF_bin_files/17.33.55_27-10-2017_L15-7H40-A5.bin": {
+      "bytes": 71049052,
+      "sha256": "53759cd9f1e6fae64cf3b3e2fa081120f781407ba00d1967fe33ae5fda3e415f",
+      "format": "untagged-rf"
+    },
+    "python-reader/Python_Scripts_ver5/Python_Scripts/11.56.44_01-04-2019_L15-7H40-A5.bin": {
+      "bytes": 49517572,
+      "sha256": "99e2d9872c91c2a51f216d727d339281c0bb5d22ce1d54d8f2a427ffecef6d3b",
+      "format": "untagged-rf"
+    },
+    "python-reader/Python_Scripts_ver5/Python_Scripts/14.47.41_23-06-2021_C5-2H60-A5.bin": {
+      "bytes": 932814,
+      "sha256": "465d312b18f1e6abbd7b51aa6ba7d6b9ff461ca746dae855b2d9bc74647277c7",
+      "format": "RF0003"
+    }
+  },
+  "hashesAreLocalIntegrityPins": true,
+  "publisherSignatures": false,
+  "vendorCodeExecuted": false,
+  "referenceRecordingsBundled": false
+}

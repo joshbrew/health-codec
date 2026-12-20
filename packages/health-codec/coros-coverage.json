@@ -1,0 +1,547 @@
+{
+  "reviewedAt": "2026-10-22",
+  "status": "MCP read implementation;live account/platform validation pending",
+  "sources": [
+    {
+      "url": "https://github.com/coroslab/COROS-MCP/blob/main/docs/en/tools.md",
+      "sha256": "fbd7d352a1c3bdb64fd9e9fffab121797b10114b19903ba279c88ae67c1d16e1"
+    },
+    {
+      "url": "https://github.com/coroslab/COROS-MCP/blob/main/skill/coros_mcp_login_gateway/scripts/coros_mcp_login.py"
+    },
+    {
+      "url": "https://modelcontextprotocol.io/specification/2025-06-18/basic/transports"
+    }
+  ],
+  "readTools": {
+    "querySportRecords": {
+      "description": "Find activities by date, sport, distance, duration, average pace, and location for detail queries, segment analysis, or FIT downloads.",
+      "properties": {
+        "startDate": {
+          "kind": "string",
+          "description": "Start date in yyyyMMdd format; pass \"\" to use six days before the end date."
+        },
+        "endDate": {
+          "kind": "string",
+          "description": "End date in yyyyMMdd format; pass \"\" to use today in the COROS account timezone."
+        },
+        "sportTypeCodes": {
+          "kind": "integer[]",
+          "description": "List of activity sport codes; pass [65535] to include all sports."
+        },
+        "minDistanceKm": {
+          "kind": "number",
+          "description": "Minimum distance in km; pass 0 to disable this filter."
+        },
+        "maxDistanceKm": {
+          "kind": "number",
+          "description": "Maximum distance in km; pass 0 to disable this filter."
+        },
+        "minDurationMinutes": {
+          "kind": "integer",
+          "description": "Minimum duration in minutes; pass 0 to disable this filter."
+        },
+        "maxDurationMinutes": {
+          "kind": "integer",
+          "description": "Maximum duration in minutes; pass 0 to disable this filter."
+        },
+        "maxAveragePace": {
+          "kind": "string",
+          "description": "Maximum average pace, such as 5:30 for 5 minutes 30 seconds/km; pass \"\" to disable this filter."
+        },
+        "locationKeyword": {
+          "kind": "string",
+          "description": "Location keyword; pass \"\" to disable this filter."
+        },
+        "limit": {
+          "kind": "integer",
+          "description": "Maximum records to return; use 20 when no count is specified."
+        }
+      },
+      "required": [
+        "startDate",
+        "endDate",
+        "sportTypeCodes",
+        "minDistanceKm",
+        "maxDistanceKm",
+        "minDurationMinutes",
+        "maxDurationMinutes",
+        "maxAveragePace",
+        "locationKeyword",
+        "limit"
+      ],
+      "exports": false
+    },
+    "getActivityDetail": {
+      "description": "View detailed data for one completed activity.",
+      "properties": {
+        "labelId": {
+          "kind": "string",
+          "description": "Activity identifier obtained from the activity list."
+        },
+        "sportType": {
+          "kind": "integer",
+          "description": "Sport code for that activity; use the value returned with the activity."
+        }
+      },
+      "required": [
+        "labelId",
+        "sportType"
+      ],
+      "exports": false
+    },
+    "analyzeActivityDetail": {
+      "description": "Summarize the main metrics of one activity in English, with a conclusion, key findings, and a recommendation.",
+      "properties": {
+        "labelId": {
+          "kind": "string",
+          "description": "Activity identifier obtained from the activity list."
+        },
+        "sportType": {
+          "kind": "integer",
+          "description": "Sport code for that activity; use the value returned with the activity."
+        },
+        "focus": {
+          "kind": "string",
+          "description": "Summary focus: pace/speed keywords or heart rate/hr keywords, case-insensitive. Pass \"\" when no focus is specified."
+        }
+      },
+      "required": [
+        "labelId",
+        "sportType",
+        "focus"
+      ],
+      "exports": false
+    },
+    "queryActivityLapData": {
+      "description": "Query the recorded laps or segments of an activity.",
+      "properties": {
+        "labelId": {
+          "kind": "string",
+          "description": "Activity identifier obtained from the activity list."
+        },
+        "sportType": {
+          "kind": "integer",
+          "description": "Sport code for that activity; use the value returned with the activity."
+        }
+      },
+      "required": [
+        "labelId",
+        "sportType"
+      ],
+      "exports": false
+    },
+    "queryCustomActivityLapData": {
+      "description": "Query data for a selected time window within one activity, such as the last five minutes.",
+      "properties": {
+        "labelId": {
+          "kind": "string",
+          "description": "Activity identifier obtained from the activity list."
+        },
+        "sportType": {
+          "kind": "integer",
+          "description": "Sport code for that activity; use the value returned with the activity."
+        },
+        "startTimestamp": {
+          "kind": "integer",
+          "description": "Start of the selected window as a Unix timestamp in seconds."
+        },
+        "endTimestamp": {
+          "kind": "integer",
+          "description": "End of the selected window as a Unix timestamp in seconds."
+        }
+      },
+      "required": [
+        "labelId",
+        "sportType",
+        "startTimestamp",
+        "endTimestamp"
+      ],
+      "exports": false
+    },
+    "downloadActivityFitFiles": {
+      "description": "Download FIT files for one or more activities for analysis in clients that can receive and parse files.",
+      "properties": {
+        "labelId": {
+          "kind": "string",
+          "description": "Activity identifier for a single-activity query."
+        },
+        "sportType": {
+          "kind": "integer",
+          "description": "Activity sport code; required when labelId is supplied."
+        },
+        "startDate": {
+          "kind": "string",
+          "description": "Start date in yyyyMMdd format for a date-range query; defaults to today in the COROS account timezone."
+        },
+        "endDate": {
+          "kind": "string",
+          "description": "End date in yyyyMMdd format; defaults to startDate."
+        },
+        "limit": {
+          "kind": "integer",
+          "description": "Maximum files per call; defaults to 5, with a maximum of 10."
+        }
+      },
+      "required": [],
+      "exports": true
+    },
+    "queryActivityFitFileDownloadUrls": {
+      "description": "Get original FIT file download links when the client cannot receive FIT files directly.",
+      "properties": {
+        "labelId": {
+          "kind": "string",
+          "description": "Activity identifier for a single-activity query."
+        },
+        "sportType": {
+          "kind": "integer",
+          "description": "Activity sport code; required when labelId is supplied."
+        },
+        "startDate": {
+          "kind": "string",
+          "description": "Start date in yyyyMMdd format for a date-range query; defaults to today in the COROS account timezone."
+        },
+        "endDate": {
+          "kind": "string",
+          "description": "End date in yyyyMMdd format; defaults to startDate."
+        },
+        "limit": {
+          "kind": "integer",
+          "description": "Maximum files per call; defaults to 5, with a maximum of 10."
+        }
+      },
+      "required": [],
+      "exports": true
+    },
+    "queryDailyHealthData": {
+      "description": "Query overall daily health data for recent days.",
+      "properties": {
+        "days": {
+          "kind": "integer",
+          "description": "Number of recent days to query; defaults to 7."
+        }
+      },
+      "required": [],
+      "exports": false
+    },
+    "querySleepOverview": {
+      "description": "Query sleep scores, main sleep, and naps.",
+      "properties": {
+        "startDate": {
+          "kind": "string",
+          "description": "Start date in yyyyMMdd format; when only endDate is supplied, query that date."
+        },
+        "endDate": {
+          "kind": "string",
+          "description": "End date in yyyyMMdd format; defaults to startDate. If both dates are omitted, use days."
+        },
+        "days": {
+          "kind": "integer",
+          "description": "Number of recent days to query; defaults to 7."
+        }
+      },
+      "required": [],
+      "exports": false
+    },
+    "querySleepHrv": {
+      "description": "View heart rate variability (HRV) during sleep and its COROS assessment.",
+      "properties": {
+        "startDate": {
+          "kind": "string",
+          "description": "Start date in yyyyMMdd format. Pass \"\" to query only endDate; pass \"\" for both dates to query recent days."
+        },
+        "endDate": {
+          "kind": "string",
+          "description": "End date in yyyyMMdd format. Pass \"\" to use startDate; if both dates are empty, use days."
+        },
+        "days": {
+          "kind": "integer",
+          "description": "Number of recent days, up to 7; use 7 when no count is specified. Still required, but ignored when dates are specified."
+        }
+      },
+      "required": [
+        "startDate",
+        "endDate",
+        "days"
+      ],
+      "exports": false
+    },
+    "queryAvgHeartRate": {
+      "description": "Query daily average heart rate and trends.",
+      "properties": {
+        "startDate": {
+          "kind": "string",
+          "description": "Start date in yyyyMMdd format; when only endDate is supplied, query that date."
+        },
+        "endDate": {
+          "kind": "string",
+          "description": "End date in yyyyMMdd format; defaults to startDate. If both dates are omitted, use days."
+        },
+        "days": {
+          "kind": "integer",
+          "description": "Number of recent days to query; defaults to 7."
+        }
+      },
+      "required": [],
+      "exports": false
+    },
+    "queryRestingHeartRate": {
+      "description": "Query resting heart rate for recent days.",
+      "properties": {
+        "days": {
+          "kind": "integer",
+          "description": "Number of recent days to query; defaults to 7."
+        }
+      },
+      "required": [],
+      "exports": false
+    },
+    "queryStressLevel": {
+      "description": "Query daily average stress trends.",
+      "properties": {
+        "days": {
+          "kind": "integer",
+          "description": "Number of recent days to query; defaults to 7."
+        }
+      },
+      "required": [],
+      "exports": false
+    },
+    "queryHealthCheckTimeSeries": {
+      "description": "Find the latest available complete wellness check.",
+      "properties": {
+        "startDate": {
+          "kind": "string",
+          "description": "Start date in yyyyMMdd format. Pass \"\" to query only endDate; pass \"\" for both dates to query recent days."
+        },
+        "endDate": {
+          "kind": "string",
+          "description": "End date in yyyyMMdd format. Pass \"\" to use startDate; if both dates are empty, use days."
+        },
+        "days": {
+          "kind": "integer",
+          "description": "Number of recent days, up to 7; use 7 when no count is specified. Still required, but ignored when dates are specified."
+        }
+      },
+      "required": [
+        "startDate",
+        "endDate",
+        "days"
+      ],
+      "exports": false
+    },
+    "queryStressTimeSeries": {
+      "description": "View stress changes over time for the selected dates.",
+      "properties": {
+        "startDate": {
+          "kind": "string",
+          "description": "Start date in yyyyMMdd format. Pass \"\" to query only endDate; pass \"\" for both dates to query recent days."
+        },
+        "endDate": {
+          "kind": "string",
+          "description": "End date in yyyyMMdd format. Pass \"\" to use startDate; if both dates are empty, use days."
+        },
+        "days": {
+          "kind": "integer",
+          "description": "Number of recent days, up to 7; use 1 when no count is specified. Still required, but ignored when dates are specified."
+        }
+      },
+      "required": [
+        "startDate",
+        "endDate",
+        "days"
+      ],
+      "exports": false
+    },
+    "queryRecoveryStatus": {
+      "description": "Query the current recovery level.",
+      "properties": {},
+      "required": [],
+      "exports": false
+    },
+    "queryMenstruationCycles": {
+      "description": "Query menstrual status, phases, cycle ranges, and notes.",
+      "properties": {
+        "startDay": {
+          "kind": "integer",
+          "description": "Start date as an integer in yyyyMMdd format; omitted or 0 uses 30 days before today. Dates use the COROS account timezone."
+        },
+        "endDay": {
+          "kind": "integer",
+          "description": "End date as an integer in yyyyMMdd format; omitted or 0 uses 365 days after today. Dates use the COROS account timezone."
+        }
+      },
+      "required": [],
+      "exports": false
+    },
+    "queryFitnessAssessmentOverview": {
+      "description": "View current fitness and running ability assessments.",
+      "properties": {},
+      "required": [],
+      "exports": false
+    },
+    "queryTrainingLoadAssessment": {
+      "description": "Review whether recent training load is appropriate.",
+      "properties": {
+        "days": {
+          "kind": "integer",
+          "description": "Number of recent days to query; defaults to 7."
+        }
+      },
+      "required": [],
+      "exports": false
+    },
+    "queryTrainingSchedule": {
+      "description": "Query workouts scheduled for a day, the current week, or a date range.",
+      "properties": {
+        "startDate": {
+          "kind": "string",
+          "description": "Start date in yyyyMMdd format. Omitting both dates queries the current Monday–Sunday week."
+        },
+        "endDate": {
+          "kind": "string",
+          "description": "End date in yyyyMMdd format. With only startDate, query that day; with only endDate, start from today. Reversed endpoints are swapped."
+        }
+      },
+      "required": [],
+      "exports": false
+    },
+    "queryTrainingPlanLibrary": {
+      "description": "Find existing training plans by execution status, source, and length.",
+      "properties": {
+        "statusList": {
+          "kind": "integer[]",
+          "description": "0=not started, 1=in progress, 2=completed; defaults to [1]. Use [0,1,2] for all statuses. An empty array is not allowed."
+        },
+        "planType": {
+          "kind": "string",
+          "description": "Source filter: official, custom, or mcp."
+        },
+        "weeks": {
+          "kind": "integer",
+          "description": "Plan length filter in weeks."
+        },
+        "cursor": {
+          "kind": "string",
+          "description": "Continues to the next page. Omit for the first query; use the previous result for subsequent pages."
+        }
+      },
+      "required": [],
+      "exports": false
+    },
+    "queryTrainingPlanDetails": {
+      "description": "View the plan summary, all training phases, and workouts within selected dates.",
+      "properties": {
+        "planId": {
+          "kind": "string",
+          "description": "Plan identifier from the plan list or creation result; pass it as a string."
+        },
+        "startDay": {
+          "kind": "string",
+          "description": "Window start date in yyyyMMdd format."
+        },
+        "endDay": {
+          "kind": "string",
+          "description": "Window end date in yyyyMMdd format; the window is limited to 28 days."
+        }
+      },
+      "required": [
+        "planId"
+      ],
+      "exports": false
+    },
+    "queryWorkoutLibrary": {
+      "description": "Find workouts saved in the workout library.",
+      "properties": {
+        "sportType": {
+          "kind": "integer",
+          "description": "Workout sport code: 1=running, 2=cycling, 3=swimming, 4=strength, 5=trail running."
+        },
+        "courseType": {
+          "kind": "string",
+          "description": "Source filter: official, custom, or mcp."
+        }
+      },
+      "required": [],
+      "exports": false
+    },
+    "queryWorkoutDetails": {
+      "description": "View the content of a workout in the library.",
+      "properties": {
+        "workoutId": {
+          "kind": "string",
+          "description": "Workout identifier from the library or creation result; pass it as a string."
+        }
+      },
+      "required": [
+        "workoutId"
+      ],
+      "exports": false
+    },
+    "queryScheduledWorkoutDetails": {
+      "description": "Read one standalone workout already scheduled on a date.",
+      "properties": {
+        "date": {
+          "kind": "string",
+          "description": "Workout date located in the calendar, in yyyyMMdd format."
+        },
+        "idInPlan": {
+          "kind": "string",
+          "description": "Identifier for the workout on that date, obtained from the calendar or scheduling result; pass it as a string, not a library workout identifier."
+        }
+      },
+      "required": [
+        "date",
+        "idInPlan"
+      ],
+      "exports": false
+    },
+    "queryUserInfo": {
+      "description": "Query the currently authorized account’s profile.",
+      "properties": {},
+      "required": [],
+      "exports": false
+    },
+    "queryDevices": {
+      "description": "View COROS devices bound to the currently authorized account.",
+      "properties": {},
+      "required": [],
+      "exports": false
+    }
+  },
+  "readCount": 27,
+  "exportToolsRequireOptIn": true,
+  "protocol": {
+    "version": "2025-06-18",
+    "initialize": true,
+    "sessionHeaders": true,
+    "postJsonAndSse": true,
+    "maxPending": 1,
+    "backgroundStreams": false,
+    "replay": false,
+    "serverSampling": false
+  },
+  "oauth": [
+    "explicit public-client registration",
+    "one-use host state",
+    "S256 verifier and resource binding",
+    "code exchange",
+    "serialized host refresh/persistence"
+  ],
+  "gaps": [
+    "Partner REST API approval and full reference remain separate",
+    "Native MCP results are often prose; no numeric health schemas invented",
+    "No complete raw history/deletion mirror contract",
+    "No live OAuth,regional account,CORS,watch or actual FIT output validation",
+    "Host owns callback transaction validation,credential/identity mapping and polling quotas",
+    "HTTP cancellation does not prove remote tool cancellation;explicit session cleanup required"
+  ],
+  "validation": {
+    "focusedTests": 15,
+    "strictTypes": "pending final pass",
+    "actualLoopback": "passed;synthetic tokens",
+    "liveAccount": false,
+    "physicalHardware": false,
+    "runtimeDependencies": 0
+  }
+}

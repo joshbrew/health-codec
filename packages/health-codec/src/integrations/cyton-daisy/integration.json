@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "id": "cyton-daisy",
+  "name": "cyton-daisy",
+  "kind": "integration",
+  "guide": "../../../DEVICE-PROFILES.md",
+  "routes": [
+    {
+      "kind": "serial",
+      "status": "implemented",
+      "sources": [
+        "profile.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/devices/worker"
+      ]
+    }
+  ],
+  "shared": [
+    {
+      "label": "Shared family decoder / settings",
+      "path": "../cyton"
+    }
+  ],
+  "profile": {
+    "id": "cyton-daisy",
+    "bluetooth": null,
+    "serial": {
+      "baudRate": 115200,
+      "framing": "cyton"
+    },
+    "reads": null,
+    "startStopCommands": true
+  },
+  "commonHandles": [
+    {
+      "name": "profileSerialDevice",
+      "source": "../../api/local-profile-serial.ts",
+      "import": "health-codec/api/local/profile-serial"
+    }
+  ]
+}

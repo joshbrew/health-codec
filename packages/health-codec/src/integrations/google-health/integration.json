@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "id": "google-health",
+  "name": "Google Health / Fitbit",
+  "kind": "integration",
+  "guide": "../../../GOOGLE-HEALTH.md",
+  "routes": [
+    {
+      "kind": "cloud",
+      "status": "implemented",
+      "sources": [
+        "cloud/expected-google-health-beta.ts",
+        "cloud/expected-google-health.ts",
+        "cloud/google-health-admin.ts",
+        "cloud/google-health-types.ts",
+        "cloud/google-health-webhooks.ts",
+        "cloud/google-health.ts",
+        "device.ts"
+      ],
+      "entrypoints": [
+        "health-codec/cloud/google-health"
+      ]
+    }
+  ],
+  "shared": [],
+  "commonHandles": [
+    {
+      "name": "googleHealthDevice",
+      "source": "device.ts",
+      "import": "health-codec/api/sources"
+    }
+  ]
+}

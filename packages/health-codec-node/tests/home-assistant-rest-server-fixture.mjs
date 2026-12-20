@@ -1,0 +1,1 @@
+import{homeAssistantRestDevice}from'health-codec/local/home-assistant/rest';import{restFixture,restIds}from'../../health-codec/tests/home-assistant-rest-fixture.mjs';export function createDevices(){const f=restFixture(),{entityIds,...o}=f.options;return{home:{setup:{},device:homeAssistantRestDevice({heartRate:restIds[0]},o)}};}

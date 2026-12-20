@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "id": "heartmath",
+  "name": "HeartMath emWave selected DB9 native session records",
+  "kind": "integration",
+  "guide": "../../../HEARTMATH-EMDB.md",
+  "routes": [
+    {
+      "kind": "codec",
+      "status": "Selected DB9 core/browser/common baseline3/3 complete;exact historical35columns/all11fields/native byte order/session-owner pins. Overall HeartMath partial/access-gated for live hardware,current export schemas and proprietary processing.",
+      "sources": [
+        "emdb/types.ts",
+        "emdb/schema.ts",
+        "emdb/reader.ts",
+        "emdb/device.ts"
+      ],
+      "entrypoints": [
+        "health-codec/files/heartmath-emdb"
+      ]
+    },
+    {
+      "kind": "native",
+      "status": "Lazy host-fixed readonly SQLite snapshot in an optional host Python stdlib child;incremental BLOBs,UTF8/16,signed64 capability check,one bulk request per block,canonical wire/worker HTTP and full close receipts. Actual synthetic database/WAL/large-BLOB/offline two-package proof;no runtime/backend download or live hardware commands. Final audit complete;native extrema/null-empty/scalar/independent-owner/queue/missing-runtime regressions and8MiB finite resource proof. Overall live/current-format gaps remain explicit.",
+      "sources": [
+        "../../../../health-codec-node/src/integrations/heartmath/emdb.mjs",
+        "../../../../health-codec-node/src/integrations/heartmath/emdb.py",
+        "../../../../health-codec-node/src/heartmath-emdb.d.ts"
+      ],
+      "entrypoints": [
+        "health-codec-node/heartmath/emdb"
+      ]
+    }
+  ],
+  "shared": [
+    {
+      "path": "../../files/binary.ts",
+      "description": "Canonical bounded memory/Blob/range sources,UTF8 and sanitized errors"
+    },
+    {
+      "path": "../../files/owned-input.ts",
+      "description": "Canonical generic owned-input deadline/abort/late-open/acknowledged-close owner"
+    },
+    {
+      "path": "../../api/pull.ts",
+      "description": "Canonical common finite cursor and conditional metric hints"
+    },
+    {
+      "path": "../../../../health-codec-node/src/transports/process/native-requests.mjs",
+      "description": "Canonical bounded owned process/request coordinator"
+    },
+    {
+      "path": "../../../../health-codec-node/src/transports/process/wire-process.mjs",
+      "description": "Canonical framed health-wire v1,deadline/abort/actual-exit receipt"
+    },
+    {
+      "path": "../../../../health-codec-node/src/transports/process/python/health_wire.py",
+      "description": "Existing Python canonical health-wire codecs,no second application format"
+    },
+    {
+      "path": "../../../../health-codec-node/src/transports/process/python/native_bridge.py",
+      "description": "Existing one-request native loop and idle process lease"
+    }
+  ],
+  "commonHandles": [
+    {
+      "name": "emWaveSessionDevice",
+      "source": "emdb/device.ts",
+      "import": "health-codec/files/heartmath-emdb"
+    },
+    {
+      "name": "emWaveDatabaseDevice",
+      "source": "../../../../health-codec-node/src/integrations/heartmath/emdb.mjs",
+      "import": "health-codec-node/heartmath/emdb"
+    }
+  ]
+}

@@ -1,0 +1,190 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-11-01",
+  "priority": 9,
+  "target": "bedside-monitors",
+  "selectedProfile": "ge-datex",
+  "status": "in_progress",
+  "completedSteps": 2,
+  "totalSteps": 3,
+  "currentStep": 3,
+  "increments": [
+    {
+      "id": "Public source/model separation and passive DRI/framing foundation",
+      "status": "implemented"
+    },
+    {
+      "id": "Selected legacy physiological layouts and typed common feed workflow",
+      "status": "implemented"
+    },
+    {
+      "id": "Approved startup/transport and final model/resource audit",
+      "status": "in_progress"
+    }
+  ],
+  "step2Implemented": true,
+  "commonDeviceImplemented": true,
+  "authorizedFeedImplemented": true,
+  "activeStartupImplemented": false,
+  "liveTransportImplemented": false,
+  "newPublicImports": 0,
+  "newNodeImports": 0,
+  "newRuntimeDependencies": 0,
+  "scope": "Priority9/bedside monitors:GE Datex selected observational baseline2/3 complete,current step3 model/startup/resource audit active. Four separate278-byte native physiology classes use footer class bits,with typed legacy groups/signed words/status/reserved regions and independent clocks. Familiar typed numeric/wave/class/opaque getters and canonical .api retain native references over one passive authorized byte cursor. Shared byte ownership/deadlines/abort/confirmed cleanup are reused;no background reader,extra frame queue,automatic writes or backend download.25new core+1new HTTP+39related=65focused checks,strict public/core/Node types,independent64packets/256class records/15296scalar and3136raw checks,browser module-worker,actual browser-to-worker HTTP and isolated core+Node install pass. Newer/network/auxiliary layouts and active model/software startup remain explicit gaps. IntelliVue3/3 stays complete;Solar/Dash is separate,Dräger/Mindray queued,physical acceptance priority1,last.",
+  "step1Audit": "packages/health-codec/datex-step1-audit.json",
+  "sourceReview": {
+    "publicIndexedManufacturerUrl": "https://www.scribd.com/document/862231797/8005313-7th-S5-DRI-Specification",
+    "publicIndexedSections": [
+      "2.2.2",
+      "3.2",
+      "3.3.1",
+      "3.3.3"
+    ],
+    "completeOriginalManufacturerGuideRead": false,
+    "legacyLayoutSource": "https://github.com/UN-GCPDS/python-pycollect/blob/c6cfdc1d204d412a07dc9dfce30e2a84324b71c2/pycollect/headers.py",
+    "referenceSourceExecuted": false
+  },
+  "contract": {
+    "physiologicalEnvelopeBytes": 278,
+    "physiologicalPayloadBytes": 270,
+    "classFooterBits": [
+      8,
+      11
+    ],
+    "legacyClasses": [
+      "basic",
+      "ext1",
+      "ext2",
+      "ext3"
+    ],
+    "nativePerRecordClock": true,
+    "unknownClassBodyPreserved": true,
+    "modernReservedFields": "opaque",
+    "alarmAndNetworkRecords": "opaque",
+    "canonicalApi": true,
+    "canonicalByteOwner": true,
+    "canonicalPullDevice": true,
+    "oneDemandCursor": true,
+    "extraFrameQueue": false,
+    "backgroundPolling": false,
+    "automaticWrites": false,
+    "nativeAcquisitionStopped": false,
+    "unitsOrValidityInferred": false
+  },
+  "validation": {
+    "newCoreTests": 25,
+    "newHttpTests": 1,
+    "relatedCoreTests": 36,
+    "relatedNodeTests": 3,
+    "totalFocusedTests": 65,
+    "coreTests": 61,
+    "nodeTests": 4,
+    "strictPublicCoreAndNodeHints": true,
+    "independentPhysiologyReference": {
+      "independentPackets": 64,
+      "physiologicalSubrecords": 256,
+      "fieldAssertions": 15296,
+      "rawViewAssertions": 3136,
+      "classes": 4,
+      "sourceAstOnly": true,
+      "referenceRuntimeExecuted": false,
+      "sha256": "e056540e695a5e011a3b8ad9d46fa11897bce51f0ddf2703f44c3549b777c125",
+      "physicalHardware": false,
+      "optionalBackends": 0
+    },
+    "independentWaveformReference": {
+      "independentRecords": 256,
+      "signedWords": 65536,
+      "checksumOctets": 256,
+      "recordAndWireBytes": 287502,
+      "sha256": "7040f9de0eca95f0702f43d8e4f85336044ed42ced9c92fe39c74aed53fd2ba8",
+      "synthetic": true,
+      "physicalHardware": false,
+      "optionalBackends": 0
+    },
+    "actualBrowserWorker": {
+      "oneRead": true,
+      "confirmedCleanup": true,
+      "profileNoPull": true,
+      "actualModuleWorker": true,
+      "typedNativeNumeric": true,
+      "typedWaveforms": true,
+      "nativeReferenceGraph": true,
+      "physicalHardware": false,
+      "optionalBackendsInstalled": 0,
+      "browserVersion": "156.0.4314.58"
+    },
+    "actualBrowserWorkerHttp": {
+      "actualModuleWorker": true,
+      "acquisitionWorkerHttp": true,
+      "hostPinnedSource": true,
+      "nativePhysiology": true,
+      "typedWaveforms": true,
+      "nativeReferenceGraph": true,
+      "oneCursor": true,
+      "physicalHardware": false,
+      "optionalBackendsInstalled": 0,
+      "browserVersion": "156.0.4314.58"
+    },
+    "isolatedCoreNodeInstall": {
+      "offlineTarballInstall": "passed",
+      "installedPackages": [
+        "health-codec",
+        "health-codec-node"
+      ],
+      "optionalBackendsInstalled": false,
+      "workspaceLinks": false,
+      "proof": {
+        "authenticatedWorkerHttp": true,
+        "hostPinnedSource": true,
+        "typedNativeNumeric": true,
+        "typedWaveforms": true,
+        "nativeReferenceGraph": true,
+        "dualNativeClocks": true,
+        "oneCursor": true,
+        "ungrantedWritesRejected": true,
+        "reopen": true,
+        "confirmedCleanup": true,
+        "syntheticAuthorizedFeed": true,
+        "physicalHardware": false,
+        "optionalBackendsInstalled": 0
+      }
+    },
+    "physicalHardware": false,
+    "optionalBackendsInstalled": 0
+  },
+  "remaining": [
+    "GE step3 active:establish exact selected model/software serial prerequisites,request/stop/checksum/escaping contract and final resource/long-window audit. Passive authorized feeds are implemented;this does not configure or start a monitor.",
+    "The selected legacy270-byte payload preserves newer assigned regions as reserved bytes. Auxiliary physiology and network-only alarm/patient/device messages remain opaque pending complete versioned layouts and interface access evidence.",
+    "Solar/Dash big-endian bed messages remain a separate protocol audit:resolve68-byte fields versus67-byte guard,framing/trailing integrity,units and exact model support. Current-family compatibility is not inferred from connectors or a device list.",
+    "Dräger and Mindray bedside-family audits remain queued. Physical/current firmware/clinical acceptance remains priority1,last;no all-model or real-time-alarm claim."
+  ],
+  "implementationRefs": [
+    "packages/health-codec/DATEX-COMMON.md",
+    "packages/health-codec/datex-step2-audit.json",
+    "packages/health-codec/src/integrations/ge-datex/physiology-types.ts",
+    "packages/health-codec/src/integrations/ge-datex/physiology-fields.ts",
+    "packages/health-codec/src/integrations/ge-datex/physiology.ts",
+    "packages/health-codec/src/integrations/ge-datex/framing.ts",
+    "packages/health-codec/src/integrations/ge-datex/codec.ts",
+    "packages/health-codec/src/integrations/ge-datex/session.ts",
+    "packages/health-codec/src/integrations/ge-datex/device.ts",
+    "packages/health-codec/src/local/byte-session.ts",
+    "packages/health-codec/src/api/pull.ts",
+    "packages/health-codec/tests/datex-physiology.test.mjs",
+    "packages/health-codec/tests/datex-device.test.mjs",
+    "packages/health-codec/tests/consumer-datex-device.ts",
+    "packages/health-codec/tests/fixtures/datex-feed.mjs",
+    "packages/health-codec/scripts/reference-datex-physiology.py",
+    "packages/health-codec/scripts/check-datex-physiology-reference.mjs",
+    "packages/health-codec/scripts/check-datex-common-browser.mjs",
+    "packages/health-codec/scripts/check-datex-common-audit.mjs",
+    "packages/health-codec-node/tests/datex-http.test.mjs",
+    "packages/health-codec-node/tests/datex-http-proof.mjs",
+    "packages/health-codec-node/tests/datex-server-fixture.mjs",
+    "packages/health-codec-node/tests/datex-feed-fixture.mjs",
+    "packages/health-codec-node/tests/datex-proof.mjs",
+    "packages/health-codec-node/scripts/check-datex.mjs",
+    "packages/health-codec-node/scripts/check-datex-browser.mjs"
+  ]
+}

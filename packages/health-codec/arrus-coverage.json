@@ -1,0 +1,253 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-10-24",
+  "status": "Implemented independent receive bridge and explicit CPU sender;synthetic only,actual ARRUS/hardware/GPU/clinical acceptance pending",
+  "guide": "ARRUS.md",
+  "sourceAudit": {
+    "repository": "https://github.com/us4useu/arrus",
+    "branch": "v0.14.x",
+    "commit": "09799e6bd2155e4d1c6e44e7db51bc974f5772f8",
+    "redistributedUpstreamFiles": 0,
+    "files": [
+      {
+        "path": "api/python/arrus/metadata.py",
+        "sha256": "d511d46c4de0ad4959fec5122247f3ad3c4ddb7e0c1e9f6b4a1dbdbb872a067d",
+        "url": "https://raw.githubusercontent.com/us4useu/arrus/09799e6bd2155e4d1c6e44e7db51bc974f5772f8/api/python/arrus/metadata.py"
+      },
+      {
+        "path": "api/python/arrus/framework/__init__.py",
+        "sha256": "b5e60f9733d86344708ada7346c9f88640713528e481dad58fb96a4d1c8ecc82",
+        "url": "https://raw.githubusercontent.com/us4useu/arrus/09799e6bd2155e4d1c6e44e7db51bc974f5772f8/api/python/arrus/framework/__init__.py"
+      },
+      {
+        "path": "api/python/arrus/utils/imaging.py",
+        "sha256": "98c418c022e4d9fc9ee7e347e63197abdd122ecded8d912e1502c7fbc7e4f5e2",
+        "url": "https://raw.githubusercontent.com/us4useu/arrus/09799e6bd2155e4d1c6e44e7db51bc974f5772f8/api/python/arrus/utils/imaging.py"
+      },
+      {
+        "path": "api/python/arrus/ops/us4r.py",
+        "sha256": "cc11ddbacd350e9d1bf63b7487b6eadc5979ba5efe5dece7acb51d3bc330c179",
+        "url": "https://raw.githubusercontent.com/us4useu/arrus/09799e6bd2155e4d1c6e44e7db51bc974f5772f8/api/python/arrus/ops/us4r.py"
+      },
+      {
+        "path": "api/python/arrus/devices/probe.py",
+        "sha256": "bb35589789b6acadf277f5a9ace191bd0b68283675294d8b4264807a2debce32",
+        "url": "https://raw.githubusercontent.com/us4useu/arrus/09799e6bd2155e4d1c6e44e7db51bc974f5772f8/api/python/arrus/devices/probe.py"
+      },
+      {
+        "path": "api/python/arrus/devices/ultrasound.py",
+        "sha256": "424b67a0e40b98baac9007d150f818e9ba6ed799fa0a34e0add0ced7ae9457ca",
+        "url": "https://raw.githubusercontent.com/us4useu/arrus/09799e6bd2155e4d1c6e44e7db51bc974f5772f8/api/python/arrus/devices/ultrasound.py"
+      },
+      {
+        "path": "api/python/arrus/devices/us4r.py",
+        "sha256": "b68b2388bf263063325aa252b438fcc98f3e313ad441555311793265101cc8ef",
+        "url": "https://raw.githubusercontent.com/us4useu/arrus/09799e6bd2155e4d1c6e44e7db51bc974f5772f8/api/python/arrus/devices/us4r.py"
+      },
+      {
+        "path": "api/python/arrus/devices/device.py",
+        "sha256": "9b0db194d124101f2070f7a6f18ec6413e0ad573464c4243fcdb7c62507b87a0",
+        "url": "https://raw.githubusercontent.com/us4useu/arrus/09799e6bd2155e4d1c6e44e7db51bc974f5772f8/api/python/arrus/devices/device.py"
+      },
+      {
+        "path": "api/python/arrus/medium.py",
+        "sha256": "32dea9a11e758e3f10a9e574da290a0c4e1c26abe5e2930a99eaa13fc8b73ac9",
+        "url": "https://raw.githubusercontent.com/us4useu/arrus/09799e6bd2155e4d1c6e44e7db51bc974f5772f8/api/python/arrus/medium.py"
+      },
+      {
+        "path": "api/python/arrus/framework/constant.py",
+        "sha256": "6b991a58eede4221c010db794217cd4442cec81c20d8824bf72ae55ddff7e389",
+        "url": "https://raw.githubusercontent.com/us4useu/arrus/09799e6bd2155e4d1c6e44e7db51bc974f5772f8/api/python/arrus/framework/constant.py"
+      }
+    ]
+  },
+  "wire": {
+    "name": "health-codec-ultrasound/1",
+    "magic": "HCUA0001",
+    "prefixBytes": 16,
+    "byteOrder": "little",
+    "storage": "C-order",
+    "dtypes": [
+      "i16",
+      "u16",
+      "f32",
+      "f64",
+      "c64",
+      "c128"
+    ],
+    "minimumRank": 1,
+    "maximumRank": 8,
+    "scannerControl": false,
+    "arrusNativeProtocol": false
+  },
+  "ownership": {
+    "input": "Explicit per-output CPU array and matching ConstMetadata",
+    "queue": "Bounded frames+wire bytes,including in-flight",
+    "copy": "One owned C-order little-endian array copy before callback release",
+    "release": "Mandatory explicit final-release policy",
+    "writer": "One separate Python socket-writing thread",
+    "reader": "One demand-driven cursor;metadata validated before payload allocation",
+    "downloads": 0,
+    "runtimeDependencies": 0
+  },
+  "implementationFiles": [
+    {
+      "path": "src/integrations/arrus/types.ts",
+      "sha256": "d7ed67cfc57196794d653806f147a51c8c395bf8dbaaf55456de3f4112d531c6"
+    },
+    {
+      "path": "src/integrations/arrus/metadata.ts",
+      "sha256": "db75dd54841ae0a779c21f1be4affd3168a4cef07de8f6340edcf2f52b50b33c"
+    },
+    {
+      "path": "src/integrations/arrus/codec.ts",
+      "sha256": "007466e3661c02af98af5e3fb976f2849a8b3107bd6cb6020ed8218e1dfba7cb"
+    },
+    {
+      "path": "src/integrations/arrus/stream.ts",
+      "sha256": "e6a86536ca622b55748976642ebaa209eb231bdc478150a22b1eaf00234e48e6"
+    },
+    {
+      "path": "src/integrations/arrus/device.ts",
+      "sha256": "7d41c6aeb02baa9b22c91a688d76f2a40f8daa6a8c860f6a00777cdd5293b3f6"
+    },
+    {
+      "path": "src/clinical/arrus.ts",
+      "sha256": "74ac9c8fb4f48fc5b6dda0447fd63c5fe427ebabbf532b4c2b8138c809a09799"
+    },
+    {
+      "path": "dist/clinical/arrus.js",
+      "sha256": "f362fda10e19808eb31d0e42520a3aebd3c634400928382aa23a20317cb7a2b4"
+    },
+    {
+      "path": "dist/clinical/arrus.d.ts",
+      "sha256": "57d08d685d96100a1db7dd7ece31ce82ca76ffbf674d64fcc355a81bb23170f1"
+    },
+    {
+      "path": "../health-codec-node/src/arrus.mjs",
+      "sha256": "eff70ce83ff5d0d2cee0b5cb8680818f1eaf485d8a1b71d50833e14f32e1851c"
+    },
+    {
+      "path": "../health-codec-node/src/arrus.d.ts",
+      "sha256": "06d2ff4ef2fbb5d5f414d9cdcf04304ff2035aae787b5e43d5b91adb78878366"
+    },
+    {
+      "path": "../health-codec-node/src/integrations/arrus/client.mjs",
+      "sha256": "a181af0b0a7dfa3d08787d888e295fbbcf6c6ec3fd2bd12488fdbab1acb86f2c"
+    },
+    {
+      "path": "../health-codec-node/src/integrations/arrus/health_codec_arrus.py",
+      "sha256": "f7dc565b3bb3d9d52d805498223f58852e9ce927d816669a356d495397edb808"
+    },
+    {
+      "path": "tests/arrus.test.mjs",
+      "sha256": "bc0730732b45ed7c866c210c2aeb06e1b6714bc167f3d177c4bf51d040775406"
+    },
+    {
+      "path": "tests/fixtures/arrus.mjs",
+      "sha256": "444d984acb507aefa7771fb6e823a2b5334c702d67ef8ebe947b9cd00410b90c"
+    },
+    {
+      "path": "tests/consumer-arrus.ts",
+      "sha256": "e1cbcb93c12128c8bea6800ca4f3cd1987c0ae2eedc8ca67b4e406903a7bc0c9"
+    },
+    {
+      "path": "../health-codec-node/tests/arrus.test.mjs",
+      "sha256": "b1132309b689734f73aac63326c7914573ad06d18e2d55e212bab5f0238f24e5"
+    },
+    {
+      "path": "../health-codec-node/tests/arrus-types.ts",
+      "sha256": "92683c3027bbef4e620659076d8066a7acd450e2fc9982d339a4cd1a38055f2b"
+    },
+    {
+      "path": "../health-codec-node/tests/arrus-producer.py",
+      "sha256": "eecb07cadd6b840b3675e0b1fa89901432eb1feb20123f7123404e47f2f6eeb1"
+    },
+    {
+      "path": "../health-codec-node/tests/arrus-exporter.py",
+      "sha256": "aab0d7949c54ea6b1769aafcb8d8ee9e5a89510d9d7ee066234f11fd6507de80"
+    },
+    {
+      "path": "../health-codec-node/tests/arrus-server-fixture.mjs",
+      "sha256": "290223b65e88c769343ed11755d3fc37eddb116681f203e85adc917b3cfc2870"
+    },
+    {
+      "path": "scripts/check-arrus.mjs",
+      "sha256": "36e2d3037323ecb4067bd50f0fec414793340e0679e21eebe8636c3199cc21db"
+    }
+  ],
+  "validation": {
+    "status": "74 focused checks passed;strict core/Node consumers and136 isolated imports passed;all6 archive audits clean",
+    "javascript": {
+      "tests": 62,
+      "pass": 62,
+      "fail": 0,
+      "skip": 0,
+      "evidence": ".temp/arrus-focused-tests.tap"
+    },
+    "python": {
+      "tests": 12,
+      "pass": 12,
+      "fail": 0,
+      "evidence": ".temp/arrus-python-tests.txt"
+    },
+    "scenarios": [
+      "All6 sample dtypes,RF/complex IQ/explicit real IQ axis,exact native bytes and numerical tags",
+      "Multiple probes,TX sets,source shape/hint projections and unknown fields",
+      "Malformed envelope/metadata/caps,metadata rejection before sample allocation",
+      "Fragmented/coalesced TCP,demand-driven EOF,one cursor,abort/deadline and earlier complete frame before later failure",
+      "Real mutual TLS plus rejection of untrusted CA and mismatched hostname",
+      "Independent CPU NumPy producer to managed Node reader;copy-before-reuse proof",
+      "Inflight+queued budget,explicit overflow/drop-newest,callback release even on failure,blocked writer interruption",
+      "TCP to worker HTTP to browser-compatible getImaging with native metadata/raw samples"
+    ],
+    "physicalDevice": false,
+    "arrusRuntime": false,
+    "gpu": false,
+    "clinicalAcceptance": false,
+    "packageBoundaries": {
+      "imports": 136,
+      "installedPackages": 3,
+      "optionalBackends": 0,
+      "httpHosts": 2,
+      "isolatedNativeDrivers": 2,
+      "explicitMissingBackendChecks": 8,
+      "niftiFileWorkers": 2,
+      "ismrmrdFileWorkers": 1,
+      "ismrmrdTcpWorkers": 1,
+      "mrdFileWorkers": 1,
+      "mrdTcpWorkers": 1,
+      "metadataMapTransport": true,
+      "bidsMetadataResolver": true,
+      "arrusRfIqBridge": true,
+      "arrusExporterBundled": true,
+      "pcdWaveformDecoder": true,
+      "pcd26Ack": true,
+      "sdcExactVersionCodec": true,
+      "sdcExplicitRuntimeGate": true,
+      "openIceModelDefinitions": 39,
+      "openIceExplicitRuntimeGate": true,
+      "explicitHdf5RuntimeGate": true,
+      "hdf5NativeContainers": 0,
+      "typedMrdXmlParsers": 2,
+      "implicitDownloads": 0,
+      "evidence": ".temp/arrus-isolated-install.txt"
+    },
+    "packageArchiveAudit": {
+      "packages": 6,
+      "suspectFiles": 0,
+      "bundledNativeOrSdkLibraries": 0,
+      "mandatoryThirdPartyDependencies": 0,
+      "privateUnpublished": true,
+      "evidence": ".temp/backend-pack-audit.json"
+    }
+  },
+  "remaining": [
+    "Actual pinned ARRUS runtime/us4R/us4OEM/probe/GPU/platform acceptance",
+    "Explicit hardware channel remapping and calibrated geometry/amplitude",
+    "Per-frame acquisition/trigger clocks and changing metadata/pipelines",
+    "Other source versions,classes,dtypes and compressed hardware layouts",
+    "Sustained native throughput,remote entitlement,clinical/site acceptance",
+    "Direct approved vendor ultrasound adapters remain separate"
+  ]
+}

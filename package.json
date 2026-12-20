@@ -1,0 +1,20 @@
+{
+  "name": "health-codec-repository",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.18.0" },
+  "scripts": {
+    "setup": "node scripts/repo.mjs setup",
+    "build": "node scripts/repo.mjs build",
+    "check": "node scripts/repo.mjs check",
+    "test": "npm run check",
+    "release:local": "node scripts/repo.mjs pack",
+    "check:release": "node scripts/check-release.mjs",
+    "docs": "node scripts/navigation.mjs",
+    "zepp:build": "npm --prefix packages/health-codec-zepp run build",
+    "zepp:google": "npm --prefix packages/health-codec-zepp run google",
+    "zepp:preview": "npm --prefix packages/health-codec-zepp run preview",
+    "zepp:test": "npm --prefix packages/health-codec-zepp test",
+    "events:demo": "npm --prefix packages/dynamic-signal-filter run dev"
+  }
+}

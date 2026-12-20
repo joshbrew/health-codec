@@ -1,0 +1,312 @@
+{
+  "schemaVersion": 1,
+  "id": "webgazer",
+  "status": "implemented",
+  "reviewedAt": "2026-10-31",
+  "sdkSourceFacts": {
+    "schemaVersion": 1,
+    "sdkContract": "webgazer@3.5.3",
+    "package": {
+      "name": "webgazer",
+      "version": "3.5.3",
+      "license": "GPL-3.0-or-later",
+      "sourceCommit": "b12701dd7b6d7b00d4b8dbebf87fdec840c24999",
+      "integrity": "sha512-i6P97fWeixASmHWrJxgLUICugqV6qljIafi2ne6p0WYXAuldpwoaFRkedKFcu/qm95d128gdUxhOr336estXOw==",
+      "tarball": "https://registry.npmjs.org/webgazer/-/webgazer-3.5.3.tgz",
+      "unpackedBytes": 69890175,
+      "runtimeDependencies": {
+        "@tensorflow-models/face-landmarks-detection": "1.0.6",
+        "@tensorflow/tfjs": "^4.22.0",
+        "localforage": "1.7.3",
+        "regression": "2.0.1"
+      }
+    },
+    "sourceFiles": [
+      {
+        "path": "package.json",
+        "bytes": 1094,
+        "sha256": "7ebe95912862e0805adc7b94517fc94c7c5506c06c2fa8702c4d9c71598a4817"
+      },
+      {
+        "path": "LICENSE.md",
+        "bytes": 732,
+        "sha256": "b13be3f2b49a9fc6efb72a7201061e4b77da4a2dfb2c2b0e89d625295c4398f6"
+      },
+      {
+        "path": "src/index.mjs",
+        "bytes": 37510,
+        "sha256": "1276167e8924d679a3efb47ad735b0229027fbb869c9f77a8d07861b8b7f3518"
+      },
+      {
+        "path": "src/params.mjs",
+        "bytes": 1058,
+        "sha256": "7a9f44c6fee944fc4a8b50e966b6375b6ba1f4b8c8f2423f2f53141c0e1398f6"
+      },
+      {
+        "path": "src/facemesh.mjs",
+        "bytes": 6034,
+        "sha256": "f3f14726226f037f9d75d7aeef2f4cdce1b2ffac43e9e542d75c0ce4691189dc"
+      },
+      {
+        "path": "src/ridgeReg.mjs",
+        "bytes": 2879,
+        "sha256": "4fcdca0f53c76037d2f6552677205b19d9405d49fcad041fa0339d75792ef74b"
+      },
+      {
+        "path": "src/ridgeWeightedReg.mjs",
+        "bytes": 4186,
+        "sha256": "ca0efcaeb60ec145a989713b1c0728b32896f071ce0cd041ee420bc7d2b92187"
+      },
+      {
+        "path": "src/ridgeRegThreaded.mjs",
+        "bytes": 5241,
+        "sha256": "6b4b780b081a403387b025a33141988feb4e26edc61fafa9ce3cfa732e7b52a6"
+      },
+      {
+        "path": "src/util_regression.mjs",
+        "bytes": 8735,
+        "sha256": "bf8767b59f0d183e0b33e3918e5c5d4c3cdf713ecc05d68a2d3e5977749126bb"
+      },
+      {
+        "path": "src/util.mjs",
+        "bytes": 12364,
+        "sha256": "72420815b09f44418e79362696341051b43242d2b2cc35d17435b7f30be243af"
+      },
+      {
+        "path": "dist/webgazer.js",
+        "bytes": 1895169,
+        "sha256": "e276d085eb490b5ba65481c368371be03b1a358d12d95336af0a8239f643f8e0"
+      }
+    ],
+    "runtimeAssets": [
+      {
+        "path": "dist/mediapipe/face_mesh/README.md",
+        "bytes": 389,
+        "sha256": "454445fb86946504e5f9e43ca9fd2650ebaa77b50328f0cfd4a953f04a12601d"
+      },
+      {
+        "path": "dist/mediapipe/face_mesh/face_mesh.binarypb",
+        "bytes": 939,
+        "sha256": "139546bf05aebb33e2611b6b945f3a1629c316ca924e33cec1547c85ddef9f53"
+      },
+      {
+        "path": "dist/mediapipe/face_mesh/face_mesh.js",
+        "bytes": 65044,
+        "sha256": "a1c69dd75610526040494cd5fdc5ce0882f520184632ab3bf08d5ae6889fe7b0"
+      },
+      {
+        "path": "dist/mediapipe/face_mesh/face_mesh_solution_packed_assets.data",
+        "bytes": 3986256,
+        "sha256": "dbe5905c582c0462cdaea17e7e6ecea92edaa8cccc515c5e2e7291f2cbb5fb99"
+      },
+      {
+        "path": "dist/mediapipe/face_mesh/face_mesh_solution_packed_assets_loader.js",
+        "bytes": 9126,
+        "sha256": "fd8614e85cf1f7ecf8ea371ec088ae0e85941cd6155e8b80330175e8129b58af"
+      },
+      {
+        "path": "dist/mediapipe/face_mesh/face_mesh_solution_simd_wasm_bin.data",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "dist/mediapipe/face_mesh/face_mesh_solution_simd_wasm_bin.js",
+        "bytes": 330187,
+        "sha256": "e331fd5b355adcf08b92b74417e9437d5877d2a9acace8cac1d6c678785b3f57"
+      },
+      {
+        "path": "dist/mediapipe/face_mesh/face_mesh_solution_simd_wasm_bin.wasm",
+        "bytes": 6161697,
+        "sha256": "fb9e9cfe8b83a914e40eab2efd3b0d92a61f82a7c968589f223ab2a7e331d314"
+      },
+      {
+        "path": "dist/mediapipe/face_mesh/face_mesh_solution_wasm_bin.js",
+        "bytes": 330182,
+        "sha256": "68dcacddb41013a2e23860565e0e1103c7f6865c722d3bfccdf6f9f7cc717fdf"
+      },
+      {
+        "path": "dist/mediapipe/face_mesh/face_mesh_solution_wasm_bin.wasm",
+        "bytes": 6084312,
+        "sha256": "54522fa25c505bf094242f969b4e4919125eb0dadccb568f2af171bbd65865f9"
+      },
+      {
+        "path": "dist/mediapipe/face_mesh/index.d.ts",
+        "bytes": 6656,
+        "sha256": "0746fb8d6216b06a23bd560093952065ef3a2c6087d9520b6342d810744e3196"
+      },
+      {
+        "path": "dist/mediapipe/face_mesh/package.json",
+        "bytes": 691,
+        "sha256": "26d9334f6076a587092ee7a42d1575dff02b5462e99c7e64a79eda620c2623e8"
+      }
+    ],
+    "nativeMethods": [
+      "addMouseEventListeners",
+      "addRegression",
+      "addRegressionModule",
+      "addTrackerModule",
+      "applyKalmanFilter",
+      "begin",
+      "clearData",
+      "clearGazeListener",
+      "computeValidationBoxSize",
+      "detectCompatibility",
+      "end",
+      "getCurrentPrediction",
+      "getRegression",
+      "getStoredPoints",
+      "getTracker",
+      "getVideoElementCanvas",
+      "getVideoPreviewToCameraResolutionRatio",
+      "isReady",
+      "pause",
+      "recordScreenPosition",
+      "removeMouseEventListeners",
+      "resume",
+      "saveDataAcrossSessions",
+      "setCameraConstraints",
+      "setGazeListener",
+      "setRegression",
+      "setStaticVideo",
+      "setTracker",
+      "setVideoElementCanvas",
+      "setVideoViewerSize",
+      "showFaceFeedbackBox",
+      "showFaceOverlay",
+      "showPredictionPoints",
+      "showVideo",
+      "showVideoPreview",
+      "stopVideo",
+      "storePoints"
+    ],
+    "prediction": {
+      "fields": [
+        "x",
+        "y",
+        "eyeFeatures",
+        "all"
+      ],
+      "eyeFields": [
+        "patch",
+        "imagex",
+        "imagey",
+        "width",
+        "height"
+      ],
+      "all": "One native x/y or null per selected regression;baseline owns exactly one.",
+      "unavailable": null,
+      "coordinates": "CSS client/viewport pixels,not physical screen units",
+      "confidence": "not provided",
+      "time": "performance.now()-clockStart sampled before async prediction;milliseconds since begin,not camera exposure/UTC",
+      "callbackBeforeDisplaySmoothingAndBounds": true
+    },
+    "calibration": {
+      "automaticMouseListenersInBegin": true,
+      "recordScreenPositionRequiresNotPaused": true,
+      "getData": "native click-only eyes/screenPos/type rows,50-slot ring order;move trails are separate",
+      "clickHistoryLimit": 50,
+      "moveHistoryLimit": 10,
+      "persistenceDefault": true,
+      "clearDataClearsSharedLocalforage": true
+    },
+    "lifecycle": {
+      "beginAndResumeEachAwaitOneLoopBeforeSchedulingNextRaf": true,
+      "endDoesNotStopVideo": true,
+      "selectedRegressions": [
+        "ridge",
+        "weightedRidge"
+      ],
+      "threadedRidgeExcluded": "Hardcoded relative ridgeWorker.mjs URL,shared weights and no exposed owned-worker cleanup contract;not silently advertised as safe thread offload.",
+      "execution": "DOM main-thread SDK in an owned frame;not a Worker implementation"
+    },
+    "implementationPolicy": {
+      "saveDataAcrossSessions": false,
+      "automaticMouseCalibration": false,
+      "oneStartupWarmup": true,
+      "thenOneInferencePerDemand": true,
+      "cameraAudio": false,
+      "sdkBundledInApi": false,
+      "sdkExecutedByThisStaticAudit": false
+    }
+  },
+  "entrypoints": [
+    "health-codec/local/webgazer",
+    "health-codec/local/webgazer-frame"
+  ],
+  "selectedScope": [
+    "Typed ridge/weightedRidge and opted native Kalman,nullable raw callback predictions/all/eye crops,latest tracker positions,SDK relative milliseconds and current CSS viewport",
+    "Deliberate click/move calibration,native click-only50-row log,in-memory reset with no storage erase",
+    "Lazy host SDK/WASM/models in one owned same-origin DOM frame,one warmup then one demand cycle;no worker/CPU offload claim",
+    "Common gaze/profile/native .api,private MessagePort,zero inference backlog and bounded late-permission/track/frame cleanup"
+  ],
+  "runtimePolicy": {
+    "sdkBundled": false,
+    "modelsBundled": false,
+    "runtimeDependencies": 0,
+    "persistence": false,
+    "automaticHostMouseTraining": false,
+    "execution": "DOM main thread in an owned frame",
+    "threadedRidge": "excluded:hardcoded worker URL/shared weights/no owned teardown contract"
+  },
+  "limits": {
+    "maxPendingNativeOperations": 1,
+    "inferenceBacklog": 0,
+    "startupWarmups": 1,
+    "clickRows": 50,
+    "trackerPositions": 478,
+    "defaultMaxResultBytes": 8388608,
+    "hardMaxResultBytes": 67108864,
+    "defaultMaxInputPixels": 2073600,
+    "hardMaxInputPixels": 16777216,
+    "defaultTimeoutMs": 30000,
+    "hardTimeoutMs": 120000,
+    "defaultCloseTimeoutMs": 1000,
+    "hardCloseTimeoutMs": 5000
+  },
+  "remaining": [
+    "Physical-camera,user calibration accuracy,mobile/other-browser/hardware GPU/sustained acceptance priority1,last",
+    "Custom trackers/multiple regressions,threadedRidge,persistence/restore,interactive SDK preview and arbitrary SDK calls are outside this selected route"
+  ],
+  "implementation": "Priority 5 WebGazer selected browser gaze baseline 3/3 implemented: explicit host WebGazer 3.5.3/FaceMesh assets in an owned same-origin DOM frame, ridge/weightedRidge and opted native Kalman. Typed nullable native predictions/eye crops/all/latest tracker positions, begin-relative milliseconds and CSS viewport; deliberate fresh-inference click/move calibration, native 50-row click log and in-memory reset. Common gaze/profile with canonical .api.connection(), one warmup then one inference per demand, no idle inference or native backlog; native/common leases coexist using bounded empty-pull backoff. Eye pixels copied before transfer so SDK training buffers stay attached; common raw identity retained. Private port/origin/source, strict result/config bounds and accessors/shared-buffer ownership, abort/deadline/late-permission/track cleanup and acknowledged versus forced nullable frame-close receipts. No host mouse training, persistence/shared-storage erase, invented confidence/pupil/accuracy, extra smoothing or bundled SDK/WASM/models/runtime dependencies. DOM main thread is explicit, not Worker/CPU offload; threadedRidge/custom trackers/persistence outside selected scope. Nine unit checks plus ten real-browser scenarios and one actual offline core-only install: 20 focused checks pass; strict core/all consumer hints, source reproduction and package boundaries pass. Real 468-landmark/positive gaze, both regressions/Kalman, raw patch lifetime, common stream/raw identity, independent sessions, no idle inference/mouse/storage, late permission/capacity/stalled/invalid-frame cleanup exercised with headless Edge 156 synthetic inputs; no physical camera used. 145 integration folders, 193 inert imports, 23 hardware selectors and 42 native board profiles; core 1895/Node 308 package files. Priority 5 complete 4/4: RealSense, Orbbec, MediaPipe, WebGazer. Next priority 6 Mentalab, then remaining EEG/biofeedback targets. Physical/accuracy/mobile/other-browser/hardware GPU/sustained acceptance remains priority 1, last.",
+  "completedSteps": 3,
+  "totalSteps": 3,
+  "implementationRefs": [
+    "packages/health-codec/WEBGAZER.md",
+    "packages/health-codec/webgazer-coverage.json",
+    "packages/health-codec/webgazer-browser-validation.json",
+    "packages/health-codec/src/local/webgazer.ts",
+    "packages/health-codec/src/local/webgazer-frame.ts",
+    "packages/health-codec/src/integrations/webgazer/types.ts",
+    "packages/health-codec/src/integrations/webgazer/codec.ts",
+    "packages/health-codec/src/integrations/webgazer/engine.ts",
+    "packages/health-codec/src/integrations/webgazer/frame.ts",
+    "packages/health-codec/src/integrations/webgazer/client.ts",
+    "packages/health-codec/src/integrations/webgazer/device.ts",
+    "packages/health-codec/src/integrations/webgazer/README.md",
+    "packages/health-codec/src/integrations/webgazer/integration.json",
+    "packages/health-codec/tests/webgazer.test.mjs",
+    "packages/health-codec/tests/consumer-webgazer.ts",
+    "packages/health-codec/tests/webgazer-browser-proof.mjs",
+    "packages/health-codec/tests/fixtures/webgazer.mjs",
+    "packages/health-codec/scripts/check-webgazer-browser.mjs",
+    "packages/health-codec/scripts/audit-webgazer-sdk.py",
+    "packages/health-codec/assets/integrations/webgazer.svg"
+  ],
+  "validation": {
+    "focusedTests": 9,
+    "realBrowserScenarios": 10,
+    "offlineCoreOnlyInstall": 1,
+    "totalFocusedChecks": 20,
+    "strictCoreBuildAndAllConsumerHints": "passed",
+    "runtimeDependencies": 0,
+    "realSdkAndModelsExecuted": true,
+    "physicalCameraUsed": false,
+    "browser": "Windows x64 headless Edge156, SwiftShader software WebGL, synthetic portrait streams and browser fake webcam",
+    "sourceFactsReproduced": "passed",
+    "package": "passed: core-only offline install, no workspace links/optional backends; SDK/WASM/models/vendor bodies absent from API package",
+    "corePackageFiles": 1895,
+    "nodePackageFiles": 308,
+    "integrationFolders": 145,
+    "inertCoreImports": 193
+  }
+}

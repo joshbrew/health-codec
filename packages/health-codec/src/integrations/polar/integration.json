@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "id": "polar",
+  "name": "polar",
+  "kind": "integration",
+  "guide": "../../../POLAR.md",
+  "routes": [
+    {
+      "kind": "cloud",
+      "status": "implemented",
+      "sources": [
+        "cloud/expected-polar-accesslink.ts",
+        "cloud/polar-accesslink.ts",
+        "device.ts"
+      ],
+      "entrypoints": [
+        "health-codec/cloud/polar"
+      ]
+    },
+    {
+      "kind": "bluetooth",
+      "status": "implemented",
+      "sources": [
+        "bluetooth/client.ts",
+        "bluetooth/index.ts",
+        "bluetooth/protocol.ts",
+        "bluetooth-device.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/polar"
+      ]
+    }
+  ],
+  "shared": [],
+  "commonHandles": [
+    {
+      "name": "polarAccessLinkDevice",
+      "source": "device.ts",
+      "import": "health-codec/api/sources"
+    },
+    {
+      "name": "polarDevice",
+      "source": "bluetooth-device.ts",
+      "import": "health-codec/api/local-sources"
+    },
+    {
+      "name": "polarPpiDevice",
+      "source": "bluetooth-device.ts",
+      "import": "health-codec/api/local-sources"
+    }
+  ]
+}

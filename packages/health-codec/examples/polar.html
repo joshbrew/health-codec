@@ -1,0 +1,130 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>health-codec · Polar lab</title><link rel="stylesheet" href="../dist/examples/signal-chart.css">
+<style>
+:root{font-family:system-ui,sans-serif;color:#242039;background:#f5f3fa}*{box-sizing:border-box}body{margin:0}main{max-width:1000px;margin:40px auto;padding:0 24px}header{display:flex;align-items:center;justify-content:space-between;margin-bottom:38px}.brand{font-size:23px;font-weight:800;letter-spacing:-1px}.brand span,a{color:#7144d2}.tag{border:1px solid #d8d0e9;border-radius:20px;padding:7px 12px;font-size:12px;color:#665b7d}.eyebrow{color:#a13960;font-size:12px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase}h1{font-size:clamp(30px,5vw,44px);letter-spacing:-1.5px;margin:10px 0 12px}p{color:#696077;line-height:1.6;margin:0 0 14px}.panel{background:white;border:1px solid #e2dceb;border-radius:17px;padding:24px;margin:20px 0}.controls{display:flex;gap:12px;align-items:end;flex-wrap:wrap}button,select{font:inherit;border-radius:9px;padding:11px 14px;min-height:44px}button{background:#7144d2;color:white;border:0;cursor:pointer;font-weight:650}button.secondary{background:#eee8f7;color:#5f3f94}button:disabled{opacity:.45;cursor:default}select{background:white;border:1px solid #d6cde2;color:#30283f}label{display:grid;gap:7px;font-size:12px;font-weight:650}label.check{display:flex;align-items:center;align-self:center;font-size:13px}input{accent-color:#7144d2}.status{padding:14px 18px;border-radius:10px;background:#eae5f3;color:#55466c;margin:22px 0;font-size:13px}.status.ok{background:#e0f1e9;color:#236349}.status.error{background:#ffe5e9;color:#953d51}#settings{margin:16px 0}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0}.metric{border-left:3px solid #bc5081;padding:3px 14px}.metric span{color:#766a82;font-size:11px;text-transform:uppercase;letter-spacing:.6px}.metric strong{font-size:23px;display:block;margin-top:7px}h2{font-size:17px;margin:0 0 8px}.note{font-size:12px;margin-top:12px}#chart{min-height:280px}footer{display:flex;justify-content:space-between;gap:15px;font-size:12px;margin:26px 0 50px}:focus-visible{outline:3px solid #bb9ef5;outline-offset:3px}@media(max-width:600px){main{padding:0 16px}.panel{padding:18px}.metrics{grid-template-columns:1fr}.metric{margin:5px 0}header{align-items:start;gap:10px}footer{flex-direction:column}}
+</style></head><body><main>
+<header><div class="brand">health<span>-codec</span></div><span class="tag">Local acquisition · Polar</span></header>
+<div class="eyebrow">Keep the signal, keep its context</div><h1>From sensor to signal.</h1><p>Connect a Polar sensor, inspect its available settings, then start a stream. Or check the browser worker with a clearly labeled synthetic replay.</p>
+<div class="controls"><button id="connect">Choose Polar sensor</button><button class="secondary" id="replay">Run synthetic ECG replay</button><button class="secondary" id="disconnect" disabled>Disconnect</button></div>
+<div id="status" class="status" role="status">Ready. No device is connected and no data is being collected.</div>
+<section class="panel"><h2>Choose the stream</h2><p id="device">Connect to discover capabilities. This example does not enable SDK mode or change the sensor clock.</p>
+<div class="controls"><label>Measurement<select id="measurement" disabled><option value="">Connect a sensor first</option></select></label><button class="secondary" id="inspect" disabled>Read available settings</button></div>
+<div id="settings" class="controls"></div><div class="controls"><button id="start" disabled>Start selected stream</button><button id="stop" class="secondary" disabled>Stop stream</button><label class="check"><input id="smooth" type="checkbox">Compare a 3-sample moving average</label></div></section>
+<div class="metrics"><div class="metric"><span>Source / rate</span><strong id="rate">—</strong></div><div class="metric"><span>Samples / blocks</span><strong id="counts">0 / 0</strong></div><div class="metric"><span>Invalid / DSP resets</span><strong id="quality">0 / 0</strong></div></div>
+<section class="panel"><h2 id="plot-title">First signal channel</h2><p id="detail">Raw in gray · worker output in purple. Up to four seconds retained for display.</p><div id="chart">Your signal will appear here.</div><p class="note" id="clock">Device nanoseconds and host receipt time remain separate. No samples are interpolated.</p></section>
+<p class="note">This lab reads live data only after Start. It has no storage, upload, cloud account or health-record writes. Synthetic replay is not a sensor reading. Physical compatibility still needs device testing.</p><footer><a href="signals.html">Signal processing lab →</a><span>Bounded queues · Module worker · uplot-webgpu</span></footer>
+</main><script type="module">
+import {connectPolar,decodePolarPacket} from '../dist/local/polar/index.js';
+import {createBrowserSignalProcessor} from '../dist/workers/browser.js';
+const $ = id => document.getElementById(id);
+const names = {
+  ecg: 'ECG', ppg: 'PPG', accelerometer: 'Accelerometer', gyroscope: 'Gyroscope',
+  magnetometer: 'Magnetometer', skinTemperature: 'Skin temperature',
+  pressure: 'Pressure', temperature: 'Temperature',
+};
+let connection,worker,chart,current,available,samples=0,blocks=0,invalid=0,resets=0,raw=new Float64Array(0),processed=new Float64Array(0),plotRate=130,capacity=520,drawTimer,drawBusy=false,dirty=false,replaying=false;
+let controlPending = false;
+const status=(text,kind='')=>{$('status').textContent=text;$('status').className=`status ${kind}`;};
+function buttons() {
+  const open = connection && !connection.closed;
+  const active = !!current;
+  const busy = controlPending || replaying;
+  $('connect').disabled = !!open || busy;
+  $('replay').disabled = !!open || busy;
+  $('disconnect').disabled = !open || busy;
+  $('inspect').disabled = !open || active || busy || !$('measurement').value;
+  $('measurement').disabled = !open || active || busy;
+  $('start').disabled = !open || active || busy || !available;
+  $('stop').disabled = !active || busy;
+  $('smooth').disabled = active || busy;
+  for (const select of $('settings').querySelectorAll('select')) select.disabled = active || busy;
+}
+function control(operation) {
+  return async () => {
+    if (controlPending || replaying) return;
+    controlPending = true;
+    buttons();
+    try {
+      await operation();
+    } catch (error) {
+      status(error.message, 'error');
+    } finally {
+      controlPending = false;
+      buttons();
+    }
+  };
+}
+function append(old,next){const size=Math.min(capacity,old.length+next.length),out=new Float64Array(size),keep=Math.max(0,size-next.length);if(keep)out.set(old.subarray(old.length-keep));out.set(next.subarray(Math.max(0,next.length-size)),keep);return out;}
+async function draw(){drawTimer=undefined;if(drawBusy)return;drawBusy=true;dirty=false;try{if(!chart){const mod=await import('../dist/examples/signal-chart.js');chart=mod.createSignalChart($('chart'));}await chart.render(raw,processed,plotRate);}catch(error){$('chart').textContent=`Chart unavailable: ${error.message}. Worker processing is independent.`;}finally{drawBusy=false;if(dirty&&!drawTimer)drawTimer=setTimeout(draw,100);}}
+function reset(rate){samples=blocks=invalid=resets=0;plotRate=rate;capacity=Math.min(8192,Math.ceil(rate*4));raw=new Float64Array(0);processed=new Float64Array(0);chart?.destroy();chart=undefined;}
+function processor(){worker?.close();worker=createBrowserSignalProcessor({channels:$('smooth').checked?{ecg:[{type:'moving-average',samples:3}],ppg0:[{type:'moving-average',samples:3}],accX:[{type:'moving-average',samples:3}]}:{}},{maxInFlight:1});return worker.ready;}
+async function receive(block){const first=block.channels[0],input=first.values.slice(),meta=block.polar;const result=await worker.process(block,{transfer:true});samples+=input.length;blocks++;invalid+=result.processing.invalidSamples+result.processing.overflowSamples;if(result.processing.resetReason&&result.processing.resetReason!=='initial')resets++;raw=append(raw,input);processed=append(processed,result.channels[0].values);$('counts').textContent=`${samples.toLocaleString()} / ${blocks}`;$('quality').textContent=`${invalid} / ${resets}`;$('plot-title').textContent=`${replaying?'Synthetic ECG':names[meta.measurement]} · ${first.key} (${first.unit})`;$('rate').textContent=`${replaying?'Synthetic · ':''}${block.sampleRateHz} Hz`;$('clock').textContent=`Device endpoint: ${meta.deviceTimeNs} ns · host receipt: ${Math.round(meta.receivedTimeMs)} ms. ${meta.timing}.`;dirty=true;if(!drawBusy&&!drawTimer)drawTimer=setTimeout(draw,100);}
+$('connect').onclick = control(async () => {
+  status('Waiting for your sensor choice…');
+  connection = await connectPolar({
+    targetUserId: 'local-demo', connectionId: crypto.randomUUID(), onBlock: receive,
+    onError: error => status(error.message, 'error'),
+    onDisconnect: reason => {
+      current = undefined;
+      available = undefined;
+      $('settings').replaceChildren();
+      worker?.close();
+      worker = undefined;
+      if (reason !== 'error') status(`Disconnected: ${reason}.`);
+      buttons();
+    },
+  });
+  const { measurements } = connection.features;
+  $('device').textContent = connection.deviceName || 'Polar sensor';
+  $('measurement').replaceChildren(...(measurements.length
+    ? measurements.map(value => new Option(names[value] ?? value, value))
+    : [new Option('No waveform measurements advertised', '')]));
+  status('Connected. No streams have started.', 'ok');
+});
+$('measurement').onchange=()=>{available=undefined;$('settings').replaceChildren();buttons();};
+$('inspect').onclick = control(async () => {
+  available = undefined;
+  $('settings').replaceChildren();
+  available = await connection.settings($('measurement').value);
+  for (const [key, values] of Object.entries(available)) {
+    if (key === 'factor') continue;
+    const label = document.createElement('label');
+    label.textContent = key;
+    const select = document.createElement('select');
+    select.dataset.setting = key;
+    select.append(new Option('Choose…', ''), ...values.slice().sort((a, b) => a - b)
+      .map(value => new Option(String(value), String(value))));
+    label.append(select);
+    $('settings').append(label);
+  }
+  status('Select the advertised settings explicitly, then start.', 'ok');
+});
+$('start').onclick = control(async () => {
+  const selected = { measurement: $('measurement').value };
+  for (const select of $('settings').querySelectorAll('select')) {
+    if (!select.value) throw Error(`Choose ${select.dataset.setting}`);
+    selected[select.dataset.setting] = Number(select.value);
+  }
+  reset(selected.sampleRateHz);
+  try {
+    await processor();
+    current = await connection.start(selected);
+    status('Live local stream · display keeps up to four seconds.', 'ok');
+  } catch (error) {
+    worker?.close();
+    worker = undefined;
+    throw error;
+  }
+});
+$('stop').onclick = control(async () => {
+  await connection.stop(current.measurement);
+  current = undefined;
+  status('Stream stopped. The last display window remains local.', 'ok');
+});
+$('disconnect').onclick = control(async () => {
+  await connection?.close();
+  worker?.close();
+  worker = undefined;
+});
+$('replay').onclick=async()=>{replaying=true;buttons();status('Synthetic replay: PMD decoding → browser worker → chart. No Bluetooth access.');reset(130);try{await processor();const origin=599616023171427291n;for(let sequence=0;sequence<65;sequence++){const count=8,wire=new DataView(new ArrayBuffer(10+3*count));wire.setUint8(0,0);wire.setBigUint64(1,origin+BigInt(Math.round((sequence*count+count-1)*1e9/130)),true);for(let n=0;n<count;n++){const t=(sequence*count+n)/130,value=Math.round(120*Math.sin(2*Math.PI*1.2*t)+20*Math.sin(2*Math.PI*31*t));for(let byte=0;byte<3;byte++)wire.setUint8(10+n*3+byte,value>>>(8*byte));}const decoded=decodePolarPacket(wire);await receive({source:{targetUserId:'synthetic-demo',connectionId:'polar-replay',deviceId:'generator',transport:'synthetic'},streamId:'polar:ecg',sequence,sampleRateHz:130,startTimeMs:sequence*count*1000/130,clockId:'synthetic:polar',channels:decoded.channels,polar:{measurement:'ecg',deviceTimeNs:decoded.deviceTimeNs,receivedTimeMs:Date.now(),timing:'synthetic nominal rate'}});}if(drawTimer){clearTimeout(drawTimer);drawTimer=undefined;}await draw();status(`Synthetic replay complete · ${samples} samples · ${blocks} blocks · ${invalid} invalid values. This was not a physical device test.`,'ok');}catch(error){status(error.message,'error');}finally{worker?.close();worker=undefined;replaying=false;buttons();}};
+addEventListener('pagehide',()=>{connection?.close();worker?.close();chart?.destroy();clearTimeout(drawTimer);});
+</script></body></html>

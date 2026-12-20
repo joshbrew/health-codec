@@ -1,0 +1,22 @@
+{
+  "name": "health-codec-apple-haptics",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Optional separate Swift Core Haptics,UIKit,WatchKit,AppKit and GameController host products. No external SDK,HealthKit or Capacitor dependency.",
+  "files": [
+    "Package.swift",
+    "Sources",
+    "Tests",
+    "scripts",
+    "README.md",
+    "source.json",
+    "NOTICE",
+    "UIKIT.md",
+    "WATCHKIT.md",
+    "APPKIT.md",
+    "GAMECONTROLLER.md"
+  ],
+  "scripts": {
+    "check": "node scripts/check.mjs"
+  }
+}

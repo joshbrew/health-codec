@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-11-03",
+  "status": "estimated-native-owner-and-common-host-implemented",
+  "entrypoint": "health-codec-node/teslasuit/host",
+  "factory": "createTeslasuitHost",
+  "commonFactory": "teslasuitDevice",
+  "commonFactoryEntrypoint": "health-codec/local/teslasuit",
+  "vendorValidated": false,
+  "abiProfile": "estimated-windows-x64",
+  "rawBinding": "native-source.json",
+  "copier": "streams-source.json",
+  "contractSnapshot": "source.json#references",
+  "startup": [
+    "validate-own-data-request/status/read-selection-before-I/O",
+    "exact-native-four-component-version",
+    "exclusive-initialization-or-explicit-UTF8-data-directory",
+    "global-device-event-callback/Enumerate-policy1",
+    "bounded-complete-enumeration/exact-UUID",
+    "open/verify-native-UUID/product/side/optional-serial",
+    "bounded-strict-UTF8-name/serial-copy",
+    "second-enumeration",
+    "selected-nine-family-native-producers-and-common-descriptor"
+  ],
+  "statusPolicy": "actual-explicit-exclusive-initialization/output/command-code-lists;no-guessed-numeric-Good/AlreadyInitialized-values",
+  "ownership": {
+    "sdk": "one-selected-owner-per-dedicated-process-lifetime;reserve-before-native-startup",
+    "initialization": "unknown/AlreadyInitialized-not-treated-as-owned;never-uninitialize-unrecognized-initialization",
+    "events": "exclusive-global-registration;copy-UUID-inside-callback;filter-foreign-devices",
+    "terminal": "selected-detach/unknown-event-bypasses-awaited-sensor/attach-consumer;invalid-identity-never-fabricates-selected-event",
+    "cleanup": "fence-delivery;await-late-startup;stop-owned-producers-once;close-owned-handle;uninitialize-owned-SDK",
+    "receipts": "full-core-receipt-with-original-statuses;void-close/shutdown-completion-is-software-evidence",
+    "callbackQuiescence": "unverified;callbacksDrained:false/deviceEventCallbackReleased:false/forced:true",
+    "retention": "registered-trampolines,16-byte-native-selection,optional<=4097-byte-directory-input,and-SDK-lease-until-process-exit",
+    "parentLoss": "close-on-actual-IPC-disconnect;output-cleanup-before-producers/handle/SDK"
+  },
+  "limits": {
+    "defaultDevices": 64,
+    "maxDevices": 4096,
+    "defaultStringBytes": 256,
+    "maxStringBytes": 65536,
+    "defaultQueuedDeviceEvents": 8,
+    "maxQueuedDeviceEvents": 256,
+    "streamLimits": "streams-source.json#copy.limits"
+  },
+  "data": {
+    "nativeTools": "complete138-method-original-.api;typed-local-connection-handle/stats/cleanup",
+    "descriptor": "actual-version/UUID/product/side/serial/name/streams;vendorValidated:false;no-hardware/calibration-certification",
+    "timestamps": "monotonic-coordinator-receivedMonotonicNs;original-callbackReceivedMonotonicNs;untouched-native-data-clocks",
+    "metadataEncoding": "strict-UTF8-estimate;nulls-preserved;raw-native-API-retains-original-pointer-access",
+    "operations": "only-actual-TsStatusCode-returning-operations-have-status;enum-values-not-mislabeled"
+  },
+  "notImplemented": [
+    "vendor-header/binary/thread-affinity/quiescence-and-physical-validation",
+    "hard-realtime-or-hardware-force-release-guarantee",
+    "automatic-calibration/clinical-parameter-limits",
+    "final-authenticated-server/isolated-bootstrap/source-review"
+  ],
+  "validation": {
+    "focusedTests": 36,
+    "passed": true,
+    "actualSyntheticSdkOwner": true,
+    "canonicalCoreHandle": true,
+    "callbackFamilies": 9,
+    "exactVersionAndUuid": true,
+    "productSideSerialChecked": true,
+    "boundedCompleteEnumeration": true,
+    "boundedUtf8Metadata": true,
+    "explicitExclusiveInitialization": true,
+    "globalDeviceEvents": true,
+    "terminalBypassesSlowConsumer": true,
+    "foreignDevicesIgnored": true,
+    "noFabricatedSelectedEvent": true,
+    "originalCallbackClockRetained": true,
+    "asyncLifecycle": true,
+    "lateInitAndOpenCleanup": true,
+    "ownedHandleClosedOnce": true,
+    "ownedSdkShutdownOnce": true,
+    "unrecognizedInitializationNeverUninitialized": true,
+    "originalNativeApi": true,
+    "processLeaseQuarantined": true,
+    "callbackDrainClaimed": false,
+    "syntheticOnly": true,
+    "vendorValidated": false,
+    "sdkRuntimeExecuted": false,
+    "physicalOutput": false
+  },
+  "sources": [
+    {
+      "url": "https://documentation.teslasuit.io/docs/apis/c/core/ts-core-api",
+      "notes": "Functional version/initialize/path/uninitialize declarations and preserved pinned source snapshot;web fetch cache unavailable this turn."
+    },
+    {
+      "url": "https://documentation.teslasuit.io/docs/apis/c/core/ts-device-api",
+      "notes": "Bounded complete enumeration,open/close/metadata and global device-event flow;NULL unregister/drain completion is not established."
+    },
+    {
+      "url": "https://documentation.teslasuit.io/docs/apis/c/core/ts-types",
+      "notes": "TsDevice16-byteUUID,version4components,device-event callback signature,Enumerate1/Attached1/Detached2 values."
+    },
+    {
+      "url": "https://documentation.teslasuit.io/docs/apis/csharp/introduction/getting-started",
+      "notes": "Managed SDK singleton motivates conservative process-wide native-owner isolation;C-global ownership details remain an estimate."
+    }
+  ],
+  "sdkRuntimeExecuted": false,
+  "physicalOutput": false,
+  "output": "output-source.json"
+}

@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "id": "gazepoint",
+  "name": "Gazepoint Open Gaze API",
+  "kind": "integration",
+  "guide": "../../../GAZEPOINT.md",
+  "routes": [
+    {
+      "kind": "codec",
+      "status": "Independent Open Gaze through2021-02-09(2.7):66 native REC fields,43 GET/36 SET IDs,calibration/UPDATE,exact XML/ticks and canonical events",
+      "sources": [
+        "types.ts",
+        "codec.ts",
+        "events.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/gazepoint"
+      ]
+    },
+    {
+      "kind": "native",
+      "status": "Owned demand-driven TCP/ACK interleaving,typed gaze/pupil/heart-rate/skin-resistance getters,explicit extra fields and optional tracker identity pin;synthetic worker/HTTP validated;physical Control/firmware gates remain",
+      "sources": [
+        "client.ts",
+        "device.ts",
+        "../../../../health-codec-node/examples/gazepoint-devices.mjs",
+        "../../../../health-codec-node/examples/gazepoint-biometrics-devices.mjs"
+      ],
+      "entrypoints": [
+        "health-codec/local/gazepoint",
+        "health-codec-node/ports",
+        "health-codec-node/server"
+      ]
+    }
+  ],
+  "shared": [
+    {
+      "path": "../../api/pull.ts",
+      "purpose": "One common consumer with typed native data/raw projection"
+    },
+    {
+      "path": "../../api/types.ts",
+      "purpose": "One canonical HealthEvent/HealthEventBatch model"
+    },
+    {
+      "path": "../../local/ports.ts",
+      "purpose": "Shared transport error identity"
+    }
+  ],
+  "commonHandles": [
+    {
+      "name": "gazepointDevice",
+      "source": "device.ts",
+      "import": "health-codec/local/gazepoint"
+    }
+  ]
+}

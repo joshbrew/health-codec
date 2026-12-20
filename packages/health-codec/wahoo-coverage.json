@@ -1,0 +1,2606 @@
+{
+  "reviewedAt": "2026-10-21",
+  "implementation": "Independent approved-app read provider and direct clients. No live authorization or production approval claim.",
+  "export": "health-codec/cloud/wahoo",
+  "sources": [
+    "https://cloud-api.wahooligan.com/",
+    "https://developers.wahooligan.com/cloud",
+    "https://www.wahoofitness.com/wahoo-api-agreement",
+    "https://cloud-api.wahooligan.com/docs/plan-json-format.pdf"
+  ],
+  "sourceHtmlSha256": "09d569322992a81402bbf41a9c7d0e9f85eac47e4c53116c2b8cda7ecdae0678",
+  "operationCounts": {
+    "documentedRest": 28,
+    "implementedRead": 11,
+    "implementedRemoteRevoke": 1,
+    "excluded": 16,
+    "extraLogicalAuthorizationOperations": 3,
+    "callbackHintParser": 1,
+    "explicitFileKinds": 3
+  },
+  "metrics": [
+    "profile",
+    "workouts",
+    "workout-summaries",
+    "plans",
+    "routes",
+    "power-zones"
+  ],
+  "operations": [
+    {
+      "id": "deauthorize",
+      "title": "Deauthorize",
+      "method": "DELETE",
+      "url": "https://api.wahooligan.com/v1/permissions",
+      "source": "https://cloud-api.wahooligan.com/#deauthorize",
+      "status": "implemented-fixture-tested",
+      "methodName": "revokeWahooAccess",
+      "parameters": [],
+      "sampleFieldInventory": []
+    },
+    {
+      "id": "create-a-plan",
+      "title": "Create a Plan",
+      "method": "POST",
+      "url": "https://api.wahooligan.com/v1/plans",
+      "source": "https://cloud-api.wahooligan.com/#create-a-plan",
+      "status": "excluded-write-or-write-grant",
+      "reason": "Remote modification is outside read acquisition scope.",
+      "parameters": [
+        {
+          "name": "plan[file]",
+          "type": "File",
+          "required": "yes"
+        },
+        {
+          "name": "plan[filename]",
+          "type": "String",
+          "required": "no"
+        },
+        {
+          "name": "plan[external_id]",
+          "type": "String",
+          "required": "yes"
+        },
+        {
+          "name": "plan[provider_updated_at]",
+          "type": "Date",
+          "required": "yes"
+        }
+      ],
+      "sampleFieldInventory": [
+        {
+          "path": "id",
+          "type": "number"
+        },
+        {
+          "path": "user_id",
+          "type": "number"
+        },
+        {
+          "path": "name",
+          "type": "string"
+        },
+        {
+          "path": "description",
+          "type": "string"
+        },
+        {
+          "path": "file",
+          "type": "object"
+        },
+        {
+          "path": "file.url",
+          "type": "string"
+        },
+        {
+          "path": "workout_type_family_id",
+          "type": "number"
+        },
+        {
+          "path": "workout_type_location_id",
+          "type": "number"
+        },
+        {
+          "path": "external_id",
+          "type": "string"
+        },
+        {
+          "path": "provider_updated_at",
+          "type": "string"
+        },
+        {
+          "path": "deleted",
+          "type": "boolean"
+        },
+        {
+          "path": "updated_at",
+          "type": "string"
+        },
+        {
+          "path": "created_at",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "id": "get-a-plan",
+      "title": "Get a Plan",
+      "method": "GET",
+      "url": "https://api.wahooligan.com/v1/plans/:id",
+      "source": "https://cloud-api.wahooligan.com/#get-a-plan",
+      "status": "implemented-fixture-tested",
+      "methodName": "client.plan",
+      "parameters": [],
+      "sampleFieldInventory": [
+        {
+          "path": "id",
+          "type": "number"
+        },
+        {
+          "path": "user_id",
+          "type": "number"
+        },
+        {
+          "path": "name",
+          "type": "string"
+        },
+        {
+          "path": "description",
+          "type": "string"
+        },
+        {
+          "path": "file",
+          "type": "object"
+        },
+        {
+          "path": "file.url",
+          "type": "string"
+        },
+        {
+          "path": "workout_type_family_id",
+          "type": "number"
+        },
+        {
+          "path": "workout_type_location_id",
+          "type": "number"
+        },
+        {
+          "path": "external_id",
+          "type": "string"
+        },
+        {
+          "path": "provider_updated_at",
+          "type": "string"
+        },
+        {
+          "path": "deleted",
+          "type": "boolean"
+        },
+        {
+          "path": "updated_at",
+          "type": "string"
+        },
+        {
+          "path": "created_at",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "id": "update-a-plan",
+      "title": "Update a Plan",
+      "method": "PUT",
+      "url": "https://api.wahooligan.com/v1/plans/:id",
+      "source": "https://cloud-api.wahooligan.com/#update-a-plan",
+      "status": "excluded-write-or-write-grant",
+      "reason": "Remote modification is outside read acquisition scope.",
+      "parameters": [
+        {
+          "name": "plan[file]",
+          "type": "File",
+          "required": "yes"
+        },
+        {
+          "name": "plan[filename]",
+          "type": "String",
+          "required": "no"
+        },
+        {
+          "name": "plan[provider_updated_at]",
+          "type": "Date",
+          "required": "yes"
+        }
+      ],
+      "sampleFieldInventory": [
+        {
+          "path": "id",
+          "type": "number"
+        },
+        {
+          "path": "user_id",
+          "type": "number"
+        },
+        {
+          "path": "name",
+          "type": "string"
+        },
+        {
+          "path": "description",
+          "type": "string"
+        },
+        {
+          "path": "file",
+          "type": "object"
+        },
+        {
+          "path": "file.url",
+          "type": "string"
+        },
+        {
+          "path": "workout_type_family_id",
+          "type": "number"
+        },
+        {
+          "path": "workout_type_location_id",
+          "type": "number"
+        },
+        {
+          "path": "external_id",
+          "type": "string"
+        },
+        {
+          "path": "provider_updated_at",
+          "type": "string"
+        },
+        {
+          "path": "deleted",
+          "type": "boolean"
+        },
+        {
+          "path": "updated_at",
+          "type": "string"
+        },
+        {
+          "path": "created_at",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "id": "get-all-plans",
+      "title": "Get All Plans",
+      "method": "GET",
+      "url": "https://api.wahooligan.com/v1/plans",
+      "source": "https://cloud-api.wahooligan.com/#get-all-plans",
+      "status": "implemented-fixture-tested",
+      "methodName": "client.plans",
+      "parameters": [
+        {
+          "name": "external_id",
+          "type": "String",
+          "required": "no"
+        }
+      ],
+      "sampleFieldInventory": [
+        {
+          "path": "$",
+          "type": "array"
+        },
+        {
+          "path": "[].id",
+          "type": "number"
+        },
+        {
+          "path": "[].user_id",
+          "type": "number"
+        },
+        {
+          "path": "[].name",
+          "type": "string"
+        },
+        {
+          "path": "[].description",
+          "type": "null"
+        },
+        {
+          "path": "[].file",
+          "type": "object"
+        },
+        {
+          "path": "[].file.url",
+          "type": "null"
+        },
+        {
+          "path": "[].workout_type_family_id",
+          "type": "number"
+        },
+        {
+          "path": "[].workout_type_location_id",
+          "type": "number"
+        },
+        {
+          "path": "[].external_id",
+          "type": "string"
+        },
+        {
+          "path": "[].provider_updated_at",
+          "type": "null"
+        },
+        {
+          "path": "[].deleted",
+          "type": "boolean"
+        },
+        {
+          "path": "[].updated_at",
+          "type": "string"
+        },
+        {
+          "path": "[].created_at",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "id": "get-plans-for-workout",
+      "title": "Get Plans for Workout",
+      "method": "GET",
+      "url": "https://api.wahooligan.com/v1/workouts/:workout_id/plans",
+      "source": "https://cloud-api.wahooligan.com/#get-plans-for-workout",
+      "status": "implemented-fixture-tested",
+      "methodName": "client.plansForWorkout",
+      "parameters": [],
+      "sampleFieldInventory": [
+        {
+          "path": "$",
+          "type": "array"
+        },
+        {
+          "path": "[].id",
+          "type": "number"
+        },
+        {
+          "path": "[].user_id",
+          "type": "number"
+        },
+        {
+          "path": "[].name",
+          "type": "string"
+        },
+        {
+          "path": "[].description",
+          "type": "null"
+        },
+        {
+          "path": "[].file",
+          "type": "object"
+        },
+        {
+          "path": "[].file.url",
+          "type": "null"
+        },
+        {
+          "path": "[].workout_type_family_id",
+          "type": "number"
+        },
+        {
+          "path": "[].workout_type_location_id",
+          "type": "number"
+        },
+        {
+          "path": "[].external_id",
+          "type": "string"
+        },
+        {
+          "path": "[].provider_updated_at",
+          "type": "null"
+        },
+        {
+          "path": "[].deleted",
+          "type": "boolean"
+        },
+        {
+          "path": "[].updated_at",
+          "type": "string"
+        },
+        {
+          "path": "[].created_at",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "id": "delete-a-plan",
+      "title": "Delete a Plan",
+      "method": "DELETE",
+      "url": "https://api.wahooligan.com/v1/plans/:id",
+      "source": "https://cloud-api.wahooligan.com/#delete-a-plan",
+      "status": "excluded-write-or-write-grant",
+      "reason": "Remote modification is outside read acquisition scope.",
+      "parameters": [],
+      "sampleFieldInventory": []
+    },
+    {
+      "id": "create-a-power-zone",
+      "title": "Create a Power Zone",
+      "method": "POST",
+      "url": "https://api.wahooligan.com/v1/power_zones",
+      "source": "https://cloud-api.wahooligan.com/#create-a-power-zone",
+      "status": "excluded-write-or-write-grant",
+      "reason": "Remote modification is outside read acquisition scope.",
+      "parameters": [
+        {
+          "name": "power_zone[zone_1]",
+          "type": "Number",
+          "required": "no"
+        },
+        {
+          "name": "power_zone[zone_2]",
+          "type": "Number",
+          "required": "no"
+        },
+        {
+          "name": "power_zone[zone_3]",
+          "type": "Number",
+          "required": "no"
+        },
+        {
+          "name": "power_zone[zone_4]",
+          "type": "Number",
+          "required": "no"
+        },
+        {
+          "name": "power_zone[zone_5]",
+          "type": "Number",
+          "required": "no"
+        },
+        {
+          "name": "power_zone[zone_6]",
+          "type": "Number",
+          "required": "no"
+        },
+        {
+          "name": "power_zone[zone_7]",
+          "type": "Number",
+          "required": "no"
+        },
+        {
+          "name": "power_zone[zone_count]",
+          "type": "Number",
+          "required": "no"
+        },
+        {
+          "name": "power_zone[ftp]",
+          "type": "Number",
+          "required": "no"
+        },
+        {
+          "name": "power_zone[critical_power]",
+          "type": "Number",
+          "required": "no"
+        },
+        {
+          "name": "power_zone[workout_type_id]",
+          "type": "Number",
+          "required": "no"
+        },
+        {
+          "name": "power_zone[workout_type_family_id]",
+          "type": "Number",
+          "required": "no"
+        },
+        {
+          "name": "power_zone[workout_type_location_id]",
+          "type": "Number",
+          "required": "no"
+        }
+      ],
+      "sampleFieldInventory": [
+        {
+          "path": "id",
+          "type": "number"
+        },
+        {
+          "path": "user_id",
+          "type": "number"
+        },
+        {
+          "path": "zone_1",
+          "type": "number"
+        },
+        {
+          "path": "zone_2",
+          "type": "number"
+        },
+        {
+          "path": "zone_3",
+          "type": "number"
+        },
+        {
+          "path": "zone_4",
+          "type": "number"
+        },
+        {
+          "path": "zone_5",
+          "type": "number"
+        },
+        {
+          "path": "zone_6",
+          "type": "number"
+        },
+        {
+          "path": "zone_7",
+          "type": "number"
+        },
+        {
+          "path": "ftp",
+          "type": "number"
+        },
+        {
+          "path": "zone_count",
+          "type": "number"
+        },
+        {
+          "path": "workout_type_id",
+          "type": "number"
+        },
+        {
+          "path": "workout_type_family_id",
+          "type": "number"
+        },
+        {
+          "path": "workout_type_location_id",
+          "type": "number"
+        },
+        {
+          "path": "critical_power",
+          "type": "number"
+        },
+        {
+          "path": "originator_type",
+          "type": "number"
+        },
+        {
+          "path": "fitness_app_id",
+          "type": "number"
+        },
+        {
+          "path": "created_at",
+          "type": "string"
+        },
+        {
+          "path": "updated_at",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "id": "get-a-power-zone",
+      "title": "Get a Power Zone",
+      "method": "GET",
+      "url": "https://api.wahooligan.com/v1/power_zones/:id",
+      "source": "https://cloud-api.wahooligan.com/#get-a-power-zone",
+      "status": "implemented-fixture-tested",
+      "methodName": "client.powerZone",
+      "parameters": [],
+      "sampleFieldInventory": [
+        {
+          "path": "id",
+          "type": "number"
+        },
+        {
+          "path": "user_id",
+          "type": "number"
+        },
+        {
+          "path": "zone_1",
+          "type": "number"
+        },
+        {
+          "path": "zone_2",
+          "type": "number"
+        },
+        {
+          "path": "zone_3",
+          "type": "number"
+        },
+        {
+          "path": "zone_4",
+          "type": "number"
+        },
+        {
+          "path": "zone_5",
+          "type": "number"
+        },
+        {
+          "path": "zone_6",
+          "type": "number"
+        },
+        {
+          "path": "zone_7",
+          "type": "number"
+        },
+        {
+          "path": "ftp",
+          "type": "number"
+        },
+        {
+          "path": "zone_count",
+          "type": "number"
+        },
+        {
+          "path": "workout_type_id",
+          "type": "number"
+        },
+        {
+          "path": "workout_type_family_id",
+          "type": "number"
+        },
+        {
+          "path": "workout_type_location_id",
+          "type": "number"
+        },
+        {
+          "path": "critical_power",
+          "type": "number"
+        },
+        {
+          "path": "originator_type",
+          "type": "number"
+        },
+        {
+          "path": "fitness_app_id",
+          "type": "number"
+        },
+        {
+          "path": "created_at",
+          "type": "string"
+        },
+        {
+          "path": "updated_at",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "id": "update-a-power-zone",
+      "title": "Update a Power Zone",
+      "method": "PUT",
+      "url": "https://api.wahooligan.com/v1/power_zones/:id",
+      "source": "https://cloud-api.wahooligan.com/#update-a-power-zone",
+      "status": "excluded-write-or-write-grant",
+      "reason": "Remote modification is outside read acquisition scope.",
+      "parameters": [
+        {
+          "name": "power_zone[zone_1]",
+          "type": "Number",
+          "required": "no"
+        },
+        {
+          "name": "power_zone[zone_2]",
+          "type": "Number",
+          "required": "no"
+        },
+        {
+          "name": "power_zone[zone_3]",
+          "type": "Number",
+          "required": "no"
+        },
+        {
+          "name": "power_zone[zone_4]",
+          "type": "Number",
+          "required": "no"
+        },
+        {
+          "name": "power_zone[zone_5]",
+          "type": "Number",
+          "required": "no"
+        },
+        {
+          "name": "power_zone[zone_6]",
+          "type": "Number",
+          "required": "no"
+        },
+        {
+          "name": "power_zone[zone_7]",
+          "type": "Number",
+          "required": "no"
+        },
+        {
+          "name": "power_zone[zone_count]",
+          "type": "Number",
+          "required": "no"
+        },
+        {
+          "name": "power_zone[ftp]",
+          "type": "Number",
+          "required": "no"
+        },
+        {
+          "name": "power_zone[critical_power]",
+          "type": "Number",
+          "required": "no"
+        },
+        {
+          "name": "power_zone[workout_type_id]",
+          "type": "Number",
+          "required": "no"
+        },
+        {
+          "name": "power_zone[workout_type_location_id]",
+          "type": "Number",
+          "required": "no"
+        },
+        {
+          "name": "power_zone[workout_type_family_id]",
+          "type": "Number",
+          "required": "no"
+        }
+      ],
+      "sampleFieldInventory": [
+        {
+          "path": "id",
+          "type": "number"
+        },
+        {
+          "path": "user_id",
+          "type": "number"
+        },
+        {
+          "path": "zone_1",
+          "type": "number"
+        },
+        {
+          "path": "zone_2",
+          "type": "number"
+        },
+        {
+          "path": "zone_3",
+          "type": "number"
+        },
+        {
+          "path": "zone_4",
+          "type": "number"
+        },
+        {
+          "path": "zone_5",
+          "type": "number"
+        },
+        {
+          "path": "zone_6",
+          "type": "number"
+        },
+        {
+          "path": "zone_7",
+          "type": "number"
+        },
+        {
+          "path": "ftp",
+          "type": "number"
+        },
+        {
+          "path": "zone_count",
+          "type": "number"
+        },
+        {
+          "path": "workout_type_id",
+          "type": "number"
+        },
+        {
+          "path": "workout_type_family_id",
+          "type": "number"
+        },
+        {
+          "path": "workout_type_location_id",
+          "type": "number"
+        },
+        {
+          "path": "critical_power",
+          "type": "number"
+        },
+        {
+          "path": "originator_type",
+          "type": "number"
+        },
+        {
+          "path": "fitness_app_id",
+          "type": "number"
+        },
+        {
+          "path": "created_at",
+          "type": "string"
+        },
+        {
+          "path": "updated_at",
+          "type": "string"
+        }
+      ],
+      "sourceGaps": [
+        "HTTP Request block says POST collection; curl says PUT member. Excluded write; no guessed write implementation."
+      ]
+    },
+    {
+      "id": "get-power-zones",
+      "title": "Get Power Zones",
+      "method": "GET",
+      "url": "https://api.wahooligan.com/v1/power_zones",
+      "source": "https://cloud-api.wahooligan.com/#get-power-zones",
+      "status": "implemented-fixture-tested",
+      "methodName": "client.powerZones",
+      "parameters": [],
+      "sampleFieldInventory": [
+        {
+          "path": "$",
+          "type": "array"
+        },
+        {
+          "path": "[].id",
+          "type": "number"
+        },
+        {
+          "path": "[].user_id",
+          "type": "number"
+        },
+        {
+          "path": "[].zone_1",
+          "type": "number"
+        },
+        {
+          "path": "[].zone_2",
+          "type": "number"
+        },
+        {
+          "path": "[].zone_3",
+          "type": "number"
+        },
+        {
+          "path": "[].zone_4",
+          "type": "number"
+        },
+        {
+          "path": "[].zone_5",
+          "type": "number"
+        },
+        {
+          "path": "[].zone_6",
+          "type": "number"
+        },
+        {
+          "path": "[].zone_7",
+          "type": "number"
+        },
+        {
+          "path": "[].ftp",
+          "type": "number"
+        },
+        {
+          "path": "[].zone_count",
+          "type": "number"
+        },
+        {
+          "path": "[].workout_type_id",
+          "type": "number"
+        },
+        {
+          "path": "[].workout_type_family_id",
+          "type": "number"
+        },
+        {
+          "path": "[].workout_type_location_id",
+          "type": "number"
+        },
+        {
+          "path": "[].critical_power",
+          "type": "number"
+        },
+        {
+          "path": "[].originator_type",
+          "type": "number"
+        },
+        {
+          "path": "[].fitness_app_id",
+          "type": "number"
+        },
+        {
+          "path": "[].created_at",
+          "type": "string"
+        },
+        {
+          "path": "[].updated_at",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "id": "delete-a-power-zone",
+      "title": "Delete a Power Zone",
+      "method": "DELETE",
+      "url": "https://api.wahooligan.com/v1/power_zones/:id",
+      "source": "https://cloud-api.wahooligan.com/#delete-a-power-zone",
+      "status": "excluded-write-or-write-grant",
+      "reason": "Remote modification is outside read acquisition scope.",
+      "parameters": [],
+      "sampleFieldInventory": []
+    },
+    {
+      "id": "create-a-route",
+      "title": "Create a Route",
+      "method": "POST",
+      "url": "https://api.wahooligan.com/v1/routes",
+      "source": "https://cloud-api.wahooligan.com/#create-a-route",
+      "status": "excluded-write-or-write-grant",
+      "reason": "Remote modification is outside read acquisition scope.",
+      "parameters": [
+        {
+          "name": "route[file]",
+          "type": "File",
+          "required": "yes"
+        },
+        {
+          "name": "route[filename]",
+          "type": "String",
+          "required": "no"
+        },
+        {
+          "name": "route[external_id]",
+          "type": "String",
+          "required": "yes"
+        },
+        {
+          "name": "route[provider_updated_at]",
+          "type": "Date",
+          "required": "yes"
+        },
+        {
+          "name": "route[name]",
+          "type": "String",
+          "required": "yes"
+        },
+        {
+          "name": "route[description]",
+          "type": "String",
+          "required": "no"
+        },
+        {
+          "name": "route[workout_type_family_id]",
+          "type": "Integer",
+          "required": "yes"
+        },
+        {
+          "name": "route[start_lat]",
+          "type": "Float",
+          "required": "yes"
+        },
+        {
+          "name": "route[start_lng]",
+          "type": "Float",
+          "required": "yes"
+        },
+        {
+          "name": "route[distance]",
+          "type": "Float",
+          "required": "yes"
+        },
+        {
+          "name": "route[ascent]",
+          "type": "Float",
+          "required": "yes"
+        },
+        {
+          "name": "route[descent]",
+          "type": "Float",
+          "required": "no"
+        }
+      ],
+      "sampleFieldInventory": [
+        {
+          "path": "id",
+          "type": "number"
+        },
+        {
+          "path": "user_id",
+          "type": "number"
+        },
+        {
+          "path": "name",
+          "type": "string"
+        },
+        {
+          "path": "description",
+          "type": "null"
+        },
+        {
+          "path": "file",
+          "type": "object"
+        },
+        {
+          "path": "file.url",
+          "type": "string"
+        },
+        {
+          "path": "workout_type_family_id",
+          "type": "number"
+        },
+        {
+          "path": "external_id",
+          "type": "string"
+        },
+        {
+          "path": "provider_updated_at",
+          "type": "string"
+        },
+        {
+          "path": "deleted",
+          "type": "boolean"
+        },
+        {
+          "path": "start_lat",
+          "type": "number"
+        },
+        {
+          "path": "start_lng",
+          "type": "number"
+        },
+        {
+          "path": "distance",
+          "type": "number"
+        },
+        {
+          "path": "ascent",
+          "type": "number"
+        },
+        {
+          "path": "descent",
+          "type": "number"
+        },
+        {
+          "path": "updated_at",
+          "type": "string"
+        },
+        {
+          "path": "created_at",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "id": "get-a-route",
+      "title": "Get a Route",
+      "method": "GET",
+      "url": "https://api.wahooligan.com/v1/routes/:id",
+      "source": "https://cloud-api.wahooligan.com/#get-a-route",
+      "status": "implemented-fixture-tested",
+      "methodName": "client.route",
+      "parameters": [],
+      "sampleFieldInventory": [
+        {
+          "path": "id",
+          "type": "number"
+        },
+        {
+          "path": "user_id",
+          "type": "number"
+        },
+        {
+          "path": "name",
+          "type": "string"
+        },
+        {
+          "path": "description",
+          "type": "null"
+        },
+        {
+          "path": "file",
+          "type": "object"
+        },
+        {
+          "path": "file.url",
+          "type": "string"
+        },
+        {
+          "path": "workout_type_family_id",
+          "type": "number"
+        },
+        {
+          "path": "external_id",
+          "type": "string"
+        },
+        {
+          "path": "provider_updated_at",
+          "type": "string"
+        },
+        {
+          "path": "deleted",
+          "type": "boolean"
+        },
+        {
+          "path": "start_lat",
+          "type": "number"
+        },
+        {
+          "path": "start_lng",
+          "type": "number"
+        },
+        {
+          "path": "distance",
+          "type": "number"
+        },
+        {
+          "path": "ascent",
+          "type": "number"
+        },
+        {
+          "path": "descent",
+          "type": "number"
+        },
+        {
+          "path": "updated_at",
+          "type": "string"
+        },
+        {
+          "path": "created_at",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "id": "update-a-route",
+      "title": "Update a Route",
+      "method": "PUT",
+      "url": "https://api.wahooligan.com/v1/routes/:id",
+      "source": "https://cloud-api.wahooligan.com/#update-a-route",
+      "status": "excluded-write-or-write-grant",
+      "reason": "Remote modification is outside read acquisition scope.",
+      "parameters": [
+        {
+          "name": "route[file]",
+          "type": "File",
+          "required": "no"
+        },
+        {
+          "name": "route[filename]",
+          "type": "String",
+          "required": "no"
+        },
+        {
+          "name": "route[provider_updated_at]",
+          "type": "Date",
+          "required": "yes"
+        },
+        {
+          "name": "route[name]",
+          "type": "String",
+          "required": "yes"
+        },
+        {
+          "name": "route[description]",
+          "type": "String",
+          "required": "no"
+        },
+        {
+          "name": "route[workout_type_family_id]",
+          "type": "Integer",
+          "required": "no"
+        },
+        {
+          "name": "route[start_lat]",
+          "type": "Float",
+          "required": "yes"
+        },
+        {
+          "name": "route[start_lng]",
+          "type": "Float",
+          "required": "yes"
+        },
+        {
+          "name": "route[distance]",
+          "type": "Float",
+          "required": "yes"
+        },
+        {
+          "name": "route[ascent]",
+          "type": "Float",
+          "required": "yes"
+        },
+        {
+          "name": "route[descent]",
+          "type": "Float",
+          "required": "no"
+        }
+      ],
+      "sampleFieldInventory": [
+        {
+          "path": "id",
+          "type": "number"
+        },
+        {
+          "path": "user_id",
+          "type": "number"
+        },
+        {
+          "path": "name",
+          "type": "string"
+        },
+        {
+          "path": "description",
+          "type": "null"
+        },
+        {
+          "path": "file",
+          "type": "object"
+        },
+        {
+          "path": "file.url",
+          "type": "string"
+        },
+        {
+          "path": "workout_type_family_id",
+          "type": "number"
+        },
+        {
+          "path": "external_id",
+          "type": "string"
+        },
+        {
+          "path": "provider_updated_at",
+          "type": "string"
+        },
+        {
+          "path": "deleted",
+          "type": "boolean"
+        },
+        {
+          "path": "start_lat",
+          "type": "number"
+        },
+        {
+          "path": "start_lng",
+          "type": "number"
+        },
+        {
+          "path": "distance",
+          "type": "number"
+        },
+        {
+          "path": "ascent",
+          "type": "number"
+        },
+        {
+          "path": "descent",
+          "type": "number"
+        },
+        {
+          "path": "updated_at",
+          "type": "string"
+        },
+        {
+          "path": "created_at",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "id": "get-all-routes",
+      "title": "Get All Routes",
+      "method": "GET",
+      "url": "https://api.wahooligan.com/v1/routes",
+      "source": "https://cloud-api.wahooligan.com/#get-all-routes",
+      "status": "implemented-fixture-tested",
+      "methodName": "client.routes",
+      "parameters": [
+        {
+          "name": "external_id",
+          "type": "String",
+          "required": "no"
+        }
+      ],
+      "sampleFieldInventory": [
+        {
+          "path": "$",
+          "type": "array"
+        },
+        {
+          "path": "[].id",
+          "type": "number"
+        },
+        {
+          "path": "[].user_id",
+          "type": "number"
+        },
+        {
+          "path": "[].name",
+          "type": "string"
+        },
+        {
+          "path": "[].description",
+          "type": "string"
+        },
+        {
+          "path": "[].file",
+          "type": "object"
+        },
+        {
+          "path": "[].file.url",
+          "type": "string"
+        },
+        {
+          "path": "[].workout_type_family_id",
+          "type": "number"
+        },
+        {
+          "path": "[].external_id",
+          "type": "string"
+        },
+        {
+          "path": "[].provider_updated_at",
+          "type": "string"
+        },
+        {
+          "path": "[].deleted",
+          "type": "boolean"
+        },
+        {
+          "path": "[].start_lat",
+          "type": "number"
+        },
+        {
+          "path": "[].start_lng",
+          "type": "number"
+        },
+        {
+          "path": "[].distance",
+          "type": "number"
+        },
+        {
+          "path": "[].ascent",
+          "type": "number"
+        },
+        {
+          "path": "[].descent",
+          "type": "number"
+        },
+        {
+          "path": "[].updated_at",
+          "type": "string"
+        },
+        {
+          "path": "[].created_at",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "id": "delete-a-route",
+      "title": "Delete a Route",
+      "method": "DELETE",
+      "url": "https://api.wahooligan.com/v1/routes/:id",
+      "source": "https://cloud-api.wahooligan.com/#delete-a-route",
+      "status": "excluded-write-or-write-grant",
+      "reason": "Remote modification is outside read acquisition scope.",
+      "parameters": [],
+      "sampleFieldInventory": []
+    },
+    {
+      "id": "get-authenticated-user",
+      "title": "Get Authenticated User",
+      "method": "GET",
+      "url": "https://api.wahooligan.com/v1/user",
+      "source": "https://cloud-api.wahooligan.com/#get-authenticated-user",
+      "status": "implemented-fixture-tested",
+      "methodName": "client.user",
+      "parameters": [],
+      "sampleFieldInventory": [
+        {
+          "path": "id",
+          "type": "number"
+        },
+        {
+          "path": "height",
+          "type": "string"
+        },
+        {
+          "path": "weight",
+          "type": "string"
+        },
+        {
+          "path": "first",
+          "type": "string"
+        },
+        {
+          "path": "last",
+          "type": "string"
+        },
+        {
+          "path": "email",
+          "type": "string"
+        },
+        {
+          "path": "birth",
+          "type": "string"
+        },
+        {
+          "path": "gender",
+          "type": "number"
+        },
+        {
+          "path": "created_at",
+          "type": "string"
+        },
+        {
+          "path": "updated_at",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "id": "update-user",
+      "title": "Update User",
+      "method": "PUT",
+      "url": "https://api.wahooligan.com/v1/user",
+      "source": "https://cloud-api.wahooligan.com/#update-user",
+      "status": "excluded-write-or-write-grant",
+      "reason": "Remote modification is outside read acquisition scope.",
+      "parameters": [
+        {
+          "name": "user[email]",
+          "type": "String",
+          "required": "no"
+        },
+        {
+          "name": "user[first]",
+          "type": "String",
+          "required": "no"
+        },
+        {
+          "name": "user[last]",
+          "type": "String",
+          "required": "no"
+        },
+        {
+          "name": "user[height]",
+          "type": "Decimal",
+          "required": "no"
+        },
+        {
+          "name": "user[weight]",
+          "type": "Decimal",
+          "required": "no"
+        },
+        {
+          "name": "user[birth ]",
+          "type": "Date",
+          "required": "no"
+        },
+        {
+          "name": "user[gender]",
+          "type": "0,1,2,3",
+          "required": "no"
+        }
+      ],
+      "sampleFieldInventory": [
+        {
+          "path": "id",
+          "type": "number"
+        },
+        {
+          "path": "height",
+          "type": "string"
+        },
+        {
+          "path": "weight",
+          "type": "string"
+        },
+        {
+          "path": "first",
+          "type": "string"
+        },
+        {
+          "path": "last",
+          "type": "string"
+        },
+        {
+          "path": "email",
+          "type": "string"
+        },
+        {
+          "path": "birth",
+          "type": "string"
+        },
+        {
+          "path": "gender",
+          "type": "number"
+        },
+        {
+          "path": "created_at",
+          "type": "string"
+        },
+        {
+          "path": "updated_at",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "id": "create-a-workout",
+      "title": "Create a Workout",
+      "method": "POST",
+      "url": "https://api.wahooligan.com/v1/workouts",
+      "source": "https://cloud-api.wahooligan.com/#create-a-workout",
+      "status": "excluded-write-or-write-grant",
+      "reason": "Remote modification is outside read acquisition scope.",
+      "parameters": [
+        {
+          "name": "workout[name]",
+          "type": "String",
+          "required": "yes"
+        },
+        {
+          "name": "workout[workout_token]",
+          "type": "String",
+          "required": "yes"
+        },
+        {
+          "name": "workout[workout_type_id]",
+          "type": "Number",
+          "required": "yes"
+        },
+        {
+          "name": "workout[starts]",
+          "type": "Time",
+          "required": "yes"
+        },
+        {
+          "name": "workout[day_code]",
+          "type": "Number",
+          "required": "no"
+        },
+        {
+          "name": "workout[minutes]",
+          "type": "Number",
+          "required": "yes"
+        },
+        {
+          "name": "workout[plan_id]",
+          "type": "Number",
+          "required": "no"
+        },
+        {
+          "name": "workout[route_id]",
+          "type": "Number",
+          "required": "no"
+        },
+        {
+          "name": "workout[workout_summary]",
+          "type": "Object",
+          "required": "no"
+        }
+      ],
+      "sampleFieldInventory": [
+        {
+          "path": "id",
+          "type": "number"
+        },
+        {
+          "path": "starts",
+          "type": "string"
+        },
+        {
+          "path": "minutes",
+          "type": "number"
+        },
+        {
+          "path": "name",
+          "type": "string"
+        },
+        {
+          "path": "created_at",
+          "type": "string"
+        },
+        {
+          "path": "updated_at",
+          "type": "string"
+        },
+        {
+          "path": "plan_id",
+          "type": "null"
+        },
+        {
+          "path": "plan_ids",
+          "type": "array"
+        },
+        {
+          "path": "route_id",
+          "type": "null"
+        },
+        {
+          "path": "workout_token",
+          "type": "string"
+        },
+        {
+          "path": "workout_type_id",
+          "type": "number"
+        }
+      ]
+    },
+    {
+      "id": "get-a-workout",
+      "title": "Get a Workout",
+      "method": "GET",
+      "url": "https://api.wahooligan.com/v1/workouts/:id",
+      "source": "https://cloud-api.wahooligan.com/#get-a-workout",
+      "status": "implemented-fixture-tested",
+      "methodName": "client.workout",
+      "parameters": [],
+      "sampleFieldInventory": [
+        {
+          "path": "id",
+          "type": "number"
+        },
+        {
+          "path": "starts",
+          "type": "string"
+        },
+        {
+          "path": "minutes",
+          "type": "number"
+        },
+        {
+          "path": "name",
+          "type": "string"
+        },
+        {
+          "path": "plan_id",
+          "type": "null"
+        },
+        {
+          "path": "plan_ids",
+          "type": "array"
+        },
+        {
+          "path": "route_id",
+          "type": "null"
+        },
+        {
+          "path": "workout_token",
+          "type": "string"
+        },
+        {
+          "path": "workout_type_id",
+          "type": "number"
+        },
+        {
+          "path": "workout_summary",
+          "type": "object"
+        },
+        {
+          "path": "workout_summary.id",
+          "type": "number"
+        },
+        {
+          "path": "workout_summary.name",
+          "type": "string"
+        },
+        {
+          "path": "workout_summary.ascent_accum",
+          "type": "string"
+        },
+        {
+          "path": "workout_summary.cadence_avg",
+          "type": "string"
+        },
+        {
+          "path": "workout_summary.calories_accum",
+          "type": "string"
+        },
+        {
+          "path": "workout_summary.distance_accum",
+          "type": "string"
+        },
+        {
+          "path": "workout_summary.duration_active_accum",
+          "type": "string"
+        },
+        {
+          "path": "workout_summary.duration_paused_accum",
+          "type": "string"
+        },
+        {
+          "path": "workout_summary.duration_total_accum",
+          "type": "string"
+        },
+        {
+          "path": "workout_summary.heart_rate_avg",
+          "type": "string"
+        },
+        {
+          "path": "workout_summary.power_bike_np_last",
+          "type": "string"
+        },
+        {
+          "path": "workout_summary.power_bike_tss_last",
+          "type": "string"
+        },
+        {
+          "path": "workout_summary.power_avg",
+          "type": "string"
+        },
+        {
+          "path": "workout_summary.speed_avg",
+          "type": "string"
+        },
+        {
+          "path": "workout_summary.work_accum",
+          "type": "string"
+        },
+        {
+          "path": "workout_summary.time_zone",
+          "type": "string"
+        },
+        {
+          "path": "workout_summary.manual",
+          "type": "boolean"
+        },
+        {
+          "path": "workout_summary.edited",
+          "type": "boolean"
+        },
+        {
+          "path": "workout_summary.fitness_app_id",
+          "type": "number"
+        },
+        {
+          "path": "workout_summary.file",
+          "type": "object"
+        },
+        {
+          "path": "workout_summary.file.url",
+          "type": "string"
+        },
+        {
+          "path": "workout_summary.created_at",
+          "type": "string"
+        },
+        {
+          "path": "workout_summary.updated_at",
+          "type": "string"
+        },
+        {
+          "path": "created_at",
+          "type": "string"
+        },
+        {
+          "path": "updated_at",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "id": "update-a-workout",
+      "title": "Update a Workout",
+      "method": "PUT",
+      "url": "https://api.wahooligan.com/v1/workouts/:id",
+      "source": "https://cloud-api.wahooligan.com/#update-a-workout",
+      "status": "excluded-write-or-write-grant",
+      "reason": "Remote modification is outside read acquisition scope.",
+      "parameters": [
+        {
+          "name": "workout[name]",
+          "type": "String",
+          "required": "no"
+        },
+        {
+          "name": "workout[workout_token]",
+          "type": "String",
+          "required": "no"
+        },
+        {
+          "name": "workout[workout_type_id]",
+          "type": "Number",
+          "required": "no"
+        },
+        {
+          "name": "workout[starts]",
+          "type": "Time",
+          "required": "no"
+        },
+        {
+          "name": "workout[day_code]",
+          "type": "Number",
+          "required": "no"
+        },
+        {
+          "name": "workout[minutes]",
+          "type": "Number",
+          "required": "no"
+        },
+        {
+          "name": "workout[plan_id]",
+          "type": "Number",
+          "required": "no"
+        },
+        {
+          "name": "workout[route_id]",
+          "type": "Number",
+          "required": "no"
+        },
+        {
+          "name": "workout[workout_summary]",
+          "type": "Object",
+          "required": "no"
+        }
+      ],
+      "sampleFieldInventory": [
+        {
+          "path": "id",
+          "type": "number"
+        },
+        {
+          "path": "starts",
+          "type": "string"
+        },
+        {
+          "path": "minutes",
+          "type": "number"
+        },
+        {
+          "path": "name",
+          "type": "string"
+        },
+        {
+          "path": "plan_id",
+          "type": "null"
+        },
+        {
+          "path": "plan_ids",
+          "type": "array"
+        },
+        {
+          "path": "route_id",
+          "type": "null"
+        },
+        {
+          "path": "workout_token",
+          "type": "string"
+        },
+        {
+          "path": "workout_type_id",
+          "type": "number"
+        },
+        {
+          "path": "workout_summary",
+          "type": "null"
+        },
+        {
+          "path": "created_at",
+          "type": "string"
+        },
+        {
+          "path": "updated_at",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "id": "get-all-workouts",
+      "title": "Get all Workouts",
+      "method": "GET",
+      "url": "https://api.wahooligan.com/v1/workouts",
+      "source": "https://cloud-api.wahooligan.com/#get-all-workouts",
+      "status": "implemented-fixture-tested",
+      "methodName": "client.workouts",
+      "parameters": [
+        {
+          "name": "page",
+          "type": "integer",
+          "required": "no"
+        },
+        {
+          "name": "per_page",
+          "type": "integer",
+          "required": "no"
+        }
+      ],
+      "sampleFieldInventory": [
+        {
+          "path": "workouts",
+          "type": "array"
+        },
+        {
+          "path": "workouts[].id",
+          "type": "number"
+        },
+        {
+          "path": "workouts[].starts",
+          "type": "string"
+        },
+        {
+          "path": "workouts[].minutes",
+          "type": "number"
+        },
+        {
+          "path": "workouts[].name",
+          "type": "string"
+        },
+        {
+          "path": "workouts[].plan_id",
+          "type": "null"
+        },
+        {
+          "path": "workouts[].plan_ids",
+          "type": "array"
+        },
+        {
+          "path": "workouts[].route_id",
+          "type": "null"
+        },
+        {
+          "path": "workouts[].workout_token",
+          "type": "string"
+        },
+        {
+          "path": "workouts[].workout_type_id",
+          "type": "number"
+        },
+        {
+          "path": "workouts[].workout_summary",
+          "type": "null"
+        },
+        {
+          "path": "workouts[].created_at",
+          "type": "string"
+        },
+        {
+          "path": "workouts[].updated_at",
+          "type": "string"
+        },
+        {
+          "path": "total",
+          "type": "number"
+        },
+        {
+          "path": "page",
+          "type": "number"
+        },
+        {
+          "path": "per_page",
+          "type": "number"
+        },
+        {
+          "path": "order",
+          "type": "string"
+        },
+        {
+          "path": "sort",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "id": "delete-a-workout",
+      "title": "Delete a Workout",
+      "method": "DELETE",
+      "url": "https://api.wahooligan.com/v1/workouts/:id",
+      "source": "https://cloud-api.wahooligan.com/#delete-a-workout",
+      "status": "excluded-write-or-write-grant",
+      "reason": "Remote modification is outside read acquisition scope.",
+      "parameters": [],
+      "sampleFieldInventory": []
+    },
+    {
+      "id": "create-a-workout-file-upload",
+      "title": "Create a Workout File Upload",
+      "method": "POST",
+      "url": "https://api.wahooligan.com/v1/workout_file_uploads",
+      "source": "https://cloud-api.wahooligan.com/#create-a-workout-file-upload",
+      "status": "excluded-write-or-write-grant",
+      "reason": "Remote modification is outside read acquisition scope.",
+      "parameters": [
+        {
+          "name": "workout_file_upload[file]",
+          "type": "File",
+          "required": "yes"
+        },
+        {
+          "name": "workout_file_upload[filename]",
+          "type": "String",
+          "required": "no"
+        },
+        {
+          "name": "workout_file_upload[time_zone]",
+          "type": "String",
+          "required": "no"
+        },
+        {
+          "name": "workout_file_upload[workout_name]",
+          "type": "String",
+          "required": "no"
+        },
+        {
+          "name": "workout_file_upload[target_workout_id]",
+          "type": "Number",
+          "required": "no"
+        }
+      ],
+      "sampleFieldInventory": [
+        {
+          "path": "id",
+          "type": "number"
+        },
+        {
+          "path": "starts",
+          "type": "string"
+        },
+        {
+          "path": "minutes",
+          "type": "number"
+        },
+        {
+          "path": "name",
+          "type": "string"
+        },
+        {
+          "path": "created_at",
+          "type": "string"
+        },
+        {
+          "path": "updated_at",
+          "type": "string"
+        },
+        {
+          "path": "plan_id",
+          "type": "null"
+        },
+        {
+          "path": "workout_type_id",
+          "type": "number"
+        }
+      ],
+      "sourceGaps": [
+        "Response example resembles a workout, while prose says workout_file_upload. Excluded write."
+      ]
+    },
+    {
+      "id": "get-a-workout-file-upload",
+      "title": "Get a Workout File Upload",
+      "method": "GET",
+      "url": "https://api.wahooligan.com/v1/workout_file_uploads/:token",
+      "source": "https://cloud-api.wahooligan.com/#get-a-workout-file-upload",
+      "status": "excluded-write-or-write-grant",
+      "reason": "Read requires workouts_write; no writes/upload workflows in this acquisition adapter.",
+      "parameters": [
+        {
+          "name": "pending",
+          "type": "The file is waiting to be processed"
+        },
+        {
+          "name": "in_progress",
+          "type": "The file is currently being processed and should complete within 1-5 seconds"
+        },
+        {
+          "name": "complete",
+          "type": "The file has successfully been processed"
+        },
+        {
+          "name": "error",
+          "type": "There was an error processing the file"
+        },
+        {
+          "name": "duplicate",
+          "type": "The uploaded file exactly matches a previously uploaded file"
+        }
+      ],
+      "sampleFieldInventory": [
+        {
+          "path": "id",
+          "type": "number"
+        },
+        {
+          "path": "user_id",
+          "type": "number"
+        },
+        {
+          "path": "token",
+          "type": "string"
+        },
+        {
+          "path": "status",
+          "type": "string"
+        },
+        {
+          "path": "time_zone",
+          "type": "null"
+        },
+        {
+          "path": "workout_id",
+          "type": "null"
+        },
+        {
+          "path": "workout_summary_id",
+          "type": "null"
+        },
+        {
+          "path": "workout_file_id",
+          "type": "null"
+        },
+        {
+          "path": "workout_name",
+          "type": "null"
+        },
+        {
+          "path": "error",
+          "type": "null"
+        },
+        {
+          "path": "target_workout_id",
+          "type": "null"
+        },
+        {
+          "path": "created_at",
+          "type": "string"
+        },
+        {
+          "path": "updated_at",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "id": "create-a-workout-summary",
+      "title": "Create a Workout Summary",
+      "method": "POST",
+      "url": "https://api.wahooligan.com/v1/workouts/:id/workout_summary",
+      "source": "https://cloud-api.wahooligan.com/#create-a-workout-summary",
+      "status": "excluded-write-or-write-grant",
+      "reason": "Deprecated write replaced by file upload; historical fields still audited.",
+      "parameters": [
+        {
+          "name": "workout_summary[name]",
+          "type": "String"
+        },
+        {
+          "name": "workout_summary[ascent_accum]",
+          "type": "decimal"
+        },
+        {
+          "name": "workout_summary[cadence_avg]",
+          "type": "decimal"
+        },
+        {
+          "name": "workout_summary[calories_accum]",
+          "type": "decimal"
+        },
+        {
+          "name": "workout_summary[distance_accum]",
+          "type": "decimal"
+        },
+        {
+          "name": "workout_summary[duration_active_accum]",
+          "type": "decimal"
+        },
+        {
+          "name": "workout_summary[duration_paused_accum]",
+          "type": "decimal"
+        },
+        {
+          "name": "workout_summary[duration_total_accum]",
+          "type": "decimal"
+        },
+        {
+          "name": "workout_summary[heart_rate_avg]",
+          "type": "decimal"
+        },
+        {
+          "name": "workout_summary[power_avg]",
+          "type": "decimal"
+        },
+        {
+          "name": "workout_summary[power_bike_np_last]",
+          "type": "decimal"
+        },
+        {
+          "name": "workout_summary[power_bike_tss_last]",
+          "type": "decimal"
+        },
+        {
+          "name": "workout_summary[speed_avg]",
+          "type": "decimal"
+        },
+        {
+          "name": "workout_summary[work_accum]",
+          "type": "decimal"
+        },
+        {
+          "name": "workout_summary[file]",
+          "type": "File"
+        }
+      ],
+      "sampleFieldInventory": [
+        {
+          "path": "id",
+          "type": "number"
+        },
+        {
+          "path": "name",
+          "type": "string"
+        },
+        {
+          "path": "ascent_accum",
+          "type": "string"
+        },
+        {
+          "path": "cadence_avg",
+          "type": "string"
+        },
+        {
+          "path": "calories_accum",
+          "type": "string"
+        },
+        {
+          "path": "distance_accum",
+          "type": "string"
+        },
+        {
+          "path": "duration_active_accum",
+          "type": "string"
+        },
+        {
+          "path": "duration_paused_accum",
+          "type": "string"
+        },
+        {
+          "path": "duration_total_accum",
+          "type": "string"
+        },
+        {
+          "path": "heart_rate_avg",
+          "type": "string"
+        },
+        {
+          "path": "power_bike_np_last",
+          "type": "string"
+        },
+        {
+          "path": "power_bike_tss_last",
+          "type": "string"
+        },
+        {
+          "path": "power_avg",
+          "type": "string"
+        },
+        {
+          "path": "speed_avg",
+          "type": "string"
+        },
+        {
+          "path": "work_accum",
+          "type": "string"
+        },
+        {
+          "path": "created_at",
+          "type": "string"
+        },
+        {
+          "path": "updated_at",
+          "type": "string"
+        },
+        {
+          "path": "file",
+          "type": "object"
+        },
+        {
+          "path": "file.url",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "id": "get-a-workout-summary",
+      "title": "Get a Workout Summary",
+      "method": "GET",
+      "url": "https://api.wahooligan.com/v1/workouts/:id/workout_summary",
+      "source": "https://cloud-api.wahooligan.com/#get-a-workout-summary",
+      "status": "implemented-fixture-tested",
+      "methodName": "client.workoutSummary",
+      "parameters": [],
+      "sampleFieldInventory": [
+        {
+          "path": "id",
+          "type": "number"
+        },
+        {
+          "path": "name",
+          "type": "string"
+        },
+        {
+          "path": "ascent_accum",
+          "type": "string"
+        },
+        {
+          "path": "cadence_avg",
+          "type": "string"
+        },
+        {
+          "path": "calories_accum",
+          "type": "string"
+        },
+        {
+          "path": "distance_accum",
+          "type": "string"
+        },
+        {
+          "path": "duration_active_accum",
+          "type": "string"
+        },
+        {
+          "path": "duration_paused_accum",
+          "type": "string"
+        },
+        {
+          "path": "duration_total_accum",
+          "type": "string"
+        },
+        {
+          "path": "heart_rate_avg",
+          "type": "string"
+        },
+        {
+          "path": "power_bike_np_last",
+          "type": "string"
+        },
+        {
+          "path": "power_bike_tss_last",
+          "type": "string"
+        },
+        {
+          "path": "power_avg",
+          "type": "string"
+        },
+        {
+          "path": "speed_avg",
+          "type": "string"
+        },
+        {
+          "path": "work_accum",
+          "type": "string"
+        },
+        {
+          "path": "time_zone",
+          "type": "string"
+        },
+        {
+          "path": "manual",
+          "type": "boolean"
+        },
+        {
+          "path": "edited",
+          "type": "boolean"
+        },
+        {
+          "path": "file",
+          "type": "object"
+        },
+        {
+          "path": "file.url",
+          "type": "string"
+        },
+        {
+          "path": "fitness_app_id",
+          "type": "number"
+        },
+        {
+          "path": "created_at",
+          "type": "string"
+        },
+        {
+          "path": "updated_at",
+          "type": "string"
+        }
+      ],
+      "sourceGaps": [
+        "Broken markdown includes /v 1; normalize to the surrounding v1 API. Live route acceptance remains unverified."
+      ]
+    }
+  ],
+  "extraOperations": [
+    {
+      "method": "GET",
+      "url": "https://api.wahooligan.com/oauth/authorize",
+      "id": "begin-authorization",
+      "parameters": [
+        "client_id",
+        "redirect_uri",
+        "response_type",
+        "scope",
+        "state",
+        "PKCE code_challenge",
+        "PKCE code_challenge_method=S256"
+      ],
+      "status": "implemented-fixture-tested"
+    },
+    {
+      "method": "POST",
+      "url": "https://api.wahooligan.com/oauth/token",
+      "id": "exchange-code",
+      "parameters": [
+        "client_id",
+        "code",
+        "redirect_uri",
+        "grant_type=authorization_code",
+        "PKCE code_verifier OR confidential client_secret"
+      ],
+      "responseFields": [
+        "access_token",
+        "refresh_token",
+        "token_type",
+        "expires_in",
+        "scope",
+        "unknown encrypted metadata"
+      ],
+      "status": "implemented-fixture-tested-token-scope-contract-needs-live-confirmation"
+    },
+    {
+      "method": "POST",
+      "url": "https://api.wahooligan.com/oauth/token",
+      "id": "refresh",
+      "parameters": [
+        "client_id",
+        "refresh_token",
+        "grant_type=refresh_token",
+        "persisted PKCE code_verifier OR confidential client_secret"
+      ],
+      "status": "implemented-fixture-tested"
+    },
+    {
+      "method": "POST",
+      "url": "host callback",
+      "id": "workout-summary-hint",
+      "status": "shared-token-authenticated-hint-only",
+      "fields": [
+        "event_type",
+        "webhook_token",
+        "user.id",
+        "workout_summary",
+        "workout_summary.workout.id",
+        "unknown fields accepted but never ingested"
+      ],
+      "freshness": "Not documented. No generic provider.verifyWebhook or direct event/health-record insertion."
+    }
+  ],
+  "fileKinds": {
+    "activity-fit": {
+      "source": "workoutSummary.file.url",
+      "decode": "health-codec/files/fit or /worker; optional caller import"
+    },
+    "route-fit": {
+      "source": "route.file.url",
+      "restriction": "same app uploads only"
+    },
+    "plan-json": {
+      "source": "plan.file.url",
+      "decode": "readWahooPlan",
+      "restriction": "same-app plans, or approved Wahoo Plans entitlement + active subscription and server-enforced 3-days-before/1-day-after workout window"
+    }
+  },
+  "planFileInventory": {
+    "versionReviewed": "1.0.0",
+    "kind": "wire-preserving reader; no semantic authoring or control execution",
+    "fields": [
+      "header.name",
+      "header.version",
+      "header.description",
+      "header.duration_s",
+      "header.distance_m",
+      "header.workout_type_family",
+      "header.workout_type_location",
+      "header.ftp",
+      "header.map",
+      "header.ac",
+      "header.nm",
+      "header.threshold_hr",
+      "header.max_hr",
+      "header.threshold_speed",
+      "intervals[].name",
+      "intervals[].exit_trigger_type",
+      "intervals[].exit_trigger_value",
+      "intervals[].intensity_type",
+      "intervals[].targets[].type",
+      "intervals[].targets[].low",
+      "intervals[].targets[].high",
+      "intervals[].controls[].type",
+      "intervals[].controls[].value",
+      "intervals[].intervals[]"
+    ],
+    "targets": [
+      "rpm",
+      "rpe",
+      "watts",
+      "hr",
+      "speed",
+      "ftp",
+      "map",
+      "ac",
+      "nm",
+      "threshold_hr",
+      "max_hr",
+      "threshold_speed"
+    ],
+    "triggers": [
+      "time",
+      "distance",
+      "kj",
+      "repeat"
+    ],
+    "controls": [
+      "grade"
+    ],
+    "sourceGaps": [
+      "PDF examples omit a declared required location and contain malformed JSON/comments. Accept strict valid JSON only.",
+      "PDF NM target prose points to AC header while enum says NM. No automatic target normalization.",
+      "Family/location tables and device/player-specific target support do not establish universal device execution."
+    ]
+  },
+  "fieldInventory": {
+    "kind": "All declared sample fields/parameter tables audited; public page provides examples, not a complete machine schema. Unknown fields preserved.",
+    "uniqueSamplePaths": 142,
+    "totalSampleFieldEntries": 372
+  },
+  "units": {
+    "height": "metres",
+    "weight": "kilograms",
+    "ascent_accum": "metres",
+    "distance_accum": "metres",
+    "duration_active_accum": "seconds",
+    "duration_paused_accum": "seconds",
+    "duration_total_accum": "seconds",
+    "heart_rate_avg": "bpm",
+    "cadence_avg": "rpm",
+    "calories_accum": "kcal",
+    "power_avg": "watts",
+    "power_bike_np_last": "watts",
+    "power_bike_tss_last": "unitless",
+    "speed_avg": "metres/second",
+    "work_accum": "joules",
+    "minutes": "minutes",
+    "day_code": "integer days since2020-01-01; not a device timestamp"
+  },
+  "limits": {
+    "sandbox": {
+      "fiveMinutes": 25,
+      "hour": 100,
+      "day": 250
+    },
+    "production": {
+      "fiveMinutes": 200,
+      "hour": 1000,
+      "day": 5000
+    },
+    "headerOrder": "day,hour,5minutes",
+    "reset": "relative seconds",
+    "localProviderPageSize": 20,
+    "maxProviderPageSize": 50,
+    "maxDirectPageSize": 100,
+    "maxArraySnapshotRows": 500,
+    "summaryRevisionMemo": 64,
+    "maxPendingSummaries": 50,
+    "maxCursorBytes": 16384,
+    "maxFileBytes": 33554432,
+    "maxPlanBytes": 1048576,
+    "maxWebhookHintBytes": 65536,
+    "defaultPollingMs": 3600000,
+    "defaultSummaryPollingMs": 21600000,
+    "defaultFullReconciliationMs": 86400000
+  },
+  "remainingGaps": [
+    "No live app/access tokens, token-scope format, response shape, file download, scope change, portal webhook/entitlement or hardware verification.",
+    "Request JSON body follows content-type guidance; public OAuth examples use query strings. Live acceptance needs app validation.",
+    "Main scope table omits power_zones/plans/routes grants; official developer portal lists them and endpoint-specific references require them.",
+    "No public HR-zone read, raw live sensor/PPG/EEG/EMG/IBI API or diagnostic log route established. Portal mentions HR zones but no route/schema is published.",
+    "Wahoo no longer shares completed workouts originating in third-party applications; missing records are not proof of deletion.",
+    "No signed callback timestamp/event ID, subscription CRUD API or documented deletion/revocation callback; hints cannot be trusted resource mutations.",
+    "No workout date filter, updated_since or stable snapshot pagination documented. Initial/full scans and bounded recent pages may need quota-managed repeated passes; old deletions are not automatically discoverable.",
+    "Plan/route/power-zone arrays have no documented pagination; oversize responses fail visibly, never silently truncate.",
+    "Remote revoke portal flags can delete upcoming workouts/plans; host must review its actual flags before an explicit revoke.",
+    "Retention/consent/attribution/host deletion must match approved application terms; live-row purge does not erase WAL, backups or external copies."
+  ],
+  "validation": "Thirty synthetic Wahoo/purge tests, actual encrypted SQLite workers, strict zero-runtime-dependency ESM/public declarations. Eleven reads, six polling branches, callback hints, explicit file hooks and bounded plan JSON covered. Live app/physical device validation pending."
+}

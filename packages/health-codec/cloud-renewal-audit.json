@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-11-02",
+  "file": "packages/health-codec/src/cloud/engine.ts",
+  "beforeSha256": "09712d05030c498cb3b6746a6fcee45e0750f9af2669c1cb6760420a823e860c",
+  "afterSha256": "400caf87e5a4fec83acec06dde6fba08635ae353fe1e9aae62ed816f87a72cad",
+  "typesFile": "packages/health-codec/src/cloud/types.ts",
+  "typesSha256": "07a76fa306d08b16f2873853e25212ccd0cf1c0d311134ad0dba984e7e73be8c",
+  "capability": "refreshWithoutToken:true requires a trusted OAuth provider with a renewal implementation;all ordinary OAuth providers still require a refresh token.",
+  "typedInputCorrection": "CloudTypedProvider.fetchPage now includes the actual required metric/cursor input.",
+  "validation": {
+    "providerAndAuthTests": 23,
+    "coordinatorIntegrationTests": 7,
+    "sharedCloudRegressionTests": 44,
+    "totalTests": 74,
+    "failures": 0,
+    "ordinaryOAuthDefaultPreserved": true,
+    "noSentinelRefreshTokens": true
+  },
+  "implementationRefs": [
+    "packages/health-codec/tests/airthings-cloud-engine.test.mjs",
+    "packages/health-codec/tests/cloud.test.mjs"
+  ]
+}

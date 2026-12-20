@@ -1,0 +1,208 @@
+{
+  "source": "Python stdlib synthetic7500-family ASCII;manual token/framing/marker contract",
+  "headers": [
+    "NONIN7500 synthetic header\r\n",
+    "DATE uncertain/no offset\r\n",
+    "\r\n"
+  ],
+  "readings": [
+    {
+      "model": "7500",
+      "line": "SPO2=098  HR=072\r\n",
+      "oxygenSaturation": {
+        "token": "098",
+        "value": 98,
+        "inDocumentedRange": true
+      },
+      "pulseRate": {
+        "token": "072",
+        "value": 72,
+        "inDocumentedRange": true
+      },
+      "eventMarker": false
+    },
+    {
+      "model": "7500",
+      "line": "SPO2=000  HR=000 *\r\n",
+      "oxygenSaturation": {
+        "token": "000",
+        "value": 0,
+        "inDocumentedRange": true
+      },
+      "pulseRate": {
+        "token": "000",
+        "value": 0,
+        "inDocumentedRange": false
+      },
+      "eventMarker": true
+    },
+    {
+      "model": "7500",
+      "line": "SPO2=127  HR=511\r\n",
+      "oxygenSaturation": {
+        "token": "127",
+        "value": 127,
+        "inDocumentedRange": false
+      },
+      "pulseRate": {
+        "token": "511",
+        "value": 511,
+        "inDocumentedRange": false
+      },
+      "eventMarker": false
+    },
+    {
+      "model": "7500",
+      "line": "SPO2=999  HR=999 *\r\n",
+      "oxygenSaturation": {
+        "token": "999",
+        "value": 999,
+        "inDocumentedRange": false
+      },
+      "pulseRate": {
+        "token": "999",
+        "value": 999,
+        "inDocumentedRange": false
+      },
+      "eventMarker": true
+    },
+    {
+      "model": "7500",
+      "line": "SPO2=---  HR=??? *\r\n",
+      "oxygenSaturation": {
+        "token": "---"
+      },
+      "pulseRate": {
+        "token": "???"
+      },
+      "eventMarker": true
+    },
+    {
+      "model": "7500",
+      "line": "SPO2=98  HR= 72\r\n",
+      "oxygenSaturation": {
+        "token": "98",
+        "value": 98,
+        "inDocumentedRange": true
+      },
+      "pulseRate": {
+        "token": "72",
+        "value": 72,
+        "inDocumentedRange": true
+      },
+      "eventMarker": false
+    },
+    {
+      "model": "7500",
+      "line": "SPO2=     HR=---\r\n",
+      "oxygenSaturation": {
+        "token": ""
+      },
+      "pulseRate": {
+        "token": "---"
+      },
+      "eventMarker": false
+    },
+    {
+      "model": "7500FO",
+      "line": "SPO2=098  HR=072\r\n",
+      "oxygenSaturation": {
+        "token": "098",
+        "value": 98,
+        "inDocumentedRange": true
+      },
+      "pulseRate": {
+        "token": "072",
+        "value": 72,
+        "inDocumentedRange": true
+      },
+      "eventMarker": false
+    },
+    {
+      "model": "7500FO",
+      "line": "SPO2=000  HR=000 *\r\n",
+      "oxygenSaturation": {
+        "token": "000",
+        "value": 0,
+        "inDocumentedRange": true
+      },
+      "pulseRate": {
+        "token": "000",
+        "value": 0,
+        "inDocumentedRange": false
+      },
+      "eventMarker": true
+    },
+    {
+      "model": "7500FO",
+      "line": "SPO2=127  HR=511\r\n",
+      "oxygenSaturation": {
+        "token": "127",
+        "value": 127,
+        "inDocumentedRange": false
+      },
+      "pulseRate": {
+        "token": "511",
+        "value": 511,
+        "inDocumentedRange": false
+      },
+      "eventMarker": false
+    },
+    {
+      "model": "7500FO",
+      "line": "SPO2=999  HR=999 *\r\n",
+      "oxygenSaturation": {
+        "token": "999",
+        "value": 999,
+        "inDocumentedRange": false
+      },
+      "pulseRate": {
+        "token": "999",
+        "value": 999,
+        "inDocumentedRange": false
+      },
+      "eventMarker": true
+    },
+    {
+      "model": "7500FO",
+      "line": "SPO2=---  HR=??? *\r\n",
+      "oxygenSaturation": {
+        "token": "---"
+      },
+      "pulseRate": {
+        "token": "???"
+      },
+      "eventMarker": true
+    },
+    {
+      "model": "7500FO",
+      "line": "SPO2=98  HR= 72\r\n",
+      "oxygenSaturation": {
+        "token": "98",
+        "value": 98,
+        "inDocumentedRange": true
+      },
+      "pulseRate": {
+        "token": "72",
+        "value": 72,
+        "inDocumentedRange": true
+      },
+      "eventMarker": false
+    },
+    {
+      "model": "7500FO",
+      "line": "SPO2=     HR=---\r\n",
+      "oxygenSaturation": {
+        "token": ""
+      },
+      "pulseRate": {
+        "token": "---"
+      },
+      "eventMarker": false
+    }
+  ],
+  "sourceHashes": {
+    "7500": "5a7278015122124f84c9f0c868b47bffee11915b9dcc61fad5b250de262806e2",
+    "7500FO": "5df225b881ce91f3c3abb8abe435ca54763f6b5c41dcff637db64f1a3d6e3ab1"
+  }
+}

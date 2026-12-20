@@ -1,0 +1,10 @@
+{
+  "schemaVersion":1,"reviewedAt":"2026-11-01","modelScope":"Amazfit Helio Strap;not Helio Ring or inferred Strap Pro equivalence",
+  "sources":[
+    {"url":"https://support.amazfit.com/us/amazfit_helio_strap/docs/ZRrmdW46GoiwizxBLUacJ6XQn4d","role":"Vendor confirms standard Bluetooth heart-rate broadcast;actual receiver/model compatibility still requires testing. Does not publish private BLE/history/raw PPG."},
+    {"url":"https://support.amazfit.com/us/amazfit_helio_strap/docs/GyUIdtHLvoMqNUxOkuNcQB4hn4d","role":"User explicitly enables Heart Rate Push in Zepp's device health settings,then connects the third-party receiver."},
+    {"url":"https://support.amazfit.com/us/amazfit_helio_strap/files/user-manual.pdf.pdf","role":"Zepp pairing/workout/history app workflow is distinct from standard broadcast and from installable watch apps."}
+  ],
+  "wireContract":"Existing Bluetooth SIG Heart Rate Measurement is probed/decoded;vendor support prose is not a captured Helio GATT dump.",
+  "service":"180d","measurement":"2a37","modelNameProvesIdentity":false,"rrIntervalsGuaranteed":false,"rawPpgAccess":false,"historyAccess":false,"physicalValidation":false
+}

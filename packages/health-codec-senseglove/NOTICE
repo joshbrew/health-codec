@@ -1,0 +1,2 @@
+Original health-codec native source; no vendor header, SDK library, SenseCom, SGConnect, binary, recording or credential is distributed in this archive.
+Published SDK declarations audited from Adjuvo/SenseGlove-API at 31900b320aa0e84cb976ebef976dac6330f73fac (2025-08-01), repository MIT license, Copyright (c) 2020 SenseGlove. Applications obtain their own matching platform SDK/runtime and review its distribution terms.

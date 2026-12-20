@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "id": "senseglove",
+  "name": "SenseGlove SGCore native gloves",
+  "kind": "integration",
+  "guide": "../../../SENSEGLOVE.md",
+  "routes": [
+    {
+      "kind": "native",
+      "status": "Selected source route for exact DK1/Nova/Nova2 SDK model classes:typed profiles/poses/IMU/full sensor DTOs,optional raw reader,finite feedback/waveforms and one native worker. App supplies SGCore/SenseCom or SGConnect and native transport;R1 contract and physical runtime acceptance remain unverified.",
+      "sources": [
+        "types.ts",
+        "input.ts",
+        "host.ts",
+        "client.ts",
+        "device.ts",
+        "source.json",
+        "NOTICE"
+      ],
+      "entrypoints": [
+        "health-codec/local/senseglove"
+      ]
+    }
+  ],
+  "shared": [
+    {
+      "path": "../../api/index.ts",
+      "description": "Canonical common setup/getters/commands/disconnect."
+    },
+    {
+      "path": "../../local/haptics-cue-session.ts",
+      "description": "Finite private JS leases;actual native watchdog and cleanup live in the optional native source package."
+    },
+    {
+      "path": "../../local/haptics-request.ts",
+      "description": "Canonical request and AbortSignal validation."
+    },
+    {
+      "path": "../../../../health-codec-senseglove/README.md",
+      "description": "Separate optional native source package;never downloaded or linked by core imports."
+    }
+  ],
+  "commonHandles": [
+    {
+      "name": "senseGloveDevice",
+      "source": "device.ts",
+      "import": "health-codec/local/senseglove"
+    }
+  ]
+}

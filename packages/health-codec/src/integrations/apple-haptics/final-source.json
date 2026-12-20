@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-11-02",
+  "integration": "apple-haptics",
+  "route": "cross-route-source-review",
+  "status": "source-implemented",
+  "selectedSourceBaselineComplete": true,
+  "nativeCompiled": false,
+  "physicalApple": false,
+  "nativeTestCases": 4,
+  "nativeTestsExecuted": false,
+  "sources": [
+    {
+      "title": "stop(completionHandler:)",
+      "url": "https://developer.apple.com/documentation/CoreHaptics/CHHapticEngine/stop(completionHandler:)",
+      "sha256": "a284bff1c05991643ba883ff9f04e0142efacb8be03297ab6e9b4b47bf2c7314"
+    },
+    {
+      "title": "webView(_:didStartProvisionalNavigation:)",
+      "url": "https://developer.apple.com/documentation/WebKit/WKNavigationDelegate/webView(_:didStartProvisionalNavigation:)",
+      "sha256": "2eecbb6aa9bc42a3f53d6094e75f1fb076dcdc3f7b1ae1687d5d18ab618e6b0e"
+    }
+  ],
+  "contract": {
+    "sharedCloseReceipt": true,
+    "stopFailureQuarantine": true,
+    "oneShotFactoryPrevalidation": true,
+    "nativePlayerShutdownFence": true,
+    "documentGenerationFence": true,
+    "exactStaleSessionCleanup": true,
+    "signalValidationBeforeNativeWork": true,
+    "asyncCallbackErrorIsolation": true,
+    "malformedCloseQuarantine": true,
+    "concreteCapabilityTypeInference": true,
+    "noAutomaticReplay": true,
+    "noNativeBackendInCore": true
+  },
+  "ownedSourceHashes": {
+    "packages/health-codec/APPLE-FINAL.md": "4f5723e23b9ba6b99e57997da9f1dc5b3c9eae6a8f39711559280cce907d20da",
+    "packages/health-codec/src/local/haptics-request.ts": "677fd16d2e1cb3d6a6fa0b120f33db98e46dd8263c8ee1ba83b25abcf67b3fb0",
+    "packages/health-codec/src/local/haptics-cue-session.ts": "000cb2918e07e13b4bb09963fc50cba640478d4d32a94336595edd7c9ec4f6e5",
+    "packages/health-codec/src/integrations/apple-haptics/native-types.ts": "597c195f87784957cc566fd948382c7e40c62ee2cc87c1e8abd6a1fa53f3981e",
+    "packages/health-codec/src/integrations/apple-haptics/native-client.ts": "58761dac37059f1f0da28ac02f19af073c5cd64ffe8277cb9f0110759bda2b74",
+    "packages/health-codec/src/integrations/apple-haptics/gamecontroller-types.ts": "b84700c3289de04f739fbcd6892f656b2c3a97ab19947435fa7e4fa0b3e978a2",
+    "packages/health-codec/src/integrations/apple-haptics/gamecontroller-client.ts": "d6dd21ac0fa015f5865950090dbe45119f2e7334bfaed4b9861d4f8630e6a3a9",
+    "packages/health-codec/src/integrations/apple-haptics/uikit-client.ts": "40f768ee0f2a0b828a1be448e6d9531aaf362d23a06c6f6c6b5f478e44050643",
+    "packages/health-codec/src/integrations/apple-haptics/watchkit-client.ts": "5669ecca34901384c6515c75451324ba34c0d0867f07cc6f5cf87424cdbfee53",
+    "packages/health-codec/src/integrations/apple-haptics/appkit-client.ts": "0278aecb01703a0b6a2d35302286f3305213135b80949359a47c137ee9d05392",
+    "packages/health-codec/tests/apple-final.test.mjs": "36fa7ebad1edadc72ecb295b0ec9f93ec33a30fd1edb7b4ae82cdc6d4903e4c4",
+    "packages/health-codec/tests/apple-final-proof.mjs": "6f6de435379a3ca3409cd6b2ad0d19c648ba155a919da1733996947475a44710",
+    "packages/health-codec/tests/apple-final-installed.mjs": "f2cf14882f3252312ede592eb98227a98022df11b8e8e29818e0886d8383e0e4",
+    "packages/health-codec/scripts/check-apple-final.mjs": "549a394d3d8da0dce3990ca6a3b1277afc54944661b780a7972d34fd5ce1b72e",
+    "packages/health-codec/scripts/check-apple-final-browser.mjs": "1534b464a295794643ee8378f7e4705d3741d3d099329a9fd980db59208f26f3",
+    "packages/health-codec/scripts/check-apple-final-installed.mjs": "875fb2b06b2d786eeb7878747b6a7b5f1285400d9c3c485e5f17aba58424c98f",
+    "packages/health-codec-node/tests/apple-final-types.ts": "56e8c2c260072de74d5c3bfede29af555c43fa217f69b5987186de1942efa1b6",
+    "packages/health-codec-apple-haptics/Sources/HealthCodecAppleHaptics/CoreHapticsSession.swift": "566400084a61d4781010dcaa89e95728f23d814d1fea4e63a68588ee886ca978",
+    "packages/health-codec-apple-haptics/Sources/HealthCodecAppleHaptics/WebKitCoreHaptics.swift": "9b299e3dd6515d52c1b103544c4e702365dc1d16a8fb0d580b1334435a88cd48",
+    "packages/health-codec-apple-haptics/Sources/HealthCodecGameControllerHaptics/WebKitGameControllerHaptics.swift": "19f05d3165adffc1c83d0bf5e7b5c21a0ec573206ed9bc8075d457f6d36617de",
+    "packages/health-codec-apple-haptics/Sources/HealthCodecWatchKitFeedbackRelay/WebKitWatchKitFeedback.swift": "a1de85b5e1ca6710b8b9ee5c7414ceffb0168fc7818e744019e07ba81ca5591f",
+    "packages/health-codec-apple-haptics/Tests/HealthCodecAppleHapticsTests/ContractTests.swift": "14e9c9a406445411612813dde687b45168c43db70bb79e422134ee9682f6dba9",
+    "packages/health-codec-apple-haptics/scripts/check.mjs": "0ae5407a152abbcecd94e0b05d160aa5ff6a8ee59ea3a63e26f47829662ee04a",
+    "packages/health-codec-apple-haptics/scripts/check-package.mjs": "0cb751bcbdb56c6b01bdaebdcf99743aac08fb76693715a37e770b6284755666"
+  },
+  "remaining": [
+    "Priority1,last:actual Apple SDK builds and physical input/output,paired-watch/controller identity,HR/workout/settings/app-state/reset/resources/clock/latency acceptance. Native source checks and JS fixtures are not SDK/hardware acceptance."
+  ]
+}

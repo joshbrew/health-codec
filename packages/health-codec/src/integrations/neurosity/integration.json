@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "id": "neurosity",
+  "name": "Neurosity Crown / Notion",
+  "kind": "integration",
+  "guide": "../../../NEUROSITY.md",
+  "routes": [
+    {
+      "kind": "native",
+      "status": "owned official SDK read adapter implemented; account/hardware validation pending",
+      "sources": [
+        "sdk/client.ts",
+        "sdk/models.ts",
+        "sdk/validate.ts",
+        "device.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/neurosity"
+      ]
+    },
+    {
+      "kind": "bluetooth",
+      "status": "SDK transport adapter and independent binary codec; physical validation pending",
+      "sources": [
+        "bluetooth/codec.ts",
+        "sdk/client.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/neurosity"
+      ]
+    },
+    {
+      "kind": "native",
+      "status": "Crown/Notion BrainFlow profiles implemented; native synthetic playback validated",
+      "sources": [
+        "../../../../health-codec-node/src/integrations/neurosity/brainflow.mjs",
+        "../../../../health-codec-node/src/integrations/brainflow/profiles.mjs"
+      ],
+      "entrypoints": [
+        "health-codec-node/profiles"
+      ]
+    }
+  ],
+  "shared": [],
+  "commonHandles": [
+    {
+      "name": "neurosityDevice",
+      "source": "device.ts",
+      "import": "health-codec/local/neurosity"
+    },
+    {
+      "name": "brainFlowProfileDevice",
+      "source": "../../../../health-codec-node/src/integrations/brainflow/profiles.mjs",
+      "import": "health-codec-node/profiles"
+    }
+  ]
+}

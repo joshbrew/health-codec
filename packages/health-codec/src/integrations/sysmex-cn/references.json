@@ -1,0 +1,1958 @@
+{
+  "profile": "sysmex-cn-9.03-e1394-97",
+  "sourceSha256": "57675720a29025d367a4296998fd8c429bd4974e63d5c1960fe52279b74f904f",
+  "mapping": "Original factual advisory reference. Native values/units/codes and model capabilities remain authoritative. Native text-table rows extracted by coordinates;scanned PDF154 transcribed and visually reviewed. No vendor prose/software/PDF redistribution.",
+  "evaluations": [
+    {
+      "parameter": "~Abs PPP",
+      "unit": "mOD",
+      "format": " #####",
+      "scope": "measurement",
+      "pages": [
+        58,
+        59,
+        60,
+        62
+      ]
+    },
+    {
+      "parameter": "~Abs PRP_s",
+      "unit": "mOD",
+      "format": " #####",
+      "scope": "measurement",
+      "pages": [
+        58,
+        59,
+        60,
+        62
+      ]
+    },
+    {
+      "parameter": "~Abs PRP_e",
+      "unit": "mOD",
+      "format": " #####",
+      "scope": "measurement",
+      "pages": [
+        58,
+        59,
+        60,
+        62
+      ]
+    },
+    {
+      "parameter": "~Abs PRP_min",
+      "unit": "mOD",
+      "format": " #####",
+      "scope": "measurement",
+      "pages": [
+        58,
+        59,
+        60,
+        62
+      ]
+    },
+    {
+      "parameter": "~Max",
+      "unit": "%",
+      "format": "####.#",
+      "scope": "measurement",
+      "pages": [
+        58,
+        59,
+        60,
+        62
+      ]
+    },
+    {
+      "parameter": "~Fin",
+      "unit": "%",
+      "format": "####.#",
+      "scope": "measurement",
+      "pages": [
+        58,
+        59,
+        60,
+        62
+      ]
+    },
+    {
+      "parameter": "~Deaggr",
+      "unit": "%",
+      "format": "####.#",
+      "scope": "measurement",
+      "pages": [
+        58,
+        59,
+        60,
+        62
+      ]
+    },
+    {
+      "parameter": "~Max Time",
+      "unit": "sec",
+      "format": "####.#",
+      "scope": "measurement",
+      "pages": [
+        58,
+        59,
+        60,
+        62
+      ]
+    },
+    {
+      "parameter": "~1min",
+      "unit": "%",
+      "format": "####.#",
+      "scope": "measurement",
+      "pages": [
+        58,
+        59,
+        60,
+        62
+      ]
+    },
+    {
+      "parameter": "~3min",
+      "unit": "%",
+      "format": "####.#",
+      "scope": "measurement",
+      "pages": [
+        58,
+        59,
+        60,
+        62
+      ]
+    },
+    {
+      "parameter": "~5min",
+      "unit": "%",
+      "format": "####.#",
+      "scope": "measurement",
+      "pages": [
+        58,
+        59,
+        60,
+        62
+      ]
+    },
+    {
+      "parameter": "~10min",
+      "unit": "%",
+      "format": "####.#",
+      "scope": "measurement",
+      "pages": [
+        58,
+        59,
+        60,
+        62
+      ]
+    },
+    {
+      "parameter": "~Lag Phase",
+      "unit": "sec",
+      "format": "####.#",
+      "scope": "measurement",
+      "pages": [
+        58,
+        59,
+        60,
+        62
+      ]
+    },
+    {
+      "parameter": "~AUC",
+      "unit": "%*sec",
+      "format": "######",
+      "scope": "measurement",
+      "pages": [
+        58,
+        59,
+        60,
+        62
+      ]
+    },
+    {
+      "parameter": "~AUC/sec",
+      "unit": "%",
+      "format": "####.#",
+      "scope": "measurement",
+      "pages": [
+        58,
+        59,
+        60,
+        62
+      ]
+    },
+    {
+      "parameter": "~VMax",
+      "unit": "%/sec",
+      "format": " #####",
+      "scope": "measurement",
+      "pages": [
+        58,
+        59,
+        60,
+        62
+      ]
+    },
+    {
+      "parameter": "~VMax Time",
+      "unit": "sec",
+      "format": "  ####",
+      "scope": "measurement",
+      "pages": [
+        58,
+        59,
+        60,
+        62
+      ]
+    },
+    {
+      "parameter": "~VMax Angle",
+      "unit": "deg",
+      "format": "###.##",
+      "scope": "measurement",
+      "pages": [
+        58,
+        59,
+        60,
+        62
+      ]
+    },
+    {
+      "parameter": "~APAL",
+      "unit": "",
+      "format": "  ##.#",
+      "scope": "sample-calculation",
+      "pages": [
+        58,
+        59,
+        60,
+        62
+      ]
+    },
+    {
+      "parameter": "~CPAL",
+      "unit": "",
+      "format": "  ##.#",
+      "scope": "sample-calculation",
+      "pages": [
+        58,
+        59,
+        60,
+        62
+      ]
+    }
+  ],
+  "assays": [
+    {
+      "code": "041",
+      "parameter": "PT sec",
+      "unit": "sec",
+      "format": "####.#",
+      "pages": [
+        153
+      ],
+      "family": "coagulation",
+      "unitConfigurable": false
+    },
+    {
+      "code": "042",
+      "parameter": "PT %",
+      "unit": "%",
+      "format": "####.#",
+      "pages": [
+        153
+      ],
+      "family": "coagulation",
+      "unitConfigurable": false
+    },
+    {
+      "code": "043",
+      "parameter": "PT R",
+      "unit": "",
+      "format": "###.##",
+      "pages": [
+        153
+      ],
+      "family": "coagulation",
+      "unitConfigurable": false
+    },
+    {
+      "code": "044",
+      "parameter": "PT INR",
+      "unit": "",
+      "format": "###.##",
+      "pages": [
+        153
+      ],
+      "family": "coagulation",
+      "unitConfigurable": false
+    },
+    {
+      "code": "045",
+      "parameter": "DFbg",
+      "unit": "mg/dL",
+      "format": "#####",
+      "pages": [
+        153
+      ],
+      "family": "coagulation",
+      "unitConfigurable": true
+    },
+    {
+      "code": "051",
+      "parameter": "APTT",
+      "unit": "sec",
+      "format": "####.#",
+      "pages": [
+        153
+      ],
+      "family": "coagulation",
+      "unitConfigurable": false
+    },
+    {
+      "code": "061",
+      "parameter": "Fbg sec",
+      "unit": "sec",
+      "format": "####.#",
+      "pages": [
+        153
+      ],
+      "family": "coagulation",
+      "unitConfigurable": false
+    },
+    {
+      "code": "062",
+      "parameter": "Fbg C.",
+      "unit": "mg/dL",
+      "format": "####.#",
+      "pages": [
+        153
+      ],
+      "family": "coagulation",
+      "unitConfigurable": true
+    },
+    {
+      "code": "081",
+      "parameter": "TTO sec",
+      "unit": "Sec",
+      "format": "####.#",
+      "pages": [
+        153
+      ],
+      "family": "coagulation",
+      "unitConfigurable": false
+    },
+    {
+      "code": "082",
+      "parameter": "TTO %",
+      "unit": "%",
+      "format": "####.#",
+      "pages": [
+        153
+      ],
+      "family": "coagulation",
+      "unitConfigurable": false
+    },
+    {
+      "code": "084",
+      "parameter": "TTO INR",
+      "unit": "",
+      "format": "###.##",
+      "pages": [
+        153
+      ],
+      "family": "coagulation",
+      "unitConfigurable": false
+    },
+    {
+      "code": "091",
+      "parameter": "Hpt sec",
+      "unit": "sec",
+      "format": "####.#",
+      "pages": [
+        153
+      ],
+      "family": "coagulation",
+      "unitConfigurable": false
+    },
+    {
+      "code": "092",
+      "parameter": "Hpt %",
+      "unit": "%",
+      "format": "####.#",
+      "pages": [
+        153
+      ],
+      "family": "coagulation",
+      "unitConfigurable": false
+    },
+    {
+      "code": "093",
+      "parameter": "Hpt INR",
+      "unit": "",
+      "format": "###.##",
+      "pages": [
+        153
+      ],
+      "family": "coagulation",
+      "unitConfigurable": false
+    },
+    {
+      "code": "121",
+      "parameter": "II sec",
+      "unit": "sec",
+      "format": "####.#",
+      "pages": [
+        153
+      ],
+      "family": "coagulation",
+      "unitConfigurable": false
+    },
+    {
+      "code": "122",
+      "parameter": "II %",
+      "unit": "%",
+      "format": "####.#",
+      "pages": [
+        153
+      ],
+      "family": "coagulation",
+      "unitConfigurable": true
+    },
+    {
+      "code": "151",
+      "parameter": "V sec",
+      "unit": "sec",
+      "format": "####.#",
+      "pages": [
+        153
+      ],
+      "family": "coagulation",
+      "unitConfigurable": false
+    },
+    {
+      "code": "152",
+      "parameter": "V %",
+      "unit": "%",
+      "format": "####.#",
+      "pages": [
+        153
+      ],
+      "family": "coagulation",
+      "unitConfigurable": true
+    },
+    {
+      "code": "171",
+      "parameter": "VII sec",
+      "unit": "sec",
+      "format": "####.#",
+      "pages": [
+        153
+      ],
+      "family": "coagulation",
+      "unitConfigurable": false
+    },
+    {
+      "code": "172",
+      "parameter": "VII %",
+      "unit": "%",
+      "format": "####.#",
+      "pages": [
+        153
+      ],
+      "family": "coagulation",
+      "unitConfigurable": true
+    },
+    {
+      "code": "181",
+      "parameter": "VIII sec",
+      "unit": "sec",
+      "format": "####.#",
+      "pages": [
+        153
+      ],
+      "family": "coagulation",
+      "unitConfigurable": false
+    },
+    {
+      "code": "182",
+      "parameter": "VIII %",
+      "unit": "%",
+      "format": "####.#",
+      "pages": [
+        153
+      ],
+      "family": "coagulation",
+      "unitConfigurable": true
+    },
+    {
+      "code": "191",
+      "parameter": "IX sec",
+      "unit": "sec",
+      "format": "####.#",
+      "pages": [
+        153
+      ],
+      "family": "coagulation",
+      "unitConfigurable": false
+    },
+    {
+      "code": "192",
+      "parameter": "IX %",
+      "unit": "%",
+      "format": "####.#",
+      "pages": [
+        153
+      ],
+      "family": "coagulation",
+      "unitConfigurable": true
+    },
+    {
+      "code": "201",
+      "parameter": "X sec",
+      "unit": "sec",
+      "format": "####.#",
+      "pages": [
+        153
+      ],
+      "family": "coagulation",
+      "unitConfigurable": false
+    },
+    {
+      "code": "202",
+      "parameter": "X %",
+      "unit": "%",
+      "format": "####.#",
+      "pages": [
+        153
+      ],
+      "family": "coagulation",
+      "unitConfigurable": true
+    },
+    {
+      "code": "211",
+      "parameter": "XI sec",
+      "unit": "sec",
+      "format": "####.#",
+      "pages": [
+        153
+      ],
+      "family": "coagulation",
+      "unitConfigurable": false
+    },
+    {
+      "code": "212",
+      "parameter": "XI %",
+      "unit": "%",
+      "format": "####.#",
+      "pages": [
+        153
+      ],
+      "family": "coagulation",
+      "unitConfigurable": true
+    },
+    {
+      "code": "221",
+      "parameter": "XII sec",
+      "unit": "sec",
+      "format": "####.#",
+      "pages": [
+        153
+      ],
+      "family": "coagulation",
+      "unitConfigurable": false
+    },
+    {
+      "code": "222",
+      "parameter": "XII %",
+      "unit": "%",
+      "format": "####.#",
+      "pages": [
+        153
+      ],
+      "family": "coagulation",
+      "unitConfigurable": true
+    },
+    {
+      "code": "231",
+      "parameter": "Orgaran dOD",
+      "unit": "dOD",
+      "format": "#.####",
+      "pages": [
+        153
+      ],
+      "family": "coagulation",
+      "unitConfigurable": false
+    },
+    {
+      "code": "232",
+      "parameter": "Orgaran C.",
+      "unit": "IU/mL",
+      "format": "#.##",
+      "pages": [
+        153
+      ],
+      "family": "coagulation",
+      "unitConfigurable": false
+    },
+    {
+      "code": "241",
+      "parameter": "Arixtra dOD",
+      "unit": "dOD",
+      "format": "#.####",
+      "pages": [
+        153
+      ],
+      "family": "coagulation",
+      "unitConfigurable": false
+    },
+    {
+      "code": "242",
+      "parameter": "Arixtra C.",
+      "unit": "ug/mL",
+      "format": "#.##",
+      "pages": [
+        153
+      ],
+      "family": "coagulation",
+      "unitConfigurable": false
+    },
+    {
+      "code": "251",
+      "parameter": "PC cl sec",
+      "unit": "sec",
+      "format": "####.#",
+      "pages": [
+        153
+      ],
+      "family": "coagulation",
+      "unitConfigurable": false
+    },
+    {
+      "code": "252",
+      "parameter": "PC cl %",
+      "unit": "%",
+      "format": "####.#",
+      "pages": [
+        153
+      ],
+      "family": "coagulation",
+      "unitConfigurable": true
+    },
+    {
+      "code": "261",
+      "parameter": "BXT sec",
+      "unit": "sec",
+      "format": "####.#",
+      "pages": [
+        153
+      ],
+      "family": "coagulation",
+      "unitConfigurable": false
+    },
+    {
+      "code": "271",
+      "parameter": "LA1 sec",
+      "unit": "sec",
+      "format": "####.#",
+      "pages": [
+        153
+      ],
+      "family": "coagulation",
+      "unitConfigurable": false
+    },
+    {
+      "code": "281",
+      "parameter": "LA2 sec",
+      "unit": "sec",
+      "format": "####.#",
+      "pages": [
+        153
+      ],
+      "family": "coagulation",
+      "unitConfigurable": false
+    },
+    {
+      "code": "291",
+      "parameter": "PS Ac sec",
+      "unit": "sec",
+      "format": "####.#",
+      "pages": [
+        154
+      ],
+      "family": "coagulation",
+      "unitConfigurable": false,
+      "plateletLevel": false
+    },
+    {
+      "code": "292",
+      "parameter": "PS Ac %",
+      "unit": "%",
+      "format": "####.#",
+      "pages": [
+        154
+      ],
+      "family": "coagulation",
+      "unitConfigurable": true,
+      "plateletLevel": false
+    },
+    {
+      "code": "301",
+      "parameter": "AT dOD",
+      "unit": "dOD",
+      "format": "##.###",
+      "pages": [
+        154
+      ],
+      "family": "coagulation",
+      "unitConfigurable": false,
+      "plateletLevel": false
+    },
+    {
+      "code": "302",
+      "parameter": "AT %",
+      "unit": "%",
+      "format": "####.#",
+      "pages": [
+        154
+      ],
+      "family": "coagulation",
+      "unitConfigurable": true,
+      "plateletLevel": false
+    },
+    {
+      "code": "311",
+      "parameter": "APL dOD",
+      "unit": "dOD",
+      "format": "##.###",
+      "pages": [
+        154
+      ],
+      "family": "coagulation",
+      "unitConfigurable": false,
+      "plateletLevel": false
+    },
+    {
+      "code": "312",
+      "parameter": "APL %",
+      "unit": "%",
+      "format": "####.#",
+      "pages": [
+        154
+      ],
+      "family": "coagulation",
+      "unitConfigurable": true,
+      "plateletLevel": false
+    },
+    {
+      "code": "321",
+      "parameter": "Plg dOD",
+      "unit": "dOD",
+      "format": "##.###",
+      "pages": [
+        154
+      ],
+      "family": "coagulation",
+      "unitConfigurable": false,
+      "plateletLevel": false
+    },
+    {
+      "code": "322",
+      "parameter": "Plg %",
+      "unit": "%",
+      "format": "####.#",
+      "pages": [
+        154
+      ],
+      "family": "coagulation",
+      "unitConfigurable": true,
+      "plateletLevel": false
+    },
+    {
+      "code": "331",
+      "parameter": "PC dOD",
+      "unit": "dOD",
+      "format": "##.###",
+      "pages": [
+        154
+      ],
+      "family": "coagulation",
+      "unitConfigurable": false,
+      "plateletLevel": false
+    },
+    {
+      "code": "332",
+      "parameter": "PC %",
+      "unit": "%",
+      "format": "####.#",
+      "pages": [
+        154
+      ],
+      "family": "coagulation",
+      "unitConfigurable": true,
+      "plateletLevel": false
+    },
+    {
+      "code": "341",
+      "parameter": "Hep dOD",
+      "unit": "dOD",
+      "format": "##.###",
+      "pages": [
+        154
+      ],
+      "family": "coagulation",
+      "unitConfigurable": false,
+      "plateletLevel": false
+    },
+    {
+      "code": "342",
+      "parameter": "Hep C.",
+      "unit": "IU/mL",
+      "format": "###.##",
+      "pages": [
+        154
+      ],
+      "family": "coagulation",
+      "unitConfigurable": false,
+      "plateletLevel": false
+    },
+    {
+      "code": "371",
+      "parameter": "C1 dOD",
+      "unit": "dOD",
+      "format": "##.###",
+      "pages": [
+        154
+      ],
+      "family": "coagulation",
+      "unitConfigurable": false,
+      "plateletLevel": false
+    },
+    {
+      "code": "372",
+      "parameter": "C1 %",
+      "unit": "%",
+      "format": "####.#",
+      "pages": [
+        154
+      ],
+      "family": "coagulation",
+      "unitConfigurable": true,
+      "plateletLevel": false
+    },
+    {
+      "code": "381",
+      "parameter": "VIIICh L dOD",
+      "unit": "dOD",
+      "format": "#.####",
+      "pages": [
+        153
+      ],
+      "family": "coagulation",
+      "unitConfigurable": false
+    },
+    {
+      "code": "382",
+      "parameter": "VIIICh L %",
+      "unit": "%",
+      "format": "####.#",
+      "pages": [
+        153
+      ],
+      "family": "coagulation",
+      "unitConfigurable": true
+    },
+    {
+      "code": "391",
+      "parameter": "VIIICh dOD",
+      "unit": "dOD",
+      "format": "#.####",
+      "pages": [
+        153
+      ],
+      "family": "coagulation",
+      "unitConfigurable": false
+    },
+    {
+      "code": "392",
+      "parameter": "VIIICh %",
+      "unit": "%",
+      "format": "####.#",
+      "pages": [
+        153
+      ],
+      "family": "coagulation",
+      "unitConfigurable": true
+    },
+    {
+      "code": "401",
+      "parameter": "XIIIch dOD",
+      "unit": "dOD",
+      "format": "#.####",
+      "pages": [
+        153
+      ],
+      "family": "coagulation",
+      "unitConfigurable": false
+    },
+    {
+      "code": "402",
+      "parameter": "XIIIch %",
+      "unit": "%",
+      "format": "####.#",
+      "pages": [
+        153
+      ],
+      "family": "coagulation",
+      "unitConfigurable": true
+    },
+    {
+      "code": "411",
+      "parameter": "LA R",
+      "unit": "",
+      "format": "###.##",
+      "pages": [
+        153
+      ],
+      "family": "coagulation",
+      "unitConfigurable": false
+    },
+    {
+      "code": "421",
+      "parameter": "PCAT NR",
+      "unit": "",
+      "format": "###.##",
+      "pages": [
+        153
+      ],
+      "family": "coagulation",
+      "unitConfigurable": false
+    },
+    {
+      "code": "431",
+      "parameter": "PCAT sec",
+      "unit": "sec",
+      "format": "####.#",
+      "pages": [
+        153
+      ],
+      "family": "coagulation",
+      "unitConfigurable": false
+    },
+    {
+      "code": "441",
+      "parameter": "PCAT0 sec",
+      "unit": "sec",
+      "format": "####.#",
+      "pages": [
+        153
+      ],
+      "family": "coagulation",
+      "unitConfigurable": false
+    },
+    {
+      "code": "451",
+      "parameter": "FVPCAT NR",
+      "unit": "",
+      "format": "###.##",
+      "pages": [
+        153
+      ],
+      "family": "coagulation",
+      "unitConfigurable": false
+    },
+    {
+      "code": "461",
+      "parameter": "FVPCATsec",
+      "unit": "sec",
+      "format": "####.#",
+      "pages": [
+        153
+      ],
+      "family": "coagulation",
+      "unitConfigurable": false
+    },
+    {
+      "code": "471",
+      "parameter": "FVPCAT0sec",
+      "unit": "sec",
+      "format": "####.#",
+      "pages": [
+        153
+      ],
+      "family": "coagulation",
+      "unitConfigurable": false
+    },
+    {
+      "code": "481",
+      "parameter": "IXCh dOD",
+      "unit": "dOD",
+      "format": "#.####",
+      "pages": [
+        153
+      ],
+      "family": "coagulation",
+      "unitConfigurable": false
+    },
+    {
+      "code": "482",
+      "parameter": "IXCh %",
+      "unit": "%",
+      "format": "####.#",
+      "pages": [
+        153
+      ],
+      "family": "coagulation",
+      "unitConfigurable": true
+    },
+    {
+      "code": "491",
+      "parameter": "IXCh L dOD",
+      "unit": "dOD",
+      "format": "#.####",
+      "pages": [
+        153
+      ],
+      "family": "coagulation",
+      "unitConfigurable": false
+    },
+    {
+      "code": "492",
+      "parameter": "IXCh L %",
+      "unit": "%",
+      "format": "####.#",
+      "pages": [
+        153
+      ],
+      "family": "coagulation",
+      "unitConfigurable": true
+    },
+    {
+      "code": "511",
+      "parameter": "TT sec",
+      "unit": "sec",
+      "format": "####.#",
+      "pages": [
+        153
+      ],
+      "family": "coagulation",
+      "unitConfigurable": false
+    },
+    {
+      "code": "531",
+      "parameter": "PPP",
+      "unit": "mOD",
+      "format": "#####",
+      "pages": [
+        153
+      ],
+      "family": "coagulation",
+      "unitConfigurable": false
+    },
+    {
+      "code": "541",
+      "parameter": "ADP_min",
+      "unit": "mOD",
+      "format": "#####",
+      "pages": [
+        153
+      ],
+      "family": "coagulation",
+      "unitConfigurable": false
+    },
+    {
+      "code": "542",
+      "parameter": "ADP_s",
+      "unit": "mOD",
+      "format": "#####",
+      "pages": [
+        153
+      ],
+      "family": "coagulation",
+      "unitConfigurable": false
+    },
+    {
+      "code": "551",
+      "parameter": "Epi_min",
+      "unit": "mOD",
+      "format": "#####",
+      "pages": [
+        153
+      ],
+      "family": "coagulation",
+      "unitConfigurable": false
+    },
+    {
+      "code": "552",
+      "parameter": "Epi_s",
+      "unit": "mOD",
+      "format": "#####",
+      "pages": [
+        153
+      ],
+      "family": "coagulation",
+      "unitConfigurable": false
+    },
+    {
+      "code": "561",
+      "parameter": "Col_min",
+      "unit": "mOD",
+      "format": "#####",
+      "pages": [
+        153
+      ],
+      "family": "coagulation",
+      "unitConfigurable": false
+    },
+    {
+      "code": "562",
+      "parameter": "Col_s",
+      "unit": "mOD",
+      "format": "#####",
+      "pages": [
+        153
+      ],
+      "family": "coagulation",
+      "unitConfigurable": false
+    },
+    {
+      "code": "571",
+      "parameter": "Ris_min",
+      "unit": "mOD",
+      "format": "#####",
+      "pages": [
+        153
+      ],
+      "family": "coagulation",
+      "unitConfigurable": false
+    },
+    {
+      "code": "572",
+      "parameter": "Ris_s",
+      "unit": "mOD",
+      "format": "#####",
+      "pages": [
+        153
+      ],
+      "family": "coagulation",
+      "unitConfigurable": false
+    },
+    {
+      "code": "581",
+      "parameter": "Ara_min",
+      "unit": "mOD",
+      "format": "#####",
+      "pages": [
+        153
+      ],
+      "family": "coagulation",
+      "unitConfigurable": false
+    },
+    {
+      "code": "582",
+      "parameter": "Ara_s",
+      "unit": "mOD",
+      "format": "#####",
+      "pages": [
+        153
+      ],
+      "family": "coagulation",
+      "unitConfigurable": false
+    },
+    {
+      "code": "591",
+      "parameter": "LA NR",
+      "unit": "",
+      "format": "###.##",
+      "pages": [
+        153
+      ],
+      "family": "coagulation",
+      "unitConfigurable": false
+    },
+    {
+      "code": "601",
+      "parameter": "FDP dOD",
+      "unit": "dOD",
+      "format": "#.####",
+      "pages": [
+        153
+      ],
+      "family": "coagulation",
+      "unitConfigurable": false
+    },
+    {
+      "code": "602",
+      "parameter": "FDP C.",
+      "unit": "ug/mL",
+      "format": "####.#",
+      "pages": [
+        153
+      ],
+      "family": "coagulation",
+      "unitConfigurable": false
+    },
+    {
+      "code": "611",
+      "parameter": "DD dOD",
+      "unit": "dOD",
+      "format": "#.####",
+      "pages": [
+        153
+      ],
+      "family": "coagulation",
+      "unitConfigurable": false
+    },
+    {
+      "code": "612",
+      "parameter": "DD C.",
+      "unit": "ug/mL",
+      "format": "####.#",
+      "pages": [
+        153
+      ],
+      "family": "coagulation",
+      "unitConfigurable": false
+    },
+    {
+      "code": "621",
+      "parameter": "PFDP dOD",
+      "unit": "dOD",
+      "format": "#.####",
+      "pages": [
+        153
+      ],
+      "family": "coagulation",
+      "unitConfigurable": false
+    },
+    {
+      "code": "622",
+      "parameter": "PFDP C.",
+      "unit": "ug/mL",
+      "format": "####.#",
+      "pages": [
+        153
+      ],
+      "family": "coagulation",
+      "unitConfigurable": false
+    },
+    {
+      "code": "631",
+      "parameter": "U-FDP",
+      "unit": "dOD",
+      "format": "#.####",
+      "pages": [
+        153
+      ],
+      "family": "coagulation",
+      "unitConfigurable": false
+    },
+    {
+      "code": "632",
+      "parameter": "U-FDP C.",
+      "unit": "ug/mL",
+      "format": "###.##",
+      "pages": [
+        153
+      ],
+      "family": "coagulation",
+      "unitConfigurable": false
+    },
+    {
+      "code": "651",
+      "parameter": "VWFAgM dOD",
+      "unit": "dOD",
+      "format": "#.####",
+      "pages": [
+        153
+      ],
+      "family": "coagulation",
+      "unitConfigurable": false
+    },
+    {
+      "code": "652",
+      "parameter": "VWFAgM %",
+      "unit": "%",
+      "format": "####.#",
+      "pages": [
+        154
+      ],
+      "family": "coagulation",
+      "unitConfigurable": true,
+      "plateletLevel": false
+    },
+    {
+      "code": "661",
+      "parameter": "VWFAgL dOD",
+      "unit": "dOD",
+      "format": "#.####",
+      "pages": [
+        154
+      ],
+      "family": "coagulation",
+      "unitConfigurable": false,
+      "plateletLevel": false
+    },
+    {
+      "code": "662",
+      "parameter": "VWFAgL %",
+      "unit": "%",
+      "format": "####.#",
+      "pages": [
+        154
+      ],
+      "family": "coagulation",
+      "unitConfigurable": true,
+      "plateletLevel": false
+    },
+    {
+      "code": "671",
+      "parameter": "ADP 2%",
+      "unit": "%",
+      "format": "####.#",
+      "pages": [
+        154
+      ],
+      "family": "coagulation",
+      "unitConfigurable": false,
+      "plateletLevel": false
+    },
+    {
+      "code": "676",
+      "parameter": "ADP 1%",
+      "unit": "%",
+      "format": "####.#",
+      "pages": [
+        154
+      ],
+      "family": "coagulation",
+      "unitConfigurable": false,
+      "plateletLevel": true
+    },
+    {
+      "code": "677",
+      "parameter": "ADP 10%",
+      "unit": "%",
+      "format": "####.#",
+      "pages": [
+        154
+      ],
+      "family": "coagulation",
+      "unitConfigurable": false,
+      "plateletLevel": true
+    },
+    {
+      "code": "681",
+      "parameter": "Epi 5%",
+      "unit": "%",
+      "format": "####.#",
+      "pages": [
+        154
+      ],
+      "family": "coagulation",
+      "unitConfigurable": false,
+      "plateletLevel": false
+    },
+    {
+      "code": "691",
+      "parameter": "FM dOD",
+      "unit": "dOD",
+      "format": "#.####",
+      "pages": [
+        154
+      ],
+      "family": "coagulation",
+      "unitConfigurable": false,
+      "plateletLevel": false
+    },
+    {
+      "code": "692",
+      "parameter": "FM C.",
+      "unit": "ug/mL",
+      "format": "####.#",
+      "pages": [
+        154
+      ],
+      "family": "coagulation",
+      "unitConfigurable": false,
+      "plateletLevel": false
+    },
+    {
+      "code": "701",
+      "parameter": "Col 2%",
+      "unit": "%",
+      "format": "####.#",
+      "pages": [
+        154
+      ],
+      "family": "coagulation",
+      "unitConfigurable": false,
+      "plateletLevel": false
+    },
+    {
+      "code": "706",
+      "parameter": "Col 1%",
+      "unit": "%",
+      "format": "####.#",
+      "pages": [
+        154
+      ],
+      "family": "coagulation",
+      "unitConfigurable": false,
+      "plateletLevel": true
+    },
+    {
+      "code": "707",
+      "parameter": "Col 5%",
+      "unit": "%",
+      "format": "####.#",
+      "pages": [
+        154
+      ],
+      "family": "coagulation",
+      "unitConfigurable": false,
+      "plateletLevel": true
+    },
+    {
+      "code": "711",
+      "parameter": "Ris 1.2%",
+      "unit": "%",
+      "format": "####.#",
+      "pages": [
+        154
+      ],
+      "family": "coagulation",
+      "unitConfigurable": false,
+      "plateletLevel": false
+    },
+    {
+      "code": "721",
+      "parameter": "Ara 1%",
+      "unit": "%",
+      "format": "####.#",
+      "pages": [
+        154
+      ],
+      "family": "coagulation",
+      "unitConfigurable": false,
+      "plateletLevel": false
+    },
+    {
+      "code": "801",
+      "parameter": "VWFRCo dOD",
+      "unit": "dOD",
+      "format": "#.####",
+      "pages": [
+        154
+      ],
+      "family": "coagulation",
+      "unitConfigurable": false,
+      "plateletLevel": false
+    },
+    {
+      "code": "802",
+      "parameter": "VWFRCo %",
+      "unit": "%",
+      "format": "####.#",
+      "pages": [
+        154
+      ],
+      "family": "coagulation",
+      "unitConfigurable": true,
+      "plateletLevel": false
+    },
+    {
+      "code": "811",
+      "parameter": "AcR R",
+      "unit": "",
+      "format": "###.##",
+      "pages": [
+        154
+      ],
+      "family": "coagulation",
+      "unitConfigurable": false,
+      "plateletLevel": false
+    },
+    {
+      "code": "821",
+      "parameter": "AcRAct sec",
+      "unit": "sec",
+      "format": "####.#",
+      "pages": [
+        154
+      ],
+      "family": "coagulation",
+      "unitConfigurable": false,
+      "plateletLevel": false
+    },
+    {
+      "code": "831",
+      "parameter": "AcROVB sec",
+      "unit": "sec",
+      "format": "####.#",
+      "pages": [
+        154
+      ],
+      "family": "coagulation",
+      "unitConfigurable": false,
+      "plateletLevel": false
+    },
+    {
+      "code": "841",
+      "parameter": "FVL R",
+      "unit": "",
+      "format": "###.##",
+      "pages": [
+        154
+      ],
+      "family": "coagulation",
+      "unitConfigurable": false,
+      "plateletLevel": false
+    },
+    {
+      "code": "851",
+      "parameter": "FVLact sec",
+      "unit": "sec",
+      "format": "####.#",
+      "pages": [
+        154
+      ],
+      "family": "coagulation",
+      "unitConfigurable": false,
+      "plateletLevel": false
+    },
+    {
+      "code": "861",
+      "parameter": "FVL OVB sec",
+      "unit": "sec",
+      "format": "####.#",
+      "pages": [
+        154
+      ],
+      "family": "coagulation",
+      "unitConfigurable": false,
+      "plateletLevel": false
+    },
+    {
+      "code": "871",
+      "parameter": "VWFAcL dOD",
+      "unit": "dOD",
+      "format": "#.####",
+      "pages": [
+        154
+      ],
+      "family": "coagulation",
+      "unitConfigurable": false,
+      "plateletLevel": false
+    },
+    {
+      "code": "872",
+      "parameter": "VWFAcL %",
+      "unit": "%",
+      "format": "####.#",
+      "pages": [
+        154
+      ],
+      "family": "coagulation",
+      "unitConfigurable": true,
+      "plateletLevel": false
+    },
+    {
+      "code": "881",
+      "parameter": "VWFAcM dOD",
+      "unit": "dOD",
+      "format": "#.####",
+      "pages": [
+        154
+      ],
+      "family": "coagulation",
+      "unitConfigurable": false,
+      "plateletLevel": false
+    },
+    {
+      "code": "882",
+      "parameter": "VWFAcM %",
+      "unit": "%",
+      "format": "####.#",
+      "pages": [
+        154
+      ],
+      "family": "coagulation",
+      "unitConfigurable": true,
+      "plateletLevel": false
+    },
+    {
+      "code": "901",
+      "parameter": "VWFRCoL dOD",
+      "unit": "dOD",
+      "format": "#.####",
+      "pages": [
+        154
+      ],
+      "family": "coagulation",
+      "unitConfigurable": false,
+      "plateletLevel": false
+    },
+    {
+      "code": "902",
+      "parameter": "VWFRCoL %",
+      "unit": "%",
+      "format": "####.#",
+      "pages": [
+        154
+      ],
+      "family": "coagulation",
+      "unitConfigurable": true,
+      "plateletLevel": false
+    },
+    {
+      "code": "911",
+      "parameter": "FPS dOD",
+      "unit": "dOD",
+      "format": "#.####",
+      "pages": [
+        154
+      ],
+      "family": "coagulation",
+      "unitConfigurable": false,
+      "plateletLevel": false
+    },
+    {
+      "code": "912",
+      "parameter": "FPS %",
+      "unit": "%",
+      "format": "####.#",
+      "pages": [
+        154
+      ],
+      "family": "coagulation",
+      "unitConfigurable": true,
+      "plateletLevel": false
+    },
+    {
+      "code": "921",
+      "parameter": "Dab sec",
+      "unit": "sec",
+      "format": "####.#",
+      "pages": [
+        154
+      ],
+      "family": "coagulation",
+      "unitConfigurable": false,
+      "plateletLevel": false
+    },
+    {
+      "code": "922",
+      "parameter": "Dab C.",
+      "unit": "ng/mL",
+      "format": "####.#",
+      "pages": [
+        154
+      ],
+      "family": "coagulation",
+      "unitConfigurable": false,
+      "plateletLevel": false
+    },
+    {
+      "code": "931",
+      "parameter": "DabL sec",
+      "unit": "sec",
+      "format": "####.#",
+      "pages": [
+        154
+      ],
+      "family": "coagulation",
+      "unitConfigurable": false,
+      "plateletLevel": false
+    },
+    {
+      "code": "932",
+      "parameter": "DabL C.",
+      "unit": "ng/mL",
+      "format": "####.#",
+      "pages": [
+        154
+      ],
+      "family": "coagulation",
+      "unitConfigurable": false,
+      "plateletLevel": false
+    },
+    {
+      "code": "941",
+      "parameter": "Api dOD",
+      "unit": "dOD",
+      "format": "#.####",
+      "pages": [
+        154
+      ],
+      "family": "coagulation",
+      "unitConfigurable": false,
+      "plateletLevel": false
+    },
+    {
+      "code": "942",
+      "parameter": "Api C.",
+      "unit": "ng/mL",
+      "format": "###.##",
+      "pages": [
+        154
+      ],
+      "family": "coagulation",
+      "unitConfigurable": false,
+      "plateletLevel": false
+    },
+    {
+      "code": "951",
+      "parameter": "ApiL dOD",
+      "unit": "dOD",
+      "format": "#.####",
+      "pages": [
+        154
+      ],
+      "family": "coagulation",
+      "unitConfigurable": false,
+      "plateletLevel": false
+    },
+    {
+      "code": "952",
+      "parameter": "ApiL C.",
+      "unit": "ng/mL",
+      "format": "###.##",
+      "pages": [
+        154
+      ],
+      "family": "coagulation",
+      "unitConfigurable": false,
+      "plateletLevel": false
+    },
+    {
+      "code": "961",
+      "parameter": "Riv dOD",
+      "unit": "dOD",
+      "format": "#.####",
+      "pages": [
+        154
+      ],
+      "family": "coagulation",
+      "unitConfigurable": false,
+      "plateletLevel": false
+    },
+    {
+      "code": "962",
+      "parameter": "Riv C.",
+      "unit": "ng/mL",
+      "format": "###.##",
+      "pages": [
+        154
+      ],
+      "family": "coagulation",
+      "unitConfigurable": false,
+      "plateletLevel": false
+    },
+    {
+      "code": "971",
+      "parameter": "RivL dOD",
+      "unit": "dOD",
+      "format": "#.####",
+      "pages": [
+        154
+      ],
+      "family": "coagulation",
+      "unitConfigurable": false,
+      "plateletLevel": false
+    },
+    {
+      "code": "972",
+      "parameter": "RivL C.",
+      "unit": "ng/mL",
+      "format": "###.##",
+      "pages": [
+        154
+      ],
+      "family": "coagulation",
+      "unitConfigurable": false,
+      "plateletLevel": false
+    },
+    {
+      "code": "A01",
+      "parameter": "TM",
+      "unit": "",
+      "format": "#####",
+      "pages": [
+        156
+      ],
+      "family": "immuno",
+      "unitConfigurable": false
+    },
+    {
+      "code": "A02",
+      "parameter": "TM TU/mL",
+      "unit": "TU/mL",
+      "format": "####.#",
+      "pages": [
+        156
+      ],
+      "family": "immuno",
+      "unitConfigurable": false
+    },
+    {
+      "code": "A11",
+      "parameter": "TAT",
+      "unit": "",
+      "format": "#####",
+      "pages": [
+        156
+      ],
+      "family": "immuno",
+      "unitConfigurable": false
+    },
+    {
+      "code": "A12",
+      "parameter": "TAT ng/mL",
+      "unit": "ng/mL",
+      "format": "####.#",
+      "pages": [
+        156
+      ],
+      "family": "immuno",
+      "unitConfigurable": false
+    },
+    {
+      "code": "A21",
+      "parameter": "PIC",
+      "unit": "",
+      "format": "#####",
+      "pages": [
+        156
+      ],
+      "family": "immuno",
+      "unitConfigurable": false
+    },
+    {
+      "code": "A22",
+      "parameter": "PIC ug/mL",
+      "unit": "ug/mL",
+      "format": "##.###",
+      "pages": [
+        156
+      ],
+      "family": "immuno",
+      "unitConfigurable": false
+    },
+    {
+      "code": "A31",
+      "parameter": "tPAI-C",
+      "unit": "",
+      "format": "#####",
+      "pages": [
+        156
+      ],
+      "family": "immuno",
+      "unitConfigurable": false
+    },
+    {
+      "code": "A32",
+      "parameter": "tPAI-C ng/mL",
+      "unit": "ng/mL",
+      "format": "####.#",
+      "pages": [
+        156
+      ],
+      "family": "immuno",
+      "unitConfigurable": false
+    },
+    {
+      "code": "A41",
+      "parameter": "HIT IgG",
+      "unit": "",
+      "format": "#####",
+      "pages": [
+        156
+      ],
+      "family": "immuno",
+      "unitConfigurable": false
+    },
+    {
+      "code": "A42",
+      "parameter": "HIT IgG U/mL",
+      "unit": "U/mL",
+      "format": "###.##",
+      "pages": [
+        156
+      ],
+      "family": "immuno",
+      "unitConfigurable": false
+    },
+    {
+      "code": "A51",
+      "parameter": "HIT IgGs",
+      "unit": "",
+      "format": "#####",
+      "pages": [
+        156
+      ],
+      "family": "immuno",
+      "unitConfigurable": false
+    },
+    {
+      "code": "A52",
+      "parameter": "HIT IgGs U/mL",
+      "unit": "U/mL",
+      "format": "###.##",
+      "pages": [
+        156
+      ],
+      "family": "immuno",
+      "unitConfigurable": false
+    }
+  ],
+  "mda": [
+    {
+      "parameter": "Testr",
+      "format": "#.###",
+      "usDestinationOutput": true,
+      "pages": [
+        56,
+        57,
+        58
+      ]
+    },
+    {
+      "parameter": "SCr",
+      "format": "#.###",
+      "usDestinationOutput": true,
+      "pages": [
+        56,
+        57,
+        58
+      ]
+    },
+    {
+      "parameter": "SR",
+      "format": "#.##",
+      "usDestinationOutput": false,
+      "pages": [
+        56,
+        57,
+        58
+      ]
+    }
+  ],
+  "mixingReferences": [
+    "ICA(Rosner Index)",
+    "ICA D",
+    "ICA D / ICA",
+    "ICA D - ICA"
+  ],
+  "imageParameters": [
+    "Normal",
+    "Average",
+    "MDA",
+    "Mixing",
+    "Delayed Mixing",
+    "Platelet",
+    "Superimpose"
+  ]
+}

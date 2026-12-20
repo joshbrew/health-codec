@@ -1,0 +1,21 @@
+{
+  "generator": "Apache Avro Python 1.12.0 DataFileWriter + DataFileReader roundtrip",
+  "license": "Original synthetic fixture schema/data; no participant or vendor recordings",
+  "files": [
+    {
+      "file": "embraceplus-deflate.avro",
+      "sha256": "f2f8737bc4b7de0d29b8dd033aa0f01d1662dff613cc6fc53e2c73c292bad1d5",
+      "bytes": 2828
+    },
+    {
+      "file": "embraceplus-null.avro",
+      "sha256": "705a6a0f92e74e4b66880907ac0590c58cccb426a0375a0b64591e318662f1ac",
+      "bytes": 2933
+    },
+    {
+      "file": "types.avro",
+      "sha256": "257e506e8b5f9d013d6abe93277a70aceb9844dc7c887aaf94dee25af547e9e1",
+      "bytes": 985
+    }
+  ]
+}

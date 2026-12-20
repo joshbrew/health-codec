@@ -1,0 +1,45 @@
+{
+  "schemaVersion":1,"reviewedAt":"2026-11-02","integration":"oppo",
+  "scope":"Selected public software/source review:observed OHealth/HeyTap Health Health Connect/HealthKit profiles,existing separately selected Wear and Strava paths,and exact model/region/direction/private-cloud/export gates. No live OPPO capture or universal sync/model guarantee.",
+  "sources":[
+    {"role":"OPPO developer's current iPhone app listing:steps written to Apple Health,calories read from it;HeyTap Health renamed OHealth","url":"https://apps.apple.com/nz/app/ohealth/id1508479031"},
+    {"role":"Watch X official Health Connect sharing and selected Wear OS route","url":"https://www.oppo.com/sg/newsroom/press/oppo-watch-x-launch-in-sg/"},
+    {"role":"Global Watch X Wear OS4+RTOS/Android8+/GMS23.45.23+,no iOS/Go","url":"https://www.oppo.com/au/accessories/watch-x/specs/"},
+    {"role":"Global Watch X2 OHealth Health Connect/Strava,Wear OS5/ColorOSWatch7,Android9+/GMS23.45.23+,no iOS/Go;region-dependent ECG","url":"https://www.oppo.com/en/accessories/watch-x2/specs/"},
+    {"role":"Global Watch X2 native dual Wear/RTOS engine is not proof of companion execution in power-saving mode","url":"https://www.oppo.com/en/newsroom/press/oppo-unveils-oppo-watch-x-2/"},
+    {"role":"X2 Mini is a separate sensor/model;OHealth Health Connect/Strava,selected Wear OS+RTOS","url":"https://www.oppo.com/en/accessories/watch-x2-mini/specs/"},
+    {"role":"X2 Mini documented OHealth4.20.23+ Health Connect note,not a universal version for every app/model","url":"https://www.oppo.com/fr/accessories/watch-x2-mini/"},
+    {"role":"Global Watch X3 OHealth Health Connect/Strava and model health features,not raw physiological SDK methods","url":"https://www.oppo.com/en/accessories/watch-x3/specs/"},
+    {"role":"Watch X3 Wear OS6/ColorOSWatch8 regional spec","url":"https://www.oppo.com/de/accessories/watch-x3/specs/"},
+    {"role":"Official X3 release2026-04-21 confirms Wear OS6 and ECG limited by market","url":"https://www.oppo.com/sg/newsroom/press/oppo-watch-x3-lightweight-titanium-battery/"},
+    {"role":"Watch S Android9+/iOS14+pairing and dual-phone notification/call scope;not Wear/HealthKit type equivalence","url":"https://www.oppo.com/mx/accessories/watch-s/"},
+    {"role":"Watch S separate product specification;no inherited X-series Wear/raw-sensor contract","url":"https://www.oppo.com/nz/accessories/watch-s/specs/"},
+    {"role":"Legacy Watch Free HeyTap Health pairing and platform-specific restrictions;historical OS minimum is not current app compatibility","url":"https://www.oppo.com/jp/accessories/watch-free/"},
+    {"role":"China OPPO Health/ColorOS ecosystem names S/S2,X2/X3,Watch3/4Pro and version-specific behavior;not international OHealth/GMS equivalence","url":"https://www.oppo.com/cn/intelligent-ecosystem/"},
+    {"role":"Existing Android API36/target36 versus legacy health permission selection","url":"https://developer.android.com/health-and-fitness/health-services/permissions"},
+    {"role":"Native Health Connect types/permission families,not a vendor's actual sync matrix","url":"https://developer.android.com/health-and-fitness/health-connect/data-types"},
+    {"role":"Apple read authorization remains unknown;prompt completion is not proof of access","url":"https://developer.apple.com/documentation/healthkit/authorizing-access-to-health-data"}
+  ],
+  "appleDirections":{"documentedWrites":["steps"],"documentedReads":["calories"],"otherWritesRequireObservation":true,"exactPublisherGuessed":false,"universalModelCompatibility":false,"swiftCompiledInThisIncrement":false},
+  "boundaries":[
+    {"id":"observed-native-stores","status":"implemented","scope":"Exact observed publisher/native-kind mappings over canonical Health Connect/HealthKit session and page contracts;conditional typed getters,no universal vendor field map."},
+    {"id":"apple-direction","status":"implemented","scope":"iOS steps-written/calories-read distinction documented and synthetic step/profile/unknown-read-access workflow tested. No calorie-write or other metric availability inferred."},
+    {"id":"existing-wear-route","status":"implemented","scope":"Existing separately selected foreground Wear common/companion route for actual compatible global models,discovered supported/granted SensorManager streams,not a new OPPO alias or native backend."},
+    {"id":"existing-strava-route","status":"implemented","scope":"Documented user-enabled OHealth workout transfer can use existing independent Strava client/provider;not full vendor history or model identity."},
+    {"id":"model-region-generation","status":"partial_gated","scope":"Global X/X2/X2 Mini/X3 distinguished from Watch S,Free,Band/original/China OPPO Health/ColorOS generations and OnePlus/OEM branding. Physical/app/firmware/region observations required."},
+    {"id":"native-private-sensors","status":"access_gated","scope":"No exact private GATT/history/PPG/RR/ECG/SpO2/temperature or SPP acquisition contract;marketing sensors and Bluetooth profile lists are not native protocols."},
+    {"id":"direct-health-cloud","status":"access_gated","scope":"Approved current OHealth/HeyTap/China OPPO Health auth/refresh/target-user/read/polling/webhook contracts not established;no token scraper,guessed endpoint or unauthenticated ingest."},
+    {"id":"account-workout-exports","status":"access_gated","scope":"No original versioned account archive/member/field/unit/clock or workout-file schema established;no guessed CSV/JSON/FIT/TCX vendor export parser."},
+    {"id":"actual-apple-sharing","status":"partial_gated","scope":"App/pairing/model/country/version/actual HealthKit publisher/types require observation;JS contract tests do not compile Swift or establish broader Apple health writes."}
+  ],
+  "modelGroups":[
+    {"id":"global-watch-x","models":["Watch X"],"route":"Documented international OHealth Health Connect plus selected Wear OS4+RTOS companion candidate","limits":"Android8+/GMS23.45.23+,no iOS/Go;actual capabilities and publisher records only."},
+    {"id":"global-watch-x2","models":["Watch X2"],"route":"Documented international Health Connect/Strava plus Wear OS5/ColorOSWatch7 candidate","limits":"Android9+/GMS23.45.23+,no iOS/Go;ECG/temperature/in-app features are not raw acquisition APIs."},
+    {"id":"global-x2-mini","models":["Watch X2 Mini"],"route":"Documented international Health Connect/Strava plus selected Wear OS+RTOS candidate","limits":"Separate sensor/features;Health Connect app-version note4.20.23+ is model/region-specific,no large-model inheritance."},
+    {"id":"global-x3","models":["Watch X3"],"route":"Documented Health Connect/Strava and Wear OS6/ColorOSWatch8 candidate","limits":"Current OS/target health permission logic already exists;actual firmware/region/grants/capabilities still required."},
+    {"id":"watch-s","models":["Watch S"],"route":"Android/iOS pairing separately documented;observed authorized phone-store records only","limits":"No inherited Wear OS companion,all HealthKit writes or X-series private sensor access."},
+    {"id":"legacy-free-band","models":["Original Watch","Watch Free","Band","Band Style","Band2"],"route":"Separate app/generation/region and current native publisher observation required","limits":"Historical Wear pairing or HeyTap/iOS support does not establish current companion runtime minimum,app sharing matrix or private protocol."},
+    {"id":"china-generations","models":["China Watch S/S2","China Watch X2/X3","China Watch3/4 Pro","other China/OEM variants"],"route":"China OPPO Health/ColorOS contract review candidate","limits":"No inherited Google Wear Data Layer/GMS,international OHealth,Apple sharing or cloud entitlement."}
+  ],
+  "claims":{"exactPublisherGuessed":false,"exactSyncMatrixEstablished":false,"allModelsAccepted":false,"physicalOPPO":false,"nativePhoneStoreCaptured":false,"newRecordFormat":false,"directCloudClient":false,"newBleDecoder":false,"newWearWrapper":false,"newNativeBackend":false,"calorieWritesInferredFromReads":false}
+}

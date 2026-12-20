@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "id": "apple-health",
+  "name": "Apple Health / HealthKit",
+  "kind": "integration",
+  "guide": "../../../HEALTH-HISTORY.md",
+  "routes": [
+    {
+      "kind": "native",
+      "status": "platform-validation-pending",
+      "sources": [
+        "../../local/health/client.ts",
+        "../../../../health-codec-native/ios/Sources/HealthCodecHealth/HealthCodecHealthPlugin.swift",
+        "../../local/health/origins.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/health"
+      ]
+    },
+    {
+      "kind": "file",
+      "status": "implemented",
+      "sources": [
+        "../../files/health-xml.ts"
+      ],
+      "entrypoints": [
+        "health-codec/files/health-xml"
+      ]
+    }
+  ],
+  "shared": [],
+  "commonHandles": [
+    {
+      "name": "nativeHealthDevice",
+      "source": "../../api/native-health.ts",
+      "import": "health-codec/api/sources"
+    }
+  ]
+}

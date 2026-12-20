@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "id": "wear-os",
+  "name": "Wear OS",
+  "kind": "integration",
+  "guide": "../../../WEAR.md",
+  "routes": [
+    {
+      "kind": "native",
+      "status": "implemented",
+      "sources": [
+        "native/index.ts",
+        "device.ts",
+        "../../local/wear/device.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/wear",
+        "health-codec/local/wear/device"
+      ]
+    }
+  ],
+  "shared": [],
+  "commonHandles": [
+    {
+      "name": "wearDevice",
+      "source": "device.ts",
+      "import": "health-codec/local/wear/device"
+    }
+  ]
+}

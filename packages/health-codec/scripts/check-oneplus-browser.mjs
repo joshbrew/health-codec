@@ -1,0 +1,4 @@
+import assert from'node:assert/strict';
+import{fileURLToPath}from'node:url';
+import{runBrowserMediaProof}from'./browser-media-proof.mjs';
+await runBrowserMediaProof({title:'OnePlus observed history and existing Wear callback routes',resources:{'/oneplus-proof.mjs':fileURLToPath(new URL('../tests/oneplus-proof.mjs',import.meta.url))},proof:async()=>{const{proveOnePlus}=await import('/oneplus-proof.mjs');return{...await proveOnePlus(()=>import('/core/local/oneplus.js'),()=>import('/core/api/index.js'),()=>import('/core/local/wear/index.js'),()=>import('/core/local/wear/device.js')),actualModuleWorker:true};},validate:r=>{assert.equal(r.actualModuleWorker,true);assert.equal(r.nativePublisherScope,true);assert.equal(r.awaitedCallback,true);assert.equal(r.exactWearTicks,true);assert.equal(r.physicalOnePlus,false);}});

@@ -1,0 +1,1 @@
+import {parentPort,workerData} from 'node:worker_threads';import {proveEsphomeDevice} from './esphome-device-proof.mjs';try{parentPort.postMessage({result:await proveEsphomeDevice(()=>import('../src/esphome-device.mjs'),()=>import('health-codec/api'),workerData)});}catch(e){parentPort.postMessage({error:String(e?.stack??e)});}

@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "id": "webxr",
+  "name": "WebXR input haptics",
+  "kind": "integration",
+  "guide": "../../../WEBXR.md",
+  "routes": [
+    {
+      "kind": "native",
+      "status": "Implemented capability-driven borrowed XR session/input output:explicit legacy pulse slot or reported Gamepad effects,typed native boolean/enum receipts,raw objects and bounded shared actuator ownership. Pinned Chromium XR actuator is null;no universal headset/browser support or SDK fallback claimed. Physical acceptance priority1,last.",
+      "sources": [
+        "types.ts",
+        "client.ts",
+        "device.ts",
+        "source.json",
+        "NOTICE"
+      ],
+      "entrypoints": ["health-codec/local/webxr"]
+    }
+  ],
+  "shared": [
+    {
+      "path": "../../api/index.ts",
+      "description": "Canonical setup/profile/commands/disconnect and authorization vocabulary."
+    },
+    {
+      "path": "../../local/haptics-owner.ts",
+      "description": "One private actuator lease pool and bounded operation/reset/close owner shared with ordinary Gamepad;no backend/global loop."
+    },
+    {
+      "path": "../../local/haptics-request.ts",
+      "description": "Canonical own-data request validation and Gamepad effect parameter contract."
+    },
+    {
+      "path": "../gamepad/types.ts",
+      "description": "Authoritative Gamepad effect/native-result DTOs reused only as types;ordinary Gamepad driver is not imported."
+    }
+  ],
+  "commonHandles": [
+    {
+      "name": "webXrHapticsDevice",
+      "source": "device.ts",
+      "import": "health-codec/local/webxr"
+    }
+  ]
+}

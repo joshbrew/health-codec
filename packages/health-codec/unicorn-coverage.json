@@ -1,0 +1,74 @@
+{
+  "reviewedAt": "2026-10-22",
+  "status": "Read preset profiles implemented; physical sensors and vendor configuration unverified",
+  "source": "Actual installed BrainFlow 5.19.0 BoardController read-only metadata queries; no prepare/start/device discovery",
+  "libraryVersion": "5.19.0",
+  "modelProfiles": [
+    {
+      "id": "unicorn",
+      "boardId": 8,
+      "metrics": {
+        "eeg": {
+          "preset": 0,
+          "field": "eeg_channels"
+        },
+        "accelerometer": {
+          "preset": 0,
+          "field": "accel_channels"
+        },
+        "gyroscope": {
+          "preset": 0,
+          "field": "gyro_channels"
+        }
+      },
+      "descriptors": [
+        {
+          "preset": 0,
+          "accel_channels": [
+            8,
+            9,
+            10
+          ],
+          "battery_channel": 14,
+          "eeg_channels": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "eeg_names": "Fz,C3,Cz,C4,Pz,PO7,Oz,PO8",
+          "gyro_channels": [
+            11,
+            12,
+            13
+          ],
+          "marker_channel": 18,
+          "name": "Unicorn",
+          "num_rows": 19,
+          "other_channels": [
+            16
+          ],
+          "package_num_channel": 15,
+          "sampling_rate": 250,
+          "timestamp_channel": 17
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "No hardware/driver entitlement validation",
+    "No automatic resampling, unit guessing or synchronized cross-preset data",
+    "Vendor configuration commands and debug log controls not added",
+    "Native raw retains all preset rows and queue/clock evidence"
+  ],
+  "validation": {
+    "fixtureTests": 8,
+    "nativeTests": 3,
+    "physicalDevice": false,
+    "realAccount": false
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "id": "movisens",
+  "name": "Movisens selected BLE attributes",
+  "kind": "integration",
+  "guide": "../../../MOVISENS.md",
+  "routes": [
+    {
+      "kind": "codec",
+      "status": "78 native attribute layouts with explicit docs/SDK5 wire profiles,typed native fields and common handles;opaque fields and unknown marker clock retained;77 source class layouts audited;security/pairing and Unisens remain separate",
+      "sources": [
+        "schema.ts",
+        "types.ts",
+        "codec.ts",
+        "device.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/movisens"
+      ]
+    },
+    {
+      "kind": "bluetooth",
+      "status": "Direct host-confirmed unprotected docs profile via structural Web/Capacitor GATT;fixed buffered set,event-driven bounded queue,owned close;SDK5 requires authenticated plaintext host link;synthetic/browser/worker HTTP verified,physical acceptance pending",
+      "sources": [
+        "gatt.ts",
+        "client.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/movisens"
+      ]
+    },
+    {
+      "kind": "file",
+      "status": "Shared Unisens2.0 manifest/binary/CSV/XML export reader implemented;actual Movisens/model/calibration/current-exporter acceptance remains;separate from BLE/security",
+      "sources": [
+        "../unisens/metadata.ts",
+        "../unisens/entry.ts",
+        "../unisens/device.ts"
+      ],
+      "entrypoints": [
+        "health-codec/files/unisens",
+        "health-codec-node/unisens"
+      ]
+    }
+  ],
+  "shared": [
+    {
+      "path": "../../api/pull.ts",
+      "description": "Existing common cursor/cancellation/typed getter lifecycle;native next is event-driven"
+    },
+    {
+      "path": "../../transports/bluetooth/capacitor.ts",
+      "description": "Existing structural native BLE adapter;no phone backend bundled"
+    },
+    {
+      "path": "../../rpc/wire.ts",
+      "description": "One canonical raw/typed-array/bigint/event graph transport"
+    }
+  ],
+  "commonHandles": [
+    {
+      "name": "movisensDevice",
+      "source": "device.ts",
+      "import": "health-codec/local/movisens"
+    }
+  ]
+}

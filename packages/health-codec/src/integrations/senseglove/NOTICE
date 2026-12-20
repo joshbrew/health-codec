@@ -1,0 +1,3 @@
+Original health-codec typed interop and native-source pointer. No vendor code, SDK header, binary, driver, data or logo is redistributed.
+Published SGCore signatures/semantics reviewed from Adjuvo/SenseGlove-API at 31900b320aa0e84cb976ebef976dac6330f73fac, repository MIT license Copyright (c) 2020 SenseGlove, plus official developer documentation on 2026-11-03.
+Applications obtain and supply their own matching SDK and runtime. No R1, all-firmware, backend runtime or physical output acceptance is inferred from compilation.

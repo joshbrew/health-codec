@@ -1,0 +1,1966 @@
+{
+  "schemaVersion": 1,
+  "source": "TTLLiveCtrl.tlh",
+  "sourceSha256": "75401d11939fad9b11070c8e026229e833a63fb963ce36d8b2d8bf3001d84424",
+  "generated": "2006-03-29 19:20:14 (source-local time;timezone unknown)",
+  "platformEvidence": "Source labels Win32;no current architecture/runtime handshake performed",
+  "implemented": false,
+  "interfaces": [
+    {
+      "name": "ITTLLiveText",
+      "iid": "7b97d6d7-4bc0-4bf3-8fba-8112a1a387d5",
+      "base": "IDispatch",
+      "sourceLine": 58,
+      "ownRawMemberCount": 19,
+      "eventDeclarationCount": 0,
+      "hresultWrapperCount": 0,
+      "disposition": "historical-contract-only-no-runtime-binding",
+      "members": [
+        {
+          "name": "raw_GetPhysicalChannelText",
+          "kind": "method",
+          "sourceLine": 108,
+          "declarationSha256": "7e7de58208550b9f3fe1f18c5d0e0891de29ce010f9c659132c1e731b2df136b"
+        },
+        {
+          "name": "raw_GetRecordingModeText",
+          "kind": "method",
+          "sourceLine": 111,
+          "declarationSha256": "e5f6468d8ab77af5ec769083d9393d75bb824586c0dc5e75e5704448acc0cce7"
+        },
+        {
+          "name": "raw_GetSensorTypeText",
+          "kind": "method",
+          "sourceLine": 114,
+          "declarationSha256": "6401386c083045c8d1ae2e8fd03ac2239fc7388f2ff0d635aa0d5dcd84b54df7"
+        },
+        {
+          "name": "raw_GetEncoderModelTypeText",
+          "kind": "method",
+          "sourceLine": 117,
+          "declarationSha256": "1d1bf776b405071e32ace0b6ee0cf0c3ade242323e11a9c4affc3ecba2730012"
+        },
+        {
+          "name": "raw_GetSensorStateText",
+          "kind": "method",
+          "sourceLine": 120,
+          "declarationSha256": "509ee0c2126cd1dd3138fb803de0166b2d7d172c0a20ce5cdf00531bd1a64d4d"
+        },
+        {
+          "name": "raw_GetSynchronizationStateText",
+          "kind": "method",
+          "sourceLine": 123,
+          "declarationSha256": "45458fe3e98ef98fdafa80ed3b8590782c81a3276483c2fd96eedb88b20fe3da"
+        },
+        {
+          "name": "raw_GetImpedanceCheckResultText",
+          "kind": "method",
+          "sourceLine": 126,
+          "declarationSha256": "316c671b49ac61d16bd8e3deeb8bf2a273875f3359b2b61256aab1ef6bfcbb15"
+        },
+        {
+          "name": "raw_GetDecryptionStateText",
+          "kind": "method",
+          "sourceLine": 129,
+          "declarationSha256": "d23afd4ad3cdef76baf5a387da88741e57c294782494c4585cdaa657c6339a4a"
+        },
+        {
+          "name": "raw_GetEncoderStateText",
+          "kind": "method",
+          "sourceLine": 132,
+          "declarationSha256": "99ceee3df1cbe50ae75ce55a4006977fc3f3b05b4ffa7ef23aac7b899f1b87bf"
+        },
+        {
+          "name": "raw_GetConnectionTypeText",
+          "kind": "method",
+          "sourceLine": 135,
+          "declarationSha256": "2fb40e61e6963e5bd2dfca3e41368a394ed99f86c9f621b6062bf0135a7d0459"
+        },
+        {
+          "name": "raw_GetProtocolTypeText",
+          "kind": "method",
+          "sourceLine": 138,
+          "declarationSha256": "42a50d93c8e1a45771310f2fac5aa17d49afd143ff968182c7be4441ecd999b0"
+        },
+        {
+          "name": "raw_GetUnitTypeText",
+          "kind": "method",
+          "sourceLine": 141,
+          "declarationSha256": "913ea5ec3f4d1e2d59bf2d713438c20724fd6b4349e1ad4403ae0c9f2ccdee96"
+        },
+        {
+          "name": "raw_GetPlaybackModeText",
+          "kind": "method",
+          "sourceLine": 144,
+          "declarationSha256": "ed9f8fb53a29d7637237f0d50fece5af6d8e61f6571bdd18414a1a50430f6ab8"
+        },
+        {
+          "name": "raw_GetEventTypeText",
+          "kind": "method",
+          "sourceLine": 147,
+          "declarationSha256": "ad1b085a2f87c9be081c7a470f82543fc53aee4bc14ee59b1276f548b589be1b"
+        },
+        {
+          "name": "raw_GetEventHorizonText",
+          "kind": "method",
+          "sourceLine": 150,
+          "declarationSha256": "6b47502050f48a6a0647e269c709b744cce7ef7e312b663fde9edf248a686ab3"
+        },
+        {
+          "name": "raw_GetConnectionCommandText",
+          "kind": "method",
+          "sourceLine": 153,
+          "declarationSha256": "b24f7a9dbf33ace885c414851c2f698b948c66ea0e9a28dcb7becf363aedd5ba"
+        },
+        {
+          "name": "raw_GetNotificationActiveBitText",
+          "kind": "method",
+          "sourceLine": 156,
+          "declarationSha256": "986ff810df15479a70dcc371ba99ef084d5d7792e2a01533b49ff75607cb785b"
+        },
+        {
+          "name": "raw_GetNotificationMessageText",
+          "kind": "method",
+          "sourceLine": 159,
+          "declarationSha256": "ff81b8a466143c874328fc6c8f979f6cc7bb438397256f4bdfc659f9c3ca1644"
+        },
+        {
+          "name": "raw_GetImpCheckCalculationTypeText",
+          "kind": "method",
+          "sourceLine": 162,
+          "declarationSha256": "c337fdf818c8823332694e21f5884d282c3985e790b0871fda832751cdcfd54d"
+        }
+      ],
+      "events": [],
+      "hresultWrappers": [],
+      "effectiveRawMemberCount": 19
+    },
+    {
+      "name": "_ITTLLiveEvents",
+      "iid": "b8bf3523-0a10-44ad-9ef5-f16a02ea9fb1",
+      "base": "IDispatch",
+      "sourceLine": 425,
+      "ownRawMemberCount": 0,
+      "eventDeclarationCount": 13,
+      "hresultWrapperCount": 0,
+      "disposition": "historical-contract-only-no-runtime-binding",
+      "members": [],
+      "events": [
+        {
+          "name": "ChannelData",
+          "sourceLine": 433,
+          "declarationSha256": "25393f45b303444d8c0e02c7f6dc4b7434769fe643fc78c98dbe9c591a5a0ce1"
+        },
+        {
+          "name": "EventSwitch",
+          "sourceLine": 436,
+          "declarationSha256": "36ff88e03e239f2e10d421ef7143381de05a5b8479f04b9812f6e6131956e7e8"
+        },
+        {
+          "name": "SensorStateChange",
+          "sourceLine": 439,
+          "declarationSha256": "3770aae38b6a0a9585aea9cecb3b95c08bc609e53d69ad0d8877a7259ff51f09"
+        },
+        {
+          "name": "EncoderStateChange",
+          "sourceLine": 442,
+          "declarationSha256": "2f29bd2dd108923763bf7fd56983afb46158e7bce3295cf8fc6359b455c9c1a8"
+        },
+        {
+          "name": "DataOverflow",
+          "sourceLine": 445,
+          "declarationSha256": "fa48d28a89ae3f739407e6118a46e4c03760b9a4a0a68967a1572b87f558e754"
+        },
+        {
+          "name": "DataError",
+          "sourceLine": 448,
+          "declarationSha256": "f22f366f0822ef456d81af13b02e14e743427a62e57c8f946032b6471278a9c8"
+        },
+        {
+          "name": "DataTimeOut",
+          "sourceLine": 451,
+          "declarationSha256": "e6108d17e21dad863de559fe6a11e99410c488068708ba005a32f6723d9054c8"
+        },
+        {
+          "name": "ImpCheckResults",
+          "sourceLine": 453,
+          "declarationSha256": "78ceafb85a48f7f2afa9964b8e77b152417206ae8e21ab369a71b4b7b246e646"
+        },
+        {
+          "name": "SyncStateChange",
+          "sourceLine": 456,
+          "declarationSha256": "c4d55c87be010d13a973698363f879e2ae5eedf2da5513f11219f62f3ec9ab9d"
+        },
+        {
+          "name": "EventSwitchOff",
+          "sourceLine": 459,
+          "declarationSha256": "a7755cbd302821a97c7ec33803e247ddc0db95f8765283bd05faa3c92246d50f"
+        },
+        {
+          "name": "DataGap",
+          "sourceLine": 462,
+          "declarationSha256": "47a5734b98b081dd432f3d906e20cbd42f5c19ee499346eebe6186b6cac61f68"
+        },
+        {
+          "name": "TicksAheadUpdate",
+          "sourceLine": 466,
+          "declarationSha256": "ef9f8cc2e88d292783b0ef7c1db7d7ce06ed3e38ff3387af5d6f69b656e12e9a"
+        },
+        {
+          "name": "EventOutputFailure",
+          "sourceLine": 468,
+          "declarationSha256": "bf8d7dd346f3ded8b91b7eec6e7b815ec7bd1d6fdc9ae15f98e00bde85b6a744"
+        }
+      ],
+      "hresultWrappers": [],
+      "effectiveRawMemberCount": 0
+    },
+    {
+      "name": "_ITTLLiveInternalEvents",
+      "iid": "f2e91452-6cb9-4260-9b38-d74916fd4c00",
+      "base": "IDispatch",
+      "sourceLine": 473,
+      "ownRawMemberCount": 0,
+      "eventDeclarationCount": 2,
+      "hresultWrapperCount": 0,
+      "disposition": "historical-contract-only-no-runtime-binding",
+      "members": [],
+      "events": [
+        {
+          "name": "ChannelDestroyed",
+          "sourceLine": 481,
+          "declarationSha256": "15bcb9ae75f78b589f66080011d03ef70b4babb313d803dc4edd5f87d9e6bf0d"
+        },
+        {
+          "name": "EncoderDestroyed",
+          "sourceLine": 483,
+          "declarationSha256": "c1f5daf090df7b0307a2fe26c37043d6a73041542d833680d3c449cef46162e9"
+        }
+      ],
+      "hresultWrappers": [],
+      "effectiveRawMemberCount": 0
+    },
+    {
+      "name": "_ITTLChannelEvents",
+      "iid": "76beb351-c68b-4643-bc77-f9487b6d43d6",
+      "base": "IDispatch",
+      "sourceLine": 487,
+      "ownRawMemberCount": 0,
+      "eventDeclarationCount": 0,
+      "hresultWrapperCount": 0,
+      "disposition": "historical-contract-only-no-runtime-binding",
+      "members": [],
+      "events": [],
+      "hresultWrappers": [],
+      "effectiveRawMemberCount": 0
+    },
+    {
+      "name": "ITTLChannel",
+      "iid": "b6d48972-ae83-421f-b97d-913a839b6651",
+      "base": "IDispatch",
+      "sourceLine": 496,
+      "ownRawMemberCount": 42,
+      "eventDeclarationCount": 0,
+      "hresultWrapperCount": 1,
+      "disposition": "historical-contract-only-no-runtime-binding",
+      "members": [
+        {
+          "name": "get_AutoZero",
+          "kind": "property-get",
+          "sourceLine": 624,
+          "declarationSha256": "90dbc605aa2c80858c8b43c1b69708c656813e6651a7d10b89eaf96c50eefe74"
+        },
+        {
+          "name": "put_AutoZero",
+          "kind": "property-set",
+          "sourceLine": 626,
+          "declarationSha256": "283318a40a177afad677c7c1bfd7f79f39586af012b594ba54b51b2a667f5169"
+        },
+        {
+          "name": "get_Active",
+          "kind": "property-get",
+          "sourceLine": 628,
+          "declarationSha256": "4dadab9c317190018f159a3ccb4f2c9c8bbba2babdd052b266bcef1cee8eb942"
+        },
+        {
+          "name": "put_Active",
+          "kind": "property-set",
+          "sourceLine": 630,
+          "declarationSha256": "ed637139f52e0123714181966a60d8f7d224b7b8203f10cb9833f307f962d1e0"
+        },
+        {
+          "name": "get_EncoderHND",
+          "kind": "property-get",
+          "sourceLine": 632,
+          "declarationSha256": "e3ece4c63bea67d3f96471ac5880b31117c82dccadfd35a2aa53ae15332df545"
+        },
+        {
+          "name": "get_PhysicalIndex",
+          "kind": "property-get",
+          "sourceLine": 634,
+          "declarationSha256": "8adfba218fe95b13959aaf0840843f6f2754ab60971a29a47d81e8a6e0d9e7ff"
+        },
+        {
+          "name": "get_NominalSampleRate",
+          "kind": "property-get",
+          "sourceLine": 636,
+          "declarationSha256": "2064e15fec3c334924da9158beaf9ff872ab43ec595dd2b5be2ae707a550a9ac"
+        },
+        {
+          "name": "get_Notification",
+          "kind": "property-get",
+          "sourceLine": 638,
+          "declarationSha256": "7acd7d1fd11fcf5a2348c0b757b54ffdd86453e850501a48ed9231a515508b76"
+        },
+        {
+          "name": "put_Notification",
+          "kind": "property-set",
+          "sourceLine": 640,
+          "declarationSha256": "5d053ad6d91367b92d8ec3770322c066d4d7497a44c8ab9bd0679e2ca2720715"
+        },
+        {
+          "name": "get_SamplesAvailable",
+          "kind": "property-get",
+          "sourceLine": 642,
+          "declarationSha256": "1701b206867696dffefd7d8936b8efc83486235cdf9e2ae7d11ac8b45387dd6f"
+        },
+        {
+          "name": "get_SensorConnected",
+          "kind": "property-get",
+          "sourceLine": 644,
+          "declarationSha256": "aae8d8c66b155716321ae1c8d3ab2061727ed6b8ddfed2bab52b888f41a9b194"
+        },
+        {
+          "name": "get_UnitType",
+          "kind": "property-get",
+          "sourceLine": 646,
+          "declarationSha256": "005e2988b186f83bec89910bead0d9ca4b7dda19dd8639a589aca52dab573661"
+        },
+        {
+          "name": "put_UnitType",
+          "kind": "property-set",
+          "sourceLine": 648,
+          "declarationSha256": "beb8a9cf0f2529f35342002d4fd78ea2342a5f767ae1ec3aeff67aad13e3638c"
+        },
+        {
+          "name": "get_SensorID",
+          "kind": "property-get",
+          "sourceLine": 650,
+          "declarationSha256": "4e7dc54ea28a1e3932f5eb015c43600ce2ce20ac118c330967613736e844370f"
+        },
+        {
+          "name": "get_SensorState",
+          "kind": "property-get",
+          "sourceLine": 652,
+          "declarationSha256": "66ff266de7eea9054a89d43eb036abc3f943348cd3c840ff7b0973f991e8673f"
+        },
+        {
+          "name": "get_ForceSensor",
+          "kind": "property-get",
+          "sourceLine": 654,
+          "declarationSha256": "c3548002d22e6259e4750538a40d0e619bfc9ce9f634aa3b2fddf580afd0ebb9"
+        },
+        {
+          "name": "put_ForceSensor",
+          "kind": "property-set",
+          "sourceLine": 656,
+          "declarationSha256": "8a20690b5d101e8b010bd30a6b2a03944241a281069fa72f7792a7ad8664588a"
+        },
+        {
+          "name": "get_Offset",
+          "kind": "property-get",
+          "sourceLine": 658,
+          "declarationSha256": "d4657c7b9e0e59d3488358458b917c99bfdc4c0aaef10d04bd24f1f44f091f02"
+        },
+        {
+          "name": "put_Offset",
+          "kind": "property-set",
+          "sourceLine": 660,
+          "declarationSha256": "e30b72f547f36450116c239451f613958a43d9da51ab376e38945f4f7a6c9cd0"
+        },
+        {
+          "name": "get_SensorType",
+          "kind": "property-get",
+          "sourceLine": 662,
+          "declarationSha256": "a5fd227ee4def7fa6a32dc8ae7d2d8114b2197dc338a95da9cd89099d4bfde32"
+        },
+        {
+          "name": "put_SensorType",
+          "kind": "property-set",
+          "sourceLine": 664,
+          "declarationSha256": "ea800781d7e327ddbeec6a4d37bfc5fd594c99f24aceb32b1dc09997d3ef8467"
+        },
+        {
+          "name": "get_ImpCheckAge",
+          "kind": "property-get",
+          "sourceLine": 666,
+          "declarationSha256": "a3282174e5e5efb648ac69d4c47df85373b16a415a86d597b49a6a3b514bf932"
+        },
+        {
+          "name": "get_ImpCheckResults",
+          "kind": "property-get",
+          "sourceLine": 668,
+          "declarationSha256": "2d7641ba60e50678a10b70f58127a76551a17e4d87c94e4a5bff3484ba9563a0"
+        },
+        {
+          "name": "get_Scale",
+          "kind": "property-get",
+          "sourceLine": 671,
+          "declarationSha256": "a5a26d0a761b7c9fa9217486dbfd8fd93d09939ff9bb4866f7a6af635547520e"
+        },
+        {
+          "name": "put_Scale",
+          "kind": "property-set",
+          "sourceLine": 673,
+          "declarationSha256": "faa8698c6240cfffae60284c23750b805212202e7a40b2e6248904f438015b1b"
+        },
+        {
+          "name": "raw_Drop",
+          "kind": "method",
+          "sourceLine": 675,
+          "declarationSha256": "2155667337e4dcaba8b1fe88d4ad43744b4fa42c549f012615b0741ac476bca1"
+        },
+        {
+          "name": "raw_ReadData",
+          "kind": "method",
+          "sourceLine": 676,
+          "declarationSha256": "eafe323aeab4852a89dccfb9b01604e6da8d7b3e4ef8d3be636111e2006b9341"
+        },
+        {
+          "name": "raw_ReadDataVT",
+          "kind": "method",
+          "sourceLine": 680,
+          "declarationSha256": "1e1fee41bbc4626a6e1b69f3ebd8fc9d4a0b380849d38263fd998fa6d5138297"
+        },
+        {
+          "name": "get_NextSampleTicks",
+          "kind": "property-get",
+          "sourceLine": 683,
+          "declarationSha256": "40febd1f10329fe49da876e4e935825912f54cd73a23bfe44b2f386d3a115522"
+        },
+        {
+          "name": "raw_PeekFirstEvent",
+          "kind": "method",
+          "sourceLine": 685,
+          "declarationSha256": "69234b6c6080f46e41ba66273ebff9a452e8ba084c1b2f36133f65e1511ebe8c"
+        },
+        {
+          "name": "raw_PeekNextEvent",
+          "kind": "method",
+          "sourceLine": 687,
+          "declarationSha256": "1c5e071c257cbb0398d17b6c8b274e063478c39738534c41bd514e742b2afbbc"
+        },
+        {
+          "name": "get_EventHorizon",
+          "kind": "property-get",
+          "sourceLine": 689,
+          "declarationSha256": "0d1d482c3c0e1c3660dfef2b1d81e63f63ff41f8582f8174cc0214dd051efd60"
+        },
+        {
+          "name": "get_EventType",
+          "kind": "property-get",
+          "sourceLine": 692,
+          "declarationSha256": "43ec98fe36034473f12bcd37943b045a9b40d2990c947f6976e08e8384f2075e"
+        },
+        {
+          "name": "get_EventCount",
+          "kind": "property-get",
+          "sourceLine": 694,
+          "declarationSha256": "b0e4c5351fb0b84bfff52c143907a108eb959788f32407e63431f02b62bf9c35"
+        },
+        {
+          "name": "get_EventTicks",
+          "kind": "property-get",
+          "sourceLine": 696,
+          "declarationSha256": "0693f1641ecce59b3c68da5dbf1061dc0b79420893f39f71bf7a82aa48d7f448"
+        },
+        {
+          "name": "get_EventLength",
+          "kind": "property-get",
+          "sourceLine": 698,
+          "declarationSha256": "92c2a65849f6ecbefad36fc60c6d61aa02d5c8c19ec71b367b25452d82e81451"
+        },
+        {
+          "name": "get_HND",
+          "kind": "property-get",
+          "sourceLine": 700,
+          "declarationSha256": "397e41e4ccb2bdd511520eae96065a9db8cb3587907b4102f069c32302be96ef"
+        },
+        {
+          "name": "get_ShortReadMask",
+          "kind": "property-get",
+          "sourceLine": 702,
+          "declarationSha256": "7bae55b590ea2df8b062538d5b77b9c7de759a86cb16bb6459e54e9cd20d023e"
+        },
+        {
+          "name": "put_ShortReadMask",
+          "kind": "property-set",
+          "sourceLine": 704,
+          "declarationSha256": "6f372e68fa49a499d7f65774169de447485179211621d8997b90c11e3547d460"
+        },
+        {
+          "name": "get_EventInsertionMask",
+          "kind": "property-get",
+          "sourceLine": 706,
+          "declarationSha256": "0b0d4328c9715b36c69ad911b5c42dee395fbc718a6f23be062576c2f64c451b"
+        },
+        {
+          "name": "put_EventInsertionMask",
+          "kind": "property-set",
+          "sourceLine": 708,
+          "declarationSha256": "189ca930b1f5c0d4fb6b0cafee83e5f390ba7fa68bd1ec3020f7e189124fe772"
+        },
+        {
+          "name": "put_EventHorizon",
+          "kind": "property-set",
+          "sourceLine": 710,
+          "declarationSha256": "241247e4e529af4faa6418abfecc5a0b9c714eacdbb2cd9c9b83f3d6b60b7447"
+        }
+      ],
+      "events": [],
+      "hresultWrappers": [
+        {
+          "name": "Drop",
+          "sourceLine": 594,
+          "declarationSha256": "2b836a56117fc97a937d034505506576781016e79cda3c4d86a42b3297f99a48"
+        }
+      ],
+      "effectiveRawMemberCount": 42
+    },
+    {
+      "name": "ITTLLive",
+      "iid": "5037f1e7-3676-4306-8c82-23dc12133098",
+      "base": "IDispatch",
+      "sourceLine": 722,
+      "ownRawMemberCount": 91,
+      "eventDeclarationCount": 0,
+      "hresultWrapperCount": 14,
+      "disposition": "historical-contract-only-no-runtime-binding",
+      "members": [
+        {
+          "name": "get_EncoderCount",
+          "kind": "property-get",
+          "sourceLine": 1039,
+          "declarationSha256": "397d0b1b7d104bb8bd0655fbf8badf21018d32c1d1164b8810b6470b14e2f20a"
+        },
+        {
+          "name": "get_ChannelCount",
+          "kind": "property-get",
+          "sourceLine": 1041,
+          "declarationSha256": "2a02b8bb55928dd1d485d7e3e27c16f2b237589db772b944789fa6098ab6f1b7"
+        },
+        {
+          "name": "get_Version",
+          "kind": "property-get",
+          "sourceLine": 1043,
+          "declarationSha256": "66c64b1766c1a144208f3aa54ff7601e93f1db57cf1baf0bcdc174670ad6f4d1"
+        },
+        {
+          "name": "get_BatteryLevelPct",
+          "kind": "property-get",
+          "sourceLine": 1045,
+          "declarationSha256": "fd10879dc92789c43ea9cedf55654781a1f067710d7d0cebf45387a3ec9c22bb"
+        },
+        {
+          "name": "get_ConnectionName",
+          "kind": "property-get",
+          "sourceLine": 1048,
+          "declarationSha256": "55ae6d3a3227ac2026da0b7b7494756eda8ae5d825d0ca67dd403ac5512f31c2"
+        },
+        {
+          "name": "get_ConnectionType",
+          "kind": "property-get",
+          "sourceLine": 1051,
+          "declarationSha256": "584124c857ce9e45faf366dda23e23815e88d606c3a25db6c9441ddb75cdd9dd"
+        },
+        {
+          "name": "get_EncoderChannelCount",
+          "kind": "property-get",
+          "sourceLine": 1054,
+          "declarationSha256": "a35ccf42b10bd1ca5def8077f896f8e616f2fd4c5004848e49b52eb6c239ade3"
+        },
+        {
+          "name": "get_EncoderModelName",
+          "kind": "property-get",
+          "sourceLine": 1057,
+          "declarationSha256": "e7e85dfef9d8a69265801fa5d07c1230de1628980cb3bc0f02844e54e8267c7c"
+        },
+        {
+          "name": "get_EncoderModelType",
+          "kind": "property-get",
+          "sourceLine": 1060,
+          "declarationSha256": "31e4c686b15c952f78608ec77f6f787b95942c0fa6be10ba37e36692572c5141"
+        },
+        {
+          "name": "get_FirmwareVersion",
+          "kind": "property-get",
+          "sourceLine": 1063,
+          "declarationSha256": "024785f8840becd3488cb912d60aec522af97fd270c84cec8ab523cab0a5f2c6"
+        },
+        {
+          "name": "get_HardwareVersion",
+          "kind": "property-get",
+          "sourceLine": 1066,
+          "declarationSha256": "ae116db1572a45e394e6531a52a31d7ff34f8d5fc58359a00dea93a9ea9d088b"
+        },
+        {
+          "name": "get_ProtocolType",
+          "kind": "property-get",
+          "sourceLine": 1069,
+          "declarationSha256": "80ba6434b4e633d06c33d32da94e165d7c055d8d66cd4b04b2a0f8544a2b156e"
+        },
+        {
+          "name": "get_SensorStatus",
+          "kind": "property-get",
+          "sourceLine": 1072,
+          "declarationSha256": "a899ebe36ee4e361973d72202c89fdc04de3176664c45311631f573bf8da0593"
+        },
+        {
+          "name": "get_SerialNumber",
+          "kind": "property-get",
+          "sourceLine": 1075,
+          "declarationSha256": "3e411637654246f74a69cfda45a7b627e97cdc14fbfd3133118610f6f8b545ac"
+        },
+        {
+          "name": "get_AutoZero",
+          "kind": "property-get",
+          "sourceLine": 1078,
+          "declarationSha256": "613065391ff4601574fd5b049a398792fafe0893893fbfd0f62af94d3d1535c2"
+        },
+        {
+          "name": "put_AutoZero",
+          "kind": "property-set",
+          "sourceLine": 1081,
+          "declarationSha256": "d80a42fb9cf440b740d7847ae8790e81a680f8afe200ca3fc580a484c75cb154"
+        },
+        {
+          "name": "get_ChannelActive",
+          "kind": "property-get",
+          "sourceLine": 1084,
+          "declarationSha256": "ea35ae6a5e34d8273b2bec7ab9a2aff8d6e1167a9c4d7dd85cbc2324d979f746"
+        },
+        {
+          "name": "put_ChannelActive",
+          "kind": "property-set",
+          "sourceLine": 1087,
+          "declarationSha256": "697f3aeb74bfb2e15f7f31a928f7118311073bf81ebf25fcbfc0955c675f03a3"
+        },
+        {
+          "name": "get_ChannelEncoderHND",
+          "kind": "property-get",
+          "sourceLine": 1090,
+          "declarationSha256": "3e6e08f3533513795c4d4762bdb06c585cc264433a5fe8bf8c857173654a957c"
+        },
+        {
+          "name": "get_ChannelPhysicalIndex",
+          "kind": "property-get",
+          "sourceLine": 1093,
+          "declarationSha256": "e8d3df17b6c234edba479ab9f46cfcfd24c899c92a8cc1d6ac5e0ca5352fa478"
+        },
+        {
+          "name": "get_NominalSampleRate",
+          "kind": "property-get",
+          "sourceLine": 1096,
+          "declarationSha256": "e710441e4de9060a65b0d7621a5459e95f75ce724c057636e4150e7b1939f34f"
+        },
+        {
+          "name": "get_Notification",
+          "kind": "property-get",
+          "sourceLine": 1099,
+          "declarationSha256": "ee4adfc96d1f83ad252904e961ce743a6602869f47c9594081bac6819fa676bd"
+        },
+        {
+          "name": "put_Notification",
+          "kind": "property-set",
+          "sourceLine": 1102,
+          "declarationSha256": "3a60d2cb8017ebc22d61d208579ac24920275b70048dd98db41a3b6b1b7e3363"
+        },
+        {
+          "name": "get_SamplesAvailable",
+          "kind": "property-get",
+          "sourceLine": 1105,
+          "declarationSha256": "a646ca6acd4b71efc69d56f5b89aeab708a43db160b3f3f8ef7027b4f5480b6a"
+        },
+        {
+          "name": "get_SensorConnected",
+          "kind": "property-get",
+          "sourceLine": 1108,
+          "declarationSha256": "d96bfceda26aadca810368d21f4611f37310ca63b6dfb5bd01e3799f8438a8d2"
+        },
+        {
+          "name": "get_UnitType",
+          "kind": "property-get",
+          "sourceLine": 1111,
+          "declarationSha256": "a3eed1812a07654e2eb8b9c49a805e8c3f63b6763e888b71d7d52a2438c89e7d"
+        },
+        {
+          "name": "put_UnitType",
+          "kind": "property-set",
+          "sourceLine": 1114,
+          "declarationSha256": "0054786146555c1862fbc3e67854b83385180df64680392357a559ae65df2e75"
+        },
+        {
+          "name": "raw_RegisterClientThreadId",
+          "kind": "method",
+          "sourceLine": 1117,
+          "declarationSha256": "174cba14d57055f0ff16d19465c9af8655374e33c9537fb239ebfa2ba770eba3"
+        },
+        {
+          "name": "raw_AssignEncoderHND",
+          "kind": "method",
+          "sourceLine": 1119,
+          "declarationSha256": "703167b77c763342fe1453ad9ab54dd402d38971e2b4025fc96aac08b79cbc66"
+        },
+        {
+          "name": "raw_CloseConnection",
+          "kind": "method",
+          "sourceLine": 1122,
+          "declarationSha256": "9f25ff3448e29194028dbfd7caea63a7f253b6b547f585538d5ef3b7522afccb"
+        },
+        {
+          "name": "raw_CloseConnections",
+          "kind": "method",
+          "sourceLine": 1124,
+          "declarationSha256": "2ceacdcdf29add996e77f612a19e81fec1d59b79570e918e2b3b4689c898f068"
+        },
+        {
+          "name": "raw_GetFirstEncoderHND",
+          "kind": "method",
+          "sourceLine": 1125,
+          "declarationSha256": "0b0e4ea4a4887ed429e8e0ad48cd39166f24b2b3e4d2c9bbc82b5a179aefbf5e"
+        },
+        {
+          "name": "raw_GetNextEncoderHND",
+          "kind": "method",
+          "sourceLine": 1127,
+          "declarationSha256": "6305e6a92d6225119e835c2d584e51a1830cf6e8f8dedfc855fb06f1b903a48b"
+        },
+        {
+          "name": "raw_OpenConnection",
+          "kind": "method",
+          "sourceLine": 1129,
+          "declarationSha256": "1c003691e9ee6636b3c11c4e7841379b2c1806ee049eed241c81b6c277d501b4"
+        },
+        {
+          "name": "raw_OpenConnections",
+          "kind": "method",
+          "sourceLine": 1133,
+          "declarationSha256": "084d6a45ca57d6b87bdd4830845f6003dfada9bf5010804705aaa68b7de4b77d"
+        },
+        {
+          "name": "raw_AddChannel",
+          "kind": "method",
+          "sourceLine": 1138,
+          "declarationSha256": "b7cafd4d574d4e1022b4ac46c06a05c2ff155fcd0f750b901ecac44f0be17417"
+        },
+        {
+          "name": "raw_AutoSetupChannels",
+          "kind": "method",
+          "sourceLine": 1142,
+          "declarationSha256": "2cfda13d8edb9061064655093b4f0116b0d1dc138a39905818370e6c8dae4b13"
+        },
+        {
+          "name": "raw_DropChannel",
+          "kind": "method",
+          "sourceLine": 1143,
+          "declarationSha256": "0e018e26d9c8b622c449ad95317dafb39ef6b0984693a75f17b5633073654022"
+        },
+        {
+          "name": "raw_DropChannels",
+          "kind": "method",
+          "sourceLine": 1145,
+          "declarationSha256": "76154b4def7e44c15d34ef75c15d009fa33a9ab5ef768efcd47b93c30c270e37"
+        },
+        {
+          "name": "raw_GetFirstChannelHND",
+          "kind": "method",
+          "sourceLine": 1146,
+          "declarationSha256": "b2ec7e5833751bb423e8d878383048e58c577a4b05d83fc513c3f48daa586fda"
+        },
+        {
+          "name": "raw_GetNextChannelHND",
+          "kind": "method",
+          "sourceLine": 1148,
+          "declarationSha256": "471219b89ca6ee986a25790286b105edae6b44934db4383b7333fafde6a7df39"
+        },
+        {
+          "name": "raw_ReadChannelData",
+          "kind": "method",
+          "sourceLine": 1150,
+          "declarationSha256": "cd1b1c580414a39a5a480264bb45b0de32692ac8d6c4796e9acbe9e504af845a"
+        },
+        {
+          "name": "raw_ReadChannelDataVT",
+          "kind": "method",
+          "sourceLine": 1155,
+          "declarationSha256": "e91c2a375351b63491925923010d83eb303e63808cd3327558e5408c2f74f712"
+        },
+        {
+          "name": "raw_StartChannels",
+          "kind": "method",
+          "sourceLine": 1159,
+          "declarationSha256": "09e88dc21ea18e997ac745ae9d5f3fba37b7a7829ca01a2b3896400fc51224b9"
+        },
+        {
+          "name": "raw_StopChannels",
+          "kind": "method",
+          "sourceLine": 1160,
+          "declarationSha256": "970f9f57b6b0633e9297e275fcd0c67eb31acd6fce49514b57ec177a2d4daf03"
+        },
+        {
+          "name": "get_FirstChannelHND",
+          "kind": "property-get",
+          "sourceLine": 1161,
+          "declarationSha256": "9ee186f2b41dfe4d14937aa06370a8b00f98ed819fc3749b399af8e54cc47528"
+        },
+        {
+          "name": "put_FirstChannelHND",
+          "kind": "property-set",
+          "sourceLine": 1164,
+          "declarationSha256": "fc3ba5860317628e7e774d32750ae5691d795ad30272abf41984605372c283d6"
+        },
+        {
+          "name": "get_EncoderID",
+          "kind": "property-get",
+          "sourceLine": 1167,
+          "declarationSha256": "23750df3e8f943c2529ce74a600f7b6029f9954a63e89e1f4e74bb4b612b7eb7"
+        },
+        {
+          "name": "get_NotificationMask",
+          "kind": "property-get",
+          "sourceLine": 1170,
+          "declarationSha256": "39b09cfd31597683ffc9423a937eded0e623b6155523f2967c18e34a8963dc51"
+        },
+        {
+          "name": "put_NotificationMask",
+          "kind": "property-set",
+          "sourceLine": 1172,
+          "declarationSha256": "c8ce57717324ecc3f60857c150b8928deed3d1b276080d68b7ca5c3e0329eb88"
+        },
+        {
+          "name": "get_EventInsertionMask",
+          "kind": "property-get",
+          "sourceLine": 1174,
+          "declarationSha256": "644ec09c4b3cd3e04c56cfb245e16e84fb96c2f3b889dd3c90b450d8853566c4"
+        },
+        {
+          "name": "put_EventInsertionMask",
+          "kind": "property-set",
+          "sourceLine": 1177,
+          "declarationSha256": "9b011e269c983335c7c21231be26b98138c204feab739671e957c1eb220c4429"
+        },
+        {
+          "name": "get_SensorID",
+          "kind": "property-get",
+          "sourceLine": 1180,
+          "declarationSha256": "07f9361be7a563dd62bf1ef5a0574a7776b80b5241c73c980c7246cfcd1152b4"
+        },
+        {
+          "name": "get_SensorState",
+          "kind": "property-get",
+          "sourceLine": 1183,
+          "declarationSha256": "3b2124dc80b740b944c3ebfb0c67af73614a22bb381e349af55fb2412d528efa"
+        },
+        {
+          "name": "get_EncoderState",
+          "kind": "property-get",
+          "sourceLine": 1186,
+          "declarationSha256": "dca7fdc288c1bac7908b93350a6588613a80082c23c9a9823aa194f3796eafcb"
+        },
+        {
+          "name": "get_ForceSensor",
+          "kind": "property-get",
+          "sourceLine": 1189,
+          "declarationSha256": "6d2d64435539c236605dea35ddbf1bebfccdcdb80eae9ef69326968fce548535"
+        },
+        {
+          "name": "put_ForceSensor",
+          "kind": "property-set",
+          "sourceLine": 1192,
+          "declarationSha256": "a70bc75b56375417bce1ebbab8511f1fc6fd7390b098a43fb2111dc707df1ff8"
+        },
+        {
+          "name": "get_ChannelOffset",
+          "kind": "property-get",
+          "sourceLine": 1195,
+          "declarationSha256": "cf82a90f85d7db55c3c377e99c5dba1a224c419c576e5d32021e5c727c410ecb"
+        },
+        {
+          "name": "put_ChannelOffset",
+          "kind": "property-set",
+          "sourceLine": 1198,
+          "declarationSha256": "6a32ee1c42cd9f1e8034b32e745f9097610de4635fd7ea627e6c85c3edd5339c"
+        },
+        {
+          "name": "get_SensorType",
+          "kind": "property-get",
+          "sourceLine": 1201,
+          "declarationSha256": "7404f21ec1150302d3b498c773d06d980d04f0ddb494aa20dcf30edd0d4a48ba"
+        },
+        {
+          "name": "put_SensorType",
+          "kind": "property-set",
+          "sourceLine": 1204,
+          "declarationSha256": "6fe130f279e67dcb00cdd2d07f97aeda39424521525a8166e89f439d7bf43083"
+        },
+        {
+          "name": "get_ImpCheckType",
+          "kind": "property-get",
+          "sourceLine": 1207,
+          "declarationSha256": "80ee3c0488a8a992adde4862aa98b876186495d4124fafe67090d48f7708bf67"
+        },
+        {
+          "name": "put_ImpCheckType",
+          "kind": "property-set",
+          "sourceLine": 1209,
+          "declarationSha256": "08709c738e8dd6b23f2fe65519e42dd0c3e0e8517416d4988141f70ed36aae9a"
+        },
+        {
+          "name": "get_ImpCheckAge",
+          "kind": "property-get",
+          "sourceLine": 1211,
+          "declarationSha256": "816e61cf75bf18b29626410278aab7a7523f16d7000b9aa575f41aa0ec05aa1b"
+        },
+        {
+          "name": "get_ImpCheckResults",
+          "kind": "property-get",
+          "sourceLine": 1214,
+          "declarationSha256": "c952a92796eef86987f0de8ba7c3c166a8d73ba97b1b922c2082ee743cea618c"
+        },
+        {
+          "name": "raw_StartRecord",
+          "kind": "method",
+          "sourceLine": 1218,
+          "declarationSha256": "24cb1a4ab6104a542935d7834753a0e6f87db0cae56903ec069a2965729efe30"
+        },
+        {
+          "name": "raw_StopRecord",
+          "kind": "method",
+          "sourceLine": 1221,
+          "declarationSha256": "7e7d3be9033d88736ff081187296c02c2b4f115a34cddc92137d3ec9c1aca26e"
+        },
+        {
+          "name": "get_EncoderTime",
+          "kind": "property-get",
+          "sourceLine": 1223,
+          "declarationSha256": "209dd78702ca851473aebb8df2f930fc1941eb1f089281f0358f12b001629760"
+        },
+        {
+          "name": "get_EncoderTimeAdjustment",
+          "kind": "property-get",
+          "sourceLine": 1226,
+          "declarationSha256": "fd14ea53b4935eead95537d47b082a75ffe8289a7a5200a430747ed2d87d2dc3"
+        },
+        {
+          "name": "get_PlaybackMode",
+          "kind": "property-get",
+          "sourceLine": 1229,
+          "declarationSha256": "c8c74f6bd3f60e6cbceddfb8fe647c29e679e09cc9cfdae50bef603e5ca2d40b"
+        },
+        {
+          "name": "put_PlaybackMode",
+          "kind": "property-set",
+          "sourceLine": 1232,
+          "declarationSha256": "81ce6f57d1783629c89044bb4cb2b7b4af6cade71889a2064b342baba7a8bbea"
+        },
+        {
+          "name": "get_PlaybackStart",
+          "kind": "property-get",
+          "sourceLine": 1235,
+          "declarationSha256": "190dd03aa67c816baeb997a1db0e8b4e1e217b75abc2be3e088ed6143e12de4e"
+        },
+        {
+          "name": "put_PlaybackStart",
+          "kind": "property-set",
+          "sourceLine": 1238,
+          "declarationSha256": "348f95b099fe36de05edf3f222a69791d18fbf0b1748b2adf43b06548f7783d2"
+        },
+        {
+          "name": "get_PlaybackEnd",
+          "kind": "property-get",
+          "sourceLine": 1241,
+          "declarationSha256": "27fe73f3a89ae534cdb0443498cc07dc1e1e6ea3a5288133f70f34f0979608a0"
+        },
+        {
+          "name": "put_PlaybackEnd",
+          "kind": "property-set",
+          "sourceLine": 1244,
+          "declarationSha256": "29e77258e118e1ece93ca2a30e1344a9ad127c1541569ba770f18cee4fa530f7"
+        },
+        {
+          "name": "get_PlaybackPosition",
+          "kind": "property-get",
+          "sourceLine": 1247,
+          "declarationSha256": "d73ab32ca63a39d3e8dd40670400826e3f465708c0dcacb6830077d9e64a2964"
+        },
+        {
+          "name": "put_PlaybackPosition",
+          "kind": "property-set",
+          "sourceLine": 1250,
+          "declarationSha256": "0bdd22b1136c368bf1e4df342054ec41445e094cdc01467a0d6e657fc073766f"
+        },
+        {
+          "name": "get_PlaybackSpeed",
+          "kind": "property-get",
+          "sourceLine": 1253,
+          "declarationSha256": "6abec60aebf0d10ec2ac3c5b4e2d39cc7b9609dd205e33cae59e54c50f428ecd"
+        },
+        {
+          "name": "put_PlaybackSpeed",
+          "kind": "property-set",
+          "sourceLine": 1256,
+          "declarationSha256": "b5f24882a1d3daf8f9a8e26afd8f512d64cac2793b42bb010b333ebd782a55f0"
+        },
+        {
+          "name": "get_SwitchState",
+          "kind": "property-get",
+          "sourceLine": 1259,
+          "declarationSha256": "dad9183815a4b224ada47b609ffc5dff38684c7eeeac15cc89e7550e75727652"
+        },
+        {
+          "name": "put_SwitchState",
+          "kind": "property-set",
+          "sourceLine": 1262,
+          "declarationSha256": "17b4b2442f240ca6dfc578294e38dbcf00f6b5a9b5caf255e72686bf3db56708"
+        },
+        {
+          "name": "get_BatteryLevelVolt",
+          "kind": "property-get",
+          "sourceLine": 1265,
+          "declarationSha256": "60f35b15be998b91cd98e7d16dc5a514f96fbd4776a43c3ebfd44e6640521bd9"
+        },
+        {
+          "name": "get_BatteryTimeLeft",
+          "kind": "property-get",
+          "sourceLine": 1268,
+          "declarationSha256": "db1d7f6d028b6ed1c9bf4ce7ad8c5b601b34d0f9b397b1bee84dc7bd746b8321"
+        },
+        {
+          "name": "get_ChannelScale",
+          "kind": "property-get",
+          "sourceLine": 1271,
+          "declarationSha256": "76fc6dcd3404fff7644beb7b1e6a8b0f8e9b6430aadc97a0793d17de06a6f45d"
+        },
+        {
+          "name": "put_ChannelScale",
+          "kind": "property-set",
+          "sourceLine": 1274,
+          "declarationSha256": "aa0623ae5a41808481b465f569a68ef04ab3ef58789f80fef60a299f5633080e"
+        },
+        {
+          "name": "get_EventInputState",
+          "kind": "property-get",
+          "sourceLine": 1277,
+          "declarationSha256": "4afdd186046a56b74e1d000b5c646f6214705647592e94eed0e406efdddffb2f"
+        },
+        {
+          "name": "get_TickRate",
+          "kind": "property-get",
+          "sourceLine": 1280,
+          "declarationSha256": "09930eec7e81b244ac8cf882bdcc18b84be4544fa02903958cbfcf284cb08e74"
+        },
+        {
+          "name": "get_DecryptionState",
+          "kind": "property-get",
+          "sourceLine": 1283,
+          "declarationSha256": "69f0529b66ca7764327e725a39626f556b16f921062fc539f50579d586ed1525"
+        },
+        {
+          "name": "raw_UnlockDecryption",
+          "kind": "method",
+          "sourceLine": 1286,
+          "declarationSha256": "2678d1c57b89ef6f4530f316543b4b7ee32b412d3cd2c1be8d519e72b00a436e"
+        },
+        {
+          "name": "put_EncoderModelType",
+          "kind": "property-set",
+          "sourceLine": 1289,
+          "declarationSha256": "9872adff036304f48f593df0049947579cd96d1cba290402a44f5609abbb4aeb"
+        },
+        {
+          "name": "get_ProtocolName",
+          "kind": "property-get",
+          "sourceLine": 1292,
+          "declarationSha256": "311dab75b03a2df0db2b00c7e7d941e31db6d27b3d545af59507496b9e301dc4"
+        }
+      ],
+      "events": [],
+      "hresultWrappers": [
+        {
+          "name": "RegisterClientThreadId",
+          "sourceLine": 891,
+          "declarationSha256": "924474412f4a780ade816e5bded56aced8188fc9be728949c8f5162f389655b0"
+        },
+        {
+          "name": "AssignEncoderHND",
+          "sourceLine": 893,
+          "declarationSha256": "7c90feeacdb7d48ecad0e34b4e891383f8cb134540ce9c2c45a79f708cd2508c"
+        },
+        {
+          "name": "CloseConnection",
+          "sourceLine": 896,
+          "declarationSha256": "0e2cb3ccc67d6516ad3f33cd335966c7ee788247c8ad2eaaa7bb1cb7498266b2"
+        },
+        {
+          "name": "CloseConnections",
+          "sourceLine": 898,
+          "declarationSha256": "109a17359f1b66533d0dc2e496983a87b899152e0257070b09c9b15e7b5b6a24"
+        },
+        {
+          "name": "OpenConnections",
+          "sourceLine": 904,
+          "declarationSha256": "a73a65493112a58c85c6c25ff7dbf14d26d69ad26f5c8f041a1fa20a90f36d23"
+        },
+        {
+          "name": "AddChannel",
+          "sourceLine": 909,
+          "declarationSha256": "968416f56ff9e31aebdc32318bd4e01e5d217b1dbf3f2562f7e354276dd000bd"
+        },
+        {
+          "name": "AutoSetupChannels",
+          "sourceLine": 913,
+          "declarationSha256": "93d4543afa6b2b67ebae3f0e2563ef2c6fddb4bf95bad1d583d3faa108df3f7d"
+        },
+        {
+          "name": "DropChannel",
+          "sourceLine": 914,
+          "declarationSha256": "788301376fac777b955503a692567c5106c22b49e9d55521057a27677a02ed43"
+        },
+        {
+          "name": "DropChannels",
+          "sourceLine": 916,
+          "declarationSha256": "8a9a74f0a6f4bc8f6108eb3af9b309b71dcccfedd1f0614faa028e42ad294973"
+        },
+        {
+          "name": "StartChannels",
+          "sourceLine": 926,
+          "declarationSha256": "b26c3f11678aa1a7e1eed5b6ea3604b57858e38eca10644df51f2d1bf043b9b4"
+        },
+        {
+          "name": "StopChannels",
+          "sourceLine": 927,
+          "declarationSha256": "9a0c9e603a709e89734afd4290edc3ac90514766c42be02eb574fc40d995b3a3"
+        },
+        {
+          "name": "StartRecord",
+          "sourceLine": 972,
+          "declarationSha256": "f0f9bcb40904a61daf081bbdbc785ee9e6fc136ae120a287a2d6758933a80036"
+        },
+        {
+          "name": "StopRecord",
+          "sourceLine": 975,
+          "declarationSha256": "9ef947a5a7f6048cafc196959619a9a098a9dfeddf82a9973d47a9685486274c"
+        },
+        {
+          "name": "UnlockDecryption",
+          "sourceLine": 1026,
+          "declarationSha256": "bc1828e18cb05f210dc2cd72f1c54d7879b8a0f5ae1a8519a4b8e593134719ec"
+        }
+      ],
+      "effectiveRawMemberCount": 91
+    },
+    {
+      "name": "ITTLLive2",
+      "iid": "6748fb1b-25c8-4d29-9661-afcc3e8eb445",
+      "base": "ITTLLive",
+      "sourceLine": 1297,
+      "ownRawMemberCount": 45,
+      "eventDeclarationCount": 0,
+      "hresultWrapperCount": 0,
+      "disposition": "historical-contract-only-no-runtime-binding",
+      "members": [
+        {
+          "name": "get_GlobalTickRate",
+          "kind": "property-get",
+          "sourceLine": 1429,
+          "declarationSha256": "ef9313b9153064f0325d9bfb458b6184f548d7bfc039e22513cb6a666aab807e"
+        },
+        {
+          "name": "get_MasterEncoderHND",
+          "kind": "property-get",
+          "sourceLine": 1431,
+          "declarationSha256": "07cdc6222b2e0212bce0b0e7df20a5685306b0386d15201fc8ee5b83169e68f0"
+        },
+        {
+          "name": "put_MasterEncoderHND",
+          "kind": "property-set",
+          "sourceLine": 1433,
+          "declarationSha256": "95373f7d6da65e9e1170133e7823f90e0e2cbcbb185d3a6729475f9b0b454b40"
+        },
+        {
+          "name": "get_GapFillValue",
+          "kind": "property-get",
+          "sourceLine": 1435,
+          "declarationSha256": "8b5d7fabcd4a7a1eef6db330a03cda8c80b6fc43d74edd42c308aa6b5549f5f6"
+        },
+        {
+          "name": "put_GapFillValue",
+          "kind": "property-set",
+          "sourceLine": 1437,
+          "declarationSha256": "028250c99aafc06d54f7cd23bbeaa83fc19627f7c1a5c4621ee79a8559bb86cc"
+        },
+        {
+          "name": "get_TTUSB_SN",
+          "kind": "property-get",
+          "sourceLine": 1439,
+          "declarationSha256": "376b7b0722eca96ecd7d49a174afc19873fb553edb455b0ff6a3f053379727cf"
+        },
+        {
+          "name": "get_TTUSB_FirmwareVersion",
+          "kind": "property-get",
+          "sourceLine": 1442,
+          "declarationSha256": "7d92dbdb5578c6ae16872d4daa5e3392e2cc4f7028191b024282e71743dee519"
+        },
+        {
+          "name": "get_MinTicksAvailable",
+          "kind": "property-get",
+          "sourceLine": 1445,
+          "declarationSha256": "8ea648dec9712cfea52cf530f521fca9201a464784acaa90add1dffe9242b75d"
+        },
+        {
+          "name": "get_ShortReadMask",
+          "kind": "property-get",
+          "sourceLine": 1447,
+          "declarationSha256": "7bae55b590ea2df8b062538d5b77b9c7de759a86cb16bb6459e54e9cd20d023e"
+        },
+        {
+          "name": "put_ShortReadMask",
+          "kind": "property-set",
+          "sourceLine": 1449,
+          "declarationSha256": "6f372e68fa49a499d7f65774169de447485179211621d8997b90c11e3547d460"
+        },
+        {
+          "name": "get_Channel",
+          "kind": "property-get",
+          "sourceLine": 1451,
+          "declarationSha256": "3ed3a68a7ad3a060c2818c1f389a0a1966c674fb6f4133b19d33b5058e36165a"
+        },
+        {
+          "name": "get_Encoder",
+          "kind": "property-get",
+          "sourceLine": 1454,
+          "declarationSha256": "c8f1b24f283c15d743018bea02c6105b792cb53200d37d1cbd17666c8ec929f1"
+        },
+        {
+          "name": "get_ForcedProtocol",
+          "kind": "property-get",
+          "sourceLine": 1457,
+          "declarationSha256": "fd7fd059b07ab5bb6c5b57f129734e0f121e0fb05a67fe65bc81c98bb592a3f7"
+        },
+        {
+          "name": "put_ForcedProtocol",
+          "kind": "property-set",
+          "sourceLine": 1459,
+          "declarationSha256": "62f79d34cb57f413b2e34f3896bb61c474a115bd90c0406a5de1c4d0456bd207"
+        },
+        {
+          "name": "get_SyncState",
+          "kind": "property-get",
+          "sourceLine": 1461,
+          "declarationSha256": "619083fe6f7dc51c138d786bfe2e1032540d5feadd5a63cee1d4ac760abb04f0"
+        },
+        {
+          "name": "get_GapChannelFill",
+          "kind": "property-get",
+          "sourceLine": 1463,
+          "declarationSha256": "a2c92bdfab7add368b164708b29f14f6b5fd32cb288dccff25939d3f00abda2c"
+        },
+        {
+          "name": "put_GapChannelFill",
+          "kind": "property-set",
+          "sourceLine": 1465,
+          "declarationSha256": "ff405f8f94c2ff2c77680f23f99046b0e48798fe25270534956e6871af794487"
+        },
+        {
+          "name": "get_GapChannelForceFill",
+          "kind": "property-get",
+          "sourceLine": 1467,
+          "declarationSha256": "d4591460a6dee30fd2cf0c027a3c4b7ee1948a44a5f986bd140f67dd54aead31"
+        },
+        {
+          "name": "put_GapChannelForceFill",
+          "kind": "property-set",
+          "sourceLine": 1469,
+          "declarationSha256": "57401ccda268c2cb93a1badfbd049bee7a725ae6232b76175c1c2d4ddfd4045c"
+        },
+        {
+          "name": "get_GapEncoderFill",
+          "kind": "property-get",
+          "sourceLine": 1471,
+          "declarationSha256": "fd1428d889c6a2bcb04e4a18b0a152d3a84e131ba44ad02f2d95d5d4a3c0ac2a"
+        },
+        {
+          "name": "put_GapEncoderFill",
+          "kind": "property-set",
+          "sourceLine": 1473,
+          "declarationSha256": "d26ca855174253b5651d9a76afa716cf0f82c341b41698f796eeb3d445e5cfdd"
+        },
+        {
+          "name": "get_GapEncoderOfflineFill",
+          "kind": "property-get",
+          "sourceLine": 1475,
+          "declarationSha256": "940b25f779686572e6abcca4c4267d91716384b98ff75927a6c09845ea6ca44b"
+        },
+        {
+          "name": "put_GapEncoderOfflineFill",
+          "kind": "property-set",
+          "sourceLine": 1477,
+          "declarationSha256": "c427ee47ee4e2a43a37ccef82db6305ebef4d474c615b2ad898d476cfb4cd1b8"
+        },
+        {
+          "name": "get_GapEncoderLateFill",
+          "kind": "property-get",
+          "sourceLine": 1479,
+          "declarationSha256": "4c6e5463e18804f8242fda68cfc0f1a92dda0465bf223949b99e14ede62b6c12"
+        },
+        {
+          "name": "put_GapEncoderLateFill",
+          "kind": "property-set",
+          "sourceLine": 1481,
+          "declarationSha256": "bc3d881fa54044341fc8824de512c0399056d20c4d8897e0790f3ba4c4d06e6e"
+        },
+        {
+          "name": "get_GapLateFillLatency",
+          "kind": "property-get",
+          "sourceLine": 1483,
+          "declarationSha256": "0f0d82b969b188aa094eb7614a8fd0a45be3e28f10c7b773c55f02a1ce56f989"
+        },
+        {
+          "name": "put_GapLateFillLatency",
+          "kind": "property-set",
+          "sourceLine": 1485,
+          "declarationSha256": "69073f50a7c3f2de75ee67f8659deb161d5eeecb7f8ef97af88756d28b153f9a"
+        },
+        {
+          "name": "get_SyncSendTrigger",
+          "kind": "property-get",
+          "sourceLine": 1487,
+          "declarationSha256": "ffe1f3a0b3ed300f157d563ba7972116e71e316a5b4fb0f624bbd43afdc9fa4c"
+        },
+        {
+          "name": "put_SyncSendTrigger",
+          "kind": "property-set",
+          "sourceLine": 1489,
+          "declarationSha256": "bd7bd6c104692dc97a396c9c1ebe93d4d6da7e2964ac471e4868c188fd3403df"
+        },
+        {
+          "name": "get_SyncWaitTrigger",
+          "kind": "property-get",
+          "sourceLine": 1491,
+          "declarationSha256": "f31adbdeeee8d37aa236e278075083d926671684c0dfa4d5dc2cb44c1e760c93"
+        },
+        {
+          "name": "put_SyncWaitTrigger",
+          "kind": "property-set",
+          "sourceLine": 1493,
+          "declarationSha256": "8e0ff16de559569354725a26196dbb7599e47b129d73dc10b56fe4701d000ce8"
+        },
+        {
+          "name": "get_SyncSendPeriodic",
+          "kind": "property-get",
+          "sourceLine": 1495,
+          "declarationSha256": "5b85937c48e8e53d9883ad96fa24f8a50434a0675109b1c3bce9e8541dfeb7ea"
+        },
+        {
+          "name": "put_SyncSendPeriodic",
+          "kind": "property-set",
+          "sourceLine": 1497,
+          "declarationSha256": "7c906c0ddbfff17bcada5a2a672e3558cd8c4ab989069ce8082adb8e328b01ac"
+        },
+        {
+          "name": "get_SyncProcessPeriodic",
+          "kind": "property-get",
+          "sourceLine": 1499,
+          "declarationSha256": "d1f51eaff65f02b0415e7fb4a1a051f508de2bf3e6209b2b0c67a6fad0519870"
+        },
+        {
+          "name": "put_SyncProcessPeriodic",
+          "kind": "property-set",
+          "sourceLine": 1501,
+          "declarationSha256": "fc6f0d419de3a2957dcb60107dc566ca73ac4f379170c7a1a3f31127efe110e0"
+        },
+        {
+          "name": "get_SyncSendPeriodicInterval",
+          "kind": "property-get",
+          "sourceLine": 1503,
+          "declarationSha256": "e8190cea4a3b36336bef40285b3945e1f4a863084eaa74bc9e0397f6615df578"
+        },
+        {
+          "name": "put_SyncSendPeriodicInterval",
+          "kind": "property-set",
+          "sourceLine": 1505,
+          "declarationSha256": "f93cb2a23e88b81f3c945159b8a35edfa49be5d90913ed6d07662ba0cf8142f1"
+        },
+        {
+          "name": "get_SyncTimeout",
+          "kind": "property-get",
+          "sourceLine": 1507,
+          "declarationSha256": "9617df261d64b46794289870fd63ecdf4d9b61a6dc8ae389da115f1a402081d0"
+        },
+        {
+          "name": "put_SyncTimeout",
+          "kind": "property-set",
+          "sourceLine": 1509,
+          "declarationSha256": "cd01803d04d3daa4072a9aec703f37e429ba3eaef46453e07cc086a8e4df42db"
+        },
+        {
+          "name": "get_MasterEncoder",
+          "kind": "property-get",
+          "sourceLine": 1511,
+          "declarationSha256": "c0dc0ccaa5488db0d49e38fae352586365e4b11c3e171e0f1ddf8e2f45a6acaf"
+        },
+        {
+          "name": "get_DebugBuild",
+          "kind": "property-get",
+          "sourceLine": 1513,
+          "declarationSha256": "be13152d059cbdba11ba997e270f91d5200dd7b1733471f1491d7269bca34a88"
+        },
+        {
+          "name": "raw_GetFirstChannel",
+          "kind": "method",
+          "sourceLine": 1515,
+          "declarationSha256": "566e3397ed558e55980268dfe948164e7024d509feccfba137cb2be72f149663"
+        },
+        {
+          "name": "raw_GetNextChannel",
+          "kind": "method",
+          "sourceLine": 1517,
+          "declarationSha256": "8fb38d5e464994106d5bf250ef291e8aee740edb6dfe8467fd470763ad5b69a1"
+        },
+        {
+          "name": "raw_GetFirstEncoder",
+          "kind": "method",
+          "sourceLine": 1519,
+          "declarationSha256": "c35cf81d3d608743894c26c5e428408b797caed2672bfe7e319c19fa8a1c5ad4"
+        },
+        {
+          "name": "raw_GetNextEncoder",
+          "kind": "method",
+          "sourceLine": 1521,
+          "declarationSha256": "c77742e76ef9d9a2d99513b59a25c8bd010ef0a65a3b6449498b9a4d03a312fc"
+        }
+      ],
+      "events": [],
+      "hresultWrappers": [],
+      "effectiveRawMemberCount": 136
+    },
+    {
+      "name": "ITTLEncoder",
+      "iid": "6230156f-9dc2-4079-a86e-f6f1f765b74f",
+      "base": "IDispatch",
+      "sourceLine": 1525,
+      "ownRawMemberCount": 52,
+      "eventDeclarationCount": 0,
+      "hresultWrapperCount": 6,
+      "disposition": "historical-contract-only-no-runtime-binding",
+      "members": [
+        {
+          "name": "get_BatteryLevelPct",
+          "kind": "property-get",
+          "sourceLine": 1680,
+          "declarationSha256": "654b267b04dc63b415a0698139916f8cc2e87ba18055cf2177c32b91696db904"
+        },
+        {
+          "name": "get_ConnectionName",
+          "kind": "property-get",
+          "sourceLine": 1682,
+          "declarationSha256": "77473344394f7cbe63daab12e0a356a404390a33438116faa66edf077c0b4667"
+        },
+        {
+          "name": "get_ConnectionType",
+          "kind": "property-get",
+          "sourceLine": 1684,
+          "declarationSha256": "e5a6bd37c1fae42e9c40a5b97c2a7dcd1cc435b69e3d903c2811cd768f96bdda"
+        },
+        {
+          "name": "get_PhysicalChannelCount",
+          "kind": "property-get",
+          "sourceLine": 1686,
+          "declarationSha256": "f8c5dcc097be48225e4f0b8f3dfa557bee989d47d0614292c29148ac7e4d2d7f"
+        },
+        {
+          "name": "get_ModelName",
+          "kind": "property-get",
+          "sourceLine": 1688,
+          "declarationSha256": "10b6a261ad9cc765fcf007f2104df399d7fe955bffc1907bfc969f056d89fee7"
+        },
+        {
+          "name": "get_ModelType",
+          "kind": "property-get",
+          "sourceLine": 1690,
+          "declarationSha256": "c076053f0570b4967f6f8d11df4a9e70612a834b1d5f6466bdbc95b2fc2be49d"
+        },
+        {
+          "name": "put_ModelType",
+          "kind": "property-set",
+          "sourceLine": 1692,
+          "declarationSha256": "295914ac8a33b65b009180a9a908864895fe5ea3d98b1eafd630af55e36dba99"
+        },
+        {
+          "name": "get_FirmwareVersion",
+          "kind": "property-get",
+          "sourceLine": 1694,
+          "declarationSha256": "b241873188b6f8e1b4c88fd6ab1321e7f991275c512c846185a8dbee32581a16"
+        },
+        {
+          "name": "get_HardwareVersion",
+          "kind": "property-get",
+          "sourceLine": 1696,
+          "declarationSha256": "5b9d5892a32f69f9b41f5ec85f89d76c5f3e188fcbe106c78e40bc8e655c5c08"
+        },
+        {
+          "name": "get_ProtocolType",
+          "kind": "property-get",
+          "sourceLine": 1698,
+          "declarationSha256": "4cc51815b2607af7987e1bc9a004831d0466876c910de095076a0811e45a122b"
+        },
+        {
+          "name": "get_ProtocolName",
+          "kind": "property-get",
+          "sourceLine": 1700,
+          "declarationSha256": "d32f1105573bd44f5ce86ffdb062fbcfec34890945080f2e0cbbccfd3f676663"
+        },
+        {
+          "name": "get_State",
+          "kind": "property-get",
+          "sourceLine": 1702,
+          "declarationSha256": "0ce70bad4ab6b79a17359523b94e9b0f875725ae9a95ea5069f5c08f3667094f"
+        },
+        {
+          "name": "get_ID",
+          "kind": "property-get",
+          "sourceLine": 1704,
+          "declarationSha256": "00356e8d92ff9b91f20d01d26c117bb801b55027cfb4bdfaa748f92ae6d4cf86"
+        },
+        {
+          "name": "get_FirstChannelHND",
+          "kind": "property-get",
+          "sourceLine": 1706,
+          "declarationSha256": "9e2640b53a0a2575abc4f6393c6d15de9b4d957dc772651784ca380caac5c6de"
+        },
+        {
+          "name": "put_FirstChannelHND",
+          "kind": "property-set",
+          "sourceLine": 1708,
+          "declarationSha256": "e7b42d56d6002a83e4b8832aae2cf9968de75d9bc7989f005ca85e0b8d97180f"
+        },
+        {
+          "name": "get_SerialNumber",
+          "kind": "property-get",
+          "sourceLine": 1710,
+          "declarationSha256": "c0d4d8cfacc9d7fc1f41a5a0414747c0a5c5e7c7c7fbdb6c3d308de08379f750"
+        },
+        {
+          "name": "get_SensorStatus",
+          "kind": "property-get",
+          "sourceLine": 1712,
+          "declarationSha256": "7df82e32330f8429a020bbc86840f3b8f18341dfddc184e00b081cd305328728"
+        },
+        {
+          "name": "get_TTUSB_SN",
+          "kind": "property-get",
+          "sourceLine": 1714,
+          "declarationSha256": "9037bf3060d515d77a835f5928cfa46bc299eaf924c56bc0e3ce3fab4e5b0f0a"
+        },
+        {
+          "name": "get_TTUSB_FirmwareVersion",
+          "kind": "property-get",
+          "sourceLine": 1716,
+          "declarationSha256": "5d98bfbf05dfeef01f45f581d406b0d3dccc72686a2ce80e8a05c4aca5466466"
+        },
+        {
+          "name": "get_Time",
+          "kind": "property-get",
+          "sourceLine": 1718,
+          "declarationSha256": "ecfcb3fb388258c6c7b62e2f786cc726b396e5723c8f905367b8fe8e074c3b07"
+        },
+        {
+          "name": "get_TimeAdjustment",
+          "kind": "property-get",
+          "sourceLine": 1720,
+          "declarationSha256": "7d2d13c731a38b6f6fdd12f81c30ccf6f9169ca1f13d72fa2d8183c03ccb80a2"
+        },
+        {
+          "name": "get_PlaybackMode",
+          "kind": "property-get",
+          "sourceLine": 1722,
+          "declarationSha256": "044b797028aa4a846108b748248068bea942c44f4326e5be5e33fbbb942179dd"
+        },
+        {
+          "name": "put_PlaybackMode",
+          "kind": "property-set",
+          "sourceLine": 1724,
+          "declarationSha256": "fb8cc9fb1d80258cd2624f7c95685b706ee980bb33cafce547a2a95ad18677bb"
+        },
+        {
+          "name": "get_PlaybackStart",
+          "kind": "property-get",
+          "sourceLine": 1726,
+          "declarationSha256": "c719a66d0476b13466367c34165b353dc80121cec014ee33b3b067dbf50ffb4c"
+        },
+        {
+          "name": "put_PlaybackStart",
+          "kind": "property-set",
+          "sourceLine": 1728,
+          "declarationSha256": "614a1fa41025e3da43a555b7c01f86e95a68c4f6af9facac4f86d8801be997bd"
+        },
+        {
+          "name": "get_PlaybackEnd",
+          "kind": "property-get",
+          "sourceLine": 1730,
+          "declarationSha256": "583aa8edac3c249e45369c6daccd5405ed5f2a3ae316817a40215323b396493e"
+        },
+        {
+          "name": "put_PlaybackEnd",
+          "kind": "property-set",
+          "sourceLine": 1732,
+          "declarationSha256": "f8753bb1fcd4e45eea333eaf8bcd8813b5f3fd34ddd094d1ea1a9761d16f60b7"
+        },
+        {
+          "name": "get_PlaybackPosition",
+          "kind": "property-get",
+          "sourceLine": 1734,
+          "declarationSha256": "c74068cea6ccf7c2eb4fdff438b0714a61bd3fb206efb52fd6df437176b7e3ed"
+        },
+        {
+          "name": "put_PlaybackPosition",
+          "kind": "property-set",
+          "sourceLine": 1736,
+          "declarationSha256": "2aa3229011ea58480cdb387e1a06d06c1f75e73764f2070bef57bdb765299222"
+        },
+        {
+          "name": "get_PlaybackSpeed",
+          "kind": "property-get",
+          "sourceLine": 1738,
+          "declarationSha256": "90463358effed0c39a06d30045b218bdcf53f308b3cbebc5bb33865d87f5eefe"
+        },
+        {
+          "name": "put_PlaybackSpeed",
+          "kind": "property-set",
+          "sourceLine": 1740,
+          "declarationSha256": "0c602053d78077f0f782670337897e0819acea5c2f46e28d8ce0b9deb43f336b"
+        },
+        {
+          "name": "get_SwitchState",
+          "kind": "property-get",
+          "sourceLine": 1742,
+          "declarationSha256": "294b5de8c88273c63d92a98a26ce355cbbf1cfcebbf00b895b3a9b01a62489d8"
+        },
+        {
+          "name": "put_SwitchState",
+          "kind": "property-set",
+          "sourceLine": 1744,
+          "declarationSha256": "deb5544c5f7bbaf11fb8fd7e158962e4579dbe5c69f229f645efbd6629b6a3d1"
+        },
+        {
+          "name": "get_BatteryLevelVolt",
+          "kind": "property-get",
+          "sourceLine": 1746,
+          "declarationSha256": "b1fa6e0b4a2f799498777034d8263fd5cf14ea65d07011b17e7a80bd5d0695b0"
+        },
+        {
+          "name": "get_BatteryTimeLeft",
+          "kind": "property-get",
+          "sourceLine": 1748,
+          "declarationSha256": "c7a49e01e47de4562851bec6cbea69c1c531f61cad323209b77cb2c910f84678"
+        },
+        {
+          "name": "get_EventInputState",
+          "kind": "property-get",
+          "sourceLine": 1750,
+          "declarationSha256": "fb05c612c9140376b5307ba5b76b0eaed62d36a1f8c3cbb48ab9a6ad9abc9dd6"
+        },
+        {
+          "name": "get_TickRate",
+          "kind": "property-get",
+          "sourceLine": 1752,
+          "declarationSha256": "1c3f283c908ac3f256222528e6bf52e797737ae26b8595bf813feb78ecbeed81"
+        },
+        {
+          "name": "get_DecryptionState",
+          "kind": "property-get",
+          "sourceLine": 1754,
+          "declarationSha256": "d38d030d6f3c7848c631edcf8d357418025d81af0d424f4bbc13056657cb29b1"
+        },
+        {
+          "name": "get_StreamQuality",
+          "kind": "property-get",
+          "sourceLine": 1756,
+          "declarationSha256": "9addefa4bef7eb993be6598fe008299ae1db46874fc56cb0d4cdf5d320faec8a"
+        },
+        {
+          "name": "get_HND",
+          "kind": "property-get",
+          "sourceLine": 1758,
+          "declarationSha256": "397e41e4ccb2bdd511520eae96065a9db8cb3587907b4102f069c32302be96ef"
+        },
+        {
+          "name": "put_HND",
+          "kind": "property-set",
+          "sourceLine": 1760,
+          "declarationSha256": "d910c463ab02a5414950bc65d1462ca8cf9625f2cad0082f26f42f5659de386a"
+        },
+        {
+          "name": "raw_CloseConnection",
+          "kind": "method",
+          "sourceLine": 1762,
+          "declarationSha256": "1e45be313b0467e454b26d106420597e94fb931475afd0fd37a309c712122b96"
+        },
+        {
+          "name": "raw_AddChannel",
+          "kind": "method",
+          "sourceLine": 1763,
+          "declarationSha256": "2884205aa93ee49a5c9e4289bffcab5fed92a47a3e05fa0d36eb21ac54b66670"
+        },
+        {
+          "name": "raw_StartRecord",
+          "kind": "method",
+          "sourceLine": 1766,
+          "declarationSha256": "a06a9135658c6b1dc2cb3040621eb371916c7db876947d024225bd1c357ce6e3"
+        },
+        {
+          "name": "raw_StopRecord",
+          "kind": "method",
+          "sourceLine": 1769,
+          "declarationSha256": "17f818e688b0d555a639f98c4d0da5c9e5a12dd8b13c33838178b15b2b1d29c4"
+        },
+        {
+          "name": "raw_UnlockDecryption",
+          "kind": "method",
+          "sourceLine": 1770,
+          "declarationSha256": "4c2698efda619fa64ed41a0236ab5771b22ba44b5866d2506e6030d6e841760b"
+        },
+        {
+          "name": "get_TicksAhead",
+          "kind": "property-get",
+          "sourceLine": 1772,
+          "declarationSha256": "022e371367835655845a86c4cfb456a07edf23ee3bb43e3335fb5ce24e08b124"
+        },
+        {
+          "name": "get_TimeoutPeriod",
+          "kind": "property-get",
+          "sourceLine": 1774,
+          "declarationSha256": "6c2cf0a9beac72714aed22e76e3c8c92f932d0b45ab4c8ed4c045c6c71c3978f"
+        },
+        {
+          "name": "put_TimeoutPeriod",
+          "kind": "property-set",
+          "sourceLine": 1776,
+          "declarationSha256": "0b4dabd1358cb8b0801d36253356cfd16f4b09aa50cb9611572961d39dcf6d18"
+        },
+        {
+          "name": "get_EventOutputState",
+          "kind": "property-get",
+          "sourceLine": 1778,
+          "declarationSha256": "e594c73f407d7d8380d25345cc217cad83f57c83f754ae60cba89cd181a993c3"
+        },
+        {
+          "name": "put_EventOutputState",
+          "kind": "property-set",
+          "sourceLine": 1780,
+          "declarationSha256": "88eb466eaea20f99bad1501168fa6d55d47cae16bb5a2ba78f22880b3b1d79fd"
+        },
+        {
+          "name": "raw_SendSyncPulse",
+          "kind": "method",
+          "sourceLine": 1782,
+          "declarationSha256": "dca8ee0cee543e17e1f0845c06229d103329a3bda32ca81a25a42b5069071c86"
+        }
+      ],
+      "events": [],
+      "hresultWrappers": [
+        {
+          "name": "CloseConnection",
+          "sourceLine": 1657,
+          "declarationSha256": "5b78fa36058ae776a3f73e1cd2c90f32cc4b823841c99daddf6d92486b0061c3"
+        },
+        {
+          "name": "AddChannel",
+          "sourceLine": 1658,
+          "declarationSha256": "5749dd3e0cb5a070355036ba3cb503acfba3986ab44e42b2e446630fb64e4814"
+        },
+        {
+          "name": "StartRecord",
+          "sourceLine": 1661,
+          "declarationSha256": "9c65492e2d432eed6d6c2ac56ac3215ac37265818252e872281660bea6f866c8"
+        },
+        {
+          "name": "StopRecord",
+          "sourceLine": 1664,
+          "declarationSha256": "cac7646b6b43b25fb2ad828126c4a24aed033662583a381655068deede7b969c"
+        },
+        {
+          "name": "UnlockDecryption",
+          "sourceLine": 1665,
+          "declarationSha256": "ff445c1dca9d8641325b27648900a693163184b16e67a66513575566b34120e7"
+        },
+        {
+          "name": "SendSyncPulse",
+          "sourceLine": 1674,
+          "declarationSha256": "d43735d4aafcdbe4fe696b2dd2a05436128e9d41eebd67945c3f4cf2bb6da763"
+        }
+      ],
+      "effectiveRawMemberCount": 52
+    },
+    {
+      "name": "_ITTLEncoderEvents",
+      "iid": "6c0141af-afc8-4b1d-881c-558baf994155",
+      "base": "IDispatch",
+      "sourceLine": 1785,
+      "ownRawMemberCount": 0,
+      "eventDeclarationCount": 0,
+      "hresultWrapperCount": 0,
+      "disposition": "historical-contract-only-no-runtime-binding",
+      "members": [],
+      "events": [],
+      "hresultWrappers": [],
+      "effectiveRawMemberCount": 0
+    }
+  ],
+  "enums": [
+    {
+      "name": "TTLAPI_CHANNELS",
+      "sourceLine": 167,
+      "memberCount": 10,
+      "declarationSha256": "1c7d7053885ff872bc2a9466efd8c56ba07d1c80b47f42e2dbc50c24109b25f7"
+    },
+    {
+      "name": "TTLAPI_RECORDING_MODES",
+      "sourceLine": 181,
+      "memberCount": 3,
+      "declarationSha256": "ba713b90f4784bd0f5c4bf11dde4cdcf491449544f21fafe99b6212944e5fc28"
+    },
+    {
+      "name": "TTLAPI_SENSOR_TYPES",
+      "sourceLine": 188,
+      "memberCount": 21,
+      "declarationSha256": "5529a3d7ec2011e5bf99309fbddb3dce7053382fe688a32f13ab635365461d92"
+    },
+    {
+      "name": "TTLAPI_ENCODER_MODEL_TYPES",
+      "sourceLine": 213,
+      "memberCount": 11,
+      "declarationSha256": "d1e37dd79550d332dc6959543ac83b4439fcc253870334f19b43449fb9835b57"
+    },
+    {
+      "name": "TTLAPI_SENSOR_STATES",
+      "sourceLine": 228,
+      "memberCount": 6,
+      "declarationSha256": "90c820d9591379e7ea28dcadefb7571f44d742eb327293b175b854b98b704b0a"
+    },
+    {
+      "name": "TTLAPI_SYNC_STATES",
+      "sourceLine": 238,
+      "memberCount": 7,
+      "declarationSha256": "56dac9238fabab53caa0c1eb94e371f19aa081f261391bb87f80db5c52d4416e"
+    },
+    {
+      "name": "TTLAPI_IMPCHECK_RESULTS",
+      "sourceLine": 249,
+      "memberCount": 7,
+      "declarationSha256": "8081f10673ca270df4036cc0f2eb6b2d2954bdb89558720aa60645e01993d058"
+    },
+    {
+      "name": "TTLAPI_DECRYPTION_STATES",
+      "sourceLine": 260,
+      "memberCount": 5,
+      "declarationSha256": "5b6fbcfa97ded1cb8bf3442809d7f41c6fb512dc7fca07afcb28cd102bd897b5"
+    },
+    {
+      "name": "TTLAPI_ENCODER_STATES",
+      "sourceLine": 269,
+      "memberCount": 3,
+      "declarationSha256": "3065f7c6f2c32bc7e75b535e72410724db3418abb6f0a6b816ffcecf9657eafa"
+    },
+    {
+      "name": "TTLAPI_CONNECTION_TYPES",
+      "sourceLine": 276,
+      "memberCount": 10,
+      "declarationSha256": "8ea3174c489d94b29a61781a0a8bb35560d29c4c3bce18ab54be640492804cc0"
+    },
+    {
+      "name": "TTLAPI_PROTOCOL_TYPES",
+      "sourceLine": 290,
+      "memberCount": 12,
+      "declarationSha256": "e69a46bb4660f81b86426984dcda85ac625c1dc052014eef6e56f07406eb8cfa"
+    },
+    {
+      "name": "TTLAPI_UNIT_TYPES",
+      "sourceLine": 306,
+      "memberCount": 15,
+      "declarationSha256": "6027a5e6750e53a79920fe96567201e2fcefbc7af58b16482ce67c17ee7d84b7"
+    },
+    {
+      "name": "TTLAPI_PLAYBACK_MODES",
+      "sourceLine": 325,
+      "memberCount": 3,
+      "declarationSha256": "01ec59bc4455c433e10701da916f98b13c074592e8429a862ff35a832b4686ea"
+    },
+    {
+      "name": "TTLAPI_EVENT_TYPES",
+      "sourceLine": 332,
+      "memberCount": 7,
+      "declarationSha256": "5dbd1e1c0cf436d04b4076801c499f798bd27ac69ab1cf47c80e36e062f6b2d3"
+    },
+    {
+      "name": "TTLAPI_EVENT_HORIZON_MODES",
+      "sourceLine": 343,
+      "memberCount": 2,
+      "declarationSha256": "10540265729c32e5d651b7d93033ac211ee79caa47c1c6801c604f515d94ac20"
+    },
+    {
+      "name": "TTLAPI_OPENCONNECTIONS_CMD_BITS",
+      "sourceLine": 349,
+      "memberCount": 28,
+      "declarationSha256": "9d7adbb60a4d732b3b94bd2599d148f11c817e229ec376693e882d03fb5e8e27"
+    },
+    {
+      "name": "TTLAPI_NOTIFICATION_ACTIVE_BITS",
+      "sourceLine": 381,
+      "memberCount": 13,
+      "declarationSha256": "d4f8b52f2f3b4d66449af5a03087cc4d6550bc51786a3534fa0f7131d578f6ae"
+    },
+    {
+      "name": "TTLAPI_NOTIFICATION_MESSAGES",
+      "sourceLine": 398,
+      "memberCount": 12,
+      "declarationSha256": "7cee8d63f8689b78c6cf4e3a5c95153ffa392928d9f4b866191405c6f8e9d7f6"
+    },
+    {
+      "name": "TTLAPI_IMPCHECK_CALCULATION_TYPES",
+      "sourceLine": 415,
+      "memberCount": 2,
+      "declarationSha256": "f6ed73139f8031b00dcd590589e180b0b7530057789eecdc37eb6a8d12354629"
+    }
+  ],
+  "coclasses": [
+    {
+      "name": "TTLLiveText",
+      "clsid": "4bd54ee8-d59e-4a09-bea2-dfe10b650237",
+      "sourceLine": 421
+    },
+    {
+      "name": "TTLChannel",
+      "clsid": "b258a2f0-3992-4e5d-9cc6-ab4db03553b8",
+      "sourceLine": 491
+    },
+    {
+      "name": "TTLLive",
+      "clsid": "897b372a-f588-4143-aa5d-3414d1dbc42e",
+      "sourceLine": 715
+    },
+    {
+      "name": "TTLEncoder",
+      "clsid": "9efc77b0-6e72-4a42-92ef-3cc5efeb128a",
+      "sourceLine": 1789
+    }
+  ],
+  "summary": {
+    "interfaces": 9,
+    "ownRawMembers": 249,
+    "events": 15,
+    "enums": 19,
+    "enumMembers": 177,
+    "coclasses": 4
+  }
+}

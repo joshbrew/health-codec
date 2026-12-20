@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "id": "ads1299",
+  "name": "TI ADS1299 raw conversion frames",
+  "kind": "integration",
+  "guide": "../../../ADS1299.md",
+  "routes": [
+    {
+      "kind": "codec",
+      "status": "Independent signed/status/bulk decoder and typed host-source adapter implemented;physical SPI/GPIO transport not shipped",
+      "sources": [
+        "decoder.ts",
+        "device.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/ads1299"
+      ]
+    }
+  ],
+  "shared": [
+    {
+      "path": "../../api/callback.ts",
+      "description": "Bounded producer credit,common lifecycle and native connection access"
+    }
+  ],
+  "commonHandles": [
+    {
+      "name": "ads1299Device",
+      "source": "device.ts",
+      "import": "health-codec/local/ads1299"
+    }
+  ]
+}

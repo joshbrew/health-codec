@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 1,
+  "id": "weart",
+  "name": "WEART TouchDIVER",
+  "kind": "integration",
+  "guide": "../../../WEART.md",
+  "routes": [
+    {
+      "kind": "codec",
+      "status": "Implemented stage1:typed G1/Pro wire data,raw preservation,native command encoding and bounded incremental tilde framing. No SDK or transport imported by the core entry.",
+      "sources": [
+        "types.ts",
+        "constants.ts",
+        "error.ts",
+        "reader.ts",
+        "writer.ts",
+        "framer.ts",
+        "source.json",
+        "NOTICE"
+      ],
+      "entrypoints": [
+        "health-codec/local/weart"
+      ]
+    },
+    {
+      "kind": "native",
+      "status": "Implemented:optional builtin Node passive TCP worker;status-only writes,no polling or controls on this entry. Selected owner/control routes are explicit separate entries.",
+      "sources": [
+        "../../../../health-codec-node/src/weart.mjs",
+        "../../../../health-codec-node/src/weart.d.ts",
+        "../../../../health-codec-node/src/integrations/weart/client.mjs",
+        "../../../../health-codec-node/src/integrations/weart/worker.mjs",
+        "../../../../health-codec-node/src/integrations/weart/options.mjs",
+        "../../../../health-codec-node/src/integrations/weart/README.md"
+      ],
+      "entrypoints": [
+        "health-codec-node/weart"
+      ]
+    },
+    {
+      "kind": "native",
+      "status": "Implemented:selected G1/Pro common setup/profile/devices/events/activity/axes plus G1 analog force/temperature;exact inventory/hand/model guards,explicit endpoint raw access,bounded cache/native observers and held-credit streams.",
+      "sources": [
+        "../../../../health-codec-node/src/integrations/weart/selection.mjs",
+        "../../../../health-codec-node/src/integrations/weart/selected.mjs",
+        "../../../../health-codec-node/src/integrations/weart/device.mjs",
+        "../../../../health-codec-node/src/weart-session.mjs",
+        "../../../../health-codec-node/src/weart-session.d.ts",
+        "../../../../health-codec-node/src/weart-device.mjs",
+        "../../../../health-codec-node/src/weart-device.d.ts"
+      ],
+      "entrypoints": [
+        "health-codec-node/weart/session",
+        "health-codec-node/weart/device"
+      ]
+    },
+    {
+      "kind": "native",
+      "status": "Implemented:explicit finite/global host roles,worker hold/stop/watchdogs,bounded cleanup and incident-specific quarantine;final source/server/package review complete. Local write progress only;physical/runtime acceptance deferred.",
+      "sources": [
+        "../../../../health-codec-node/src/integrations/weart/control-input.mjs",
+        "../../../../health-codec-node/src/integrations/weart/control-owner.mjs",
+        "../../../../health-codec-node/src/integrations/weart/recovery.mjs",
+        "../../../../health-codec-node/src/weart-controls.d.ts",
+        "../../../../health-codec-node/src/integrations/weart/lifecycle.mjs",
+        "../../../../health-codec-node/examples/weart-server-devices.mjs",
+        "../../../../health-codec-node/examples/weart-server.mjs",
+        "final-source.json"
+      ],
+      "entrypoints": [
+        "health-codec-node/weart/session",
+        "health-codec-node/weart/device"
+      ]
+    }
+  ],
+  "shared": [
+    {
+      "path": "../../files/json.ts",
+      "description": "Bounded native JSON parsing;retain unknown fields and reject duplicate/unsafe-integer ambiguity."
+    },
+    {
+      "path": "../../files/binary.ts",
+      "description": "Strict UTF-8 length validation for string inputs."
+    },
+    {
+      "path": "../../local/haptics-request.ts",
+      "description": "Canonical own-data request validation;no haptics owner or device runtime imported."
+    },
+    {
+      "path": "../../../../health-codec-node/src/transports/process/native-validation.mjs",
+      "description": "Optional Node own-data/numeric validation shared with native transports;not imported by core."
+    },
+    {
+      "path": "../../api/index.ts",
+      "description": "Canonical common setup/payload/native .api types and vocabulary."
+    },
+    {
+      "path": "../../api/callback.ts",
+      "description": "Pure shared held-credit callback streams;no BLE/serial or other device registration imports."
+    }
+  ],
+  "commonHandles": [
+    {
+      "name": "weartDevice",
+      "import": "health-codec-node/weart/device",
+      "source": "../../../../health-codec-node/src/integrations/weart/device.mjs"
+    }
+  ]
+}

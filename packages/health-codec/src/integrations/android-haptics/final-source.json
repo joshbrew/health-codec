@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-11-03",
+  "integration": "android-haptics",
+  "route": "android-final-review",
+  "status": "source-implemented",
+  "sdkCompiled": true,
+  "dexCompiled": true,
+  "androidRuntimeExecuted": false,
+  "physicalAndroid": false,
+  "gradleLibraryBuild": false,
+  "sources": [
+    {
+      "title": "WebMessagePort",
+      "url": "https://developer.android.com/reference/android/webkit/WebMessagePort",
+      "reviewedAt": "2026-11-03"
+    },
+    {
+      "title": "VibratorManager",
+      "url": "https://developer.android.com/reference/android/os/VibratorManager",
+      "reviewedAt": "2026-11-03"
+    },
+    {
+      "title": "Public Android SDK37.2 jar and API-version metadata",
+      "sha256": "2507cf762abe2171a8cb3c289837fc71f2e66e598f396f1cc10bb7dc10020329",
+      "shipped": false
+    }
+  ],
+  "contract": {
+    "canonicalSharedPortEngine": true,
+    "distinctUiDirectManagerChannels": true,
+    "oneBindingPerSession": true,
+    "exactOriginTopFrame": true,
+    "explicitReadyHandshake": true,
+    "monotonicIds": true,
+    "maximumRequestId": 2147483647,
+    "ordinaryCredits": 15,
+    "reservedCloseCredits": 1,
+    "nativeLifecycleSlots": 1,
+    "actuatorMaximumUtf16Units": 1048576,
+    "actuatorMaximumValues": 131072,
+    "actuatorMaximumDepth": 64,
+    "uiMaximumUtf16Units": 8192,
+    "uiMaximumValues": 512,
+    "uiMaximumDepth": 8,
+    "canonicalHeaderAdmission": true,
+    "actuatorDecodeOnOwnerWorker": true,
+    "mainThreadPortDelivery": true,
+    "volatileTransportScope": true,
+    "nativeFocusDetachObservers": true,
+    "detachedBindingCannotRevokeReplacement": true,
+    "privateSdkAndTargetGates": true,
+    "sdkOutsideLifecycleLock": true,
+    "lateExactSessionCleanup": true,
+    "failedCancellationQuarantine": true,
+    "nativeCallsNonPreemptible": true,
+    "finiteNativeFloat754": true,
+    "safeDtoIntegerFields": true,
+    "nativeLongDecimalStrings": true,
+    "nativeFloatMarkers": true,
+    "nativeNullsAndOrder": true,
+    "nativeDurationNanos": true,
+    "unexpectedPortsClosed": true,
+    "concretePortAndProtocolTypes": true,
+    "asyncCallbackFailureClosesHost": true,
+    "persistentExplicitFreshOffers": true,
+    "nativeDemoOptIn": true,
+    "demoUsesCommonCommands": true,
+    "isolatedTestAbiShims": true,
+    "noSetupOutput": true,
+    "automaticReplay": false,
+    "idlePolling": false,
+    "coreNativeDependency": false,
+    "completionInvented": false,
+    "unsafeGlobalJavaInterface": false
+  },
+  "remaining": [
+    "Next:Windows input haptics",
+    "Then Meta/OpenXR haptic rendering and parent ownership/resource/server source review",
+    "Priority1,last:Gradle/AAR/APK/Android runtime/OEM/phone/watch/settings/background/lifecycle/topology/clock/output/latency acceptance"
+  ]
+}

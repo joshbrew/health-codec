@@ -1,0 +1,178 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-11-01",
+  "priority": 9,
+  "target": "ultrasound-exporters",
+  "candidate": "openwater-openlifu",
+  "status": "in_progress",
+  "completedSteps": 1,
+  "totalSteps": 3,
+  "currentStep": 2,
+  "selectedBaselineComplete": false,
+  "sourceAuditImplemented": true,
+  "nativeCodecImplemented": true,
+  "commonDeviceImplemented": false,
+  "liveTransportImplemented": false,
+  "fileImporterImplemented": false,
+  "scope": "Priority9/ultrasound exporters/Open-LIFU:selected source/native observation codec step1/3 complete. Independent browser/worker packet parsing uses exact length,CRC16,owned bytes,aligned bounded fragmentation/backpressure and21selected transmitter/console read response opcodes. Identity,unrounded float bits,VMON,trigger JSON,native flags,preset descriptors/thermal counts/unknown extensions remain alongside original packets.17focused tests,strict component-specific hints,512packets/1062319exact bytes from the pinned upstream pure packet class with independent binascii CRC,65537streamed packets,browser module worker and fresh offline core-only install pass.12,493-byte single-device browser selection has no I/O or SDK/backend dependency. No live connection/common factory,command sender,planning execution or file import claimed. Read-only device/gateway is step2;native exports/final audit step3. Physical acceptance stays priority1,last.",
+  "increments": [
+    {
+      "id": "source-and-native-observation-codec",
+      "name": "Pinned source,native UART/CRC and typed component observations",
+      "status": "implemented"
+    },
+    {
+      "id": "common-native-readonly-device",
+      "name": "Common/native read-only serial queries and optional worker/gateway",
+      "status": "in_progress"
+    },
+    {
+      "id": "native-exports-and-final-resource-audit",
+      "name": "Protocol/session/run/database exports and final resource audit",
+      "status": "queued"
+    }
+  ],
+  "source": {
+    "sdkRepository": "https://github.com/OpenwaterHealth/openlifu-sdk",
+    "sdkCommit": "85240fce9d9712a5510423ceca77741481758295",
+    "sdkLicense": "Apache-2.0",
+    "sdkPythonRequirement": ">=3.12",
+    "planningRepository": "https://github.com/OpenwaterHealth/openlifu-python",
+    "planningCommit": "b344092119936e8daa2f14e37f52ea02477637bd",
+    "planningLicense": "Apache-2.0",
+    "planningPythonRequirement": ">=3.10",
+    "planningImplemented": false,
+    "reviewScope": "Native packet envelope/constants and selected21response opcode layouts;not every SDK/firmware/model API or planning class. Database models inform the pending importer.",
+    "manifestSha256": "daffbd3cc4b9242345778dcd5736d9d17eabe8233488c56f5c66ef8535d79bd1",
+    "upstreamSourceBundled": false
+  },
+  "contract": {
+    "profile": "openlifu-uart-sdk-85240fce",
+    "componentRequired": true,
+    "components": [
+      "transmitter",
+      "console"
+    ],
+    "packetOverheadBytes": 12,
+    "defaultMaxPayloadBytes": 4096,
+    "hardMaxPayloadBytes": 4096,
+    "defaultMaxChunkBytes": 65536,
+    "hardMaxChunkBytes": 1048576,
+    "alignedLengthDrivenFraming": true,
+    "crcChecked": true,
+    "exactPacketLength": true,
+    "ownedBufferSnapshots": true,
+    "rawUnknownsAndMalformedPayloadsPreserved": true,
+    "selectedResponseOpcodes": 21,
+    "responseType": 227,
+    "unsolicitedDataOpaque": true,
+    "requestTypesOpaque": true,
+    "componentSpecificHints": true,
+    "nativeFloatBitsPreserved": true,
+    "floatRounding": false,
+    "booleanCoercion": false,
+    "thermalCountsConverted": false,
+    "automaticResynchronization": false,
+    "backgroundWork": false,
+    "commandSender": false,
+    "deviceIo": false,
+    "hardwareSdkImported": false,
+    "planningRuntimeImported": false,
+    "allModelAssurance": false
+  },
+  "validation": {
+    "newCoreTests": 17,
+    "totalFocusedTests": 17,
+    "skipped": 0,
+    "strictComponentAndOutputHints": true,
+    "independentReference": {
+      "sourceCommit": "85240fce9d9712a5510423ceca77741481758295",
+      "pureUpstreamPacketClassExecuted": true,
+      "independentBinasciiCrc": true,
+      "packets": 512,
+      "exactBytes": 1062319,
+      "fragmentBytes": 7,
+      "closedScratchCapacityBytes": 0,
+      "hardwareSdkImported": false,
+      "physicalHardware": false
+    },
+    "streamWindow": {
+      "packets": 65537,
+      "nativeIdWrap": true,
+      "wireBytes": 1048592,
+      "configuredMaxPayloadBytes": 4,
+      "scratchCapacityBytes": 16,
+      "closedScratchCapacityBytes": 0,
+      "historyCache": false
+    },
+    "selectedBrowserBundle": {
+      "bytes": 12493,
+      "contributingModules": 1,
+      "otherDeviceProfiles": false,
+      "deviceIo": false,
+      "optionalBackends": 0
+    },
+    "actualBrowserWorker": {
+      "nativePacket": true,
+      "unroundedFloat": true,
+      "byteFragmentation": true,
+      "ownedRawSnapshot": true,
+      "unknownsRetained": true,
+      "closedScratchCapacityBytes": 0,
+      "deviceOpened": false,
+      "optionalBackendsInstalled": 0,
+      "actualModuleWorker": true,
+      "browserVersion": "156.0.4314.58",
+      "physicalNeon": false
+    },
+    "isolatedCoreInstall": {
+      "offlineTarballInstall": "passed",
+      "installedPackages": [
+        "health-codec"
+      ],
+      "optionalBackendsInstalled": false,
+      "workspaceLinks": false,
+      "proof": {
+        "nativePacket": true,
+        "unroundedFloat": true,
+        "byteFragmentation": true,
+        "ownedRawSnapshot": true,
+        "unknownsRetained": true,
+        "closedScratchCapacityBytes": 0,
+        "deviceOpened": false,
+        "optionalBackendsInstalled": 0
+      }
+    },
+    "newRuntimeDependencies": 0,
+    "optionalBackendsInstalled": 0,
+    "physicalHardware": false
+  },
+  "implementationRefs": [
+    "packages/health-codec/OPENLIFU.md",
+    "packages/health-codec/openlifu-audit.json",
+    "packages/health-codec/src/local/openlifu.ts",
+    "packages/health-codec/src/integrations/openlifu/integration.json",
+    "packages/health-codec/src/integrations/openlifu/README.md",
+    "packages/health-codec/src/integrations/openlifu/NOTICE.md",
+    "packages/health-codec/src/integrations/openlifu/source.json",
+    "packages/health-codec/src/integrations/openlifu/types.ts",
+    "packages/health-codec/src/integrations/openlifu/codec.ts",
+    "packages/health-codec/src/integrations/openlifu/telemetry.ts",
+    "packages/health-codec/tests/openlifu.test.mjs",
+    "packages/health-codec/tests/consumer-openlifu.ts",
+    "packages/health-codec/tests/openlifu-proof.mjs",
+    "packages/health-codec/tests/openlifu-installed.mjs",
+    "packages/health-codec/scripts/reference-openlifu.py",
+    "packages/health-codec/scripts/check-openlifu-reference.mjs",
+    "packages/health-codec/scripts/check-openlifu-browser.mjs",
+    "packages/health-codec/scripts/check-openlifu-package.mjs",
+    "packages/health-codec/scripts/check-openlifu-bundle.mjs",
+    "packages/health-codec/scripts/check-openlifu.mjs"
+  ],
+  "remaining": [
+    "Step2:minimal common/native read-only serial workflow,explicit query correlation and callbacks,native .api port access,and optional worker/HTTP gateway. No automatic device-control constructor or polling.",
+    "Step3:native protocol/session/run/database JSON/log imports and exact binary-reference boundaries,then final model/resource/package audit.",
+    "Other SDK commands,user-configuration/register layouts remain opaque;firmware variants and physical USB/UART/module/site acceptance remain explicit. No transmit,arm,HV/preset/calibration/reset/DFU writes,SDK installation or planning/simulation execution."
+  ],
+  "next": "Remain on priority9/ultrasound exporters/Open-LIFU:step2 common/native read-only serial queries and worker/gateway,then native exports/final audit. Other16ultrasound candidates remain queued or access-gated."
+}

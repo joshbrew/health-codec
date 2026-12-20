@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "id": "shimmer",
+  "name": "Shimmer3/3R SDK interoperability and native Shimmer3",
+  "kind": "integration",
+  "guide": "../../../SHIMMER.md",
+  "routes": [
+    {
+      "kind": "native",
+      "status": "HW3/SPP BrainFlow5.23 profile and actual synthetic playback implemented;physical acceptance pending;3R/Verisense/browser/dock routes remain separate",
+      "sources": [
+        "../../../../health-codec-node/src/integrations/shimmer/brainflow.mjs"
+      ],
+      "entrypoints": [
+        "health-codec-node/profiles"
+      ]
+    },
+    {
+      "kind": "bluetooth",
+      "status": "Host-supplied Shimmer3/3R SDK adapter implemented;not an independent device protocol or physical/platform acceptance;Verisense/dock routes separate",
+      "sources": [
+        "client.ts",
+        "device.ts",
+        "types.ts",
+        "snapshot.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/shimmer"
+      ]
+    },
+    {
+      "kind": "serial",
+      "status": "Host-supplied Shimmer3/3R SDK adapter implemented;not an independent device protocol or physical/platform acceptance;Verisense/dock routes separate",
+      "sources": [
+        "client.ts",
+        "device.ts",
+        "types.ts",
+        "snapshot.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/shimmer"
+      ]
+    }
+  ],
+  "shared": [
+    {
+      "path": "../../../../health-codec-node/src/integrations/brainflow/profiles.mjs",
+      "description": "Typed descriptor/row/rate binding and native ownership"
+    },
+    {
+      "path": "../../../../health-codec-node/src/integrations/brainflow/abi.mjs",
+      "description": "Header-audited version-aware native metadata ABI"
+    }
+  ],
+  "commonHandles": [
+    {
+      "name": "brainFlowProfileDevice",
+      "source": "../../../../health-codec-node/src/integrations/brainflow/profiles.mjs",
+      "import": "health-codec-node/profiles"
+    },
+    {
+      "name": "shimmerDevice",
+      "source": "device.ts",
+      "import": "health-codec/local/shimmer"
+    }
+  ]
+}

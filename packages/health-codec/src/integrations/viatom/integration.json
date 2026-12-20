@@ -1,0 +1,1952 @@
+{
+  "schemaVersion": 1,
+  "id": "viatom",
+  "name": "Wellue / Viatom health devices",
+  "kind": "integration",
+  "guide": "../../../VIATOM.md",
+  "routes": [
+    {
+      "kind": "bluetooth",
+      "status": "Selected oximetry/ER/monitor and explicit PC80 native continuous/opt-in fixed SCP sessions;PC80 INFO+serial/model/filter pins,validated ACKs,optional heartbeat/explicit clock,shared owned cleanup. Other PC80 SCP/handshakes and physical acceptance remain;Checkme LE pinned native INFO/03/04/05/explicit clock and compact acknowledged acquisition;Pod pinned native live/list and common getters,shared classic LE/Pod session/acquisition/calendar;selected Monitor A55A43 stream/raw mixed signals,explicit calibration/startup and unestablished checksum/serial;selected Pro pinned native INFO/03/04/05/manual clock and compact acquisition through canonical shared classic LE/Pod/Pro engine;live control gaps/alternate recording editions remain open;Pro passive A55A43 live ECG125Hz/raw pulse/vitals,zero writes and unestablished controls;shared neutral Monitor/Pro stream core,distinct rates/scales;BP2 pinned INFO/demand08/status06/raw-config00/common getters;explicit reply policy and canonical A5 session shared with ER clients,selected BP/ECG stored routes now implemented;other editions/integrity remain open;BP2 stored BP19/ECG48 at125Hz and finite common handles,loader/compact native END-close,F1/F2-F4 and canonical ER/BP2 file transfer",
+      "sources": [
+        "types.ts",
+        "auth.ts",
+        "client.ts",
+        "files.ts",
+        "device.ts",
+        "ecg/types.ts",
+        "ecg/codec.ts",
+        "ecg/client.ts",
+        "ecg/device.ts",
+        "ownership.ts",
+        "ecg/monitor-policy.ts",
+        "ecg/gain.ts",
+        "pc80/types.ts",
+        "pc80/codec.ts",
+        "pc80/device.ts",
+        "pc80/native-types.ts",
+        "pc80/native.ts",
+        "pc80/words.ts",
+        "pc80/recording.ts",
+        "pc80/transfer.ts",
+        "checkme-le/types.ts",
+        "checkme-le/logs.ts",
+        "checkme-le/device.ts",
+        "checkme-le/native-types.ts",
+        "checkme-le/native.ts",
+        "checkme-le/acquire.ts",
+        "checkme/classic.ts",
+        "checkme/acquire.ts",
+        "checkme/calendar.ts",
+        "checkme/types.ts",
+        "checkme-pod/types.ts",
+        "checkme-pod/codec.ts",
+        "checkme-pod/logs.ts",
+        "checkme-pod/native.ts",
+        "checkme-pod/device.ts",
+        "checkme-monitor/types.ts",
+        "checkme-monitor/codec.ts",
+        "checkme-monitor/native.ts",
+        "checkme-monitor/device.ts",
+        "checkme-pro/types.ts",
+        "checkme-pro/logs.ts",
+        "checkme-pro/device.ts",
+        "checkme-pro/native-types.ts",
+        "checkme-pro/native.ts",
+        "checkme/stream-types.ts",
+        "checkme/stream-codec.ts",
+        "checkme/stream-native.ts",
+        "checkme/stream-device.ts",
+        "checkme-pro/live-types.ts",
+        "checkme-pro/live-codec.ts",
+        "checkme-pro/live-native.ts",
+        "checkme-pro/live-device.ts",
+        "request-session.ts",
+        "bp2/types.ts",
+        "bp2/codec.ts",
+        "bp2/native-types.ts",
+        "bp2/native.ts",
+        "bp2/device.ts",
+        "file-transfer.ts",
+        "bp2/recording-types.ts",
+        "bp2/recording.ts",
+        "bp2/recording-device.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/viatom"
+      ]
+    },
+    {
+      "kind": "codec",
+      "status": "Shared bounded envelopes/INFO/CRC/names;explicit single-lead ER1/ER2 and modern ER3/Lepod parameter/wave parsers,raw preservation and opt-in bounded delta codec. No backend/dependency;separate PC80 CRC8/u8-length frames and explicit native payloads,with unknown-mode preservation;fixed PC80 SCP9796 raw/one-lead file/section CRCs,original bytes and finite ECG/profile;explicit Checkme LE fixed lists/ECG files,typed independent HR/ECG cursors,raw fields and unverified integrity;Pod pinned native live/list and common getters,shared classic LE/Pod session/acquisition/calendar;selected Monitor A55A43 stream/raw mixed signals,explicit calibration/startup and unestablished checksum/serial;Pro nine explicit list-file codecs/scoped device IDs/native row shapes and finite common getters;native Pro transfer/live control gaps/alternate recording editions remain open;selected Pro pinned native INFO/03/04/05/manual clock and compact acquisition through canonical shared classic LE/Pod/Pro engine;live control gaps/alternate recording editions remain open;Pro passive A55A43 live ECG125Hz/raw pulse/vitals,zero writes and unestablished controls;shared neutral Monitor/Pro stream core,distinct rates/scales;Pro strict500Hz ECG/HR and2s sleep-point recording bodies,typed finite getters and compact native acquisition,shared LE/Pro21-byte core;unknown Pro HR cadence/no display interpolation;selected BP2 SDK1.3.9 realtime/status payloads and canonical A5 framing;BP2 pinned INFO/demand08/status06/raw-config00/common getters;explicit reply policy and canonical A5 session shared with ER clients,selected BP/ECG stored routes now implemented;other editions/integrity remain open;BP2 stored BP19/ECG48 at125Hz and finite common handles,loader/compact native END-close,F1/F2-F4 and canonical ER/BP2 file transfer;Pro ECG/daily-check/sleep civil recordingName/helper and native list-to-body workflow,shared arithmetic Gregorian validation;BP2W/LP-BP2W remaining family audits explicit",
+      "sources": [
+        "types.ts",
+        "codec.ts",
+        "files.ts",
+        "auth.ts",
+        "ecg/codec.ts",
+        "ecg/types.ts",
+        "ecg/delta.ts",
+        "ecg/monitor-types.ts",
+        "ecg/monitor.ts",
+        "ecg/monitor-policy.ts",
+        "ecg/gain.ts",
+        "pc80/types.ts",
+        "pc80/codec.ts",
+        "pc80/native-types.ts",
+        "pc80/native.ts",
+        "pc80/words.ts",
+        "pc80/recording.ts",
+        "pc80/recording-device.ts",
+        "checkme-le/types.ts",
+        "checkme-le/logs.ts",
+        "checkme-le/recording.ts",
+        "checkme-le/device.ts",
+        "checkme/classic.ts",
+        "checkme/acquire.ts",
+        "checkme/calendar.ts",
+        "checkme/types.ts",
+        "checkme-pod/types.ts",
+        "checkme-pod/codec.ts",
+        "checkme-pod/logs.ts",
+        "checkme-pod/native.ts",
+        "checkme-pod/device.ts",
+        "checkme-monitor/types.ts",
+        "checkme-monitor/codec.ts",
+        "checkme-monitor/native.ts",
+        "checkme-monitor/device.ts",
+        "checkme-pro/types.ts",
+        "checkme-pro/logs.ts",
+        "checkme-pro/device.ts",
+        "checkme-pro/native-types.ts",
+        "checkme-pro/native.ts",
+        "checkme/stream-types.ts",
+        "checkme/stream-codec.ts",
+        "checkme/stream-native.ts",
+        "checkme/stream-device.ts",
+        "checkme-pro/live-types.ts",
+        "checkme-pro/live-codec.ts",
+        "checkme-pro/live-native.ts",
+        "checkme-pro/live-device.ts",
+        "checkme/ecg21.ts",
+        "checkme/ecg-types.ts",
+        "checkme-pro/recording-types.ts",
+        "checkme-pro/recording.ts",
+        "checkme-pro/recording-device.ts",
+        "bp2/types.ts",
+        "bp2/codec.ts",
+        "request-session.ts",
+        "bp2/native-types.ts",
+        "bp2/native.ts",
+        "bp2/device.ts",
+        "file-transfer.ts",
+        "bp2/recording-types.ts",
+        "bp2/recording.ts",
+        "bp2/recording-device.ts",
+        "checkme-pro/names.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/viatom"
+      ]
+    },
+    {
+      "kind": "file",
+      "status": "Finalized oximetry,four-family opaque ECG downloads,explicit ER1/ER2 waveform recordings and ER1/VBeat HR/ER2 analysis fixed logs. Typed finite getters/canonical events,raw fields and unverified file integrity;other dialects/physical remain;fixed PC80 SCP9796 raw/one-lead file/section CRCs,original bytes and finite ECG/profile;explicit Checkme LE fixed lists/ECG files,typed independent HR/ECG cursors,raw fields and unverified integrity;Checkme LE pinned native INFO/03/04/05/explicit clock and compact acknowledged acquisition;Pod pinned native live/list and common getters,shared classic LE/Pod session/acquisition/calendar;Pro nine explicit list-file codecs/scoped device IDs/native row shapes and finite common getters;native Pro transfer/live control gaps/alternate recording editions remain open;selected Pro pinned native INFO/03/04/05/manual clock and compact acquisition through canonical shared classic LE/Pod/Pro engine;live control gaps/alternate recording editions remain open;Pro strict500Hz ECG/HR and2s sleep-point recording bodies,typed finite getters and compact native acquisition,shared LE/Pro21-byte core;unknown Pro HR cadence/no display interpolation;BP2 stored BP19/ECG48 at125Hz and finite common handles,loader/compact native END-close,F1/F2-F4 and canonical ER/BP2 file transfer;Pro ECG/daily-check/sleep civil recordingName/helper and native list-to-body workflow,shared arithmetic Gregorian validation;BP2W/LP-BP2W remaining family audits explicit",
+      "sources": [
+        "types.ts",
+        "recording.ts",
+        "device.ts",
+        "ecg/client.ts",
+        "ecg/types.ts",
+        "ecg/recording.ts",
+        "ecg/recording-device.ts",
+        "ecg/gain.ts",
+        "ecg/delta.ts",
+        "ecg/log-types.ts",
+        "ecg/logs.ts",
+        "ecg/log-device.ts",
+        "pc80/words.ts",
+        "pc80/recording.ts",
+        "pc80/recording-device.ts",
+        "checkme-le/types.ts",
+        "checkme-le/logs.ts",
+        "checkme-le/recording.ts",
+        "checkme-le/device.ts",
+        "checkme-le/native-types.ts",
+        "checkme-le/native.ts",
+        "checkme-le/acquire.ts",
+        "checkme/classic.ts",
+        "checkme/acquire.ts",
+        "checkme/calendar.ts",
+        "checkme/types.ts",
+        "checkme-pod/types.ts",
+        "checkme-pod/codec.ts",
+        "checkme-pod/logs.ts",
+        "checkme-pod/native.ts",
+        "checkme-pod/device.ts",
+        "checkme-pro/types.ts",
+        "checkme-pro/logs.ts",
+        "checkme-pro/device.ts",
+        "checkme-pro/native-types.ts",
+        "checkme-pro/native.ts",
+        "checkme/ecg21.ts",
+        "checkme/ecg-types.ts",
+        "checkme-pro/recording-types.ts",
+        "checkme-pro/recording.ts",
+        "checkme-pro/recording-device.ts",
+        "file-transfer.ts",
+        "bp2/recording-types.ts",
+        "bp2/recording.ts",
+        "bp2/recording-device.ts",
+        "checkme-pro/names.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/viatom"
+      ]
+    },
+    {
+      "kind": "native",
+      "status": "Oximetry HID/no-reply/key-reply host providers and optional Node cipher;PC80 host-feed or canonical native continuous/opt-in fixed SCP branch with granted GATT/explicit host byte-link. Native ACKs/optional heartbeat/explicit clock implemented;other SCP dialects/physical remain;Checkme LE pinned native INFO/03/04/05/explicit clock and compact acknowledged acquisition;Pod pinned native live/list and common getters,shared classic LE/Pod session/acquisition/calendar;selected Monitor A55A43 stream/raw mixed signals,explicit calibration/startup and unestablished checksum/serial;selected Pro pinned native INFO/03/04/05/manual clock and compact acquisition through canonical shared classic LE/Pod/Pro engine;live control gaps/alternate recording editions remain open;Pro passive A55A43 live ECG125Hz/raw pulse/vitals,zero writes and unestablished controls;shared neutral Monitor/Pro stream core,distinct rates/scales;Pro strict500Hz ECG/HR and2s sleep-point recording bodies,typed finite getters and compact native acquisition,shared LE/Pro21-byte core;unknown Pro HR cadence/no display interpolation;BP2 pinned INFO/demand08/status06/raw-config00/common getters;explicit reply policy and canonical A5 session shared with ER clients,selected BP/ECG stored routes now implemented;other editions/integrity remain open;BP2 stored BP19/ECG48 at125Hz and finite common handles,loader/compact native END-close,F1/F2-F4 and canonical ER/BP2 file transfer;Pro ECG/daily-check/sleep civil recordingName/helper and native list-to-body workflow,shared arithmetic Gregorian validation;BP2W/LP-BP2W remaining family audits explicit",
+      "sources": [
+        "types.ts",
+        "hid.ts",
+        "auth.ts",
+        "client.ts",
+        "device.ts",
+        "../../../../health-codec-node/src/viatom.mjs",
+        "../../../../health-codec-node/src/viatom.d.ts",
+        "../../../../health-codec-node/src/integrations/viatom/cipher.mjs",
+        "pc80/types.ts",
+        "pc80/codec.ts",
+        "pc80/device.ts",
+        "pc80/native-types.ts",
+        "pc80/native.ts",
+        "pc80/words.ts",
+        "pc80/recording.ts",
+        "pc80/transfer.ts",
+        "checkme-le/types.ts",
+        "checkme-le/logs.ts",
+        "checkme-le/device.ts",
+        "checkme-le/native-types.ts",
+        "checkme-le/native.ts",
+        "checkme-le/acquire.ts",
+        "checkme/classic.ts",
+        "checkme/acquire.ts",
+        "checkme/calendar.ts",
+        "checkme/types.ts",
+        "checkme-pod/types.ts",
+        "checkme-pod/codec.ts",
+        "checkme-pod/logs.ts",
+        "checkme-pod/native.ts",
+        "checkme-pod/device.ts",
+        "checkme-monitor/types.ts",
+        "checkme-monitor/codec.ts",
+        "checkme-monitor/native.ts",
+        "checkme-monitor/device.ts",
+        "checkme-pro/types.ts",
+        "checkme-pro/logs.ts",
+        "checkme-pro/device.ts",
+        "checkme-pro/native-types.ts",
+        "checkme-pro/native.ts",
+        "checkme/stream-types.ts",
+        "checkme/stream-codec.ts",
+        "checkme/stream-native.ts",
+        "checkme/stream-device.ts",
+        "checkme-pro/live-types.ts",
+        "checkme-pro/live-codec.ts",
+        "checkme-pro/live-native.ts",
+        "checkme-pro/live-device.ts",
+        "checkme/ecg21.ts",
+        "checkme/ecg-types.ts",
+        "checkme-pro/recording-types.ts",
+        "checkme-pro/recording.ts",
+        "checkme-pro/recording-device.ts",
+        "request-session.ts",
+        "bp2/types.ts",
+        "bp2/codec.ts",
+        "bp2/native-types.ts",
+        "bp2/native.ts",
+        "bp2/device.ts",
+        "file-transfer.ts",
+        "bp2/recording-types.ts",
+        "bp2/recording.ts",
+        "bp2/recording-device.ts",
+        "checkme-pro/names.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/viatom",
+        "health-codec-node/viatom"
+      ]
+    },
+    {
+      "kind": "bluetooth",
+      "status": "BP2W selected plaintext SDK1.3.9 native/common live,status/config-read,F1/F2-F4 and stored BP19/ECG48;isolated lazy entry and shared binary/ownership engines.18 focused+1 worker HTTP/81 affected regressions;other model/firmware/physical gaps remain",
+      "sources": [
+        "bp2w/types.ts",
+        "bp2w/codec.ts",
+        "bp2w/native.ts",
+        "bp2w/device.ts",
+        "bp2w/recording-device.ts",
+        "bp2w/README.md"
+      ],
+      "entrypoints": [
+        "health-codec/local/viatom/bp2w",
+        "health-codec/local/viatom"
+      ]
+    },
+    {
+      "kind": "bluetooth",
+      "status": "LP-BP2W selected plaintext1.3.9 INFO/live/status/config-read;known-name native users/BP/ECG indexes and LP56 stored ECG;UID-filtered typed finite/common routes.23 focused+1 worker HTTP,strict hints;other firmware/control/physical limits explicit",
+      "sources": [
+        "lpbp2w/types.ts",
+        "lpbp2w/codec.ts",
+        "lpbp2w/native.ts",
+        "lpbp2w/device.ts",
+        "lpbp2w/index-device.ts",
+        "lpbp2w/recording-device.ts",
+        "lpbp2w/acquisition.ts",
+        "lpbp2w/README.md"
+      ],
+      "entrypoints": [
+        "health-codec/local/viatom/lpbp2w",
+        "health-codec/local/viatom"
+      ]
+    },
+    {
+      "kind": "bluetooth",
+      "status": "AirBP selected plaintext1.3.9 read-only INFO/config/battery and bounded pushed pressure/state/result;typed common/native tools,isolated import.22 focused+1 worker HTTP,129 affected regressions,strict hints;controls/history/other firmware/physical limits explicit",
+      "sources": [
+        "airbp/types.ts",
+        "airbp/codec.ts",
+        "airbp/native.ts",
+        "airbp/device.ts",
+        "airbp/README.md",
+        "command-session.ts",
+        "request-session.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/viatom/airbp",
+        "health-codec/local/viatom"
+      ]
+    },
+    {
+      "kind": "bluetooth",
+      "status": "BP3 selected plaintext1.3.9 native/live125Hz+combined BP/ECG,config/status/battery,user/BP38/ECG46 indexes,ECG10/pressure138 stored files and typed common/finite tools.23 focused+1 worker HTTP,117 affected regressions+1 LP worker HTTP regression,strict hints;other editions/control/physical limits explicit",
+      "sources": [
+        "bp3/types.ts",
+        "bp3/codec.ts",
+        "bp3/native.ts",
+        "bp3/device.ts",
+        "bp3/index-device.ts",
+        "bp3/recording-device.ts",
+        "bp3/acquisition.ts",
+        "bp3/README.md"
+      ],
+      "entrypoints": [
+        "health-codec/local/viatom/bp3",
+        "health-codec/local/viatom"
+      ]
+    },
+    {
+      "kind": "bluetooth",
+      "status": "BPM-188 selected SDK1.3.9 read-only live pressure/state/BP/error and complete two-bank history,firmware-only identity,typed selected-user common/raw tools.23 focused+1 worker HTTP,141 affected regressions+2 worker HTTP regressions;other firmware/control/physical limits explicit",
+      "sources": [
+        "bpm188/types.ts",
+        "bpm188/codec.ts",
+        "bpm188/native.ts",
+        "bpm188/device.ts",
+        "bpm188/history-device.ts",
+        "bpm188/README.md",
+        "command-session.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/viatom/bpm188",
+        "health-codec/local/viatom"
+      ]
+    },
+    {
+      "kind": "bluetooth",
+      "status": "PC60 selected SDK1.3.9 plaintext live baseline:six explicit model policies,two GATT/INFO paths,pinned identity,complete oximetry/pulse/PI/wave/status/optical fields,typed common/native tools,owned stream/heartbeat lifecycle.20 focused+1 worker HTTP,60 affected regressions+1 worker HTTP regression;other firmware/history/physical limits explicit",
+      "sources": [
+        "pc60/types.ts",
+        "pc60/codec.ts",
+        "pc60/native.ts",
+        "pc60/device.ts",
+        "pc60/README.md",
+        "command-session.ts",
+        "pc80/codec.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/viatom/pc60",
+        "health-codec/local/viatom"
+      ]
+    },
+    {
+      "kind": "bluetooth",
+      "status": "PC66 selected SDK1.3.9 plaintext live baseline for PC-66B/PC66B-VE model42/162,FFF0/F0 pinned INFO+serial,full raw oximetry/pulse/PI/wave/status/optical data and typed common/native tools. Canonical shared PC oximetry engine with PC60.14 focused+1 worker HTTP,80 regressions+2 worker HTTP regressions;other firmware/history/physical limits explicit",
+      "sources": [
+        "pc66/types.ts",
+        "pc66/codec.ts",
+        "pc66/native.ts",
+        "pc66/device.ts",
+        "pc66/README.md",
+        "pc-oximetry/types.ts",
+        "pc-oximetry/codec.ts",
+        "pc-oximetry/native.ts",
+        "pc-oximetry/device.ts",
+        "pc-oximetry/gatt.ts",
+        "pc-oximetry/README.md"
+      ],
+      "entrypoints": [
+        "health-codec/local/viatom/pc66",
+        "health-codec/local/viatom"
+      ]
+    },
+    {
+      "kind": "bluetooth",
+      "status": "PC68 selected SDK1.3.9 plaintext model54 duplex FFB0/FFB2,pinned hex INFO+serial,complete live probe/voltage/oximetry/wave/status,read-only config/time and bounded complete directory/indexed downloads.25 focused+1 worker HTTP,94 regressions+3 worker HTTP regressions;physical/other firmware limits explicit",
+      "sources": [
+        "pc68/types.ts",
+        "pc68/codec.ts",
+        "pc68/native.ts",
+        "pc68/device.ts",
+        "pc68/README.md",
+        "bounded-queue.ts",
+        "owned-heartbeat.ts",
+        "pc-oximetry/codec.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/viatom/pc68",
+        "health-codec/local/viatom"
+      ]
+    },
+    {
+      "kind": "file",
+      "status": "PC68 reviewed stored unsigned SpO2/pulse byte pairs,finite pure-file or complete native transfer+clean-close common handles. Unknown cadence/validity,index association and frame-CRC-only acquisition integrity explicit",
+      "sources": [
+        "pc68/recording.ts",
+        "pc68/recording-device.ts",
+        "pc68/types.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/viatom/pc68",
+        "health-codec/local/viatom"
+      ]
+    },
+    {
+      "kind": "bluetooth",
+      "status": "Classic PF/POD selected SDK1.3.9 plaintext17-model NUS/F0 serial+INFO,full raw oximetry/pulse/PI/wave/status/battery/optical,typed common/native tools and shared bounded PC engine.11 new+1 worker HTTP,34 regressions+2 worker HTTP. Separate five-model A5 branch pending;no physical acceptance",
+      "sources": [
+        "pf-pod/types.ts",
+        "pf-pod/codec.ts",
+        "pf-pod/native.ts",
+        "pf-pod/device.ts",
+        "pf-pod/README.md",
+        "pc-oximetry/types.ts",
+        "pc-oximetry/codec.ts",
+        "pc-oximetry/native.ts",
+        "pc-oximetry/device.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/viatom/pf-pod",
+        "health-codec/local/viatom"
+      ]
+    },
+    {
+      "kind": "bluetooth",
+      "status": "PF10AW1 A5 selected five-model E8FB data baseline:full pinned UTF-8 INFO,read-only config/battery/list,explicit feeds,complete raw live/wave/status and bounded interleaved native file access.18 new+1 worker HTTP,159 regressions+3 worker HTTP;physical/other firmware limits explicit",
+      "sources": [
+        "pf10aw1/types.ts",
+        "pf10aw1/codec.ts",
+        "pf10aw1/native.ts",
+        "pf10aw1/device.ts",
+        "pf10aw1/README.md",
+        "info38.ts",
+        "five-byte-wave.ts",
+        "bounded-queue.ts",
+        "command-session.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/viatom/pf10aw1",
+        "health-codec/local/viatom"
+      ]
+    },
+    {
+      "kind": "file",
+      "status": "PF10AW1 selected pinned10-header/48-trailer stored unsigned pairs,rawu32/reserved/time fields and preserve-only checksum. Pure bytes or native bounded F2/F3/F4+clean-close finite common workflow;shared pair cursor,unknown cadence/validity explicit",
+      "sources": [
+        "pf10aw1/recording.ts",
+        "pf10aw1/recording-device.ts",
+        "byte-pair-cursor.ts",
+        "file-transfer.ts",
+        "file-acquisition.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/viatom/pf10aw1",
+        "health-codec/local/viatom"
+      ]
+    },
+    {
+      "kind": "bluetooth",
+      "status": "OxySmart selected SDK1.3.9 model14 NUS/F0 serial+INFO live baseline,complete raw pulse/SpO2/PI/wave/status/battery/optical,typed common/native tools and canonical shared PC engine.8 focused+1 worker HTTP,45 regressions+1 worker HTTP;no unestablished native history or physical acceptance",
+      "sources": [
+        "oxysmart/types.ts",
+        "oxysmart/codec.ts",
+        "oxysmart/native.ts",
+        "oxysmart/device.ts",
+        "oxysmart/README.md",
+        "pc-oximetry/codec.ts",
+        "pc-oximetry/native.ts",
+        "pc-oximetry/device.ts",
+        "pc-oximetry/types.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/viatom/oxysmart",
+        "health-codec/local/viatom"
+      ]
+    },
+    {
+      "kind": "bluetooth",
+      "status": "SP20 selected SDK1.3.9 three-model FFF data baseline:full serial+hex INFO pins,complete raw oximetry/wave/check/status/battery,BE16 temperature and read-only threshold queries with exact echoes.14 focused+1 worker HTTP,53 regressions+2 worker HTTP;encrypted/current physical acceptance and unestablished history explicit",
+      "sources": [
+        "sp20/types.ts",
+        "sp20/codec.ts",
+        "sp20/native.ts",
+        "sp20/device.ts",
+        "sp20/README.md",
+        "pc-oximetry/codec.ts",
+        "pc-oximetry/gatt.ts",
+        "command-session.ts",
+        "bounded-queue.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/viatom/sp20",
+        "health-codec/local/viatom"
+      ]
+    },
+    {
+      "kind": "bluetooth",
+      "status": "Classic raw optical PPG demand path implemented:common ppg:raw-optical and native getRawPpg use one canonical classic1C/payload00 transaction. Exact LE16 count/nine-byte IR LE32/red LE32/motion-u8 rows,full source words and raw frame,zero-copy signed SDK views,opaque short acknowledgements and host-receipt/delivered-row indexes. No display-marker reinterpretation,calibration,auto-feed enable or invented acquisition clock/continuity.10 new focused+79 affected classic/model/file/auth/HID regressions+1 actual worker HTTP+2 worker regressions;strict positive/negative raw/family/getter hints and65536 independently encoded word/motion patterns. Group12 remains in_progress for automatic S3 parameter/wave/PPG/accelerometer,newer A5/FE60/model/file paths;11/15 Wellue groups complete. No SDK runtime or physical/device-specific150Hz acceptance.",
+      "sources": [
+        "oxy-models/profiles.ts",
+        "oxy-models/types.ts",
+        "oxy-models/native.ts",
+        "oxy-models/device.ts",
+        "oxy-models/README.md",
+        "identity.ts",
+        "client.ts",
+        "device.ts",
+        "codec.ts",
+        "files.ts",
+        "recording.ts",
+        "ownership.ts",
+        "oxy-models/raw-ppg.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/viatom/oxy-models",
+        "health-codec/local/viatom"
+      ]
+    },
+    {
+      "kind": "bluetooth",
+      "status": "Selected BBSM S3/model199 A5/E8FB plaintext automatic-feed baseline implemented. Stable INFO38 hardware/version/branch/device/protocol/serial pins exclude changing calendar/packet/reserved fields;one explicit full four-bit stream mask/status1 ACK. Complete automatic parameter/sleep,unaltered waveform with separate SDK156 display/inversion,paired unsigned32 optical+zero-copy signed views/motion and signed16 XYZ data. Familiar typed common/native getters share canonical framing/INFO/optical-row/command/GATT/lease/O(1) queue/pull/HTTP primitives,with independent frame/allocation budgets and fault/abort cleanup.14 new focused+107 affected classic/raw/model/file/auth/HID/PF regressions+1 actual worker HTTP+3 worker regressions;strict hints,65536 signed-axis rows/65536 pulse words and16 masks. No SDK/runtime/backend install,implicit polling/control,clock/clinical/continuity or physical acceptance claim. Group12 remains in_progress for Si/S2/newer model/transport/FE60/encrypted/file editions;11/15 Wellue groups complete.",
+      "sources": [
+        "oxy-s3/types.ts",
+        "oxy-s3/codec.ts",
+        "oxy-s3/native.ts",
+        "oxy-s3/device.ts",
+        "oxy-s3/README.md",
+        "oxy-models/raw-ppg.ts",
+        "info38.ts",
+        "codec.ts",
+        "command-session.ts",
+        "bounded-queue.ts",
+        "ownership.ts",
+        "oxy-auto/types.ts",
+        "oxy-auto/native.ts",
+        "oxy-auto/device.ts",
+        "oxy-auto/README.md",
+        "../../transports/bluetooth/command-gatt.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/viatom/oxy-s3",
+        "health-codec/local/viatom"
+      ]
+    },
+    {
+      "kind": "bluetooth",
+      "status": "Selected BBSM S2/model65 A5/E8FB plaintext automatic data baseline implemented with own profile/family/INFO/metadata/native/common hints. Independently traced registry65 ->1523/doah.doad and both doah.doae managers;actual INFO/payload/mask classes match S3. One canonical oxy-auto native/common engine now serves independent S2/S3 policies,stable INFO pins,explicit full mask ACKs,complete parameter/native sleep/wave/paired optical/XYZ,raw clocks and frame/allocation bounds/cleanup.9 new focused+121 affected regressions+1 actual worker HTTP+4 worker regressions,strict S2/S3 consumers and cross-entry ownership. Si120/130/174 audit establishes dual classic+E8FB characteristic routing and classic29 binary INFO alongside A5 controls/feeds;Si bridge remains queued engineering,not a falsely shared single-service adapter. No SDK/backend install or physical acceptance. Group12 remains in_progress;11/15 vendor groups complete.",
+      "sources": [
+        "oxy-s2/types.ts",
+        "oxy-s2/native.ts",
+        "oxy-s2/device.ts",
+        "oxy-s2/README.md",
+        "oxy-auto/types.ts",
+        "oxy-auto/native.ts",
+        "oxy-auto/device.ts",
+        "oxy-auto/README.md",
+        "oxy-s3/codec.ts",
+        "oxy-s3/types.ts",
+        "oxy-models/raw-ppg.ts",
+        "info38.ts",
+        "codec.ts",
+        "command-session.ts",
+        "bounded-queue.ts",
+        "ownership.ts",
+        "../../transports/bluetooth/command-gatt.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/viatom/oxy-s2",
+        "health-codec/local/viatom"
+      ]
+    },
+    {
+      "kind": "bluetooth",
+      "status": "Selected Si PO6/PO2/PO4 SDK120/130/174 plaintext hybrid baseline implemented. One owned dual-service GATT connection binds classic14839 identity and E8FB automatic pairs;independent bounded decoders preserve channel provenance through interleaved fragments. Classic1D/29 INFO38 uses packet0/status0 and explicit sole-request association with raw55 bytes unchanged;A510 masks and17..20 automatic data retain native command/status/counter. Stable identity,exact model/ID/common/native hints,full parameter/native sleep/wave/paired optical/XYZ and bounded queues reuse the canonical automatic engine. Shared single/multi-channel GATT lifetime fences pending operations,removes both listeners and publishes reentrant close promise.18 new focused+203 affected Viatom+30 Vernier cross-vendor GATT/Capacitor/HID regressions+1 actual worker HTTP+5 worker regressions;strict types. No SDK/backend install or physical acceptance. Group12 remains in_progress for other/newer radio/FE60/encrypted/file editions;11/15 Wellue groups complete.",
+      "sources": [
+        "oxy-si/types.ts",
+        "oxy-si/codec.ts",
+        "oxy-si/gatt.ts",
+        "oxy-si/native.ts",
+        "oxy-si/device.ts",
+        "oxy-si/README.md",
+        "oxy-auto/types.ts",
+        "oxy-auto/native.ts",
+        "oxy-auto/device.ts",
+        "oxy-s3/codec.ts",
+        "oxy-models/raw-ppg.ts",
+        "info38.ts",
+        "codec.ts",
+        "command-session.ts",
+        "bounded-queue.ts",
+        "ownership.ts",
+        "../../transports/bluetooth/command-gatt.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/viatom/oxy-si",
+        "health-codec/local/viatom"
+      ]
+    },
+    {
+      "kind": "bluetooth",
+      "status": "Selected classic FE60/FE61/FE62 route implemented over one canonical Oxy client/common/file engine,with explicit profile,stable native INFO pins and concrete model/radio hints. Seven newly traced classic-dispatcher labels expand the shared exact model table from16 to23:O2RingF203,O2Ring-RE217,OxyU SE225,SHQFlex232,O2 Intg233,MT PO2242,MT PO4243. Both SDK transport-type1 manager paths and fresh classic protocol flag statically audited. Nine new focused+89 affected classic/model/raw/file/auth/HID regressions+one actual authenticated worker HTTP+three worker regressions;strict public consumers and23 exact GATT selections. No fallback,SDK/backend install,key/signing inspection or physical acceptance. Group12 remains in_progress for separate A5-dispatcher O2Ring SF219/O2MP220/O2Ring SP221/O2Ring SC226 and other FE60/A5/encrypted/file editions;11/15 vendor groups complete.",
+      "sources": [
+        "oxy-fe60/types.ts",
+        "oxy-fe60/native.ts",
+        "oxy-fe60/device.ts",
+        "oxy-fe60/README.md",
+        "classic-binding.ts",
+        "oxy-models/profiles.ts",
+        "client.ts",
+        "device.ts",
+        "identity.ts",
+        "files.ts",
+        "ownership.ts",
+        "../../transports/bluetooth/command-gatt.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/viatom/oxy-fe60",
+        "health-codec/local/viatom"
+      ]
+    },
+    {
+      "kind": "bluetooth",
+      "status": "Selected OxyII SDK219/220/221/226 demand/file baseline implemented for O2Ring SF/O2MP/O2Ring SP/O2Ring SC with exact typed model/ID/E8FB metadata and required independently known stable binary INFO. Canonical native/client/common/file/auth/ownership engine now supplies typed family-specific getRawPpg:OxyII05/payload0701,count0 valid data,full LE32 optical words/zero-copy signed views/motion and raw host clocks;classic1C short-ACK contract unchanged. Stable binary pins apply at setup/prepared readback/INFO/pinned file-list refresh,excluding volatile calendar/packet/reserved fields. Shared eight-command encrypted reply policy includes05;ciphertext and decoded bytes both preserved.11 new main+98 affected main regressions,one new encrypted-raw+10 cipher regressions,one actual authenticated worker HTTP+two worker regressions;strict public hints. No SDK/backend install or physical acceptance. Group12 remains in_progress for these models automatic feeds and other radio/encrypted/file editions;11/15 Wellue groups complete.",
+      "sources": [
+        "oxy2-models/types.ts",
+        "oxy2-models/profiles.ts",
+        "oxy2-models/native.ts",
+        "oxy2-models/device.ts",
+        "oxy2-models/raw-ppg.ts",
+        "oxy2-models/README.md",
+        "binary-identity.ts",
+        "client.ts",
+        "device.ts",
+        "auth.ts",
+        "codec.ts",
+        "info38.ts",
+        "files.ts",
+        "ownership.ts",
+        "oxy-models/raw-ppg.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/viatom/oxy2-models",
+        "health-codec/local/viatom"
+      ]
+    },
+    {
+      "kind": "bluetooth",
+      "status": "Selected plaintext automatic feeds implemented for OxyII models O2Ring SF219/O2MP220/O2Ring SP221/O2Ring SC226 through the existing oxy2-models entry. Exact automatic profile and concrete model/ID/family hints compose one canonical automatic native/common engine,FIFO,INFO validation,mask control,bounds and cleanup. Complete parameter/native sleep,display wave,paired optical unsigned/signed views and signed XYZ retain original frames,status/counters,source/receipt clocks and per-feed indexes. All16 masks and interleaved control/push paths remain explicit;demand/file/cipher setup is rejected by this plaintext workflow.12 new main+52 affected S2/S3/Si/OxyII-demand regressions+one actual authenticated worker HTTP+four worker regressions;strict public hints. No SDK/backend install,implicit polling or physical acceptance. Finite registry audit identifies12 remaining common-dispatcher plus5 OxyII explicit policy selections,then encrypted automatic/other independently established radio/file contracts. Group12 remains in_progress;11/15 vendor groups complete.",
+      "sources": [
+        "oxy2-models/automatic/types.ts",
+        "oxy2-models/automatic/native.ts",
+        "oxy2-models/automatic/device.ts",
+        "oxy2-models/automatic/README.md",
+        "oxy2-models/profiles.ts",
+        "oxy-auto/types.ts",
+        "oxy-auto/native.ts",
+        "oxy-auto/device.ts",
+        "oxy-s3/codec.ts",
+        "oxy-models/raw-ppg.ts",
+        "info38.ts",
+        "command-session.ts",
+        "bounded-queue.ts",
+        "ownership.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/viatom/oxy2-models",
+        "health-codec/local/viatom"
+      ]
+    },
+    {
+      "kind": "bluetooth",
+      "status": "All17 remaining pinned SDK Oxy model policies implemented:12 classic labels expand the shared classic/FE60 table from23 to35;five OxyII labels expand the shared demand/plaintext-automatic table from4 to9. Exact MODEL/BT_NAME/README audit keeps O2(model1),O2NCI(model48) and AI-S100 canonical,with no invented aliases. Concrete ID/model/getter/native hints inherit one existing set of protocol/identity/raw/file/automatic engines. Three new expansion+40 affected main checks cover88 structural GATT selections and all17 new labels through their selected data/file workflows;four actual authenticated worker HTTP checks cover new representative labels. Strict public types/import/package audits pass;no new backend,dependency or public import. Pinned35/9 dispatcher ID sets now equal both policy tables;finite table queue complete,not physical acceptance or all-market firmware coverage. Group12 remains in_progress for encrypted automatic and bounded alternate radio/file audits;11/15 Wellue groups complete.",
+      "sources": [
+        "oxy-models/profiles.ts",
+        "oxy2-models/profiles.ts",
+        "oxy-models/README.md",
+        "oxy2-models/README.md",
+        "oxy2-models/automatic/README.md",
+        "../../../VIATOM-OXY-MODEL-COVERAGE.md"
+      ],
+      "entrypoints": [
+        "health-codec/local/viatom/oxy-models",
+        "health-codec/local/viatom/oxy-fe60",
+        "health-codec/local/viatom/oxy2-models",
+        "health-codec/local/viatom"
+      ]
+    },
+    {
+      "kind": "bluetooth",
+      "status": "Selected caller-declared OxyII XOR key-reply/AES128-ECB-PKCS7 automatic baseline implemented across the shared nine-model table. One required INFO snapshot supplies stable firmware/branch/serial pins;plaintext INFO/host transport/FF key reply/provider/encrypted INFO readback precede only an explicitly requested full mask. Existing automatic native/common data engine preserves ciphertext frame,payload,decodedPayload,all parameter/sleep/wave/optical/XYZ fields and receipt clocks. One bounded ordered asynchronous input stage includes in-flight work;plaintext admission stays synchronous. Shared cipher ownership now serializes encrypt/decrypt,erases temporary material,cleans late factories and quarantines unacknowledged disposal across demand/automatic bundle boundaries.18 new main+175 affected command/automatic/file/auth/HID regressions,one real lazy-Node-cipher authenticated worker HTTP+11 cipher-provider+two worker regressions;strict model/security/frame/cleanup hints. No automatic key/firmware detection,private SDK/app-key extraction,backend installation or physical acceptance claim. Declared key-reply branch complete;group12 remains in_progress for bounded alternate radio/stored-body audit,11/15 vendor groups complete.",
+      "sources": [
+        "oxy2-models/encrypted/types.ts",
+        "oxy2-models/encrypted/native.ts",
+        "oxy2-models/encrypted/device.ts",
+        "oxy2-models/encrypted/README.md",
+        "cipher-owner.ts",
+        "ownership.ts",
+        "command-session.ts",
+        "auth.ts",
+        "oxy-auto/types.ts",
+        "oxy-auto/native.ts",
+        "oxy-auto/device.ts",
+        "bounded-queue.ts",
+        "oxy-s3/codec.ts",
+        "client.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/viatom/oxy2-models",
+        "health-codec/local/viatom",
+        "health-codec-node/viatom"
+      ]
+    },
+    {
+      "kind": "file",
+      "status": "Selected OxyII SDK1.3.9 PpgFile138 stored baseline implemented:explicit version/type pins,complete header/raw unresolved seconds,all1/2/3/4-byte v3 accuracy-mask words and selected non-v3 u16 branch. Typed finite getPpg/getProfile/native cursor preserve flat native counts,Java signed32 zero-copy view,raw bytes and source ownership without channel/calibration/cadence inference. BP3 pressure and OxyII PPG now share one native-word header/scalar decoder.12 new main+79 affected BP3/OxyII demand/file/auth/HID regressions,one actual authenticated worker HTTP+one BP3 worker regression;strict public hints. Static radio audit confirms common Oxy four-boolean automatic is inherited no-op;doed selects A5 demand,not17..20 compatibility. No SDK/backend installation or physical claim. Group12 remains in_progress for common Oxy A5 demand and S3 stored sleep;11/15 vendor groups complete.",
+      "sources": [
+        "oxy2-models/ppg-recording.ts",
+        "oxy2-models/ppg-recording-device.ts",
+        "native-word-file.ts",
+        "bp3/codec.ts",
+        "bp3/types.ts",
+        "oxy2-models/README.md"
+      ],
+      "entrypoints": [
+        "health-codec/local/viatom/oxy2-models",
+        "health-codec/local/viatom"
+      ]
+    },
+    {
+      "kind": "bluetooth",
+      "status": "Selected common-Oxy A5/E8FB plaintext demand baseline implemented across the shared35-model table:required stable binary INFO,combined04/raw05/0701,complete readonly12-byte SDK config,typed02 parameters/optional native sleep and explicit host-prepared F1/F2/F3/F4 files. Native A5 file envelope is distinct from common OxyFile40 stored body;metadata/types retain both choices. One canonical demand session now has internal config/parameter/live bindings;public generic contracts remain unchanged. Shared A5 option snapshot deduplicates common/OxyII pins without coupling model/auth policies.14 new main+111 affected generic/classic/FE60/OxyII/file/auth/HID/PPG regressions,one new authenticated worker HTTP+two worker+11 cipher regressions;strict native/model/config/parameter/type hints. No automatic/common private-auth/clock/config/measurement writes,backend download or physical claim. Group12 S3-specific stored sleep is next;11/15 vendor groups complete.",
+      "sources": [
+        "oxy-models/a5/types.ts",
+        "oxy-models/a5/codec.ts",
+        "oxy-models/a5/native.ts",
+        "oxy-models/a5/device.ts",
+        "oxy-models/a5/README.md",
+        "a5-binding.ts",
+        "client.ts",
+        "device.ts",
+        "oxy-models/profiles.ts",
+        "binary-identity.ts",
+        "oxy-s3/codec.ts",
+        "oxy2-models/native.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/viatom/oxy-models",
+        "health-codec/local/viatom"
+      ]
+    },
+    {
+      "kind": "file",
+      "status": "Selected S3 stored sleep/oximetry implemented through one explicit header80 or10-header/88-trailer reader,strict version/type/size/count/model/channel pins and preserve-only checksum policy. Complete raw header/trailer/native summary words/calendar and four-byte SpO2/pulse/motion-reminder/quiet-sleep codes survive without timezone/stage/validity inference. Finite typed getSleep/HR/SpO2/activity/profile and native cursor support supplied bytes or compact classic/A5 known-name acquisition;END and clean owned close precede parsing. Readonly S3 file facade reuses canonical demand/identity/GATT/file/lease and shared acquisition/calendar primitives.14 new main+84 affected S3/common-A5/classic/file/BP3/PPG regressions,one new two-layout authenticated worker HTTP+three worker regressions;strict public hints and65536 packed flag pairs per layout. No SDK/backend download or physical claim. S3 stored branch complete;group12 remains in_progress for bounded S2/Si product file bindings,11/15 vendor groups complete.",
+      "sources": [
+        "oxy-s3/recording-types.ts",
+        "oxy-s3/recording.ts",
+        "oxy-s3/recording-device.ts",
+        "oxy-s3/file-client.ts",
+        "file-acquisition.ts",
+        "checkme/calendar.ts",
+        "client.ts",
+        "classic-binding.ts",
+        "a5-binding.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/viatom/oxy-s3",
+        "health-codec/local/viatom"
+      ]
+    },
+    {
+      "kind": "file",
+      "status": "Selected S2/Si native files and finite recordings implemented:both S2 classic JSON INFO14/03..05/Oxy40 and declared prepared A5 E1/F1..F4/shared sleep bodies,plus all three Si models classic JSON INFO14/03..05/Oxy40. Si listing derives INFO.FileList without unsupported F1/box-INFO commands. Literal model/SDK ID/wire/INFO/body hints,raw/native clocks/flags/sleep codes and clean END/close receipts survive familiar getters/native cursors. One shared Oxy file binding,classic finite projection and S2/S3 sleep reader/projection replace copied format/session logic;canonical sleep raw kinds identify format,metadata retains product identity.13 new main+88 affected stored/automatic/classic/A5/file/PPG checks,one six-source authenticated worker HTTP+three worker regressions;strict positive/negative consumer hints. No SDK/backend download,private auth/control inference or physical claim. Group12 selected ring/overnight baseline complete;12/15 vendor groups implemented. Next group13 additional human ECG/monitor variants.",
+      "sources": [
+        "oxy-file.ts",
+        "oxy-classic-device.ts",
+        "oxy-sleep-device.ts",
+        "oxy-s2/file-client.ts",
+        "oxy-s2/recordings.ts",
+        "oxy-si/file-client.ts",
+        "oxy-si/recording-device.ts",
+        "oxy-s3/file-client.ts",
+        "oxy-s3/recording-device.ts",
+        "oxy-s3/recording.ts",
+        "oxy-s3/recording-types.ts",
+        "file-acquisition.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/viatom/oxy-s2",
+        "health-codec/local/viatom/oxy-si",
+        "health-codec/local/viatom"
+      ]
+    },
+    {
+      "kind": "bluetooth",
+      "status": "Selected ER/monitor readonly configuration and finite extra-data audit complete:typed getConfig().data across all23 ER1/ER2/ER3/Lepod policies retains original native frames/source/receipt clocks;ER1 presence-aware vibration/thresholds,ER2 signed Java vector/motion bytes and u16 windows,modern branding/reserved bytes and separate known/unknown filter-mode descriptions. One canonical config/mode codec and existing ECG native/common engine;no settings writes,implicit config reads or data-index changes. Public-helper admission matches9 ER1+9 ER2+3 ER3+2 Lepod configuration and5 mode policies. Response-only split branches,no-op monitor list/Pulsebit live and unrouted/Station labels remain explicit source limits,not guessed APIs.11 new main+131 affected focused checks and one four-family authenticated worker HTTP+two worker regressions pass;strict family/model/native hints and262144 independent Python scalar executions. Group13 selected ECG/monitor baseline implemented,13/15 Wellue groups complete;priority2 remains active,next group14 additional home thermometer/glucose/multiparameter candidates,starting AOJ-20A. No SDK/backend execution/install or physical claim.",
+      "sources": [
+        "ecg-models/profiles.ts",
+        "ecg-models/types.ts",
+        "ecg-models/native.ts",
+        "ecg-models/device.ts",
+        "ecg/device-core.ts",
+        "ecg/client.ts",
+        "ecg/device.ts",
+        "request-session.ts",
+        "file-transfer.ts",
+        "ecg/config.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/viatom/ecg-models"
+      ]
+    },
+    {
+      "kind": "file",
+      "status": "Pulsebit/HHM4 selected stored-file baseline implemented:strict17-byte index and44-byte ECG body,concrete model9/76 hints,civil/raw user-slot/summary/diagnosis/reserved data,source signed words by default and explicit SDK2x interpolation/padding provenance. Independent bounded ECG/unsigned-HR cursors feed compact common getters/native reader tools;source cadence/sample validity stay unestablished. Shared civil filename/low11 result flags now have one canonical implementation with product-specific special words.13 new main+26 affected log/name regressions and one four-source authenticated worker HTTP+two worker regressions pass;strict hints and independent Python parity for65536 source/131072 display values at three batch widths plus16 result words. No SDK/backend install or native BLE/live claim. Group13 remains in_progress for Pulsebit/HHM4 native INFO/list/download and remaining ECG/monitor audit;12/15 vendor groups implemented.",
+      "sources": [
+        "pulsebit/types.ts",
+        "pulsebit/recording.ts",
+        "pulsebit/device.ts",
+        "checkme/calendar.ts",
+        "checkme/recording-name.ts",
+        "ecg/diagnosis-flags.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/viatom/pulsebit"
+      ]
+    },
+    {
+      "kind": "bluetooth",
+      "status": "Pulsebit/HHM4 selected native-file branch implemented:INFO-only classic14 startup,required six-field string identity pins and explicit reply-counter/four-byte-size policy,list1dlc.dat through03/04/05,typed full index rows,opaque/validated recording downloads and manual-only clock16. One shared classic session/acquisition engine owns bounds/CRC/GATT/lease/counters/END/close;compact bytes/provider/native setup exposes finite typed ECG/HR/profile only after complete END and clean owned close,with literal model9/76 INFO/download/close receipts.17 new main+100 affected stored/LE/Pro/Pod regressions and one two-source native authenticated worker HTTP+three worker regressions pass;strict positive/negative hints and10 independent command/counter/CRC vectors. No SDK/backend install or live/physical claim. Pulsebit/HHM4 branch complete;group13 remains in_progress for remaining ECG/monitor model/extra-data audit;12/15 vendor groups implemented.",
+      "sources": [
+        "pulsebit/native-types.ts",
+        "pulsebit/native.ts",
+        "pulsebit/acquire.ts",
+        "pulsebit/recording.ts",
+        "pulsebit/device.ts",
+        "checkme/classic.ts",
+        "checkme/acquire.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/viatom/pulsebit"
+      ]
+    },
+    {
+      "kind": "bluetooth",
+      "status": "Selected ER/monitor readonly configuration and finite extra-data audit complete:typed getConfig().data across all23 ER1/ER2/ER3/Lepod policies retains original native frames/source/receipt clocks;ER1 presence-aware vibration/thresholds,ER2 signed Java vector/motion bytes and u16 windows,modern branding/reserved bytes and separate known/unknown filter-mode descriptions. One canonical config/mode codec and existing ECG native/common engine;no settings writes,implicit config reads or data-index changes. Public-helper admission matches9 ER1+9 ER2+3 ER3+2 Lepod configuration and5 mode policies. Response-only split branches,no-op monitor list/Pulsebit live and unrouted/Station labels remain explicit source limits,not guessed APIs.11 new main+131 affected focused checks and one four-family authenticated worker HTTP+two worker regressions pass;strict family/model/native hints and262144 independent Python scalar executions. Group13 selected ECG/monitor baseline implemented,13/15 Wellue groups complete;priority2 remains active,next group14 additional home thermometer/glucose/multiparameter candidates,starting AOJ-20A. No SDK/backend execution/install or physical claim.",
+      "sources": [
+        "ecg/axis.ts",
+        "ecg/client.ts",
+        "ecg/types.ts",
+        "ecg/device-core.ts",
+        "ecg-models/profiles.ts",
+        "ecg-models/native.ts",
+        "ecg-models/device.ts",
+        "request-session.ts",
+        "ecg/config.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/viatom/ecg-models"
+      ]
+    },
+    {
+      "kind": "bluetooth",
+      "status": "ECN110 selected explicit push/control baseline implemented alongside demand through one canonical native engine/common projection: acknowledged01/02 realtime and04/05 collection, optional explicit startup, typed raw ACK/last-command metadata and bounded O(1)06/08 packet FIFO. Packet/byte overflow fails closed without overwrite; fragment/burst/interleaved command/file/abort/close lifetimes preserve raw unsigned/signed bytes and host clocks. Common ECG/activity consume push without native polls; diagnosis/state/files remain explicit requests. Source correction:standalone03 minimum4 plus preserved extensions,distinct from waveform state10.16 new main+115 affected focused checks and one authenticated worker HTTP+two worker regressions pass;strict demand/stream method/getter hints,65536 independent four-byte status vectors,12 control packets and256 receive-CRC entries. No SDK/backend execution/install,auto stop or physical acquisition-state claim. ECN selected demand/push/control branch complete;priority2/group13 remains active for readonly ER/monitor config/extra-data audit,12/15 Wellue groups implemented.",
+      "sources": [
+        "ecn/types.ts",
+        "ecn/codec.ts",
+        "ecn/native.ts",
+        "ecn/device.ts",
+        "request-session.ts",
+        "file-transfer.ts",
+        "ownership.ts",
+        "bounded-queue.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/viatom/ecn",
+        "health-codec/local/viatom"
+      ]
+    },
+    {
+      "kind": "codec",
+      "status": "ECN110 standalone state4+extensions,distinct waveform state10/channel-major bytes,strict bounded diagnosis JSON/exact UTF8 file slots;raw fields/unknown units retained.",
+      "sources": [
+        "ecn/types.ts",
+        "ecn/codec.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/viatom/ecn"
+      ]
+    },
+    {
+      "kind": "codec",
+      "status": "Selected ER1/ER2/ER3/Lepod readonly config00/09 and separate modern mode00 typed codecs,source presence/signed bytes/reserved/unknown values preserved;public helper admission matches23 config and5 mode policies.",
+      "sources": [
+        "ecg/config.ts",
+        "ecg/types.ts",
+        "ecg/client.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/viatom/ecg-models",
+        "health-codec/local/viatom"
+      ]
+    },
+    {
+      "kind": "bluetooth",
+      "status": "AOJ-20A selected model18 readonly info/live/error/history baseline implemented in its own AA01/XOR protocol folder/public entry. INFO-only D5 setup,typed raw high-nibble battery/decimal-byte version/modes,passive C1/CE FIFO,explicit D1 temperature request and complete D3/C3 history with source short terminators,extended rows,minute-civil dates and exact raw frames. Familiar temperature/error/events/profile handles and native .api.connection() share canonical GATT/command/lease/O(1) queue/calendar/RPC engines. No native serial/counter/UTC/validity/whole-snapshot inference;no automatic clock/measurement poll or deletion.19 new main+51 focused shared regressions and one authenticated live/history worker HTTP+two worker regressions pass;strict hints,131072 independent scalar executions,512 fixed-header cases and3 exact requests. No SDK/backend execution/install or physical claim. Group14 now in_progress,AOJ baseline complete,next AP-20/AP-20-WPS;13/15 Wellue groups implemented,priority2 active.",
+      "sources": [
+        "aoj20a/types.ts",
+        "aoj20a/codec.ts",
+        "aoj20a/native.ts",
+        "aoj20a/device.ts",
+        "command-session.ts",
+        "bounded-queue.ts",
+        "ownership.ts",
+        "checkme/calendar.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/viatom/aoj20a",
+        "health-codec/local/viatom"
+      ]
+    },
+    {
+      "kind": "codec",
+      "status": "AOJ-20A selected AA01/XOR frame/info/temperature/error/history prefixes with fixed C1/CE overrides,BE16/scalar/source-f32 preservation,minute-civil calendar and extended rows.",
+      "sources": [
+        "aoj20a/types.ts",
+        "aoj20a/codec.ts",
+        "checkme/calendar.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/viatom/aoj20a"
+      ]
+    },
+    {
+      "kind": "bluetooth",
+      "status": "AP-20/AP-20-WPS selected SDK41/100 plaintext local baseline implemented:FFB0/FFB2 duplex,pinned serial+INFO-only setup,all four oxygen/nasal parameter/wave feeds,quarter battery,five read-only config selectors and explicit feed ACK controls with swapped nasal IDs. Full pulse/flow/snore words,raw bytes/extensions/flags,nominal rates,unknown units and independent host indices preserved. Typed common SpO2/HR/PPG/respiration/events/profile and canonical .api.connection() reuse shared AA55/GATT/command/lease/O(1) queue/RPC engines;explicit byte/count bounds and fault cleanup.14 new+48 related main=62 and1 new+2 related worker HTTP=3 pass;strict hints,196608 Python struct scalar executions,16 request vectors and256 independent CRC entries. No auto clock/settings writes,polls/history invention,SDK/backend install/execution or physical acceptance claim. Group14 AOJ and AP20 family baselines complete,next Bioland-BGM;13/15 Wellue model groups implemented,priority2 active.",
+      "sources": [
+        "ap20/types.ts",
+        "ap20/codec.ts",
+        "ap20/native.ts",
+        "ap20/device.ts",
+        "ap20/README.md",
+        "pc-oximetry/codec.ts",
+        "command-session.ts",
+        "bounded-queue.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/viatom/ap20",
+        "health-codec/local/viatom"
+      ]
+    },
+    {
+      "kind": "codec",
+      "status": "AP20 explicit AA55 sensor/query/config/ACK prefixes;all native oxygen/nasal words,raw flags/extensions and documented/unknown timing preserved.",
+      "sources": [
+        "ap20/types.ts",
+        "ap20/codec.ts",
+        "pc-oximetry/codec.ts",
+        "five-byte-wave.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/viatom/ap20"
+      ]
+    },
+    {
+      "kind": "bluetooth",
+      "status": "Bioland-BGM selected SDK82 local glucose baseline implemented in its own55/sum-plus2 protocol folder/public entry. Explicit SDK139 service1000/write1001/notify1002,manufacturerREADME1003 conflict recorded without fallback. Passive zero-write setup,optional explicit clock-bearing INFO,full typed INFO/glucose/countdown/no-data/handshake/opaque data and native latest03 requests. Complete glucoseLE16 and SDK-f32/18,raw reserved/serial/extensions,invalid civil-minute dates and host receipt/source fields retained. Familiar passive glucose/events/profile plus canonical .api.connection() reuse shared GATT/command/lease/O(1) ring/calendar/pull/RPC;strict count/backing-byte limits and fault cleanup.15 new+33 affected main=48 and1 new+2 worker HTTP regressions=3 pass;strict hints,65536 Python struct numeric rows and512 clock request packets. No generated clock,poll/history/stop/settings fiction,SDK/backend install/execution or physical acceptance claim. Group14 now AOJ/AP20/Bioland baselines implemented (4/10 labels),next PC-100;13/15 Wellue groups implemented,priority2 active.",
+      "sources": [
+        "bioland/types.ts",
+        "bioland/codec.ts",
+        "bioland/native.ts",
+        "bioland/device.ts",
+        "bioland/README.md",
+        "command-session.ts",
+        "bounded-queue.ts",
+        "checkme/calendar.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/viatom/bioland",
+        "health-codec/local/viatom"
+      ]
+    },
+    {
+      "kind": "codec",
+      "status": "Bioland55 total-length sum-plus2 framing,explicit clock-bearing5A INFO/latest requests and full glucose/INFO/countdown/no-data/handshake data with civil-minute clocks.",
+      "sources": [
+        "bioland/types.ts",
+        "bioland/codec.ts",
+        "checkme/calendar.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/viatom/bioland"
+      ]
+    },
+    {
+      "kind": "bluetooth",
+      "status": "PC-100 selected SDK17 multiparameter baseline implemented:FFF0/FFF2/FFF1,pinned FF01 identity/FF10 native ID/51 INFO-only setup,complete BP result/error/progress and oxygen/pulse/variable-length PPG,read-only BP unit and explicit cuff state controls. Typed auxiliary temperature/glucose counts,module statuses/states and opaque messages remain accessible with unknown units explicit;full raw words/flags/extensions/source clocks preserved. Shared AA55 framing,hex-nibble and fixed/variable byte-wave primitives,command ownership,O(1) byte/count ring,pull/RPC and worker server reused;no generated clock,polls,cuff action on setup or SDK/backend runtime.17 new+80 affected main=97 and1 new+2 worker HTTP regressions=3 pass;strict hints,393216 independent Python scalar executions/6 request packets. Other units/firmware/physical gates remain explicit. Group14 AOJ/AP20/Bioland/PC100 baselines complete (5/10 labels),next PC_300SNT/PC_300SNT-BLE/GM_300SNT;13/15 Wellue groups implemented,priority2 active.",
+      "sources": [
+        "pc100/types.ts",
+        "pc100/codec.ts",
+        "pc100/native.ts",
+        "pc100/device.ts",
+        "pc100/README.md",
+        "pc-oximetry/codec.ts",
+        "pc-oximetry/gatt.ts",
+        "five-byte-wave.ts",
+        "command-session.ts",
+        "bounded-queue.ts",
+        "pc-oximetry/module.ts",
+        "packed-bp.ts",
+        "sdk-text.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/viatom/pc100",
+        "health-codec/local/viatom"
+      ]
+    },
+    {
+      "kind": "codec",
+      "status": "PC100 command/state-specific AA55 public BP/oxygen and auxiliary module/native identity/INFO;variable wave/source-packed counts/flags and unknown units retained.",
+      "sources": [
+        "pc100/types.ts",
+        "pc100/codec.ts",
+        "pc-oximetry/codec.ts",
+        "five-byte-wave.ts",
+        "pc-oximetry/module.ts",
+        "packed-bp.ts",
+        "sdk-text.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/viatom/pc100"
+      ]
+    },
+    {
+      "kind": "bluetooth",
+      "status": "Group15 PC300-handler expansion implemented for five explicit SDK BLE selections:PC-200-BLE104,CMI_PC303122,PC-200186,QC-200187,DUAL-SPP191. One canonical frozen profile table now owns all9 model names/IDs/GATT policies;derived generic model/SDK-ID literals survive native metadata/getInfo,common getProfile and .api.connection(). Existing full ECG/BP/OXY/PPG/glucose/temperature/native data and finite controls reuse the same parser/session/pins/queue/worker engine. All9 registry cases and11 public helper admission gates agree;DUAL-SPP is reviewed BLE only,no ClassicSPP/serial emulation or blanket sensor availability claim.5 new+50 affected main=55 and1 new five-device worker HTTP+2 worker regressions=3 pass;strict hints,independent source-table parity and shared458752 sensor/25request reference parity. Group15 first branch complete,next MD1000AF4 separate transport. Wellue14/15 groups,priority2 active;physical/account acceptance remains priority1,last.",
+      "sources": [
+        "pc300/types.ts",
+        "pc300/codec.ts",
+        "pc300/native.ts",
+        "pc300/device.ts",
+        "pc300/README.md",
+        "pc-oximetry/module.ts",
+        "pc-oximetry/codec.ts",
+        "pc-oximetry/gatt.ts",
+        "packed-bp.ts",
+        "five-byte-wave.ts",
+        "command-session.ts",
+        "bounded-queue.ts",
+        "pc300/profiles.ts",
+        "sdk-text.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/viatom/pc300",
+        "health-codec/local/viatom"
+      ]
+    },
+    {
+      "kind": "codec",
+      "status": "PC300 source ECG53prefix/25words/packetdigit/SDKfloat,INFO length policies,BP/OXY/PPG/glucoseBCD/temperature/native analytes/status/control data;all raw fields and unknown units retained.",
+      "sources": [
+        "pc300/types.ts",
+        "pc300/codec.ts",
+        "pc-oximetry/module.ts",
+        "packed-bp.ts",
+        "five-byte-wave.ts",
+        "pc300/profiles.ts",
+        "sdk-text.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/viatom/pc300"
+      ]
+    },
+    {
+      "kind": "bluetooth",
+      "status": "PoctorM3102 selected SDK79 passive local baseline implemented in its own isolated BLE/CRLF folder and public entry. Exact nine-field and limit layouts,all glucose/ketone/uric-acid units,raw fields/bytes,nullable invalid numbers/civil-minute dates and separate SDK fallback/overflow diagnostics preserved. Compact Lo versus source trailing-CRLF Hi fallback is explicit;no canonical values or analytes fabricated. Strict split/coalesced UTF8/CRLF parser,fixed scratch,field/input/frame limits and byte/count-bounded shared FIFO reuse GATT/session/ownership/pull/RPC/worker primitives. Familiar glucose/events/profile and canonical .api.connection();zero setup/native writes,no invented query/history/identity/clock/acquisition controls or backend dependency.15 new+34 affected main=49 and1 new+2 worker HTTP regressions=3 pass;strict hints,196608 independent Python raw/numeric rows and23 fallback/overflow boundary cases. Physical/current-firmware/mobile acceptance remains priority1,last. Group14 original candidates9/10 implemented,plus GM BLE sibling,next VTM AD5;13/15 Wellue groups implemented,priority2 active.",
+      "sources": [
+        "poctor/types.ts",
+        "poctor/codec.ts",
+        "poctor/native.ts",
+        "poctor/device.ts",
+        "poctor/README.md",
+        "command-session.ts",
+        "bounded-queue.ts",
+        "checkme/calendar.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/viatom/poctor",
+        "health-codec/local/viatom"
+      ]
+    },
+    {
+      "kind": "codec",
+      "status": "Poctor SDK79 strictCRLF UTF8/comma records,nine-field and Lo/Hi layouts,all3 analytes/raw/unknown/civil-minute fields,canonical nulls and separate SDK fallback/overflow diagnostics.",
+      "sources": [
+        "poctor/types.ts",
+        "poctor/codec.ts",
+        "checkme/calendar.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/viatom/poctor"
+      ]
+    },
+    {
+      "kind": "bluetooth",
+      "status": "VTM AD5 selected SDK50 local baseline implemented in its own isolated BLE/fixed-frame folder and public entry. Full unsigned hr1/hr2,command,eight native serial bytes,strict nullable UTF8/Java trim and ignored tail retained;channel roles/wire units/sentinels not guessed. Fixed17 FF FC parser handles split/coalesced records with explicit header-only integrity and resource bounds. Selected link/optional exact8byte serial pin/stable first report,one byte/count FIFO and canonical shared session/ownership/pull/RPC reuse. Familiar HR/events/profile with native channel labels and .api.connection();passive default or deliberate realtime startup,exact source start/stop packets,SDK2000ms delay,serialized bounded transport-write-only receipts,no automatic stop/poll/clock/SDK backend.15 new+31 affected main=46 and1 new+2 related worker HTTP=3 pass;strict hints,65536 independent Python raw/channel/serial/tail rows and2control vectors. Physical/current-firmware/mobile acceptance remains priority1,last. Group14 all10 original labels implemented plus extra GM BLE;14/15 Wellue groups complete,next group15 remaining relevant human-model audit;priority2 active.",
+      "sources": [
+        "ad5/types.ts",
+        "ad5/codec.ts",
+        "ad5/native.ts",
+        "ad5/device.ts",
+        "ad5/README.md",
+        "command-session.ts",
+        "bounded-queue.ts",
+        "ad5/session.ts",
+        "ad5/device-core.ts",
+        "fixed-frame.ts",
+        "pc-oximetry/gatt.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/viatom/ad5",
+        "health-codec/local/viatom"
+      ]
+    },
+    {
+      "kind": "codec",
+      "status": "AD5 SDK50 fixed17 FF FC,unsigned HR1/HR2,raw serial/command/tail,strictUTF8/Java-trim policy and exact start/stop source controls;unknown units/roles/clock explicit.",
+      "sources": [
+        "ad5/types.ts",
+        "ad5/codec.ts",
+        "fixed-frame.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/viatom/ad5"
+      ]
+    },
+    {
+      "kind": "bluetooth",
+      "status": "MD1000AF4 selected SDK12 local BLE baseline implemented in its own folder/public entry with5500service/5501duplex write-notify. Separate frozen source profile/literal metadata/common/native factories share one canonical AD5 codec,owned bounded session and typed device-core;SDK50 binding remains separate with no probing/alias/transport fallback. Full two native HR bytes,command,raw8byte serial/strict nullable UTF8/Java trim and ignored tail preserved;roles/units/clock/continuity not guessed. Familiar HR/events/profile and canonical .api.connection(),passive default or explicit delayed realtime startup/source controls with transport-only receipts. Shared serial pins,byte/count FIFO,abort/deadline/cleanup/quarantine and worker HTTP preserved;no SDK/backend download or automatic stop/poll/clock.12 new+30 related main=42 and1 new+2 related worker HTTP=3 pass;strict hints,65536 shared independent Python raw/channel/serial/tail rows and2control vectors. Group15 branch2/9 complete,next FHR-666(BLE);Wellue14/15 model groups,priority2 active,physical/account acceptance priority1,last.",
+      "sources": [
+        "md1000/types.ts",
+        "md1000/native.ts",
+        "md1000/device.ts",
+        "md1000/README.md",
+        "ad5/types.ts",
+        "ad5/codec.ts",
+        "ad5/session.ts",
+        "ad5/device-core.ts",
+        "command-session.ts",
+        "bounded-queue.ts",
+        "fixed-frame.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/viatom/md1000",
+        "health-codec/local/viatom"
+      ]
+    },
+    {
+      "kind": "codec",
+      "status": "MD1000SDK12 uses canonical Ad5Data fixed17FFFC parser/raw HR/serial/tail and finite source controls;shared canonical codec/type names,no duplicate parser or meanings invented.",
+      "sources": [
+        "md1000/types.ts",
+        "ad5/types.ts",
+        "ad5/codec.ts",
+        "fixed-frame.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/viatom/md1000"
+      ]
+    },
+    {
+      "kind": "bluetooth",
+      "status": "FHR-666(BLE) selected SDK28 passive local status/audio baseline implemented in its own AE30/AE01/AE02 protocol folder/public entry. Exact A55A/12bit length with source15-extra-byte rule,all raw upperflags/trailer/unparsed bytes retained;no guessed checksum or resync. Full status HR/volume/strength/battery/source name with unsigned counts/documented-range flags,opaque short/unknown reports and unedited audio encoding/rate/channels unspecified. Shared SDK signed-byte text primitive extracted for FHR/PC100/PC300 without altering family trim policies. Typed familiar HR/audio/events/profile and canonical .api.connection(),selected link/optional4byte name pin,one byte/count FIFO,host-only encoded-byte cursor and shared owned cleanup/worker HTTP. Zero native writes/queries/polls/clock/PCM/backend invention;reported product name is not serial/authenticity.15 new+35 related main=50 and1 new+2 related worker HTTP=3 pass;strict hints,65536 independent Python status/name/scalar rows and4093 raw audio/length/flag/trailer rows. Group15 branch3/9 complete,next VCOMIN;Wellue14/15 groups,priority2 active,physical/account acceptance priority1,last.",
+      "sources": [
+        "fhr666/types.ts",
+        "fhr666/codec.ts",
+        "fhr666/native.ts",
+        "fhr666/device.ts",
+        "fhr666/README.md",
+        "sdk-text.ts",
+        "command-session.ts",
+        "bounded-queue.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/viatom/fhr666",
+        "health-codec/local/viatom"
+      ]
+    },
+    {
+      "kind": "codec",
+      "status": "FHR666 exact A55A/12bit length15-extra-byte framing,status scalar/signed-Java-byte name/raw fields,unedited unknown-encoding audio and typed opaque records;no checksum/PCM/clock/control invented.",
+      "sources": [
+        "fhr666/types.ts",
+        "fhr666/codec.ts",
+        "sdk-text.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/viatom/fhr666"
+      ]
+    },
+    {
+      "kind": "bluetooth",
+      "status": "VCOMIN selected SDK21 passive local baseline implemented in its own FFF0/FFF2/FFF1 folder/public entry. Exact fixed5-byte55AA command/HR1/HR2 source reports;common getHeartRate reproduces SDK byte4/hr2 publication,while hr1/command/all raw bytes remain native. No16bit combination,channel role/unit/sentinel/range/clock/identity or query/control guessed. One bounded fixed-header framer extracted for VCOMIN5/AD5-MD100017 policies with separate mappings;shared FFFconstants,owned command lifetime/ring/pull/RPC/worker reused. Typed HR/events/profile and canonical .api.connection(),selected-link pin,exact13byte record accounting,passive zero-write and shared abort/deadline/cleanup/quarantine.12 new+27 related main=39 and1 new+2 related worker HTTP=3 pass;strict hints,65536 independent raw/HR-pair/command/SDK-publication rows and shared AD5-MD1000 reference parity. Group15 branch4/9 complete,next VTM20F;Wellue14/15 groups,priority2 active,physical/account acceptance priority1,last.",
+      "sources": [
+        "vcomin/types.ts",
+        "vcomin/codec.ts",
+        "vcomin/native.ts",
+        "vcomin/device.ts",
+        "vcomin/README.md",
+        "fixed-frame.ts",
+        "pc-oximetry/gatt.ts",
+        "command-session.ts",
+        "bounded-queue.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/viatom/vcomin",
+        "health-codec/local/viatom"
+      ]
+    },
+    {
+      "kind": "codec",
+      "status": "VCOMIN SDK21 fixed5-byte55AA reports retain command/hr1/hr2/raw;SDK HR2 publication explicit,shared bounded fixed-framer and no checksum/range/time/identity inference.",
+      "sources": [
+        "vcomin/types.ts",
+        "vcomin/codec.ts",
+        "fixed-frame.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/viatom/vcomin"
+      ]
+    },
+    {
+      "kind": "bluetooth",
+      "status": "VTM 20F selected SDK15 passive local baseline implemented in its own FFE0/FFF2/FFE4 folder/public entry. Full FE/u8-total-length/raw-trailer frames,SpO2/full BE16 pulse/PI with exact double and SDK float32 views,one full-byte published PPG point/status/bar/independent source sequences and typed opaque short/unknown reports preserved. Advertised ranges and nominal1/50Hz remain separate from raw values/host clocks;no masking,inversion,checksum,native identity/time/continuity or query/control invented. Familiar typed oxygen/HR/PPG/events/profile and canonical .api.connection(),bounded readBatch on one FIFO,exact array-byte accounting and shared owned session/ring/pull/RPC/worker. Frozen FFE constants now canonical across separate VTM/AD5 wire policies.15 new+30 related main=45 and1 new+2 worker HTTP regressions=3 pass;strict hints,131072 independent Python scalar/wave/status rows and12 public protocol/API source hashes. Zero native writes or vendor backend/SDK execution/install. Group15 branch5/9 complete,next LEM1;Wellue14/15 groups,priority2 active,physical/account acceptance priority1,last.",
+      "sources": [
+        "vtm20f/types.ts",
+        "vtm20f/codec.ts",
+        "vtm20f/native.ts",
+        "vtm20f/device.ts",
+        "vtm20f/README.md",
+        "pc-oximetry/gatt.ts",
+        "command-session.ts",
+        "bounded-queue.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/viatom/vtm20f",
+        "health-codec/local/viatom"
+      ]
+    },
+    {
+      "kind": "codec",
+      "status": "VTM20F SDK15 FE/u8-total-length parameters/fullBE16 pulse/PI and raw full-byte wave/status/opaque reports;no checksum/clock/inversion/range masking invented.",
+      "sources": [
+        "vtm20f/types.ts",
+        "vtm20f/codec.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/viatom/vtm20f"
+      ]
+    },
+    {
+      "kind": "bluetooth",
+      "status": "LEM1 selected SDK27 read-only local baseline implemented in its own FFB0/FFB1/FFB2 folder/public entry. Complete battery/heat/massage mode/level/configured-duration status and observed scalar/raw/opaque reports;not a sensor waveform monitor. Passive setup,explicit source80->81 status and02/00 battery queries,exact CRC8/07 zero-checksum-slot request quirk and raw unvalidated incoming reserved/trailer bytes. Six-byte INFO admission fixes SDK five-byte guard/six-byte read;unknown enums stay nullable,full unsigned fields/SDK true-only-one boolean/range flags preserved. Typed common profile/events and canonical .api.connection() with info/battery queries,single/batch reads and bounded owned FIFO/session/worker. No actuation/settings,clock,polling,identity/time/history/waveform invention or backend runtime.15 new+29 related main=44 and1 new+2 worker HTTP regressions=3 pass;strict hints,65536 independent Python status rows,256 source CRC entries,two exact requests and10 public class hashes. Group15 branch6/9 complete,next LPM311;Wellue14/15 groups,priority2 active,physical/account acceptance priority1,last.",
+      "sources": [
+        "lem/types.ts",
+        "lem/codec.ts",
+        "lem/native.ts",
+        "lem/device.ts",
+        "lem/README.md",
+        "codec.ts",
+        "command-session.ts",
+        "bounded-queue.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/viatom/lem",
+        "health-codec/local/viatom"
+      ]
+    },
+    {
+      "kind": "codec",
+      "status": "LEM1 SDK27 complete status/observed setting/battery/raw/opaque frames and finite readonly queries;source CRC8/07 zero-slot quirk and six-byte status admission;no actuation/incoming integrity/physiological sensor fiction.",
+      "sources": [
+        "lem/types.ts",
+        "lem/codec.ts",
+        "codec.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/viatom/lem"
+      ]
+    },
+    {
+      "kind": "bluetooth",
+      "status": "LPM311 selected SDK78 local lipid baseline implemented in its own FFE0/FFE1duplex folder/public entry. Complete44-byte source date/reported cholesterol-HDL-triglyceride hex/unit/user fields,strict unsigned/signed/missing/nullable values and separate SDK fallback/calculated LDL-ratio/display views. Case-sensitive lowercase-f sentinel,unknown unit semantics,permissive ASCII SDK hex,Java UTF8/trim and invalid civil dates retained without clinical/timezone invention. Familiar typed lipids/getLipids,events/profile and canonical .api.connection(),explicit delayed ASCII connect request with no ACK/end/count/completeness claim. Shared fixed-framer now supports explicit size-only policy;header families unchanged. Bounded byte-string-count FIFO/batches,owned session/cleanup/worker HTTP,no backend runtime.15 new+48 relevant main=63 and1 new+2 worker HTTP regressions=3 pass;strict hints,65536 independent composite panels/196608 analyte decodes with derived/display parity,exact request and10 source-class hashes. Group15 branch7/9 complete,next read-only ventilator data then original127-label closure;Wellue14/15 groups,priority2 active,physical/account acceptance priority1,last.",
+      "sources": [
+        "lpm311/types.ts",
+        "lpm311/codec.ts",
+        "lpm311/native.ts",
+        "lpm311/device.ts",
+        "lpm311/README.md",
+        "fixed-frame.ts",
+        "checkme/calendar.ts",
+        "command-session.ts",
+        "bounded-queue.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/viatom/lpm311",
+        "health-codec/local/viatom"
+      ]
+    },
+    {
+      "kind": "codec",
+      "status": "LPM311 SDK78 size-only44 records,complete raw/strict reported lipid values and separate SDK-derived/fallback/display semantics;exact delayed ASCII connect query,no checksum/end/identity inference.",
+      "sources": [
+        "lpm311/types.ts",
+        "lpm311/codec.ts",
+        "fixed-frame.ts",
+        "checkme/calendar.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/viatom/lpm311"
+      ]
+    },
+    {
+      "kind": "bluetooth",
+      "status": "Ventilator selected plaintext read-only baseline reconciled for R20/107,R21/115,R10/116,R11/117,LERES/108:5/5 substeps resolved. Telemetry,6 metadata/settings reads,directory/bounded successful-END files and complete314 aggregate statistics/native/common/worker routes implemented. Encrypted-session audit completed with explicit requires-session-contract gate;native encrypted access remains unimplemented,no OxyII auth-policy assumption or private bootstrap material copied. Single frozen access descriptor and strict canonical connection-option validation now reject unknown/security/undefined/nonenumerable/symbol options before link opening across native/live/stored wrappers;protected packets erase owned copies,cancel reads/transfers and never enter events/errors.7 new+42 affected main=49 and1 expanded+2 related worker HTTP=3 pass;strict gate/model/type hints,7 new public security class pins and fresh5model registry reconciliation. Final method/format/units/clocks/limits/backend/access ledger complete;historical substeps point to one current closure owner. Group15 now8/9 branches,Wellue14/15 groups,priority2 active;next original127-label inventory closure. Native encryption is an explicit open follow-up,physical/account acceptance priority1,last.",
+      "sources": [
+        "ventilator/types.ts",
+        "ventilator/codec.ts",
+        "ventilator/native.ts",
+        "ventilator/device.ts",
+        "ventilator/README.md",
+        "codec.ts",
+        "types.ts",
+        "command-session.ts",
+        "bounded-queue.ts",
+        "ventilator/metadata-types.ts",
+        "ventilator/metadata.ts",
+        "ventilator/codes.ts",
+        "ventilator/record-types.ts",
+        "ventilator/records.ts",
+        "ventilator/statistics-device.ts",
+        "file-transfer.ts",
+        "ventilator/access.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/viatom/ventilator",
+        "health-codec/local/viatom"
+      ]
+    },
+    {
+      "kind": "codec",
+      "status": "Selected five-model plaintext ventilator baseline reconciled:full typed telemetry/metadata/directories/raw files/statistics and finite common/worker access;encrypted audit complete with requires-session-contract gate,not encrypted implementation;physical acceptance deferred.",
+      "sources": [
+        "ventilator/types.ts",
+        "ventilator/codec.ts",
+        "codec.ts",
+        "ventilator/metadata-types.ts",
+        "ventilator/metadata.ts",
+        "ventilator/codes.ts",
+        "ventilator/record-types.ts",
+        "ventilator/records.ts",
+        "ventilator/statistics-device.ts",
+        "file-transfer.ts",
+        "ventilator/access.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/viatom/ventilator"
+      ]
+    },
+    {
+      "kind": "file",
+      "status": "Selected five-model plaintext ventilator baseline reconciled:full typed telemetry/metadata/directories/raw files/statistics and finite common/worker access;encrypted audit complete with requires-session-contract gate,not encrypted implementation;physical acceptance deferred.",
+      "sources": [
+        "ventilator/record-types.ts",
+        "ventilator/records.ts",
+        "ventilator/statistics-device.ts",
+        "file-transfer.ts",
+        "ventilator/access.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/viatom/ventilator",
+        "health-codec/local/viatom"
+      ]
+    },
+    {
+      "kind": "bluetooth",
+      "status": "BBSM BS1/185 selected plaintext readonly live/INFO/config/battery/directory/F2-F4/source opaque FileContent/native-saved/common/access baseline reconciled. Canonical frozen access contract/strict before-I/O option boundaries;native encryption requires-session-contract,not implemented. No stored sensor schema/firmware/physical acceptance claimed.",
+      "sources": [
+        "bbsm-bs1/types.ts",
+        "bbsm-bs1/codec.ts",
+        "bbsm-bs1/native.ts",
+        "bbsm-bs1/device.ts",
+        "a5-readonly.ts",
+        "sdk-info.ts",
+        "command-session.ts",
+        "bounded-queue.ts",
+        "bbsm-bs1/record-types.ts",
+        "bbsm-bs1/records.ts",
+        "bbsm-bs1/file-device.ts",
+        "file-transfer.ts",
+        "bbsm-bs1/access.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/viatom/bbsm-bs1",
+        "health-codec/local/viatom"
+      ]
+    },
+    {
+      "kind": "file",
+      "status": "BBSM BS1 complete public source FileContent DTO/opaque bytes,finite native or snapshotted saved events/profile;acknowledged END and clean native close before readiness,shared authoritative buffer. No stored sensor/time schema or whole-file checksum supplied by public SDK.",
+      "sources": [
+        "bbsm-bs1/record-types.ts",
+        "bbsm-bs1/records.ts",
+        "bbsm-bs1/file-device.ts",
+        "bbsm-bs1/native.ts",
+        "file-transfer.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/viatom/bbsm-bs1",
+        "health-codec/local/viatom"
+      ]
+    }
+  ],
+  "shared": [
+    {
+      "path": "../../transports/bluetooth/command-gatt.ts",
+      "purpose": "Canonical selected GATT ownership,notifications,writes and close fencing"
+    },
+    {
+      "path": "../../api/pull.ts",
+      "purpose": "Canonical typed exclusive demand cursor and raw/common projections"
+    },
+    {
+      "path": "../../rpc/wire.ts",
+      "purpose": "Native typed-array transport through existing worker/server"
+    },
+    {
+      "path": "../../local/ports.ts",
+      "purpose": "Canonical HID ownership,bounded native report ring,passive read cancellation/fault observation and close fencing"
+    },
+    {
+      "path": "ownership.ts",
+      "purpose": "One host byte-link owner across oximetry and ECG payload families"
+    },
+    {
+      "path": "checkme/classic.ts",
+      "purpose": "Canonical classic LE/Pod native session;profile-specific pins/allowed methods"
+    },
+    {
+      "path": "checkme/acquire.ts",
+      "purpose": "Canonical bounded native file/END/fenced-close composition before finite common readers"
+    },
+    {
+      "path": "checkme/calendar.ts",
+      "purpose": "Canonical civil record-date validation without UTC inference"
+    },
+    {
+      "path": "command-session.ts",
+      "purpose": "Canonical owned command/push lifecycle with immutable protocol-specific GATT,bounded request/send-only writes,abort-safe operations,deadlines and cleanup/quarantine"
+    },
+    {
+      "path": "cuff-records.ts",
+      "purpose": "Canonical reviewed cuff user/base BP/ECG row fields;family widths/extensions remain local"
+    },
+    {
+      "path": "file-acquisition.ts",
+      "purpose": "One finite native download/END/clean-close composition through family-specific pin/factory callbacks"
+    },
+    {
+      "path": "pc-oximetry/types.ts",
+      "purpose": "One expected PC oximetry frame/data/lifecycle contract with concrete generic product hints"
+    },
+    {
+      "path": "pc-oximetry/codec.ts",
+      "purpose": "Canonical strict AA55 and complete reviewed native payloads,shared by selected PC60/PC66 bindings"
+    },
+    {
+      "path": "pc-oximetry/gatt.ts",
+      "purpose": "Frozen reviewed NUS/FFF services,selected explicitly by device policy"
+    },
+    {
+      "path": "pc-oximetry/native.ts",
+      "purpose": "One bounded O(1) PC native ring/identity/owned heartbeat composition over canonical command lifecycle"
+    },
+    {
+      "path": "pc-oximetry/device.ts",
+      "purpose": "One common metric/event/raw projection;no duplicate per-device queues"
+    },
+    {
+      "path": "bounded-queue.ts",
+      "purpose": "Canonical bounded O(1) native FIFO;no overwrite or background drain,shared by PC60/PC66/PC68"
+    },
+    {
+      "path": "owned-heartbeat.ts",
+      "purpose": "Canonical opt-in heartbeat timer with settled requests,busy skips and abort/closed cleanup across selected PC routes"
+    },
+    {
+      "path": "info38.ts",
+      "purpose": "Canonical fixed38-byte binary INFO fields;existing ASCII and explicit PF SDK UTF-8 serial policies remain separate"
+    },
+    {
+      "path": "five-byte-wave.ts",
+      "purpose": "Canonical five-byte source/low7/high-bit/extension projection;rates and alternate display views stay device-specific"
+    },
+    {
+      "path": "byte-pair-cursor.ts",
+      "purpose": "Canonical bounded finite unsigned SpO2/pulse byte-pair blocks,shared by PC68/PF10AW1 distinct recording envelopes"
+    },
+    {
+      "path": "classic-binding.ts",
+      "purpose": "One stable option/source/identity snapshot for classic model and explicit FE60 facades"
+    },
+    {
+      "path": "binary-identity.ts",
+      "purpose": "Canonical optional stable OxyII binary INFO snapshot/check across setup/prepared readback/INFO/pinned file lists"
+    },
+    {
+      "path": "cipher-owner.ts",
+      "purpose": "One exclusive cross-bundle cipher provider,key erasure,serialized operations,late-factory cleanup and acknowledged-drain/quarantine for demand and automatic modes"
+    },
+    {
+      "path": "native-word-file.ts",
+      "purpose": "One canonical SDK138-byte native config and variable-width scalar conversion for BP3 pressure and OxyII PPG;zero-copy signed32 view"
+    },
+    {
+      "path": "a5-binding.ts",
+      "purpose": "One selected A5 demand option/binary-INFO snapshot policy for common Oxy and OxyII;device model/auth restrictions remain local"
+    },
+    {
+      "path": "oxy-file.ts",
+      "purpose": "One readonly selected S3/S2/Si file session and policy snapshot;device folders retain models/allowed wire/body identity"
+    },
+    {
+      "path": "oxy-classic-device.ts",
+      "purpose": "One finite product-bound Oxy40 projection around canonical reader with clean file acquisition and released cursor"
+    },
+    {
+      "path": "oxy-sleep-device.ts",
+      "purpose": "One finite S2/S3 native sleep projection with own product metadata/canonical raw kinds and released reader"
+    },
+    {
+      "path": "../../../viatom-coverage.json",
+      "purpose": "Single original127-label/source/SDK registry/explicit-route disposition ledger;38 additional SDK selections counted separately,BS1 implementation remains open"
+    },
+    {
+      "path": "a5-readonly.ts",
+      "purpose": "One A5 readonly response wrapper/validator for reviewed users;source-specific command/header/body policy remains in own device folder"
+    },
+    {
+      "path": "sdk-info.ts",
+      "purpose": "One audited SDK38 INFO/text/version implementation shared by BS1 and ventilator"
+    }
+  ],
+  "commonHandles": [
+    {
+      "name": "viatomDevice",
+      "source": "device.ts",
+      "import": "health-codec/local/viatom"
+    },
+    {
+      "name": "viatomRecordingDevice",
+      "source": "device.ts",
+      "import": "health-codec/local/viatom"
+    },
+    {
+      "name": "viatomEcgDevice",
+      "source": "ecg/device.ts",
+      "import": "health-codec/local/viatom"
+    },
+    {
+      "name": "viatomEcgRecordingDevice",
+      "source": "ecg/recording-device.ts",
+      "import": "health-codec/local/viatom"
+    },
+    {
+      "name": "viatomEcgLogDevice",
+      "source": "ecg/log-device.ts",
+      "import": "health-codec/local/viatom"
+    },
+    {
+      "name": "viatomPc80Device",
+      "source": "pc80/device.ts",
+      "import": "health-codec/local/viatom"
+    },
+    {
+      "name": "viatomPc80RecordingDevice",
+      "source": "pc80/recording-device.ts",
+      "import": "health-codec/local/viatom"
+    },
+    {
+      "name": "viatomCheckmeLeLogDevice",
+      "source": "checkme-le/device.ts",
+      "import": "health-codec/local/viatom"
+    },
+    {
+      "name": "viatomCheckmeLeRecordingDevice",
+      "source": "checkme-le/device.ts",
+      "import": "health-codec/local/viatom"
+    },
+    {
+      "name": "viatomCheckmePodDevice",
+      "source": "checkme-pod/device.ts",
+      "import": "health-codec/local/viatom"
+    },
+    {
+      "name": "viatomCheckmePodLogDevice",
+      "source": "checkme-pod/device.ts",
+      "import": "health-codec/local/viatom"
+    },
+    {
+      "name": "viatomCheckmeMonitorDevice",
+      "source": "checkme-monitor/device.ts",
+      "import": "health-codec/local/viatom"
+    },
+    {
+      "name": "viatomCheckmeProLogDevice",
+      "source": "checkme-pro/device.ts",
+      "import": "health-codec/local/viatom"
+    },
+    {
+      "name": "viatomCheckmeProLiveDevice",
+      "source": "checkme-pro/live-device.ts",
+      "import": "health-codec/local/viatom"
+    },
+    {
+      "name": "viatomCheckmeProRecordingDevice",
+      "source": "checkme-pro/recording-device.ts",
+      "import": "health-codec/local/viatom"
+    },
+    {
+      "name": "viatomCheckmeProSleepDevice",
+      "source": "checkme-pro/recording-device.ts",
+      "import": "health-codec/local/viatom"
+    },
+    {
+      "name": "viatomBp2Device",
+      "source": "bp2/device.ts",
+      "import": "health-codec/local/viatom"
+    },
+    {
+      "name": "viatomBp2RecordingDevice",
+      "source": "bp2/recording-device.ts",
+      "import": "health-codec/local/viatom"
+    },
+    {
+      "name": "viatomBp2wDevice",
+      "source": "bp2w/device.ts",
+      "import": "health-codec/local/viatom/bp2w"
+    },
+    {
+      "name": "viatomBp2wRecordingDevice",
+      "source": "bp2w/recording-device.ts",
+      "import": "health-codec/local/viatom/bp2w"
+    },
+    {
+      "name": "viatomLpBp2wDevice",
+      "source": "lpbp2w/device.ts",
+      "import": "health-codec/local/viatom/lpbp2w"
+    },
+    {
+      "name": "viatomLpBp2wIndexDevice",
+      "source": "lpbp2w/index-device.ts",
+      "import": "health-codec/local/viatom/lpbp2w"
+    },
+    {
+      "name": "viatomLpBp2wRecordingDevice",
+      "source": "lpbp2w/recording-device.ts",
+      "import": "health-codec/local/viatom/lpbp2w"
+    },
+    {
+      "name": "viatomAirBpDevice",
+      "source": "airbp/device.ts",
+      "import": "health-codec/local/viatom/airbp"
+    },
+    {
+      "name": "viatomBp3Device",
+      "source": "bp3/device.ts",
+      "import": "health-codec/local/viatom/bp3"
+    },
+    {
+      "name": "viatomBp3IndexDevice",
+      "source": "bp3/index-device.ts",
+      "import": "health-codec/local/viatom/bp3"
+    },
+    {
+      "name": "viatomBp3RecordingDevice",
+      "source": "bp3/recording-device.ts",
+      "import": "health-codec/local/viatom/bp3"
+    },
+    {
+      "name": "viatomBpm188Device",
+      "source": "bpm188/device.ts",
+      "import": "health-codec/local/viatom/bpm188"
+    },
+    {
+      "name": "viatomBpm188HistoryDevice",
+      "source": "bpm188/history-device.ts",
+      "import": "health-codec/local/viatom/bpm188"
+    },
+    {
+      "name": "viatomPc60Device",
+      "source": "pc60/device.ts",
+      "import": "health-codec/local/viatom/pc60"
+    },
+    {
+      "name": "viatomPc66Device",
+      "source": "pc66/device.ts",
+      "import": "health-codec/local/viatom/pc66"
+    },
+    {
+      "name": "viatomPc68Device",
+      "source": "pc68/device.ts",
+      "import": "health-codec/local/viatom/pc68"
+    },
+    {
+      "name": "viatomPc68RecordingDevice",
+      "source": "pc68/recording-device.ts",
+      "import": "health-codec/local/viatom/pc68"
+    },
+    {
+      "name": "viatomPfPodDevice",
+      "source": "pf-pod/device.ts",
+      "import": "health-codec/local/viatom/pf-pod"
+    },
+    {
+      "name": "viatomPf10Aw1Device",
+      "source": "pf10aw1/device.ts",
+      "import": "health-codec/local/viatom/pf10aw1"
+    },
+    {
+      "name": "viatomPf10Aw1RecordingDevice",
+      "source": "pf10aw1/recording-device.ts",
+      "import": "health-codec/local/viatom/pf10aw1"
+    },
+    {
+      "name": "viatomOxySmartDevice",
+      "source": "oxysmart/device.ts",
+      "import": "health-codec/local/viatom/oxysmart"
+    },
+    {
+      "name": "viatomSp20Device",
+      "source": "sp20/device.ts",
+      "import": "health-codec/local/viatom/sp20"
+    },
+    {
+      "name": "viatomOxyModelDevice",
+      "source": "oxy-models/device.ts",
+      "import": "health-codec/local/viatom/oxy-models"
+    },
+    {
+      "name": "viatomS3Device",
+      "source": "oxy-s3/device.ts",
+      "import": "health-codec/local/viatom/oxy-s3"
+    },
+    {
+      "name": "viatomS2Device",
+      "source": "oxy-s2/device.ts",
+      "import": "health-codec/local/viatom/oxy-s2"
+    },
+    {
+      "name": "viatomSiDevice",
+      "source": "oxy-si/device.ts",
+      "import": "health-codec/local/viatom/oxy-si"
+    },
+    {
+      "name": "viatomFe60Device",
+      "source": "oxy-fe60/device.ts",
+      "import": "health-codec/local/viatom/oxy-fe60"
+    },
+    {
+      "name": "viatomOxy2ModelDevice",
+      "source": "oxy2-models/device.ts",
+      "import": "health-codec/local/viatom/oxy2-models"
+    },
+    {
+      "name": "viatomOxy2AutomaticDevice",
+      "source": "oxy2-models/automatic/device.ts",
+      "import": "health-codec/local/viatom/oxy2-models"
+    },
+    {
+      "name": "viatomOxy2EncryptedAutomaticDevice",
+      "source": "oxy2-models/encrypted/device.ts",
+      "import": "health-codec/local/viatom/oxy2-models"
+    },
+    {
+      "name": "viatomOxy2PpgRecordingDevice",
+      "source": "oxy2-models/ppg-recording-device.ts",
+      "import": "health-codec/local/viatom/oxy2-models"
+    },
+    {
+      "name": "viatomOxyA5Device",
+      "source": "oxy-models/a5/device.ts",
+      "import": "health-codec/local/viatom/oxy-models"
+    },
+    {
+      "name": "viatomS3RecordingDevice",
+      "source": "oxy-s3/recording-device.ts",
+      "import": "health-codec/local/viatom/oxy-s3"
+    },
+    {
+      "name": "viatomS2RecordingDevice",
+      "source": "oxy-s2/recordings.ts",
+      "import": "health-codec/local/viatom/oxy-s2"
+    },
+    {
+      "name": "viatomS2SleepRecordingDevice",
+      "source": "oxy-s2/recordings.ts",
+      "import": "health-codec/local/viatom/oxy-s2"
+    },
+    {
+      "name": "viatomSiRecordingDevice",
+      "source": "oxy-si/recording-device.ts",
+      "import": "health-codec/local/viatom/oxy-si"
+    },
+    {
+      "name": "viatomEcgModelDevice",
+      "source": "ecg-models/device.ts",
+      "import": "health-codec/local/viatom/ecg-models"
+    },
+    {
+      "name": "viatomPulsebitRecordingDevice",
+      "source": "pulsebit/device.ts",
+      "import": "health-codec/local/viatom/pulsebit"
+    },
+    {
+      "name": "viatomEcnDevice",
+      "source": "ecn/device.ts",
+      "import": "health-codec/local/viatom/ecn"
+    },
+    {
+      "name": "viatomEcnStreamDevice",
+      "source": "ecn/device.ts",
+      "import": "health-codec/local/viatom/ecn"
+    },
+    {
+      "name": "viatomAoj20aDevice",
+      "source": "aoj20a/device.ts",
+      "import": "health-codec/local/viatom/aoj20a"
+    },
+    {
+      "name": "viatomAp20Device",
+      "source": "ap20/device.ts",
+      "import": "health-codec/local/viatom/ap20"
+    },
+    {
+      "name": "viatomBiolandDevice",
+      "source": "bioland/device.ts",
+      "import": "health-codec/local/viatom/bioland"
+    },
+    {
+      "name": "viatomPc100Device",
+      "source": "pc100/device.ts",
+      "import": "health-codec/local/viatom/pc100"
+    },
+    {
+      "name": "viatomPc300Device",
+      "source": "pc300/device.ts",
+      "import": "health-codec/local/viatom/pc300"
+    },
+    {
+      "name": "viatomPoctorDevice",
+      "source": "poctor/device.ts",
+      "import": "health-codec/local/viatom/poctor"
+    },
+    {
+      "name": "viatomAd5Device",
+      "source": "ad5/device.ts",
+      "import": "health-codec/local/viatom/ad5"
+    },
+    {
+      "name": "viatomMd1000Device",
+      "source": "md1000/device.ts",
+      "import": "health-codec/local/viatom/md1000"
+    },
+    {
+      "name": "viatomFhr666Device",
+      "source": "fhr666/device.ts",
+      "import": "health-codec/local/viatom/fhr666"
+    },
+    {
+      "name": "viatomVcominDevice",
+      "source": "vcomin/device.ts",
+      "import": "health-codec/local/viatom/vcomin"
+    },
+    {
+      "name": "viatomVtm20fDevice",
+      "source": "vtm20f/device.ts",
+      "import": "health-codec/local/viatom/vtm20f"
+    },
+    {
+      "name": "viatomLemDevice",
+      "source": "lem/device.ts",
+      "import": "health-codec/local/viatom/lem"
+    },
+    {
+      "name": "viatomLpm311Device",
+      "source": "lpm311/device.ts",
+      "import": "health-codec/local/viatom/lpm311"
+    },
+    {
+      "name": "viatomVentilatorDevice",
+      "source": "ventilator/device.ts",
+      "import": "health-codec/local/viatom/ventilator"
+    },
+    {
+      "name": "viatomVentilatorStatisticsDevice",
+      "source": "ventilator/statistics-device.ts",
+      "import": "health-codec/local/viatom/ventilator"
+    },
+    {
+      "name": "viatomBs1Device",
+      "source": "bbsm-bs1/device.ts",
+      "import": "health-codec/local/viatom/bbsm-bs1"
+    },
+    {
+      "name": "viatomBs1FileDevice",
+      "source": "bbsm-bs1/file-device.ts",
+      "import": "health-codec/local/viatom/bbsm-bs1"
+    }
+  ],
+  "inventoryGuide": "../../../VIATOM-MODEL-INVENTORY.md"
+}

@@ -1,0 +1,3 @@
+Independent typed adapter for Android's public haptics APIs.
+No Android SDK,native binary,Capacitor,AndroidX,Play Services or vendor source is bundled with the core.
+Public documentation snapshots and review limits are recorded in source.json.

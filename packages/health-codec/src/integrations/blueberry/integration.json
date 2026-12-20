@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "id": "blueberry",
+  "name": "blueberry",
+  "kind": "integration",
+  "guide": "../../../DEVICE-PROFILES.md",
+  "routes": [
+    {
+      "kind": "bluetooth",
+      "status": "implemented",
+      "sources": [
+        "profile.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/devices"
+      ]
+    },
+    {
+      "kind": "codec",
+      "status": "implemented",
+      "sources": [
+        "decoder.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/devices"
+      ]
+    }
+  ],
+  "shared": [],
+  "profile": {
+    "id": "blueberry",
+    "bluetooth": {
+      "namePrefix": "blueberry",
+      "streams": {
+        "data": {
+          "service": "0f0e0d0c-0b0a-0908-0706-050403020100",
+          "characteristic": "3f3e3d3c-3b3a-3938-3736-353433323130",
+          "delivery": "packet"
+        }
+      },
+      "write": {
+        "service": "0f0e0d0c-0b0a-0908-0706-050403020100",
+        "characteristic": "1f1e1d1c-1b1a-1918-1716-151413121110"
+      }
+    },
+    "serial": null,
+    "reads": null,
+    "startStopCommands": false
+  },
+  "commonHandles": [
+    {
+      "name": "profileBleDevice",
+      "source": "../../api/local-profile-ble.ts",
+      "import": "health-codec/api/local/profile-ble"
+    }
+  ]
+}

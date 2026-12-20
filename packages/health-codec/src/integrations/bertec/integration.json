@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "id": "bertec",
+  "name": "Bertec force plates SDK2.57",
+  "kind": "integration",
+  "guide": "../../../BERTEC-AUDIT.md",
+  "routes": [
+    {
+      "kind": "codec",
+      "status": "Exact checked2.57 little-endian pack8 DeviceInfo/data frame parser and host-source common force/torque/activity/events/profile;physical/runtime acceptance remains",
+      "sources": [
+        "types.ts",
+        "codec.ts",
+        "device.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/bertec"
+      ]
+    },
+    {
+      "kind": "native",
+      "status": "Selected Bertec controls baseline3/3 complete:checked SDK2.57 native/common startup sync/gating/filter and diagnostic routes plus final source/model/resource/server audit. Final hardening requires complete native settings/ranges and registers the actual-exit owner for server cleanup.42focused Bertec tests,5shared-process regressions,4096structural batches,strict hints,actual browser worker/HTTP/native-value and denied-command proof,isolated packages. Overall partial/gated:additional generator/layout/calibration/log/server-budget contracts remain named follow-ups;physical/vendor-runtime acceptance is priority1,last. Priority8/AMTI next.",
+      "sources": [
+        "../../../../health-codec-node/src/integrations/bertec/client.mjs",
+        "../../../../health-codec-node/src/integrations/bertec/bridge.py",
+        "../../../../health-codec-node/src/integrations/bertec/options.mjs"
+      ],
+      "entrypoints": [
+        "health-codec-node/bertec"
+      ]
+    }
+  ],
+  "shared": [
+    {
+      "path": "../../api/pull.ts",
+      "purpose": "Canonical exclusive demand cursor/raw grouping and empty-read backoff"
+    },
+    {
+      "path": "../../rpc/wire.ts",
+      "purpose": "One authoritative exact-native-value format"
+    },
+    {
+      "path": "../../../../health-codec-node/src/transports/process/wire-process.mjs",
+      "purpose": "Bounded killable canonical-wire process transport"
+    },
+    {
+      "path": "../../../../health-codec-node/src/transports/process/python/health_wire.py",
+      "purpose": "Existing cross-language canonical wire/framing"
+    },
+    {
+      "path": "../../../../health-codec-node/src/native/lifecycle.mjs",
+      "purpose": "Existing worker cleanup registry owns native child sessions"
+    },
+    {
+      "path": "../../../../health-codec-node/src/transports/process/native-validation.mjs",
+      "purpose": "Shared data-only option/list/path validation;known optional undefined values can be omitted without invoking accessors."
+    }
+  ],
+  "commonHandles": [
+    {
+      "name": "bertecSourceDevice",
+      "source": "device.ts",
+      "import": "health-codec/local/bertec"
+    },
+    {
+      "name": "bertecDevice",
+      "source": "../../../../health-codec-node/src/integrations/bertec/client.mjs",
+      "import": "health-codec-node/bertec"
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "id": "sysmex-cs2500",
+  "name": "Sysmex CS-2500 US3.01/OUS3.02 typed ASTM reports",
+  "kind": "integration",
+  "guide": "../../../SYSMEX-CS2500.md",
+  "routes": [
+    {
+      "kind": "codec",
+      "status": "Explicit US3.01 default/OUS3.02 selected receive-only software contracts3/3:shared125typed fields,six OUS hints,11platelet evaluations,29maximum references and raw PNG paths;no region/firmware detection or clinical inference.",
+      "sources": [
+        "fields.json",
+        "models.ts",
+        "field-map.ts",
+        "parser.ts",
+        "results.ts",
+        "profiles.ts",
+        "profiles/ous302.json",
+        "platelets.ts",
+        "ous-reference.ts"
+      ],
+      "entrypoints": [
+        "health-codec/clinical/sysmex-cs2500"
+      ]
+    },
+    {
+      "kind": "serial",
+      "status": "Selected authorized host byte port/Web Serial with explicit UART,passive mirror or policy-driven receiver;owned common/native demand cursor;synthetic browser/serial checks,physical acceptance pending.",
+      "sources": [
+        "client.ts",
+        "device.ts",
+        "../../transports/serial/byte-port.ts"
+      ],
+      "entrypoints": [
+        "health-codec/clinical/sysmex-cs2500",
+        "health-codec/local/serial-port"
+      ]
+    },
+    {
+      "kind": "native",
+      "status": "Selected3/3 owned host-server accepted plain TCP IPU feed,typed common/native port/socket hints,awaited host ACK policy and worker HTTP;failed-bind/abort/rebind/late-close proof,no auto backend install or physical acceptance.",
+      "sources": [
+        "client.ts",
+        "device.ts",
+        "../../../../health-codec-node/src/transports/network/tcp-port.mjs",
+        "../../../../health-codec-node/src/transports/network/tcp-port.d.ts",
+        "../../../../health-codec-node/examples/sysmex-cs2500-devices.mjs"
+      ],
+      "entrypoints": [
+        "health-codec/clinical/sysmex-cs2500",
+        "health-codec-node/ports",
+        "health-codec-node/server"
+      ]
+    }
+  ],
+  "shared": [
+    {
+      "path": "../astm/application.ts",
+      "purpose": "One canonical bounded H/L parser and exact byte text/field splitting"
+    },
+    {
+      "path": "../astm/types.ts",
+      "purpose": "Shared typed native fields,records,limits and error identity"
+    },
+    {
+      "path": "../astm/message-client.ts",
+      "purpose": "Canonical typed complete-report source and native port API,partial-message receipts and demand cursor"
+    },
+    {
+      "path": "../astm/client.ts",
+      "purpose": "Canonical exclusive byte ownership/ACK policy/awaited callbacks/bounded cleanup/startup receipts"
+    },
+    {
+      "path": "../../api/pull.ts",
+      "purpose": "Canonical common setup,getEvents,stream,disconnect and original native cleanup receipt"
+    }
+  ],
+  "commonHandles": [
+    {
+      "name": "sysmexCs2500Device",
+      "source": "device.ts",
+      "import": "health-codec/clinical/sysmex-cs2500"
+    }
+  ]
+}

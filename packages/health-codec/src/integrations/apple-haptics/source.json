@@ -1,0 +1,924 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-11-02",
+  "integration": "apple-haptics",
+  "scope": "Selected Apple AHAP/Core Haptics/UIKit/WatchKit/AppKit/GameController source baseline and cross-route source/type/lifecycle/package review complete. Actual Apple SDK builds,paired targets and hardware output remain unverified;priority1,last.",
+  "sources": [
+    {
+      "title": "NSHapticFeedbackManager",
+      "url": "https://developer.apple.com/documentation/AppKit/NSHapticFeedbackManager",
+      "sha256": "c487ffb5b79aa6139f602467424467c5382d9394b4f0a6665f0688b840e0186f",
+      "platforms": [
+        {
+          "introducedAt": "10.11",
+          "name": "macOS"
+        }
+      ]
+    },
+    {
+      "title": "NSHapticFeedbackPerformer",
+      "url": "https://developer.apple.com/documentation/AppKit/NSHapticFeedbackPerformer",
+      "sha256": "6a4860d1bcf5861182916f3371bce7a1d7ba850f528828a8091329b37d012e40",
+      "platforms": [
+        {
+          "name": "macOS"
+        }
+      ]
+    },
+    {
+      "title": "Core Haptics",
+      "url": "https://developer.apple.com/documentation/CoreHaptics",
+      "sha256": "9747959410286d2ba82336948b227e28a9c81c718d6612ff5c7fb020ed81ecf6",
+      "platforms": [
+        {
+          "introducedAt": "13.0",
+          "name": "iOS"
+        },
+        {
+          "introducedAt": "13.0",
+          "name": "iPadOS"
+        },
+        {
+          "introducedAt": "13.0",
+          "name": "Mac Catalyst"
+        },
+        {
+          "introducedAt": "14.0",
+          "name": "tvOS"
+        },
+        {
+          "introducedAt": "1.0",
+          "name": "visionOS"
+        }
+      ]
+    },
+    {
+      "title": "CHHapticAdvancedPatternPlayer",
+      "url": "https://developer.apple.com/documentation/CoreHaptics/CHHapticAdvancedPatternPlayer",
+      "sha256": "1bf72280b3cd34a688494606c820fb58f55b189c1b2275804db65a592a08a98d",
+      "platforms": [
+        {
+          "introducedAt": "13.0",
+          "name": "iOS"
+        },
+        {
+          "introducedAt": "13.0",
+          "name": "iPadOS"
+        },
+        {
+          "introducedAt": "13.0",
+          "name": "Mac Catalyst"
+        },
+        {
+          "introducedAt": "10.15",
+          "name": "macOS"
+        },
+        {
+          "introducedAt": "14.0",
+          "name": "tvOS"
+        },
+        {
+          "introducedAt": "1.0",
+          "name": "visionOS"
+        }
+      ]
+    },
+    {
+      "title": "CHHapticDeviceCapability",
+      "url": "https://developer.apple.com/documentation/CoreHaptics/CHHapticDeviceCapability",
+      "sha256": "47afee54b41e22feb120e8d339211de63ba28c43c4b17ef65da6e8c4672f7d3b",
+      "platforms": [
+        {
+          "introducedAt": "13.0",
+          "name": "iOS"
+        },
+        {
+          "introducedAt": "13.0",
+          "name": "iPadOS"
+        },
+        {
+          "introducedAt": "13.0",
+          "name": "Mac Catalyst"
+        },
+        {
+          "introducedAt": "10.15",
+          "name": "macOS"
+        },
+        {
+          "introducedAt": "14.0",
+          "name": "tvOS"
+        },
+        {
+          "introducedAt": "1.0",
+          "name": "visionOS"
+        }
+      ]
+    },
+    {
+      "title": "CHHapticDynamicParameter.ID",
+      "url": "https://developer.apple.com/documentation/CoreHaptics/CHHapticDynamicParameter/ID",
+      "sha256": "87f6fb5a2539a08dddd83efca31b0080b60fd451ab056ea2ab502550bd112e30",
+      "platforms": [
+        {
+          "introducedAt": "13.0",
+          "name": "iOS"
+        },
+        {
+          "introducedAt": "13.0",
+          "name": "iPadOS"
+        },
+        {
+          "introducedAt": "13.0",
+          "name": "Mac Catalyst"
+        },
+        {
+          "name": "macOS"
+        },
+        {
+          "introducedAt": "14.0",
+          "name": "tvOS"
+        },
+        {
+          "introducedAt": "1.0",
+          "name": "visionOS"
+        }
+      ]
+    },
+    {
+      "title": "CHHapticEngine",
+      "url": "https://developer.apple.com/documentation/CoreHaptics/CHHapticEngine",
+      "sha256": "b8f9e4a23929dc390c35e058bf8be6abde285c2240a1a13934fa154fbd15c512",
+      "platforms": [
+        {
+          "introducedAt": "13.0",
+          "name": "iOS"
+        },
+        {
+          "introducedAt": "13.0",
+          "name": "iPadOS"
+        },
+        {
+          "introducedAt": "13.0",
+          "name": "Mac Catalyst"
+        },
+        {
+          "introducedAt": "10.15",
+          "name": "macOS"
+        },
+        {
+          "introducedAt": "14.0",
+          "name": "tvOS"
+        },
+        {
+          "introducedAt": "1.0",
+          "name": "visionOS"
+        }
+      ]
+    },
+    {
+      "title": "makeAdvancedPlayer(with:)",
+      "url": "https://developer.apple.com/documentation/CoreHaptics/CHHapticEngine/makeAdvancedPlayer(with:)",
+      "sha256": "9f974e8dec18608e935dda9b1059a016a40952d5e417f1a39a9a8ef16eeb3576",
+      "platforms": [
+        {
+          "introducedAt": "13.0",
+          "name": "iOS"
+        },
+        {
+          "introducedAt": "13.0",
+          "name": "iPadOS"
+        },
+        {
+          "introducedAt": "13.0",
+          "name": "Mac Catalyst"
+        },
+        {
+          "introducedAt": "10.15",
+          "name": "macOS"
+        },
+        {
+          "introducedAt": "14.0",
+          "name": "tvOS"
+        },
+        {
+          "introducedAt": "1.0",
+          "name": "visionOS"
+        }
+      ]
+    },
+    {
+      "title": "playsAudioOnly",
+      "url": "https://developer.apple.com/documentation/CoreHaptics/CHHapticEngine/playsAudioOnly",
+      "sha256": "7e03882c512e78226e17f50294353db01bf85afca7f4184b0cb5f410a52f327e",
+      "platforms": [
+        {
+          "introducedAt": "16.0",
+          "name": "iOS"
+        },
+        {
+          "introducedAt": "16.0",
+          "name": "iPadOS"
+        },
+        {
+          "introducedAt": "16.0",
+          "name": "Mac Catalyst"
+        },
+        {
+          "introducedAt": "13.0",
+          "name": "macOS"
+        },
+        {
+          "introducedAt": "16.0",
+          "name": "tvOS"
+        },
+        {
+          "introducedAt": "1.0",
+          "name": "visionOS"
+        }
+      ]
+    },
+    {
+      "title": "playsHapticsOnly",
+      "url": "https://developer.apple.com/documentation/CoreHaptics/CHHapticEngine/playsHapticsOnly",
+      "sha256": "8e903e67622e2a9c61ffcb63baab601a50d8f796b5ceeba47bfd1527d395efca",
+      "platforms": [
+        {
+          "introducedAt": "13.0",
+          "name": "iOS"
+        },
+        {
+          "introducedAt": "13.0",
+          "name": "iPadOS"
+        },
+        {
+          "introducedAt": "13.0",
+          "name": "Mac Catalyst"
+        },
+        {
+          "introducedAt": "10.15",
+          "name": "macOS"
+        },
+        {
+          "introducedAt": "14.0",
+          "name": "tvOS"
+        },
+        {
+          "introducedAt": "1.0",
+          "name": "visionOS"
+        }
+      ]
+    },
+    {
+      "title": "registerAudioResource(_:options:)",
+      "url": "https://developer.apple.com/documentation/CoreHaptics/CHHapticEngine/registerAudioResource(_:options:)",
+      "sha256": "43dd6fc840a5aae47fa3c1528409aba90e50c197c60bda8241f9896ccbb97e02",
+      "platforms": [
+        {
+          "introducedAt": "13.0",
+          "name": "iOS"
+        },
+        {
+          "introducedAt": "13.0",
+          "name": "iPadOS"
+        },
+        {
+          "introducedAt": "13.0",
+          "name": "Mac Catalyst"
+        },
+        {
+          "introducedAt": "10.15",
+          "name": "macOS"
+        },
+        {
+          "introducedAt": "14.0",
+          "name": "tvOS"
+        },
+        {
+          "introducedAt": "1.0",
+          "name": "visionOS"
+        }
+      ]
+    },
+    {
+      "title": "stop(completionHandler:)",
+      "url": "https://developer.apple.com/documentation/CoreHaptics/CHHapticEngine/stop(completionHandler:)",
+      "sha256": "a284bff1c05991643ba883ff9f04e0142efacb8be03297ab6e9b4b47bf2c7314",
+      "platforms": [
+        {
+          "introducedAt": "13.0",
+          "name": "iOS"
+        },
+        {
+          "introducedAt": "13.0",
+          "name": "iPadOS"
+        },
+        {
+          "introducedAt": "13.0",
+          "name": "Mac Catalyst"
+        },
+        {
+          "introducedAt": "10.15",
+          "name": "macOS"
+        },
+        {
+          "introducedAt": "14.0",
+          "name": "tvOS"
+        },
+        {
+          "introducedAt": "1.0",
+          "name": "visionOS"
+        }
+      ]
+    },
+    {
+      "title": "unregisterAudioResource(_:)",
+      "url": "https://developer.apple.com/documentation/CoreHaptics/CHHapticEngine/unregisterAudioResource(_:)",
+      "sha256": "f87cde29b9f9f7ca55ca17cd08cde8a30234fb99c2e05cb0a8fd46ad3735e1d3",
+      "platforms": [
+        {
+          "introducedAt": "13.0",
+          "name": "iOS"
+        },
+        {
+          "introducedAt": "13.0",
+          "name": "iPadOS"
+        },
+        {
+          "introducedAt": "13.0",
+          "name": "Mac Catalyst"
+        },
+        {
+          "introducedAt": "10.15",
+          "name": "macOS"
+        },
+        {
+          "introducedAt": "14.0",
+          "name": "tvOS"
+        },
+        {
+          "introducedAt": "1.0",
+          "name": "visionOS"
+        }
+      ]
+    },
+    {
+      "title": "CHHapticEvent.ParameterID",
+      "url": "https://developer.apple.com/documentation/CoreHaptics/CHHapticEvent/ParameterID",
+      "sha256": "f170d690bd3f3dff90cec6b82711cf6f1e7f5803bbb7cc844ba0d4b55f213e21",
+      "platforms": [
+        {
+          "introducedAt": "13.0",
+          "name": "iOS"
+        },
+        {
+          "introducedAt": "13.0",
+          "name": "iPadOS"
+        },
+        {
+          "introducedAt": "13.0",
+          "name": "Mac Catalyst"
+        },
+        {
+          "name": "macOS"
+        },
+        {
+          "introducedAt": "14.0",
+          "name": "tvOS"
+        },
+        {
+          "introducedAt": "1.0",
+          "name": "visionOS"
+        }
+      ]
+    },
+    {
+      "title": "CHHapticParameterAttributes",
+      "url": "https://developer.apple.com/documentation/CoreHaptics/CHHapticParameterAttributes",
+      "sha256": "c64ffef2d3e2b7c44e4747a1405b52532d45ae90ea86eddc76718d6fbe137b89",
+      "platforms": [
+        {
+          "introducedAt": "13.0",
+          "name": "iOS"
+        },
+        {
+          "introducedAt": "13.0",
+          "name": "iPadOS"
+        },
+        {
+          "introducedAt": "13.0",
+          "name": "Mac Catalyst"
+        },
+        {
+          "introducedAt": "10.15",
+          "name": "macOS"
+        },
+        {
+          "introducedAt": "14.0",
+          "name": "tvOS"
+        },
+        {
+          "introducedAt": "1.0",
+          "name": "visionOS"
+        }
+      ]
+    },
+    {
+      "title": "CHHapticParameterCurve.ControlPoint",
+      "url": "https://developer.apple.com/documentation/CoreHaptics/CHHapticParameterCurve/ControlPoint",
+      "sha256": "97d9fbdc95a3ca819609ff064ab2bd209a58932c0df883b644db9c5afd731fbe",
+      "platforms": [
+        {
+          "introducedAt": "13.0",
+          "name": "iOS"
+        },
+        {
+          "introducedAt": "13.0",
+          "name": "iPadOS"
+        },
+        {
+          "introducedAt": "13.0",
+          "name": "Mac Catalyst"
+        },
+        {
+          "introducedAt": "10.15",
+          "name": "macOS"
+        },
+        {
+          "introducedAt": "14.0",
+          "name": "tvOS"
+        },
+        {
+          "introducedAt": "1.0",
+          "name": "visionOS"
+        }
+      ]
+    },
+    {
+      "title": "CHHapticPattern.Key",
+      "url": "https://developer.apple.com/documentation/CoreHaptics/CHHapticPattern/Key",
+      "sha256": "d7189eec9b74f1a6c297af985488b9c65bca98c2563b91635c5521bfd5d51446",
+      "platforms": [
+        {
+          "introducedAt": "13.0",
+          "name": "iOS"
+        },
+        {
+          "introducedAt": "13.0",
+          "name": "iPadOS"
+        },
+        {
+          "introducedAt": "13.0",
+          "name": "Mac Catalyst"
+        },
+        {
+          "name": "macOS"
+        },
+        {
+          "introducedAt": "14.0",
+          "name": "tvOS"
+        },
+        {
+          "introducedAt": "1.0",
+          "name": "visionOS"
+        }
+      ]
+    },
+    {
+      "title": "eventWaveformLoopEnabled",
+      "url": "https://developer.apple.com/documentation/CoreHaptics/CHHapticPattern/Key/eventWaveformLoopEnabled",
+      "sha256": "777325ce8b451b792b9bb0c970c7383a95bc28225566dc3bbe6bc6f46ac3a965",
+      "platforms": [
+        {
+          "introducedAt": "16.0",
+          "name": "iOS"
+        },
+        {
+          "introducedAt": "16.0",
+          "name": "iPadOS"
+        },
+        {
+          "introducedAt": "16.0",
+          "name": "Mac Catalyst"
+        },
+        {
+          "introducedAt": "13.0",
+          "name": "macOS"
+        },
+        {
+          "introducedAt": "16.0",
+          "name": "tvOS"
+        },
+        {
+          "introducedAt": "1.0",
+          "name": "visionOS"
+        }
+      ]
+    },
+    {
+      "title": "eventWaveformUseVolumeEnvelope",
+      "url": "https://developer.apple.com/documentation/CoreHaptics/CHHapticPattern/Key/eventWaveformUseVolumeEnvelope",
+      "sha256": "d960b7060e52262faa78487a11a695f236c29dfabd1808114604e6db756a19d7",
+      "platforms": [
+        {
+          "introducedAt": "15.0",
+          "name": "iOS"
+        },
+        {
+          "introducedAt": "15.0",
+          "name": "iPadOS"
+        },
+        {
+          "introducedAt": "15.0",
+          "name": "Mac Catalyst"
+        },
+        {
+          "introducedAt": "12.0",
+          "name": "macOS"
+        },
+        {
+          "introducedAt": "15.0",
+          "name": "tvOS"
+        },
+        {
+          "introducedAt": "1.0",
+          "name": "visionOS"
+        }
+      ]
+    },
+    {
+      "title": "CHHapticPatternPlayer",
+      "url": "https://developer.apple.com/documentation/CoreHaptics/CHHapticPatternPlayer",
+      "sha256": "bb8ed33bf86532bee3b0c78511fdc7963301cbcc313e3e14a8e3ef0af1e30fae",
+      "platforms": [
+        {
+          "introducedAt": "13.0",
+          "name": "iOS"
+        },
+        {
+          "introducedAt": "13.0",
+          "name": "iPadOS"
+        },
+        {
+          "introducedAt": "13.0",
+          "name": "Mac Catalyst"
+        },
+        {
+          "introducedAt": "10.15",
+          "name": "macOS"
+        },
+        {
+          "introducedAt": "14.0",
+          "name": "tvOS"
+        },
+        {
+          "introducedAt": "1.0",
+          "name": "visionOS"
+        }
+      ]
+    },
+    {
+      "title": "cancel()",
+      "url": "https://developer.apple.com/documentation/CoreHaptics/CHHapticPatternPlayer/cancel()",
+      "sha256": "0808374e166cb84aff340b678c84a1cebf20e666188034388927f79a64bb9b4a",
+      "platforms": [
+        {
+          "introducedAt": "13.0",
+          "name": "iOS"
+        },
+        {
+          "introducedAt": "13.0",
+          "name": "iPadOS"
+        },
+        {
+          "introducedAt": "13.0",
+          "name": "Mac Catalyst"
+        },
+        {
+          "introducedAt": "10.15",
+          "name": "macOS"
+        },
+        {
+          "introducedAt": "14.0",
+          "name": "tvOS"
+        },
+        {
+          "introducedAt": "1.0",
+          "name": "visionOS"
+        }
+      ]
+    },
+    {
+      "title": "Representing haptic patterns in AHAP files",
+      "url": "https://developer.apple.com/documentation/CoreHaptics/representing-haptic-patterns-in-ahap-files",
+      "sha256": "81be879d0c076088f9e519a0c964de883ef24e5994444af153a3e8ae9948a3bb"
+    },
+    {
+      "title": "GCDeviceHaptics",
+      "url": "https://developer.apple.com/documentation/GameController/GCDeviceHaptics",
+      "sha256": "b2e9715f3937eb146f42c81a8ea715cbc7c509bc75867bb0a247cc70493b7154",
+      "platforms": [
+        {
+          "introducedAt": "14.0",
+          "name": "iOS"
+        },
+        {
+          "introducedAt": "14.0",
+          "name": "iPadOS"
+        },
+        {
+          "introducedAt": "14.0",
+          "name": "Mac Catalyst"
+        },
+        {
+          "introducedAt": "11.0",
+          "name": "macOS"
+        },
+        {
+          "introducedAt": "14.0",
+          "name": "tvOS"
+        },
+        {
+          "introducedAt": "1.0",
+          "name": "visionOS"
+        }
+      ]
+    },
+    {
+      "title": "UICanvasFeedbackGenerator",
+      "url": "https://developer.apple.com/documentation/UIKit/UICanvasFeedbackGenerator",
+      "sha256": "2f86ef37cbad9be0eb6291cfb0f64756d3de876a0ac428af1f2df91b05e5746d",
+      "platforms": [
+        {
+          "introducedAt": "17.5",
+          "name": "iOS"
+        },
+        {
+          "introducedAt": "17.5",
+          "name": "iPadOS"
+        },
+        {
+          "introducedAt": "17.5",
+          "name": "Mac Catalyst"
+        }
+      ]
+    },
+    {
+      "title": "UIImpactFeedbackGenerator",
+      "url": "https://developer.apple.com/documentation/UIKit/UIImpactFeedbackGenerator",
+      "sha256": "ddd61ff25acf8842c564c7ed34ae8bfd1cc33cad0f2113ad2f8c40527c7ee3c7",
+      "platforms": [
+        {
+          "introducedAt": "10.0",
+          "name": "iOS"
+        },
+        {
+          "introducedAt": "10.0",
+          "name": "iPadOS"
+        },
+        {
+          "introducedAt": "13.1",
+          "name": "Mac Catalyst"
+        }
+      ]
+    },
+    {
+      "title": "UINotificationFeedbackGenerator",
+      "url": "https://developer.apple.com/documentation/UIKit/UINotificationFeedbackGenerator",
+      "sha256": "489ea872dcbab675d73e92dd5362c7d99774be1ecdf5bf6e30886f73f0807227",
+      "platforms": [
+        {
+          "introducedAt": "10.0",
+          "name": "iOS"
+        },
+        {
+          "introducedAt": "10.0",
+          "name": "iPadOS"
+        },
+        {
+          "introducedAt": "13.1",
+          "name": "Mac Catalyst"
+        }
+      ]
+    },
+    {
+      "title": "UISelectionFeedbackGenerator",
+      "url": "https://developer.apple.com/documentation/UIKit/UISelectionFeedbackGenerator",
+      "sha256": "93ba01a9a37ca20a4ad2e1c37e75540174804be679a5abeb5d4d0fcd93310001",
+      "platforms": [
+        {
+          "introducedAt": "10.0",
+          "name": "iOS"
+        },
+        {
+          "introducedAt": "10.0",
+          "name": "iPadOS"
+        },
+        {
+          "introducedAt": "13.1",
+          "name": "Mac Catalyst"
+        }
+      ]
+    },
+    {
+      "title": "WKHapticType",
+      "url": "https://developer.apple.com/documentation/WatchKit/WKHapticType",
+      "sha256": "831113624de6056f398ab585f3bc0a3fa564c4738710e56ccf9873ed7a591388",
+      "platforms": [
+        {
+          "introducedAt": "2.0",
+          "name": "watchOS"
+        }
+      ]
+    },
+    {
+      "title": "play(_:)",
+      "url": "https://developer.apple.com/documentation/WatchKit/WKInterfaceDevice/play(_:)",
+      "sha256": "8806d13854d9c4ea0aa03f740b38ddc65c0952c580572123fc908a0af7ca8eeb",
+      "platforms": [
+        {
+          "introducedAt": "2.0",
+          "name": "watchOS"
+        }
+      ]
+    },
+    {
+      "title": "WKScriptMessageHandlerWithReply",
+      "url": "https://developer.apple.com/documentation/WebKit/WKScriptMessageHandlerWithReply",
+      "sha256": "57ecb6f0d5a4e8a5bdd0377071699f7991d8383eb786c93d60d8c881b4cc8c44",
+      "platforms": [
+        {
+          "name": "iOS"
+        },
+        {
+          "name": "iPadOS"
+        },
+        {
+          "name": "Mac Catalyst"
+        },
+        {
+          "name": "macOS"
+        },
+        {
+          "name": "visionOS"
+        }
+      ]
+    },
+    {
+      "title": "WKUserContentController",
+      "url": "https://developer.apple.com/documentation/WebKit/WKUserContentController",
+      "sha256": "7f4fe4cc0ea408c52d5d5a906ab13f724808cfc3b1d6c128d5fe6c5095b38ec1",
+      "platforms": [
+        {
+          "introducedAt": "8.0",
+          "name": "iOS"
+        },
+        {
+          "introducedAt": "8.0",
+          "name": "iPadOS"
+        },
+        {
+          "introducedAt": "13.1",
+          "name": "Mac Catalyst"
+        },
+        {
+          "introducedAt": "10.10",
+          "name": "macOS"
+        },
+        {
+          "introducedAt": "1.0",
+          "name": "visionOS"
+        }
+      ]
+    },
+    {
+      "title": "WKWebView",
+      "url": "https://developer.apple.com/documentation/WebKit/WKWebView",
+      "sha256": "fb0157f6fa0e72dbc412f32a1bf9124208faac9cb8530d0623028ed30d854821",
+      "platforms": [
+        {
+          "introducedAt": "8.0",
+          "name": "iOS"
+        },
+        {
+          "introducedAt": "8.0",
+          "name": "iPadOS"
+        },
+        {
+          "introducedAt": "13.1",
+          "name": "Mac Catalyst"
+        },
+        {
+          "introducedAt": "10.10",
+          "name": "macOS"
+        },
+        {
+          "introducedAt": "1.0",
+          "name": "visionOS"
+        }
+      ]
+    },
+    {
+      "title": "callAsyncJavaScript(_:arguments:in:in:completionHandler:)",
+      "url": "https://developer.apple.com/documentation/WebKit/WKWebView/callAsyncJavaScript(_:arguments:in:in:completionHandler:)",
+      "sha256": "4396c1a2d513e9a8b142726a83312c2c51220b1a9af6c73f756b2c172f083d6c",
+      "platforms": [
+        {
+          "introducedAt": "14.0",
+          "name": "iOS"
+        },
+        {
+          "introducedAt": "14.0",
+          "name": "iPadOS"
+        },
+        {
+          "introducedAt": "14.0",
+          "name": "Mac Catalyst"
+        },
+        {
+          "introducedAt": "11.0",
+          "name": "macOS"
+        },
+        {
+          "name": "visionOS"
+        }
+      ]
+    }
+  ],
+  "remaining": [
+    "Priority1,last:actual Apple SDK builds and physical input/output,paired-watch/controller identity,HR/workout/settings/app-state/reset/resources/clock/latency acceptance. Native source checks and JS fixtures are not SDK/hardware acceptance."
+  ],
+  "native": {
+    "package": "health-codec-apple-haptics",
+    "iOS": "16+",
+    "macOS": "13+",
+    "dependencies": 0,
+    "compiled": false,
+    "physicalApple": false,
+    "commands": [
+      "capabilities",
+      "open",
+      "prepare",
+      "play",
+      "stop",
+      "pause",
+      "resume",
+      "seek",
+      "configure",
+      "sendParameters",
+      "scheduleCurve",
+      "releasePlayer",
+      "registerAudio",
+      "unregisterAudio",
+      "parameterAttributes",
+      "snapshot",
+      "close"
+    ],
+    "defaultMaxPlayers": 16,
+    "defaultMaxResources": 32,
+    "maxNativeCredits": 16,
+    "maxQueuedEvents": 32,
+    "resetReplay": false
+  },
+  "uikitFeedback": {
+    "source": "uikit-source.json",
+    "sourceImplemented": true,
+    "nativeCompiled": false,
+    "physicalUIKit": false,
+    "publicImport": "health-codec/local/apple-uikit",
+    "nativeProduct": "HealthCodecUIKitFeedback"
+  },
+  "watchKitFeedback": {
+    "source": "watchkit-source.json",
+    "sourceImplemented": true,
+    "nativeCompiled": false,
+    "physicalWatchKit": false,
+    "publicImport": "health-codec/local/apple-watchkit",
+    "nativeProducts": [
+      "HealthCodecWatchKitFeedback",
+      "HealthCodecWatchKitFeedbackRelay"
+    ]
+  },
+  "appKitFeedback": {
+    "source": "appkit-source.json",
+    "sourceImplemented": true,
+    "nativeCompiled": false,
+    "physicalAppKit": false,
+    "publicImport": "health-codec/local/apple-appkit",
+    "nativeProduct": "HealthCodecAppKitFeedback"
+  },
+  "gameControllerHaptics": {
+    "source": "gamecontroller-source.json",
+    "sourceImplemented": true,
+    "nativeCompiled": false,
+    "physicalGameController": false,
+    "publicImport": "health-codec/local/apple-gamecontroller",
+    "nativeProduct": "HealthCodecGameControllerHaptics"
+  },
+  "finalReview": {
+    "source": "final-source.json",
+    "selectedSourceBaselineComplete": true,
+    "nativeCompiled": false,
+    "physicalApple": false,
+    "guide": "../../../APPLE-FINAL.md"
+  }
+}

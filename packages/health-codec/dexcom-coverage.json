@@ -1,0 +1,1322 @@
+{
+  "reviewedAt": "2026-10-21",
+  "provider": "Dexcom",
+  "version": "official v3 Records OpenAPI 1.0.0 plus current regional endpoint/access guides",
+  "counts": {
+    "operations": 8,
+    "logicalOperations": 9,
+    "dataReads": 6,
+    "pollingBranches": 6,
+    "schemas": 21,
+    "propertyEntries": 128
+  },
+  "sources": {
+    "overview": "https://developer.dexcom.com/docs/dexcomv3/endpoint-overview",
+    "schema": "https://developer.dexcom.com/docs/_bundle/swaggerV3.json?download",
+    "reference": "https://developer.dexcom.com/docs/swaggerv3",
+    "authentication": "https://developer.dexcom.com/docs/dexcom/authentication",
+    "access": "https://developer.dexcom.com/docs/dexcom/scopes-access",
+    "sandbox": "https://developer.dexcom.com/docs/dexcom/sandbox-data",
+    "glossary": "https://developer.dexcom.com/docs/dexcom/glossary"
+  },
+  "sourceSha256": "35eead1e8f49c0fefd53a067b7ca15cdfa7189374264dfb0999bc9db4b561874",
+  "operations": [
+    {
+      "method": "GET",
+      "path": "/v3/users/self/alerts",
+      "operationId": "getAlertsEventsV3",
+      "disposition": "implemented raw read and separately selectable polling branch",
+      "parameters": [
+        {
+          "in": "query",
+          "name": "startDate",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "in": "query",
+          "name": "endDate",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/com.dexcom.partner.api.models.proto.v3.alert.AlertEventWrapper"
+              }
+            }
+          }
+        },
+        "401": {
+          "$ref": "#/components/responses/Unauthorized"
+        }
+      },
+      "security": [
+        {
+          "BearerAuth": []
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/v3/users/self/egvs",
+      "operationId": "getEstimatedGlucoseValuesV3",
+      "disposition": "implemented raw read and separately selectable polling branch",
+      "parameters": [
+        {
+          "in": "query",
+          "name": "startDate",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "in": "query",
+          "name": "endDate",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "headers": {},
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/com.dexcom.partner.api.models.proto.v3.egv.EGVWrapper"
+              }
+            }
+          }
+        },
+        "401": {
+          "$ref": "#/components/responses/Unauthorized"
+        }
+      },
+      "security": [
+        {
+          "BearerAuth": []
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/v3/users/self/events",
+      "operationId": "getEventsV3",
+      "disposition": "implemented raw read and separately selectable polling branch",
+      "parameters": [
+        {
+          "in": "query",
+          "name": "startDate",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "in": "query",
+          "name": "endDate",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/com.dexcom.partner.api.models.proto.v3.event.EventsWrapper"
+              }
+            }
+          }
+        },
+        "401": {
+          "$ref": "#/components/responses/Unauthorized"
+        }
+      },
+      "security": [
+        {
+          "BearerAuth": []
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/v3/users/self/calibrations",
+      "operationId": "getCalibrationsV3",
+      "disposition": "implemented raw read and separately selectable polling branch",
+      "parameters": [
+        {
+          "in": "query",
+          "name": "startDate",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "in": "query",
+          "name": "endDate",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/com.dexcom.partner.api.models.proto.v3.calibration.CalibrationWrapper"
+              }
+            }
+          }
+        },
+        "401": {
+          "$ref": "#/components/responses/Unauthorized"
+        }
+      },
+      "security": [
+        {
+          "BearerAuth": []
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/v3/users/self/devices",
+      "operationId": "getDevicesV3",
+      "disposition": "implemented raw read and separately selectable polling branch",
+      "parameters": [],
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/com.dexcom.partner.api.models.proto.v3.device.DeviceWrapper"
+              }
+            }
+          }
+        },
+        "401": {
+          "$ref": "#/components/responses/Unauthorized"
+        }
+      },
+      "security": [
+        {
+          "BearerAuth": []
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/v3/users/self/dataRange",
+      "operationId": "getDataRangeV3",
+      "disposition": "implemented raw read and separately selectable polling branch",
+      "parameters": [
+        {
+          "in": "query",
+          "name": "lastSyncTime",
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/com.dexcom.partner.api.models.proto.v3.data_range.DataRange"
+              }
+            }
+          }
+        },
+        "401": {
+          "$ref": "#/components/responses/Unauthorized"
+        }
+      },
+      "security": [
+        {
+          "BearerAuth": []
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/v3/oauth2/login",
+      "operationId": "getLoginV3",
+      "disposition": "implemented state-bound browser authorization URL",
+      "parameters": [
+        {
+          "in": "query",
+          "name": "client_id",
+          "schema": {
+            "type": "string"
+          },
+          "required": true
+        },
+        {
+          "in": "query",
+          "name": "scope",
+          "schema": {
+            "type": "string"
+          },
+          "required": true
+        },
+        {
+          "in": "query",
+          "name": "response_type",
+          "schema": {
+            "type": "string"
+          },
+          "required": true
+        },
+        {
+          "in": "query",
+          "name": "redirect_uri",
+          "schema": {
+            "type": "string"
+          },
+          "required": true
+        },
+        {
+          "in": "query",
+          "name": "state",
+          "schema": {
+            "type": "string"
+          },
+          "required": true
+        }
+      ],
+      "responses": {
+        "302": {}
+      },
+      "security": []
+    },
+    {
+      "method": "POST",
+      "path": "/v3/oauth2/token",
+      "operationId": "postTokenV3",
+      "disposition": "implemented confidential authorization-code and single-use rotating refresh grants",
+      "parameters": [],
+      "requestBody": {
+        "content": {
+          "application/x-www-form-urlencoded": {
+            "schema": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/auth_code"
+                },
+                {
+                  "$ref": "#/components/schemas/refresh_token"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/token_response"
+              }
+            }
+          }
+        },
+        "400": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/oauth_error"
+              }
+            }
+          }
+        },
+        "401": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/oauth_error"
+              }
+            }
+          }
+        }
+      },
+      "security": []
+    }
+  ],
+  "schemas": {
+    "com.dexcom.partner.api.models.proto.v3.alert.AlertEventWrapper": {
+      "properties": {
+        "recordType": {
+          "type": "string"
+        },
+        "recordVersion": {
+          "type": "string"
+        },
+        "userId": {
+          "type": "string"
+        },
+        "records": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/com.dexcom.partner.api.models.proto.v3.alert.AlertEvent"
+          }
+        }
+      },
+      "required": [
+        "recordType",
+        "recordVersion",
+        "userId",
+        "records"
+      ]
+    },
+    "com.dexcom.partner.api.models.proto.v3.alert.AlertEvent": {
+      "properties": {
+        "recordId": {
+          "type": "string"
+        },
+        "systemTime": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "displayTime": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "alertName": {
+          "type": "string",
+          "enum": [
+            "unknown",
+            "high",
+            "low",
+            "rise",
+            "fall",
+            "outOfRange",
+            "urgentLow",
+            "urgentLowSoon",
+            "noReadings"
+          ]
+        },
+        "alertState": {
+          "type": "string",
+          "enum": [
+            "unknown",
+            "inactive",
+            "activeSnoozed",
+            "activeAlarming"
+          ]
+        },
+        "displayDevice": {
+          "type": "string"
+        },
+        "transmitterGeneration": {
+          "type": "string",
+          "enum": [
+            "unknown",
+            "g6",
+            "g6+",
+            "g6Pro",
+            "g7"
+          ]
+        },
+        "transmitterGenerationVariant": {
+          "type": "string"
+        },
+        "transmitterId": {
+          "type": "string"
+        },
+        "displayApp": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "recordId",
+        "systemTime",
+        "displayTime",
+        "alertName",
+        "alertState",
+        "displayDevice",
+        "transmitterGeneration",
+        "transmitterGenerationVariant",
+        "transmitterId",
+        "displayApp"
+      ]
+    },
+    "com.dexcom.partner.api.models.proto.v3.egv.EGVWrapper": {
+      "properties": {
+        "recordType": {
+          "type": "string"
+        },
+        "recordVersion": {
+          "type": "string"
+        },
+        "userId": {
+          "type": "string"
+        },
+        "records": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/com.dexcom.partner.api.models.proto.v3.egv.EGV"
+          }
+        }
+      },
+      "required": [
+        "recordType",
+        "recordVersion",
+        "userId",
+        "records"
+      ]
+    },
+    "com.dexcom.partner.api.models.proto.v3.egv.EGV": {
+      "properties": {
+        "recordId": {
+          "type": "string"
+        },
+        "systemTime": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "displayTime": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "transmitterId": {
+          "type": "string",
+          "nullable": true
+        },
+        "transmitterTicks": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "value": {
+          "type": "integer",
+          "format": "int32",
+          "nullable": true
+        },
+        "status": {
+          "nullable": true,
+          "type": "string",
+          "enum": [
+            "high",
+            "low"
+          ]
+        },
+        "trend": {
+          "nullable": true,
+          "type": "string",
+          "enum": [
+            "none",
+            "unknown",
+            "doubleUp",
+            "singleUp",
+            "fortyFiveUp",
+            "flat",
+            "fortyFiveDown",
+            "singleDown",
+            "doubleDown",
+            "notComputable",
+            "rateOutOfRange"
+          ]
+        },
+        "trendRate": {
+          "type": "number",
+          "format": "double",
+          "nullable": true
+        },
+        "unit": {
+          "type": "string"
+        },
+        "rateUnit": {
+          "type": "string"
+        },
+        "displayDevice": {
+          "type": "string"
+        },
+        "transmitterGeneration": {
+          "type": "string",
+          "enum": [
+            "unknown",
+            "g6",
+            "g6+",
+            "g6Pro",
+            "g7"
+          ]
+        },
+        "transmitterGenerationVariant": {
+          "type": "string"
+        },
+        "displayApp": {
+          "type": "string",
+          "nullable": true
+        }
+      },
+      "required": [
+        "recordId",
+        "systemTime",
+        "displayTime",
+        "transmitterTicks",
+        "unit",
+        "rateUnit",
+        "displayDevice",
+        "transmitterGeneration",
+        "transmitterGenerationVariant"
+      ]
+    },
+    "com.dexcom.partner.api.models.proto.v3.event.EventsWrapper": {
+      "properties": {
+        "recordType": {
+          "type": "string"
+        },
+        "recordVersion": {
+          "type": "string"
+        },
+        "userId": {
+          "type": "string"
+        },
+        "records": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/com.dexcom.partner.api.models.proto.v3.event.Event"
+          }
+        }
+      },
+      "required": [
+        "recordType",
+        "recordVersion",
+        "userId",
+        "records"
+      ]
+    },
+    "com.dexcom.partner.api.models.proto.v3.event.Event": {
+      "properties": {
+        "systemTime": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "displayTime": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "recordId": {
+          "type": "string"
+        },
+        "eventStatus": {
+          "type": "string",
+          "enum": [
+            "created",
+            "updated",
+            "deleted"
+          ]
+        },
+        "eventType": {
+          "type": "string",
+          "enum": [
+            "bloodGlucose",
+            "carbs",
+            "exercise",
+            "health",
+            "insulin",
+            "unknown"
+          ]
+        },
+        "eventSubType": {
+          "nullable": true,
+          "type": "string",
+          "enum": [
+            "unknown",
+            null,
+            "fastActing",
+            "longActing",
+            "light",
+            "medium",
+            "heavy",
+            "illness",
+            "stress",
+            "highSymptoms",
+            "lowSymptoms",
+            "cycle",
+            "alcohol"
+          ]
+        },
+        "value": {
+          "type": "string"
+        },
+        "unit": {
+          "nullable": true,
+          "type": "string",
+          "enum": [
+            "unknown",
+            "grams",
+            "mg/dL",
+            "minutes",
+            "units",
+            null
+          ]
+        },
+        "transmitterId": {
+          "type": "string"
+        },
+        "transmitterGeneration": {
+          "type": "string",
+          "enum": [
+            "unknown",
+            "g6",
+            "g6+",
+            "g6Pro",
+            "g7"
+          ]
+        },
+        "transmitterGenerationVariant": {
+          "type": "string"
+        },
+        "displayDevice": {
+          "type": "string"
+        },
+        "recordedSystemTime": {
+          "nullable": true,
+          "type": "string",
+          "format": "date-time"
+        },
+        "recordedDisplayTime": {
+          "nullable": true,
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "systemTime",
+        "displayTime",
+        "recordId",
+        "eventStatus",
+        "eventType",
+        "value",
+        "transmitterId",
+        "transmitterGeneration",
+        "transmitterGenerationVariant",
+        "displayDevice"
+      ]
+    },
+    "com.dexcom.partner.api.models.proto.v3.calibration.CalibrationWrapper": {
+      "properties": {
+        "recordType": {
+          "type": "string"
+        },
+        "recordVersion": {
+          "type": "string"
+        },
+        "userId": {
+          "type": "string"
+        },
+        "records": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/com.dexcom.partner.api.models.proto.v3.calibration.Calibration"
+          }
+        }
+      },
+      "required": [
+        "recordType",
+        "recordVersion",
+        "userId",
+        "records"
+      ]
+    },
+    "com.dexcom.partner.api.models.proto.v3.calibration.Calibration": {
+      "properties": {
+        "recordId": {
+          "type": "string"
+        },
+        "unit": {
+          "nullable": true,
+          "type": "string"
+        },
+        "systemTime": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "displayTime": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "value": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "displayDevice": {
+          "type": "string"
+        },
+        "transmitterId": {
+          "type": "string"
+        },
+        "transmitterTicks": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "transmitterGeneration": {
+          "type": "string",
+          "enum": [
+            "unknown",
+            "g6",
+            "g6+",
+            "g6Pro",
+            "g7"
+          ]
+        },
+        "transmitterGenerationVariant": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "recordId",
+        "systemTime",
+        "displayTime",
+        "value",
+        "displayDevice",
+        "transmitterId",
+        "transmitterTicks",
+        "transmitterGeneration",
+        "transmitterGenerationVariant"
+      ]
+    },
+    "com.dexcom.partner.api.models.proto.v3.device.DeviceWrapper": {
+      "properties": {
+        "recordType": {
+          "type": "string"
+        },
+        "recordVersion": {
+          "type": "string"
+        },
+        "userId": {
+          "type": "string"
+        },
+        "records": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/com.dexcom.partner.api.models.proto.v3.device.Device"
+          }
+        }
+      },
+      "required": [
+        "recordType",
+        "recordVersion",
+        "userId",
+        "records"
+      ]
+    },
+    "com.dexcom.partner.api.models.proto.v3.device.Device": {
+      "properties": {
+        "lastUploadDate": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "transmitterId": {
+          "type": "string",
+          "nullable": true
+        },
+        "transmitterGeneration": {
+          "type": "string",
+          "enum": [
+            "unknown",
+            "g6",
+            "g6+",
+            "g6Pro",
+            "g7"
+          ]
+        },
+        "transmitterGenerationVariant": {
+          "type": "string"
+        },
+        "displayDevice": {
+          "type": "string"
+        },
+        "displayApp": {
+          "type": "string",
+          "nullable": true
+        },
+        "alertSchedules": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/com.dexcom.partner.api.models.proto.v3.alert_schedule.DeviceAlertSchedule"
+          }
+        }
+      },
+      "required": [
+        "lastUploadDate",
+        "transmitterGeneration",
+        "transmitterGenerationVariant",
+        "displayDevice",
+        "alertSchedules"
+      ]
+    },
+    "com.dexcom.partner.api.models.proto.v3.alert_schedule.DeviceAlertSchedule": {
+      "properties": {
+        "alertScheduleSettings": {
+          "allOf": [
+            {
+              "$ref": "#/components/schemas/com.dexcom.partner.api.models.proto.v3.alert_schedule.DeviceAlertScheduleSettings"
+            }
+          ]
+        },
+        "alertSettings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/com.dexcom.partner.api.models.proto.v3.alert_schedule.DeviceAlertSetting"
+          }
+        }
+      },
+      "required": [
+        "alertScheduleSettings",
+        "alertSettings"
+      ]
+    },
+    "com.dexcom.partner.api.models.proto.v3.alert_schedule.DeviceAlertScheduleSettings": {
+      "properties": {
+        "alertScheduleName": {
+          "type": "string"
+        },
+        "isEnabled": {
+          "type": "boolean"
+        },
+        "isDefaultSchedule": {
+          "type": "boolean"
+        },
+        "startTime": {
+          "type": "string"
+        },
+        "endTime": {
+          "type": "string"
+        },
+        "daysOfWeek": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "sunday",
+              "monday",
+              "tuesday",
+              "wednesday",
+              "thursday",
+              "friday",
+              "saturday"
+            ]
+          }
+        },
+        "isActive": {
+          "type": "boolean",
+          "nullable": true
+        },
+        "override": {
+          "type": "object",
+          "nullable": true,
+          "allOf": [
+            {
+              "$ref": "#/components/schemas/com.dexcom.partner.api.models.proto.v3.alert_schedule.OverrideSetting"
+            }
+          ]
+        }
+      },
+      "required": [
+        "alertScheduleName",
+        "isEnabled",
+        "isDefaultSchedule",
+        "startTime",
+        "endTime",
+        "daysOfWeek"
+      ]
+    },
+    "com.dexcom.partner.api.models.proto.v3.alert_schedule.OverrideSetting": {
+      "properties": {
+        "isOverrideEnabled": {
+          "type": "boolean",
+          "nullable": true
+        },
+        "mode": {
+          "nullable": true,
+          "type": "string",
+          "enum": [
+            "unknown",
+            "quiet",
+            "vibrate"
+          ]
+        },
+        "endTime": {
+          "type": "string",
+          "nullable": true
+        }
+      }
+    },
+    "com.dexcom.partner.api.models.proto.v3.alert_schedule.DeviceAlertSetting": {
+      "properties": {
+        "alertName": {
+          "type": "string",
+          "enum": [
+            "unknown",
+            "high",
+            "low",
+            "rise",
+            "fall",
+            "outOfRange",
+            "urgentLow",
+            "urgentLowSoon",
+            "noReadings"
+          ]
+        },
+        "value": {
+          "type": "integer",
+          "format": "int32",
+          "nullable": true
+        },
+        "unit": {
+          "nullable": true,
+          "type": "string"
+        },
+        "snooze": {
+          "type": "integer",
+          "format": "int32",
+          "nullable": true
+        },
+        "enabled": {
+          "type": "boolean"
+        },
+        "systemTime": {
+          "nullable": true,
+          "type": "string",
+          "format": "date-time"
+        },
+        "displayTime": {
+          "nullable": true,
+          "type": "string",
+          "format": "date-time"
+        },
+        "delay": {
+          "type": "integer",
+          "format": "int32",
+          "nullable": true
+        },
+        "secondaryTriggerCondition": {
+          "type": "integer",
+          "format": "int32",
+          "nullable": true
+        },
+        "soundTheme": {
+          "nullable": true,
+          "type": "string",
+          "enum": [
+            "unknown",
+            "modern",
+            "classic"
+          ]
+        },
+        "soundOutputMode": {
+          "nullable": true,
+          "type": "string",
+          "enum": [
+            "unknown",
+            "sound",
+            "vibrate",
+            "match"
+          ]
+        }
+      },
+      "required": [
+        "alertName",
+        "enabled"
+      ]
+    },
+    "com.dexcom.partner.api.models.proto.v3.data_range.DataRange": {
+      "properties": {
+        "recordType": {
+          "type": "string"
+        },
+        "recordVersion": {
+          "type": "string"
+        },
+        "userId": {
+          "type": "string"
+        },
+        "calibrations": {
+          "type": "object",
+          "nullable": true,
+          "allOf": [
+            {
+              "$ref": "#/components/schemas/com.dexcom.partner.api.models.proto.v3.data_range.DataRangeStartAndEnd"
+            }
+          ]
+        },
+        "egvs": {
+          "type": "object",
+          "nullable": true,
+          "allOf": [
+            {
+              "$ref": "#/components/schemas/com.dexcom.partner.api.models.proto.v3.data_range.DataRangeStartAndEnd"
+            }
+          ]
+        },
+        "events": {
+          "type": "object",
+          "nullable": true,
+          "allOf": [
+            {
+              "$ref": "#/components/schemas/com.dexcom.partner.api.models.proto.v3.data_range.DataRangeStartAndEnd"
+            }
+          ]
+        }
+      },
+      "required": [
+        "recordType",
+        "recordVersion",
+        "userId"
+      ]
+    },
+    "com.dexcom.partner.api.models.proto.v3.data_range.DataRangeStartAndEnd": {
+      "properties": {
+        "start": {
+          "allOf": [
+            {
+              "$ref": "#/components/schemas/com.dexcom.partner.api.models.proto.v3.data_range.DataRangeMoment"
+            }
+          ]
+        },
+        "end": {
+          "allOf": [
+            {
+              "$ref": "#/components/schemas/com.dexcom.partner.api.models.proto.v3.data_range.DataRangeMoment"
+            }
+          ]
+        }
+      },
+      "required": [
+        "start",
+        "end"
+      ]
+    },
+    "com.dexcom.partner.api.models.proto.v3.data_range.DataRangeMoment": {
+      "properties": {
+        "systemTime": {
+          "type": "string"
+        },
+        "displayTime": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "systemTime",
+        "displayTime"
+      ]
+    },
+    "auth_code": {
+      "type": "object",
+      "properties": {
+        "grant_type": {
+          "type": "string",
+          "enum": [
+            "authorization_code"
+          ]
+        },
+        "code": {
+          "type": "string"
+        },
+        "redirect_uri": {
+          "type": "string"
+        },
+        "client_id": {
+          "type": "string"
+        },
+        "client_secret": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "grant_type",
+        "code",
+        "redirect_uri",
+        "client_id",
+        "client_secret"
+      ]
+    },
+    "refresh_token": {
+      "type": "object",
+      "properties": {
+        "grant_type": {
+          "type": "string",
+          "enum": [
+            "refresh_token"
+          ]
+        },
+        "refresh_token": {
+          "type": "string"
+        },
+        "client_id": {
+          "type": "string"
+        },
+        "client_secret": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "grant_type",
+        "refresh_token",
+        "client_id",
+        "client_secret"
+      ]
+    },
+    "token_response": {
+      "type": "object",
+      "properties": {
+        "access_token": {
+          "type": "string"
+        },
+        "expires_in": {
+          "type": "integer"
+        },
+        "token_type": {
+          "type": "string"
+        },
+        "refresh_token": {
+          "type": "string"
+        },
+        "refresh_expires_in": {
+          "type": "integer"
+        },
+        "not-before-policy": {
+          "type": "integer"
+        },
+        "session_state": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "access_token",
+        "expires_in",
+        "token_type",
+        "refresh_token"
+      ]
+    },
+    "oauth_error": {
+      "type": "object",
+      "properties": {
+        "error": {
+          "type": "string",
+          "enum": [
+            "invalid_client",
+            "invalid_grant",
+            "invalid_request",
+            "unauthorized_client",
+            "unsupported_grant_type"
+          ]
+        },
+        "error_description": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "error"
+      ]
+    }
+  },
+  "origins": {
+    "sandbox": "https://sandbox-api.dexcom.com",
+    "us": "https://api.dexcom.com",
+    "eu": "https://api.dexcom.eu",
+    "jp": "https://api.dexcom.jp"
+  },
+  "access": {
+    "scope": "offline_access; one coarse consent; metric selection does not narrow the provider grant",
+    "sandbox": "Registered app credentials and browser consent; no user password, synthetic accounts only",
+    "limited": "Individual option through app Limited Access upgrade, up to five authorized users; each account OAuth/HIPAA authorization",
+    "full": "Per-app commercial review/licensing; research route separate",
+    "host": "Provider requires confidential tokens on servers, not mobile devices",
+    "revocation": "User Permissions on Dexcom account; no published revoke endpoint; local disconnect/purge separate"
+  },
+  "polling": {
+    "quota": "60000 requests/app/hour; shared durable coordinator gate",
+    "defaultIntervalMs": 3600000,
+    "defaultHistoryDays": 30,
+    "uploadWatermark": "lastSyncTime is consumer upload-sync time, never latest systemTime; default five-minute overlap; update only after completed cycle",
+    "backfill": "Delta dataRange ranges re-query whole affected nominal UTC days; full configured history every 30 days; alerts have seven-day overlap because dataRange omits alerts",
+    "windows": "start inclusive, end exclusive; direct calls up to 30 days; poller day roots with bounded adaptive splitting on HTTP413/provider byte capacity",
+    "budgets": "Default512KiB stored JSON part,10000 pages/cycle,64 pending split intervals; core default1MiB response or explicit up to4MiB; Node transport byte-cap errors can split, generic core protocol byte errors fail visibly",
+    "absence": "No exact-object GET, webhook or global deletion proof. Empty complete windows replace active parts; deleted event logs preserved as source rows.",
+    "ownership": "Client-scoped userId checked on every envelope; encrypted HMAC-sealed grant bound to client/config/region/subject; host ownership and sharing remain separate"
+  },
+  "fields": {
+    "egvs": "Native value/status/trend/trendRate/unit/rateUnit, transmitterTicks, opaque transmitterId, displayDevice/displayApp/generation/variant, clocks/recordId;39 and401 preserve censoring boundaries",
+    "events": "Native string value,unit,eventType/eventSubType,eventStatus created/updated/deleted,systemTime/displayTime and distinct recorded clocks; no therapeutic conversion",
+    "calibrations": "Native glucose value/unit,transmitter ticks/opaque ID/generation/variant,source device and clocks",
+    "alerts": "Native alertName/alertState,source IDs/app/generation/variant and clocks; not a live alarm channel",
+    "devices": "lastUploadDate,opaque transmitter identity,alertSchedules/settings,isActive,override modes/timing,snooze/threshold/delay/secondary condition/sound settings; no stable physical serial promised",
+    "dataRange": "Optional/null calibrations/egvs/events start/end; offsetless systemTime/displayTime preserved, no alerts range",
+    "clocks": "systemTime is nominal device UTC subject to drift; displayTime and offsets preserved; no fabricated observedTimeMs",
+    "nulls": "Unknown fields/enums,arrays/duplicate rows,zero/null and unsafe integers preserved; no flattening/unit conversion"
+  },
+  "conflicts": [
+    {
+      "item": "devices query parameters",
+      "overview": "Blanket text says every read except dataRange requires a window",
+      "schema": "devices has no parameters; implementation follows its operation schema"
+    },
+    {
+      "item": "token request body",
+      "overview": "Generic prose says POST JSON",
+      "schema": "OAuth form-urlencoded contract is implemented"
+    },
+    {
+      "item": "state",
+      "overview": "OAuth walkthrough calls state optional",
+      "schema": "State is required in login schema; coordinator enforces one-use state"
+    },
+    {
+      "item": "regional servers",
+      "overview": "Current overview includes EU and JP",
+      "schema": "Download lists only US/sandbox; fixed additional current overview origins implemented"
+    },
+    {
+      "item": "recordType",
+      "overview": "Schema descriptions sometimes use singular names",
+      "schema": "Examples use plural names; client accepts corresponding singular/plural only"
+    },
+    {
+      "item": "units",
+      "overview": "All glucose mg/dL",
+      "schema": "Some enums also list mmol/L; native returned units remain authoritative"
+    },
+    {
+      "item": "refresh expiry",
+      "overview": "Every refresh token max one year",
+      "schema": "refresh_expires_in example0 does not imply immortal token; max-year local guard plus any shorter positive advertised expiry"
+    }
+  ],
+  "exclusions": [
+    "Dexcom Share/Follow/private username-password or undocumented real-time routes",
+    "Unpublished webhook,write,upload,binary export,profile/arbitrary-user or remote revoke endpoints",
+    "Automatic conversion to treatment advice or clinical alarm/device control",
+    "Other users or apps inferred from client-scoped encrypted IDs",
+    "Guaranteed gap-free snapshot,server-clock synchronization or data older than configured history floor"
+  ],
+  "validation": {
+    "synthetic": "Focused API/auth/polling/real encrypted SQLite tests and actual TLS1.3 loopback; authenticated live sandbox/production not exercised",
+    "credentials": "None retained or required for documentation/synthetic validation",
+    "pending": [
+      "Registered sandbox client/OAuth redirects and actual token rotation",
+      "Limited/Full/research app approval and regional app routing",
+      "Actual device clocks/units/backfill/event status behavior",
+      "Production TLS/quotas/latency and consenting-user data validation"
+    ]
+  }
+}

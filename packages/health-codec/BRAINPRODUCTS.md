@@ -1,0 +1,152 @@
+# Brain Products / BrainVision RDA
+
+The `health-codec/local/brainproducts` entry independently reads BrainVision Recorder's **RDA float32 or signed16 TCP stream**, with typed EEG and marker getters. It needs no BrainFlow, LSL, amplifier SDK or third-party JavaScript backend. Recorder and its licensed, configured amplifier remain the source; this is not a direct USB driver or blanket compatibility claim for every Brain Products amplifier.
+
+Enable Remote Data Access in the selected Recorder installation and start monitoring or recording there. The vendor's established float32 port is **51244**; signed16 uses **51234**. Use the actual operator-approved source IP/port. No discovery, remote recording control, login, reconnect or automatic fallback runs.
+
+```js
+import { createHealthApi } from 'health-codec/api';
+import { brainProductsDevice, rdaMicrovolts } from 'health-codec/local/brainproducts';
+import { openTcpPort } from 'health-codec-node/ports';
+
+const api = createHealthApi({
+  recorder: brainProductsDevice({
+    source: {
+      targetUserId: 'participant-1', connectionId: 'recorder-session',
+      deviceId: 'selected-recorder', transport: 'tcp',
+    },
+    openPort: signal => openTcpPort({
+      host: '127.0.0.1', port: 51244, signal, readTimeoutMs: null,
+    }),
+  }),
+});
+const board = await api.start('recorder', {});
+try {
+  const result = await board.getEeg();
+  if (result.status === 'ok') {
+    const native = result.data.eeg; // RdaData; every configured source channel
+    const displayChannels = rdaMicrovolts(native); // optional channel-major Float64Array[]
+    console.log(native.metadata.channels, native.samples, displayChannels);
+  }
+} finally { await board.disconnect(); }
+```
+
+`openTcpPort` uses Node built-ins and an explicitly selected IP literal. A browser cannot connect to raw TCP itself: register this same definition in an existing `health-codec-node/server` acquisition module, then use the authenticated browser client. No browser socket extension, WebSocket-to-RDA server, native RDA binary or new backend is required. Host registration owns IP/port, user, device and source encoding; remote setup cannot retarget those values.
+
+For an existing module worker/HTTP application:
+
+```js
+// acquisition.mjs
+import { brainProductsDevice } from 'health-codec/local/brainproducts';
+import { openTcpPort } from 'health-codec-node/ports';
+export function createDevices() {
+  return { recorder: { setup: {}, device: brainProductsDevice({
+    source: { targetUserId: 'participant-1', connectionId: 'rda', deviceId: 'selected-recorder', transport: 'tcp' },
+    openPort: signal => openTcpPort({ host: '127.0.0.1', port: 51244, signal, readTimeoutMs: null }),
+  }) } };
+}
+```
+
+```js
+// Trusted Node host: keep token/permission policy in your application's host.
+import { startHealthDemoWorker } from 'health-codec-node/server';
+const host = await startHealthDemoWorker({
+  moduleUrl: new URL('./acquisition.mjs', import.meta.url), ownerId: 'participant-1',
+  deviceIds: ['recorder'], allowedOrigins: ['https://your-app.example'], sockets: false,
+});
+// Distribute host.url / host.token only through your authenticated application.
+```
+
+```js
+// Authorized browser client. Supply your registration type as a generic for exact remote hints.
+import { connectHealthServer } from 'health-codec/api/remote';
+const client = await connectHealthServer(url, { token });
+const board = await client.start('recorder');
+for await (const result of board.stream('eeg')) {
+  if (result.status === 'ok') consume(result.data.eeg, result.raw);
+}
+await client.close();
+```
+
+See [server hosting](../health-codec-node/README.md) for transport permissions, deployment and app-owned authorization. The demo host is an integration example, not a hospital/production authorization policy.
+
+## Selecting the wire format
+
+Omitting `format` keeps the explicit float32 default. Select signed16 together with the corresponding trusted TCP port; the adapter never chooses ports or falls back automatically.
+
+```js
+const definition = brainProductsDevice({
+  format: 'int16', source,
+  openPort: signal => openTcpPort({ host: '127.0.0.1', port: 51234, signal, readTimeoutMs: null }),
+});
+const board = createHealthApi({ recorder: definition }).device('recorder');
+await board.start({});
+const reading = await board.getEeg();
+if (reading.status === 'ok') {
+  reading.data.eeg.samples; // Int16Array; nativeType: 2; format: "int16"
+}
+await board.disconnect();
+```
+
+`createRdaDecoder({ format: 'int16' })` and `connectRda({ format: 'int16', source, openPort })` use the same selector. Exact hints propagate through `.api.connection().read()`, getters, streams and the typed remote client. A runtime format union produces a discriminated native union; narrowing `packet.format` selects the corresponding array/type. An explicit int16 type parameter alone cannot substitute for the runtime selector. `decoder.format` and `connection.format` expose the pinned selection.
+
+## Native data and familiar handles
+
+| API | Output and behavior |
+| --- | --- |
+| `board.getEeg()` / `board.stream('eeg')` | `data.eeg: RdaData<F>`; `raw: RdaReading`. Sample-major native values of the selected format, source metadata, every channel, markers, uint32 block number and continuity evidence. |
+| `board.getEvents()` / `board.stream('events')` | `data.events: readonly HealthEvent[]`; original full reading in `raw`. Selects the next block containing markers. |
+| `board.api.connection().read()` | One `RdaReading`: Start, selected Data16/Data32, Stop or opaque envelope. Native callbacks and extra messages are never silently converted into EEG. |
+| `board.api.connection().metadata()` | Current immutable `RdaMetadata` after a checked Start; undefined before Start, after Stop or close. Does not read or consume another block. |
+| `.stats()` on that connection | Completed records, pending/allocated bytes, fragments, epoch and active/closed state. |
+| `board.api.lastCloseResult` | Forced/native-close confirmation, discarded partial byte count, `nativeAcquisitionStopped: false`. |
+| `connectRda(options)` | Same native session without the common coordinator. `.read()`, `.metadata()`, `.stats()`, `.close()`; caller owns lifecycle. |
+| `createRdaDecoder(options)` | Browser/worker-compatible, transport-free incremental parser. `.feed(bytes, emit)` returns consumed bytes; return false from emit to retain the unconsumed suffix at the caller. `.finish()` rejects partial EOF; `.close()` releases state. |
+| `rdaMicrovolts(data)` | Explicit native-resolution multiplication into newly owned, channel-major Float64 arrays; native values/raw stay unchanged. |
+| `rdaMarkerEvents(reading)` | Canonical events from one checked data reading, without reading or modifying the source. |
+
+**One reader, one cursor.** Choosing a getter consumes matching and intervening envelopes; getters are not independent subscriptions or a replay cache. If an application needs EEG plus markers from the same interval, read `getEeg()`/its stream and inspect its included `markers`, or derive events with `rdaMarkerEvents(result.raw)`. Concurrent readers return busy. No background drain, polling or fan-out queue is added. Start/Stop/lifecycle messages remain available through native `.read()`; the common getter skips unrelated messages with the existing bounded skip policy.
+
+The selected Recorder channel list can include EEG, ECG, EOG and auxiliary channels. Labels alone do not prove sensor type or units; this route does not invent ECG/EMG getters or filter/relabel channels. Native values are **resolution steps**, matching the pinned vendor client's multiplication by per-channel sensitivity. `samplingIntervalUs` is retained as the exact source double; the nominal rate is `1e6 / samplingIntervalUs`. Optional scaling is not a fresh calibration or clinical validity assertion. Float NaN, infinity and signed zero are preserved numerically; original bits are authoritative in `raw`.
+
+## Envelope, markers and source clocks
+
+The independent parser checks the exact 16-byte RDA GUID, 24-byte packed little-endian header, total uint32 size and native type. Start (1) contains channel count, float64 sampling interval, float64 resolutions and one NUL-terminated label per channel. Data16 (2) and Data32 (4) contain block number, points per channel, marker count, interleaved signed16 or float32 samples and the same size-delimited markers. Stop (3) is header-only and clears active metadata. A subsequent Start begins a new local epoch. Data without a checked active Start is rejected.
+
+Markers retain their zero-based block position, native duration, signed channel (-1 means all), type, description and complete raw record, including extension bytes. Duration may extend beyond this block. Position/channel/string boundaries and record sizes are checked. Text encoding is not specified by the pinned source. Default `textEncoding: 'ascii'` decodes only seven-bit text; choose `'utf-8'` or `'windows-1252'` only for a verified source. Undecodable text remains undefined and original bytes remain available; canonical marker codes use exact type-byte hex with a distinct code system when text is undecoded.
+
+There is **no absolute acquisition/UTC timestamp** in these messages. `receivedTimeMs` is host receipt time for the final contributing host chunk. `receivedPacketIndex` is a local envelope counter. Canonical marker clocks are block-relative sample positions in an owner/connection/device/epoch/received-record/block namespace, never a reconstructed global sample timeline. RDA block numbers are uint32: wrap from 4294967295 to 0 is contiguous, forward gaps report missing *blocks*, duplicates remain visible, and backward/large jumps remain ambiguous. No missing samples are estimated, synthesized or interpolated. NEWSTATE (5) breaks block-counter continuity; its undocumented body remains opaque.
+
+INFO (9), NEWSTATE, impedance (6–8), keepalive (10000) and unknown native envelopes retain exact raw bytes without a guessed payload schema. Both **16-bit Data16 (2) / port51234** and **float32 Data32 (4) / port51244** use the same implementation with explicit format selection. A data message of the other format fails visibly without reconnecting, guessing or switching. Native impedance/state/INFO interpretation, direct amplifier SDKs, remote-control commands and model/firmware-specific acceptance need separate audits. Socket close never sends a global Stop or changes Recorder acquisition.
+
+## Bounds, ownership and efficiency
+
+| Option | Default | Maximum / meaning |
+| --- | --- | --- |
+| `maxMessageBytes` | 8MiB | 16MiB including header; checked before frame allocation |
+| `maxChannels` | 256 | 1024 |
+| `maxPoints` | 65536 | 1048576 points per channel/block |
+| `maxSampleValues` | 1048576 | 4194304 aggregate points × channels |
+| `maxMarkers` | 4096 | 65536 |
+| `maxStringBytes` | 4096 | 65536 per text field, excluding terminator |
+| `maxFragments` | 4096 | 65536 contributing feed calls per partial message |
+| `maxRecordsPerFeed` | 256 | 4096; stop earlier with callback credit |
+| `maxChunkBytes` | 64KiB | 1MiB per native host read |
+| `timeoutMs` | 15000ms | 300000ms, whole open/read, not renewed by fragments |
+| `closeTimeoutMs` | 2000ms | 30000ms |
+
+The frame byte budget includes two bytes per int16 value or four per float32 value. Shared dimensions, marker bounds, parser credit, ownership and cleanup apply to both formats. All 65536 signed16 words are tested without rounding or a float32 intermediate.
+
+One header scratch, one checked message allocation, one retained host chunk and one current result; samples get an owned native Int16Array or Float32Array. Marker raw records are views into their owned frame. There is no repeated whole-buffer concatenation or per-sample timer. Microvolt projection allocates only when requested. The caller controls retained results; these bounds do not bound an application's own history or native TCP/kernel buffers. The Node paused-mode source has its own buffering limits and visible overflow failure. Backpressure pauses host reads; it does not promise that Recorder or its native buffers can wait forever.
+
+The session snapshots host chunks, pins source metadata, reserves each port once and forwards a lifetime signal to the factory. Abort, deadline, malformed input and capacity failures close only the owned link. Late opening results are closed. A forced close, abandoned I/O or unconfirmed native cleanup keeps a quarantine lease; a second connection cannot borrow that port. Cleanup waits for native close and pending I/O within its bounded caller wait. No automatic reconnect, retries, keepalive writes, DNS expansion or recording-state changes occur.
+
+## Source audit and validation
+
+The route was independently implemented from the [official Brain Products RDA client](https://github.com/brain-products/LSL-BrainVisionRDA), pinned at `dbc27fed53b73803c1944e8b22dd5131e1e19639`, particularly `rda_message.h` and its data32/resolution handling. The vendor-authored [Recorder 1.23.0003 manual, revision027 (2020-11-09), pages180–182](https://www.nmr.mgh.harvard.edu/~tatiana/BrainVisionManuals/Recorder_and_VideoRecorder/20201109_Recorder.pdf) explicitly defines signed16 Data16 and the matching Data32 layout. That public manual is source evidence for this implementation, not a claim that current Recorder releases are identical. File hashes, scope and access gates are recorded in [coverage](brainproducts-coverage.json). Vendor code, manuals, SDKs and binaries are not redistributed. The current [vendor download page](https://www.brainproducts.com/downloads/recorder-1/) links newer examples/manuals behind account access; those were not accessed or assumed equivalent.
+
+Validation uses ten original independent Python `struct` vectors for both formats across 1/2/3/8/32-channel streams, exact sample and scaled values, uint32 wrap, marker duration and extension bytes. Focused tests cover every byte split, one-byte fragments, coalescence, native float words, malformed dimensions/strings/markers/GUIDs, budgets, source ownership, cancellation, whole deadlines, late opening, forced cleanup and precise TypeScript hints. Actual local TCP sources also pass through the acquisition module worker and authenticated HTTP to typed arrays/canonical events, with zero source writes and no optional backend installed.
+
+Run the 35 focused checks with `node --test packages/health-codec/tests/brainproducts.test.mjs packages/health-codec/tests/brainproducts-int16.test.mjs packages/health-codec-node/tests/brainproducts.test.mjs`. `scripts/check-brainproducts-browser.mjs` runs the same independent source vectors and common host-byte workflow in a real browser module worker using a host-supplied Playwright/Edge installation. It does not open raw TCP in the browser. The isolated installed-archive check includes both actual TCP/worker/HTTP format routes and requires no optional backend.
+
+These are synthetic/reference protocol checks. Physical amplifiers, current Recorder 1/2 releases, site settings, actual source text encoding, sustained throughput, non-Windows native hosts and clinical/site acceptance remain unverified. A source-owned timestamp, serial number, channel type or consent identity cannot be inferred from this protocol; app/backend registration supplies ownership and permissions.

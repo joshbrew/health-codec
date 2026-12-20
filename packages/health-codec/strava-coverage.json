@@ -1,0 +1,3497 @@
+{
+  "reviewedAt": "2026-10-21",
+  "implementation": "Independent direct own-account transient client. Not a durable cloud provider, aggregator or production approval.",
+  "export": "health-codec/cloud/strava",
+  "sources": [
+    "https://developers.strava.com/docs/reference/",
+    "https://developers.strava.com/swagger/swagger.json",
+    "https://developers.strava.com/docs/authentication/",
+    "https://developers.strava.com/docs/webhooks/",
+    "https://developers.strava.com/docs/webhookexample/",
+    "https://developers.strava.com/docs/rate-limits/",
+    "https://www.strava.com/legal/api",
+    "https://www.strava.com/legal/api_policy"
+  ],
+  "publicSchema": {
+    "paths": 29,
+    "operations": 31,
+    "getOperations": 26,
+    "implementedReadOperations": 20,
+    "excludedReadOperations": 6,
+    "excludedWrites": 5,
+    "modelDocuments": 22,
+    "models": 60,
+    "declaredFieldEntries": 357
+  },
+  "operations": [
+    {
+      "method": "GET",
+      "path": "/athletes/{id}/stats",
+      "operationId": "getStats",
+      "status": "implemented-fixture-tested",
+      "methodName": "client.stats",
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "type": "integer",
+          "format": "int64",
+          "required": true
+        }
+      ],
+      "responses": {
+        "200": {
+          "$ref": "https://developers.strava.com/swagger/activity_stats.json#/ActivityStats"
+        },
+        "default": {
+          "$ref": "https://developers.strava.com/swagger/fault.json#/Fault"
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/athlete",
+      "operationId": "getLoggedInAthlete",
+      "status": "implemented-fixture-tested",
+      "methodName": "client.athlete",
+      "parameters": [],
+      "responses": {
+        "200": {
+          "$ref": "https://developers.strava.com/swagger/athlete.json#/DetailedAthlete"
+        },
+        "default": {
+          "$ref": "https://developers.strava.com/swagger/fault.json#/Fault"
+        }
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/athlete",
+      "operationId": "updateLoggedInAthlete",
+      "status": "excluded",
+      "reason": "Write operation excluded: no automatic activity/profile/segment/upload modification.",
+      "parameters": [
+        {
+          "name": "weight",
+          "in": "path",
+          "type": "number",
+          "format": "float",
+          "required": true
+        }
+      ],
+      "responses": {
+        "200": {
+          "$ref": "https://developers.strava.com/swagger/athlete.json#/DetailedAthlete"
+        },
+        "default": {
+          "$ref": "https://developers.strava.com/swagger/fault.json#/Fault"
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/athlete/zones",
+      "operationId": "getLoggedInAthleteZones",
+      "status": "implemented-fixture-tested",
+      "methodName": "client.zones",
+      "parameters": [],
+      "responses": {
+        "200": {
+          "$ref": "https://developers.strava.com/swagger/zones.json#/Zones"
+        },
+        "default": {
+          "$ref": "https://developers.strava.com/swagger/fault.json#/Fault"
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/segments/{id}",
+      "operationId": "getSegmentById",
+      "status": "implemented-fixture-tested",
+      "methodName": "client.segment",
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "type": "integer",
+          "format": "int64",
+          "required": true
+        }
+      ],
+      "responses": {
+        "200": {
+          "$ref": "https://developers.strava.com/swagger/segment.json#/DetailedSegment"
+        },
+        "default": {
+          "$ref": "https://developers.strava.com/swagger/fault.json#/Fault"
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/segments/starred",
+      "operationId": "getLoggedInAthleteStarredSegments",
+      "status": "implemented-fixture-tested",
+      "methodName": "client.starredSegments",
+      "parameters": [
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "per_page",
+          "in": "query",
+          "type": "integer",
+          "default": 30
+        }
+      ],
+      "responses": {
+        "200": {
+          "type": "array",
+          "items": {
+            "$ref": "https://developers.strava.com/swagger/segment.json#/SummarySegment"
+          }
+        },
+        "default": {
+          "$ref": "https://developers.strava.com/swagger/fault.json#/Fault"
+        }
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/segments/{id}/starred",
+      "operationId": "starSegment",
+      "status": "excluded",
+      "reason": "Write operation excluded: no automatic activity/profile/segment/upload modification.",
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "type": "integer",
+          "format": "int64",
+          "required": true
+        },
+        {
+          "name": "starred",
+          "in": "formData",
+          "type": "boolean",
+          "required": true,
+          "default": false
+        }
+      ],
+      "responses": {
+        "200": {
+          "$ref": "https://developers.strava.com/swagger/segment.json#/DetailedSegment"
+        },
+        "default": {
+          "$ref": "https://developers.strava.com/swagger/fault.json#/Fault"
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/segment_efforts",
+      "operationId": "getEffortsBySegmentId",
+      "status": "implemented-fixture-tested",
+      "methodName": "client.segmentEfforts",
+      "parameters": [
+        {
+          "name": "segment_id",
+          "in": "query",
+          "type": "integer",
+          "required": true
+        },
+        {
+          "name": "start_date_local",
+          "in": "query",
+          "type": "string",
+          "format": "date-time"
+        },
+        {
+          "name": "end_date_local",
+          "in": "query",
+          "type": "string",
+          "format": "date-time"
+        },
+        {
+          "name": "per_page",
+          "in": "query",
+          "type": "integer",
+          "default": 30
+        }
+      ],
+      "responses": {
+        "200": {
+          "type": "array",
+          "items": {
+            "$ref": "https://developers.strava.com/swagger/segment_effort.json#/DetailedSegmentEffort"
+          }
+        },
+        "default": {
+          "$ref": "https://developers.strava.com/swagger/fault.json#/Fault"
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/segments/explore",
+      "operationId": "exploreSegments",
+      "status": "excluded",
+      "reason": "Extended access tier/app permission and geographic discovery outside this own-health scope.",
+      "parameters": [
+        {
+          "name": "bounds",
+          "in": "query",
+          "type": "array",
+          "required": true,
+          "items": {
+            "type": "number",
+            "format": "float"
+          },
+          "minItems": 4,
+          "maxItems": 4,
+          "collectionFormat": "csv"
+        },
+        {
+          "name": "activity_type",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "running",
+            "riding"
+          ]
+        },
+        {
+          "name": "min_cat",
+          "in": "query",
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5
+        },
+        {
+          "name": "max_cat",
+          "in": "query",
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5
+        }
+      ],
+      "responses": {
+        "200": {
+          "$ref": "https://developers.strava.com/swagger/segment.json#/ExplorerResponse"
+        },
+        "default": {
+          "$ref": "https://developers.strava.com/swagger/fault.json#/Fault"
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/segment_efforts/{id}",
+      "operationId": "getSegmentEffortById",
+      "status": "implemented-fixture-tested",
+      "methodName": "client.segmentEffort",
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "type": "integer",
+          "format": "int64",
+          "required": true
+        }
+      ],
+      "responses": {
+        "200": {
+          "$ref": "https://developers.strava.com/swagger/segment_effort.json#/DetailedSegmentEffort"
+        },
+        "default": {
+          "$ref": "https://developers.strava.com/swagger/fault.json#/Fault"
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/activities",
+      "operationId": "createActivity",
+      "status": "excluded",
+      "reason": "Write operation excluded: no automatic activity/profile/segment/upload modification.",
+      "parameters": [
+        {
+          "name": "name",
+          "in": "formData",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "type",
+          "in": "formData",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "sport_type",
+          "in": "formData",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "start_date_local",
+          "in": "formData",
+          "type": "string",
+          "format": "date-time",
+          "required": true
+        },
+        {
+          "name": "elapsed_time",
+          "in": "formData",
+          "type": "integer",
+          "required": true
+        },
+        {
+          "name": "description",
+          "in": "formData",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "distance",
+          "in": "formData",
+          "type": "number",
+          "format": "float",
+          "required": false
+        },
+        {
+          "name": "trainer",
+          "in": "formData",
+          "type": "integer",
+          "required": false
+        },
+        {
+          "name": "commute",
+          "in": "formData",
+          "type": "integer",
+          "required": false
+        },
+        {
+          "name": "tags",
+          "in": "formData",
+          "type": "string",
+          "required": false
+        }
+      ],
+      "responses": {
+        "201": {
+          "$ref": "https://developers.strava.com/swagger/activity.json#/DetailedActivity"
+        },
+        "default": {
+          "$ref": "https://developers.strava.com/swagger/fault.json#/Fault"
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/activities/{id}",
+      "operationId": "getActivityById",
+      "status": "implemented-fixture-tested",
+      "methodName": "client.activity",
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "type": "integer",
+          "format": "int64",
+          "required": true
+        },
+        {
+          "name": "include_all_efforts",
+          "in": "query",
+          "type": "boolean"
+        }
+      ],
+      "responses": {
+        "200": {
+          "$ref": "https://developers.strava.com/swagger/activity.json#/DetailedActivity"
+        },
+        "default": {
+          "$ref": "https://developers.strava.com/swagger/fault.json#/Fault"
+        }
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/activities/{id}",
+      "operationId": "updateActivityById",
+      "status": "excluded",
+      "reason": "Write operation excluded: no automatic activity/profile/segment/upload modification.",
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "type": "integer",
+          "format": "int64",
+          "required": true
+        },
+        {
+          "name": "body",
+          "in": "body"
+        }
+      ],
+      "responses": {
+        "200": {
+          "$ref": "https://developers.strava.com/swagger/activity.json#/DetailedActivity"
+        },
+        "default": {
+          "$ref": "https://developers.strava.com/swagger/fault.json#/Fault"
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/athlete/activities",
+      "operationId": "getLoggedInAthleteActivities",
+      "status": "implemented-fixture-tested",
+      "methodName": "client.activities",
+      "parameters": [
+        {
+          "name": "before",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "after",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "per_page",
+          "in": "query",
+          "type": "integer",
+          "default": 30
+        }
+      ],
+      "responses": {
+        "200": {
+          "type": "array",
+          "items": {
+            "$ref": "https://developers.strava.com/swagger/activity.json#/SummaryActivity"
+          }
+        },
+        "default": {
+          "$ref": "https://developers.strava.com/swagger/fault.json#/Fault"
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/activities/{id}/laps",
+      "operationId": "getLapsByActivityId",
+      "status": "implemented-fixture-tested",
+      "methodName": "client.laps",
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "type": "integer",
+          "format": "int64",
+          "required": true
+        }
+      ],
+      "responses": {
+        "200": {
+          "type": "array",
+          "items": {
+            "$ref": "https://developers.strava.com/swagger/lap.json#/Lap"
+          }
+        },
+        "default": {
+          "$ref": "https://developers.strava.com/swagger/fault.json#/Fault"
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/activities/{id}/zones",
+      "operationId": "getZonesByActivityId",
+      "status": "implemented-fixture-tested",
+      "methodName": "client.activityZones",
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "type": "integer",
+          "format": "int64",
+          "required": true
+        }
+      ],
+      "responses": {
+        "200": {
+          "type": "array",
+          "items": {
+            "$ref": "https://developers.strava.com/swagger/zones.json#/ActivityZone"
+          }
+        },
+        "default": {
+          "$ref": "https://developers.strava.com/swagger/fault.json#/Fault"
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/activities/{id}/comments",
+      "operationId": "getCommentsByActivityId",
+      "status": "excluded",
+      "reason": "Other-user social comments excluded from this own-health scope; reference supports page_size/after_cursor rather than deprecated page/per_page.",
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "type": "integer",
+          "format": "int64",
+          "required": true
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "per_page",
+          "in": "query",
+          "type": "integer",
+          "default": 30
+        },
+        {
+          "name": "page_size",
+          "in": "query",
+          "type": "integer",
+          "default": 30
+        },
+        {
+          "name": "after_cursor",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "responses": {
+        "200": {
+          "type": "array",
+          "items": {
+            "$ref": "https://developers.strava.com/swagger/comment.json#/Comment"
+          }
+        },
+        "default": {
+          "$ref": "https://developers.strava.com/swagger/fault.json#/Fault"
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/activities/{id}/kudos",
+      "operationId": "getKudoersByActivityId",
+      "status": "excluded",
+      "reason": "Other-user social identities excluded from this own-health scope.",
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "type": "integer",
+          "format": "int64",
+          "required": true
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "per_page",
+          "in": "query",
+          "type": "integer",
+          "default": 30
+        }
+      ],
+      "responses": {
+        "200": {
+          "type": "array",
+          "items": {
+            "$ref": "https://developers.strava.com/swagger/athlete.json#/SummaryAthlete"
+          }
+        },
+        "default": {
+          "$ref": "https://developers.strava.com/swagger/fault.json#/Fault"
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/clubs/{id}",
+      "operationId": "getClubById",
+      "status": "excluded",
+      "reason": "Club/social metadata outside this own-health scope.",
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "type": "integer",
+          "format": "int64",
+          "required": true
+        }
+      ],
+      "responses": {
+        "200": {
+          "$ref": "https://developers.strava.com/swagger/club.json#/DetailedClub"
+        },
+        "default": {
+          "$ref": "https://developers.strava.com/swagger/fault.json#/Fault"
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/athlete/clubs",
+      "operationId": "getLoggedInAthleteClubs",
+      "status": "excluded",
+      "reason": "Club/social membership outside this own-health scope.",
+      "parameters": [
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "per_page",
+          "in": "query",
+          "type": "integer",
+          "default": 30
+        }
+      ],
+      "responses": {
+        "200": {
+          "type": "array",
+          "items": {
+            "$ref": "https://developers.strava.com/swagger/club.json#/SummaryClub"
+          }
+        },
+        "default": {
+          "$ref": "https://developers.strava.com/swagger/fault.json#/Fault"
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/gear/{id}",
+      "operationId": "getGearById",
+      "status": "implemented-fixture-tested",
+      "methodName": "client.gear",
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "responses": {
+        "200": {
+          "$ref": "https://developers.strava.com/swagger/gear.json#/DetailedGear"
+        },
+        "default": {
+          "$ref": "https://developers.strava.com/swagger/fault.json#/Fault"
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/routes/{id}",
+      "operationId": "getRouteById",
+      "status": "implemented-fixture-tested",
+      "methodName": "client.route",
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "type": "integer",
+          "format": "int64",
+          "required": true
+        }
+      ],
+      "responses": {
+        "200": {
+          "$ref": "https://developers.strava.com/swagger/route.json#/Route"
+        },
+        "default": {
+          "$ref": "https://developers.strava.com/swagger/fault.json#/Fault"
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/athletes/{id}/routes",
+      "operationId": "getRoutesByAthleteId",
+      "status": "implemented-fixture-tested",
+      "methodName": "client.routes",
+      "parameters": [
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "per_page",
+          "in": "query",
+          "type": "integer",
+          "default": 30
+        }
+      ],
+      "responses": {
+        "200": {
+          "type": "array",
+          "items": {
+            "$ref": "https://developers.strava.com/swagger/route.json#/Route"
+          }
+        },
+        "default": {
+          "$ref": "https://developers.strava.com/swagger/fault.json#/Fault"
+        }
+      },
+      "sourceGap": "The path ID parameter is omitted by Swagger; implementation always uses credential athleteId."
+    },
+    {
+      "method": "GET",
+      "path": "/routes/{id}/export_gpx",
+      "operationId": "getRouteAsGPX",
+      "status": "implemented-fixture-tested",
+      "methodName": "client.routeGPX",
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "type": "integer",
+          "format": "int64",
+          "required": true
+        }
+      ],
+      "responses": {
+        "200": {},
+        "default": {
+          "$ref": "https://developers.strava.com/swagger/fault.json#/Fault"
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/routes/{id}/export_tcx",
+      "operationId": "getRouteAsTCX",
+      "status": "implemented-fixture-tested",
+      "methodName": "client.routeTCX",
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "type": "integer",
+          "format": "int64",
+          "required": true
+        }
+      ],
+      "responses": {
+        "200": {},
+        "default": {
+          "$ref": "https://developers.strava.com/swagger/fault.json#/Fault"
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/uploads",
+      "operationId": "createUpload",
+      "status": "excluded",
+      "reason": "Write operation excluded: no automatic activity/profile/segment/upload modification.",
+      "parameters": [
+        {
+          "name": "file",
+          "in": "formData",
+          "type": "file"
+        },
+        {
+          "name": "name",
+          "in": "formData",
+          "type": "string"
+        },
+        {
+          "name": "description",
+          "in": "formData",
+          "type": "string"
+        },
+        {
+          "name": "trainer",
+          "in": "formData",
+          "type": "string"
+        },
+        {
+          "name": "commute",
+          "in": "formData",
+          "type": "string"
+        },
+        {
+          "name": "tags",
+          "in": "formData",
+          "type": "string"
+        },
+        {
+          "name": "data_type",
+          "in": "formData",
+          "type": "string",
+          "enum": [
+            "fit",
+            "fit.gz",
+            "tcx",
+            "tcx.gz",
+            "gpx",
+            "gpx.gz"
+          ]
+        },
+        {
+          "name": "external_id",
+          "in": "formData",
+          "type": "string"
+        }
+      ],
+      "responses": {
+        "201": {
+          "$ref": "https://developers.strava.com/swagger/upload.json#/Upload"
+        },
+        "default": {
+          "$ref": "https://developers.strava.com/swagger/fault.json#/Fault"
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/uploads/{uploadId}",
+      "operationId": "getUploadById",
+      "status": "excluded",
+      "reason": "Read operation requires activity:write; write grants/uploads intentionally excluded.",
+      "parameters": [
+        {
+          "name": "uploadId",
+          "in": "path",
+          "type": "integer",
+          "format": "int64",
+          "required": true
+        }
+      ],
+      "responses": {
+        "200": {
+          "$ref": "https://developers.strava.com/swagger/upload.json#/Upload"
+        },
+        "default": {
+          "$ref": "https://developers.strava.com/swagger/fault.json#/Fault"
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/activities/{id}/streams",
+      "operationId": "getActivityStreams",
+      "status": "implemented-fixture-tested",
+      "methodName": "client.activityStreams",
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "type": "integer",
+          "format": "int64",
+          "required": true
+        },
+        {
+          "name": "keys",
+          "in": "query",
+          "type": "array",
+          "required": true,
+          "items": {
+            "type": "string",
+            "enum": [
+              "time",
+              "distance",
+              "latlng",
+              "altitude",
+              "velocity_smooth",
+              "heartrate",
+              "cadence",
+              "watts",
+              "temp",
+              "moving",
+              "grade_smooth"
+            ]
+          },
+          "minItems": 1,
+          "collectionFormat": "csv"
+        },
+        {
+          "name": "key_by_type",
+          "in": "query",
+          "type": "boolean",
+          "required": true,
+          "default": true
+        }
+      ],
+      "responses": {
+        "200": {
+          "$ref": "https://developers.strava.com/swagger/stream.json#/StreamSet"
+        },
+        "default": {
+          "$ref": "https://developers.strava.com/swagger/fault.json#/Fault"
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/segment_efforts/{id}/streams",
+      "operationId": "getSegmentEffortStreams",
+      "status": "implemented-fixture-tested",
+      "methodName": "client.segmentEffortStreams",
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "type": "integer",
+          "format": "int64",
+          "required": true
+        },
+        {
+          "name": "keys",
+          "in": "query",
+          "type": "array",
+          "required": true,
+          "items": {
+            "type": "string",
+            "enum": [
+              "time",
+              "distance",
+              "latlng",
+              "altitude",
+              "velocity_smooth",
+              "heartrate",
+              "cadence",
+              "watts",
+              "temp",
+              "moving",
+              "grade_smooth"
+            ]
+          },
+          "minItems": 1,
+          "collectionFormat": "csv"
+        },
+        {
+          "name": "key_by_type",
+          "in": "query",
+          "type": "boolean",
+          "required": true,
+          "default": true
+        }
+      ],
+      "responses": {
+        "200": {
+          "$ref": "https://developers.strava.com/swagger/stream.json#/StreamSet"
+        },
+        "default": {
+          "$ref": "https://developers.strava.com/swagger/fault.json#/Fault"
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/segments/{id}/streams",
+      "operationId": "getSegmentStreams",
+      "status": "implemented-fixture-tested",
+      "methodName": "client.segmentStreams",
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "type": "integer",
+          "format": "int64",
+          "required": true
+        },
+        {
+          "name": "keys",
+          "in": "query",
+          "type": "array",
+          "required": true,
+          "items": {
+            "type": "string",
+            "enum": [
+              "distance",
+              "latlng",
+              "altitude"
+            ]
+          },
+          "minItems": 1,
+          "collectionFormat": "csv"
+        },
+        {
+          "name": "key_by_type",
+          "in": "query",
+          "type": "boolean",
+          "required": true,
+          "default": true
+        }
+      ],
+      "responses": {
+        "200": {
+          "$ref": "https://developers.strava.com/swagger/stream.json#/StreamSet"
+        },
+        "default": {
+          "$ref": "https://developers.strava.com/swagger/fault.json#/Fault"
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/routes/{id}/streams",
+      "operationId": "getRouteStreams",
+      "status": "implemented-fixture-tested",
+      "methodName": "client.routeStreams",
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "type": "integer",
+          "format": "int64",
+          "required": true
+        }
+      ],
+      "responses": {
+        "200": {
+          "$ref": "https://developers.strava.com/swagger/stream.json#/StreamSet"
+        },
+        "default": {
+          "$ref": "https://developers.strava.com/swagger/fault.json#/Fault"
+        }
+      }
+    }
+  ],
+  "extraOperations": [
+    {
+      "method": "GET",
+      "url": "https://www.strava.com/oauth/authorize",
+      "operationId": "authorize",
+      "methodName": "auth.begin",
+      "status": "implemented-fixture-tested",
+      "parameters": [
+        "client_id",
+        "redirect_uri",
+        "response_type=code",
+        "approval_prompt",
+        "scope",
+        "state"
+      ]
+    },
+    {
+      "method": "POST",
+      "url": "https://www.strava.com/oauth/token",
+      "operationId": "exchangeCode",
+      "methodName": "auth.complete",
+      "status": "implemented-fixture-tested",
+      "parameters": [
+        "client_id",
+        "client_secret",
+        "grant_type=authorization_code",
+        "code"
+      ],
+      "responseFields": [
+        "token_type",
+        "access_token",
+        "refresh_token",
+        "expires_at",
+        "expires_in",
+        "athlete",
+        "scope"
+      ]
+    },
+    {
+      "method": "POST",
+      "url": "https://www.strava.com/oauth/token",
+      "operationId": "refresh",
+      "methodName": "auth.refresh",
+      "status": "implemented-fixture-tested",
+      "parameters": [
+        "client_id",
+        "client_secret",
+        "grant_type=refresh_token",
+        "refresh_token"
+      ],
+      "responseFields": [
+        "token_type",
+        "access_token",
+        "refresh_token",
+        "expires_at",
+        "expires_in",
+        "optional scope"
+      ]
+    },
+    {
+      "method": "POST",
+      "url": "https://www.strava.com/oauth/revoke",
+      "operationId": "revoke",
+      "methodName": "auth.revoke",
+      "status": "implemented-fixture-tested",
+      "parameters": [
+        "HTTP Basic app credentials",
+        "token",
+        "optional token_type_hint"
+      ],
+      "response": "empty HTTP200"
+    },
+    {
+      "method": "POST",
+      "url": "https://www.strava.com/oauth/deauthorize",
+      "operationId": "legacyDeauthorize",
+      "status": "excluded",
+      "reason": "Superseded by revoke as of June2026; deprecated removal June2027. No silent fallback."
+    },
+    {
+      "method": "GET",
+      "url": "https://www.strava.com/api/v3/push_subscriptions",
+      "operationId": "subscriptionsGET",
+      "methodName": "subscriptions.list",
+      "status": "implemented-fixture-tested",
+      "credentials": "required query parameters; redact host logs"
+    },
+    {
+      "method": "POST",
+      "url": "https://www.strava.com/api/v3/push_subscriptions",
+      "operationId": "subscriptionsPOST",
+      "methodName": "subscriptions.create",
+      "status": "implemented-fixture-tested",
+      "credentials": "form body"
+    },
+    {
+      "method": "DELETE",
+      "url": "https://www.strava.com/api/v3/push_subscriptions/{id}",
+      "operationId": "subscriptionsDELETE",
+      "methodName": "subscriptions.delete",
+      "status": "implemented-fixture-tested",
+      "credentials": "required query parameters; redact host logs"
+    },
+    {
+      "method": "GET",
+      "url": "host callback",
+      "operationId": "webhookChallenge",
+      "methodName": "stravaWebhookChallenge",
+      "status": "implemented-fixture-tested",
+      "parameters": [
+        "hub.mode",
+        "hub.verify_token",
+        "hub.challenge"
+      ]
+    },
+    {
+      "method": "POST",
+      "url": "host callback",
+      "operationId": "verifyEvent",
+      "methodName": "verifyStravaWebhook",
+      "status": "implemented-fixture-tested-live-key-provisioning-gap",
+      "parameters": [
+        "X-Strava-Signature t and v1",
+        "raw body",
+        "independent signing secret",
+        "expected owner/subscription"
+      ],
+      "responseFields": [
+        "object_type",
+        "aspect_type",
+        "object_id",
+        "owner_id",
+        "subscription_id",
+        "event_time",
+        "updates",
+        "unknown fields"
+      ]
+    }
+  ],
+  "models": [
+    {
+      "name": "ActivityStats",
+      "source": "https://developers.strava.com/swagger/activity_stats.json#/ActivityStats",
+      "fields": [
+        {
+          "path": "biggest_ride_distance",
+          "type": "number",
+          "format": "double"
+        },
+        {
+          "path": "biggest_climb_elevation_gain",
+          "type": "number",
+          "format": "double"
+        },
+        {
+          "path": "recent_ride_totals",
+          "$ref": "https://developers.strava.com/swagger/activity_total.json#/ActivityTotal"
+        },
+        {
+          "path": "recent_run_totals",
+          "$ref": "https://developers.strava.com/swagger/activity_total.json#/ActivityTotal"
+        },
+        {
+          "path": "recent_swim_totals",
+          "$ref": "https://developers.strava.com/swagger/activity_total.json#/ActivityTotal"
+        },
+        {
+          "path": "ytd_ride_totals",
+          "$ref": "https://developers.strava.com/swagger/activity_total.json#/ActivityTotal"
+        },
+        {
+          "path": "ytd_run_totals",
+          "$ref": "https://developers.strava.com/swagger/activity_total.json#/ActivityTotal"
+        },
+        {
+          "path": "ytd_swim_totals",
+          "$ref": "https://developers.strava.com/swagger/activity_total.json#/ActivityTotal"
+        },
+        {
+          "path": "all_ride_totals",
+          "$ref": "https://developers.strava.com/swagger/activity_total.json#/ActivityTotal"
+        },
+        {
+          "path": "all_run_totals",
+          "$ref": "https://developers.strava.com/swagger/activity_total.json#/ActivityTotal"
+        },
+        {
+          "path": "all_swim_totals",
+          "$ref": "https://developers.strava.com/swagger/activity_total.json#/ActivityTotal"
+        }
+      ]
+    },
+    {
+      "name": "Fault",
+      "source": "https://developers.strava.com/swagger/fault.json#/Fault",
+      "type": "object",
+      "fields": [
+        {
+          "path": "errors",
+          "type": "array",
+          "items": {
+            "$ref": "https://developers.strava.com/swagger/fault.json#/Error"
+          }
+        },
+        {
+          "path": "message",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "Error",
+      "source": "https://developers.strava.com/swagger/fault.json#/Error",
+      "type": "object",
+      "fields": [
+        {
+          "path": "code",
+          "type": "string"
+        },
+        {
+          "path": "field",
+          "type": "string"
+        },
+        {
+          "path": "resource",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "DetailedAthlete",
+      "source": "https://developers.strava.com/swagger/athlete.json#/DetailedAthlete",
+      "fields": [
+        {
+          "path": "$inherit",
+          "ref": "https://developers.strava.com/swagger/athlete.json#/SummaryAthlete"
+        },
+        {
+          "path": "follower_count",
+          "type": "integer"
+        },
+        {
+          "path": "friend_count",
+          "type": "integer"
+        },
+        {
+          "path": "measurement_preference",
+          "type": "string",
+          "enum": [
+            "feet",
+            "meters"
+          ]
+        },
+        {
+          "path": "ftp",
+          "type": "integer"
+        },
+        {
+          "path": "weight",
+          "type": "number",
+          "format": "float"
+        },
+        {
+          "path": "clubs",
+          "type": "array",
+          "items": {
+            "$ref": "https://developers.strava.com/swagger/club.json#/SummaryClub"
+          }
+        },
+        {
+          "path": "bikes",
+          "type": "array",
+          "items": {
+            "$ref": "https://developers.strava.com/swagger/gear.json#/SummaryGear"
+          }
+        },
+        {
+          "path": "shoes",
+          "type": "array",
+          "items": {
+            "$ref": "https://developers.strava.com/swagger/gear.json#/SummaryGear"
+          }
+        }
+      ]
+    },
+    {
+      "name": "SummaryAthlete",
+      "source": "https://developers.strava.com/swagger/athlete.json#/SummaryAthlete",
+      "fields": [
+        {
+          "path": "$inherit",
+          "ref": "https://developers.strava.com/swagger/athlete.json#/MetaAthlete"
+        },
+        {
+          "path": "resource_state",
+          "type": "integer"
+        },
+        {
+          "path": "firstname",
+          "type": "string"
+        },
+        {
+          "path": "lastname",
+          "type": "string"
+        },
+        {
+          "path": "profile_medium",
+          "type": "string"
+        },
+        {
+          "path": "profile",
+          "type": "string"
+        },
+        {
+          "path": "city",
+          "type": "string"
+        },
+        {
+          "path": "state",
+          "type": "string"
+        },
+        {
+          "path": "country",
+          "type": "string"
+        },
+        {
+          "path": "sex",
+          "type": "string",
+          "enum": [
+            "M",
+            "F"
+          ]
+        },
+        {
+          "path": "premium",
+          "type": "boolean"
+        },
+        {
+          "path": "summit",
+          "type": "boolean"
+        },
+        {
+          "path": "created_at",
+          "type": "string",
+          "format": "date-time"
+        },
+        {
+          "path": "updated_at",
+          "type": "string",
+          "format": "date-time"
+        }
+      ]
+    },
+    {
+      "name": "ClubAthlete",
+      "source": "https://developers.strava.com/swagger/athlete.json#/ClubAthlete",
+      "type": "object",
+      "fields": [
+        {
+          "path": "resource_state",
+          "type": "integer"
+        },
+        {
+          "path": "firstname",
+          "type": "string"
+        },
+        {
+          "path": "lastname",
+          "type": "string"
+        },
+        {
+          "path": "member",
+          "type": "string"
+        },
+        {
+          "path": "admin",
+          "type": "boolean"
+        },
+        {
+          "path": "owner",
+          "type": "boolean"
+        }
+      ]
+    },
+    {
+      "name": "MetaAthlete",
+      "source": "https://developers.strava.com/swagger/athlete.json#/MetaAthlete",
+      "type": "object",
+      "fields": [
+        {
+          "path": "id",
+          "type": "integer",
+          "format": "int64"
+        }
+      ]
+    },
+    {
+      "name": "Zones",
+      "source": "https://developers.strava.com/swagger/zones.json#/Zones",
+      "type": "object",
+      "fields": [
+        {
+          "path": "heart_rate",
+          "$ref": "https://developers.strava.com/swagger/zones.json#/HeartRateZoneRanges"
+        },
+        {
+          "path": "power",
+          "$ref": "https://developers.strava.com/swagger/zones.json#/PowerZoneRanges"
+        }
+      ]
+    },
+    {
+      "name": "HeartRateZoneRanges",
+      "source": "https://developers.strava.com/swagger/zones.json#/HeartRateZoneRanges",
+      "type": "object",
+      "fields": [
+        {
+          "path": "custom_zones",
+          "type": "boolean"
+        },
+        {
+          "path": "zones",
+          "$ref": "https://developers.strava.com/swagger/zones.json#/ZoneRanges"
+        }
+      ]
+    },
+    {
+      "name": "PowerZoneRanges",
+      "source": "https://developers.strava.com/swagger/zones.json#/PowerZoneRanges",
+      "type": "object",
+      "fields": [
+        {
+          "path": "zones",
+          "$ref": "https://developers.strava.com/swagger/zones.json#/ZoneRanges"
+        }
+      ]
+    },
+    {
+      "name": "ZoneRanges",
+      "source": "https://developers.strava.com/swagger/zones.json#/ZoneRanges",
+      "type": "array",
+      "items": {
+        "$ref": "https://developers.strava.com/swagger/zones.json#/ZoneRange"
+      },
+      "fields": []
+    },
+    {
+      "name": "ZoneRange",
+      "source": "https://developers.strava.com/swagger/zones.json#/ZoneRange",
+      "type": "object",
+      "fields": [
+        {
+          "path": "min",
+          "type": "integer"
+        },
+        {
+          "path": "max",
+          "type": "integer"
+        }
+      ]
+    },
+    {
+      "name": "TimedZoneRange",
+      "source": "https://developers.strava.com/swagger/zones.json#/TimedZoneRange",
+      "fields": [
+        {
+          "path": "$inherit",
+          "ref": "https://developers.strava.com/swagger/zones.json#/ZoneRange"
+        },
+        {
+          "path": "time",
+          "type": "integer"
+        }
+      ]
+    },
+    {
+      "name": "TimedZoneDistribution",
+      "source": "https://developers.strava.com/swagger/zones.json#/TimedZoneDistribution",
+      "type": "array",
+      "items": {
+        "$ref": "#/TimedZoneRange"
+      },
+      "fields": []
+    },
+    {
+      "name": "ActivityZone",
+      "source": "https://developers.strava.com/swagger/zones.json#/ActivityZone",
+      "type": "object",
+      "fields": [
+        {
+          "path": "score",
+          "type": "integer"
+        },
+        {
+          "path": "distribution_buckets",
+          "$ref": "#/TimedZoneDistribution"
+        },
+        {
+          "path": "type",
+          "type": "string",
+          "enum": [
+            "heartrate",
+            "power"
+          ]
+        },
+        {
+          "path": "sensor_based",
+          "type": "boolean"
+        },
+        {
+          "path": "points",
+          "type": "integer"
+        },
+        {
+          "path": "custom_zones",
+          "type": "boolean"
+        },
+        {
+          "path": "max",
+          "type": "integer"
+        }
+      ]
+    },
+    {
+      "name": "DetailedSegment",
+      "source": "https://developers.strava.com/swagger/segment.json#/DetailedSegment",
+      "fields": [
+        {
+          "path": "$inherit",
+          "ref": "https://developers.strava.com/swagger/segment.json#/SummarySegment"
+        },
+        {
+          "path": "created_at",
+          "type": "string",
+          "format": "date-time"
+        },
+        {
+          "path": "updated_at",
+          "type": "string",
+          "format": "date-time"
+        },
+        {
+          "path": "total_elevation_gain",
+          "type": "number",
+          "format": "float"
+        },
+        {
+          "path": "map",
+          "$ref": "https://developers.strava.com/swagger/map.json#/PolylineMap"
+        },
+        {
+          "path": "effort_count",
+          "type": "integer"
+        },
+        {
+          "path": "athlete_count",
+          "type": "integer"
+        },
+        {
+          "path": "hazardous",
+          "type": "boolean"
+        },
+        {
+          "path": "star_count",
+          "type": "integer"
+        }
+      ]
+    },
+    {
+      "name": "SummarySegment",
+      "source": "https://developers.strava.com/swagger/segment.json#/SummarySegment",
+      "type": "object",
+      "fields": [
+        {
+          "path": "id",
+          "type": "integer",
+          "format": "int64"
+        },
+        {
+          "path": "name",
+          "type": "string"
+        },
+        {
+          "path": "activity_type",
+          "type": "string",
+          "enum": [
+            "Ride",
+            "Run"
+          ]
+        },
+        {
+          "path": "distance",
+          "type": "number",
+          "format": "float"
+        },
+        {
+          "path": "average_grade",
+          "type": "number",
+          "format": "float"
+        },
+        {
+          "path": "maximum_grade",
+          "type": "number",
+          "format": "float"
+        },
+        {
+          "path": "elevation_high",
+          "type": "number",
+          "format": "float"
+        },
+        {
+          "path": "elevation_low",
+          "type": "number",
+          "format": "float"
+        },
+        {
+          "path": "start_latlng",
+          "$ref": "https://developers.strava.com/swagger/latlng.json#/LatLng"
+        },
+        {
+          "path": "end_latlng",
+          "$ref": "https://developers.strava.com/swagger/latlng.json#/LatLng"
+        },
+        {
+          "path": "climb_category",
+          "type": "integer"
+        },
+        {
+          "path": "city",
+          "type": "string"
+        },
+        {
+          "path": "state",
+          "type": "string"
+        },
+        {
+          "path": "country",
+          "type": "string"
+        },
+        {
+          "path": "private",
+          "type": "boolean"
+        },
+        {
+          "path": "athlete_pr_effort",
+          "$ref": "https://developers.strava.com/swagger/segment_effort.json#/SummaryPRSegmentEffort"
+        },
+        {
+          "path": "athlete_segment_stats",
+          "$ref": "https://developers.strava.com/swagger/segment_effort.json#/SummarySegmentEffort"
+        }
+      ]
+    },
+    {
+      "name": "ExplorerResponse",
+      "source": "https://developers.strava.com/swagger/segment.json#/ExplorerResponse",
+      "type": "object",
+      "fields": [
+        {
+          "path": "segments",
+          "type": "array",
+          "items": {
+            "$ref": "https://developers.strava.com/swagger/segment.json#/ExplorerSegment"
+          }
+        }
+      ]
+    },
+    {
+      "name": "ExplorerSegment",
+      "source": "https://developers.strava.com/swagger/segment.json#/ExplorerSegment",
+      "type": "object",
+      "fields": [
+        {
+          "path": "id",
+          "type": "integer",
+          "format": "int64"
+        },
+        {
+          "path": "name",
+          "type": "string"
+        },
+        {
+          "path": "climb_category",
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5
+        },
+        {
+          "path": "climb_category_desc",
+          "type": "string",
+          "enum": [
+            "NC",
+            "4",
+            "3",
+            "2",
+            "1",
+            "HC"
+          ]
+        },
+        {
+          "path": "avg_grade",
+          "type": "number",
+          "format": "float"
+        },
+        {
+          "path": "start_latlng",
+          "$ref": "https://developers.strava.com/swagger/latlng.json#/LatLng"
+        },
+        {
+          "path": "end_latlng",
+          "$ref": "https://developers.strava.com/swagger/latlng.json#/LatLng"
+        },
+        {
+          "path": "elev_difference",
+          "type": "number",
+          "format": "float"
+        },
+        {
+          "path": "distance",
+          "type": "number",
+          "format": "float"
+        },
+        {
+          "path": "points",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "DetailedSegmentEffort",
+      "source": "https://developers.strava.com/swagger/segment_effort.json#/DetailedSegmentEffort",
+      "fields": [
+        {
+          "path": "$inherit",
+          "ref": "https://developers.strava.com/swagger/segment_effort.json#/SummarySegmentEffort"
+        },
+        {
+          "path": "name",
+          "type": "string"
+        },
+        {
+          "path": "activity",
+          "$ref": "https://developers.strava.com/swagger/activity.json#/MetaActivity"
+        },
+        {
+          "path": "athlete",
+          "$ref": "https://developers.strava.com/swagger/athlete.json#/MetaAthlete"
+        },
+        {
+          "path": "moving_time",
+          "type": "integer"
+        },
+        {
+          "path": "start_index",
+          "type": "integer"
+        },
+        {
+          "path": "end_index",
+          "type": "integer"
+        },
+        {
+          "path": "average_cadence",
+          "type": "number",
+          "format": "float"
+        },
+        {
+          "path": "average_watts",
+          "type": "number",
+          "format": "float"
+        },
+        {
+          "path": "device_watts",
+          "type": "boolean"
+        },
+        {
+          "path": "average_heartrate",
+          "type": "number",
+          "format": "float"
+        },
+        {
+          "path": "max_heartrate",
+          "type": "number",
+          "format": "float"
+        },
+        {
+          "path": "segment",
+          "$ref": "https://developers.strava.com/swagger/segment.json#/SummarySegment"
+        },
+        {
+          "path": "kom_rank",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10
+        },
+        {
+          "path": "pr_rank",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3
+        },
+        {
+          "path": "hidden",
+          "type": "boolean"
+        }
+      ]
+    },
+    {
+      "name": "SummarySegmentEffort",
+      "source": "https://developers.strava.com/swagger/segment_effort.json#/SummarySegmentEffort",
+      "type": "object",
+      "fields": [
+        {
+          "path": "id",
+          "type": "integer",
+          "format": "int64"
+        },
+        {
+          "path": "activity_id",
+          "type": "integer",
+          "format": "int64"
+        },
+        {
+          "path": "elapsed_time",
+          "type": "integer"
+        },
+        {
+          "path": "start_date",
+          "type": "string",
+          "format": "date-time"
+        },
+        {
+          "path": "start_date_local",
+          "type": "string",
+          "format": "date-time"
+        },
+        {
+          "path": "distance",
+          "type": "number",
+          "format": "float"
+        },
+        {
+          "path": "is_kom",
+          "type": "boolean"
+        }
+      ]
+    },
+    {
+      "name": "SummaryPRSegmentEffort",
+      "source": "https://developers.strava.com/swagger/segment_effort.json#/SummaryPRSegmentEffort",
+      "type": "object",
+      "fields": [
+        {
+          "path": "pr_activity_id",
+          "type": "integer",
+          "format": "int64"
+        },
+        {
+          "path": "pr_elapsed_time",
+          "type": "integer"
+        },
+        {
+          "path": "pr_date",
+          "type": "string",
+          "format": "date-time"
+        },
+        {
+          "path": "effort_count",
+          "type": "integer"
+        }
+      ]
+    },
+    {
+      "name": "DetailedActivity",
+      "source": "https://developers.strava.com/swagger/activity.json#/DetailedActivity",
+      "fields": [
+        {
+          "path": "$inherit",
+          "ref": "https://developers.strava.com/swagger/activity.json#/SummaryActivity"
+        },
+        {
+          "path": "description",
+          "type": "string"
+        },
+        {
+          "path": "photos",
+          "$ref": "https://developers.strava.com/swagger/photo.json#/PhotosSummary"
+        },
+        {
+          "path": "gear",
+          "$ref": "https://developers.strava.com/swagger/gear.json#/SummaryGear"
+        },
+        {
+          "path": "calories",
+          "type": "number",
+          "format": "float"
+        },
+        {
+          "path": "segment_efforts",
+          "type": "array",
+          "items": {
+            "$ref": "https://developers.strava.com/swagger/segment_effort.json#/DetailedSegmentEffort"
+          }
+        },
+        {
+          "path": "device_name",
+          "type": "string"
+        },
+        {
+          "path": "embed_token",
+          "type": "string"
+        },
+        {
+          "path": "splits_metric",
+          "type": "array",
+          "items": {
+            "$ref": "https://developers.strava.com/swagger/split.json#/Split"
+          }
+        },
+        {
+          "path": "splits_standard",
+          "type": "array",
+          "items": {
+            "$ref": "https://developers.strava.com/swagger/split.json#/Split"
+          }
+        },
+        {
+          "path": "laps",
+          "type": "array",
+          "items": {
+            "$ref": "https://developers.strava.com/swagger/lap.json#/Lap"
+          }
+        },
+        {
+          "path": "best_efforts",
+          "type": "array",
+          "items": {
+            "$ref": "https://developers.strava.com/swagger/segment_effort.json#/DetailedSegmentEffort"
+          }
+        }
+      ]
+    },
+    {
+      "name": "SummaryActivity",
+      "source": "https://developers.strava.com/swagger/activity.json#/SummaryActivity",
+      "fields": [
+        {
+          "path": "$inherit",
+          "ref": "https://developers.strava.com/swagger/activity.json#/MetaActivity"
+        },
+        {
+          "path": "external_id",
+          "type": "string"
+        },
+        {
+          "path": "upload_id",
+          "type": "integer",
+          "format": "int64"
+        },
+        {
+          "path": "athlete",
+          "$ref": "https://developers.strava.com/swagger/athlete.json#/MetaAthlete"
+        },
+        {
+          "path": "name",
+          "type": "string"
+        },
+        {
+          "path": "distance",
+          "type": "number",
+          "format": "float"
+        },
+        {
+          "path": "moving_time",
+          "type": "integer"
+        },
+        {
+          "path": "elapsed_time",
+          "type": "integer"
+        },
+        {
+          "path": "total_elevation_gain",
+          "type": "number",
+          "format": "float"
+        },
+        {
+          "path": "elev_high",
+          "type": "number",
+          "format": "float"
+        },
+        {
+          "path": "elev_low",
+          "type": "number",
+          "format": "float"
+        },
+        {
+          "path": "type",
+          "$ref": "https://developers.strava.com/swagger/activity_type.json#/ActivityType"
+        },
+        {
+          "path": "sport_type",
+          "$ref": "https://developers.strava.com/swagger/sport_type.json#/SportType"
+        },
+        {
+          "path": "start_date",
+          "type": "string",
+          "format": "date-time"
+        },
+        {
+          "path": "start_date_local",
+          "type": "string",
+          "format": "date-time"
+        },
+        {
+          "path": "timezone",
+          "type": "string"
+        },
+        {
+          "path": "start_latlng",
+          "$ref": "https://developers.strava.com/swagger/latlng.json#/LatLng"
+        },
+        {
+          "path": "end_latlng",
+          "$ref": "https://developers.strava.com/swagger/latlng.json#/LatLng"
+        },
+        {
+          "path": "achievement_count",
+          "type": "integer"
+        },
+        {
+          "path": "kudos_count",
+          "type": "integer"
+        },
+        {
+          "path": "comment_count",
+          "type": "integer"
+        },
+        {
+          "path": "athlete_count",
+          "type": "integer",
+          "minimum": 1
+        },
+        {
+          "path": "photo_count",
+          "type": "integer"
+        },
+        {
+          "path": "total_photo_count",
+          "type": "integer"
+        },
+        {
+          "path": "map",
+          "$ref": "https://developers.strava.com/swagger/map.json#/PolylineMap"
+        },
+        {
+          "path": "device_name",
+          "type": "string"
+        },
+        {
+          "path": "trainer",
+          "type": "boolean"
+        },
+        {
+          "path": "commute",
+          "type": "boolean"
+        },
+        {
+          "path": "tags",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "WithPet",
+              "Recovery",
+              "Competition",
+              "ForACause",
+              "Commute"
+            ]
+          }
+        },
+        {
+          "path": "manual",
+          "type": "boolean"
+        },
+        {
+          "path": "private",
+          "type": "boolean"
+        },
+        {
+          "path": "flagged",
+          "type": "boolean"
+        },
+        {
+          "path": "workout_type",
+          "type": "integer"
+        },
+        {
+          "path": "upload_id_str",
+          "type": "string"
+        },
+        {
+          "path": "average_speed",
+          "type": "number",
+          "format": "float"
+        },
+        {
+          "path": "max_speed",
+          "type": "number",
+          "format": "float"
+        },
+        {
+          "path": "has_kudoed",
+          "type": "boolean"
+        },
+        {
+          "path": "hide_from_home",
+          "type": "boolean"
+        },
+        {
+          "path": "gear_id",
+          "type": "string"
+        },
+        {
+          "path": "kilojoules",
+          "type": "number",
+          "format": "float"
+        },
+        {
+          "path": "average_watts",
+          "type": "number",
+          "format": "float"
+        },
+        {
+          "path": "device_watts",
+          "type": "boolean"
+        },
+        {
+          "path": "max_watts",
+          "type": "integer"
+        },
+        {
+          "path": "weighted_average_watts",
+          "type": "integer"
+        }
+      ]
+    },
+    {
+      "name": "MetaActivity",
+      "source": "https://developers.strava.com/swagger/activity.json#/MetaActivity",
+      "type": "object",
+      "fields": [
+        {
+          "path": "id",
+          "type": "integer",
+          "format": "int64"
+        }
+      ]
+    },
+    {
+      "name": "UpdatableActivity",
+      "source": "https://developers.strava.com/swagger/activity.json#/UpdatableActivity",
+      "type": "object",
+      "fields": [
+        {
+          "path": "commute",
+          "type": "boolean"
+        },
+        {
+          "path": "trainer",
+          "type": "boolean"
+        },
+        {
+          "path": "tags",
+          "type": "object"
+        },
+        {
+          "path": "tags.WithPet",
+          "type": "boolean"
+        },
+        {
+          "path": "tags.Recovery",
+          "type": "boolean"
+        },
+        {
+          "path": "tags.Competition",
+          "type": "boolean"
+        },
+        {
+          "path": "tags.ForACause",
+          "type": "boolean"
+        },
+        {
+          "path": "tags.Commute",
+          "type": "boolean"
+        },
+        {
+          "path": "hide_from_home",
+          "type": "boolean"
+        },
+        {
+          "path": "description",
+          "type": "string"
+        },
+        {
+          "path": "name",
+          "type": "string"
+        },
+        {
+          "path": "type",
+          "$ref": "https://developers.strava.com/swagger/activity_type.json#/ActivityType"
+        },
+        {
+          "path": "sport_type",
+          "$ref": "https://developers.strava.com/swagger/sport_type.json#/SportType"
+        },
+        {
+          "path": "gear_id",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "ClubActivity",
+      "source": "https://developers.strava.com/swagger/activity.json#/ClubActivity",
+      "type": "object",
+      "fields": [
+        {
+          "path": "athlete",
+          "$ref": "https://developers.strava.com/swagger/athlete.json#/MetaAthlete"
+        },
+        {
+          "path": "name",
+          "type": "string"
+        },
+        {
+          "path": "distance",
+          "type": "number",
+          "format": "float"
+        },
+        {
+          "path": "moving_time",
+          "type": "integer"
+        },
+        {
+          "path": "elapsed_time",
+          "type": "integer"
+        },
+        {
+          "path": "total_elevation_gain",
+          "type": "number",
+          "format": "float"
+        },
+        {
+          "path": "type",
+          "$ref": "https://developers.strava.com/swagger/activity_type.json#/ActivityType"
+        },
+        {
+          "path": "sport_type",
+          "$ref": "https://developers.strava.com/swagger/sport_type.json#/SportType"
+        },
+        {
+          "path": "workout_type",
+          "type": "integer"
+        }
+      ]
+    },
+    {
+      "name": "Lap",
+      "source": "https://developers.strava.com/swagger/lap.json#/Lap",
+      "type": "object",
+      "fields": [
+        {
+          "path": "id",
+          "type": "integer",
+          "format": "int64"
+        },
+        {
+          "path": "activity",
+          "$ref": "https://developers.strava.com/swagger/activity.json#/MetaActivity"
+        },
+        {
+          "path": "athlete",
+          "$ref": "https://developers.strava.com/swagger/athlete.json#/MetaAthlete"
+        },
+        {
+          "path": "average_cadence",
+          "type": "number",
+          "format": "float"
+        },
+        {
+          "path": "average_speed",
+          "type": "number",
+          "format": "float"
+        },
+        {
+          "path": "distance",
+          "type": "number",
+          "format": "float"
+        },
+        {
+          "path": "elapsed_time",
+          "type": "integer"
+        },
+        {
+          "path": "start_index",
+          "type": "integer"
+        },
+        {
+          "path": "end_index",
+          "type": "integer"
+        },
+        {
+          "path": "lap_index",
+          "type": "integer"
+        },
+        {
+          "path": "max_speed",
+          "type": "number",
+          "format": "float"
+        },
+        {
+          "path": "moving_time",
+          "type": "integer"
+        },
+        {
+          "path": "name",
+          "type": "string"
+        },
+        {
+          "path": "pace_zone",
+          "type": "integer"
+        },
+        {
+          "path": "split",
+          "type": "integer"
+        },
+        {
+          "path": "start_date",
+          "type": "string",
+          "format": "date-time"
+        },
+        {
+          "path": "start_date_local",
+          "type": "string",
+          "format": "date-time"
+        },
+        {
+          "path": "total_elevation_gain",
+          "type": "number",
+          "format": "float"
+        }
+      ]
+    },
+    {
+      "name": "Comment",
+      "source": "https://developers.strava.com/swagger/comment.json#/Comment",
+      "type": "object",
+      "fields": [
+        {
+          "path": "id",
+          "type": "integer",
+          "format": "int64"
+        },
+        {
+          "path": "activity_id",
+          "type": "integer",
+          "format": "int64"
+        },
+        {
+          "path": "text",
+          "type": "string"
+        },
+        {
+          "path": "athlete",
+          "$ref": "https://developers.strava.com/swagger/athlete.json#/SummaryAthlete"
+        },
+        {
+          "path": "created_at",
+          "type": "string",
+          "format": "date-time"
+        }
+      ]
+    },
+    {
+      "name": "DetailedClub",
+      "source": "https://developers.strava.com/swagger/club.json#/DetailedClub",
+      "fields": [
+        {
+          "path": "$inherit",
+          "ref": "https://developers.strava.com/swagger/club.json#/SummaryClub"
+        },
+        {
+          "path": "membership",
+          "type": "string",
+          "enum": [
+            "member",
+            "pending"
+          ]
+        },
+        {
+          "path": "admin",
+          "type": "boolean"
+        },
+        {
+          "path": "owner",
+          "type": "boolean"
+        },
+        {
+          "path": "following_count",
+          "type": "integer"
+        }
+      ]
+    },
+    {
+      "name": "SummaryClub",
+      "source": "https://developers.strava.com/swagger/club.json#/SummaryClub",
+      "fields": [
+        {
+          "path": "$inherit",
+          "ref": "https://developers.strava.com/swagger/club.json#/MetaClub"
+        },
+        {
+          "path": "profile_medium",
+          "type": "string"
+        },
+        {
+          "path": "cover_photo",
+          "type": "string"
+        },
+        {
+          "path": "cover_photo_small",
+          "type": "string"
+        },
+        {
+          "path": "sport_type",
+          "type": "string",
+          "enum": [
+            "cycling",
+            "running",
+            "triathlon",
+            "other"
+          ]
+        },
+        {
+          "path": "activity_types",
+          "type": "array",
+          "items": {
+            "$ref": "https://developers.strava.com/swagger/activity_type.json#/ActivityType"
+          }
+        },
+        {
+          "path": "city",
+          "type": "string"
+        },
+        {
+          "path": "state",
+          "type": "string"
+        },
+        {
+          "path": "country",
+          "type": "string"
+        },
+        {
+          "path": "private",
+          "type": "boolean"
+        },
+        {
+          "path": "member_count",
+          "type": "integer"
+        },
+        {
+          "path": "featured",
+          "type": "boolean"
+        },
+        {
+          "path": "verified",
+          "type": "boolean"
+        },
+        {
+          "path": "url",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "MetaClub",
+      "source": "https://developers.strava.com/swagger/club.json#/MetaClub",
+      "type": "object",
+      "fields": [
+        {
+          "path": "id",
+          "type": "integer",
+          "format": "int64"
+        },
+        {
+          "path": "resource_state",
+          "type": "integer"
+        },
+        {
+          "path": "name",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "ClubAnnouncement",
+      "source": "https://developers.strava.com/swagger/club.json#/ClubAnnouncement",
+      "type": "object",
+      "fields": [
+        {
+          "path": "id",
+          "type": "integer",
+          "format": "int64"
+        },
+        {
+          "path": "club_id",
+          "type": "integer",
+          "format": "int64"
+        },
+        {
+          "path": "athlete",
+          "$ref": "https://developers.strava.com/swagger/athlete.json#/SummaryAthlete"
+        },
+        {
+          "path": "created_at",
+          "type": "string",
+          "format": "date-time"
+        },
+        {
+          "path": "message",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "MembershipApplication",
+      "source": "https://developers.strava.com/swagger/club.json#/MembershipApplication",
+      "type": "object",
+      "fields": [
+        {
+          "path": "success",
+          "type": "boolean"
+        },
+        {
+          "path": "active",
+          "type": "boolean"
+        },
+        {
+          "path": "membership",
+          "type": "string",
+          "enum": [
+            "member",
+            "pending"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "DetailedGear",
+      "source": "https://developers.strava.com/swagger/gear.json#/DetailedGear",
+      "fields": [
+        {
+          "path": "$inherit",
+          "ref": "https://developers.strava.com/swagger/gear.json#/SummaryGear"
+        },
+        {
+          "path": "brand_name",
+          "type": "string"
+        },
+        {
+          "path": "model_name",
+          "type": "string"
+        },
+        {
+          "path": "frame_type",
+          "type": "integer"
+        },
+        {
+          "path": "description",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "SummaryGear",
+      "source": "https://developers.strava.com/swagger/gear.json#/SummaryGear",
+      "type": "object",
+      "fields": [
+        {
+          "path": "id",
+          "type": "string"
+        },
+        {
+          "path": "resource_state",
+          "type": "integer"
+        },
+        {
+          "path": "primary",
+          "type": "boolean"
+        },
+        {
+          "path": "name",
+          "type": "string"
+        },
+        {
+          "path": "distance",
+          "type": "number",
+          "format": "float"
+        }
+      ]
+    },
+    {
+      "name": "Route",
+      "source": "https://developers.strava.com/swagger/route.json#/Route",
+      "type": "object",
+      "fields": [
+        {
+          "path": "athlete",
+          "$ref": "https://developers.strava.com/swagger/athlete.json#/SummaryAthlete"
+        },
+        {
+          "path": "description",
+          "type": "string"
+        },
+        {
+          "path": "distance",
+          "type": "number",
+          "format": "float"
+        },
+        {
+          "path": "elevation_gain",
+          "type": "number",
+          "format": "float"
+        },
+        {
+          "path": "id",
+          "type": "integer",
+          "format": "int64"
+        },
+        {
+          "path": "id_str",
+          "type": "string"
+        },
+        {
+          "path": "map",
+          "$ref": "https://developers.strava.com/swagger/map.json#/PolylineMap"
+        },
+        {
+          "path": "name",
+          "type": "string"
+        },
+        {
+          "path": "private",
+          "type": "boolean"
+        },
+        {
+          "path": "starred",
+          "type": "boolean"
+        },
+        {
+          "path": "timestamp",
+          "type": "integer"
+        },
+        {
+          "path": "type",
+          "type": "integer"
+        },
+        {
+          "path": "sub_type",
+          "type": "integer"
+        },
+        {
+          "path": "created_at",
+          "type": "string",
+          "format": "date-time"
+        },
+        {
+          "path": "updated_at",
+          "type": "string",
+          "format": "date-time"
+        },
+        {
+          "path": "estimated_moving_time",
+          "type": "integer"
+        },
+        {
+          "path": "segments",
+          "type": "array",
+          "items": {
+            "$ref": "https://developers.strava.com/swagger/segment.json#/SummarySegment"
+          }
+        },
+        {
+          "path": "waypoints",
+          "type": "array",
+          "items": {
+            "$ref": "https://developers.strava.com/swagger/waypoint.json#/Waypoint"
+          },
+          "minItems": 0
+        }
+      ]
+    },
+    {
+      "name": "Upload",
+      "source": "https://developers.strava.com/swagger/upload.json#/Upload",
+      "type": "object",
+      "fields": [
+        {
+          "path": "id",
+          "type": "integer",
+          "format": "int64"
+        },
+        {
+          "path": "id_str",
+          "type": "string"
+        },
+        {
+          "path": "external_id",
+          "type": "string"
+        },
+        {
+          "path": "error",
+          "type": "string"
+        },
+        {
+          "path": "status",
+          "type": "string"
+        },
+        {
+          "path": "activity_id",
+          "type": "integer",
+          "format": "int64"
+        }
+      ]
+    },
+    {
+      "name": "StreamType",
+      "source": "https://developers.strava.com/swagger/stream.json#/StreamType",
+      "type": "string",
+      "enum": [
+        "time",
+        "distance",
+        "latlng",
+        "altitude",
+        "velocity_smooth",
+        "heartrate",
+        "cadence",
+        "watts",
+        "temp",
+        "moving",
+        "grade_smooth"
+      ],
+      "fields": []
+    },
+    {
+      "name": "BaseStream",
+      "source": "https://developers.strava.com/swagger/stream.json#/BaseStream",
+      "type": "object",
+      "fields": [
+        {
+          "path": "original_size",
+          "type": "integer"
+        },
+        {
+          "path": "resolution",
+          "type": "string",
+          "enum": [
+            "low",
+            "medium",
+            "high"
+          ]
+        },
+        {
+          "path": "series_type",
+          "type": "string",
+          "enum": [
+            "distance",
+            "time"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "DistanceStream",
+      "source": "https://developers.strava.com/swagger/stream.json#/DistanceStream",
+      "fields": [
+        {
+          "path": "$inherit",
+          "ref": "https://developers.strava.com/swagger/stream.json#/BaseStream"
+        },
+        {
+          "path": "data",
+          "type": "array",
+          "items": {
+            "type": "number",
+            "format": "float"
+          }
+        }
+      ]
+    },
+    {
+      "name": "TimeStream",
+      "source": "https://developers.strava.com/swagger/stream.json#/TimeStream",
+      "fields": [
+        {
+          "path": "$inherit",
+          "ref": "https://developers.strava.com/swagger/stream.json#/BaseStream"
+        },
+        {
+          "path": "data",
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        }
+      ]
+    },
+    {
+      "name": "LatLngStream",
+      "source": "https://developers.strava.com/swagger/stream.json#/LatLngStream",
+      "fields": [
+        {
+          "path": "$inherit",
+          "ref": "https://developers.strava.com/swagger/stream.json#/BaseStream"
+        },
+        {
+          "path": "data",
+          "type": "array",
+          "items": {
+            "$ref": "https://developers.strava.com/swagger/latlng.json#/LatLng"
+          }
+        }
+      ]
+    },
+    {
+      "name": "AltitudeStream",
+      "source": "https://developers.strava.com/swagger/stream.json#/AltitudeStream",
+      "fields": [
+        {
+          "path": "$inherit",
+          "ref": "https://developers.strava.com/swagger/stream.json#/BaseStream"
+        },
+        {
+          "path": "data",
+          "type": "array",
+          "items": {
+            "type": "number",
+            "format": "float"
+          }
+        }
+      ]
+    },
+    {
+      "name": "SmoothVelocityStream",
+      "source": "https://developers.strava.com/swagger/stream.json#/SmoothVelocityStream",
+      "fields": [
+        {
+          "path": "$inherit",
+          "ref": "https://developers.strava.com/swagger/stream.json#/BaseStream"
+        },
+        {
+          "path": "data",
+          "type": "array",
+          "items": {
+            "type": "number",
+            "format": "float"
+          }
+        }
+      ]
+    },
+    {
+      "name": "HeartrateStream",
+      "source": "https://developers.strava.com/swagger/stream.json#/HeartrateStream",
+      "fields": [
+        {
+          "path": "$inherit",
+          "ref": "https://developers.strava.com/swagger/stream.json#/BaseStream"
+        },
+        {
+          "path": "data",
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        }
+      ]
+    },
+    {
+      "name": "CadenceStream",
+      "source": "https://developers.strava.com/swagger/stream.json#/CadenceStream",
+      "fields": [
+        {
+          "path": "$inherit",
+          "ref": "https://developers.strava.com/swagger/stream.json#/BaseStream"
+        },
+        {
+          "path": "data",
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        }
+      ]
+    },
+    {
+      "name": "PowerStream",
+      "source": "https://developers.strava.com/swagger/stream.json#/PowerStream",
+      "fields": [
+        {
+          "path": "$inherit",
+          "ref": "https://developers.strava.com/swagger/stream.json#/BaseStream"
+        },
+        {
+          "path": "data",
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        }
+      ]
+    },
+    {
+      "name": "TemperatureStream",
+      "source": "https://developers.strava.com/swagger/stream.json#/TemperatureStream",
+      "fields": [
+        {
+          "path": "$inherit",
+          "ref": "https://developers.strava.com/swagger/stream.json#/BaseStream"
+        },
+        {
+          "path": "data",
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        }
+      ]
+    },
+    {
+      "name": "MovingStream",
+      "source": "https://developers.strava.com/swagger/stream.json#/MovingStream",
+      "fields": [
+        {
+          "path": "$inherit",
+          "ref": "https://developers.strava.com/swagger/stream.json#/BaseStream"
+        },
+        {
+          "path": "data",
+          "type": "array",
+          "items": {
+            "type": "boolean"
+          }
+        }
+      ]
+    },
+    {
+      "name": "SmoothGradeStream",
+      "source": "https://developers.strava.com/swagger/stream.json#/SmoothGradeStream",
+      "fields": [
+        {
+          "path": "$inherit",
+          "ref": "https://developers.strava.com/swagger/stream.json#/BaseStream"
+        },
+        {
+          "path": "data",
+          "type": "array",
+          "items": {
+            "type": "number",
+            "format": "float"
+          }
+        }
+      ]
+    },
+    {
+      "name": "StreamSet",
+      "source": "https://developers.strava.com/swagger/stream.json#/StreamSet",
+      "type": "object",
+      "fields": [
+        {
+          "path": "time",
+          "$ref": "https://developers.strava.com/swagger/stream.json#/TimeStream"
+        },
+        {
+          "path": "distance",
+          "$ref": "https://developers.strava.com/swagger/stream.json#/DistanceStream"
+        },
+        {
+          "path": "latlng",
+          "$ref": "https://developers.strava.com/swagger/stream.json#/LatLngStream"
+        },
+        {
+          "path": "altitude",
+          "$ref": "https://developers.strava.com/swagger/stream.json#/AltitudeStream"
+        },
+        {
+          "path": "velocity_smooth",
+          "$ref": "https://developers.strava.com/swagger/stream.json#/SmoothVelocityStream"
+        },
+        {
+          "path": "heartrate",
+          "$ref": "https://developers.strava.com/swagger/stream.json#/HeartrateStream"
+        },
+        {
+          "path": "cadence",
+          "$ref": "https://developers.strava.com/swagger/stream.json#/CadenceStream"
+        },
+        {
+          "path": "watts",
+          "$ref": "https://developers.strava.com/swagger/stream.json#/PowerStream"
+        },
+        {
+          "path": "temp",
+          "$ref": "https://developers.strava.com/swagger/stream.json#/TemperatureStream"
+        },
+        {
+          "path": "moving",
+          "$ref": "https://developers.strava.com/swagger/stream.json#/MovingStream"
+        },
+        {
+          "path": "grade_smooth",
+          "$ref": "https://developers.strava.com/swagger/stream.json#/SmoothGradeStream"
+        }
+      ]
+    },
+    {
+      "name": "ActivityTotal",
+      "source": "https://developers.strava.com/swagger/activity_total.json#/ActivityTotal",
+      "type": "object",
+      "fields": [
+        {
+          "path": "count",
+          "type": "integer"
+        },
+        {
+          "path": "distance",
+          "type": "number",
+          "format": "float"
+        },
+        {
+          "path": "moving_time",
+          "type": "integer"
+        },
+        {
+          "path": "elapsed_time",
+          "type": "integer"
+        },
+        {
+          "path": "elevation_gain",
+          "type": "number",
+          "format": "float"
+        },
+        {
+          "path": "achievement_count",
+          "type": "integer"
+        }
+      ]
+    },
+    {
+      "name": "PolylineMap",
+      "source": "https://developers.strava.com/swagger/map.json#/PolylineMap",
+      "type": "object",
+      "fields": [
+        {
+          "path": "id",
+          "type": "string"
+        },
+        {
+          "path": "polyline",
+          "type": "string"
+        },
+        {
+          "path": "summary_polyline",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "LatLng",
+      "source": "https://developers.strava.com/swagger/latlng.json#/LatLng",
+      "type": "array",
+      "items": {
+        "type": "number",
+        "format": "float"
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "fields": []
+    },
+    {
+      "name": "PhotosSummary",
+      "source": "https://developers.strava.com/swagger/photo.json#/PhotosSummary",
+      "type": "object",
+      "fields": [
+        {
+          "path": "count",
+          "type": "integer"
+        },
+        {
+          "path": "primary",
+          "type": "object"
+        },
+        {
+          "path": "primary.id",
+          "type": "integer",
+          "format": "int64"
+        },
+        {
+          "path": "primary.source",
+          "type": "integer"
+        },
+        {
+          "path": "primary.unique_id",
+          "type": "string"
+        },
+        {
+          "path": "primary.urls",
+          "type": "object"
+        }
+      ]
+    },
+    {
+      "name": "Split",
+      "source": "https://developers.strava.com/swagger/split.json#/Split",
+      "type": "object",
+      "fields": [
+        {
+          "path": "average_speed",
+          "type": "number",
+          "format": "float"
+        },
+        {
+          "path": "distance",
+          "type": "number",
+          "format": "float"
+        },
+        {
+          "path": "elapsed_time",
+          "type": "integer"
+        },
+        {
+          "path": "elevation_difference",
+          "type": "number",
+          "format": "float"
+        },
+        {
+          "path": "pace_zone",
+          "type": "integer"
+        },
+        {
+          "path": "moving_time",
+          "type": "integer"
+        },
+        {
+          "path": "split",
+          "type": "integer"
+        }
+      ]
+    },
+    {
+      "name": "ActivityType",
+      "source": "https://developers.strava.com/swagger/activity_type.json#/ActivityType",
+      "type": "string",
+      "enum": [
+        "AlpineSki",
+        "BackcountrySki",
+        "Canoeing",
+        "Crossfit",
+        "EBikeRide",
+        "Elliptical",
+        "Golf",
+        "Handcycle",
+        "Hike",
+        "IceSkate",
+        "InlineSkate",
+        "Kayaking",
+        "Kitesurf",
+        "NordicSki",
+        "Ride",
+        "RockClimbing",
+        "RollerSki",
+        "Rowing",
+        "Run",
+        "Sail",
+        "Skateboard",
+        "Snowboard",
+        "Snowshoe",
+        "Soccer",
+        "StairStepper",
+        "StandUpPaddling",
+        "Surfing",
+        "Swim",
+        "Velomobile",
+        "VirtualRide",
+        "VirtualRun",
+        "Walk",
+        "WeightTraining",
+        "Wheelchair",
+        "Windsurf",
+        "Workout",
+        "Yoga"
+      ],
+      "fields": []
+    },
+    {
+      "name": "SportType",
+      "source": "https://developers.strava.com/swagger/sport_type.json#/SportType",
+      "type": "string",
+      "enum": [
+        "AlpineSki",
+        "BackcountrySki",
+        "Badminton",
+        "Basketball",
+        "Canoeing",
+        "Cricket",
+        "Crossfit",
+        "Dance",
+        "EBikeRide",
+        "Elliptical",
+        "EMountainBikeRide",
+        "Golf",
+        "GravelRide",
+        "Handcycle",
+        "HighIntensityIntervalTraining",
+        "Hike",
+        "IceSkate",
+        "InlineSkate",
+        "Kayaking",
+        "Kitesurf",
+        "MountainBikeRide",
+        "NordicSki",
+        "Padel",
+        "PhysicalTherapy",
+        "Pickleball",
+        "Pilates",
+        "Racquetball",
+        "Ride",
+        "RockClimbing",
+        "RollerSki",
+        "Rowing",
+        "Run",
+        "Sail",
+        "Skateboard",
+        "Snowboard",
+        "Snowshoe",
+        "Soccer",
+        "Squash",
+        "StairStepper",
+        "StandUpPaddling",
+        "Surfing",
+        "Swim",
+        "TableTennis",
+        "Tennis",
+        "TrailRun",
+        "Velomobile",
+        "VirtualRide",
+        "VirtualRow",
+        "VirtualRun",
+        "Volleyball",
+        "Walk",
+        "WeightTraining",
+        "Wheelchair",
+        "Windsurf",
+        "Workout",
+        "Yoga"
+      ],
+      "fields": []
+    },
+    {
+      "name": "Waypoint",
+      "source": "https://developers.strava.com/swagger/waypoint.json#/Waypoint",
+      "type": "object",
+      "fields": [
+        {
+          "path": "latlng",
+          "$ref": "https://developers.strava.com/swagger/latlng.json#/LatLng"
+        },
+        {
+          "path": "target_latlng",
+          "$ref": "https://developers.strava.com/swagger/latlng.json#/LatLng"
+        },
+        {
+          "path": "categories",
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 0
+        },
+        {
+          "path": "title",
+          "type": "string"
+        },
+        {
+          "path": "description",
+          "type": "string"
+        },
+        {
+          "path": "distance_into_route",
+          "type": "number",
+          "format": "float"
+        }
+      ]
+    }
+  ],
+  "sourceDocuments": [
+    {
+      "url": "https://developers.strava.com/swagger/swagger.json",
+      "sha256OfNormalizedJson": "8b98f4c0727dc6561499c70089b0589027c761849296d9ddc29589094fbda4d6"
+    },
+    {
+      "url": "https://developers.strava.com/swagger/activity_stats.json",
+      "sha256OfNormalizedJson": "7a4d886c293b067876fc17c3d4cd3ac3b7ff6d0f44d571994338b20ac9d2fb51"
+    },
+    {
+      "url": "https://developers.strava.com/swagger/fault.json",
+      "sha256OfNormalizedJson": "6a757456a4dac92e613d2a0dd804fdd90d1c5b6c964d4eab21061f4d67653c21"
+    },
+    {
+      "url": "https://developers.strava.com/swagger/athlete.json",
+      "sha256OfNormalizedJson": "d1ce32f79c50e5a534454cc20c3709e8c08ab1b70a4b7c674fdc452eaa3d31b6"
+    },
+    {
+      "url": "https://developers.strava.com/swagger/zones.json",
+      "sha256OfNormalizedJson": "4124d46177a699e2ceed4ec390e36d6907648198f236ba9b8384999d3c370a83"
+    },
+    {
+      "url": "https://developers.strava.com/swagger/segment.json",
+      "sha256OfNormalizedJson": "10eec69106703721baa9037ae382c3b0ec93b6d7aa9d47dc91f5bc0c12ced17a"
+    },
+    {
+      "url": "https://developers.strava.com/swagger/segment_effort.json",
+      "sha256OfNormalizedJson": "04858e8b870a48dbf32df8aac4a53664bda176a9da8df0dc26b4b0d355c6c92e"
+    },
+    {
+      "url": "https://developers.strava.com/swagger/activity.json",
+      "sha256OfNormalizedJson": "804499fc3a7b60c082ad4ceadf6bbaeb855f37192b9492a32df8acadef8fee63"
+    },
+    {
+      "url": "https://developers.strava.com/swagger/lap.json",
+      "sha256OfNormalizedJson": "f387272e6371a7398e5aa5ce0177d3f1b60c2fbb1da97ddfecc9e008cde1beed"
+    },
+    {
+      "url": "https://developers.strava.com/swagger/comment.json",
+      "sha256OfNormalizedJson": "1d8a20aefe97c764e425f1b9d22643be68f1519189b02ff6d139cf20c1c5d9bc"
+    },
+    {
+      "url": "https://developers.strava.com/swagger/club.json",
+      "sha256OfNormalizedJson": "5f35145759212ce6a700fb91d5e66324c990cf5fb9ad15a684ad78cf0a2410f9"
+    },
+    {
+      "url": "https://developers.strava.com/swagger/gear.json",
+      "sha256OfNormalizedJson": "8503bf7b53a42df2bb49232e7cf3592ee630e797e9086b4e756c23a73d3d4757"
+    },
+    {
+      "url": "https://developers.strava.com/swagger/route.json",
+      "sha256OfNormalizedJson": "a018a463b005a94fbf203d5b89f9c844bb6c40c72ce163cfcab9a75b6108642c"
+    },
+    {
+      "url": "https://developers.strava.com/swagger/upload.json",
+      "sha256OfNormalizedJson": "c63f6ce68f71fe25eee4620681048e3f7638921f126bca01f03c2595689d81f0"
+    },
+    {
+      "url": "https://developers.strava.com/swagger/stream.json",
+      "sha256OfNormalizedJson": "99e24693d08817d9af3904b5267bf13f63ee90bc98a8c43bb141ca956f4234a1"
+    },
+    {
+      "url": "https://developers.strava.com/swagger/activity_total.json",
+      "sha256OfNormalizedJson": "1f65484bcd574c86d43a6b40628ae9cd8e8777d26347e9a3557728a3a4e4367b"
+    },
+    {
+      "url": "https://developers.strava.com/swagger/map.json",
+      "sha256OfNormalizedJson": "39fd6615be36843b29c9bf14570f2882c6c2bcb0d1bafa98bd34208c9da99db4"
+    },
+    {
+      "url": "https://developers.strava.com/swagger/latlng.json",
+      "sha256OfNormalizedJson": "ec7a13e6058af1d201bb994b99a259fa6d51c36ca6ad9e7013f211b5d1403db3"
+    },
+    {
+      "url": "https://developers.strava.com/swagger/photo.json",
+      "sha256OfNormalizedJson": "b6b0326dbba328d204e066965ed4e3f9491c617877910bf34a2cb9f23d03c038"
+    },
+    {
+      "url": "https://developers.strava.com/swagger/split.json",
+      "sha256OfNormalizedJson": "c2d02cbde83f744fe0829eba1bca892590fd4ae8ec06e5b5be6d9d613c6a0e5e"
+    },
+    {
+      "url": "https://developers.strava.com/swagger/activity_type.json",
+      "sha256OfNormalizedJson": "77b1be593f500ed9d95acd518b4219a79e7a8aecb4076c791d37477f794ccd8c"
+    },
+    {
+      "url": "https://developers.strava.com/swagger/sport_type.json",
+      "sha256OfNormalizedJson": "bf150455e5e91469ffd0aabaf80e93cfcb419b24a4570aa71dc0f898c9ec33b8"
+    },
+    {
+      "url": "https://developers.strava.com/swagger/waypoint.json",
+      "sha256OfNormalizedJson": "2327daba785dc8ecc37fa5ce5d1bcd480b90eb917b0f544d8a3adde43ef2527a"
+    }
+  ],
+  "dataPolicy": {
+    "permanentHistory": false,
+    "automaticPolling": false,
+    "cachedHealthData": false,
+    "rawResponsePreserved": true,
+    "ownAccountOnly": true,
+    "requiredHostReview": "Current policy sections2.3/5.3/5.4/5.5/5.16/6.1-6.4/7.4; no permission inferred from technical route support."
+  },
+  "knownGaps": [
+    "No live OAuth, scopes, subscription entitlement, signed upstream delivery or hardware validation.",
+    "Signing-secret provisioning is missing from public subscription docs; never guess OAuth secret/GET token or accept unsigned POST.",
+    "Public OAuth does not advertise PKCE; host confidential flow only; native/mobile redirect not implemented.",
+    "Current token scope is required; refresh may omit it. Older scope-less exchange responses deliberately fail.",
+    "Public route-list Swagger omits athlete ID path parameter; own credential ID is supplied.",
+    "Keyed stream examples/schema can disagree; preserve object/array shape and original stream clocks.",
+    "Custom/distributed request hooks own global quota, host authentication and retention; no distributed locking/cache is provided.",
+    "Generic engine data persistence/automatic polling/sharing and cross-provider aggregation intentionally not wired."
+  ],
+  "validation": "Thirty synthetic Strava tests; strict dependency-free ESM/declarations and public consumer. All20 read routes plus authorization, modern revoke, explicit subscription control, signed raw webhooks, ownership/privacy, native Web Streams limits/deadlines, quota/error behavior. No live keys."
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-10-23",
+  "upstreamRevision": "e584d530a0903da250953df8a96affff547f039d",
+  "fixtures": [
+    {
+      "file": "minimum_example.snirf",
+      "url": "https://github.com/fNIRS/snirf-samples/blob/e584d530a0903da250953df8a96affff547f039d/test/minimum_example.snirf",
+      "sha256": "060c9034c6cf29d2d3bef6fc88601291bbe7733803e3ae0a4a63cb79683f3c2b",
+      "license": "Public domain;OFFICIAL-SAMPLES-LICENSE.md retained"
+    },
+    {
+      "file": "Simple_Probe.snirf",
+      "url": "https://github.com/fNIRS/snirf-samples/blob/e584d530a0903da250953df8a96affff547f039d/basic/Simple_Probe.snirf",
+      "sha256": "4673f295c2acba2f85beb80fcf9a1e5498a92c02b4c7d10b110c0331d30149db",
+      "license": "Public domain;OFFICIAL-SAMPLES-LICENSE.md retained"
+    }
+  ],
+  "independent": {
+    "generator": "../generate-snirf.py",
+    "h5py": "3.15.1",
+    "numpy": "2.5.4",
+    "files": [
+      "independent.snirf",
+      "soft.snirf",
+      "external.snirf",
+      "cycle.snirf"
+    ],
+    "containsParticipantData": false
+  }
+}

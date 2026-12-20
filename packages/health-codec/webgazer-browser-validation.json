@@ -1,0 +1,132 @@
+{
+  "offlineTarballInstall": "passed",
+  "installedPackages": [
+    "health-codec"
+  ],
+  "optionalBackendsInstalled": false,
+  "workspaceLinks": false,
+  "proof": {
+    "cases": [
+      {
+        "name": "real-ridge",
+        "sdk": "webgazer@3.5.3",
+        "trackerLandmarks": 468,
+        "positiveGaze": true,
+        "untrainedAndResetNull": true,
+        "rawEyePatchRetention": "passed",
+        "explicitCalibrationAndNativeLog": "passed",
+        "noHostMouseOrStorage": "passed",
+        "boundedDemandAndClock": "passed",
+        "close": {
+          "forced": false,
+          "frameRemoved": true,
+          "cameraTracksStopped": true,
+          "runtimeEndCalled": true
+        }
+      },
+      {
+        "name": "real-weighted-ridge-native-kalman",
+        "positiveGaze": true,
+        "close": {
+          "forced": false,
+          "frameRemoved": true,
+          "cameraTracksStopped": true,
+          "runtimeEndCalled": true
+        }
+      },
+      {
+        "name": "common-getters-stream-native-calibration",
+        "rawIdentity": "passed",
+        "demandProfile": "passed",
+        "close": {
+          "forced": false,
+          "frameRemoved": true,
+          "cameraTracksStopped": true,
+          "runtimeEndCalled": true,
+          "failure": {
+            "code": "aborted"
+          }
+        }
+      },
+      {
+        "name": "independent-real-model-sessions",
+        "separateTrainingAndCleanup": "passed",
+        "close": {
+          "forced": false,
+          "frameRemoved": true,
+          "cameraTracksStopped": true,
+          "runtimeEndCalled": true
+        }
+      },
+      {
+        "name": "browser-permission-synthetic-webcam",
+        "physicalCameraUsed": false,
+        "close": {
+          "forced": false,
+          "frameRemoved": true,
+          "cameraTracksStopped": true,
+          "runtimeEndCalled": true
+        }
+      },
+      {
+        "name": "abort-late-permission",
+        "ownedTrackCleanup": "passed",
+        "close": {
+          "forced": false,
+          "frameRemoved": true,
+          "cameraTracksStopped": true,
+          "runtimeEndCalled": false,
+          "failure": {
+            "code": "aborted"
+          }
+        }
+      },
+      {
+        "name": "result-capacity-fails-closed",
+        "close": {
+          "forced": false,
+          "frameRemoved": true,
+          "cameraTracksStopped": true,
+          "runtimeEndCalled": true,
+          "failure": {
+            "code": "capacity"
+          }
+        }
+      },
+      {
+        "name": "stalled-host-frame-deadline",
+        "close": {
+          "forced": true,
+          "frameRemoved": true,
+          "cameraTracksStopped": null,
+          "runtimeEndCalled": null,
+          "failure": {
+            "code": "deadline"
+          }
+        }
+      },
+      {
+        "name": "invalid-host-frame-message",
+        "close": {
+          "forced": false,
+          "frameRemoved": true,
+          "cameraTracksStopped": true,
+          "runtimeEndCalled": false,
+          "failure": {
+            "code": "format"
+          }
+        }
+      },
+      {
+        "name": "setup-and-host-boundaries",
+        "noPermissionOrFrameOnRejection": "passed",
+        "allOwnedCameraTracksEnded": true
+      }
+    ],
+    "realModelsExecuted": true,
+    "sdkBundledInApi": false,
+    "physicalCameraUsed": false,
+    "execution": "owned same-origin DOM frames;not a Worker/CPU-thread claim",
+    "browserUserAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36 Edg/156.0.0.0"
+  }
+}

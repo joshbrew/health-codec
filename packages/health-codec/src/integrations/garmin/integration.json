@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "garmin",
+  "name": "garmin",
+  "kind": "integration",
+  "guide": "../../../GARMIN-PERSONAL.md",
+  "routes": [
+    {
+      "kind": "cloud",
+      "status": "implemented",
+      "sources": [
+        "cloud/expected-garmin-personal.ts",
+        "cloud/garmin-business.ts",
+        "cloud/garmin-personal.ts",
+        "device.ts"
+      ],
+      "entrypoints": [
+        "health-codec/cloud/garmin/personal",
+        "health-codec/cloud/garmin/business"
+      ]
+    }
+  ],
+  "shared": [],
+  "commonHandles": [
+    {
+      "name": "garminPersonalDevice",
+      "source": "device.ts",
+      "import": "health-codec/api/sources"
+    }
+  ]
+}

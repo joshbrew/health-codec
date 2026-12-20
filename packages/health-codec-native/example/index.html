@@ -1,0 +1,47 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>health-codec local test</title><style>
+*{box-sizing:border-box}body{font:16px system-ui,sans-serif;color:#242139;background:#f4f2fa;margin:0;padding:32px 20px}main{max-width:720px;margin:auto}h1{font-size:28px;letter-spacing:-1px}p{line-height:1.6;color:#625b75}section{padding:20px;background:#fff;border:1px solid #ddd6ed;border-radius:14px;margin:18px 0}button{font:inherit;border:0;border-radius:10px;padding:12px 16px;background:#6943cc;color:white;margin:6px 8px 6px 0;cursor:pointer}button:disabled{opacity:.5}pre{white-space:pre-wrap;word-break:break-word;font:13px/1.6 system-ui,sans-serif}small{color:#736984}.badge{font-size:12px;color:#6943cc;font-weight:700;text-transform:uppercase;letter-spacing:1px}
+</style></head><body><main><div class="badge">Local native bridge · development example</div><h1>Health data on this phone</h1><p>Check the phone’s health store or choose readings to sync to Google Sheets.</p><section><h2>Connection</h2><pre id="status" role="status">Checking native bridge…</pre></section><section><h2>Read access</h2><pre id="access">Not checked yet.</pre><button id="permission" disabled>Choose read access</button><button id="history" disabled>Read heart rate · last hour</button><small>Permissions are requested only when you tap. No record reads happen automatically.</small></section><section><h2>Latest manual read</h2><pre id="result">No records have been read.</pre></section>
+<section id="healthkit-acceptance" hidden>
+  <h2>HealthKit device check</h2>
+  <p>Checks step history from one publisher and resumes its history and change checkpoints.</p>
+  <button id="healthkit-check">Check step history and resume</button>
+  <pre id="healthkit-result" role="status">Ready for a manual check.</pre>
+</section><section id="samsung-sheets" hidden>
+  <h2>Samsung Health to Google Sheets</h2>
+  <p>Sync Samsung Health readings from Health Connect to a private workbook. Paste the workbook link into Task Manager’s Wearable data view.</p>
+  <fieldset><legend>Metrics</legend>
+    <label><input id="samsung-steps" type="checkbox" checked> Steps</label>
+    <label><input id="samsung-heartRate" type="checkbox" checked> Heart rate</label>
+    <label><input id="samsung-sleep" type="checkbox" checked> Sleep</label>
+    <label><input id="samsung-bloodOxygen" type="checkbox"> Blood oxygen</label>
+    <label><input id="samsung-nutrition" type="checkbox"> Nutrition</label>
+  </fieldset>
+  <p><label for="samsung-date">History from (UTC)</label> <input id="samsung-date" type="date"></p>
+  <p><label for="samsung-token">Short-lived Google access token</label><br><input id="samsung-token" type="password" autocomplete="off" autocapitalize="off" spellcheck="false"></p>
+  <button id="samsung-permission">Choose Samsung read access</button>
+  <button id="samsung-publish">Sync to Sheets</button>
+  <pre id="samsung-output" role="status">Ready for manual sync.</pre>
+  <a id="samsung-workbook" target="_blank" rel="noreferrer" hidden>Open Samsung Health workbook</a>
+</section>
+<section id="apple-sheets" hidden>
+  <h2>Apple Health to Google Sheets</h2>
+  <p>Sync copies your selected Apple Health readings to a workbook owned by the Google account you connect. Keep the workbook private and open it from Task Manager’s Wearable data view.</p>
+  <fieldset><legend>Metrics</legend>
+    <label><input id="apple-sheets-steps" type="checkbox" checked> Steps</label>
+    <label><input id="apple-sheets-heartRate" type="checkbox" checked> Heart rate</label>
+    <label><input id="apple-sheets-sleep" type="checkbox" checked> Sleep stages</label>
+    <label><input id="apple-sheets-restingHeartRate" type="checkbox"> Resting heart rate</label>
+    <label><input id="apple-sheets-bloodOxygen" type="checkbox"> Blood oxygen</label>
+    <label><input id="apple-sheets-respiratoryRate" type="checkbox"> Respiratory rate</label>
+    <label><input id="apple-sheets-hrvSdnn" type="checkbox"> HRV (SDNN)</label>
+    <label><input id="apple-sheets-activeEnergy" type="checkbox"> Active energy</label>
+    <label><input id="apple-sheets-bodyMass" type="checkbox"> Body mass</label>
+    <label><input id="apple-sheets-nutrition" type="checkbox"> Food entries</label>
+  </fieldset>
+  <p><label for="apple-sheets-date">History from (UTC)</label> <input id="apple-sheets-date" type="date"></p>
+  <p><label for="apple-sheets-token">Short-lived Google access token</label><br><input id="apple-sheets-token" type="password" autocomplete="off" autocapitalize="off" spellcheck="false"></p>
+  <button id="apple-sheets-permission">Choose Apple Health read access</button>
+  <button id="apple-sheets-publish">Sync to private Sheets</button>
+  <pre id="apple-sheets-output" role="status">Ready for manual sync.</pre>
+  <a id="apple-sheets-workbook" target="_blank" rel="noreferrer" hidden>Open Apple Health workbook</a>
+</section></main><script type="module" src="index.js"></script></body></html>

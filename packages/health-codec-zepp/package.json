@@ -1,0 +1,94 @@
+{
+  "name": "health-codec-zepp",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "sideEffects": false,
+  "bin": { "health-codec-host": "./server/service-cli.mjs" },
+  "exports": {
+    "./calendar": { "types": "./lib/calendar-delivery.d.mts", "import": "./lib/calendar-delivery.mjs" },
+    "./task-manager-notices": { "types": "./lib/task-manager-notices.d.mts", "import": "./lib/task-manager-notices.mjs" },
+    "./device": {
+      "types": "./lib/device.d.mts",
+      "import": "./lib/device.mjs"
+    },
+    "./data": {
+      "types": "./lib/data.d.mts",
+      "import": "./lib/data.mjs"
+    },
+    "./google-drive": {
+      "types": "./lib/google-drive.d.mts",
+      "import": "./lib/google-drive.mjs"
+    },
+    "./google-sheets": {
+      "types": "./lib/google-sheets.d.mts",
+      "import": "./lib/google-sheets.mjs"
+    },
+    "./google-health-sheets": {
+      "types": "./lib/google-health-sheets.d.mts",
+      "import": "./lib/google-health-sheets.mjs"
+    },
+    "./samsung-sheets": {
+      "types": "./lib/samsung-sheets.d.mts",
+      "import": "./lib/samsung-sheets.mjs"
+    },
+    "./healthkit-sheets": {
+      "types": "./lib/healthkit-sheets.d.mts",
+      "import": "./lib/healthkit-sheets.mjs"
+    },
+    "./queue": {
+      "types": "./lib/queue.d.mts",
+      "import": "./lib/queue.mjs"
+    },
+    "./server": {
+      "types": "./server/index.d.mts",
+      "import": "./server/index.mjs"
+    }
+  },
+  "files": [
+    "app/lib/metric-catalog.js",
+    "app/lib/snapshot.js",
+    "lib/",
+    "server/",
+    "deploy/",
+    "web/",
+    "README.md",
+    "DEVICE.md",
+    "GOOGLE.md",
+    "SERVICE.md"
+  ],
+  "description": "Zepp OS sensor app and reproducible local simulator development tools",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "service": "node server/service-cli.mjs",
+    "doctor": "node scripts/cli.mjs doctor",
+    "simulator": "node scripts/cli.mjs simulator",
+    "dev": "node scripts/cli.mjs dev",
+    "build": "node scripts/cli.mjs build",
+    "preview": "node scripts/cli.mjs preview",
+    "login": "node scripts/cli.mjs login",
+    "bridge": "node scripts/cli.mjs bridge",
+    "receiver": "node scripts/cli.mjs receiver",
+    "google": "node scripts/cli.mjs google",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "devDependencies": {
+    "@zeppos/device-types": "4.0.0",
+    "@zeppos/zeus-cli": "1.9.3",
+    "@zeppos/zml": "0.0.43"
+  },
+  "peerDependencies": {
+    "health-codec": "0.1.0",
+    "google-auth-library": "11.3.1"
+  },
+  "peerDependenciesMeta": {
+    "health-codec": {
+      "optional": true
+    },
+    "google-auth-library": {
+      "optional": true
+    }
+  }
+}

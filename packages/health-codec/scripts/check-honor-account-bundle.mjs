@@ -1,0 +1,10 @@
+import {build} from 'esbuild';
+import assert from 'node:assert/strict';
+import {fileURLToPath} from 'node:url';
+import {writeFile} from 'node:fs/promises';
+const root=fileURLToPath(new URL('../',import.meta.url));
+const result=await build({absWorkingDir:root,stdin:{contents:"export {createHonorOAuth,createHonorProvider} from 'health-codec/cloud/honor/account';",resolveDir:root},platform:'browser',format:'esm',target:'es2022',bundle:true,write:false,metafile:true});
+const modules=Object.values(result.metafile.outputs).flatMap(o=>Object.entries(o.inputs).filter(([,v])=>v.bytesInOutput>0).map(([p])=>p.replaceAll('\\','/'))).filter(p=>p!=='<stdin>');
+for(const p of modules)assert.ok(['dist/cloud/honor-account.js','dist/cloud/honor.js','dist/cloud/helpers.js'].includes(p),p);
+const proof={bytes:result.outputFiles[0].contents.length,modules,nativeSdk:false,nodeStoreBackend:false,httpGateway:false,otherDeviceProfiles:false,forcedDependency:false};
+if(process.argv[2])await writeFile(process.argv[2],JSON.stringify(proof,null,2)+'\n');console.log(JSON.stringify(proof));

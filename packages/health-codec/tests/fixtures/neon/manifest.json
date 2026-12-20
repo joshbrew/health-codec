@@ -1,0 +1,29 @@
+{
+  "synthetic": true,
+  "noVendorRecordings": true,
+  "gazeLayouts": "AST-extracted published struct formats and native field order",
+  "imuDescriptorSha256": "a0648a6860bc7a924dedb8954ef03ec0ba05eb0bef22e7e569429fc02f4ea796",
+  "protobufVersion": "7.36.2",
+  "files": [
+    {
+      "file": "clocks.json",
+      "sha256": "1286832f2cf57b52713dace318dc6fc5e330a354d7a036760769dd83a2888dd9"
+    },
+    {
+      "file": "events.json",
+      "sha256": "1d61934358a7cbda853ce22bb165229c95d0da00f89950847736bc7d92dfaf04"
+    },
+    {
+      "file": "gaze.json",
+      "sha256": "77e51f75222a78a05e5c5e0ae40971ad670404bbaec1df2b809a0994375f919b"
+    },
+    {
+      "file": "imu-fields.json",
+      "sha256": "c3f5ea3f5c611f58374d9cc7661f69e3f542172eba5e29625f065327ac3d7d9d"
+    },
+    {
+      "file": "imu.pb",
+      "sha256": "6c0590f5052d650bf0504879bdaabc4cfe4176a4527045bf1b71dd7ce2f9e374"
+    }
+  ]
+}

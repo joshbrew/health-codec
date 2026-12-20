@@ -1,0 +1,10 @@
+import { build } from 'esbuild';
+import assert from 'node:assert/strict';
+import { writeFile } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
+const root = fileURLToPath(new URL('../', import.meta.url));
+const r = await build({ absWorkingDir: root, stdin: { contents: "export{xiaomiHeartRateDevice}from'health-codec/local/xiaomi/heart-rate';", resolveDir: root }, platform: 'browser', format: 'esm', target: 'es2022', bundle: true, write: false, metafile: true });
+const modules = Object.values(r.metafile.outputs).flatMap(o => Object.entries(o.inputs).filter(([, v]) => v.bytesInOutput > 0).map(([p]) => p.replaceAll('\\', '/'))).filter(p => p !== '<stdin>');
+for (const p of modules) assert.ok(['dist/local/xiaomi/heart-rate.js', 'dist/api/local.js', 'dist/api/index.js', 'dist/local/index.js'].includes(p), p);
+const proof = { bytes: r.outputFiles[0].contents.length, modules, otherDeviceProfiles: false, phoneHistory: false, wearBackend: false, capacitorRuntime: false, proprietarySdk: false };
+if (process.argv[2]) await writeFile(process.argv[2], JSON.stringify(proof, null, 2) + '\n');console.log(JSON.stringify(proof));

@@ -1,0 +1,12 @@
+import{openXrPcmFixture}from'./openxr-pcm-fixture.mjs';import{setup,render}from'./meta-haptics-fixture.mjs';
+export async function proveOpenXrPcm(X,M,A,MessageChannel){
+ const f=openXrPcmFixture(),{port1,port2}=new MessageChannel(),pending=new Map();let id=0;
+ const check=(v,s)=>{if(!v)throw Error(s);};port1.onmessage=e=>{const p=pending.get(e.data.id);if(!p)return;pending.delete(e.data.id);e.data.error?p.reject(Error(e.data.error)):p.resolve(e.data.result);};
+ port2.onmessage=async e=>{const {id,method,input:r}=e.data;try{let result;if(method==='open')result=await f.host.open();else if(method==='submit'){check(r.block.samples instanceof Float32Array,'native block type');result=await f.host.submit(r.session,r.block,r.expiresAtMs);}else result=await f.host[method](r.session);port2.postMessage({id,result});}catch(error){port2.postMessage({id,error:String(error)});}};
+ const rpc={nativeExtension:()=>42,request(method,input){return new Promise((resolve,reject)=>{const requestId=++id;pending.set(requestId,{resolve,reject});port1.postMessage({id:requestId,method,input});});}},host=X.createOpenXrPcmHost(rpc);
+ try {
+ check(host===X.createOpenXrPcmHost(rpc),'canonical RPC binding');const d=A.createHealthApi({left:X.openXrPcmDevice({host})}).device('left');check(f.calls.length===0,'factory not inert');await d.start({});check(f.blocks.length===0,'setup emitted output');check(d.api.connection().api.host.rpc.nativeExtension()===42,'native extensions');check((await d.getProfile()).raw.state===5,'native focus state');
+ const connection=d.api.connection(),renderer=setup(M),expected=render(setup(M));f.setCounts([0,2,5]);const pump=await X.createOpenXrPcmPump(connection,renderer,{bufferSamples:31,rangePolicy:'clip'});let receipts=0;while(!pump.done){await pump.tick();receipts++;if(receipts>100)throw Error('unbounded pump');}check(f.accepted.length===expected.length,'lost samples');check(f.accepted.every((v,i)=>v===Math.max(-1,Math.min(1,expected[i]))),'sample order');check(f.blocks[0].append===false&&f.blocks[1].append===true,'append semantics');await d.command('stop',{});await d.disconnect();check(connection.closeResult.native.released,'cleanup acknowledgement');
+ return{fixtureOnly:true,realMessageChannel:true,commonDevice:true,canonicalRpcIdentity:true,concreteNativeExtensions:true,exactPartialTail:true,zeroWritePreserved:true,samples:f.accepted.length,acknowledgedCleanup:true,openXrRuntimeExecuted:false,physicalOutput:false,backendInstalled:false};
+ }finally{port1.close();port2.close();}
+}

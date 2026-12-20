@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-11-04",
+  "route": "common-native-monitor",
+  "entrypoint": "health-codec-node/ultraleap-haptics/device",
+  "factory": "ultraleapHapticsDevice",
+  "nativeSource": "native-source.json",
+  "scope": "SDK4.1.1 Windows-x64 HDK-REC192 only;no native implementation/header/library shipped. Canonical common handle over selected nonemitting owner;STRATOS SDK2 separate access gate.",
+  "common": {
+    "getActivity": "One pinned peek/consume history batch,points share exact original reading and raw buffer;explicit empty batches/repeated peek records delivered",
+    "getProfile": "Owned startup metadata only,no history read/resize/clear/replay",
+    "stream": "activity,one consumer credit,no prefetch/heartbeat/idle polling",
+    "status": "Cached selection/history mode,counters/native stats/cleanup,no SDK I/O",
+    "api": "Full typed selected native connection;direct reads bypass common observations;do not interleave with held common credit"
+  },
+  "callbacks": {
+    "onObservation": "Awaited once per requested batch including empty,not per point;no startup/profile/status/direct-call callbacks or queue",
+    "failure": "Sanitized observer error retires native owner;no stale success",
+    "cancel": "Session signal races unresolved promises;application should cooperate"
+  },
+  "ownership": {
+    "setup": "Only startup signal;paths/profile/identity/mock/history/deadlines pinned in factory",
+    "close": "Original cleanup copied through startup/read/disconnect/unsolicited exit;forced cleanup rejects disconnect;actual exit awaited",
+    "output": "No emission executor,physiological conversion,measured pressure or physical-stop acknowledgement"
+  },
+  "remaining": [
+    "Authenticated server ownership and finite-output source review stage4",
+    "STRATOS SDK2 approved native artifact access-gated",
+    "Vendor/hardware/platform/throughput acceptance priority1,last"
+  ]
+}

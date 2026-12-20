@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-11-02",
+  "integration": "android-haptics",
+  "route": "view-frame-transport",
+  "status": "source-implemented",
+  "sdkCompiled": true,
+  "dexCompiled": true,
+  "androidRuntimeExecuted": false,
+  "physicalAndroid": false,
+  "sources": [
+    {
+      "title": "WebView",
+      "url": "https://developer.android.com/reference/android/webkit/WebView?hl=en",
+      "sha256": "7556612377cf4bd8aeb16090244ae9c135974e45c845f09bcb36f2c8d73705c5"
+    },
+    {
+      "title": "WebMessagePort",
+      "url": "https://developer.android.com/reference/android/webkit/WebMessagePort?hl=en",
+      "sha256": "0a60191e66227ba59d2d62e9afc36617c61ea77388b101c1637a8e992b48e0e6"
+    },
+    {
+      "title": "WebMessage",
+      "url": "https://developer.android.com/reference/android/webkit/WebMessage?hl=en",
+      "sha256": "ab2b8fc4e1beb2fe5731ec20b872b56224e278e2f94845380d2b9b299e5484c0"
+    }
+  ],
+  "contract": {
+    "stockWebMessagePort": true,
+    "javaInterfaceInstalled": false,
+    "androidX": false,
+    "mainFrameExactOriginHandoff": true,
+    "topFrameTokenArm": true,
+    "readyHandshake": true,
+    "monotonicRequestIds": true,
+    "maximumRequestId": 2147483647,
+    "maximumPending": 16,
+    "reservedCloseSlot": true,
+    "maximumUtf16Units": 8192,
+    "maximumJsonValues": 512,
+    "maximumDepth": 8,
+    "duplicateKeysRejected": true,
+    "unsafeIntegersRejected": true,
+    "invalidSurrogatesRejected": true,
+    "unexpectedPortsClosed": true,
+    "lifecycleEpochFence": true,
+    "exactStaleSessionCleanup": true,
+    "sameDocumentSpaRouting": true,
+    "persistentExplicitOffers": true,
+    "automaticPlaybackReplay": false,
+    "idlePolling": false,
+    "nativeHandshakeTimeoutMs": 10000,
+    "concretePortTypePreserved": true,
+    "transportLifetimeAbortsDevice": true,
+    "standaloneDemoAssets": true
+  },
+  "remaining": [
+    "Next:Windows input haptics",
+    "Then Meta/OpenXR haptic rendering and parent ownership/resource/server source review",
+    "Priority1,last:Gradle/AAR/APK/Android runtime/OEM/phone/watch/settings/background/lifecycle/topology/clock/output/latency acceptance"
+  ],
+  "currentTransportGuide": "../../../ANDROID-FINAL.md"
+}

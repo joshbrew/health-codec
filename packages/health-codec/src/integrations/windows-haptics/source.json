@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-11-03",
+  "integration": "windows-haptics",
+  "route": "input-manager",
+  "status": "implemented",
+  "scope": "Windows selected source baseline complete:2/2 stages. Optional exact-origin top-level WebView2 binding,GUID arm/ready handshake,canonical strict frames,private monotonic IDs/credits,15 ordinary+reserved close,1Mi UTF16/131072 values/depth16 and small eager cleanup. One neutral JS port engine shared with Android;no private duplicate/alias. Bounded native parse/reply worker,real input-thread SDK/delivery,scope/expiry/policy/navigation/focus/late-open fences,stale token/replay/additional-object rejection,same-document routing,failed-stop quarantine and awaited native CloseAsync shutdown. Typed persistent/one-shot/worker ports preserve concrete .api WebView/port extensions and raw ticks/booleans/nulls. Native WinForms demo and minimal common-device web assets prepared explicitly,not launched.20new/50Windows+45affectedAndroid=95focused JS checks,103 actual portable native owner/header/parser/frame checks,strict320factory/native hints,desktop browser/worker/iframe and offline core-only install,real Windows/WebView2 SDK source/demo compilation pass. Framework facade warning retained;no native WebView2/WinRT/runtime compatibility or physical acceptance claim. SDK/runtime binaries are development-only and excluded from source/core archives. Platform7/8;next Meta/OpenXR then parent source review.",
+  "sdkCompiled": true,
+  "windowsSdkRuntimeExecuted": false,
+  "physicalOutput": false,
+  "selectedBaselineComplete": true,
+  "completedWorkItems": 2,
+  "totalWorkItems": 2,
+  "workItems": [
+    {
+      "id": "input-manager",
+      "status": "implemented",
+      "scope": "Windows input haptics stage1/2 selected source implemented:all4 InputHapticsManager waveform/intensity/duration/count overloads,stop/current controller/native thread queries,19 gated native waveform properties and full typed native manager extensions. Exact signed64-bit TimeSpan ticks,UInt16 vendor/default/fallback semantics,raw false/null/future enum/HRESULT and independent private snapshots. Shared common/direct JS owner plus bounded input-thread C# dispatch,one native thread lease,generation/policy/receiver expiry fences,reserved cleanup,16-operation UI yields and ambiguous cancellation quarantine.30 focused JS checks,36 real portable native owner/number checks,strict320factory/native hints,browser-worker fixtures,offline core-only install and installed Windows SDK28000 source/signature compilation. Compiler facade warning retained;no WinRT runtime,packaged app or physical output acceptance. No SDK/backend/binary forced or shipped. Next stock app/frame transport and Windows final source review;platform remains6/8."
+    },
+    {
+      "id": "frame-transport-final",
+      "status": "implemented",
+      "scope": "Windows selected source baseline complete:2/2 stages. Optional exact-origin top-level WebView2 binding,GUID arm/ready handshake,canonical strict frames,private monotonic IDs/credits,15 ordinary+reserved close,1Mi UTF16/131072 values/depth16 and small eager cleanup. One neutral JS port engine shared with Android;no private duplicate/alias. Bounded native parse/reply worker,real input-thread SDK/delivery,scope/expiry/policy/navigation/focus/late-open fences,stale token/replay/additional-object rejection,same-document routing,failed-stop quarantine and awaited native CloseAsync shutdown. Typed persistent/one-shot/worker ports preserve concrete .api WebView/port extensions and raw ticks/booleans/nulls. Native WinForms demo and minimal common-device web assets prepared explicitly,not launched.20new/50Windows+45affectedAndroid=95focused JS checks,103 actual portable native owner/header/parser/frame checks,strict320factory/native hints,desktop browser/worker/iframe and offline core-only install,real Windows/WebView2 SDK source/demo compilation pass. Framework facade warning retained;no native WebView2/WinRT/runtime compatibility or physical acceptance claim. SDK/runtime binaries are development-only and excluded from source/core archives. Platform7/8;next Meta/OpenXR then parent source review."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Input haptics app/thread guidance",
+      "url": "https://learn.microsoft.com/en-us/windows/apps/develop/input/haptics"
+    },
+    {
+      "title": "inputhapticsmanager",
+      "url": "https://learn.microsoft.com/en-us/uwp/api/windows.devices.haptics.inputhapticsmanager?view=winrt-28000"
+    },
+    {
+      "title": "inputhapticsmanager.trysendhapticwaveform",
+      "url": "https://learn.microsoft.com/en-us/uwp/api/windows.devices.haptics.inputhapticsmanager.trysendhapticwaveform?view=winrt-28000"
+    },
+    {
+      "title": "inputhapticsmanager.trysendhapticwaveformforduration",
+      "url": "https://learn.microsoft.com/en-us/uwp/api/windows.devices.haptics.inputhapticsmanager.trysendhapticwaveformforduration?view=winrt-28000"
+    },
+    {
+      "title": "inputhapticsmanager.trysendhapticwaveformforplaycount",
+      "url": "https://learn.microsoft.com/en-us/uwp/api/windows.devices.haptics.inputhapticsmanager.trysendhapticwaveformforplaycount?view=winrt-28000"
+    },
+    {
+      "title": "inputhapticsmanager.trystopfeedback",
+      "url": "https://learn.microsoft.com/en-us/uwp/api/windows.devices.haptics.inputhapticsmanager.trystopfeedback?view=winrt-28000"
+    },
+    {
+      "title": "inputhapticsmanager.setoverridehapticscontroller",
+      "url": "https://learn.microsoft.com/en-us/uwp/api/windows.devices.haptics.inputhapticsmanager.setoverridehapticscontroller?view=winrt-28000"
+    },
+    {
+      "title": "knownsimplehapticscontrollerwaveforms",
+      "url": "https://learn.microsoft.com/en-us/uwp/api/windows.devices.haptics.knownsimplehapticscontrollerwaveforms?view=winrt-28000"
+    },
+    {
+      "title": "Installed Windows SDK public metadata",
+      "version": "10.0.28000.0",
+      "winmdSha256": "72b04c594c08f04946af705f6d1fe9361d4661bbca0d8db1418da05e58f201a9",
+      "sdkAbiHeaderSha256": "9c9e0d204a21c073e38dc32b448939fe5c26d7197882fbf770c5d6e470092575",
+      "shipped": false
+    }
+  ],
+  "contract": {
+    "inputThreadRouting": true,
+    "noPersistentDeviceIdentity": true,
+    "allFourOverloads": true,
+    "explicitDefaultAndFallback": true,
+    "fullUint16Waveforms": true,
+    "omittedIntensityDistinctFromZero": true,
+    "exactNativeTimeSpanTicks": true,
+    "signedNativeFeedbackTicks": true,
+    "nativeBooleanFalsePreserved": true,
+    "nativeNullsAndFutureEnum": true,
+    "nativeHresultIdentity": true,
+    "perMethodAndPropertyRuntimeGates": true,
+    "fullNativeManagerExtensions": true,
+    "privateSdkGatesAndCloseCache": true,
+    "independentNativePolicyCopy": true,
+    "receiverExpiryAfterPolicy": true,
+    "oneNativeThreadLease": true,
+    "ordinaryCredits": 15,
+    "reservedCloseCredits": 1,
+    "lifecycleSlots": 1,
+    "dispatchYieldBatch": 16,
+    "noSdkCallUnderLifecycleLock": true,
+    "wrongThreadDispatchRejected": true,
+    "lateExactSessionCleanup": true,
+    "ambiguousStopQuarantine": true,
+    "rawFailedCloseRetained": true,
+    "noSetupOutput": true,
+    "coreNativeDependency": false,
+    "automaticReplay": false,
+    "idlePolling": false,
+    "completionInvented": false,
+    "stockFrameTransport": true
+  },
+  "remaining": [
+    "Next:Meta/OpenXR haptic rendering source route",
+    "Then parent ownership/stop/resource/server source final review",
+    "Priority1,last:Windows app/framework/WinRT projection/WebView2/runtime packaging,input-thread/recency/focus,driver/OEM/device/output/latency acceptance"
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-11-03",
+  "integration": "windows-haptics",
+  "route": "frame-transport-final",
+  "status": "source-implemented",
+  "scope": "Windows selected source baseline complete:2/2 stages. Optional exact-origin top-level WebView2 binding,GUID arm/ready handshake,canonical strict frames,private monotonic IDs/credits,15 ordinary+reserved close,1Mi UTF16/131072 values/depth16 and small eager cleanup. One neutral JS port engine shared with Android;no private duplicate/alias. Bounded native parse/reply worker,real input-thread SDK/delivery,scope/expiry/policy/navigation/focus/late-open fences,stale token/replay/additional-object rejection,same-document routing,failed-stop quarantine and awaited native CloseAsync shutdown. Typed persistent/one-shot/worker ports preserve concrete .api WebView/port extensions and raw ticks/booleans/nulls. Native WinForms demo and minimal common-device web assets prepared explicitly,not launched.20new/50Windows+45affectedAndroid=95focused JS checks,103 actual portable native owner/header/parser/frame checks,strict320factory/native hints,desktop browser/worker/iframe and offline core-only install,real Windows/WebView2 SDK source/demo compilation pass. Framework facade warning retained;no native WebView2/WinRT/runtime compatibility or physical acceptance claim. SDK/runtime binaries are development-only and excluded from source/core archives. Platform7/8;next Meta/OpenXR then parent source review.",
+  "windowsSdkRuntimeExecuted": false,
+  "physicalOutput": false,
+  "sources": [
+    {
+      "title": "WebView2 top-level messages",
+      "url": "https://learn.microsoft.com/en-us/dotnet/api/microsoft.web.webview2.core.corewebview2.webmessagereceived"
+    },
+    {
+      "title": "PostWebMessageAsString",
+      "url": "https://learn.microsoft.com/en-us/dotnet/api/microsoft.web.webview2.core.corewebview2.postwebmessageasstring"
+    },
+    {
+      "title": "Official WebView2 development SDK",
+      "url": "https://www.nuget.org/packages/Microsoft.Web.WebView2/1.0.4314.35",
+      "version": "1.0.4314.35",
+      "nupkgSha256": "90778deb1b77e36292828b4b5833c9255c27533f40e0ddd55891ae718944edc4",
+      "developmentOnly": true,
+      "shipped": false
+    }
+  ],
+  "contract": {
+    "canonicalNeutralPortEngine": true,
+    "exactOriginTopFrame": true,
+    "tokenArmReadyHandshake": true,
+    "monotonicIds": true,
+    "maximumRequestId": 2147483647,
+    "ordinaryCredits": 15,
+    "reservedCloseCredits": 1,
+    "maximumUtf16Units": 1048576,
+    "maximumValuesIncludingKeys": 131072,
+    "maximumDepth": 16,
+    "maximumCloseUnits": 1024,
+    "workerJobs": 16,
+    "workerBatch": 16,
+    "strictJsonUnicodeAndIntegers": true,
+    "retiredTokensRejected": true,
+    "replayIdsRejected": true,
+    "additionalObjectsRejected": true,
+    "sameDocumentRouting": true,
+    "scopedNativeAdmissionAndOutput": true,
+    "eagerExactClose": true,
+    "parserAndReplyWorker": true,
+    "sdkAndDeliveryOnInputThread": true,
+    "noSdkLifecycleLock": true,
+    "independentSdkAndFrameCredits": true,
+    "lateExactCleanup": true,
+    "ambiguousStopQuarantine": true,
+    "nativeAwaitedShutdown": true,
+    "oneBindingPerSession": true,
+    "detachedBindingCannotRevokeReplacement": true,
+    "concreteWebviewAndPortTypes": true,
+    "asyncCallbackFailureClosesHost": true,
+    "explicitFreshOffers": true,
+    "noSetupOutput": true,
+    "sourceDemoPrepared": true,
+    "automaticReplay": false,
+    "idlePolling": false,
+    "unsafeGlobalNativeObject": false,
+    "completionInvented": false,
+    "coreNativeDependency": false,
+    "explicitUiContinuationWithoutAmbientContext": true,
+    "portableBoundedDtoEncoderWithoutSerializerDependency": true
+  },
+  "remaining": [
+    "Next:Meta/OpenXR haptic rendering source route",
+    "Then parent ownership/stop/resource/server source final review",
+    "Priority1,last:Windows app/framework/WinRT projection/WebView2/runtime packaging,input-thread/recency/focus,driver/OEM/device/output/latency acceptance"
+  ]
+}

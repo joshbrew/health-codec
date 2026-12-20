@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-11-01",
+  "scope": "Xiaomi/Redmi step1/3: selected publisher/observed native-store workflow; not every model, exact sync-field matrix, private protocol or approved cloud client.",
+  "sources": [
+    { "url": "https://www.mi.com/global/support/faq/details/KA-728033/", "role": "Smart Band11 Active FAQ explicitly names Health Connect/Strava and iPhone Health sharing, with user-enabled app/cloud sharing. Does not enumerate exact native record identifiers." },
+    { "url": "https://www.mi.com/global/support/faq/details/KA-243012/", "role": "Mi Fitness iOS Health sharing requires selecting categories and authorization; app feature is not a complete native type/export schema." },
+    { "url": "https://www.mi.com/global/support/faq/details/KA-517375/", "role": "Smart Band9 Active requires permissions in Mi Fitness and iPhone Health; distinct model/app acceptance." },
+    { "url": "https://www.mi.com/uk/support/faq/details/KA-231328/", "role": "Zepp Life to Mi Fitness transfer can mix multiple categories and historical sources. App/publisher identity is not physical model identity." },
+    { "url": "https://www.mi.com/sg/support/article/KA-11566/", "role": "Account-owned Mi Fitness download flow exists; no stable archive/member/CSV/JSON schema is published on this support page." },
+    { "url": "https://www.mi.com/uk/support/faq/details/KA-229079/", "role": "Redmi Smart Band2 device export differs from app export; availability depends on model/app. Generic CSV wording is not a parseable schema." },
+    { "url": "https://www.mi.com/global/support/faq/details/KA-235636/", "role": "Watch2 is Wear OS; this does not imply Wear OS on Smart Band/Redmi/S-series products or raw optical access." },
+    { "url": "https://dev.mi.com/docs/micloud/health/android_sdk/", "role": "Older Health Cloud SDK states ecosystem/partner access and app registration; not an unrestricted current Mi Fitness production API or modern model/scope guarantee." }
+  ],
+  "recordMapping": "host-observed-native-types",
+  "publisherIdsHardcoded": false,
+  "exactVendorSyncFieldMapEstablished": false,
+  "exportSchemaEstablished": false,
+  "partnerCloudClientImplemented": false,
+  "privateBleDecoderImplemented": false,
+  "wearOsOnAllModels": false,
+  "rawPpgInferred": false,
+  "physicalValidation": false
+}

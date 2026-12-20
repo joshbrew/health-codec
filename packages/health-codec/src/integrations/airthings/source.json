@@ -1,0 +1,246 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-11-02",
+  "integration": "airthings",
+  "scope": "Selected review3/3 complete:Wave/Atom local,current Consumer/Business read-only cloud,confidential grants/durable polling/history,current Publisher and seven webhook contracts. Overall partial_gated for explicit contract gaps;physical/live acceptance priority1,last.",
+  "sources": [
+    {
+      "role": "Manufacturer-maintained MIT BLE supported/unsupported model boundaries",
+      "url": "https://github.com/Airthings/airthings-ble/blob/ab83bb2f7360d42343a22d3580ec04e3c75ae858/README.md"
+    },
+    {
+      "role": "Exact Wave signed/offset/scaling/missing-dependency contracts",
+      "url": "https://github.com/Airthings/airthings-ble/blob/ab83bb2f7360d42343a22d3580ec04e3c75ae858/airthings_ble/sensor_decoders.py",
+      "commit": "ab83bb2f7360d42343a22d3580ec04e3c75ae858"
+    },
+    {
+      "role": "Fixed UUIDs/model markers and validation limits",
+      "url": "https://github.com/Airthings/airthings-ble/blob/ab83bb2f7360d42343a22d3580ec04e3c75ae858/airthings_ble/const.py",
+      "commit": "ab83bb2f7360d42343a22d3580ec04e3c75ae858"
+    },
+    {
+      "role": "Wave versus Atom model codes/regions",
+      "url": "https://github.com/Airthings/airthings-ble/blob/ab83bb2f7360d42343a22d3580ec04e3c75ae858/airthings_ble/device_type.py",
+      "commit": "ab83bb2f7360d42343a22d3580ec04e3c75ae858"
+    },
+    {
+      "role": "Manufacturer enumerates discovered characteristics across services;Gen1 service bindings are not guessed",
+      "url": "https://github.com/Airthings/airthings-ble/blob/ab83bb2f7360d42343a22d3580ec04e3c75ae858/airthings_ble/parser.py",
+      "commit": "ab83bb2f7360d42343a22d3580ec04e3c75ae858"
+    },
+    {
+      "role": "Passive manufacturer metadata:serial ranges,SmartLink and coarse battery policy;no sensor packets inferred",
+      "url": "https://github.com/Airthings/airthings-ble/blob/ab83bb2f7360d42343a22d3580ec04e3c75ae858/airthings_ble/advertisement.py",
+      "commit": "ab83bb2f7360d42343a22d3580ec04e3c75ae858"
+    },
+    {
+      "role": "Manufacturer primary sensor-vector tests;software examples,not our physical capture",
+      "url": "https://github.com/Airthings/airthings-ble/blob/ab83bb2f7360d42343a22d3580ec04e3c75ae858/tests/test_wave_gen_1.py",
+      "commit": "ab83bb2f7360d42343a22d3580ec04e3c75ae858"
+    },
+    {
+      "role": "Manufacturer primary sensor-vector tests;software examples,not our physical capture",
+      "url": "https://github.com/Airthings/airthings-ble/blob/ab83bb2f7360d42343a22d3580ec04e3c75ae858/tests/test_wave_plus.py",
+      "commit": "ab83bb2f7360d42343a22d3580ec04e3c75ae858"
+    },
+    {
+      "role": "Manufacturer primary sensor-vector tests;software examples,not our physical capture",
+      "url": "https://github.com/Airthings/airthings-ble/blob/ab83bb2f7360d42343a22d3580ec04e3c75ae858/tests/test_wave_mini.py",
+      "commit": "ab83bb2f7360d42343a22d3580ec04e3c75ae858"
+    },
+    {
+      "role": "Manufacturer primary sensor-vector tests;software examples,not our physical capture",
+      "url": "https://github.com/Airthings/airthings-ble/blob/ab83bb2f7360d42343a22d3580ec04e3c75ae858/tests/test_wave_radon.py",
+      "commit": "ab83bb2f7360d42343a22d3580ec04e3c75ae858"
+    },
+    {
+      "role": "MIT attribution;no reference package dependency",
+      "url": "https://github.com/Airthings/airthings-ble/blob/ab83bb2f7360d42343a22d3580ec04e3c75ae858/LICENSE",
+      "commit": "ab83bb2f7360d42343a22d3580ec04e3c75ae858"
+    },
+    {
+      "role": "Older manufacturer Gen1 characteristic-only reader;does not define a fixed service placement for all characteristics",
+      "url": "https://github.com/Airthings/wave-reader/blob/master/read_wave.py"
+    },
+    {
+      "role": "Older manufacturer packed Wave Plus version1 validation reference",
+      "url": "https://github.com/Airthings/waveplus-reader/blob/master/read_waveplus.py"
+    },
+    {
+      "role": "Atom request framing and two-byte correlation",
+      "url": "https://github.com/Airthings/airthings-ble/blob/ab83bb2f7360d42343a22d3580ec04e3c75ae858/airthings_ble/atom/request.py",
+      "commit": "ab83bb2f7360d42343a22d3580ec04e3c75ae858"
+    },
+    {
+      "role": "Only documented latest/connectivity paths;no history path established",
+      "url": "https://github.com/Airthings/airthings-ble/blob/ab83bb2f7360d42343a22d3580ec04e3c75ae858/airthings_ble/atom/request_path.py",
+      "commit": "ab83bb2f7360d42343a22d3580ec04e3c75ae858"
+    },
+    {
+      "role": "Correlated response envelope and direct/nested CBOR map",
+      "url": "https://github.com/Airthings/airthings-ble/blob/ab83bb2f7360d42343a22d3580ec04e3c75ae858/airthings_ble/atom/response.py",
+      "commit": "ab83bb2f7360d42343a22d3580ec04e3c75ae858"
+    },
+    {
+      "role": "Fragment assembly and exact Wave diagnostic/chip contracts",
+      "url": "https://github.com/Airthings/airthings-ble/blob/ab83bb2f7360d42343a22d3580ec04e3c75ae858/airthings_ble/command_decode.py",
+      "commit": "ab83bb2f7360d42343a22d3580ec04e3c75ae858"
+    },
+    {
+      "role": "Manufacturer verbatim Atom vectors",
+      "url": "https://github.com/Airthings/airthings-ble/blob/ab83bb2f7360d42343a22d3580ec04e3c75ae858/tests/test_atom_response.py",
+      "commit": "ab83bb2f7360d42343a22d3580ec04e3c75ae858"
+    },
+    {
+      "role": "Model-specific Atom fields,missing values and zero radon",
+      "url": "https://github.com/Airthings/airthings-ble/blob/ab83bb2f7360d42343a22d3580ec04e3c75ae858/tests/test_atom_update.py",
+      "commit": "ab83bb2f7360d42343a22d3580ec04e3c75ae858"
+    },
+    {
+      "role": "Out-of-order fragment behavior",
+      "url": "https://github.com/Airthings/airthings-ble/blob/ab83bb2f7360d42343a22d3580ec04e3c75ae858/tests/test_notifications.py",
+      "commit": "ab83bb2f7360d42343a22d3580ec04e3c75ae858"
+    },
+    {
+      "role": "Manufacturer Wave self-check/chip vectors",
+      "url": "https://github.com/Airthings/airthings-ble/blob/ab83bb2f7360d42343a22d3580ec04e3c75ae858/tests/test_command_decode.py",
+      "commit": "ab83bb2f7360d42343a22d3580ec04e3c75ae858"
+    },
+    {
+      "role": "Manufacturer passive metadata vectors",
+      "url": "https://github.com/Airthings/airthings-ble/blob/ab83bb2f7360d42343a22d3580ec04e3c75ae858/tests/test_advertisement.py",
+      "commit": "ab83bb2f7360d42343a22d3580ec04e3c75ae858"
+    }
+  ],
+  "models": [
+    {
+      "id": "wave-gen1",
+      "modelCode": "2900",
+      "route": "Explicit observed per-field service bindings;four required current scalar characteristics and optional calendar/light-motion",
+      "common": [
+        "profile",
+        "temperature"
+      ]
+    },
+    {
+      "id": "wave-mini",
+      "modelCode": "2920",
+      "bytes": 20,
+      "common": [
+        "profile",
+        "temperature",
+        "pressure"
+      ]
+    },
+    {
+      "id": "wave-plus",
+      "modelCode": "2930",
+      "bytes": 20,
+      "sensorVersion": 1,
+      "common": [
+        "profile",
+        "temperature",
+        "pressure"
+      ]
+    },
+    {
+      "id": "wave-radon",
+      "modelCode": "2950",
+      "bytes": 20,
+      "sensorVersion": 1,
+      "common": [
+        "profile",
+        "temperature"
+      ]
+    },
+    {
+      "id": "wave-enhance-eu",
+      "modelCode": "3210",
+      "atom": true,
+      "route": "Host-observed service;correlated bounded fragmented CBOR latest/connectivity",
+      "common": [
+        "profile",
+        "temperature",
+        "pressure"
+      ]
+    },
+    {
+      "id": "wave-enhance-us",
+      "modelCode": "3220",
+      "atom": true,
+      "route": "Host-observed service;correlated bounded fragmented CBOR latest/connectivity",
+      "common": [
+        "profile",
+        "temperature",
+        "pressure"
+      ]
+    },
+    {
+      "id": "corentium-home2",
+      "modelCode": "3250",
+      "atom": true,
+      "route": "Host-observed service;correlated bounded fragmented CBOR latest/connectivity",
+      "common": [
+        "profile",
+        "temperature"
+      ]
+    }
+  ],
+  "pendingModels": [
+    {
+      "models": [
+        "View Plus",
+        "View Pollution",
+        "View Radon",
+        "Hub",
+        "Renew"
+      ],
+      "route": "BLE onboarding/configuration does not establish sensor reads;review separate cloud/device access"
+    }
+  ],
+  "decisions": [
+    "Native model code and optional pinned10-digit serial are checked before sensor reads;advertised name is not authenticated identity.",
+    "Wave Plus/Radon i16 centidegree temperature differs from Mini unsigned centikelvin;Gen1 i16 scalar does not inherit the packed FFFF temperature sentinel.",
+    "Packed missing humidity invalidates temperature per manufacturer firmware tests;raw bits remain alongside explicit null/reason.",
+    "Mini pressure FFFE/50 stays1310.68;Plus pressure has separate maximum1310. No cross-model clamp or fields are inherited.",
+    "Relative illuminance percent is not lux;Gen1 motion is a unitless byte,not a sampled/axis/calibrated acceleration waveform.",
+    "Packed readings retain whole20-byte value;Gen1 retains each characteristic byte value and host receipt separately. Calendar fields do not become UTC.",
+    "No synthetic datetime.now acquisition timestamp is inserted into packed data;only explicit host receipt clock appears in the reading envelope.",
+    "Reuse existing GATT ownership/late completion fencing and common pull demand without modifying shared sources;no implicit sensor read/write/notify/polling/backend.",
+    "Atom is a separate entry with one shared private session/error implementation;Wave-only imports do not include Atom/CBOR,and Atom-only imports do not include Wave layouts.",
+    "Atom service placement is host-observed;21-byte latest write requires host long-write/negotiated MTU support,no invented request-fragment protocol. Correlation is not authentication.",
+    "At most128 fragments,8192 aggregate payload bytes,256 notifications,16 CBOR depth and2048 decoded nodes;conflicting duplicates and invalid positions fail closed;continuations before first/out-of-order supported.",
+    "Absent,native null,range-invalid and zero remain distinct descriptors. Unknown native Map fields,whole message and original notifications are retained;TIM remains opaque.",
+    "Enhance pressure is PRS/6400hPa,temperature(TMP-27315)/100degC,humidity HUM/100;NOI unit is unspecified,native voltage BAT/1000V is not battery percentage. Corentium exposes four native radon averages,not time-series history.",
+    "Wave diagnostics discover their command characteristic only with diagnostics:true;no command/subscription during setup.6D returns native voltage/chip versions;72 is Plus/Radon only. No Gen1 diagnostic contract invented.",
+    "Passive manufacturer0x0334 payload parsing does not scan,mutate connectivity or authenticate device identity. Unknown flags are null,not BLE;SmartLink/stopped are explicit do-not-poll hints.",
+    "Local history review:the pinned manufacturer Atom request enum exposes only latest/connectivity. Neither current radon averages nor chip self-check establishes a local historical archive;no guessed history endpoint/method ships.",
+    "Consumer uses the current account-scoped consumer-api.airthings.com contract and120/hour shared quota,not the older ext-api examples. Consumer is latest-only;Business history stays separate.",
+    "Business read-only client retains26 native routes and51 reachable expected schemas. Deprecated account aliases/malformed threshold path are excluded,not silently rewritten.",
+    "Confidential client-credentials requests are JSON and have no refresh token;the canonical engine now supports explicit trusted-provider re-grants without weakening ordinary OAuth defaults.",
+    "Native responses/unknown fields/null/zero remain intact. History arrays are not padded,reordered or collapsed into a new sensor format;fixed anchors prevent polling from chasing wall-clock changes.",
+    "Hosted MQTT broker retired after September2026;implement current Publisher-to-host-broker semantics instead of the retired broker endpoint/payload.",
+    "Publisher native MQTT client is injected and remains fully typed;exact-topic leases,bounded callback credit,owned Buffer copies and acknowledged cleanup are used without ending a shared client.",
+    "Webhook authentication uses documented static headers,not invented HMAC signatures. Canonical-content fingerprints and explicit-zone envelope freshness gate durable REST reconciliation;incoming samples never become stored health records."
+  ],
+  "claims": {
+    "physicalAirthings": false,
+    "allFirmwareAccepted": false,
+    "gen1ServicePlacementGuessed": false,
+    "atomImplemented": true,
+    "historyImplemented": false,
+    "cloudImplemented": true,
+    "diagnosticCommandsImplemented": true,
+    "passiveSensorDataInferred": false,
+    "smartlinkSameAsBle": false,
+    "nativeBackendInstalled": false,
+    "clinicalMeasurement": false,
+    "passiveMetadataImplemented": true,
+    "cloudRestImplemented": true,
+    "businessPushImplemented": true,
+    "selectedReviewComplete": true
+  },
+  "cloudSource": "cloud/source.json",
+  "pushSource": "cloud/push-source.json",
+  "finalSource": "final-source.json"
+}

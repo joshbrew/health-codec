@@ -1,0 +1,278 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-11-01",
+  "priority": 10,
+  "candidate": "samsung-depth",
+  "status": "in_progress",
+  "completedSteps": 1,
+  "totalSteps": 3,
+  "selectedBaselineComplete": false,
+  "scope": "Priority10 / Samsung:step1/3 complete. New inert samsungHealthDevice exposes the17 documented Samsung Health-to-Health Connect record mappings through one canonical source-profile coordinator,explicit observed publisher IDs,familiar typed getters and full native .api. Exercise sessions and associated quantities remain distinct;BMR stays watts,paired pressure and original native units/provenance/cursors survive. Canonical pages and native history/changes page+iterator calls now retain selected metric hints;distributive record types narrow mixed activity sessions versus scalar records without a new response format.10 new+76 affected JavaScript checks,strict hints,browser-worker,authenticated worker HTTP and an isolated offline core-only package pass. Selected42339-byte browser graph contains only the Samsung source,canonical store,shared coordinator and common API. No proprietary SDK downloaded/accepted,no live sensor profile added,no native serializer changed and no physical Samsung data validated. Source audit records direct Data SDK1.1.0 gates and Sensor SDK1.4.1 with seven existing configured profiles versus twelve public tracker types. Samsung remains in progress;step2 audits live-watch coverage/callback/cancellation/stop behavior and step3 closes modularity/gateway/gates. Physical/account acceptance stays priority1,last.",
+  "increments": [
+    {
+      "id": "history-and-source-access",
+      "status": "implemented"
+    },
+    {
+      "id": "live-watch-coverage-lifecycle",
+      "status": "in_progress"
+    },
+    {
+      "id": "final-modularity-gateway-and-gates",
+      "status": "queued"
+    }
+  ],
+  "source": {
+    "schemaVersion": 1,
+    "reviewedAt": "2026-11-01",
+    "sources": [
+      {
+        "url": "https://developer.samsung.com/health/health-connect-faq.html",
+        "role": "Phone Health Connect sharing and indirect Galaxy Watch data path;native synchronization timing follows the Samsung app/device policy."
+      },
+      {
+        "url": "https://developer.samsung.com/health/blog/en/accessing-samsung-health-data-through-health-connect",
+        "role": "Explicit17-family native record mapping;total calories,distance,power,speed and VO2max relate to exercise,not the all-day activity tracker. Sharing scope can change by app version."
+      },
+      {
+        "url": "https://developer.samsung.com/health/data/release-note.html",
+        "role": "Direct Data SDK1.1.0 released2026-03-12;phone SDK and runtime requirements are separate from Health Connect."
+      },
+      {
+        "url": "https://developer.samsung.com/health/data/guide/features/data-types.html",
+        "role": "Direct SDK distinguishes record/changes,aggregate-only types,associated sleep data and read-only profile information."
+      },
+      {
+        "url": "https://developer.samsung.com/health/data/overview.html",
+        "role": "Direct SDK requires Samsung Health6.30.2+,Android10+,Java17+;emulators not supported. No proprietary runtime accepted/downloaded in this increment."
+      },
+      {
+        "url": "https://developer.samsung.com/health/sensor/release-note.html",
+        "role": "Sensor SDK1.4.1 is a separate watch SDK;native service version,tracker/model capability and permission requirements remain independent."
+      },
+      {
+        "url": "https://developer.samsung.com/health/sensor/guide/data-specifications.html",
+        "role": "Twelve public tracker types including exclusive foreground on-demand constraints;existing seven configured native profiles and five unimplemented tracker routes need their own live-coverage audit."
+      }
+    ],
+    "healthConnectRecords": {
+      "steps": "StepsRecord",
+      "bloodGlucose": "BloodGlucoseRecord",
+      "bloodOxygen": "OxygenSaturationRecord",
+      "bloodPressure": "BloodPressureRecord",
+      "exercise": "ExerciseSessionRecord",
+      "totalEnergy": "TotalCaloriesBurnedRecord",
+      "distance": "DistanceRecord",
+      "heartRate": "HeartRateRecord",
+      "power": "PowerRecord",
+      "speed": "SpeedRecord",
+      "vo2Max": "Vo2MaxRecord",
+      "nutrition": "NutritionRecord",
+      "sleep": "SleepSessionRecord",
+      "bodyMass": "WeightRecord",
+      "bodyFat": "BodyFatRecord",
+      "basalMetabolicRate": "BasalMetabolicRateRecord",
+      "height": "HeightRecord"
+    },
+    "exerciseAssociatedRecords": [
+      "totalEnergy",
+      "distance",
+      "power",
+      "speed",
+      "vo2Max"
+    ],
+    "allDayTotalsReconstructed": false,
+    "publisherIsPhysicalDevice": false,
+    "directDataSdk": {
+      "reviewedVersion": "1.1.0",
+      "releaseDate": "2026-03-12",
+      "implemented": false,
+      "emulatorSupported": false,
+      "nativeSdkAcceptedOrDownloaded": false
+    },
+    "liveSensorSdk": {
+      "reviewedVersion": "1.4.1",
+      "existingConfiguredProfiles": 7,
+      "publicTrackerTypes": 12,
+      "pendingTrackerRoutes": [
+        "BIA_ON_DEMAND",
+        "MF_BIA_ON_DEMAND",
+        "SKIN_TEMPERATURE_ON_DEMAND",
+        "SPO2_ON_DEMAND",
+        "SWEAT_LOSS"
+      ],
+      "runtimeValidated": false
+    },
+    "physicalValidation": false
+  },
+  "sourceManifestSha256": "58af09121317234b0da23cf8fcb623652ad2445578ffdbf06e67743c55eda9c7",
+  "contract": {
+    "entry": "health-codec/local/samsung",
+    "factory": "samsungHealthDevice",
+    "provider": "health-connect",
+    "nativeFamilies": 17,
+    "defaultMetrics": [
+      "sleep",
+      "heartRate"
+    ],
+    "sharedSourceCoordinator": true,
+    "canonicalMetricPages": true,
+    "canonicalScopedCursors": true,
+    "explicitPublisherSelection": true,
+    "unalteredNativeApi": true,
+    "inertSetup": true,
+    "noBackgroundPolling": true,
+    "publisherIsPhysicalDevice": false,
+    "allDayTotalsReconstructed": false,
+    "hrvMappingInferred": false,
+    "rawSignals": false,
+    "directDataSdk": false,
+    "metricSpecificNativePagesAndIterators": true
+  },
+  "liveSensorAuditComplete": false,
+  "physicalSamsungAccepted": false,
+  "validation": {
+    "newTests": 10,
+    "affectedTests": 76,
+    "totalTests": 86,
+    "skipped": 0,
+    "strictBuildAndHints": true,
+    "officialSdkSyntheticRecordFamilies": 17,
+    "realSamsungRecords": false,
+    "nativeSerializerChanged": false,
+    "nativePlatformAcceptance": false,
+    "browser": {
+      "commonNativeHistory": true,
+      "pairedPressure": true,
+      "bmrRemainsWatts": true,
+      "publisherScope": true,
+      "canonicalChanges": true,
+      "inertSetup": true,
+      "cleanClose": true,
+      "directDataSdk": false,
+      "physicalSamsung": false,
+      "nativePhoneStore": false,
+      "actualModuleWorker": true,
+      "browserVersion": "156.0.4314.58",
+      "physicalNeon": false
+    },
+    "http": {
+      "authenticatedWorkerHttp": true,
+      "unauthorizedRejected": true,
+      "pairedPressure": true,
+      "bmrRemainsWatts": true,
+      "hostPinnedPublisher": true,
+      "cleanClose": true,
+      "syntheticSdkShapes": true,
+      "directDataSdk": false,
+      "physicalSamsung": false
+    },
+    "installed": {
+      "offlineTarballInstall": "passed",
+      "installedPackages": [
+        "health-codec"
+      ],
+      "optionalBackendsInstalled": false,
+      "workspaceLinks": false,
+      "proof": {
+        "commonNativeHistory": true,
+        "pairedPressure": true,
+        "bmrRemainsWatts": true,
+        "publisherScope": true,
+        "canonicalChanges": true,
+        "inertSetup": true,
+        "cleanClose": true,
+        "directDataSdk": false,
+        "physicalSamsung": false,
+        "nativePhoneStore": false
+      }
+    },
+    "bundle": {
+      "bytes": 42339,
+      "modules": [
+        "dist/local/health/index.js",
+        "dist/api/index.js",
+        "dist/api/health-store-profile.js",
+        "dist/local/samsung.js"
+      ],
+      "otherDeviceProfiles": false,
+      "nativeBackends": false,
+      "wearBridge": false,
+      "proprietarySdk": false
+    },
+    "strictNativeHistoryAndChangesHints": true
+  },
+  "runtimeContractHashes": {
+    "packages/health-codec/src/local/samsung.ts": "ab7d012a228eff49d005443f7b03e76e605c3498fce84b9ab7fcf499a339ff55",
+    "packages/health-codec/src/integrations/samsung/history.ts": "0364e93642a5be70f3eb56180a726f23daae4c1b875d93950cbf72ba44dcbfc6",
+    "packages/health-codec/src/integrations/samsung/history-types.ts": "08a810f34da28c37f0265579ca5827fd9fd169b89919d00f321f392e122a981a",
+    "packages/health-codec/src/api/health-store-profile.ts": "9a2db9326526f8a1aff2183585af7a8b1a89754a09a08197f6caf1b008e65239",
+    "packages/health-codec/src/api/native-health.ts": "abcb5413c4f126fc935b61311658c0fc5e36bb8751c7f765cc231431ad98b6eb",
+    "packages/health-codec/src/local/health/types.ts": "b20c1db253820ab273084db7f8d93ebac7b4651153be54c5ccddc7ec68b6b777",
+    "packages/health-codec/src/local/health/client.ts": "cc53a581db6d3e8dbcf5e373cbb23f6117f340fb4629e6c4c969b86b0a848da3",
+    "packages/health-codec-native/android/src/main/java/org/healthcodec/nativebridge/HealthConnectRecords.kt": "be3ac12e8baff415d96bde0819d1c932849dbaafb8081df09de2eecb15b8805c"
+  },
+  "implementationRefs": [
+    "packages/health-codec/SAMSUNG-SOURCE.md",
+    "packages/health-codec/SAMSUNG-HISTORY.md",
+    "packages/health-codec/samsung-history-audit.json",
+    "packages/health-codec/src/local/samsung.ts",
+    "packages/health-codec/src/integrations/samsung/history.ts",
+    "packages/health-codec/src/integrations/samsung/history-types.ts",
+    "packages/health-codec/src/api/health-store-profile.ts",
+    "packages/health-codec/src/api/native-health.ts",
+    "packages/health-codec/src/local/health/types.ts",
+    "packages/health-codec/src/integrations/samsung/source.json",
+    "packages/health-codec/src/integrations/samsung/integration.json",
+    "packages/health-codec/tests/samsung-history.test.mjs",
+    "packages/health-codec/tests/samsung-history-fixture.mjs",
+    "packages/health-codec/tests/consumer-samsung-history.ts",
+    "packages/health-codec/tests/samsung-history-proof.mjs",
+    "packages/health-codec/tests/samsung-history-installed.mjs",
+    "packages/health-codec/scripts/check-samsung-history.mjs",
+    "packages/health-codec/scripts/check-samsung-history-browser.mjs",
+    "packages/health-codec/scripts/check-samsung-history-http.mjs",
+    "packages/health-codec/scripts/check-samsung-history-installed.mjs",
+    "packages/health-codec/scripts/check-samsung-history-bundle.mjs",
+    "packages/health-codec-node/tests/samsung-history-server-fixture.mjs",
+    "packages/health-codec/src/local/health/client.ts",
+    "packages/health-codec-zepp/package.json",
+    "packages/health-codec-zepp/lib/google-drive.mjs",
+    "packages/health-codec-zepp/lib/google-drive.d.mts",
+    "packages/health-codec-zepp/lib/samsung-sheets.mjs",
+    "packages/health-codec-zepp/lib/samsung-sheets.d.mts",
+    "packages/health-codec-zepp/lib/samsung-health-rows.mjs",
+    "packages/health-codec-zepp/lib/cloud-wearable-writer.mjs",
+    "packages/health-codec-zepp/server/google-host.mjs",
+    "packages/health-codec-native/android/src/main/java/org/healthcodec/nativebridge/HealthConnectRecords.kt",
+    "packages/health-codec-zepp/GOOGLE.md",
+    "packages/health-codec-zepp/tests/samsung-sheets.test.mjs",
+    "packages/health-codec-native/example/samsung-sheets.js",
+    "packages/health-codec-native/example/index.html",
+    "packages/health-codec-native/example/android/app/src/main/AndroidManifest.xml",
+    "tests/wearable-dashboard.browser.mjs"
+  ],
+  "remaining": [
+    "Step2:review the existing seven configured Samsung watch profiles against twelve public tracker types;five additional tracker routes,capability/foreground/exclusivity and callback/cancellation/stop ownership need their own audit and feasible implementation.",
+    "Step3:final selected modularity,gateway,package/type and exact remaining-gate audit;Samsung target is not complete after history alone.",
+    "Direct Data SDK still requires an owner-accepted local SDK/current native contract and compatible physical runtime;distribution approval is distinct. No private SDK provider or synthetic compatibility claim is supplied.",
+    "Actual watch/ring/app/model/region data sharing,physical sensor runtime and source-specific units/clocks remain priority1,last. Phone-store publisher scope does not authenticate a wearable model."
+  ],
+  "next": "Priority10 / Samsung step2/3:live-watch coverage and lifecycle;physical/accounts remain priority1,last.",
+  "sheetsAcceptancePreflight": {
+    "metrics": [
+      "steps",
+      "heartRate",
+      "sleep",
+      "bloodOxygen",
+      "nutrition"
+    ],
+    "nativeDeviceTypePreserved": true,
+    "sourceScopedHistoryAndChanges": true,
+    "atomicWorkbookCheckpoint": true,
+    "androidEmulatorLaunch": true,
+    "nativeSyntheticTest": true,
+    "liveSamsungRecords": false,
+    "liveGoogleAccount": false
+  }
+}

@@ -1,0 +1,162 @@
+{
+  "schemaVersion": 1,
+  "id": "muse-s-athena",
+  "reviewedAt": "2026-10-23",
+  "profileId": "muse-s-athena",
+  "boardId": 67,
+  "minimumLibraryVersion": "5.22.0",
+  "publicImport": "health-codec-node/profiles",
+  "selectors": [
+    "mac_address",
+    "serial_number"
+  ],
+  "discovery": "Explicit allowDiscovery:true only",
+  "route": "Native BrainFlow BLE driver in isolated process;not legacy Muse Bluetooth codec",
+  "metrics": {
+    "eeg": {
+      "preset": 0,
+      "field": "eeg_channels",
+      "rate": 256,
+      "channels": 4
+    },
+    "accelerometer": {
+      "preset": 1,
+      "field": "accel_channels",
+      "rate": 52,
+      "channels": 3
+    },
+    "gyroscope": {
+      "preset": 1,
+      "field": "gyro_channels",
+      "rate": 52,
+      "channels": 3
+    },
+    "nirs": {
+      "preset": 2,
+      "field": "optical_channels",
+      "rate": 64,
+      "channels": 16,
+      "quantity": "Raw native optical values;no wavelength,active-row mask,geometry or hemoglobin claim"
+    }
+  },
+  "dataLimits": [
+    "SDK14bit EEG and16bit motion conversions already applied;optical20bit values have scale1.0",
+    "Raw means complete SDK matrix,not original device words/BLE bytes",
+    "Four extra EEG-like values remain raw other_channels",
+    "4/8-channel optical packets zero-fill unused canonical rows",
+    "Battery native cached percentage can be initial zero;no freshness flag",
+    "Receive-time/rate reconstruction;no hardware clock alignment or certified UTC",
+    "DRL/reference tag0x53,status payloads and parts of battery packets are omitted by the SDK",
+    "No synthetic PPG/HRV/oxygenation clinical derivations"
+  ],
+  "startup": "Host params.other_info passed unchanged;native default preset=p1041;low_latency=true;prepare changes device configuration and stops acquisition",
+  "nativeDescriptors": {
+    "0": {
+      "eeg_channels": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "eeg_names": "TP9,AF7,AF8,TP10",
+      "marker_channel": 10,
+      "name": "MuseAthena",
+      "num_rows": 11,
+      "other_channels": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "package_num_channel": 0,
+      "sampling_rate": 256,
+      "timestamp_channel": 9
+    },
+    "1": {
+      "accel_channels": [
+        1,
+        2,
+        3
+      ],
+      "gyro_channels": [
+        4,
+        5,
+        6
+      ],
+      "marker_channel": 8,
+      "name": "MuseAthenaAux",
+      "num_rows": 9,
+      "package_num_channel": 0,
+      "sampling_rate": 52,
+      "timestamp_channel": 7
+    },
+    "2": {
+      "battery_channel": 17,
+      "marker_channel": 19,
+      "name": "MuseAthenaAnc",
+      "num_rows": 20,
+      "optical_channels": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "package_num_channel": 0,
+      "sampling_rate": 64,
+      "timestamp_channel": 18
+    }
+  },
+  "validation": {
+    "newUnitChecks": 7,
+    "newActualNativePlaybackChecks": 1,
+    "strictConsumerTypes": true,
+    "actualSdk": "Windows5.23.0",
+    "headerAudit": "5.22/5.23",
+    "physicalDevice": false,
+    "otherPlatforms": false,
+    "independentBleDecoder": false
+  },
+  "sources": [
+    {
+      "url": "https://github.com/brainflow-dev/brainflow/blob/5.23.0/src/board_controller/muse/muse_athena.cpp",
+      "sha256": "0f75b5ca1c3b1e76f1bbc6d72e625cd694c9c60ce5faa0e80758f9113573961f"
+    },
+    {
+      "url": "https://github.com/brainflow-dev/brainflow/blob/5.23.0/src/board_controller/muse/inc/muse_athena.h",
+      "sha256": "67f961ed31795c278d48372bd4af8e5901210da949bddab794a7c6b110e526aa"
+    },
+    {
+      "url": "https://github.com/brainflow-dev/brainflow/blob/5.23.0/src/board_controller/muse/inc/muse_athena_constants.h",
+      "sha256": "3559d964da33df518f1c571efeb31978013b8b645894e293d1a373af786e4ac0"
+    },
+    {
+      "url": "https://github.com/brainflow-dev/brainflow/blob/5.23.0/src/board_controller/muse/inc/muse_athena_types.h",
+      "sha256": "c90b4b82f1eee9c514c817784384b932d05a4f6a64f398093e2a1391b77a8ccf"
+    },
+    {
+      "url": "https://github.com/brainflow-dev/brainflow/blob/5.23.0/src/board_controller/muse/inc/muse_options.h",
+      "sha256": "90b47b49a28a736f55051cad033c9c32a6ace3a4000e99d562e0cd0e83694d94"
+    }
+  ],
+  "references": [
+    "https://brainflow.org/2026-05-08-muse-anthena/",
+    "https://brainflow.readthedocs.io/en/stable/SupportedBoards.html#muses-athena"
+  ],
+  "remaining": [
+    "Physical model/firmware/radio/platform acceptance",
+    "Independent Athena BLE decoder/transport for original packets,DRL/status/full battery logs",
+    "Verified wavelength,geometry,active-emitter metadata and host-calibrated optical pipelines"
+  ]
+}

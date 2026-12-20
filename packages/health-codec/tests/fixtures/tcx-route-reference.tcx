@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<t:TrainingCenterDatabase xmlns:t="http://www.garmin.com/xmlschemas/TrainingCenterDatabase/v2" xmlns:a="http://www.garmin.com/xmlschemas/ActivityExtension/v2" xmlns:u="urn:health-codec:synthetic:unknown">
+  <t:Activities>
+    <t:Activity Sport="Biking">
+      <t:Id>2026-11-02T10:00:00+02:00</t:Id>
+      <t:Lap StartTime="2026-11-02T10:00:00+02:00">
+        <t:TotalTimeSeconds>1</t:TotalTimeSeconds><t:DistanceMeters>0</t:DistanceMeters><t:Calories>0</t:Calories><t:Intensity>Active</t:Intensity><t:TriggerMethod>Manual</t:TriggerMethod>
+        <t:Track><t:Trackpoint><t:Time>2026-11-02T10:00:00+02:00</t:Time><t:Position><t:LatitudeDegrees>0</t:LatitudeDegrees><t:LongitudeDegrees>0</t:LongitudeDegrees></t:Position><t:AltitudeMeters>-1</t:AltitudeMeters><t:DistanceMeters>0</t:DistanceMeters><t:HeartRateBpm><t:Value>65</t:Value></t:HeartRateBpm><t:Cadence>0</t:Cadence><t:Extensions><a:TPX><a:Speed>0</a:Speed><a:Watts>0</a:Watts></a:TPX><u:Unknown label="A &amp; B">exact &lt;text&gt;</u:Unknown></t:Extensions></t:Trackpoint></t:Track>
+        <t:Track><t:Trackpoint><t:Time>2026-11-02T10:00:01+02:00</t:Time><t:DistanceMeters>1</t:DistanceMeters></t:Trackpoint></t:Track>
+      </t:Lap>
+    </t:Activity>
+  </t:Activities>
+  <t:Courses>
+    <t:Course><t:Name>Synthetic route</t:Name><t:Track><t:Trackpoint><t:Time>2026-11-02T08:00:00Z</t:Time><t:Position><t:LatitudeDegrees>1</t:LatitudeDegrees><t:LongitudeDegrees>2</t:LongitudeDegrees></t:Position></t:Trackpoint></t:Track>
+      <t:CoursePoint><t:Name>Turn</t:Name><t:Time>2026-11-02T08:00:00Z</t:Time><t:Position><t:LatitudeDegrees>1</t:LatitudeDegrees><t:LongitudeDegrees>2</t:LongitudeDegrees></t:Position><t:PointType>Left</t:PointType></t:CoursePoint>
+    </t:Course>
+  </t:Courses>
+</t:TrainingCenterDatabase>

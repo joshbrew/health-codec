@@ -1,0 +1,293 @@
+{
+  "schemaVersion": 1,
+  "id": "openice",
+  "reviewedAt": "2026-10-24",
+  "status": "implemented read-only model/gateway and optional RTI compatibility process;synthetic Windows acceptance only",
+  "publicImports": [
+    "health-codec/clinical/openice",
+    "health-codec-node/openice"
+  ],
+  "sourceAudit": {
+    "repository": "https://github.com/mdpnp/mdpnp",
+    "commit": "ea30b5d9ea91292353c36e87852dff84c32a3e23",
+    "idlSha256": "aaf649b02e233da13ea8850b96d8d4a34009b2678e8fc1a1ff8ad251a4039f5e",
+    "license": "BSD-2-Clause,MD PnP Program",
+    "bundled": [
+      {
+        "path": "src/integrations/openice/schema/ice.idl",
+        "sha256": "aaf649b02e233da13ea8850b96d8d4a34009b2678e8fc1a1ff8ad251a4039f5e"
+      },
+      {
+        "path": "src/integrations/openice/schema/types.json",
+        "sha256": "624e308d4c9277b99a5380b6d5d3be934ad936c0d66135f5ad8710289771fcc8"
+      },
+      {
+        "path": "src/integrations/openice/schema/published-types.xml",
+        "sha256": "3cc93aa32a0aefaa2dcd76e140502b250e6f3053e9144b6f46e1623394852fa4"
+      },
+      {
+        "path": "src/integrations/openice/schema/LICENSE",
+        "sha256": "faa5e8c604e478183f958e37d26e060a08b0f5b2e9a70cfee02cb323e81a7e56"
+      }
+    ],
+    "independentXmlAudit": {
+      "definitions": 39,
+      "structs": 26,
+      "aliases": 9,
+      "enums": 4,
+      "fields": 107,
+      "timestampProfileDifferences": 1,
+      "reproduction": "python scripts/check-openice-xml.py"
+    },
+    "compatibilityBackend": {
+      "package": "rticonnextdds-connector",
+      "version": "1.2.4",
+      "nativeRuntime": "RTI6.1.2.21,20241009",
+      "upstreamStatus": "Deprecated upstream/explicit compatibility backend",
+      "wheelSha256": "ea27a09a8d7c999b0fd084e8d89417b27229d8a5caedbfdb91fa951cefb9cab5",
+      "auditedPythonBindingSha256": "f86c846e4852421cb9a42cc163b165f8be781871ebad3d9fc402560d6ec4fbaf",
+      "requiredOnlyWhenSelected": true,
+      "redistributed": false,
+      "implicitDownloads": false
+    },
+    "oracle": "Pinned upstream published XML types,independent of our IDL generator/reader. published-xml uses unmodified definitions;idl applies the explicit Time_t final/nested attribute-family adjustment only."
+  },
+  "coverage": {
+    "modelDefinitions": 39,
+    "nativeFields": 107,
+    "readTopics": [
+      "HeartBeat",
+      "TimeSync",
+      "DeviceIdentity",
+      "DeviceConnectivity",
+      "MDSConnectivity",
+      "Numeric",
+      "SampleArray",
+      "InfusionStatus",
+      "AlarmLimit",
+      "DeviceAlertCondition",
+      "PatientAlert",
+      "TechnicalAlert",
+      "Patient"
+    ],
+    "wireProfiles": [
+      "idl",
+      "published-xml"
+    ],
+    "nativeMethods": [
+      "take",
+      "takeAll",
+      "matchedPublications",
+      "close"
+    ],
+    "canonicalNativeTools": ".api",
+    "nativeMetadata": [
+      "valid_data",
+      "instance_state",
+      "view_state",
+      "sample_state",
+      "source_timestamp",
+      "reception_timestamp",
+      "sample_identity",
+      "related_sample_identity"
+    ],
+    "clockPolicy": "Exact native Time_t components and bigint DDS times/sequences;no inferred synchronization,epoch validity,quality or patient identity",
+    "rawBoundary": "Typed SDK snapshots,not CDR/RTPS bytes;NaN payload bits and unexposed DDS status counters cannot be recovered",
+    "backendPolicy": "No Python/RTI/Java/native DDS dependency in the npm packages;optional explicit isolated runtime only",
+    "readOnly": true,
+    "defaultNetwork": "Explicit domain/partitions/UDI;loopback IPv4 peers/interfaces,no multicast/shared memory"
+  },
+  "limits": {
+    "readers": 32,
+    "domainMax": 232,
+    "partitionsPeersInterfacesMax": 16,
+    "selectorEntriesPerFieldMax": 32,
+    "maxCacheSamples": {
+      "default": 64,
+      "max": 256
+    },
+    "maxInstances": {
+      "default": 16,
+      "max": 64
+    },
+    "nativeWaveformValues": 1024,
+    "nativeIconBytes": 65530,
+    "jsonFrameBytes": 1048576,
+    "maxReadBytes": {
+      "default": 8388608,
+      "max": 16777216
+    },
+    "timeoutMs": {
+      "default": 35000,
+      "max": 120000
+    },
+    "waitMsMax": 30000,
+    "pendingRequests": 1
+  },
+  "validation": {
+    "focusedChecks": 80,
+    "newChecks": 50,
+    "affectedChecks": 30,
+    "passed": 80,
+    "failed": 0,
+    "skipped": 0,
+    "strictCoreConsumers": "passed including concrete local/remote outputs",
+    "strictNodeConsumers": "passed including native backend and takeAll mapped types",
+    "native": "Both profiles,all13 read topics,independent upstream XML writer,exact clocks,nonfinite/-0/subnormal floats,UTF-32 workaround,icons,filters/disposal/waits,abort/deadline/cleanup",
+    "http": "Real selected native process inside existing worker HTTP host→authenticated browser-compatible client",
+    "platform": "Windows x64,Python3.11.0,RTI Connector1.2.4/native6.1.2.21",
+    "implicitDownloads": 0,
+    "packageBoundaries": {
+      "imports": 130,
+      "installedPackages": 3,
+      "optionalBackends": 0,
+      "httpHosts": 2,
+      "isolatedNativeDrivers": 2,
+      "explicitMissingBackendChecks": 7,
+      "niftiFileWorkers": 2,
+      "ismrmrdFileWorkers": 1,
+      "ismrmrdTcpWorkers": 1,
+      "mrdFileWorkers": 1,
+      "mrdTcpWorkers": 1,
+      "metadataMapTransport": true,
+      "bidsMetadataResolver": true,
+      "openIceModelDefinitions": 39,
+      "openIceExplicitRuntimeGate": true,
+      "explicitHdf5RuntimeGate": true,
+      "hdf5NativeContainers": 0,
+      "typedMrdXmlParsers": 2,
+      "implicitDownloads": 0,
+      "evidence": ".temp/openice-isolated-install.txt"
+    },
+    "inertCoreImports": 105,
+    "integrationFolders": 97,
+    "icons": 73
+  },
+  "remaining": [
+    "Actual Java OpenICE simulator/device-driver acceptance,physical monitors and clinical/site authorization",
+    "Modern full Connext and other DDS runtimes are separate backend work;legacy connector remains explicitly optional",
+    "DDS Security/custom authentication/TLS/vendor profiles and middleware diagnostic counters not exposed by this compatibility SDK",
+    "Linux/macOS/ARM and unpinned SDK/Python/platform acceptance",
+    "Raw CDR/RTPS,unknown wire extensions and exact float NaN payload bits",
+    "Native clinical control/writing,calibration,diagnosis and automatic patient/device association not implemented",
+    "IEEE11073 SDC/SDPi and approved ultrasound RF/IQ remain next"
+  ],
+  "implementationFiles": [
+    {
+      "path": "src/integrations/openice/model.ts",
+      "sha256": "aeda3ef880a0b64916b155fb08716fe14ce80fec949561f64bf79e952c533cd2"
+    },
+    {
+      "path": "src/integrations/openice/types.ts",
+      "sha256": "256f005ddda5f728598596d9d9899784c5945ea6e699ac44ebba413330d30933"
+    },
+    {
+      "path": "src/integrations/openice/config.ts",
+      "sha256": "1648eb2e594d8a9333cac348446f1552c5db2f4bc36ce1f27eea565fe91429f8"
+    },
+    {
+      "path": "src/integrations/openice/xml.ts",
+      "sha256": "3de0a0cd30457720cda783e3735e62125fa07395a0b9270b334f2c514d326e0b"
+    },
+    {
+      "path": "src/integrations/openice/codec.ts",
+      "sha256": "d0a7d0efcfa2607d150108126d7ec71b6b1f22da52b7b79345b0a28f52f1d650"
+    },
+    {
+      "path": "src/integrations/openice/device.ts",
+      "sha256": "42e8ec6dd21ee10569d440dc808f12c6fec00a4203d961ad0b41484bb04fb989"
+    },
+    {
+      "path": "src/integrations/openice/integration.json",
+      "sha256": "89f7c8f92f89d918237732ea0ea61f825dcaa45986e1470b8b75e265fa093bc4"
+    },
+    {
+      "path": "src/integrations/openice/README.md",
+      "sha256": "e092ba3cf9b438ce373b16b4215166812a59620898d4a15b2ca478b0a4881568"
+    },
+    {
+      "path": "src/clinical/openice.ts",
+      "sha256": "c591b700e419e21a7befbdd8f067055db91b75df11352922cbc347ef72e5b052"
+    },
+    {
+      "path": "scripts/generate-openice.mjs",
+      "sha256": "25490746305dc07ad86974132cc64b2ad89bdbc445c469b9fed10e55ef5628c3"
+    },
+    {
+      "path": "scripts/check-openice-xml.py",
+      "sha256": "f3d3ee5bb69252ca95cff2fb337b9d9cd953eb63dd9b970cc6ad10549b2d60ea"
+    },
+    {
+      "path": "scripts/check-openice.mjs",
+      "sha256": "a3213db8f036405d5d0b4d215495222d7651ef1027bc4ef35c3b745f3a3594bb"
+    },
+    {
+      "path": "OPENICE.md",
+      "sha256": "9e951096d6eec01510405f2f0645c4a84660af00ffbb3897e0d73b6b8b882988"
+    },
+    {
+      "path": "tests/openice.test.mjs",
+      "sha256": "4c16c1f926e71a184281dd1f685c4b0d177414346b9a1f25a97c651e3fbf91ca"
+    },
+    {
+      "path": "tests/consumer-openice.ts",
+      "sha256": "53497a5e7633035696f46b601cf147cd4ed52c252e93fa090c762fcb5ea68a36"
+    },
+    {
+      "path": "../health-codec-node/src/integrations/openice/client.mjs",
+      "sha256": "9719ab5d30b452a83f682f71e9f00f6569cdcf3908b854719248398627c73cad"
+    },
+    {
+      "path": "../health-codec-node/src/integrations/openice/bridge.py",
+      "sha256": "870ac6e240ff34721ded7d17e5554f2c4774afd7b68bb84dd425ace6cddd0861"
+    },
+    {
+      "path": "../health-codec-node/src/integrations/openice/device.mjs",
+      "sha256": "52b8914320d4118f41f7e346c5c12041bad4e8dff16bd7bc160a1926eee64918"
+    },
+    {
+      "path": "../health-codec-node/src/integrations/openice/README.md",
+      "sha256": "d78b655dae7578baaa16920369273159d9c9d63c3a0eaae50a36f93e7d68ad26"
+    },
+    {
+      "path": "../health-codec-node/src/openice.mjs",
+      "sha256": "d09950d32c35bedcee77cf243e12883fa1cb5320ae642170dc2448bf9fb78e53"
+    },
+    {
+      "path": "../health-codec-node/src/openice.d.ts",
+      "sha256": "cacce2763962d830848a26d34e38578862ccb52e3f531b783a21b6921eb537e9"
+    },
+    {
+      "path": "../health-codec-node/tests/openice.test.mjs",
+      "sha256": "267e5351a4011d526c738b01ac8e3389074cecf7c0971b3d73ea8959757b3bfe"
+    },
+    {
+      "path": "../health-codec-node/tests/openice-native.test.mjs",
+      "sha256": "4227199c90775b6197a3f5416ff541df3ad0da82925cb0ccc20fc6a55af38d04"
+    },
+    {
+      "path": "../health-codec-node/tests/openice-server.test.mjs",
+      "sha256": "700d6a83342f9e72b0b4fcc57d00602b88eb3eab3d3af32a64114051327ecee5"
+    },
+    {
+      "path": "../health-codec-node/tests/openice-server-fixture.mjs",
+      "sha256": "d5e6053b2d692bc0c0ac74b1c098325a8d181ba5c6145a3b6fb050d71e44ee41"
+    },
+    {
+      "path": "../health-codec-node/tests/openice-types.ts",
+      "sha256": "1644cadbbc218299710f288ff4462698e62dbf97566171a3e561e19cc835228a"
+    },
+    {
+      "path": "../health-codec-node/tests/fixtures/openice/publisher.py",
+      "sha256": "e727cd0751b1d85060e57dbea8aea9f5de0f7078ec18c71536ccf614d0966557"
+    },
+    {
+      "path": "../health-codec-node/tests/fixtures/openice/upstream-types.xml",
+      "sha256": "3cc93aa32a0aefaa2dcd76e140502b250e6f3053e9144b6f46e1623394852fa4"
+    },
+    {
+      "path": "../health-codec-node/examples/openice-read.mjs",
+      "sha256": "032f50b3ecdbac9e504e903e0059053e577665809b60d3b77a97cbc2c9164f0f"
+    }
+  ]
+}

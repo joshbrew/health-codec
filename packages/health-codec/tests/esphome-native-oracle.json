@@ -1,0 +1,742 @@
+{
+  "implementation": "google.protobuf",
+  "version": "6.33.5",
+  "samples": [
+    {
+      "name": "HelloRequest",
+      "wire": "CgrOsSBmaXh0dXJlEO+br80IGO+br80IIAE="
+    },
+    {
+      "name": "HelloResponse",
+      "wire": "CO+br80IEO+br80IGgrOsSBmaXh0dXJlIgrOsSBmaXh0dXJl"
+    },
+    {
+      "name": "AuthenticationRequest",
+      "wire": "CgrOsSBmaXh0dXJl"
+    },
+    {
+      "name": "AuthenticationResponse",
+      "wire": "CAE="
+    },
+    {
+      "name": "DisconnectRequest",
+      "wire": "CLlg"
+    },
+    {
+      "name": "DisconnectResponse",
+      "wire": ""
+    },
+    {
+      "name": "PingRequest",
+      "wire": ""
+    },
+    {
+      "name": "PingResponse",
+      "wire": ""
+    },
+    {
+      "name": "DeviceInfoRequest",
+      "wire": ""
+    },
+    {
+      "name": "AreaInfo",
+      "wire": "CO+br80IEgrOsSBmaXh0dXJl"
+    },
+    {
+      "name": "DeviceInfo",
+      "wire": "CO+br80IEgrOsSBmaXh0dXJlGO+br80I"
+    },
+    {
+      "name": "SerialProxyInfo",
+      "wire": "CgrOsSBmaXh0dXJlELlgGO+br80I"
+    },
+    {
+      "name": "DeviceInfoResponse",
+      "wire": "CAESCs6xIGZpeHR1cmUaCs6xIGZpeHR1cmUiCs6xIGZpeHR1cmUqCs6xIGZpeHR1cmUyCs6xIGZpeHR1cmU4AUIKzrEgZml4dHVyZUoKzrEgZml4dHVyZVDvm6/NCFjvm6/NCGIKzrEgZml4dHVyZWoKzrEgZml4dHVyZXDvm6/NCHjvm6/NCIIBCs6xIGZpeHR1cmWIAe+br80IkgEKzrEgZml4dHVyZZgBAaIBGAjvm6/NCBIKzrEgZml4dHVyZRjvm6/NCKIBGAjvm6/NCBIKzrEgZml4dHVyZRjvm6/NCKoBEgjvm6/NCBIKzrEgZml4dHVyZaoBEgjvm6/NCBIKzrEgZml4dHVyZbIBEgjvm6/NCBIKzrEgZml4dHVyZbgB75uvzQjAAe+br80IygEVCgrOsSBmaXh0dXJlELlgGO+br80IygEVCgrOsSBmaXh0dXJlELlgGO+br80I0AEB2AEB"
+    },
+    {
+      "name": "DeviceCapabilitiesRequest",
+      "wire": ""
+    },
+    {
+      "name": "BluetoothProxyCapabilities",
+      "wire": "CO+br80IEgrOsSBmaXh0dXJl"
+    },
+    {
+      "name": "VoiceAssistantCapabilities",
+      "wire": "CO+br80I"
+    },
+    {
+      "name": "ZWaveProxyCapabilities",
+      "wire": "CO+br80IEO+br80I"
+    },
+    {
+      "name": "WizardCapabilities",
+      "wire": "CAE="
+    },
+    {
+      "name": "SendspinCapabilities",
+      "wire": "CO+br80IEgrOsSBmaXh0dXJl"
+    },
+    {
+      "name": "DeviceCapabilitiesResponse",
+      "wire": "ChII75uvzQgSCs6xIGZpeHR1cmUSBgjvm6/NCBoMCO+br80IEO+br80IIhUKCs6xIGZpeHR1cmUQuWAY75uvzQgiFQoKzrEgZml4dHVyZRC5YBjvm6/NCCoCCAEyEgjvm6/NCBIKzrEgZml4dHVyZQ=="
+    },
+    {
+      "name": "DeviceWizardRequest",
+      "wire": ""
+    },
+    {
+      "name": "DeviceWizardResponse",
+      "wire": "CgMA/4A="
+    },
+    {
+      "name": "WizardInputSetRequest",
+      "wire": "De/Nq4kSCs6xIGZpeHR1cmU="
+    },
+    {
+      "name": "ListEntitiesRequest",
+      "wire": ""
+    },
+    {
+      "name": "ListEntitiesDoneResponse",
+      "wire": ""
+    },
+    {
+      "name": "SubscribeStatesRequest",
+      "wire": ""
+    },
+    {
+      "name": "ListEntitiesBinarySensorResponse",
+      "wire": "CgrOsSBmaXh0dXJlFe/Nq4kaCs6xIGZpeHR1cmUqCs6xIGZpeHR1cmUwATgBQgrOsSBmaXh0dXJlSLlgUO+br80I"
+    },
+    {
+      "name": "BinarySensorStateResponse",
+      "wire": "De/Nq4kQARgBIO+br80I"
+    },
+    {
+      "name": "ListEntitiesCoverResponse",
+      "wire": "CgrOsSBmaXh0dXJlFe/Nq4kaCs6xIGZpeHR1cmUoATABOAFCCs6xIGZpeHR1cmVIAVIKzrEgZml4dHVyZVi5YGABaO+br80I"
+    },
+    {
+      "name": "CoverStateResponse",
+      "wire": "De/Nq4kQuWAdAACgPyUAAKA/KLlgMO+br80I"
+    },
+    {
+      "name": "CoverCommandRequest",
+      "wire": "De/Nq4kQARi5YCABLQAAoD8wAT0AAKA/QAFI75uvzQg="
+    },
+    {
+      "name": "ListEntitiesFanResponse",
+      "wire": "CgrOsSBmaXh0dXJlFe/Nq4kaCs6xIGZpeHR1cmUoATABOAFAhf//////////AUgBUgrOsSBmaXh0dXJlWLlgYgrOsSBmaXh0dXJlYgrOsSBmaXh0dXJlaO+br80I"
+    },
+    {
+      "name": "FanStateResponse",
+      "wire": "De/Nq4kQARgBILlgKLlgMIX//////////wE6Cs6xIGZpeHR1cmVA75uvzQg="
+    },
+    {
+      "name": "FanCommandRequest",
+      "wire": "De/Nq4kQARgBIAEouWAwATgBQAFIuWBQAViF//////////8BYAFqCs6xIGZpeHR1cmVw75uvzQg="
+    },
+    {
+      "name": "ListEntitiesLightResponse",
+      "wire": "CgrOsSBmaXh0dXJlFe/Nq4kaCs6xIGZpeHR1cmUoATABOAFAAU0AAKA/VQAAoD9aCs6xIGZpeHR1cmVaCs6xIGZpeHR1cmViBLlguWBoAXIKzrEgZml4dHVyZXi5YIAB75uvzQg="
+    },
+    {
+      "name": "LightStateResponse",
+      "wire": "De/Nq4kQAR0AAKA/JQAAoD8tAACgPzUAAKA/PQAAoD9FAACgP0oKzrEgZml4dHVyZVUAAKA/WLlgZQAAoD9tAACgP3Dvm6/NCA=="
+    },
+    {
+      "name": "LightCommandRequest",
+      "wire": "De/Nq4kQARgBIAEtAACgPzABPQAAoD9FAACgP00AAKA/UAFdAACgP2ABbQAAoD9wAXjvm6/NCIABAYgB75uvzQiQAQGaAQrOsSBmaXh0dXJloAEBrQEAAKA/sAEBuAG5YMABAc0BAACgP9ABAd0BAACgP+AB75uvzQg="
+    },
+    {
+      "name": "ListEntitiesSensorResponse",
+      "wire": "CgrOsSBmaXh0dXJlFe/Nq4kaCs6xIGZpeHR1cmUqCs6xIGZpeHR1cmUyCs6xIGZpeHR1cmU4hf//////////AUABSgrOsSBmaXh0dXJlULlgWLlgYAFouWBw75uvzQg="
+    },
+    {
+      "name": "SensorStateResponse",
+      "wire": "De/Nq4kVAACgPxgBIO+br80I"
+    },
+    {
+      "name": "ListEntitiesSwitchResponse",
+      "wire": "CgrOsSBmaXh0dXJlFe/Nq4kaCs6xIGZpeHR1cmUqCs6xIGZpeHR1cmUwATgBQLlgSgrOsSBmaXh0dXJlUO+br80I"
+    },
+    {
+      "name": "SwitchStateResponse",
+      "wire": "De/Nq4kQARjvm6/NCCAB"
+    },
+    {
+      "name": "SwitchCommandRequest",
+      "wire": "De/Nq4kQARjvm6/NCA=="
+    },
+    {
+      "name": "ListEntitiesTextSensorResponse",
+      "wire": "CgrOsSBmaXh0dXJlFe/Nq4kaCs6xIGZpeHR1cmUqCs6xIGZpeHR1cmUwATi5YEIKzrEgZml4dHVyZUjvm6/NCA=="
+    },
+    {
+      "name": "TextSensorStateResponse",
+      "wire": "De/Nq4kSCs6xIGZpeHR1cmUYASDvm6/NCA=="
+    },
+    {
+      "name": "SubscribeLogsRequest",
+      "wire": "CLlgEAE="
+    },
+    {
+      "name": "SubscribeLogsResponse",
+      "wire": "CLlgGgMA/4A="
+    },
+    {
+      "name": "NoiseEncryptionSetKeyRequest",
+      "wire": "CgMA/4A="
+    },
+    {
+      "name": "NoiseEncryptionSetKeyResponse",
+      "wire": "CAE="
+    },
+    {
+      "name": "SubscribeHomeassistantServicesRequest",
+      "wire": ""
+    },
+    {
+      "name": "HomeassistantServiceMap",
+      "wire": "CgrOsSBmaXh0dXJlEgrOsSBmaXh0dXJl"
+    },
+    {
+      "name": "HomeassistantActionRequest",
+      "wire": "CgrOsSBmaXh0dXJlEhgKCs6xIGZpeHR1cmUSCs6xIGZpeHR1cmUSGAoKzrEgZml4dHVyZRIKzrEgZml4dHVyZRoYCgrOsSBmaXh0dXJlEgrOsSBmaXh0dXJlGhgKCs6xIGZpeHR1cmUSCs6xIGZpeHR1cmUiGAoKzrEgZml4dHVyZRIKzrEgZml4dHVyZSIYCgrOsSBmaXh0dXJlEgrOsSBmaXh0dXJlKAEw75uvzQg4AUIKzrEgZml4dHVyZQ=="
+    },
+    {
+      "name": "HomeassistantActionResponse",
+      "wire": "CO+br80IEAEaCs6xIGZpeHR1cmUiAwD/gA=="
+    },
+    {
+      "name": "SubscribeHomeAssistantStatesRequest",
+      "wire": ""
+    },
+    {
+      "name": "SubscribeHomeAssistantStateResponse",
+      "wire": "CgrOsSBmaXh0dXJlEgrOsSBmaXh0dXJlGAE="
+    },
+    {
+      "name": "HomeAssistantStateResponse",
+      "wire": "CgrOsSBmaXh0dXJlEgrOsSBmaXh0dXJlGgrOsSBmaXh0dXJl"
+    },
+    {
+      "name": "GetTimeRequest",
+      "wire": ""
+    },
+    {
+      "name": "DSTRule",
+      "wire": "CPUBEO+br80IGLlgIO+br80IKO+br80IMO+br80I"
+    },
+    {
+      "name": "ParsedTimezone",
+      "wire": "CPUBEPUBGh4I9QEQ75uvzQgYuWAg75uvzQgo75uvzQgw75uvzQgiHgj1ARDvm6/NCBi5YCDvm6/NCCjvm6/NCDDvm6/NCA=="
+    },
+    {
+      "name": "GetTimeResponse",
+      "wire": "De/Nq4kSCs6xIGZpeHR1cmUaRgj1ARD1ARoeCPUBEO+br80IGLlgIO+br80IKO+br80IMO+br80IIh4I9QEQ75uvzQgYuWAg75uvzQgo75uvzQgw75uvzQg="
+    },
+    {
+      "name": "ListEntitiesServicesArgument",
+      "wire": "CgrOsSBmaXh0dXJlELlgGgrOsSBmaXh0dXJlIgrOsSBmaXh0dXJl"
+    },
+    {
+      "name": "ListEntitiesServicesResponse",
+      "wire": "CgrOsSBmaXh0dXJlFe/Nq4kaJwoKzrEgZml4dHVyZRC5YBoKzrEgZml4dHVyZSIKzrEgZml4dHVyZRonCgrOsSBmaXh0dXJlELlgGgrOsSBmaXh0dXJlIgrOsSBmaXh0dXJlILlgKgrOsSBmaXh0dXJl"
+    },
+    {
+      "name": "ExecuteServiceArgument",
+      "wire": "CAEQhf//////////AR0AAKA/IgrOsSBmaXh0dXJlKPUBMgIBAToE9QH1AUIIAACgPwAAoD9KCs6xIGZpeHR1cmVKCs6xIGZpeHR1cmU="
+    },
+    {
+      "name": "ExecuteServiceRequest",
+      "wire": "De/Nq4kSTQgBEIX//////////wEdAACgPyIKzrEgZml4dHVyZSj1ATICAQE6BPUB9QFCCAAAoD8AAKA/SgrOsSBmaXh0dXJlSgrOsSBmaXh0dXJlEk0IARCF//////////8BHQAAoD8iCs6xIGZpeHR1cmUo9QEyAgEBOgT1AfUBQggAAKA/AACgP0oKzrEgZml4dHVyZUoKzrEgZml4dHVyZRjvm6/NCCAB"
+    },
+    {
+      "name": "ExecuteServiceResponse",
+      "wire": "CO+br80IEAEaCs6xIGZpeHR1cmUiAwD/gA=="
+    },
+    {
+      "name": "ListEntitiesCameraResponse",
+      "wire": "CgrOsSBmaXh0dXJlFe/Nq4kaCs6xIGZpeHR1cmUoATIKzrEgZml4dHVyZTi5YEDvm6/NCA=="
+    },
+    {
+      "name": "CameraImageResponse",
+      "wire": "De/Nq4kSAwD/gBgBIO+br80I"
+    },
+    {
+      "name": "CameraImageRequest",
+      "wire": "CAEQAQ=="
+    },
+    {
+      "name": "ListEntitiesClimateResponse",
+      "wire": "CgrOsSBmaXh0dXJlFe/Nq4kaCs6xIGZpeHR1cmUoATABOgS5YLlgRQAAoD9NAACgP1UAAKA/WAFgAWoEuWC5YHIEuWC5YHoKzrEgZml4dHVyZXoKzrEgZml4dHVyZYIBBLlguWCKAQrOsSBmaXh0dXJligEKzrEgZml4dHVyZZABAZoBCs6xIGZpeHR1cmWgAblgrQEAAKA/sAEBuAEBxQEAAKA/zQEAAKA/0AHvm6/NCNgB75uvzQjgAblg"
+    },
+    {
+      "name": "ClimateStateResponse",
+      "wire": "De/Nq4kQuWAdAACgPyUAAKA/LQAAoD81AACgPzgBQLlgSLlgULlgWgrOsSBmaXh0dXJlYLlgagrOsSBmaXh0dXJldQAAoD99AACgP4AB75uvzQiIAQE="
+    },
+    {
+      "name": "ClimateCommandRequest",
+      "wire": "De/Nq4kQARi5YCABLQAAoD8wAT0AAKA/QAFNAACgP1ABWAFgAWi5YHABeLlggAEBigEKzrEgZml4dHVyZZABAZgBuWCgAQGqAQrOsSBmaXh0dXJlsAEBvQEAAKA/wAHvm6/NCA=="
+    },
+    {
+      "name": "ListEntitiesWaterHeaterResponse",
+      "wire": "CgrOsSBmaXh0dXJlFe/Nq4kaCs6xIGZpeHR1cmUiCs6xIGZpeHR1cmUoATC5YDjvm6/NCEUAAKA/TQAAoD9VAACgP1oEuWC5YGDvm6/NCGi5YA=="
+    },
+    {
+      "name": "WaterHeaterStateResponse",
+      "wire": "De/Nq4kVAACgPx0AAKA/ILlgKO+br80IMO+br80IPQAAoD9FAACgP0gB"
+    },
+    {
+      "name": "WaterHeaterCommandRequest",
+      "wire": "De/Nq4kQ75uvzQgYuWAlAACgPyjvm6/NCDDvm6/NCD0AAKA/RQAAoD8="
+    },
+    {
+      "name": "ListEntitiesNumberResponse",
+      "wire": "CgrOsSBmaXh0dXJlFe/Nq4kaCs6xIGZpeHR1cmUqCs6xIGZpeHR1cmU1AACgPz0AAKA/RQAAoD9IAVC5YFoKzrEgZml4dHVyZWC5YGoKzrEgZml4dHVyZXDvm6/NCA=="
+    },
+    {
+      "name": "NumberStateResponse",
+      "wire": "De/Nq4kVAACgPxgBIO+br80I"
+    },
+    {
+      "name": "NumberCommandRequest",
+      "wire": "De/Nq4kVAACgPxjvm6/NCA=="
+    },
+    {
+      "name": "ListEntitiesSelectResponse",
+      "wire": "CgrOsSBmaXh0dXJlFe/Nq4kaCs6xIGZpeHR1cmUqCs6xIGZpeHR1cmUyCs6xIGZpeHR1cmUyCs6xIGZpeHR1cmU4AUC5YEjvm6/NCA=="
+    },
+    {
+      "name": "SelectStateResponse",
+      "wire": "De/Nq4kSCs6xIGZpeHR1cmUYASDvm6/NCA=="
+    },
+    {
+      "name": "SelectCommandRequest",
+      "wire": "De/Nq4kSCs6xIGZpeHR1cmUY75uvzQg="
+    },
+    {
+      "name": "ListEntitiesSirenResponse",
+      "wire": "CgrOsSBmaXh0dXJlFe/Nq4kaCs6xIGZpeHR1cmUqCs6xIGZpeHR1cmUwAToKzrEgZml4dHVyZToKzrEgZml4dHVyZUABSAFQuWBY75uvzQg="
+    },
+    {
+      "name": "SirenStateResponse",
+      "wire": "De/Nq4kQARjvm6/NCA=="
+    },
+    {
+      "name": "SirenCommandRequest",
+      "wire": "De/Nq4kQARgBIAEqCs6xIGZpeHR1cmUwATjvm6/NCEABTQAAoD9Q75uvzQg="
+    },
+    {
+      "name": "ListEntitiesLockResponse",
+      "wire": "CgrOsSBmaXh0dXJlFe/Nq4kaCs6xIGZpeHR1cmUqCs6xIGZpeHR1cmUwATi5YEABSAFQAVoKzrEgZml4dHVyZWDvm6/NCA=="
+    },
+    {
+      "name": "LockStateResponse",
+      "wire": "De/Nq4kQuWAY75uvzQg="
+    },
+    {
+      "name": "LockCommandRequest",
+      "wire": "De/Nq4kQuWAYASIKzrEgZml4dHVyZSjvm6/NCA=="
+    },
+    {
+      "name": "ListEntitiesButtonResponse",
+      "wire": "CgrOsSBmaXh0dXJlFe/Nq4kaCs6xIGZpeHR1cmUqCs6xIGZpeHR1cmUwATi5YEIKzrEgZml4dHVyZUjvm6/NCA=="
+    },
+    {
+      "name": "ButtonCommandRequest",
+      "wire": "De/Nq4kQ75uvzQg="
+    },
+    {
+      "name": "MediaPlayerSupportedFormat",
+      "wire": "CgrOsSBmaXh0dXJlEO+br80IGO+br80IILlgKO+br80I"
+    },
+    {
+      "name": "ListEntitiesMediaPlayerResponse",
+      "wire": "CgrOsSBmaXh0dXJlFe/Nq4kaCs6xIGZpeHR1cmUqCs6xIGZpeHR1cmUwATi5YEABSiEKCs6xIGZpeHR1cmUQ75uvzQgY75uvzQgguWAo75uvzQhKIQoKzrEgZml4dHVyZRDvm6/NCBjvm6/NCCC5YCjvm6/NCFDvm6/NCFjvm6/NCA=="
+    },
+    {
+      "name": "MediaPlayerStateResponse",
+      "wire": "De/Nq4kQuWAdAACgPyABKO+br80I"
+    },
+    {
+      "name": "MediaPlayerCommandRequest",
+      "wire": "De/Nq4kQARi5YCABLQAAoD8wAToKzrEgZml4dHVyZUABSAFQ75uvzQg="
+    },
+    {
+      "name": "SubscribeBluetoothLEAdvertisementsRequest",
+      "wire": "CO+br80I"
+    },
+    {
+      "name": "BluetoothServiceData",
+      "wire": "CgrOsSBmaXh0dXJlEgrvm6/NCO+br80IGgMA/4A="
+    },
+    {
+      "name": "BluetoothLEAdvertisementResponse",
+      "wire": "CP///////////wESAwD/gBj1ASIKzrEgZml4dHVyZSIKzrEgZml4dHVyZSodCgrOsSBmaXh0dXJlEgrvm6/NCO+br80IGgMA/4AqHQoKzrEgZml4dHVyZRIK75uvzQjvm6/NCBoDAP+AMh0KCs6xIGZpeHR1cmUSCu+br80I75uvzQgaAwD/gDIdCgrOsSBmaXh0dXJlEgrvm6/NCO+br80IGgMA/4A475uvzQg="
+    },
+    {
+      "name": "BluetoothLERawAdvertisement",
+      "wire": "CP///////////wEQ9QEY75uvzQgiAwD/gA=="
+    },
+    {
+      "name": "BluetoothLERawAdvertisementsResponse",
+      "wire": "ChkI////////////ARD1ARjvm6/NCCIDAP+AChkI////////////ARD1ARjvm6/NCCIDAP+A"
+    },
+    {
+      "name": "BluetoothDeviceRequest",
+      "wire": "CP///////////wEQuWAYASDvm6/NCA=="
+    },
+    {
+      "name": "BluetoothDeviceConnectionResponse",
+      "wire": "CP///////////wEQARjvm6/NCCCF//////////8B"
+    },
+    {
+      "name": "BluetoothGATTGetServicesRequest",
+      "wire": "CP///////////wE="
+    },
+    {
+      "name": "BluetoothGATTDescriptor",
+      "wire": "ChT///////////8B////////////ARDvm6/NCBjvm6/NCA=="
+    },
+    {
+      "name": "BluetoothGATTCharacteristic",
+      "wire": "ChT///////////8B////////////ARDvm6/NCBjvm6/NCCIiChT///////////8B////////////ARDvm6/NCBjvm6/NCCIiChT///////////8B////////////ARDvm6/NCBjvm6/NCCjvm6/NCA=="
+    },
+    {
+      "name": "BluetoothGATTService",
+      "wire": "ChT///////////8B////////////ARDvm6/NCBpwChT///////////8B////////////ARDvm6/NCBjvm6/NCCIiChT///////////8B////////////ARDvm6/NCBjvm6/NCCIiChT///////////8B////////////ARDvm6/NCBjvm6/NCCjvm6/NCBpwChT///////////8B////////////ARDvm6/NCBjvm6/NCCIiChT///////////8B////////////ARDvm6/NCBjvm6/NCCIiChT///////////8B////////////ARDvm6/NCBjvm6/NCCjvm6/NCCDvm6/NCA=="
+    },
+    {
+      "name": "BluetoothGATTGetServicesResponse",
+      "wire": "CP///////////wEShgIKFP///////////wH///////////8BEO+br80IGnAKFP///////////wH///////////8BEO+br80IGO+br80IIiIKFP///////////wH///////////8BEO+br80IGO+br80IIiIKFP///////////wH///////////8BEO+br80IGO+br80IKO+br80IGnAKFP///////////wH///////////8BEO+br80IGO+br80IIiIKFP///////////wH///////////8BEO+br80IGO+br80IIiIKFP///////////wH///////////8BEO+br80IGO+br80IKO+br80IIO+br80IEoYCChT///////////8B////////////ARDvm6/NCBpwChT///////////8B////////////ARDvm6/NCBjvm6/NCCIiChT///////////8B////////////ARDvm6/NCBjvm6/NCCIiChT///////////8B////////////ARDvm6/NCBjvm6/NCCjvm6/NCBpwChT///////////8B////////////ARDvm6/NCBjvm6/NCCIiChT///////////8B////////////ARDvm6/NCBjvm6/NCCIiChT///////////8B////////////ARDvm6/NCBjvm6/NCCjvm6/NCCDvm6/NCA=="
+    },
+    {
+      "name": "BluetoothGATTGetServicesDoneResponse",
+      "wire": "CP///////////wE="
+    },
+    {
+      "name": "BluetoothGATTReadRequest",
+      "wire": "CP///////////wEQ75uvzQg="
+    },
+    {
+      "name": "BluetoothGATTReadResponse",
+      "wire": "CP///////////wEQ75uvzQgaAwD/gA=="
+    },
+    {
+      "name": "BluetoothGATTWriteRequest",
+      "wire": "CP///////////wEQ75uvzQgYASIDAP+A"
+    },
+    {
+      "name": "BluetoothGATTReadDescriptorRequest",
+      "wire": "CP///////////wEQ75uvzQg="
+    },
+    {
+      "name": "BluetoothGATTWriteDescriptorRequest",
+      "wire": "CP///////////wEQ75uvzQgaAwD/gA=="
+    },
+    {
+      "name": "BluetoothGATTNotifyRequest",
+      "wire": "CP///////////wEQ75uvzQgYAQ=="
+    },
+    {
+      "name": "BluetoothGATTNotifyDataResponse",
+      "wire": "CP///////////wEQ75uvzQgaAwD/gA=="
+    },
+    {
+      "name": "SubscribeBluetoothConnectionsFreeRequest",
+      "wire": ""
+    },
+    {
+      "name": "BluetoothConnectionsFreeResponse",
+      "wire": "CO+br80IEO+br80IGhT///////////8B////////////AQ=="
+    },
+    {
+      "name": "BluetoothGATTErrorResponse",
+      "wire": "CP///////////wEQ75uvzQgYhf//////////AQ=="
+    },
+    {
+      "name": "BluetoothGATTWriteResponse",
+      "wire": "CP///////////wEQ75uvzQg="
+    },
+    {
+      "name": "BluetoothGATTNotifyResponse",
+      "wire": "CP///////////wEQ75uvzQg="
+    },
+    {
+      "name": "BluetoothDevicePairingResponse",
+      "wire": "CP///////////wEQARiF//////////8B"
+    },
+    {
+      "name": "BluetoothDeviceUnpairingResponse",
+      "wire": "CP///////////wEQARiF//////////8B"
+    },
+    {
+      "name": "UnsubscribeBluetoothLEAdvertisementsRequest",
+      "wire": ""
+    },
+    {
+      "name": "BluetoothDeviceClearCacheResponse",
+      "wire": "CP///////////wEQARiF//////////8B"
+    },
+    {
+      "name": "BluetoothScannerStateResponse",
+      "wire": "CLlgELlgGLlg"
+    },
+    {
+      "name": "BluetoothScannerSetModeRequest",
+      "wire": "CLlg"
+    },
+    {
+      "name": "SubscribeVoiceAssistantRequest",
+      "wire": "CAEQ75uvzQg="
+    },
+    {
+      "name": "VoiceAssistantAudioSettings",
+      "wire": "CO+br80IEO+br80IHQAAoD8="
+    },
+    {
+      "name": "VoiceAssistantRequest",
+      "wire": "CAESCs6xIGZpeHR1cmUY75uvzQgiEQjvm6/NCBDvm6/NCB0AAKA/KgrOsSBmaXh0dXJl"
+    },
+    {
+      "name": "VoiceAssistantResponse",
+      "wire": "CO+br80IEAE="
+    },
+    {
+      "name": "VoiceAssistantEventData",
+      "wire": "CgrOsSBmaXh0dXJlEgrOsSBmaXh0dXJl"
+    },
+    {
+      "name": "VoiceAssistantEventResponse",
+      "wire": "CLlgEhgKCs6xIGZpeHR1cmUSCs6xIGZpeHR1cmUSGAoKzrEgZml4dHVyZRIKzrEgZml4dHVyZQ=="
+    },
+    {
+      "name": "VoiceAssistantAudio",
+      "wire": "CgMA/4AQARoDAP+A"
+    },
+    {
+      "name": "VoiceAssistantTimerEventResponse",
+      "wire": "CLlgEgrOsSBmaXh0dXJlGgrOsSBmaXh0dXJlIO+br80IKO+br80IMAE="
+    },
+    {
+      "name": "VoiceAssistantAnnounceRequest",
+      "wire": "CgrOsSBmaXh0dXJlEgrOsSBmaXh0dXJlGgrOsSBmaXh0dXJlIAE="
+    },
+    {
+      "name": "VoiceAssistantAnnounceFinished",
+      "wire": "CAE="
+    },
+    {
+      "name": "VoiceAssistantWakeWord",
+      "wire": "CgrOsSBmaXh0dXJlEgrOsSBmaXh0dXJlGgrOsSBmaXh0dXJlGgrOsSBmaXh0dXJl"
+    },
+    {
+      "name": "VoiceAssistantExternalWakeWord",
+      "wire": "CgrOsSBmaXh0dXJlEgrOsSBmaXh0dXJlGgrOsSBmaXh0dXJlGgrOsSBmaXh0dXJlIgrOsSBmaXh0dXJlKO+br80IMgrOsSBmaXh0dXJlOgrOsSBmaXh0dXJl"
+    },
+    {
+      "name": "VoiceAssistantConfigurationRequest",
+      "wire": "CloKCs6xIGZpeHR1cmUSCs6xIGZpeHR1cmUaCs6xIGZpeHR1cmUaCs6xIGZpeHR1cmUiCs6xIGZpeHR1cmUo75uvzQgyCs6xIGZpeHR1cmU6Cs6xIGZpeHR1cmUKWgoKzrEgZml4dHVyZRIKzrEgZml4dHVyZRoKzrEgZml4dHVyZRoKzrEgZml4dHVyZSIKzrEgZml4dHVyZSjvm6/NCDIKzrEgZml4dHVyZToKzrEgZml4dHVyZQ=="
+    },
+    {
+      "name": "VoiceAssistantConfigurationResponse",
+      "wire": "CjAKCs6xIGZpeHR1cmUSCs6xIGZpeHR1cmUaCs6xIGZpeHR1cmUaCs6xIGZpeHR1cmUKMAoKzrEgZml4dHVyZRIKzrEgZml4dHVyZRoKzrEgZml4dHVyZRoKzrEgZml4dHVyZRIKzrEgZml4dHVyZRIKzrEgZml4dHVyZRjvm6/NCA=="
+    },
+    {
+      "name": "VoiceAssistantSetConfiguration",
+      "wire": "CgrOsSBmaXh0dXJlCgrOsSBmaXh0dXJl"
+    },
+    {
+      "name": "ListEntitiesAlarmControlPanelResponse",
+      "wire": "CgrOsSBmaXh0dXJlFe/Nq4kaCs6xIGZpeHR1cmUqCs6xIGZpeHR1cmUwATi5YEDvm6/NCEgBUAFY75uvzQg="
+    },
+    {
+      "name": "AlarmControlPanelStateResponse",
+      "wire": "De/Nq4kQuWAY75uvzQg="
+    },
+    {
+      "name": "AlarmControlPanelCommandRequest",
+      "wire": "De/Nq4kQuWAaCs6xIGZpeHR1cmUg75uvzQg="
+    },
+    {
+      "name": "ListEntitiesTextResponse",
+      "wire": "CgrOsSBmaXh0dXJlFe/Nq4kaCs6xIGZpeHR1cmUqCs6xIGZpeHR1cmUwATi5YEDvm6/NCEjvm6/NCFIKzrEgZml4dHVyZVi5YGDvm6/NCA=="
+    },
+    {
+      "name": "TextStateResponse",
+      "wire": "De/Nq4kSCs6xIGZpeHR1cmUYASDvm6/NCA=="
+    },
+    {
+      "name": "TextCommandRequest",
+      "wire": "De/Nq4kSCs6xIGZpeHR1cmUY75uvzQg="
+    },
+    {
+      "name": "ListEntitiesDateResponse",
+      "wire": "CgrOsSBmaXh0dXJlFe/Nq4kaCs6xIGZpeHR1cmUqCs6xIGZpeHR1cmUwATi5YEDvm6/NCA=="
+    },
+    {
+      "name": "DateStateResponse",
+      "wire": "De/Nq4kQARjvm6/NCCDvm6/NCCjvm6/NCDDvm6/NCA=="
+    },
+    {
+      "name": "DateCommandRequest",
+      "wire": "De/Nq4kQ75uvzQgY75uvzQgg75uvzQgo75uvzQg="
+    },
+    {
+      "name": "ListEntitiesTimeResponse",
+      "wire": "CgrOsSBmaXh0dXJlFe/Nq4kaCs6xIGZpeHR1cmUqCs6xIGZpeHR1cmUwATi5YEDvm6/NCA=="
+    },
+    {
+      "name": "TimeStateResponse",
+      "wire": "De/Nq4kQARjvm6/NCCDvm6/NCCjvm6/NCDDvm6/NCA=="
+    },
+    {
+      "name": "TimeCommandRequest",
+      "wire": "De/Nq4kQ75uvzQgY75uvzQgg75uvzQgo75uvzQg="
+    },
+    {
+      "name": "ListEntitiesEventResponse",
+      "wire": "CgrOsSBmaXh0dXJlFe/Nq4kaCs6xIGZpeHR1cmUqCs6xIGZpeHR1cmUwATi5YEIKzrEgZml4dHVyZUoKzrEgZml4dHVyZUoKzrEgZml4dHVyZVDvm6/NCA=="
+    },
+    {
+      "name": "EventResponse",
+      "wire": "De/Nq4kSCs6xIGZpeHR1cmUY75uvzQg="
+    },
+    {
+      "name": "ListEntitiesValveResponse",
+      "wire": "CgrOsSBmaXh0dXJlFe/Nq4kaCs6xIGZpeHR1cmUqCs6xIGZpeHR1cmUwATi5YEIKzrEgZml4dHVyZUgBUAFYAWDvm6/NCA=="
+    },
+    {
+      "name": "ValveStateResponse",
+      "wire": "De/Nq4kVAACgPxi5YCDvm6/NCA=="
+    },
+    {
+      "name": "ValveCommandRequest",
+      "wire": "De/Nq4kQAR0AAKA/IAEo75uvzQg="
+    },
+    {
+      "name": "ListEntitiesDateTimeResponse",
+      "wire": "CgrOsSBmaXh0dXJlFe/Nq4kaCs6xIGZpeHR1cmUqCs6xIGZpeHR1cmUwATi5YEDvm6/NCA=="
+    },
+    {
+      "name": "DateTimeStateResponse",
+      "wire": "De/Nq4kQAR3vzauJIO+br80I"
+    },
+    {
+      "name": "DateTimeCommandRequest",
+      "wire": "De/Nq4kV782riRjvm6/NCA=="
+    },
+    {
+      "name": "ListEntitiesUpdateResponse",
+      "wire": "CgrOsSBmaXh0dXJlFe/Nq4kaCs6xIGZpeHR1cmUqCs6xIGZpeHR1cmUwATi5YEIKzrEgZml4dHVyZUjvm6/NCA=="
+    },
+    {
+      "name": "UpdateStateResponse",
+      "wire": "De/Nq4kQARgBIAEtAACgPzIKzrEgZml4dHVyZToKzrEgZml4dHVyZUIKzrEgZml4dHVyZUoKzrEgZml4dHVyZVIKzrEgZml4dHVyZVjvm6/NCA=="
+    },
+    {
+      "name": "UpdateCommandRequest",
+      "wire": "De/Nq4kQuWAY75uvzQg="
+    },
+    {
+      "name": "ZWaveProxyFrame",
+      "wire": "CgMA/4A="
+    },
+    {
+      "name": "ZWaveProxyRequest",
+      "wire": "CLlgEgMA/4A="
+    },
+    {
+      "name": "ZWaveProxyRequestResponse",
+      "wire": "CLlgELlg"
+    },
+    {
+      "name": "ListEntitiesInfraredResponse",
+      "wire": "CgrOsSBmaXh0dXJlFe/Nq4kaCs6xIGZpeHR1cmUiCs6xIGZpeHR1cmUoATC5YDjvm6/NCEDvm6/NCEjvm6/NCA=="
+    },
+    {
+      "name": "InfraredRFTransmitRawTimingsRequest",
+      "wire": "CO+br80IFe/Nq4kY75uvzQgg75uvzQgqBPUB9QEw75uvzQg="
+    },
+    {
+      "name": "InfraredRFReceiveEvent",
+      "wire": "CO+br80IFe/Nq4kaBPUB9QE="
+    },
+    {
+      "name": "InfraredRFTransmitCompleteResponse",
+      "wire": "CO+br80IFe/Nq4kYAQ=="
+    },
+    {
+      "name": "ListEntitiesRadioFrequencyResponse",
+      "wire": "CgrOsSBmaXh0dXJlFe/Nq4kaCs6xIGZpeHR1cmUiCs6xIGZpeHR1cmUoATC5YDjvm6/NCEDvm6/NCEjvm6/NCFDvm6/NCFjvm6/NCA=="
+    },
+    {
+      "name": "SerialProxyConfigureRequest",
+      "wire": "CO+br80IEO+br80IGAEguWAo75uvzQgw75uvzQg="
+    },
+    {
+      "name": "SerialProxyDataReceived",
+      "wire": "CO+br80IEgMA/4A="
+    },
+    {
+      "name": "SerialProxyWriteRequest",
+      "wire": "CO+br80IEgMA/4A="
+    },
+    {
+      "name": "SerialProxySetModemPinsRequest",
+      "wire": "CO+br80IEO+br80I"
+    },
+    {
+      "name": "SerialProxyGetModemPinsRequest",
+      "wire": "CO+br80I"
+    },
+    {
+      "name": "SerialProxyGetModemPinsResponse",
+      "wire": "CO+br80IEO+br80IGLlg"
+    },
+    {
+      "name": "SerialProxyRequest",
+      "wire": "CO+br80IELlg"
+    },
+    {
+      "name": "SerialProxyRequestResponse",
+      "wire": "CO+br80IELlgGLlgIgrOsSBmaXh0dXJl"
+    },
+    {
+      "name": "SerialProxySetModeRequest",
+      "wire": "CO+br80IELlg"
+    },
+    {
+      "name": "SubscribeSerialProxyIdentityRequest",
+      "wire": ""
+    },
+    {
+      "name": "UsbDeviceDescriptor",
+      "wire": "CO+br80IEO+br80IGO+br80IIO+br80IKO+br80IMO+br80I"
+    },
+    {
+      "name": "SerialProxyIdentity",
+      "wire": "CO+br80IELlgGO+br80IIgrOsSBmaXh0dXJlKgrOsSBmaXh0dXJlMgrOsSBmaXh0dXJlOiQI75uvzQgQ75uvzQgY75uvzQgg75uvzQgo75uvzQgw75uvzQg="
+    },
+    {
+      "name": "BluetoothSetConnectionParamsRequest",
+      "wire": "CP///////////wEQ75uvzQgY75uvzQgg75uvzQgo75uvzQg="
+    },
+    {
+      "name": "BluetoothSetConnectionParamsResponse",
+      "wire": "CP///////////wEQhf//////////AQ=="
+    },
+    {
+      "name": "SendspinPairingTokenRequest",
+      "wire": ""
+    },
+    {
+      "name": "SendspinPairingTokenResponse",
+      "wire": "CLlgEgrOsSBmaXh0dXJl"
+    }
+  ]
+}

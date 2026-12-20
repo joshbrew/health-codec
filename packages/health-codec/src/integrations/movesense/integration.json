@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "id": "movesense",
+  "name": "Movesense",
+  "kind": "integration",
+  "guide": "../../../MOVESENSE.md",
+  "routes": [
+    {
+      "kind": "bluetooth",
+      "status": "GSPv1 acquisition/native controls and bounded raw downloads; independent typed SBEM file/explicit Heatshrink readers; physical/MDS acceptance pending",
+      "sources": [
+        "protocol.ts",
+        "client.ts",
+        "bluetooth.ts",
+        "device.ts",
+        "models.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/movesense",
+        "health-codec/local/capacitor"
+      ]
+    },
+    {
+      "kind": "file",
+      "status": "Independent demand-driven SBEM0103/0112 descriptor/data reader and explicitly parameterized bounded Heatshrink decoder; public vendor corpus/worker validated, physical firmware parameters unverified",
+      "sources": [
+        "log.ts",
+        "heatshrink.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/movesense"
+      ]
+    }
+  ],
+  "shared": [],
+  "commonHandles": [
+    {
+      "name": "movesenseDevice",
+      "source": "device.ts",
+      "import": "health-codec/local/movesense"
+    }
+  ]
+}

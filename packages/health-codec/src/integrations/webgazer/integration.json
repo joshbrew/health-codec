@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "id": "webgazer",
+  "name": "WebGazer browser webcam gaze estimation",
+  "kind": "integration",
+  "guide": "../../../WEBGAZER.md",
+  "routes": [
+    {
+      "kind": "native",
+      "status": "Selected explicit host WebGazer3.5.3 DOM-frame route:ridge/weightedRidge,native Kalman opt-in,typed nullable callback predictions/eye pixels/tracker positions/source clocks and deliberate calibration/click logs. One startup warmup then one inference per demand,common gaze/profile/native tools,private port,bounded resource/track cleanup. No implicit mouse training,persistence,SDK/model/WASM download on import or backend dependency. DOM main thread,not worker offload;physical/accuracy/platform acceptance priority1,last.",
+      "sources": [
+        "types.ts",
+        "codec.ts",
+        "engine.ts",
+        "frame.ts",
+        "client.ts",
+        "device.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/webgazer",
+        "health-codec/local/webgazer-frame"
+      ]
+    }
+  ],
+  "shared": [
+    {
+      "path": "../../api/pull.ts",
+      "purpose": "Existing common demand lifecycle/raw retention and exclusive reader;no alternate data or server format"
+    },
+    {
+      "path": "../../local/webgazer-frame.ts",
+      "purpose": "Explicit inert DOM-frame bootstrap export for host bundlers/CSP deployments"
+    },
+    {
+      "path": "../../rpc/wire.ts",
+      "purpose": "Existing canonical application transport for typed owned reading values,not SDK/native class instances"
+    }
+  ],
+  "commonHandles": [
+    {
+      "name": "webGazerDevice",
+      "source": "device.ts",
+      "import": "health-codec/local/webgazer"
+    }
+  ]
+}

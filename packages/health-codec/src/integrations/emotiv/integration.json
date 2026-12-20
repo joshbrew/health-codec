@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "id": "emotiv",
+  "name": "EMOTIV Cortex",
+  "kind": "integration",
+  "guide": "../../../EMOTIV.md",
+  "routes": [
+    {
+      "kind": "native",
+      "status": "typed secure Cortex JSON-RPC,owner-bound sessions,nine stream families and native tools implemented; Launcher/license/physical validation required",
+      "sources": [
+        "models.ts",
+        "contracts.ts",
+        "methods.ts",
+        "rpc.ts",
+        "streams.ts",
+        "client.ts",
+        "device.ts",
+        "objects.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/emotiv"
+      ]
+    },
+    {
+      "kind": "native",
+      "status": "optional Node verified-TLS WebSocket factory using existing ws dependency; no global trust bypass",
+      "sources": [
+        "../../../../health-codec-node/src/integrations/emotiv/socket.mjs"
+      ],
+      "entrypoints": [
+        "health-codec-node/emotiv"
+      ]
+    }
+  ],
+  "shared": [],
+  "commonHandles": [
+    {
+      "name": "emotivDevice",
+      "source": "device.ts",
+      "import": "health-codec/local/emotiv"
+    }
+  ]
+}

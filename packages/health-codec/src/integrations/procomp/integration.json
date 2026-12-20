@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "id": "procomp",
+  "name": "Thought Technology ProComp / BioGraph selected text exports",
+  "kind": "integration",
+  "guide": "../../../PROCOMP-BIOGRAPH.md",
+  "routes": [
+    {
+      "kind": "file",
+      "status": "Selected export baseline3/3 complete:bounded nine-line/two-column UTF8 channel/interval reader,typed explicit metric,original headers/cells/bytes/time and common finite owner. Core/browser/Node worker HTTP/offline/resource checked;current vendor recording/hardware/live COM/TCP remain gated.",
+      "sources": [
+        "biograph/types.ts",
+        "biograph/reader.ts",
+        "biograph/device.ts"
+      ],
+      "entrypoints": [
+        "health-codec/files/biograph"
+      ]
+    },
+    {
+      "kind": "native",
+      "status": "Inert host-fixed regular-file registration using existing shared async pinned file owner and canonical common cursor. Existing authenticated worker HTTP,owner attribution and awaited app hook verified;no SDK/backend/download or live device controls.",
+      "sources": [
+        "../../../../health-codec-node/src/integrations/procomp/biograph.mjs",
+        "../../../../health-codec-node/src/procomp-biograph.d.ts"
+      ],
+      "entrypoints": [
+        "health-codec-node/procomp/biograph"
+      ]
+    }
+  ],
+  "shared": [
+    {
+      "path": "../../files/csv.ts",
+      "description": "Canonical bounded incremental CSV/UTF8 lexer"
+    },
+    {
+      "path": "../../files/binary.ts",
+      "description": "Canonical range/memory/Blob bytes,error identity and bounds"
+    },
+    {
+      "path": "../../files/owned-input.ts",
+      "description": "Canonical abort/deadline/late-open/acknowledged-close owner"
+    },
+    {
+      "path": "../../api/pull.ts",
+      "description": "Canonical finite common cursor and selected metric hints"
+    },
+    {
+      "path": "../../../../health-codec-node/src/transports/files/binary-file.mjs",
+      "description": "Canonical pinned asynchronous regular-file owner,shared with other recording integrations"
+    },
+    {
+      "path": "../../../../health-codec-node/src/server.mjs",
+      "description": "Existing authenticated HTTP/socket framework coordinator and worker host,no new transport"
+    }
+  ],
+  "commonHandles": [
+    {
+      "name": "bioGraphDevice",
+      "source": "biograph/device.ts",
+      "import": "health-codec/files/biograph"
+    },
+    {
+      "name": "bioGraphFileDevice",
+      "source": "../../../../health-codec-node/src/integrations/procomp/biograph.mjs",
+      "import": "health-codec-node/procomp/biograph"
+    }
+  ]
+}

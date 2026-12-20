@@ -1,0 +1,6 @@
+Independent JavaScript implementation of Home Assistant's published WebSocket protocol.
+Protocol facts reviewed against Home Assistant Core 2026.10.0 (Nabu Casa and contributors,Apache License 2.0).
+https://github.com/home-assistant/core/tree/2026.10.0
+https://github.com/home-assistant/core/blob/2026.10.0/LICENSE.md
+No Home Assistant source,Python runtime,SDK,binary or brand logo is redistributed here.
+Home Assistant is a trademark of the Open Home Foundation. No affiliation or certification is asserted.

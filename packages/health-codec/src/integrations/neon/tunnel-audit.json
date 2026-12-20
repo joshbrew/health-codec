@@ -1,0 +1,229 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-10-26",
+  "implemented": true,
+  "physicalValidation": false,
+  "status": "Independent bounded browser/Node-native WebSocket RTSP source and shared RTSP parser implemented;real browser,local peer and worker HTTP verified;physical/current firmware acceptance pending",
+  "monitor": {
+    "repo": "pupil-labs/pl-monitor-webapp",
+    "commit": "eec58e733fa58a2dde2da9724556b42219b1a44e",
+    "lockedLibrary": "media-stream-library12.2.0",
+    "libraryCommit": "20e5cd294a77f4224ab70ffddd1c168233f19e3a"
+  },
+  "established": {
+    "selection": "Connected world-WEBSOCKET and gaze-WEBSOCKET sensor records,using advertised ip/port",
+    "webSocket": "ws://<selected sensor ip>:<port>/;monitor gaze path explicitly sets secure=false",
+    "subprotocol": "binary inherited from exact locked WSSource default;arraybuffer messages",
+    "rtsp": "Separate rtsp://<same selected host>:<port> URI;gaze monitor appends?camera=gaze",
+    "transport": "RTP/AVP/TCP;unicast;interleaved=<rtp>-<rtcp> negotiated with RTSP SETUP",
+    "framing": "Raw RTSP response bytes mixed with standard dollar,channel,uint16BE-length,packet framing across arbitrary WebSocket message chunks",
+    "ownership": "Monitor sources confirm network bytes,not user authorization/current phone ownership;health-codec must retain its existing owner/device/host policy"
+  },
+  "doNotReuse": [
+    "Axis default /rtsp-over-websocket path:monitor supplies its own root URI",
+    "Axis /axis-cgi/rtspwssession.cgi token fallback:vendor contract is not established",
+    "Unbounded parser/stream retention,implicit reconnect/auth retry or silently ignored send failures",
+    "Upstream code/dependencies:independent adapter only"
+  ],
+  "remaining": [
+    "Physical/current Neon Companion and all advertised sensor query variants",
+    "Actual source network bandwidth,latency,loss and sustained-throughput behavior",
+    "TLS endpoint provisioning and browser/mobile permission,CORS and mixed-content acceptance",
+    "Direct non-WebSocket RTSP TCP media/authentication and other unimplemented transports require separate audit"
+  ],
+  "sources": [
+    {
+      "repo": "pupil-labs/pl-monitor-webapp",
+      "commit": "eec58e733fa58a2dde2da9724556b42219b1a44e",
+      "path": "src/components/GazeOverlay.tsx",
+      "url": "https://raw.githubusercontent.com/pupil-labs/pl-monitor-webapp/eec58e733fa58a2dde2da9724556b42219b1a44e/src/components/GazeOverlay.tsx",
+      "bytes": 3929,
+      "sha256": "a88dbf74d80c9f95033397e4f28321f3c5d6469895f81a57a571a97e03576870"
+    },
+    {
+      "repo": "pupil-labs/pl-monitor-webapp",
+      "commit": "eec58e733fa58a2dde2da9724556b42219b1a44e",
+      "path": "src/components/Player.tsx",
+      "url": "https://raw.githubusercontent.com/pupil-labs/pl-monitor-webapp/eec58e733fa58a2dde2da9724556b42219b1a44e/src/components/Player.tsx",
+      "bytes": 31337,
+      "sha256": "723e64e1d9a512496913ad51c17bdee37c7522f72e319231fd40695ab9dfc1b3"
+    },
+    {
+      "repo": "pupil-labs/pl-monitor-webapp",
+      "commit": "eec58e733fa58a2dde2da9724556b42219b1a44e",
+      "path": "src/components/StreamingDevices.tsx",
+      "url": "https://raw.githubusercontent.com/pupil-labs/pl-monitor-webapp/eec58e733fa58a2dde2da9724556b42219b1a44e/src/components/StreamingDevices.tsx",
+      "bytes": 5593,
+      "sha256": "0ef9708b0123ed562ff31ad4c06f903630eacf938786775039c054ee01bc172c"
+    },
+    {
+      "repo": "pupil-labs/pl-monitor-webapp",
+      "commit": "eec58e733fa58a2dde2da9724556b42219b1a44e",
+      "path": "yarn.lock",
+      "url": "https://raw.githubusercontent.com/pupil-labs/pl-monitor-webapp/eec58e733fa58a2dde2da9724556b42219b1a44e/yarn.lock",
+      "bytes": 502859,
+      "sha256": "78c240dbd38b7b474487bbab7ce0017c0af5c3c558c031963cab02880e44884d"
+    },
+    {
+      "repo": "pupil-labs/pl-monitor-webapp",
+      "commit": "eec58e733fa58a2dde2da9724556b42219b1a44e",
+      "path": "src/components/WsRtspCanvas.tsx",
+      "url": "https://raw.githubusercontent.com/pupil-labs/pl-monitor-webapp/eec58e733fa58a2dde2da9724556b42219b1a44e/src/components/WsRtspCanvas.tsx",
+      "bytes": 5865,
+      "sha256": "c7d7f2fd1d497f71a72ba2bee6f05c7307336013fc9f8ae60d23c99675ca40cb"
+    },
+    {
+      "repo": "pupil-labs/pl-monitor-webapp",
+      "commit": "eec58e733fa58a2dde2da9724556b42219b1a44e",
+      "path": "src/components/WsRtspVideo.tsx",
+      "url": "https://raw.githubusercontent.com/pupil-labs/pl-monitor-webapp/eec58e733fa58a2dde2da9724556b42219b1a44e/src/components/WsRtspVideo.tsx",
+      "bytes": 7321,
+      "sha256": "763ff82c3c01eac62d8ea809a1dc067e8743eb45eb8967bc6a700579e5db38b5"
+    },
+    {
+      "repo": "pupil-labs/pl-monitor-webapp",
+      "commit": "eec58e733fa58a2dde2da9724556b42219b1a44e",
+      "path": "src/media-stream-library-extensions/GazeRtpPipeline.ts",
+      "url": "https://raw.githubusercontent.com/pupil-labs/pl-monitor-webapp/eec58e733fa58a2dde2da9724556b42219b1a44e/src/media-stream-library-extensions/GazeRtpPipeline.ts",
+      "bytes": 2157,
+      "sha256": "900142bbd3d09258b69031566b70d7333ee16c04d65e12069324f84f6c4aa686"
+    },
+    {
+      "repo": "pupil-labs/pl-monitor-webapp",
+      "commit": "eec58e733fa58a2dde2da9724556b42219b1a44e",
+      "path": "package.json",
+      "url": "https://raw.githubusercontent.com/pupil-labs/pl-monitor-webapp/eec58e733fa58a2dde2da9724556b42219b1a44e/package.json",
+      "bytes": 2052,
+      "sha256": "d7de346257b912831b7e6b1384a124f90889c0621deed4e5a56f507ec201feae"
+    },
+    {
+      "repo": "AxisCommunications/media-stream-library-js",
+      "commit": "20e5cd294a77f4224ab70ffddd1c168233f19e3a",
+      "path": "streams/src/components/ws-source/index.ts",
+      "url": "https://raw.githubusercontent.com/AxisCommunications/media-stream-library-js/20e5cd294a77f4224ab70ffddd1c168233f19e3a/streams/src/components/ws-source/index.ts",
+      "bytes": 3432,
+      "sha256": "08252d1463426a0b5f973783ae6e8c29e8e231ccc7a20df48e76f9797917c492"
+    },
+    {
+      "repo": "AxisCommunications/media-stream-library-js",
+      "commit": "20e5cd294a77f4224ab70ffddd1c168233f19e3a",
+      "path": "streams/src/components/ws-source/openwebsocket.ts",
+      "url": "https://raw.githubusercontent.com/AxisCommunications/media-stream-library-js/20e5cd294a77f4224ab70ffddd1c168233f19e3a/streams/src/components/ws-source/openwebsocket.ts",
+      "bytes": 3145,
+      "sha256": "0e0a90ef4e70e41937fa63c684381795cd774ea6cafbf9c8dd0333bb171b0acf"
+    },
+    {
+      "repo": "AxisCommunications/media-stream-library-js",
+      "commit": "20e5cd294a77f4224ab70ffddd1c168233f19e3a",
+      "path": "streams/src/components/rtsp-parser/parser.ts",
+      "url": "https://raw.githubusercontent.com/AxisCommunications/media-stream-library-js/20e5cd294a77f4224ab70ffddd1c168233f19e3a/streams/src/components/rtsp-parser/parser.ts",
+      "bytes": 7085,
+      "sha256": "ed4bb07fc42ab9bbf610a3030637f945f9804b09d4146947839ecd1764293a15"
+    },
+    {
+      "repo": "AxisCommunications/media-stream-library-js",
+      "commit": "20e5cd294a77f4224ab70ffddd1c168233f19e3a",
+      "path": "streams/src/components/rtsp-parser/builder.ts",
+      "url": "https://raw.githubusercontent.com/AxisCommunications/media-stream-library-js/20e5cd294a77f4224ab70ffddd1c168233f19e3a/streams/src/components/rtsp-parser/builder.ts",
+      "bytes": 634,
+      "sha256": "35d77fdfcf019f01a0c206dbbd27f365120d7cbbc88bd398d8ae0083d29166af"
+    },
+    {
+      "repo": "AxisCommunications/media-stream-library-js",
+      "commit": "20e5cd294a77f4224ab70ffddd1c168233f19e3a",
+      "path": "streams/src/components/rtsp-session/index.ts",
+      "url": "https://raw.githubusercontent.com/AxisCommunications/media-stream-library-js/20e5cd294a77f4224ab70ffddd1c168233f19e3a/streams/src/components/rtsp-session/index.ts",
+      "bytes": 15414,
+      "sha256": "f7ecca4f83ad703b419df63ece0ee746bb7f41bba508ac743e0b99b835d4f203"
+    }
+  ],
+  "implementation": {
+    "factory": "createNeonWebSocketStreamFactory",
+    "parser": "createNeonRtspInterleavedDecoder",
+    "sources": [
+      "websocket-stream.ts",
+      "rtsp-interleaved.ts"
+    ],
+    "canonicalParserAlsoUsedBy": "health-codec-node/src/integrations/neon/rtsp.mjs",
+    "input": "Explicit connected WEBSOCKET sensor and canonical host pin;binary root WebSocket,advertised RTSP params",
+    "output": "Existing NeonStreamPort/native readings,data/raw and wire v1",
+    "requests": [
+      "OPTIONS",
+      "DESCRIBE",
+      "SETUP",
+      "PLAY",
+      "TEARDOWN"
+    ],
+    "responsePolicy": "One in-flight CSeq;owned session and same-host/port control URLs;unicast RTP/AVP/TCP;negotiated distinct channels or explicitly requested0-1 if echo omitted",
+    "transportFallback": false,
+    "authFallback": false,
+    "reconnect": false,
+    "signal": "Lifetime cancellation;bounded native cleanup and forced reports;global recording unchanged",
+    "validation": {
+      "newCoreTests": 19,
+      "newNodeWebSocketTests": 10,
+      "newWorkerHttpTests": 1,
+      "existingCoreTests": 40,
+      "existingNodeNetworkTests": 8,
+      "existingAacTests": 19,
+      "existingAacWorkerHttpTests": 1,
+      "focusedTotal": 98,
+      "strictCoreAndNodeConsumers": true,
+      "browserProof": {
+        "actualModuleWorker": true,
+        "browserNativeWebSocket": true,
+        "commonNeonHandle": true,
+        "selectedWebSocketSensor": true,
+        "wsFrameFragmentation": true,
+        "mixedRtspAndMedia": true,
+        "negotiatedNonconsecutiveChannels": true,
+        "nativeBigintClocks": true,
+        "prePlayMedia": true,
+        "sourceOwnership": true,
+        "rawRtpBytes": true,
+        "readings": 2,
+        "optionalBackendsInstalled": 0,
+        "browserVersion": "156.0.4314.42",
+        "physicalNeon": false
+      },
+      "fullSuiteRerun": false,
+      "physicalNeon": false,
+      "sustainedThroughput": false,
+      "optionalBackendsInstalled": 0,
+      "sourcePeer": "Original Node builtins-only RFC6455/RTSP simulator,not a production server/backend",
+      "archiveBoundary": "packages/health-codec/package-boundary-evidence.json",
+      "isolatedImports": 146,
+      "selectedInstalledPackages": 3,
+      "httpHosts": 19,
+      "neonWebSocketWorkerHttp": true,
+      "neonWebSocketNative": true,
+      "allSixArchivesClean": true,
+      "credentialScan": "passed",
+      "iconHashesChecked": 80
+    }
+  },
+  "standards": [
+    {
+      "url": "https://www.rfc-editor.org/rfc/rfc2326.txt",
+      "sha256": "1b72124761d99b8d4ed72fee82d4a3c4a7c153a368702b8221de02a42da93038",
+      "sections": [
+        "4",
+        "7",
+        "10.12",
+        "12.17",
+        "12.40"
+      ],
+      "redistributed": false
+    },
+    {
+      "url": "https://www.rfc-editor.org/rfc/rfc6455.txt",
+      "sha256": "765775326aee0ecca9b04bde3fd1f52932d498e33e34e428bd61b8a24da0fa3b",
+      "sections": [
+        "4.1",
+        "5.4",
+        "5.6"
+      ],
+      "redistributed": false
+    }
+  ]
+}

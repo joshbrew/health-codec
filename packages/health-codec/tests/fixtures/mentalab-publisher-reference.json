@@ -1,0 +1,3655 @@
+{
+  "sourceBlob": "ef3ed514bdfe2256b3e31f5475e7304b6c3c543b",
+  "sourceCommit": "e0263d7af468c85e9661d337a82b03a2a1646835",
+  "probe": "audited AST publisher definitions with synthetic pylsl/settings/packet sinks",
+  "cases": [
+    {
+      "config": {
+        "kind": "exg",
+        "uid": "reference-Explore_Reference_ExG",
+        "deviceName": "Explore_Reference",
+        "channelNames": [
+          "ch1",
+          "ch2",
+          "ch3",
+          "ch4"
+        ],
+        "sampleRateHz": 250,
+        "eeg": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "descriptor": {
+        "id": "reference-Explore_Reference_ExG",
+        "kind": "lsl",
+        "name": "Explore_Reference_ExG",
+        "sampleRateHz": 250,
+        "clockId": "lsl-source:reference-Explore_Reference_ExG",
+        "channels": [
+          {
+            "key": "channel:0",
+            "label": "ch1",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:1",
+            "label": "ch2",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:2",
+            "label": "ch3",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:3",
+            "label": "ch4",
+            "unit": "uV"
+          }
+        ],
+        "metadata": {
+          "uid": "reference-Explore_Reference_ExG",
+          "sourceId": "Explore_Reference_ExG",
+          "type": "ExG",
+          "format": "float32",
+          "libraryVersion": 11707,
+          "xml": "<info><name>Explore_Reference_ExG</name><type>ExG</type><channel_count>4</channel_count><nominal_srate>250</nominal_srate><channel_format>float32</channel_format><source_id>Explore_Reference_ExG</source_id><uid>reference-Explore_Reference_ExG</uid><desc><manufacturer>Mentalab</manufacturer><channels><channel><name>ch1</name><unit>uV</unit><type>ExG</type></channel><channel><name>ch2</name><unit>uV</unit><type>ExG</type></channel><channel><name>ch3</name><unit>uV</unit><type>ExG</type></channel><channel><name>ch4</name><unit>uV</unit><type>ExG</type></channel></channels></desc></info>"
+        }
+      },
+      "calls": [
+        {
+          "method": "push_chunk",
+          "args": [
+            [
+              [
+                0.25,
+                1.25,
+                2.25,
+                3.25
+              ],
+              [
+                0.5,
+                1.5,
+                2.5,
+                3.5
+              ]
+            ]
+          ],
+          "kwargs": {}
+        }
+      ]
+    },
+    {
+      "config": {
+        "kind": "orientation",
+        "uid": "reference-Explore_Reference_ORN",
+        "deviceName": "Explore_Reference",
+        "channelCount": 9
+      },
+      "descriptor": {
+        "id": "reference-Explore_Reference_ORN",
+        "kind": "lsl",
+        "name": "Explore_Reference_ORN",
+        "sampleRateHz": 20,
+        "clockId": "lsl-source:reference-Explore_Reference_ORN",
+        "channels": [
+          {
+            "key": "channel:0",
+            "label": "ax",
+            "unit": "mg"
+          },
+          {
+            "key": "channel:1",
+            "label": "ay",
+            "unit": "mg"
+          },
+          {
+            "key": "channel:2",
+            "label": "az",
+            "unit": "mg"
+          },
+          {
+            "key": "channel:3",
+            "label": "gx",
+            "unit": "mdps"
+          },
+          {
+            "key": "channel:4",
+            "label": "gy",
+            "unit": "mdps"
+          },
+          {
+            "key": "channel:5",
+            "label": "gz",
+            "unit": "mdps"
+          },
+          {
+            "key": "channel:6",
+            "label": "mx",
+            "unit": "mgauss"
+          },
+          {
+            "key": "channel:7",
+            "label": "my",
+            "unit": "mgauss"
+          },
+          {
+            "key": "channel:8",
+            "label": "mz",
+            "unit": "mgauss"
+          }
+        ],
+        "metadata": {
+          "uid": "reference-Explore_Reference_ORN",
+          "sourceId": "Explore_Reference_ORN",
+          "type": "ORN",
+          "format": "float32",
+          "libraryVersion": 11707,
+          "xml": "<info><name>Explore_Reference_ORN</name><type>ORN</type><channel_count>9</channel_count><nominal_srate>20</nominal_srate><channel_format>float32</channel_format><source_id>Explore_Reference_ORN</source_id><uid>reference-Explore_Reference_ORN</uid><desc><manufacturer>Mentalab</manufacturer><channels><channel><name>ax</name><unit>mg</unit><type>ORN</type></channel><channel><name>ay</name><unit>mg</unit><type>ORN</type></channel><channel><name>az</name><unit>mg</unit><type>ORN</type></channel><channel><name>gx</name><unit>mdps</unit><type>ORN</type></channel><channel><name>gy</name><unit>mdps</unit><type>ORN</type></channel><channel><name>gz</name><unit>mdps</unit><type>ORN</type></channel><channel><name>mx</name><unit>mgauss</unit><type>ORN</type></channel><channel><name>my</name><unit>mgauss</unit><type>ORN</type></channel><channel><name>mz</name><unit>mgauss</unit><type>ORN</type></channel><channel><name>quat_w</name><unit>1</unit><type>ORN</type></channel><channel><name>quat_x</name><unit>1</unit><type>ORN</type></channel><channel><name>quat_y</name><unit>1</unit><type>ORN</type></channel><channel><name>quat_z</name><unit>1</unit><type>ORN</type></channel></channels></desc></info>"
+        }
+      },
+      "calls": [
+        {
+          "method": "push_sample",
+          "args": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ]
+          ],
+          "kwargs": {}
+        }
+      ]
+    },
+    {
+      "config": {
+        "kind": "markers",
+        "uid": "reference-Explore_Reference_Marker",
+        "deviceName": "Explore_Reference"
+      },
+      "descriptor": {
+        "id": "reference-Explore_Reference_Marker",
+        "kind": "lsl",
+        "name": "Explore_Reference_Marker",
+        "sampleRateHz": 0,
+        "clockId": "lsl-source:reference-Explore_Reference_Marker",
+        "channels": [
+          {
+            "key": "channel:0",
+            "label": "Channel 1",
+            "unit": "unknown"
+          }
+        ],
+        "metadata": {
+          "uid": "reference-Explore_Reference_Marker",
+          "sourceId": "Explore_Reference_Markers",
+          "type": "Markers",
+          "format": "string",
+          "libraryVersion": 11707,
+          "xml": "<info><name>Explore_Reference_Marker</name><type>Markers</type><channel_count>1</channel_count><nominal_srate>0</nominal_srate><channel_format>string</channel_format><source_id>Explore_Reference_Markers</source_id><uid>reference-Explore_Reference_Marker</uid><desc /></info>"
+        }
+      },
+      "calls": [
+        {
+          "method": "push_sample",
+          "args": [
+            [
+              "sw_7"
+            ]
+          ],
+          "kwargs": {}
+        }
+      ]
+    },
+    {
+      "config": {
+        "kind": "exg",
+        "uid": "reference-Explore_Reference_ExG",
+        "deviceName": "Explore_Reference",
+        "channelNames": [
+          "ch1",
+          "ch2",
+          "ch3",
+          "ch4"
+        ],
+        "sampleRateHz": 500,
+        "eeg": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "descriptor": {
+        "id": "reference-Explore_Reference_ExG",
+        "kind": "lsl",
+        "name": "Explore_Reference_ExG",
+        "sampleRateHz": 500,
+        "clockId": "lsl-source:reference-Explore_Reference_ExG",
+        "channels": [
+          {
+            "key": "channel:0",
+            "label": "ch1",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:1",
+            "label": "ch2",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:2",
+            "label": "ch3",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:3",
+            "label": "ch4",
+            "unit": "uV"
+          }
+        ],
+        "metadata": {
+          "uid": "reference-Explore_Reference_ExG",
+          "sourceId": "Explore_Reference_ExG",
+          "type": "ExG",
+          "format": "float32",
+          "libraryVersion": 11707,
+          "xml": "<info><name>Explore_Reference_ExG</name><type>ExG</type><channel_count>4</channel_count><nominal_srate>500</nominal_srate><channel_format>float32</channel_format><source_id>Explore_Reference_ExG</source_id><uid>reference-Explore_Reference_ExG</uid><desc><manufacturer>Mentalab</manufacturer><channels><channel><name>ch1</name><unit>uV</unit><type>ExG</type></channel><channel><name>ch2</name><unit>uV</unit><type>ExG</type></channel><channel><name>ch3</name><unit>uV</unit><type>ExG</type></channel><channel><name>ch4</name><unit>uV</unit><type>ExG</type></channel></channels></desc></info>"
+        }
+      },
+      "calls": [
+        {
+          "method": "push_chunk",
+          "args": [
+            [
+              [
+                0.25,
+                1.25,
+                2.25,
+                3.25
+              ],
+              [
+                0.5,
+                1.5,
+                2.5,
+                3.5
+              ]
+            ]
+          ],
+          "kwargs": {}
+        }
+      ]
+    },
+    {
+      "config": {
+        "kind": "orientation",
+        "uid": "reference-Explore_Reference_ORN",
+        "deviceName": "Explore_Reference",
+        "channelCount": 9
+      },
+      "descriptor": {
+        "id": "reference-Explore_Reference_ORN",
+        "kind": "lsl",
+        "name": "Explore_Reference_ORN",
+        "sampleRateHz": 20,
+        "clockId": "lsl-source:reference-Explore_Reference_ORN",
+        "channels": [
+          {
+            "key": "channel:0",
+            "label": "ax",
+            "unit": "mg"
+          },
+          {
+            "key": "channel:1",
+            "label": "ay",
+            "unit": "mg"
+          },
+          {
+            "key": "channel:2",
+            "label": "az",
+            "unit": "mg"
+          },
+          {
+            "key": "channel:3",
+            "label": "gx",
+            "unit": "mdps"
+          },
+          {
+            "key": "channel:4",
+            "label": "gy",
+            "unit": "mdps"
+          },
+          {
+            "key": "channel:5",
+            "label": "gz",
+            "unit": "mdps"
+          },
+          {
+            "key": "channel:6",
+            "label": "mx",
+            "unit": "mgauss"
+          },
+          {
+            "key": "channel:7",
+            "label": "my",
+            "unit": "mgauss"
+          },
+          {
+            "key": "channel:8",
+            "label": "mz",
+            "unit": "mgauss"
+          }
+        ],
+        "metadata": {
+          "uid": "reference-Explore_Reference_ORN",
+          "sourceId": "Explore_Reference_ORN",
+          "type": "ORN",
+          "format": "float32",
+          "libraryVersion": 11707,
+          "xml": "<info><name>Explore_Reference_ORN</name><type>ORN</type><channel_count>9</channel_count><nominal_srate>20</nominal_srate><channel_format>float32</channel_format><source_id>Explore_Reference_ORN</source_id><uid>reference-Explore_Reference_ORN</uid><desc><manufacturer>Mentalab</manufacturer><channels><channel><name>ax</name><unit>mg</unit><type>ORN</type></channel><channel><name>ay</name><unit>mg</unit><type>ORN</type></channel><channel><name>az</name><unit>mg</unit><type>ORN</type></channel><channel><name>gx</name><unit>mdps</unit><type>ORN</type></channel><channel><name>gy</name><unit>mdps</unit><type>ORN</type></channel><channel><name>gz</name><unit>mdps</unit><type>ORN</type></channel><channel><name>mx</name><unit>mgauss</unit><type>ORN</type></channel><channel><name>my</name><unit>mgauss</unit><type>ORN</type></channel><channel><name>mz</name><unit>mgauss</unit><type>ORN</type></channel><channel><name>quat_w</name><unit>1</unit><type>ORN</type></channel><channel><name>quat_x</name><unit>1</unit><type>ORN</type></channel><channel><name>quat_y</name><unit>1</unit><type>ORN</type></channel><channel><name>quat_z</name><unit>1</unit><type>ORN</type></channel></channels></desc></info>"
+        }
+      },
+      "calls": [
+        {
+          "method": "push_sample",
+          "args": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ]
+          ],
+          "kwargs": {}
+        }
+      ]
+    },
+    {
+      "config": {
+        "kind": "markers",
+        "uid": "reference-Explore_Reference_Marker",
+        "deviceName": "Explore_Reference"
+      },
+      "descriptor": {
+        "id": "reference-Explore_Reference_Marker",
+        "kind": "lsl",
+        "name": "Explore_Reference_Marker",
+        "sampleRateHz": 0,
+        "clockId": "lsl-source:reference-Explore_Reference_Marker",
+        "channels": [
+          {
+            "key": "channel:0",
+            "label": "Channel 1",
+            "unit": "unknown"
+          }
+        ],
+        "metadata": {
+          "uid": "reference-Explore_Reference_Marker",
+          "sourceId": "Explore_Reference_Markers",
+          "type": "Markers",
+          "format": "string",
+          "libraryVersion": 11707,
+          "xml": "<info><name>Explore_Reference_Marker</name><type>Markers</type><channel_count>1</channel_count><nominal_srate>0</nominal_srate><channel_format>string</channel_format><source_id>Explore_Reference_Markers</source_id><uid>reference-Explore_Reference_Marker</uid><desc /></info>"
+        }
+      },
+      "calls": [
+        {
+          "method": "push_sample",
+          "args": [
+            [
+              "sw_7"
+            ]
+          ],
+          "kwargs": {}
+        }
+      ]
+    },
+    {
+      "config": {
+        "kind": "exg",
+        "uid": "reference-Explore_Reference_ExG",
+        "deviceName": "Explore_Reference",
+        "channelNames": [
+          "custom0",
+          "custom2",
+          "custom5",
+          "custom7"
+        ],
+        "sampleRateHz": 250,
+        "eeg": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "descriptor": {
+        "id": "reference-Explore_Reference_ExG",
+        "kind": "lsl",
+        "name": "Explore_Reference_ExG",
+        "sampleRateHz": 250,
+        "clockId": "lsl-source:reference-Explore_Reference_ExG",
+        "channels": [
+          {
+            "key": "channel:0",
+            "label": "custom0",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:1",
+            "label": "custom2",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:2",
+            "label": "custom5",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:3",
+            "label": "custom7",
+            "unit": "uV"
+          }
+        ],
+        "metadata": {
+          "uid": "reference-Explore_Reference_ExG",
+          "sourceId": "Explore_Reference_ExG",
+          "type": "ExG",
+          "format": "float32",
+          "libraryVersion": 11707,
+          "xml": "<info><name>Explore_Reference_ExG</name><type>ExG</type><channel_count>4</channel_count><nominal_srate>250</nominal_srate><channel_format>float32</channel_format><source_id>Explore_Reference_ExG</source_id><uid>reference-Explore_Reference_ExG</uid><desc><manufacturer>Mentalab</manufacturer><channels><channel><name>custom0</name><unit>uV</unit><type>ExG</type></channel><channel><name>custom2</name><unit>uV</unit><type>ExG</type></channel><channel><name>custom5</name><unit>uV</unit><type>ExG</type></channel><channel><name>custom7</name><unit>uV</unit><type>ExG</type></channel></channels></desc></info>"
+        }
+      },
+      "calls": [
+        {
+          "method": "push_chunk",
+          "args": [
+            [
+              [
+                0.25,
+                2.25,
+                5.25,
+                7.25
+              ],
+              [
+                0.5,
+                2.5,
+                5.5,
+                7.5
+              ]
+            ]
+          ],
+          "kwargs": {}
+        }
+      ]
+    },
+    {
+      "config": {
+        "kind": "orientation",
+        "uid": "reference-Explore_Reference_ORN",
+        "deviceName": "Explore_Reference",
+        "channelCount": 9
+      },
+      "descriptor": {
+        "id": "reference-Explore_Reference_ORN",
+        "kind": "lsl",
+        "name": "Explore_Reference_ORN",
+        "sampleRateHz": 20,
+        "clockId": "lsl-source:reference-Explore_Reference_ORN",
+        "channels": [
+          {
+            "key": "channel:0",
+            "label": "ax",
+            "unit": "mg"
+          },
+          {
+            "key": "channel:1",
+            "label": "ay",
+            "unit": "mg"
+          },
+          {
+            "key": "channel:2",
+            "label": "az",
+            "unit": "mg"
+          },
+          {
+            "key": "channel:3",
+            "label": "gx",
+            "unit": "mdps"
+          },
+          {
+            "key": "channel:4",
+            "label": "gy",
+            "unit": "mdps"
+          },
+          {
+            "key": "channel:5",
+            "label": "gz",
+            "unit": "mdps"
+          },
+          {
+            "key": "channel:6",
+            "label": "mx",
+            "unit": "mgauss"
+          },
+          {
+            "key": "channel:7",
+            "label": "my",
+            "unit": "mgauss"
+          },
+          {
+            "key": "channel:8",
+            "label": "mz",
+            "unit": "mgauss"
+          }
+        ],
+        "metadata": {
+          "uid": "reference-Explore_Reference_ORN",
+          "sourceId": "Explore_Reference_ORN",
+          "type": "ORN",
+          "format": "float32",
+          "libraryVersion": 11707,
+          "xml": "<info><name>Explore_Reference_ORN</name><type>ORN</type><channel_count>9</channel_count><nominal_srate>20</nominal_srate><channel_format>float32</channel_format><source_id>Explore_Reference_ORN</source_id><uid>reference-Explore_Reference_ORN</uid><desc><manufacturer>Mentalab</manufacturer><channels><channel><name>ax</name><unit>mg</unit><type>ORN</type></channel><channel><name>ay</name><unit>mg</unit><type>ORN</type></channel><channel><name>az</name><unit>mg</unit><type>ORN</type></channel><channel><name>gx</name><unit>mdps</unit><type>ORN</type></channel><channel><name>gy</name><unit>mdps</unit><type>ORN</type></channel><channel><name>gz</name><unit>mdps</unit><type>ORN</type></channel><channel><name>mx</name><unit>mgauss</unit><type>ORN</type></channel><channel><name>my</name><unit>mgauss</unit><type>ORN</type></channel><channel><name>mz</name><unit>mgauss</unit><type>ORN</type></channel><channel><name>quat_w</name><unit>1</unit><type>ORN</type></channel><channel><name>quat_x</name><unit>1</unit><type>ORN</type></channel><channel><name>quat_y</name><unit>1</unit><type>ORN</type></channel><channel><name>quat_z</name><unit>1</unit><type>ORN</type></channel></channels></desc></info>"
+        }
+      },
+      "calls": [
+        {
+          "method": "push_sample",
+          "args": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ]
+          ],
+          "kwargs": {}
+        }
+      ]
+    },
+    {
+      "config": {
+        "kind": "markers",
+        "uid": "reference-Explore_Reference_Marker",
+        "deviceName": "Explore_Reference"
+      },
+      "descriptor": {
+        "id": "reference-Explore_Reference_Marker",
+        "kind": "lsl",
+        "name": "Explore_Reference_Marker",
+        "sampleRateHz": 0,
+        "clockId": "lsl-source:reference-Explore_Reference_Marker",
+        "channels": [
+          {
+            "key": "channel:0",
+            "label": "Channel 1",
+            "unit": "unknown"
+          }
+        ],
+        "metadata": {
+          "uid": "reference-Explore_Reference_Marker",
+          "sourceId": "Explore_Reference_Markers",
+          "type": "Markers",
+          "format": "string",
+          "libraryVersion": 11707,
+          "xml": "<info><name>Explore_Reference_Marker</name><type>Markers</type><channel_count>1</channel_count><nominal_srate>0</nominal_srate><channel_format>string</channel_format><source_id>Explore_Reference_Markers</source_id><uid>reference-Explore_Reference_Marker</uid><desc /></info>"
+        }
+      },
+      "calls": [
+        {
+          "method": "push_sample",
+          "args": [
+            [
+              "sw_7"
+            ]
+          ],
+          "kwargs": {}
+        }
+      ]
+    },
+    {
+      "config": {
+        "kind": "exg",
+        "uid": "reference-Explore_Reference_ExG",
+        "deviceName": "Explore_Reference",
+        "channelNames": [
+          "custom0",
+          "custom2",
+          "custom5",
+          "custom7"
+        ],
+        "sampleRateHz": 500,
+        "eeg": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "descriptor": {
+        "id": "reference-Explore_Reference_ExG",
+        "kind": "lsl",
+        "name": "Explore_Reference_ExG",
+        "sampleRateHz": 500,
+        "clockId": "lsl-source:reference-Explore_Reference_ExG",
+        "channels": [
+          {
+            "key": "channel:0",
+            "label": "custom0",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:1",
+            "label": "custom2",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:2",
+            "label": "custom5",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:3",
+            "label": "custom7",
+            "unit": "uV"
+          }
+        ],
+        "metadata": {
+          "uid": "reference-Explore_Reference_ExG",
+          "sourceId": "Explore_Reference_ExG",
+          "type": "ExG",
+          "format": "float32",
+          "libraryVersion": 11707,
+          "xml": "<info><name>Explore_Reference_ExG</name><type>ExG</type><channel_count>4</channel_count><nominal_srate>500</nominal_srate><channel_format>float32</channel_format><source_id>Explore_Reference_ExG</source_id><uid>reference-Explore_Reference_ExG</uid><desc><manufacturer>Mentalab</manufacturer><channels><channel><name>custom0</name><unit>uV</unit><type>ExG</type></channel><channel><name>custom2</name><unit>uV</unit><type>ExG</type></channel><channel><name>custom5</name><unit>uV</unit><type>ExG</type></channel><channel><name>custom7</name><unit>uV</unit><type>ExG</type></channel></channels></desc></info>"
+        }
+      },
+      "calls": [
+        {
+          "method": "push_chunk",
+          "args": [
+            [
+              [
+                0.25,
+                2.25,
+                5.25,
+                7.25
+              ],
+              [
+                0.5,
+                2.5,
+                5.5,
+                7.5
+              ]
+            ]
+          ],
+          "kwargs": {}
+        }
+      ]
+    },
+    {
+      "config": {
+        "kind": "orientation",
+        "uid": "reference-Explore_Reference_ORN",
+        "deviceName": "Explore_Reference",
+        "channelCount": 9
+      },
+      "descriptor": {
+        "id": "reference-Explore_Reference_ORN",
+        "kind": "lsl",
+        "name": "Explore_Reference_ORN",
+        "sampleRateHz": 20,
+        "clockId": "lsl-source:reference-Explore_Reference_ORN",
+        "channels": [
+          {
+            "key": "channel:0",
+            "label": "ax",
+            "unit": "mg"
+          },
+          {
+            "key": "channel:1",
+            "label": "ay",
+            "unit": "mg"
+          },
+          {
+            "key": "channel:2",
+            "label": "az",
+            "unit": "mg"
+          },
+          {
+            "key": "channel:3",
+            "label": "gx",
+            "unit": "mdps"
+          },
+          {
+            "key": "channel:4",
+            "label": "gy",
+            "unit": "mdps"
+          },
+          {
+            "key": "channel:5",
+            "label": "gz",
+            "unit": "mdps"
+          },
+          {
+            "key": "channel:6",
+            "label": "mx",
+            "unit": "mgauss"
+          },
+          {
+            "key": "channel:7",
+            "label": "my",
+            "unit": "mgauss"
+          },
+          {
+            "key": "channel:8",
+            "label": "mz",
+            "unit": "mgauss"
+          }
+        ],
+        "metadata": {
+          "uid": "reference-Explore_Reference_ORN",
+          "sourceId": "Explore_Reference_ORN",
+          "type": "ORN",
+          "format": "float32",
+          "libraryVersion": 11707,
+          "xml": "<info><name>Explore_Reference_ORN</name><type>ORN</type><channel_count>9</channel_count><nominal_srate>20</nominal_srate><channel_format>float32</channel_format><source_id>Explore_Reference_ORN</source_id><uid>reference-Explore_Reference_ORN</uid><desc><manufacturer>Mentalab</manufacturer><channels><channel><name>ax</name><unit>mg</unit><type>ORN</type></channel><channel><name>ay</name><unit>mg</unit><type>ORN</type></channel><channel><name>az</name><unit>mg</unit><type>ORN</type></channel><channel><name>gx</name><unit>mdps</unit><type>ORN</type></channel><channel><name>gy</name><unit>mdps</unit><type>ORN</type></channel><channel><name>gz</name><unit>mdps</unit><type>ORN</type></channel><channel><name>mx</name><unit>mgauss</unit><type>ORN</type></channel><channel><name>my</name><unit>mgauss</unit><type>ORN</type></channel><channel><name>mz</name><unit>mgauss</unit><type>ORN</type></channel><channel><name>quat_w</name><unit>1</unit><type>ORN</type></channel><channel><name>quat_x</name><unit>1</unit><type>ORN</type></channel><channel><name>quat_y</name><unit>1</unit><type>ORN</type></channel><channel><name>quat_z</name><unit>1</unit><type>ORN</type></channel></channels></desc></info>"
+        }
+      },
+      "calls": [
+        {
+          "method": "push_sample",
+          "args": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ]
+          ],
+          "kwargs": {}
+        }
+      ]
+    },
+    {
+      "config": {
+        "kind": "markers",
+        "uid": "reference-Explore_Reference_Marker",
+        "deviceName": "Explore_Reference"
+      },
+      "descriptor": {
+        "id": "reference-Explore_Reference_Marker",
+        "kind": "lsl",
+        "name": "Explore_Reference_Marker",
+        "sampleRateHz": 0,
+        "clockId": "lsl-source:reference-Explore_Reference_Marker",
+        "channels": [
+          {
+            "key": "channel:0",
+            "label": "Channel 1",
+            "unit": "unknown"
+          }
+        ],
+        "metadata": {
+          "uid": "reference-Explore_Reference_Marker",
+          "sourceId": "Explore_Reference_Markers",
+          "type": "Markers",
+          "format": "string",
+          "libraryVersion": 11707,
+          "xml": "<info><name>Explore_Reference_Marker</name><type>Markers</type><channel_count>1</channel_count><nominal_srate>0</nominal_srate><channel_format>string</channel_format><source_id>Explore_Reference_Markers</source_id><uid>reference-Explore_Reference_Marker</uid><desc /></info>"
+        }
+      },
+      "calls": [
+        {
+          "method": "push_sample",
+          "args": [
+            [
+              "sw_7"
+            ]
+          ],
+          "kwargs": {}
+        }
+      ]
+    },
+    {
+      "config": {
+        "kind": "exg",
+        "uid": "reference-Explore_Reference_ExG",
+        "deviceName": "Explore_Reference",
+        "channelNames": [
+          "custom0",
+          "custom1",
+          "custom2",
+          "custom3",
+          "custom4",
+          "custom5",
+          "custom6",
+          "custom7",
+          "custom8",
+          "custom9",
+          "custom10",
+          "custom11",
+          "custom12",
+          "custom13",
+          "custom14",
+          "custom15",
+          "custom16",
+          "custom17",
+          "custom18",
+          "custom19",
+          "custom20",
+          "custom21",
+          "custom22",
+          "custom23",
+          "custom24",
+          "custom25",
+          "custom26",
+          "custom27",
+          "custom28",
+          "custom29",
+          "custom30",
+          "custom31"
+        ],
+        "sampleRateHz": 250,
+        "eeg": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31
+        ]
+      },
+      "descriptor": {
+        "id": "reference-Explore_Reference_ExG",
+        "kind": "lsl",
+        "name": "Explore_Reference_ExG",
+        "sampleRateHz": 250,
+        "clockId": "lsl-source:reference-Explore_Reference_ExG",
+        "channels": [
+          {
+            "key": "channel:0",
+            "label": "custom0",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:1",
+            "label": "custom1",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:2",
+            "label": "custom2",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:3",
+            "label": "custom3",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:4",
+            "label": "custom4",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:5",
+            "label": "custom5",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:6",
+            "label": "custom6",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:7",
+            "label": "custom7",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:8",
+            "label": "custom8",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:9",
+            "label": "custom9",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:10",
+            "label": "custom10",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:11",
+            "label": "custom11",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:12",
+            "label": "custom12",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:13",
+            "label": "custom13",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:14",
+            "label": "custom14",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:15",
+            "label": "custom15",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:16",
+            "label": "custom16",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:17",
+            "label": "custom17",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:18",
+            "label": "custom18",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:19",
+            "label": "custom19",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:20",
+            "label": "custom20",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:21",
+            "label": "custom21",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:22",
+            "label": "custom22",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:23",
+            "label": "custom23",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:24",
+            "label": "custom24",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:25",
+            "label": "custom25",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:26",
+            "label": "custom26",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:27",
+            "label": "custom27",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:28",
+            "label": "custom28",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:29",
+            "label": "custom29",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:30",
+            "label": "custom30",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:31",
+            "label": "custom31",
+            "unit": "uV"
+          }
+        ],
+        "metadata": {
+          "uid": "reference-Explore_Reference_ExG",
+          "sourceId": "Explore_Reference_ExG",
+          "type": "ExG",
+          "format": "float32",
+          "libraryVersion": 11707,
+          "xml": "<info><name>Explore_Reference_ExG</name><type>ExG</type><channel_count>32</channel_count><nominal_srate>250</nominal_srate><channel_format>float32</channel_format><source_id>Explore_Reference_ExG</source_id><uid>reference-Explore_Reference_ExG</uid><desc><manufacturer>Mentalab</manufacturer><channels><channel><name>custom0</name><unit>uV</unit><type>ExG</type></channel><channel><name>custom1</name><unit>uV</unit><type>ExG</type></channel><channel><name>custom2</name><unit>uV</unit><type>ExG</type></channel><channel><name>custom3</name><unit>uV</unit><type>ExG</type></channel><channel><name>custom4</name><unit>uV</unit><type>ExG</type></channel><channel><name>custom5</name><unit>uV</unit><type>ExG</type></channel><channel><name>custom6</name><unit>uV</unit><type>ExG</type></channel><channel><name>custom7</name><unit>uV</unit><type>ExG</type></channel><channel><name>custom8</name><unit>uV</unit><type>ExG</type></channel><channel><name>custom9</name><unit>uV</unit><type>ExG</type></channel><channel><name>custom10</name><unit>uV</unit><type>ExG</type></channel><channel><name>custom11</name><unit>uV</unit><type>ExG</type></channel><channel><name>custom12</name><unit>uV</unit><type>ExG</type></channel><channel><name>custom13</name><unit>uV</unit><type>ExG</type></channel><channel><name>custom14</name><unit>uV</unit><type>ExG</type></channel><channel><name>custom15</name><unit>uV</unit><type>ExG</type></channel><channel><name>custom16</name><unit>uV</unit><type>ExG</type></channel><channel><name>custom17</name><unit>uV</unit><type>ExG</type></channel><channel><name>custom18</name><unit>uV</unit><type>ExG</type></channel><channel><name>custom19</name><unit>uV</unit><type>ExG</type></channel><channel><name>custom20</name><unit>uV</unit><type>ExG</type></channel><channel><name>custom21</name><unit>uV</unit><type>ExG</type></channel><channel><name>custom22</name><unit>uV</unit><type>ExG</type></channel><channel><name>custom23</name><unit>uV</unit><type>ExG</type></channel><channel><name>custom24</name><unit>uV</unit><type>ExG</type></channel><channel><name>custom25</name><unit>uV</unit><type>ExG</type></channel><channel><name>custom26</name><unit>uV</unit><type>ExG</type></channel><channel><name>custom27</name><unit>uV</unit><type>ExG</type></channel><channel><name>custom28</name><unit>uV</unit><type>ExG</type></channel><channel><name>custom29</name><unit>uV</unit><type>ExG</type></channel><channel><name>custom30</name><unit>uV</unit><type>ExG</type></channel><channel><name>custom31</name><unit>uV</unit><type>ExG</type></channel></channels></desc></info>"
+        }
+      },
+      "calls": [
+        {
+          "method": "push_chunk",
+          "args": [
+            [
+              [
+                0.25,
+                1.25,
+                2.25,
+                3.25,
+                4.25,
+                5.25,
+                6.25,
+                7.25,
+                8.25,
+                9.25,
+                10.25,
+                11.25,
+                12.25,
+                13.25,
+                14.25,
+                15.25,
+                16.25,
+                17.25,
+                18.25,
+                19.25,
+                20.25,
+                21.25,
+                22.25,
+                23.25,
+                24.25,
+                25.25,
+                26.25,
+                27.25,
+                28.25,
+                29.25,
+                30.25,
+                31.25
+              ],
+              [
+                0.5,
+                1.5,
+                2.5,
+                3.5,
+                4.5,
+                5.5,
+                6.5,
+                7.5,
+                8.5,
+                9.5,
+                10.5,
+                11.5,
+                12.5,
+                13.5,
+                14.5,
+                15.5,
+                16.5,
+                17.5,
+                18.5,
+                19.5,
+                20.5,
+                21.5,
+                22.5,
+                23.5,
+                24.5,
+                25.5,
+                26.5,
+                27.5,
+                28.5,
+                29.5,
+                30.5,
+                31.5
+              ]
+            ]
+          ],
+          "kwargs": {}
+        }
+      ]
+    },
+    {
+      "config": {
+        "kind": "orientation",
+        "uid": "reference-Explore_Reference_ORN",
+        "deviceName": "Explore_Reference",
+        "channelCount": 9
+      },
+      "descriptor": {
+        "id": "reference-Explore_Reference_ORN",
+        "kind": "lsl",
+        "name": "Explore_Reference_ORN",
+        "sampleRateHz": 20,
+        "clockId": "lsl-source:reference-Explore_Reference_ORN",
+        "channels": [
+          {
+            "key": "channel:0",
+            "label": "ax",
+            "unit": "mg"
+          },
+          {
+            "key": "channel:1",
+            "label": "ay",
+            "unit": "mg"
+          },
+          {
+            "key": "channel:2",
+            "label": "az",
+            "unit": "mg"
+          },
+          {
+            "key": "channel:3",
+            "label": "gx",
+            "unit": "mdps"
+          },
+          {
+            "key": "channel:4",
+            "label": "gy",
+            "unit": "mdps"
+          },
+          {
+            "key": "channel:5",
+            "label": "gz",
+            "unit": "mdps"
+          },
+          {
+            "key": "channel:6",
+            "label": "mx",
+            "unit": "mgauss"
+          },
+          {
+            "key": "channel:7",
+            "label": "my",
+            "unit": "mgauss"
+          },
+          {
+            "key": "channel:8",
+            "label": "mz",
+            "unit": "mgauss"
+          }
+        ],
+        "metadata": {
+          "uid": "reference-Explore_Reference_ORN",
+          "sourceId": "Explore_Reference_ORN",
+          "type": "ORN",
+          "format": "float32",
+          "libraryVersion": 11707,
+          "xml": "<info><name>Explore_Reference_ORN</name><type>ORN</type><channel_count>9</channel_count><nominal_srate>20</nominal_srate><channel_format>float32</channel_format><source_id>Explore_Reference_ORN</source_id><uid>reference-Explore_Reference_ORN</uid><desc><manufacturer>Mentalab</manufacturer><channels><channel><name>ax</name><unit>mg</unit><type>ORN</type></channel><channel><name>ay</name><unit>mg</unit><type>ORN</type></channel><channel><name>az</name><unit>mg</unit><type>ORN</type></channel><channel><name>gx</name><unit>mdps</unit><type>ORN</type></channel><channel><name>gy</name><unit>mdps</unit><type>ORN</type></channel><channel><name>gz</name><unit>mdps</unit><type>ORN</type></channel><channel><name>mx</name><unit>mgauss</unit><type>ORN</type></channel><channel><name>my</name><unit>mgauss</unit><type>ORN</type></channel><channel><name>mz</name><unit>mgauss</unit><type>ORN</type></channel><channel><name>quat_w</name><unit>1</unit><type>ORN</type></channel><channel><name>quat_x</name><unit>1</unit><type>ORN</type></channel><channel><name>quat_y</name><unit>1</unit><type>ORN</type></channel><channel><name>quat_z</name><unit>1</unit><type>ORN</type></channel></channels></desc></info>"
+        }
+      },
+      "calls": [
+        {
+          "method": "push_sample",
+          "args": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ]
+          ],
+          "kwargs": {}
+        }
+      ]
+    },
+    {
+      "config": {
+        "kind": "markers",
+        "uid": "reference-Explore_Reference_Marker",
+        "deviceName": "Explore_Reference"
+      },
+      "descriptor": {
+        "id": "reference-Explore_Reference_Marker",
+        "kind": "lsl",
+        "name": "Explore_Reference_Marker",
+        "sampleRateHz": 0,
+        "clockId": "lsl-source:reference-Explore_Reference_Marker",
+        "channels": [
+          {
+            "key": "channel:0",
+            "label": "Channel 1",
+            "unit": "unknown"
+          }
+        ],
+        "metadata": {
+          "uid": "reference-Explore_Reference_Marker",
+          "sourceId": "Explore_Reference_Markers",
+          "type": "Markers",
+          "format": "string",
+          "libraryVersion": 11707,
+          "xml": "<info><name>Explore_Reference_Marker</name><type>Markers</type><channel_count>1</channel_count><nominal_srate>0</nominal_srate><channel_format>string</channel_format><source_id>Explore_Reference_Markers</source_id><uid>reference-Explore_Reference_Marker</uid><desc /></info>"
+        }
+      },
+      "calls": [
+        {
+          "method": "push_sample",
+          "args": [
+            [
+              "sw_7"
+            ]
+          ],
+          "kwargs": {}
+        }
+      ]
+    },
+    {
+      "config": {
+        "kind": "exg",
+        "uid": "reference-Explore_Reference_ExG",
+        "deviceName": "Explore_Reference",
+        "channelNames": [
+          "custom0",
+          "custom1",
+          "custom2",
+          "custom3",
+          "custom4",
+          "custom5",
+          "custom6",
+          "custom7",
+          "custom8",
+          "custom9",
+          "custom10",
+          "custom11",
+          "custom12",
+          "custom13",
+          "custom14",
+          "custom15",
+          "custom16",
+          "custom17",
+          "custom18",
+          "custom19",
+          "custom20",
+          "custom21",
+          "custom22",
+          "custom23",
+          "custom24",
+          "custom25",
+          "custom26",
+          "custom27",
+          "custom28",
+          "custom29",
+          "custom30",
+          "custom31"
+        ],
+        "sampleRateHz": 500,
+        "eeg": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31
+        ]
+      },
+      "descriptor": {
+        "id": "reference-Explore_Reference_ExG",
+        "kind": "lsl",
+        "name": "Explore_Reference_ExG",
+        "sampleRateHz": 500,
+        "clockId": "lsl-source:reference-Explore_Reference_ExG",
+        "channels": [
+          {
+            "key": "channel:0",
+            "label": "custom0",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:1",
+            "label": "custom1",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:2",
+            "label": "custom2",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:3",
+            "label": "custom3",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:4",
+            "label": "custom4",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:5",
+            "label": "custom5",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:6",
+            "label": "custom6",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:7",
+            "label": "custom7",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:8",
+            "label": "custom8",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:9",
+            "label": "custom9",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:10",
+            "label": "custom10",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:11",
+            "label": "custom11",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:12",
+            "label": "custom12",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:13",
+            "label": "custom13",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:14",
+            "label": "custom14",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:15",
+            "label": "custom15",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:16",
+            "label": "custom16",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:17",
+            "label": "custom17",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:18",
+            "label": "custom18",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:19",
+            "label": "custom19",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:20",
+            "label": "custom20",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:21",
+            "label": "custom21",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:22",
+            "label": "custom22",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:23",
+            "label": "custom23",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:24",
+            "label": "custom24",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:25",
+            "label": "custom25",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:26",
+            "label": "custom26",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:27",
+            "label": "custom27",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:28",
+            "label": "custom28",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:29",
+            "label": "custom29",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:30",
+            "label": "custom30",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:31",
+            "label": "custom31",
+            "unit": "uV"
+          }
+        ],
+        "metadata": {
+          "uid": "reference-Explore_Reference_ExG",
+          "sourceId": "Explore_Reference_ExG",
+          "type": "ExG",
+          "format": "float32",
+          "libraryVersion": 11707,
+          "xml": "<info><name>Explore_Reference_ExG</name><type>ExG</type><channel_count>32</channel_count><nominal_srate>500</nominal_srate><channel_format>float32</channel_format><source_id>Explore_Reference_ExG</source_id><uid>reference-Explore_Reference_ExG</uid><desc><manufacturer>Mentalab</manufacturer><channels><channel><name>custom0</name><unit>uV</unit><type>ExG</type></channel><channel><name>custom1</name><unit>uV</unit><type>ExG</type></channel><channel><name>custom2</name><unit>uV</unit><type>ExG</type></channel><channel><name>custom3</name><unit>uV</unit><type>ExG</type></channel><channel><name>custom4</name><unit>uV</unit><type>ExG</type></channel><channel><name>custom5</name><unit>uV</unit><type>ExG</type></channel><channel><name>custom6</name><unit>uV</unit><type>ExG</type></channel><channel><name>custom7</name><unit>uV</unit><type>ExG</type></channel><channel><name>custom8</name><unit>uV</unit><type>ExG</type></channel><channel><name>custom9</name><unit>uV</unit><type>ExG</type></channel><channel><name>custom10</name><unit>uV</unit><type>ExG</type></channel><channel><name>custom11</name><unit>uV</unit><type>ExG</type></channel><channel><name>custom12</name><unit>uV</unit><type>ExG</type></channel><channel><name>custom13</name><unit>uV</unit><type>ExG</type></channel><channel><name>custom14</name><unit>uV</unit><type>ExG</type></channel><channel><name>custom15</name><unit>uV</unit><type>ExG</type></channel><channel><name>custom16</name><unit>uV</unit><type>ExG</type></channel><channel><name>custom17</name><unit>uV</unit><type>ExG</type></channel><channel><name>custom18</name><unit>uV</unit><type>ExG</type></channel><channel><name>custom19</name><unit>uV</unit><type>ExG</type></channel><channel><name>custom20</name><unit>uV</unit><type>ExG</type></channel><channel><name>custom21</name><unit>uV</unit><type>ExG</type></channel><channel><name>custom22</name><unit>uV</unit><type>ExG</type></channel><channel><name>custom23</name><unit>uV</unit><type>ExG</type></channel><channel><name>custom24</name><unit>uV</unit><type>ExG</type></channel><channel><name>custom25</name><unit>uV</unit><type>ExG</type></channel><channel><name>custom26</name><unit>uV</unit><type>ExG</type></channel><channel><name>custom27</name><unit>uV</unit><type>ExG</type></channel><channel><name>custom28</name><unit>uV</unit><type>ExG</type></channel><channel><name>custom29</name><unit>uV</unit><type>ExG</type></channel><channel><name>custom30</name><unit>uV</unit><type>ExG</type></channel><channel><name>custom31</name><unit>uV</unit><type>ExG</type></channel></channels></desc></info>"
+        }
+      },
+      "calls": [
+        {
+          "method": "push_chunk",
+          "args": [
+            [
+              [
+                0.25,
+                1.25,
+                2.25,
+                3.25,
+                4.25,
+                5.25,
+                6.25,
+                7.25,
+                8.25,
+                9.25,
+                10.25,
+                11.25,
+                12.25,
+                13.25,
+                14.25,
+                15.25,
+                16.25,
+                17.25,
+                18.25,
+                19.25,
+                20.25,
+                21.25,
+                22.25,
+                23.25,
+                24.25,
+                25.25,
+                26.25,
+                27.25,
+                28.25,
+                29.25,
+                30.25,
+                31.25
+              ],
+              [
+                0.5,
+                1.5,
+                2.5,
+                3.5,
+                4.5,
+                5.5,
+                6.5,
+                7.5,
+                8.5,
+                9.5,
+                10.5,
+                11.5,
+                12.5,
+                13.5,
+                14.5,
+                15.5,
+                16.5,
+                17.5,
+                18.5,
+                19.5,
+                20.5,
+                21.5,
+                22.5,
+                23.5,
+                24.5,
+                25.5,
+                26.5,
+                27.5,
+                28.5,
+                29.5,
+                30.5,
+                31.5
+              ]
+            ]
+          ],
+          "kwargs": {}
+        }
+      ]
+    },
+    {
+      "config": {
+        "kind": "orientation",
+        "uid": "reference-Explore_Reference_ORN",
+        "deviceName": "Explore_Reference",
+        "channelCount": 9
+      },
+      "descriptor": {
+        "id": "reference-Explore_Reference_ORN",
+        "kind": "lsl",
+        "name": "Explore_Reference_ORN",
+        "sampleRateHz": 20,
+        "clockId": "lsl-source:reference-Explore_Reference_ORN",
+        "channels": [
+          {
+            "key": "channel:0",
+            "label": "ax",
+            "unit": "mg"
+          },
+          {
+            "key": "channel:1",
+            "label": "ay",
+            "unit": "mg"
+          },
+          {
+            "key": "channel:2",
+            "label": "az",
+            "unit": "mg"
+          },
+          {
+            "key": "channel:3",
+            "label": "gx",
+            "unit": "mdps"
+          },
+          {
+            "key": "channel:4",
+            "label": "gy",
+            "unit": "mdps"
+          },
+          {
+            "key": "channel:5",
+            "label": "gz",
+            "unit": "mdps"
+          },
+          {
+            "key": "channel:6",
+            "label": "mx",
+            "unit": "mgauss"
+          },
+          {
+            "key": "channel:7",
+            "label": "my",
+            "unit": "mgauss"
+          },
+          {
+            "key": "channel:8",
+            "label": "mz",
+            "unit": "mgauss"
+          }
+        ],
+        "metadata": {
+          "uid": "reference-Explore_Reference_ORN",
+          "sourceId": "Explore_Reference_ORN",
+          "type": "ORN",
+          "format": "float32",
+          "libraryVersion": 11707,
+          "xml": "<info><name>Explore_Reference_ORN</name><type>ORN</type><channel_count>9</channel_count><nominal_srate>20</nominal_srate><channel_format>float32</channel_format><source_id>Explore_Reference_ORN</source_id><uid>reference-Explore_Reference_ORN</uid><desc><manufacturer>Mentalab</manufacturer><channels><channel><name>ax</name><unit>mg</unit><type>ORN</type></channel><channel><name>ay</name><unit>mg</unit><type>ORN</type></channel><channel><name>az</name><unit>mg</unit><type>ORN</type></channel><channel><name>gx</name><unit>mdps</unit><type>ORN</type></channel><channel><name>gy</name><unit>mdps</unit><type>ORN</type></channel><channel><name>gz</name><unit>mdps</unit><type>ORN</type></channel><channel><name>mx</name><unit>mgauss</unit><type>ORN</type></channel><channel><name>my</name><unit>mgauss</unit><type>ORN</type></channel><channel><name>mz</name><unit>mgauss</unit><type>ORN</type></channel><channel><name>quat_w</name><unit>1</unit><type>ORN</type></channel><channel><name>quat_x</name><unit>1</unit><type>ORN</type></channel><channel><name>quat_y</name><unit>1</unit><type>ORN</type></channel><channel><name>quat_z</name><unit>1</unit><type>ORN</type></channel></channels></desc></info>"
+        }
+      },
+      "calls": [
+        {
+          "method": "push_sample",
+          "args": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ]
+          ],
+          "kwargs": {}
+        }
+      ]
+    },
+    {
+      "config": {
+        "kind": "markers",
+        "uid": "reference-Explore_Reference_Marker",
+        "deviceName": "Explore_Reference"
+      },
+      "descriptor": {
+        "id": "reference-Explore_Reference_Marker",
+        "kind": "lsl",
+        "name": "Explore_Reference_Marker",
+        "sampleRateHz": 0,
+        "clockId": "lsl-source:reference-Explore_Reference_Marker",
+        "channels": [
+          {
+            "key": "channel:0",
+            "label": "Channel 1",
+            "unit": "unknown"
+          }
+        ],
+        "metadata": {
+          "uid": "reference-Explore_Reference_Marker",
+          "sourceId": "Explore_Reference_Markers",
+          "type": "Markers",
+          "format": "string",
+          "libraryVersion": 11707,
+          "xml": "<info><name>Explore_Reference_Marker</name><type>Markers</type><channel_count>1</channel_count><nominal_srate>0</nominal_srate><channel_format>string</channel_format><source_id>Explore_Reference_Markers</source_id><uid>reference-Explore_Reference_Marker</uid><desc /></info>"
+        }
+      },
+      "calls": [
+        {
+          "method": "push_sample",
+          "args": [
+            [
+              "sw_7"
+            ]
+          ],
+          "kwargs": {}
+        }
+      ]
+    },
+    {
+      "config": {
+        "kind": "exg",
+        "uid": "reference-Explore_Reference_ExG",
+        "deviceName": "Explore_Reference",
+        "channelNames": [
+          "ch1",
+          "ch2",
+          "ch3",
+          "ch4"
+        ],
+        "sampleRateHz": 250,
+        "eeg": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "descriptor": {
+        "id": "reference-Explore_Reference_ExG",
+        "kind": "lsl",
+        "name": "Explore_Reference_ExG",
+        "sampleRateHz": 250,
+        "clockId": "lsl-source:reference-Explore_Reference_ExG",
+        "channels": [
+          {
+            "key": "channel:0",
+            "label": "ch1",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:1",
+            "label": "ch2",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:2",
+            "label": "ch3",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:3",
+            "label": "ch4",
+            "unit": "uV"
+          }
+        ],
+        "metadata": {
+          "uid": "reference-Explore_Reference_ExG",
+          "sourceId": "Explore_Reference_ExG",
+          "type": "ExG",
+          "format": "float32",
+          "libraryVersion": 11707,
+          "xml": "<info><name>Explore_Reference_ExG</name><type>ExG</type><channel_count>4</channel_count><nominal_srate>250</nominal_srate><channel_format>float32</channel_format><source_id>Explore_Reference_ExG</source_id><uid>reference-Explore_Reference_ExG</uid><desc><manufacturer>Mentalab</manufacturer><channels><channel><name>ch1</name><unit>uV</unit><type>ExG</type></channel><channel><name>ch2</name><unit>uV</unit><type>ExG</type></channel><channel><name>ch3</name><unit>uV</unit><type>ExG</type></channel><channel><name>ch4</name><unit>uV</unit><type>ExG</type></channel></channels></desc></info>"
+        }
+      },
+      "calls": [
+        {
+          "method": "push_chunk",
+          "args": [
+            [
+              [
+                0.25,
+                1.25,
+                2.25,
+                3.25
+              ],
+              [
+                0.5,
+                1.5,
+                2.5,
+                3.5
+              ]
+            ]
+          ],
+          "kwargs": {}
+        }
+      ]
+    },
+    {
+      "config": {
+        "kind": "orientation",
+        "uid": "reference-Explore_Reference_ORN",
+        "deviceName": "Explore_Reference",
+        "channelCount": 13
+      },
+      "descriptor": {
+        "id": "reference-Explore_Reference_ORN",
+        "kind": "lsl",
+        "name": "Explore_Reference_ORN",
+        "sampleRateHz": 20,
+        "clockId": "lsl-source:reference-Explore_Reference_ORN",
+        "channels": [
+          {
+            "key": "channel:0",
+            "label": "ax",
+            "unit": "mg"
+          },
+          {
+            "key": "channel:1",
+            "label": "ay",
+            "unit": "mg"
+          },
+          {
+            "key": "channel:2",
+            "label": "az",
+            "unit": "mg"
+          },
+          {
+            "key": "channel:3",
+            "label": "gx",
+            "unit": "mdps"
+          },
+          {
+            "key": "channel:4",
+            "label": "gy",
+            "unit": "mdps"
+          },
+          {
+            "key": "channel:5",
+            "label": "gz",
+            "unit": "mdps"
+          },
+          {
+            "key": "channel:6",
+            "label": "mx",
+            "unit": "mgauss"
+          },
+          {
+            "key": "channel:7",
+            "label": "my",
+            "unit": "mgauss"
+          },
+          {
+            "key": "channel:8",
+            "label": "mz",
+            "unit": "mgauss"
+          },
+          {
+            "key": "channel:9",
+            "label": "quat_w",
+            "unit": "1"
+          },
+          {
+            "key": "channel:10",
+            "label": "quat_x",
+            "unit": "1"
+          },
+          {
+            "key": "channel:11",
+            "label": "quat_y",
+            "unit": "1"
+          },
+          {
+            "key": "channel:12",
+            "label": "quat_z",
+            "unit": "1"
+          }
+        ],
+        "metadata": {
+          "uid": "reference-Explore_Reference_ORN",
+          "sourceId": "Explore_Reference_ORN",
+          "type": "ORN",
+          "format": "float32",
+          "libraryVersion": 11707,
+          "xml": "<info><name>Explore_Reference_ORN</name><type>ORN</type><channel_count>13</channel_count><nominal_srate>20</nominal_srate><channel_format>float32</channel_format><source_id>Explore_Reference_ORN</source_id><uid>reference-Explore_Reference_ORN</uid><desc><manufacturer>Mentalab</manufacturer><channels><channel><name>ax</name><unit>mg</unit><type>ORN</type></channel><channel><name>ay</name><unit>mg</unit><type>ORN</type></channel><channel><name>az</name><unit>mg</unit><type>ORN</type></channel><channel><name>gx</name><unit>mdps</unit><type>ORN</type></channel><channel><name>gy</name><unit>mdps</unit><type>ORN</type></channel><channel><name>gz</name><unit>mdps</unit><type>ORN</type></channel><channel><name>mx</name><unit>mgauss</unit><type>ORN</type></channel><channel><name>my</name><unit>mgauss</unit><type>ORN</type></channel><channel><name>mz</name><unit>mgauss</unit><type>ORN</type></channel><channel><name>quat_w</name><unit>1</unit><type>ORN</type></channel><channel><name>quat_x</name><unit>1</unit><type>ORN</type></channel><channel><name>quat_y</name><unit>1</unit><type>ORN</type></channel><channel><name>quat_z</name><unit>1</unit><type>ORN</type></channel></channels></desc></info>"
+        }
+      },
+      "calls": [
+        {
+          "method": "push_sample",
+          "args": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ]
+          ],
+          "kwargs": {}
+        }
+      ]
+    },
+    {
+      "config": {
+        "kind": "markers",
+        "uid": "reference-Explore_Reference_Marker",
+        "deviceName": "Explore_Reference"
+      },
+      "descriptor": {
+        "id": "reference-Explore_Reference_Marker",
+        "kind": "lsl",
+        "name": "Explore_Reference_Marker",
+        "sampleRateHz": 0,
+        "clockId": "lsl-source:reference-Explore_Reference_Marker",
+        "channels": [
+          {
+            "key": "channel:0",
+            "label": "Channel 1",
+            "unit": "unknown"
+          }
+        ],
+        "metadata": {
+          "uid": "reference-Explore_Reference_Marker",
+          "sourceId": "Explore_Reference_Markers",
+          "type": "Markers",
+          "format": "string",
+          "libraryVersion": 11707,
+          "xml": "<info><name>Explore_Reference_Marker</name><type>Markers</type><channel_count>1</channel_count><nominal_srate>0</nominal_srate><channel_format>string</channel_format><source_id>Explore_Reference_Markers</source_id><uid>reference-Explore_Reference_Marker</uid><desc /></info>"
+        }
+      },
+      "calls": [
+        {
+          "method": "push_sample",
+          "args": [
+            [
+              "sw_7"
+            ]
+          ],
+          "kwargs": {}
+        }
+      ]
+    },
+    {
+      "config": {
+        "kind": "exg",
+        "uid": "reference-Explore_Reference_ExG",
+        "deviceName": "Explore_Reference",
+        "channelNames": [
+          "ch1",
+          "ch2",
+          "ch3",
+          "ch4"
+        ],
+        "sampleRateHz": 500,
+        "eeg": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "descriptor": {
+        "id": "reference-Explore_Reference_ExG",
+        "kind": "lsl",
+        "name": "Explore_Reference_ExG",
+        "sampleRateHz": 500,
+        "clockId": "lsl-source:reference-Explore_Reference_ExG",
+        "channels": [
+          {
+            "key": "channel:0",
+            "label": "ch1",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:1",
+            "label": "ch2",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:2",
+            "label": "ch3",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:3",
+            "label": "ch4",
+            "unit": "uV"
+          }
+        ],
+        "metadata": {
+          "uid": "reference-Explore_Reference_ExG",
+          "sourceId": "Explore_Reference_ExG",
+          "type": "ExG",
+          "format": "float32",
+          "libraryVersion": 11707,
+          "xml": "<info><name>Explore_Reference_ExG</name><type>ExG</type><channel_count>4</channel_count><nominal_srate>500</nominal_srate><channel_format>float32</channel_format><source_id>Explore_Reference_ExG</source_id><uid>reference-Explore_Reference_ExG</uid><desc><manufacturer>Mentalab</manufacturer><channels><channel><name>ch1</name><unit>uV</unit><type>ExG</type></channel><channel><name>ch2</name><unit>uV</unit><type>ExG</type></channel><channel><name>ch3</name><unit>uV</unit><type>ExG</type></channel><channel><name>ch4</name><unit>uV</unit><type>ExG</type></channel></channels></desc></info>"
+        }
+      },
+      "calls": [
+        {
+          "method": "push_chunk",
+          "args": [
+            [
+              [
+                0.25,
+                1.25,
+                2.25,
+                3.25
+              ],
+              [
+                0.5,
+                1.5,
+                2.5,
+                3.5
+              ]
+            ]
+          ],
+          "kwargs": {}
+        }
+      ]
+    },
+    {
+      "config": {
+        "kind": "orientation",
+        "uid": "reference-Explore_Reference_ORN",
+        "deviceName": "Explore_Reference",
+        "channelCount": 13
+      },
+      "descriptor": {
+        "id": "reference-Explore_Reference_ORN",
+        "kind": "lsl",
+        "name": "Explore_Reference_ORN",
+        "sampleRateHz": 20,
+        "clockId": "lsl-source:reference-Explore_Reference_ORN",
+        "channels": [
+          {
+            "key": "channel:0",
+            "label": "ax",
+            "unit": "mg"
+          },
+          {
+            "key": "channel:1",
+            "label": "ay",
+            "unit": "mg"
+          },
+          {
+            "key": "channel:2",
+            "label": "az",
+            "unit": "mg"
+          },
+          {
+            "key": "channel:3",
+            "label": "gx",
+            "unit": "mdps"
+          },
+          {
+            "key": "channel:4",
+            "label": "gy",
+            "unit": "mdps"
+          },
+          {
+            "key": "channel:5",
+            "label": "gz",
+            "unit": "mdps"
+          },
+          {
+            "key": "channel:6",
+            "label": "mx",
+            "unit": "mgauss"
+          },
+          {
+            "key": "channel:7",
+            "label": "my",
+            "unit": "mgauss"
+          },
+          {
+            "key": "channel:8",
+            "label": "mz",
+            "unit": "mgauss"
+          },
+          {
+            "key": "channel:9",
+            "label": "quat_w",
+            "unit": "1"
+          },
+          {
+            "key": "channel:10",
+            "label": "quat_x",
+            "unit": "1"
+          },
+          {
+            "key": "channel:11",
+            "label": "quat_y",
+            "unit": "1"
+          },
+          {
+            "key": "channel:12",
+            "label": "quat_z",
+            "unit": "1"
+          }
+        ],
+        "metadata": {
+          "uid": "reference-Explore_Reference_ORN",
+          "sourceId": "Explore_Reference_ORN",
+          "type": "ORN",
+          "format": "float32",
+          "libraryVersion": 11707,
+          "xml": "<info><name>Explore_Reference_ORN</name><type>ORN</type><channel_count>13</channel_count><nominal_srate>20</nominal_srate><channel_format>float32</channel_format><source_id>Explore_Reference_ORN</source_id><uid>reference-Explore_Reference_ORN</uid><desc><manufacturer>Mentalab</manufacturer><channels><channel><name>ax</name><unit>mg</unit><type>ORN</type></channel><channel><name>ay</name><unit>mg</unit><type>ORN</type></channel><channel><name>az</name><unit>mg</unit><type>ORN</type></channel><channel><name>gx</name><unit>mdps</unit><type>ORN</type></channel><channel><name>gy</name><unit>mdps</unit><type>ORN</type></channel><channel><name>gz</name><unit>mdps</unit><type>ORN</type></channel><channel><name>mx</name><unit>mgauss</unit><type>ORN</type></channel><channel><name>my</name><unit>mgauss</unit><type>ORN</type></channel><channel><name>mz</name><unit>mgauss</unit><type>ORN</type></channel><channel><name>quat_w</name><unit>1</unit><type>ORN</type></channel><channel><name>quat_x</name><unit>1</unit><type>ORN</type></channel><channel><name>quat_y</name><unit>1</unit><type>ORN</type></channel><channel><name>quat_z</name><unit>1</unit><type>ORN</type></channel></channels></desc></info>"
+        }
+      },
+      "calls": [
+        {
+          "method": "push_sample",
+          "args": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ]
+          ],
+          "kwargs": {}
+        }
+      ]
+    },
+    {
+      "config": {
+        "kind": "markers",
+        "uid": "reference-Explore_Reference_Marker",
+        "deviceName": "Explore_Reference"
+      },
+      "descriptor": {
+        "id": "reference-Explore_Reference_Marker",
+        "kind": "lsl",
+        "name": "Explore_Reference_Marker",
+        "sampleRateHz": 0,
+        "clockId": "lsl-source:reference-Explore_Reference_Marker",
+        "channels": [
+          {
+            "key": "channel:0",
+            "label": "Channel 1",
+            "unit": "unknown"
+          }
+        ],
+        "metadata": {
+          "uid": "reference-Explore_Reference_Marker",
+          "sourceId": "Explore_Reference_Markers",
+          "type": "Markers",
+          "format": "string",
+          "libraryVersion": 11707,
+          "xml": "<info><name>Explore_Reference_Marker</name><type>Markers</type><channel_count>1</channel_count><nominal_srate>0</nominal_srate><channel_format>string</channel_format><source_id>Explore_Reference_Markers</source_id><uid>reference-Explore_Reference_Marker</uid><desc /></info>"
+        }
+      },
+      "calls": [
+        {
+          "method": "push_sample",
+          "args": [
+            [
+              "sw_7"
+            ]
+          ],
+          "kwargs": {}
+        }
+      ]
+    },
+    {
+      "config": {
+        "kind": "exg",
+        "uid": "reference-Explore_Reference_ExG",
+        "deviceName": "Explore_Reference",
+        "channelNames": [
+          "custom0",
+          "custom2",
+          "custom5",
+          "custom7"
+        ],
+        "sampleRateHz": 250,
+        "eeg": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "descriptor": {
+        "id": "reference-Explore_Reference_ExG",
+        "kind": "lsl",
+        "name": "Explore_Reference_ExG",
+        "sampleRateHz": 250,
+        "clockId": "lsl-source:reference-Explore_Reference_ExG",
+        "channels": [
+          {
+            "key": "channel:0",
+            "label": "custom0",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:1",
+            "label": "custom2",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:2",
+            "label": "custom5",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:3",
+            "label": "custom7",
+            "unit": "uV"
+          }
+        ],
+        "metadata": {
+          "uid": "reference-Explore_Reference_ExG",
+          "sourceId": "Explore_Reference_ExG",
+          "type": "ExG",
+          "format": "float32",
+          "libraryVersion": 11707,
+          "xml": "<info><name>Explore_Reference_ExG</name><type>ExG</type><channel_count>4</channel_count><nominal_srate>250</nominal_srate><channel_format>float32</channel_format><source_id>Explore_Reference_ExG</source_id><uid>reference-Explore_Reference_ExG</uid><desc><manufacturer>Mentalab</manufacturer><channels><channel><name>custom0</name><unit>uV</unit><type>ExG</type></channel><channel><name>custom2</name><unit>uV</unit><type>ExG</type></channel><channel><name>custom5</name><unit>uV</unit><type>ExG</type></channel><channel><name>custom7</name><unit>uV</unit><type>ExG</type></channel></channels></desc></info>"
+        }
+      },
+      "calls": [
+        {
+          "method": "push_chunk",
+          "args": [
+            [
+              [
+                0.25,
+                2.25,
+                5.25,
+                7.25
+              ],
+              [
+                0.5,
+                2.5,
+                5.5,
+                7.5
+              ]
+            ]
+          ],
+          "kwargs": {}
+        }
+      ]
+    },
+    {
+      "config": {
+        "kind": "orientation",
+        "uid": "reference-Explore_Reference_ORN",
+        "deviceName": "Explore_Reference",
+        "channelCount": 13
+      },
+      "descriptor": {
+        "id": "reference-Explore_Reference_ORN",
+        "kind": "lsl",
+        "name": "Explore_Reference_ORN",
+        "sampleRateHz": 20,
+        "clockId": "lsl-source:reference-Explore_Reference_ORN",
+        "channels": [
+          {
+            "key": "channel:0",
+            "label": "ax",
+            "unit": "mg"
+          },
+          {
+            "key": "channel:1",
+            "label": "ay",
+            "unit": "mg"
+          },
+          {
+            "key": "channel:2",
+            "label": "az",
+            "unit": "mg"
+          },
+          {
+            "key": "channel:3",
+            "label": "gx",
+            "unit": "mdps"
+          },
+          {
+            "key": "channel:4",
+            "label": "gy",
+            "unit": "mdps"
+          },
+          {
+            "key": "channel:5",
+            "label": "gz",
+            "unit": "mdps"
+          },
+          {
+            "key": "channel:6",
+            "label": "mx",
+            "unit": "mgauss"
+          },
+          {
+            "key": "channel:7",
+            "label": "my",
+            "unit": "mgauss"
+          },
+          {
+            "key": "channel:8",
+            "label": "mz",
+            "unit": "mgauss"
+          },
+          {
+            "key": "channel:9",
+            "label": "quat_w",
+            "unit": "1"
+          },
+          {
+            "key": "channel:10",
+            "label": "quat_x",
+            "unit": "1"
+          },
+          {
+            "key": "channel:11",
+            "label": "quat_y",
+            "unit": "1"
+          },
+          {
+            "key": "channel:12",
+            "label": "quat_z",
+            "unit": "1"
+          }
+        ],
+        "metadata": {
+          "uid": "reference-Explore_Reference_ORN",
+          "sourceId": "Explore_Reference_ORN",
+          "type": "ORN",
+          "format": "float32",
+          "libraryVersion": 11707,
+          "xml": "<info><name>Explore_Reference_ORN</name><type>ORN</type><channel_count>13</channel_count><nominal_srate>20</nominal_srate><channel_format>float32</channel_format><source_id>Explore_Reference_ORN</source_id><uid>reference-Explore_Reference_ORN</uid><desc><manufacturer>Mentalab</manufacturer><channels><channel><name>ax</name><unit>mg</unit><type>ORN</type></channel><channel><name>ay</name><unit>mg</unit><type>ORN</type></channel><channel><name>az</name><unit>mg</unit><type>ORN</type></channel><channel><name>gx</name><unit>mdps</unit><type>ORN</type></channel><channel><name>gy</name><unit>mdps</unit><type>ORN</type></channel><channel><name>gz</name><unit>mdps</unit><type>ORN</type></channel><channel><name>mx</name><unit>mgauss</unit><type>ORN</type></channel><channel><name>my</name><unit>mgauss</unit><type>ORN</type></channel><channel><name>mz</name><unit>mgauss</unit><type>ORN</type></channel><channel><name>quat_w</name><unit>1</unit><type>ORN</type></channel><channel><name>quat_x</name><unit>1</unit><type>ORN</type></channel><channel><name>quat_y</name><unit>1</unit><type>ORN</type></channel><channel><name>quat_z</name><unit>1</unit><type>ORN</type></channel></channels></desc></info>"
+        }
+      },
+      "calls": [
+        {
+          "method": "push_sample",
+          "args": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ]
+          ],
+          "kwargs": {}
+        }
+      ]
+    },
+    {
+      "config": {
+        "kind": "markers",
+        "uid": "reference-Explore_Reference_Marker",
+        "deviceName": "Explore_Reference"
+      },
+      "descriptor": {
+        "id": "reference-Explore_Reference_Marker",
+        "kind": "lsl",
+        "name": "Explore_Reference_Marker",
+        "sampleRateHz": 0,
+        "clockId": "lsl-source:reference-Explore_Reference_Marker",
+        "channels": [
+          {
+            "key": "channel:0",
+            "label": "Channel 1",
+            "unit": "unknown"
+          }
+        ],
+        "metadata": {
+          "uid": "reference-Explore_Reference_Marker",
+          "sourceId": "Explore_Reference_Markers",
+          "type": "Markers",
+          "format": "string",
+          "libraryVersion": 11707,
+          "xml": "<info><name>Explore_Reference_Marker</name><type>Markers</type><channel_count>1</channel_count><nominal_srate>0</nominal_srate><channel_format>string</channel_format><source_id>Explore_Reference_Markers</source_id><uid>reference-Explore_Reference_Marker</uid><desc /></info>"
+        }
+      },
+      "calls": [
+        {
+          "method": "push_sample",
+          "args": [
+            [
+              "sw_7"
+            ]
+          ],
+          "kwargs": {}
+        }
+      ]
+    },
+    {
+      "config": {
+        "kind": "exg",
+        "uid": "reference-Explore_Reference_ExG",
+        "deviceName": "Explore_Reference",
+        "channelNames": [
+          "custom0",
+          "custom2",
+          "custom5",
+          "custom7"
+        ],
+        "sampleRateHz": 500,
+        "eeg": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "descriptor": {
+        "id": "reference-Explore_Reference_ExG",
+        "kind": "lsl",
+        "name": "Explore_Reference_ExG",
+        "sampleRateHz": 500,
+        "clockId": "lsl-source:reference-Explore_Reference_ExG",
+        "channels": [
+          {
+            "key": "channel:0",
+            "label": "custom0",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:1",
+            "label": "custom2",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:2",
+            "label": "custom5",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:3",
+            "label": "custom7",
+            "unit": "uV"
+          }
+        ],
+        "metadata": {
+          "uid": "reference-Explore_Reference_ExG",
+          "sourceId": "Explore_Reference_ExG",
+          "type": "ExG",
+          "format": "float32",
+          "libraryVersion": 11707,
+          "xml": "<info><name>Explore_Reference_ExG</name><type>ExG</type><channel_count>4</channel_count><nominal_srate>500</nominal_srate><channel_format>float32</channel_format><source_id>Explore_Reference_ExG</source_id><uid>reference-Explore_Reference_ExG</uid><desc><manufacturer>Mentalab</manufacturer><channels><channel><name>custom0</name><unit>uV</unit><type>ExG</type></channel><channel><name>custom2</name><unit>uV</unit><type>ExG</type></channel><channel><name>custom5</name><unit>uV</unit><type>ExG</type></channel><channel><name>custom7</name><unit>uV</unit><type>ExG</type></channel></channels></desc></info>"
+        }
+      },
+      "calls": [
+        {
+          "method": "push_chunk",
+          "args": [
+            [
+              [
+                0.25,
+                2.25,
+                5.25,
+                7.25
+              ],
+              [
+                0.5,
+                2.5,
+                5.5,
+                7.5
+              ]
+            ]
+          ],
+          "kwargs": {}
+        }
+      ]
+    },
+    {
+      "config": {
+        "kind": "orientation",
+        "uid": "reference-Explore_Reference_ORN",
+        "deviceName": "Explore_Reference",
+        "channelCount": 13
+      },
+      "descriptor": {
+        "id": "reference-Explore_Reference_ORN",
+        "kind": "lsl",
+        "name": "Explore_Reference_ORN",
+        "sampleRateHz": 20,
+        "clockId": "lsl-source:reference-Explore_Reference_ORN",
+        "channels": [
+          {
+            "key": "channel:0",
+            "label": "ax",
+            "unit": "mg"
+          },
+          {
+            "key": "channel:1",
+            "label": "ay",
+            "unit": "mg"
+          },
+          {
+            "key": "channel:2",
+            "label": "az",
+            "unit": "mg"
+          },
+          {
+            "key": "channel:3",
+            "label": "gx",
+            "unit": "mdps"
+          },
+          {
+            "key": "channel:4",
+            "label": "gy",
+            "unit": "mdps"
+          },
+          {
+            "key": "channel:5",
+            "label": "gz",
+            "unit": "mdps"
+          },
+          {
+            "key": "channel:6",
+            "label": "mx",
+            "unit": "mgauss"
+          },
+          {
+            "key": "channel:7",
+            "label": "my",
+            "unit": "mgauss"
+          },
+          {
+            "key": "channel:8",
+            "label": "mz",
+            "unit": "mgauss"
+          },
+          {
+            "key": "channel:9",
+            "label": "quat_w",
+            "unit": "1"
+          },
+          {
+            "key": "channel:10",
+            "label": "quat_x",
+            "unit": "1"
+          },
+          {
+            "key": "channel:11",
+            "label": "quat_y",
+            "unit": "1"
+          },
+          {
+            "key": "channel:12",
+            "label": "quat_z",
+            "unit": "1"
+          }
+        ],
+        "metadata": {
+          "uid": "reference-Explore_Reference_ORN",
+          "sourceId": "Explore_Reference_ORN",
+          "type": "ORN",
+          "format": "float32",
+          "libraryVersion": 11707,
+          "xml": "<info><name>Explore_Reference_ORN</name><type>ORN</type><channel_count>13</channel_count><nominal_srate>20</nominal_srate><channel_format>float32</channel_format><source_id>Explore_Reference_ORN</source_id><uid>reference-Explore_Reference_ORN</uid><desc><manufacturer>Mentalab</manufacturer><channels><channel><name>ax</name><unit>mg</unit><type>ORN</type></channel><channel><name>ay</name><unit>mg</unit><type>ORN</type></channel><channel><name>az</name><unit>mg</unit><type>ORN</type></channel><channel><name>gx</name><unit>mdps</unit><type>ORN</type></channel><channel><name>gy</name><unit>mdps</unit><type>ORN</type></channel><channel><name>gz</name><unit>mdps</unit><type>ORN</type></channel><channel><name>mx</name><unit>mgauss</unit><type>ORN</type></channel><channel><name>my</name><unit>mgauss</unit><type>ORN</type></channel><channel><name>mz</name><unit>mgauss</unit><type>ORN</type></channel><channel><name>quat_w</name><unit>1</unit><type>ORN</type></channel><channel><name>quat_x</name><unit>1</unit><type>ORN</type></channel><channel><name>quat_y</name><unit>1</unit><type>ORN</type></channel><channel><name>quat_z</name><unit>1</unit><type>ORN</type></channel></channels></desc></info>"
+        }
+      },
+      "calls": [
+        {
+          "method": "push_sample",
+          "args": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ]
+          ],
+          "kwargs": {}
+        }
+      ]
+    },
+    {
+      "config": {
+        "kind": "markers",
+        "uid": "reference-Explore_Reference_Marker",
+        "deviceName": "Explore_Reference"
+      },
+      "descriptor": {
+        "id": "reference-Explore_Reference_Marker",
+        "kind": "lsl",
+        "name": "Explore_Reference_Marker",
+        "sampleRateHz": 0,
+        "clockId": "lsl-source:reference-Explore_Reference_Marker",
+        "channels": [
+          {
+            "key": "channel:0",
+            "label": "Channel 1",
+            "unit": "unknown"
+          }
+        ],
+        "metadata": {
+          "uid": "reference-Explore_Reference_Marker",
+          "sourceId": "Explore_Reference_Markers",
+          "type": "Markers",
+          "format": "string",
+          "libraryVersion": 11707,
+          "xml": "<info><name>Explore_Reference_Marker</name><type>Markers</type><channel_count>1</channel_count><nominal_srate>0</nominal_srate><channel_format>string</channel_format><source_id>Explore_Reference_Markers</source_id><uid>reference-Explore_Reference_Marker</uid><desc /></info>"
+        }
+      },
+      "calls": [
+        {
+          "method": "push_sample",
+          "args": [
+            [
+              "sw_7"
+            ]
+          ],
+          "kwargs": {}
+        }
+      ]
+    },
+    {
+      "config": {
+        "kind": "exg",
+        "uid": "reference-Explore_Reference_ExG",
+        "deviceName": "Explore_Reference",
+        "channelNames": [
+          "custom0",
+          "custom1",
+          "custom2",
+          "custom3",
+          "custom4",
+          "custom5",
+          "custom6",
+          "custom7",
+          "custom8",
+          "custom9",
+          "custom10",
+          "custom11",
+          "custom12",
+          "custom13",
+          "custom14",
+          "custom15",
+          "custom16",
+          "custom17",
+          "custom18",
+          "custom19",
+          "custom20",
+          "custom21",
+          "custom22",
+          "custom23",
+          "custom24",
+          "custom25",
+          "custom26",
+          "custom27",
+          "custom28",
+          "custom29",
+          "custom30",
+          "custom31"
+        ],
+        "sampleRateHz": 250,
+        "eeg": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31
+        ]
+      },
+      "descriptor": {
+        "id": "reference-Explore_Reference_ExG",
+        "kind": "lsl",
+        "name": "Explore_Reference_ExG",
+        "sampleRateHz": 250,
+        "clockId": "lsl-source:reference-Explore_Reference_ExG",
+        "channels": [
+          {
+            "key": "channel:0",
+            "label": "custom0",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:1",
+            "label": "custom1",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:2",
+            "label": "custom2",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:3",
+            "label": "custom3",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:4",
+            "label": "custom4",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:5",
+            "label": "custom5",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:6",
+            "label": "custom6",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:7",
+            "label": "custom7",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:8",
+            "label": "custom8",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:9",
+            "label": "custom9",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:10",
+            "label": "custom10",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:11",
+            "label": "custom11",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:12",
+            "label": "custom12",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:13",
+            "label": "custom13",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:14",
+            "label": "custom14",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:15",
+            "label": "custom15",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:16",
+            "label": "custom16",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:17",
+            "label": "custom17",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:18",
+            "label": "custom18",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:19",
+            "label": "custom19",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:20",
+            "label": "custom20",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:21",
+            "label": "custom21",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:22",
+            "label": "custom22",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:23",
+            "label": "custom23",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:24",
+            "label": "custom24",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:25",
+            "label": "custom25",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:26",
+            "label": "custom26",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:27",
+            "label": "custom27",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:28",
+            "label": "custom28",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:29",
+            "label": "custom29",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:30",
+            "label": "custom30",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:31",
+            "label": "custom31",
+            "unit": "uV"
+          }
+        ],
+        "metadata": {
+          "uid": "reference-Explore_Reference_ExG",
+          "sourceId": "Explore_Reference_ExG",
+          "type": "ExG",
+          "format": "float32",
+          "libraryVersion": 11707,
+          "xml": "<info><name>Explore_Reference_ExG</name><type>ExG</type><channel_count>32</channel_count><nominal_srate>250</nominal_srate><channel_format>float32</channel_format><source_id>Explore_Reference_ExG</source_id><uid>reference-Explore_Reference_ExG</uid><desc><manufacturer>Mentalab</manufacturer><channels><channel><name>custom0</name><unit>uV</unit><type>ExG</type></channel><channel><name>custom1</name><unit>uV</unit><type>ExG</type></channel><channel><name>custom2</name><unit>uV</unit><type>ExG</type></channel><channel><name>custom3</name><unit>uV</unit><type>ExG</type></channel><channel><name>custom4</name><unit>uV</unit><type>ExG</type></channel><channel><name>custom5</name><unit>uV</unit><type>ExG</type></channel><channel><name>custom6</name><unit>uV</unit><type>ExG</type></channel><channel><name>custom7</name><unit>uV</unit><type>ExG</type></channel><channel><name>custom8</name><unit>uV</unit><type>ExG</type></channel><channel><name>custom9</name><unit>uV</unit><type>ExG</type></channel><channel><name>custom10</name><unit>uV</unit><type>ExG</type></channel><channel><name>custom11</name><unit>uV</unit><type>ExG</type></channel><channel><name>custom12</name><unit>uV</unit><type>ExG</type></channel><channel><name>custom13</name><unit>uV</unit><type>ExG</type></channel><channel><name>custom14</name><unit>uV</unit><type>ExG</type></channel><channel><name>custom15</name><unit>uV</unit><type>ExG</type></channel><channel><name>custom16</name><unit>uV</unit><type>ExG</type></channel><channel><name>custom17</name><unit>uV</unit><type>ExG</type></channel><channel><name>custom18</name><unit>uV</unit><type>ExG</type></channel><channel><name>custom19</name><unit>uV</unit><type>ExG</type></channel><channel><name>custom20</name><unit>uV</unit><type>ExG</type></channel><channel><name>custom21</name><unit>uV</unit><type>ExG</type></channel><channel><name>custom22</name><unit>uV</unit><type>ExG</type></channel><channel><name>custom23</name><unit>uV</unit><type>ExG</type></channel><channel><name>custom24</name><unit>uV</unit><type>ExG</type></channel><channel><name>custom25</name><unit>uV</unit><type>ExG</type></channel><channel><name>custom26</name><unit>uV</unit><type>ExG</type></channel><channel><name>custom27</name><unit>uV</unit><type>ExG</type></channel><channel><name>custom28</name><unit>uV</unit><type>ExG</type></channel><channel><name>custom29</name><unit>uV</unit><type>ExG</type></channel><channel><name>custom30</name><unit>uV</unit><type>ExG</type></channel><channel><name>custom31</name><unit>uV</unit><type>ExG</type></channel></channels></desc></info>"
+        }
+      },
+      "calls": [
+        {
+          "method": "push_chunk",
+          "args": [
+            [
+              [
+                0.25,
+                1.25,
+                2.25,
+                3.25,
+                4.25,
+                5.25,
+                6.25,
+                7.25,
+                8.25,
+                9.25,
+                10.25,
+                11.25,
+                12.25,
+                13.25,
+                14.25,
+                15.25,
+                16.25,
+                17.25,
+                18.25,
+                19.25,
+                20.25,
+                21.25,
+                22.25,
+                23.25,
+                24.25,
+                25.25,
+                26.25,
+                27.25,
+                28.25,
+                29.25,
+                30.25,
+                31.25
+              ],
+              [
+                0.5,
+                1.5,
+                2.5,
+                3.5,
+                4.5,
+                5.5,
+                6.5,
+                7.5,
+                8.5,
+                9.5,
+                10.5,
+                11.5,
+                12.5,
+                13.5,
+                14.5,
+                15.5,
+                16.5,
+                17.5,
+                18.5,
+                19.5,
+                20.5,
+                21.5,
+                22.5,
+                23.5,
+                24.5,
+                25.5,
+                26.5,
+                27.5,
+                28.5,
+                29.5,
+                30.5,
+                31.5
+              ]
+            ]
+          ],
+          "kwargs": {}
+        }
+      ]
+    },
+    {
+      "config": {
+        "kind": "orientation",
+        "uid": "reference-Explore_Reference_ORN",
+        "deviceName": "Explore_Reference",
+        "channelCount": 13
+      },
+      "descriptor": {
+        "id": "reference-Explore_Reference_ORN",
+        "kind": "lsl",
+        "name": "Explore_Reference_ORN",
+        "sampleRateHz": 20,
+        "clockId": "lsl-source:reference-Explore_Reference_ORN",
+        "channels": [
+          {
+            "key": "channel:0",
+            "label": "ax",
+            "unit": "mg"
+          },
+          {
+            "key": "channel:1",
+            "label": "ay",
+            "unit": "mg"
+          },
+          {
+            "key": "channel:2",
+            "label": "az",
+            "unit": "mg"
+          },
+          {
+            "key": "channel:3",
+            "label": "gx",
+            "unit": "mdps"
+          },
+          {
+            "key": "channel:4",
+            "label": "gy",
+            "unit": "mdps"
+          },
+          {
+            "key": "channel:5",
+            "label": "gz",
+            "unit": "mdps"
+          },
+          {
+            "key": "channel:6",
+            "label": "mx",
+            "unit": "mgauss"
+          },
+          {
+            "key": "channel:7",
+            "label": "my",
+            "unit": "mgauss"
+          },
+          {
+            "key": "channel:8",
+            "label": "mz",
+            "unit": "mgauss"
+          },
+          {
+            "key": "channel:9",
+            "label": "quat_w",
+            "unit": "1"
+          },
+          {
+            "key": "channel:10",
+            "label": "quat_x",
+            "unit": "1"
+          },
+          {
+            "key": "channel:11",
+            "label": "quat_y",
+            "unit": "1"
+          },
+          {
+            "key": "channel:12",
+            "label": "quat_z",
+            "unit": "1"
+          }
+        ],
+        "metadata": {
+          "uid": "reference-Explore_Reference_ORN",
+          "sourceId": "Explore_Reference_ORN",
+          "type": "ORN",
+          "format": "float32",
+          "libraryVersion": 11707,
+          "xml": "<info><name>Explore_Reference_ORN</name><type>ORN</type><channel_count>13</channel_count><nominal_srate>20</nominal_srate><channel_format>float32</channel_format><source_id>Explore_Reference_ORN</source_id><uid>reference-Explore_Reference_ORN</uid><desc><manufacturer>Mentalab</manufacturer><channels><channel><name>ax</name><unit>mg</unit><type>ORN</type></channel><channel><name>ay</name><unit>mg</unit><type>ORN</type></channel><channel><name>az</name><unit>mg</unit><type>ORN</type></channel><channel><name>gx</name><unit>mdps</unit><type>ORN</type></channel><channel><name>gy</name><unit>mdps</unit><type>ORN</type></channel><channel><name>gz</name><unit>mdps</unit><type>ORN</type></channel><channel><name>mx</name><unit>mgauss</unit><type>ORN</type></channel><channel><name>my</name><unit>mgauss</unit><type>ORN</type></channel><channel><name>mz</name><unit>mgauss</unit><type>ORN</type></channel><channel><name>quat_w</name><unit>1</unit><type>ORN</type></channel><channel><name>quat_x</name><unit>1</unit><type>ORN</type></channel><channel><name>quat_y</name><unit>1</unit><type>ORN</type></channel><channel><name>quat_z</name><unit>1</unit><type>ORN</type></channel></channels></desc></info>"
+        }
+      },
+      "calls": [
+        {
+          "method": "push_sample",
+          "args": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ]
+          ],
+          "kwargs": {}
+        }
+      ]
+    },
+    {
+      "config": {
+        "kind": "markers",
+        "uid": "reference-Explore_Reference_Marker",
+        "deviceName": "Explore_Reference"
+      },
+      "descriptor": {
+        "id": "reference-Explore_Reference_Marker",
+        "kind": "lsl",
+        "name": "Explore_Reference_Marker",
+        "sampleRateHz": 0,
+        "clockId": "lsl-source:reference-Explore_Reference_Marker",
+        "channels": [
+          {
+            "key": "channel:0",
+            "label": "Channel 1",
+            "unit": "unknown"
+          }
+        ],
+        "metadata": {
+          "uid": "reference-Explore_Reference_Marker",
+          "sourceId": "Explore_Reference_Markers",
+          "type": "Markers",
+          "format": "string",
+          "libraryVersion": 11707,
+          "xml": "<info><name>Explore_Reference_Marker</name><type>Markers</type><channel_count>1</channel_count><nominal_srate>0</nominal_srate><channel_format>string</channel_format><source_id>Explore_Reference_Markers</source_id><uid>reference-Explore_Reference_Marker</uid><desc /></info>"
+        }
+      },
+      "calls": [
+        {
+          "method": "push_sample",
+          "args": [
+            [
+              "sw_7"
+            ]
+          ],
+          "kwargs": {}
+        }
+      ]
+    },
+    {
+      "config": {
+        "kind": "exg",
+        "uid": "reference-Explore_Reference_ExG",
+        "deviceName": "Explore_Reference",
+        "channelNames": [
+          "custom0",
+          "custom1",
+          "custom2",
+          "custom3",
+          "custom4",
+          "custom5",
+          "custom6",
+          "custom7",
+          "custom8",
+          "custom9",
+          "custom10",
+          "custom11",
+          "custom12",
+          "custom13",
+          "custom14",
+          "custom15",
+          "custom16",
+          "custom17",
+          "custom18",
+          "custom19",
+          "custom20",
+          "custom21",
+          "custom22",
+          "custom23",
+          "custom24",
+          "custom25",
+          "custom26",
+          "custom27",
+          "custom28",
+          "custom29",
+          "custom30",
+          "custom31"
+        ],
+        "sampleRateHz": 500,
+        "eeg": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31
+        ]
+      },
+      "descriptor": {
+        "id": "reference-Explore_Reference_ExG",
+        "kind": "lsl",
+        "name": "Explore_Reference_ExG",
+        "sampleRateHz": 500,
+        "clockId": "lsl-source:reference-Explore_Reference_ExG",
+        "channels": [
+          {
+            "key": "channel:0",
+            "label": "custom0",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:1",
+            "label": "custom1",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:2",
+            "label": "custom2",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:3",
+            "label": "custom3",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:4",
+            "label": "custom4",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:5",
+            "label": "custom5",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:6",
+            "label": "custom6",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:7",
+            "label": "custom7",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:8",
+            "label": "custom8",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:9",
+            "label": "custom9",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:10",
+            "label": "custom10",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:11",
+            "label": "custom11",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:12",
+            "label": "custom12",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:13",
+            "label": "custom13",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:14",
+            "label": "custom14",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:15",
+            "label": "custom15",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:16",
+            "label": "custom16",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:17",
+            "label": "custom17",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:18",
+            "label": "custom18",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:19",
+            "label": "custom19",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:20",
+            "label": "custom20",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:21",
+            "label": "custom21",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:22",
+            "label": "custom22",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:23",
+            "label": "custom23",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:24",
+            "label": "custom24",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:25",
+            "label": "custom25",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:26",
+            "label": "custom26",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:27",
+            "label": "custom27",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:28",
+            "label": "custom28",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:29",
+            "label": "custom29",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:30",
+            "label": "custom30",
+            "unit": "uV"
+          },
+          {
+            "key": "channel:31",
+            "label": "custom31",
+            "unit": "uV"
+          }
+        ],
+        "metadata": {
+          "uid": "reference-Explore_Reference_ExG",
+          "sourceId": "Explore_Reference_ExG",
+          "type": "ExG",
+          "format": "float32",
+          "libraryVersion": 11707,
+          "xml": "<info><name>Explore_Reference_ExG</name><type>ExG</type><channel_count>32</channel_count><nominal_srate>500</nominal_srate><channel_format>float32</channel_format><source_id>Explore_Reference_ExG</source_id><uid>reference-Explore_Reference_ExG</uid><desc><manufacturer>Mentalab</manufacturer><channels><channel><name>custom0</name><unit>uV</unit><type>ExG</type></channel><channel><name>custom1</name><unit>uV</unit><type>ExG</type></channel><channel><name>custom2</name><unit>uV</unit><type>ExG</type></channel><channel><name>custom3</name><unit>uV</unit><type>ExG</type></channel><channel><name>custom4</name><unit>uV</unit><type>ExG</type></channel><channel><name>custom5</name><unit>uV</unit><type>ExG</type></channel><channel><name>custom6</name><unit>uV</unit><type>ExG</type></channel><channel><name>custom7</name><unit>uV</unit><type>ExG</type></channel><channel><name>custom8</name><unit>uV</unit><type>ExG</type></channel><channel><name>custom9</name><unit>uV</unit><type>ExG</type></channel><channel><name>custom10</name><unit>uV</unit><type>ExG</type></channel><channel><name>custom11</name><unit>uV</unit><type>ExG</type></channel><channel><name>custom12</name><unit>uV</unit><type>ExG</type></channel><channel><name>custom13</name><unit>uV</unit><type>ExG</type></channel><channel><name>custom14</name><unit>uV</unit><type>ExG</type></channel><channel><name>custom15</name><unit>uV</unit><type>ExG</type></channel><channel><name>custom16</name><unit>uV</unit><type>ExG</type></channel><channel><name>custom17</name><unit>uV</unit><type>ExG</type></channel><channel><name>custom18</name><unit>uV</unit><type>ExG</type></channel><channel><name>custom19</name><unit>uV</unit><type>ExG</type></channel><channel><name>custom20</name><unit>uV</unit><type>ExG</type></channel><channel><name>custom21</name><unit>uV</unit><type>ExG</type></channel><channel><name>custom22</name><unit>uV</unit><type>ExG</type></channel><channel><name>custom23</name><unit>uV</unit><type>ExG</type></channel><channel><name>custom24</name><unit>uV</unit><type>ExG</type></channel><channel><name>custom25</name><unit>uV</unit><type>ExG</type></channel><channel><name>custom26</name><unit>uV</unit><type>ExG</type></channel><channel><name>custom27</name><unit>uV</unit><type>ExG</type></channel><channel><name>custom28</name><unit>uV</unit><type>ExG</type></channel><channel><name>custom29</name><unit>uV</unit><type>ExG</type></channel><channel><name>custom30</name><unit>uV</unit><type>ExG</type></channel><channel><name>custom31</name><unit>uV</unit><type>ExG</type></channel></channels></desc></info>"
+        }
+      },
+      "calls": [
+        {
+          "method": "push_chunk",
+          "args": [
+            [
+              [
+                0.25,
+                1.25,
+                2.25,
+                3.25,
+                4.25,
+                5.25,
+                6.25,
+                7.25,
+                8.25,
+                9.25,
+                10.25,
+                11.25,
+                12.25,
+                13.25,
+                14.25,
+                15.25,
+                16.25,
+                17.25,
+                18.25,
+                19.25,
+                20.25,
+                21.25,
+                22.25,
+                23.25,
+                24.25,
+                25.25,
+                26.25,
+                27.25,
+                28.25,
+                29.25,
+                30.25,
+                31.25
+              ],
+              [
+                0.5,
+                1.5,
+                2.5,
+                3.5,
+                4.5,
+                5.5,
+                6.5,
+                7.5,
+                8.5,
+                9.5,
+                10.5,
+                11.5,
+                12.5,
+                13.5,
+                14.5,
+                15.5,
+                16.5,
+                17.5,
+                18.5,
+                19.5,
+                20.5,
+                21.5,
+                22.5,
+                23.5,
+                24.5,
+                25.5,
+                26.5,
+                27.5,
+                28.5,
+                29.5,
+                30.5,
+                31.5
+              ]
+            ]
+          ],
+          "kwargs": {}
+        }
+      ]
+    },
+    {
+      "config": {
+        "kind": "orientation",
+        "uid": "reference-Explore_Reference_ORN",
+        "deviceName": "Explore_Reference",
+        "channelCount": 13
+      },
+      "descriptor": {
+        "id": "reference-Explore_Reference_ORN",
+        "kind": "lsl",
+        "name": "Explore_Reference_ORN",
+        "sampleRateHz": 20,
+        "clockId": "lsl-source:reference-Explore_Reference_ORN",
+        "channels": [
+          {
+            "key": "channel:0",
+            "label": "ax",
+            "unit": "mg"
+          },
+          {
+            "key": "channel:1",
+            "label": "ay",
+            "unit": "mg"
+          },
+          {
+            "key": "channel:2",
+            "label": "az",
+            "unit": "mg"
+          },
+          {
+            "key": "channel:3",
+            "label": "gx",
+            "unit": "mdps"
+          },
+          {
+            "key": "channel:4",
+            "label": "gy",
+            "unit": "mdps"
+          },
+          {
+            "key": "channel:5",
+            "label": "gz",
+            "unit": "mdps"
+          },
+          {
+            "key": "channel:6",
+            "label": "mx",
+            "unit": "mgauss"
+          },
+          {
+            "key": "channel:7",
+            "label": "my",
+            "unit": "mgauss"
+          },
+          {
+            "key": "channel:8",
+            "label": "mz",
+            "unit": "mgauss"
+          },
+          {
+            "key": "channel:9",
+            "label": "quat_w",
+            "unit": "1"
+          },
+          {
+            "key": "channel:10",
+            "label": "quat_x",
+            "unit": "1"
+          },
+          {
+            "key": "channel:11",
+            "label": "quat_y",
+            "unit": "1"
+          },
+          {
+            "key": "channel:12",
+            "label": "quat_z",
+            "unit": "1"
+          }
+        ],
+        "metadata": {
+          "uid": "reference-Explore_Reference_ORN",
+          "sourceId": "Explore_Reference_ORN",
+          "type": "ORN",
+          "format": "float32",
+          "libraryVersion": 11707,
+          "xml": "<info><name>Explore_Reference_ORN</name><type>ORN</type><channel_count>13</channel_count><nominal_srate>20</nominal_srate><channel_format>float32</channel_format><source_id>Explore_Reference_ORN</source_id><uid>reference-Explore_Reference_ORN</uid><desc><manufacturer>Mentalab</manufacturer><channels><channel><name>ax</name><unit>mg</unit><type>ORN</type></channel><channel><name>ay</name><unit>mg</unit><type>ORN</type></channel><channel><name>az</name><unit>mg</unit><type>ORN</type></channel><channel><name>gx</name><unit>mdps</unit><type>ORN</type></channel><channel><name>gy</name><unit>mdps</unit><type>ORN</type></channel><channel><name>gz</name><unit>mdps</unit><type>ORN</type></channel><channel><name>mx</name><unit>mgauss</unit><type>ORN</type></channel><channel><name>my</name><unit>mgauss</unit><type>ORN</type></channel><channel><name>mz</name><unit>mgauss</unit><type>ORN</type></channel><channel><name>quat_w</name><unit>1</unit><type>ORN</type></channel><channel><name>quat_x</name><unit>1</unit><type>ORN</type></channel><channel><name>quat_y</name><unit>1</unit><type>ORN</type></channel><channel><name>quat_z</name><unit>1</unit><type>ORN</type></channel></channels></desc></info>"
+        }
+      },
+      "calls": [
+        {
+          "method": "push_sample",
+          "args": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ]
+          ],
+          "kwargs": {}
+        }
+      ]
+    },
+    {
+      "config": {
+        "kind": "markers",
+        "uid": "reference-Explore_Reference_Marker",
+        "deviceName": "Explore_Reference"
+      },
+      "descriptor": {
+        "id": "reference-Explore_Reference_Marker",
+        "kind": "lsl",
+        "name": "Explore_Reference_Marker",
+        "sampleRateHz": 0,
+        "clockId": "lsl-source:reference-Explore_Reference_Marker",
+        "channels": [
+          {
+            "key": "channel:0",
+            "label": "Channel 1",
+            "unit": "unknown"
+          }
+        ],
+        "metadata": {
+          "uid": "reference-Explore_Reference_Marker",
+          "sourceId": "Explore_Reference_Markers",
+          "type": "Markers",
+          "format": "string",
+          "libraryVersion": 11707,
+          "xml": "<info><name>Explore_Reference_Marker</name><type>Markers</type><channel_count>1</channel_count><nominal_srate>0</nominal_srate><channel_format>string</channel_format><source_id>Explore_Reference_Markers</source_id><uid>reference-Explore_Reference_Marker</uid><desc /></info>"
+        }
+      },
+      "calls": [
+        {
+          "method": "push_sample",
+          "args": [
+            [
+              "sw_7"
+            ]
+          ],
+          "kwargs": {}
+        }
+      ]
+    }
+  ]
+}

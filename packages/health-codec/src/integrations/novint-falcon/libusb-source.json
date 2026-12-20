@@ -1,0 +1,145 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-11-04",
+  "route": "libusb-1.0",
+  "sources": [
+    {
+      "url": "https://raw.githubusercontent.com/libusb/libusb/v1.0.29/libusb/libusb.h",
+      "sha256": "8c77e192d53960966c42d5f6ef204e3be88c9ff3ca431acdd5c6039689b3fe0b",
+      "upstreamHeaderShipped": false,
+      "compileOnlyProof": {
+        "publicHeaderVersion": "1.0.29",
+        "publicHeaderSha256": "8c77e192d53960966c42d5f6ef204e3be88c9ff3ca431acdd5c6039689b3fe0b",
+        "compiledSignatureChecks": 18,
+        "compiledStructureLayoutChecks": 12,
+        "platform": "Windows x64",
+        "vendorLibraryLinked": false,
+        "nativeLibraryExecuted": false,
+        "deviceOpened": false
+      }
+    },
+    {
+      "url": "https://libusb.sourceforge.io/api-1.0/group__libusb__dev.html"
+    },
+    {
+      "url": "https://libusb.sourceforge.io/api-1.0/group__libusb__syncio.html"
+    },
+    {
+      "url": "https://libusb.sourceforge.io/api-1.0/group__libusb__desc.html"
+    },
+    {
+      "url": "https://github.com/libnifalcon/libnifalcon/tree/f7c727aa24403ea10dc1507d7d396eeb7d55564a",
+      "pin": "source.json",
+      "files": [
+        "src/comm/FalconCommLibUSB.cpp"
+      ],
+      "facts": [
+        "VID0403/PIDcb48,interface0,IN81,OUT02",
+        "normal latency1,baud divisor2,RX/TX purge",
+        "upstream normal controls use precedence expressions that can collapse signed error codes;independent owner preserves native int statuses",
+        "upstream baud transfer may use unbounded timeout0;independent owner uses finite timeout100ms"
+      ]
+    }
+  ],
+  "abi": {
+    "supportedPlatforms": [
+      "Windows64 little-endian",
+      "Linux64 little-endian",
+      "macOS64 little-endian"
+    ],
+    "runtimeMinimum": "1.0.27",
+    "nativeIntBytes": 4,
+    "pointerBytes": 8,
+    "ssizeBytes": 8,
+    "deviceDescriptorBytes": 18,
+    "versionBytes": 24,
+    "callingConvention": "LIBUSB_CALL:WinDLL on Windows,CDLL on POSIX",
+    "functions": {
+      "libusb_get_version": "const version*()",
+      "libusb_init_context": "int(context**,const init_option*,int)",
+      "libusb_exit": "void(context*)",
+      "libusb_get_device_list": "ssize_t(context*,device***)",
+      "libusb_free_device_list": "void(device**,int)",
+      "libusb_get_device_descriptor": "int(device*,device_descriptor*)",
+      "libusb_get_bus_number": "uint8(device*)",
+      "libusb_get_device_address": "uint8(device*)",
+      "libusb_get_port_numbers": "int(device*,uint8*,int)",
+      "libusb_open": "int(device*,device_handle**)",
+      "libusb_get_device": "device*(device_handle*)",
+      "libusb_close": "void(device_handle*)",
+      "libusb_get_configuration": "int(device_handle*,int*)",
+      "libusb_kernel_driver_active": "int(device_handle*,int)",
+      "libusb_claim_interface": "int(device_handle*,int)",
+      "libusb_release_interface": "int(device_handle*,int)",
+      "libusb_control_transfer": "int(device_handle*,uint8,uint8,uint16,uint16,uchar*,uint16,uint)",
+      "libusb_bulk_transfer": "int(device_handle*,uchar,uchar*,int,int*,uint)"
+    }
+  },
+  "policy": {
+    "identity": "exact bus/address/port path plus raw LANGID-specific serial descriptor;recheck after open,no first-device fallback",
+    "enumerationLimit": 128,
+    "interface": 0,
+    "alternateSetting": 0,
+    "endpoints": {
+      "in": 129,
+      "out": 2,
+      "bulkMaxPacketBytes": 64
+    },
+    "kernelDriver": "no detach/reset;active driver rejected,unsupported query still requires explicit claim",
+    "configuration": "inspect active descriptors and current alt0,no automatic configuration/alt-setting change",
+    "firmware": "caller preloaded,unverified,no firmware image or uploader",
+    "controls": {
+      "type": 64,
+      "index": 0,
+      "timeoutMs": 100,
+      "requestValuePairs": [
+        [
+          9,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    "write": "fixed16-byte zero packet,50ms timeout",
+    "reads": "64-byte single-packet bulk reads,1..10ms timeout,preserve each FTDI prefix and timed-out bytes;preflight stale payload rejected",
+    "limits": {
+      "inputTransfers": 256,
+      "rawUsbBytes": 8192,
+      "payloadBytes": 4096,
+      "ipcBytes": 262144
+    },
+    "nativeOwnership": "main-thread calls in isolated stdlib process,canonical shared IPC,cooperative cancellation,watchdog,actual-exit lease",
+    "cleanup": "separate zero-write,interface release,void close/context exit;nativeCloseAcknowledged and physicalStopAcknowledged false"
+  },
+  "validation": {
+    "focusedTests": 47,
+    "compiledSyntheticDriver": true,
+    "platformExecuted": "Windows x64",
+    "linuxRuntimeExercised": false,
+    "macosRuntimeExercised": false,
+    "vendorLibraryExecuted": false,
+    "deviceConnected": false
+  },
+  "remaining": [
+    "priority1 vendor/physical/platform/throughput acceptance last"
+  ]
+}

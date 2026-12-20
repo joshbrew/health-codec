@@ -1,0 +1,30 @@
+/** Published SDK material IDs; these are material selectors, not measured texture classifications. */
+export declare const weartTextures: Readonly<{
+    readonly ClickNormal: 0;
+    readonly ClickSoft: 1;
+    readonly DoubleClick: 2;
+    readonly AluminiumFineMeshSlow: 3;
+    readonly AluminiumFineMeshFast: 4;
+    readonly PlasticMeshSlow: 5;
+    readonly ProfiledAluminiumMeshMedium: 6;
+    readonly ProfiledAluminiumMeshFast: 7;
+    readonly RhombAluminiumMeshMedium: 8;
+    readonly TextileMeshMedium: 9;
+    readonly CrushedRock: 10;
+    readonly VenetianGranite: 11;
+    readonly SilverOak: 12;
+    readonly LaminatedWood: 13;
+    readonly ProfiledRubberSlow: 14;
+    readonly VelcroHooks: 15;
+    readonly VelcroLoops: 16;
+    readonly PlasticFoil2: 17;
+    readonly Leather: 18;
+    readonly Cotton1: 19;
+    readonly Aluminium: 20;
+    readonly DoubleSidedTape: 21;
+}>;
+export declare const weartHands: readonly ["LEFT", "RIGHT"];
+export declare const weartPoints: readonly ["THUMB", "INDEX", "MIDDLE", "ANNULAR", "PINKY", "PALM"];
+export declare const weartJsonQueries: readonly ["RAW_DATA_ON", "RAW_DATA_OFF", "MW_GET_STATUS", "WA_GET_STATUS", "DEVICES_GET_STATUS"];
+export declare const weartJsonMessages: readonly ["RAW_DATA", "RAW_DATA_TD_PRO", "RAW_SENSOR_ON_MASK", "TRACKING_BENDING_G2", "MW_STATUS", "WA_STATUS", "DEVICES_STATUS", "WEART_TD_PRO_STATUS"];
+export declare const weartCsvControls: readonly ["StopFromClient", "StartCalibration", "StopCalibration", "exit", "disconnect"];

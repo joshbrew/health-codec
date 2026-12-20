@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "id": "freeeeg",
+  "name": "freeeeg",
+  "kind": "shared-family",
+  "guide": "../../../DEVICE-PROFILES.md",
+  "routes": [
+    {
+      "kind": "codec",
+      "status": "implemented",
+      "sources": [
+        "decoder.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/devices"
+      ]
+    }
+  ],
+  "shared": [
+    {
+      "label": "Family variants",
+      "path": "../../local/devices/profiles.ts"
+    }
+  ],
+  "access": {
+    "kind": "shared-family",
+    "description": "Shared family codec; choose the concrete FreeEEG16/32/128 profile and its serial/BLE common factory."
+  }
+}

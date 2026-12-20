@@ -1,0 +1,1830 @@
+{
+  "schemaVersion": 1,
+  "id": "medical-native-profiles",
+  "reviewedAt": "2026-10-23",
+  "libraryVersion": "5.23.0",
+  "newProfileCount": 16,
+  "newUnitChecks": 21,
+  "newActualNativePlaybackChecks": 16,
+  "strictConsumerTypes": true,
+  "physicalDevices": false,
+  "defaultUnits": "unknown unless host supplies verified annotations",
+  "raw": "Unedited SDK matrix,not original device wire/ADC words",
+  "families": [
+    {
+      "id": "galea",
+      "guide": "GALEA.md",
+      "notes": [
+        "Native prepare forces device defaults and250Hz",
+        "Electrical EOG is separate from optical gaze",
+        "EDA volts and SDK-derived conductance are distinct rows",
+        "SDK converted matrix and timing diagnostics preserved;original UDP bytes unavailable"
+      ],
+      "models": [
+        {
+          "id": "galea",
+          "profile": {
+            "id": "galea",
+            "boardId": 3,
+            "name": "OpenBCI Galea",
+            "minimumLibraryVersion": "5.23.0",
+            "identityFields": [
+              "ip_address"
+            ],
+            "metrics": {
+              "eeg": {
+                "preset": 0,
+                "field": "eeg_channels"
+              },
+              "emg": {
+                "preset": 0,
+                "field": "emg_channels"
+              },
+              "eog": {
+                "preset": 0,
+                "field": "eog_channels"
+              },
+              "eda": {
+                "preset": 1,
+                "field": "eda_channels"
+              },
+              "ppg": {
+                "preset": 1,
+                "field": "ppg_channels"
+              },
+              "temperature": {
+                "preset": 1,
+                "field": "temperature_channels"
+              },
+              "accelerometer": {
+                "preset": 1,
+                "field": "accel_channels"
+              },
+              "gyroscope": {
+                "preset": 1,
+                "field": "gyro_channels"
+              },
+              "magnetometer": {
+                "preset": 1,
+                "field": "magnetometer_channels"
+              }
+            }
+          },
+          "descriptors": {
+            "0": {
+              "eeg_channels": [
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18,
+                19,
+                20,
+                21,
+                22,
+                23,
+                24
+              ],
+              "eeg_names": "F1,F2,C3,C4,P3,P4,O1,O2,Cz,Pz,X1,X2,X3,X4,X5,X6",
+              "emg_channels": [
+                1,
+                2,
+                3,
+                4,
+                7,
+                8
+              ],
+              "eog_channels": [
+                5,
+                6
+              ],
+              "marker_channel": 28,
+              "name": "Galea",
+              "num_rows": 29,
+              "other_channels": [
+                25,
+                26
+              ],
+              "package_num_channel": 0,
+              "sampling_rate": 250,
+              "timestamp_channel": 27
+            },
+            "1": {
+              "accel_channels": [
+                7,
+                8,
+                9
+              ],
+              "battery_channel": 6,
+              "eda_channels": [
+                1,
+                2
+              ],
+              "gyro_channels": [
+                10,
+                11,
+                12
+              ],
+              "magnetometer_channels": [
+                13,
+                14,
+                15
+              ],
+              "marker_channel": 19,
+              "name": "GaleaAuxiliary",
+              "num_rows": 20,
+              "other_channels": [
+                16,
+                17
+              ],
+              "package_num_channel": 0,
+              "ppg_channels": [
+                3,
+                4
+              ],
+              "sampling_rate": 50,
+              "temperature_channels": [
+                5
+              ],
+              "timestamp_channel": 18
+            }
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/brainflow-dev/brainflow/blob/5.23.0/src/board_controller/openbci/galea.cpp",
+          "sha256": "33921585b535e450cbcc71284726b876ac766a41af4574f0e968d6b0c845187e"
+        }
+      ]
+    },
+    {
+      "id": "ant-neuro",
+      "guide": "ANT-NEURO.md",
+      "notes": [
+        "Windows/non-Android Linux native vendor runtime and architecture-matched eego SDK required",
+        "Each model exposes only descriptor EEG/EMG offerings",
+        "Default signal mode;impedance mode/rate/range controls and logs not wrapped",
+        "Full matrix includes additional/resistance fields without assuming they are active"
+      ],
+      "models": [
+        {
+          "id": "ant-neuro-ee-410",
+          "profile": {
+            "id": "ant-neuro-ee-410",
+            "boardId": 24,
+            "name": "ANT Neuro EE410",
+            "metrics": {
+              "emg": {
+                "preset": 0,
+                "field": "emg_channels"
+              }
+            },
+            "identityFields": [
+              "serial_number"
+            ],
+            "minimumLibraryVersion": "5.23.0"
+          },
+          "descriptors": {
+            "0": {
+              "emg_channels": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "marker_channel": 13,
+              "name": "AntNeuroEE410",
+              "num_rows": 14,
+              "other_channels": [
+                11
+              ],
+              "package_num_channel": 0,
+              "resistance_channels": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10
+              ],
+              "sampling_rate": 2000,
+              "timestamp_channel": 12
+            }
+          }
+        },
+        {
+          "id": "ant-neuro-ee-411",
+          "profile": {
+            "id": "ant-neuro-ee-411",
+            "boardId": 25,
+            "name": "ANT Neuro EE411",
+            "metrics": {
+              "eeg": {
+                "preset": 0,
+                "field": "eeg_channels"
+              }
+            },
+            "identityFields": [
+              "serial_number"
+            ],
+            "minimumLibraryVersion": "5.23.0"
+          },
+          "descriptors": {
+            "0": {
+              "eeg_channels": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "marker_channel": 13,
+              "name": "AntNeuroEE411",
+              "num_rows": 14,
+              "other_channels": [
+                11
+              ],
+              "package_num_channel": 0,
+              "resistance_channels": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10
+              ],
+              "sampling_rate": 2000,
+              "timestamp_channel": 12
+            }
+          }
+        },
+        {
+          "id": "ant-neuro-ee-430",
+          "profile": {
+            "id": "ant-neuro-ee-430",
+            "boardId": 26,
+            "name": "ANT Neuro EE430",
+            "metrics": {
+              "eeg": {
+                "preset": 0,
+                "field": "eeg_channels"
+              }
+            },
+            "identityFields": [
+              "serial_number"
+            ],
+            "minimumLibraryVersion": "5.23.0"
+          },
+          "descriptors": {
+            "0": {
+              "eeg_channels": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "marker_channel": 13,
+              "name": "AntNeuroEE430",
+              "num_rows": 14,
+              "other_channels": [
+                11
+              ],
+              "package_num_channel": 0,
+              "resistance_channels": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10
+              ],
+              "sampling_rate": 512,
+              "timestamp_channel": 12
+            }
+          }
+        },
+        {
+          "id": "ant-neuro-ee-211",
+          "profile": {
+            "id": "ant-neuro-ee-211",
+            "boardId": 27,
+            "name": "ANT Neuro EE211",
+            "metrics": {
+              "eeg": {
+                "preset": 0,
+                "field": "eeg_channels"
+              }
+            },
+            "identityFields": [
+              "serial_number"
+            ],
+            "minimumLibraryVersion": "5.23.0"
+          },
+          "descriptors": {
+            "0": {
+              "eeg_channels": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18,
+                19,
+                20,
+                21,
+                22,
+                23,
+                24,
+                25,
+                26,
+                27,
+                28,
+                29,
+                30,
+                31,
+                32,
+                33,
+                34,
+                35,
+                36,
+                37,
+                38,
+                39,
+                40,
+                41,
+                42,
+                43,
+                44,
+                45,
+                46,
+                47,
+                48,
+                49,
+                50,
+                51,
+                52,
+                53,
+                54,
+                55,
+                56,
+                57,
+                58,
+                59,
+                60,
+                61,
+                62,
+                63,
+                64
+              ],
+              "marker_channel": 69,
+              "name": "AntNeuroEE211",
+              "num_rows": 70,
+              "other_channels": [
+                67
+              ],
+              "package_num_channel": 0,
+              "resistance_channels": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18,
+                19,
+                20,
+                21,
+                22,
+                23,
+                24,
+                25,
+                26,
+                27,
+                28,
+                29,
+                30,
+                31,
+                32,
+                33,
+                34,
+                35,
+                36,
+                37,
+                38,
+                39,
+                40,
+                41,
+                42,
+                43,
+                44,
+                45,
+                46,
+                47,
+                48,
+                49,
+                50,
+                51,
+                52,
+                53,
+                54,
+                55,
+                56,
+                57,
+                58,
+                59,
+                60,
+                61,
+                62,
+                63,
+                64,
+                65,
+                66
+              ],
+              "sampling_rate": 2000,
+              "timestamp_channel": 68
+            }
+          }
+        },
+        {
+          "id": "ant-neuro-ee-212",
+          "profile": {
+            "id": "ant-neuro-ee-212",
+            "boardId": 28,
+            "name": "ANT Neuro EE212",
+            "metrics": {
+              "eeg": {
+                "preset": 0,
+                "field": "eeg_channels"
+              }
+            },
+            "identityFields": [
+              "serial_number"
+            ],
+            "minimumLibraryVersion": "5.23.0"
+          },
+          "descriptors": {
+            "0": {
+              "eeg_channels": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18,
+                19,
+                20,
+                21,
+                22,
+                23,
+                24,
+                25,
+                26,
+                27,
+                28,
+                29,
+                30,
+                31,
+                32
+              ],
+              "marker_channel": 37,
+              "name": "AntNeuroEE212",
+              "num_rows": 38,
+              "other_channels": [
+                35
+              ],
+              "package_num_channel": 0,
+              "resistance_channels": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18,
+                19,
+                20,
+                21,
+                22,
+                23,
+                24,
+                25,
+                26,
+                27,
+                28,
+                29,
+                30,
+                31,
+                32,
+                33,
+                34
+              ],
+              "sampling_rate": 2000,
+              "timestamp_channel": 36
+            }
+          }
+        },
+        {
+          "id": "ant-neuro-ee-213",
+          "profile": {
+            "id": "ant-neuro-ee-213",
+            "boardId": 29,
+            "name": "ANT Neuro EE213",
+            "metrics": {
+              "eeg": {
+                "preset": 0,
+                "field": "eeg_channels"
+              }
+            },
+            "identityFields": [
+              "serial_number"
+            ],
+            "minimumLibraryVersion": "5.23.0"
+          },
+          "descriptors": {
+            "0": {
+              "eeg_channels": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16
+              ],
+              "marker_channel": 21,
+              "name": "AntNeuroEE213",
+              "num_rows": 22,
+              "other_channels": [
+                19
+              ],
+              "package_num_channel": 0,
+              "resistance_channels": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18
+              ],
+              "sampling_rate": 2000,
+              "timestamp_channel": 20
+            }
+          }
+        },
+        {
+          "id": "ant-neuro-ee-214",
+          "profile": {
+            "id": "ant-neuro-ee-214",
+            "boardId": 30,
+            "name": "ANT Neuro EE214",
+            "metrics": {
+              "eeg": {
+                "preset": 0,
+                "field": "eeg_channels"
+              },
+              "emg": {
+                "preset": 0,
+                "field": "emg_channels"
+              }
+            },
+            "identityFields": [
+              "serial_number"
+            ],
+            "minimumLibraryVersion": "5.23.0"
+          },
+          "descriptors": {
+            "0": {
+              "eeg_channels": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18,
+                19,
+                20,
+                21,
+                22,
+                23,
+                24,
+                25,
+                26,
+                27,
+                28,
+                29,
+                30,
+                31,
+                32
+              ],
+              "emg_channels": [
+                33,
+                34,
+                35,
+                36,
+                37,
+                38,
+                39,
+                40,
+                41,
+                42,
+                43,
+                44,
+                45,
+                46,
+                47,
+                48,
+                49,
+                50,
+                51,
+                52,
+                53,
+                54,
+                55,
+                56
+              ],
+              "marker_channel": 61,
+              "name": "AntNeuroEE214",
+              "num_rows": 62,
+              "other_channels": [
+                59
+              ],
+              "package_num_channel": 0,
+              "resistance_channels": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18,
+                19,
+                20,
+                21,
+                22,
+                23,
+                24,
+                25,
+                26,
+                27,
+                28,
+                29,
+                30,
+                31,
+                32,
+                57,
+                58
+              ],
+              "sampling_rate": 2000,
+              "timestamp_channel": 60
+            }
+          }
+        },
+        {
+          "id": "ant-neuro-ee-215",
+          "profile": {
+            "id": "ant-neuro-ee-215",
+            "boardId": 31,
+            "name": "ANT Neuro EE215",
+            "metrics": {
+              "eeg": {
+                "preset": 0,
+                "field": "eeg_channels"
+              },
+              "emg": {
+                "preset": 0,
+                "field": "emg_channels"
+              }
+            },
+            "identityFields": [
+              "serial_number"
+            ],
+            "minimumLibraryVersion": "5.23.0"
+          },
+          "descriptors": {
+            "0": {
+              "eeg_channels": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18,
+                19,
+                20,
+                21,
+                22,
+                23,
+                24,
+                25,
+                26,
+                27,
+                28,
+                29,
+                30,
+                31,
+                32,
+                33,
+                34,
+                35,
+                36,
+                37,
+                38,
+                39,
+                40,
+                41,
+                42,
+                43,
+                44,
+                45,
+                46,
+                47,
+                48,
+                49,
+                50,
+                51,
+                52,
+                53,
+                54,
+                55,
+                56,
+                57,
+                58,
+                59,
+                60,
+                61,
+                62,
+                63,
+                64
+              ],
+              "emg_channels": [
+                65,
+                66,
+                67,
+                68,
+                69,
+                70,
+                71,
+                72,
+                73,
+                74,
+                75,
+                76,
+                77,
+                78,
+                79,
+                80,
+                81,
+                82,
+                83,
+                84,
+                85,
+                86,
+                87,
+                88
+              ],
+              "marker_channel": 93,
+              "name": "AntNeuroEE215",
+              "num_rows": 94,
+              "other_channels": [
+                91
+              ],
+              "package_num_channel": 0,
+              "resistance_channels": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18,
+                19,
+                20,
+                21,
+                22,
+                23,
+                24,
+                25,
+                26,
+                27,
+                28,
+                29,
+                30,
+                31,
+                32,
+                33,
+                34,
+                35,
+                36,
+                37,
+                38,
+                39,
+                40,
+                41,
+                42,
+                43,
+                44,
+                45,
+                46,
+                47,
+                48,
+                49,
+                50,
+                51,
+                52,
+                53,
+                54,
+                55,
+                55,
+                56,
+                57,
+                58,
+                59,
+                60,
+                61,
+                62,
+                63,
+                64,
+                89,
+                90
+              ],
+              "sampling_rate": 2000,
+              "timestamp_channel": 92
+            }
+          }
+        },
+        {
+          "id": "ant-neuro-ee-221",
+          "profile": {
+            "id": "ant-neuro-ee-221",
+            "boardId": 32,
+            "name": "ANT Neuro EE221",
+            "metrics": {
+              "eeg": {
+                "preset": 0,
+                "field": "eeg_channels"
+              }
+            },
+            "identityFields": [
+              "serial_number"
+            ],
+            "minimumLibraryVersion": "5.23.0"
+          },
+          "descriptors": {
+            "0": {
+              "eeg_channels": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16
+              ],
+              "marker_channel": 21,
+              "name": "AntNeuroEE221",
+              "num_rows": 22,
+              "other_channels": [
+                19
+              ],
+              "package_num_channel": 0,
+              "resistance_channels": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18
+              ],
+              "sampling_rate": 16000,
+              "timestamp_channel": 20
+            }
+          }
+        },
+        {
+          "id": "ant-neuro-ee-222",
+          "profile": {
+            "id": "ant-neuro-ee-222",
+            "boardId": 33,
+            "name": "ANT Neuro EE222",
+            "metrics": {
+              "eeg": {
+                "preset": 0,
+                "field": "eeg_channels"
+              }
+            },
+            "identityFields": [
+              "serial_number"
+            ],
+            "minimumLibraryVersion": "5.23.0"
+          },
+          "descriptors": {
+            "0": {
+              "eeg_channels": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18,
+                19,
+                20,
+                21,
+                22,
+                23,
+                24,
+                25,
+                26,
+                27,
+                28,
+                29,
+                30,
+                31,
+                32
+              ],
+              "marker_channel": 37,
+              "name": "AntNeuroEE222",
+              "num_rows": 38,
+              "other_channels": [
+                35
+              ],
+              "package_num_channel": 0,
+              "resistance_channels": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18,
+                19,
+                20,
+                21,
+                22,
+                23,
+                24,
+                25,
+                26,
+                27,
+                28,
+                29,
+                30,
+                31,
+                32,
+                33,
+                34
+              ],
+              "sampling_rate": 16000,
+              "timestamp_channel": 36
+            }
+          }
+        },
+        {
+          "id": "ant-neuro-ee-223",
+          "profile": {
+            "id": "ant-neuro-ee-223",
+            "boardId": 34,
+            "name": "ANT Neuro EE223",
+            "metrics": {
+              "eeg": {
+                "preset": 0,
+                "field": "eeg_channels"
+              },
+              "emg": {
+                "preset": 0,
+                "field": "emg_channels"
+              }
+            },
+            "identityFields": [
+              "serial_number"
+            ],
+            "minimumLibraryVersion": "5.23.0"
+          },
+          "descriptors": {
+            "0": {
+              "eeg_channels": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18,
+                19,
+                20,
+                21,
+                22,
+                23,
+                24,
+                25,
+                26,
+                27,
+                28,
+                29,
+                30,
+                31,
+                32
+              ],
+              "emg_channels": [
+                33,
+                34,
+                35,
+                36,
+                37,
+                38,
+                39,
+                40,
+                41,
+                42,
+                43,
+                44,
+                45,
+                46,
+                47,
+                48,
+                49,
+                50,
+                51,
+                52,
+                53,
+                54,
+                55,
+                56
+              ],
+              "marker_channel": 61,
+              "name": "AntNeuroEE223",
+              "num_rows": 62,
+              "other_channels": [
+                59
+              ],
+              "package_num_channel": 0,
+              "resistance_channels": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18,
+                19,
+                20,
+                21,
+                22,
+                23,
+                24,
+                25,
+                26,
+                27,
+                28,
+                29,
+                30,
+                31,
+                32,
+                57,
+                58
+              ],
+              "sampling_rate": 16000,
+              "timestamp_channel": 60
+            }
+          }
+        },
+        {
+          "id": "ant-neuro-ee-224",
+          "profile": {
+            "id": "ant-neuro-ee-224",
+            "boardId": 35,
+            "name": "ANT Neuro EE224",
+            "metrics": {
+              "eeg": {
+                "preset": 0,
+                "field": "eeg_channels"
+              }
+            },
+            "identityFields": [
+              "serial_number"
+            ],
+            "minimumLibraryVersion": "5.23.0"
+          },
+          "descriptors": {
+            "0": {
+              "eeg_channels": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18,
+                19,
+                20,
+                21,
+                22,
+                23,
+                24,
+                25,
+                26,
+                27,
+                28,
+                29,
+                30,
+                31,
+                32,
+                33,
+                34,
+                35,
+                36,
+                37,
+                38,
+                39,
+                40,
+                41,
+                42,
+                43,
+                44,
+                45,
+                46,
+                47,
+                48,
+                49,
+                50,
+                51,
+                52,
+                53,
+                54,
+                55,
+                56,
+                57,
+                58,
+                59,
+                60,
+                61,
+                62,
+                63,
+                64
+              ],
+              "marker_channel": 69,
+              "name": "AntNeuroEE224",
+              "num_rows": 70,
+              "other_channels": [
+                67
+              ],
+              "package_num_channel": 0,
+              "resistance_channels": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18,
+                19,
+                20,
+                21,
+                22,
+                23,
+                24,
+                25,
+                26,
+                27,
+                28,
+                29,
+                30,
+                31,
+                32,
+                33,
+                34,
+                35,
+                36,
+                37,
+                38,
+                39,
+                40,
+                41,
+                42,
+                43,
+                44,
+                45,
+                46,
+                47,
+                48,
+                49,
+                50,
+                51,
+                52,
+                53,
+                54,
+                55,
+                56,
+                57,
+                58,
+                59,
+                60,
+                61,
+                62,
+                63,
+                64,
+                65,
+                66
+              ],
+              "sampling_rate": 16000,
+              "timestamp_channel": 68
+            }
+          }
+        },
+        {
+          "id": "ant-neuro-ee-225",
+          "profile": {
+            "id": "ant-neuro-ee-225",
+            "boardId": 36,
+            "name": "ANT Neuro EE225",
+            "metrics": {
+              "eeg": {
+                "preset": 0,
+                "field": "eeg_channels"
+              },
+              "emg": {
+                "preset": 0,
+                "field": "emg_channels"
+              }
+            },
+            "identityFields": [
+              "serial_number"
+            ],
+            "minimumLibraryVersion": "5.23.0"
+          },
+          "descriptors": {
+            "0": {
+              "eeg_channels": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18,
+                19,
+                20,
+                21,
+                22,
+                23,
+                24,
+                25,
+                26,
+                27,
+                28,
+                29,
+                30,
+                31,
+                32,
+                33,
+                34,
+                35,
+                36,
+                37,
+                38,
+                39,
+                40,
+                41,
+                42,
+                43,
+                44,
+                45,
+                46,
+                47,
+                48,
+                49,
+                50,
+                51,
+                52,
+                53,
+                54,
+                55,
+                56,
+                57,
+                58,
+                59,
+                60,
+                61,
+                62,
+                63,
+                64
+              ],
+              "emg_channels": [
+                65,
+                66,
+                67,
+                68,
+                69,
+                70,
+                71,
+                72,
+                73,
+                74,
+                75,
+                76,
+                77,
+                78,
+                79,
+                80,
+                81,
+                82,
+                83,
+                84,
+                85,
+                86,
+                87,
+                88
+              ],
+              "marker_channel": 93,
+              "name": "AntNeuroEE225",
+              "num_rows": 94,
+              "other_channels": [
+                91
+              ],
+              "package_num_channel": 0,
+              "resistance_channels": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18,
+                19,
+                20,
+                21,
+                22,
+                23,
+                24,
+                25,
+                26,
+                27,
+                28,
+                29,
+                30,
+                31,
+                32,
+                33,
+                34,
+                35,
+                36,
+                37,
+                38,
+                39,
+                40,
+                41,
+                42,
+                43,
+                44,
+                45,
+                46,
+                47,
+                48,
+                49,
+                50,
+                51,
+                52,
+                53,
+                54,
+                55,
+                55,
+                56,
+                57,
+                58,
+                59,
+                60,
+                61,
+                62,
+                63,
+                64,
+                89,
+                90
+              ],
+              "sampling_rate": 16000,
+              "timestamp_channel": 92
+            }
+          }
+        },
+        {
+          "id": "ant-neuro-ee-511",
+          "profile": {
+            "id": "ant-neuro-ee-511",
+            "boardId": 51,
+            "name": "ANT Neuro EE511",
+            "metrics": {
+              "eeg": {
+                "preset": 0,
+                "field": "eeg_channels"
+              },
+              "emg": {
+                "preset": 0,
+                "field": "emg_channels"
+              }
+            },
+            "identityFields": [
+              "serial_number"
+            ],
+            "minimumLibraryVersion": "5.23.0"
+          },
+          "descriptors": {
+            "0": {
+              "eeg_channels": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18,
+                19,
+                20,
+                21,
+                22,
+                23,
+                24
+              ],
+              "emg_channels": [
+                25,
+                26,
+                27,
+                28
+              ],
+              "marker_channel": 33,
+              "name": "AntNeuroEE511",
+              "num_rows": 34,
+              "other_channels": [
+                31
+              ],
+              "package_num_channel": 0,
+              "resistance_channels": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18,
+                19,
+                20,
+                21,
+                22,
+                23,
+                24,
+                29,
+                30
+              ],
+              "sampling_rate": 4096,
+              "timestamp_channel": 32
+            }
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/brainflow-dev/brainflow/blob/5.23.0/src/board_controller/ant_neuro/ant_neuro.cpp",
+          "sha256": "cb3a6161834cc3ad8fa2aee782489ec5c155bc7e7250354432535a1c73dab390"
+        },
+        {
+          "url": "https://github.com/brainflow-dev/brainflow/blob/5.23.0/src/board_controller/ant_neuro/inc/ant_neuro.h",
+          "sha256": "51c4ab84db90e2d0b71d68aa59ef44a3a9250e38796a73f44623a02b254f0be4"
+        }
+      ]
+    },
+    {
+      "id": "pieeg",
+      "guide": "PIEEG.md",
+      "notes": [
+        "Live compatible Linux build requires USE_PERIPHERY,SPI/GPIO andhostpermissions",
+        "Explicit serial_port is an SPI path;no automatic default-board opening",
+        "Native unsigned/magnitude transform*0.27 does not preserve original signed24bit ADC samples",
+        "Default units unknown;direct signed ADC/calibration route remains pending"
+      ],
+      "models": [
+        {
+          "id": "pieeg",
+          "profile": {
+            "id": "pieeg",
+            "boardId": 56,
+            "name": "PiEEG",
+            "minimumLibraryVersion": "5.23.0",
+            "identityFields": [
+              "serial_port"
+            ],
+            "allowDiscovery": false,
+            "metrics": {
+              "eeg": {
+                "preset": 0,
+                "field": "eeg_channels"
+              }
+            }
+          },
+          "descriptors": {
+            "0": {
+              "eeg_channels": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "eeg_names": "Fp1,Fp2,C3,C4,P7,P8,O1,O2",
+              "marker_channel": 10,
+              "name": "PIEEG",
+              "num_rows": 11,
+              "package_num_channel": 0,
+              "sampling_rate": 250,
+              "timestamp_channel": 9
+            }
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/brainflow-dev/brainflow/blob/5.23.0/src/board_controller/pieeg/pieeg_board.cpp",
+          "sha256": "659a3e04595718fd696c160b9b5fbb9268fbdc0cf3c3bb3deefd8566ed729e75"
+        },
+        {
+          "url": "https://github.com/brainflow-dev/brainflow/blob/5.23.0/src/board_controller/pieeg/inc/pieeg_board.h",
+          "sha256": "56b28855d9dd99203ecdd05fa554a64fc4725c5ff32c0fdc1c4928c1f90a1546"
+        }
+      ]
+    }
+  ],
+  "sharedVersionPolicy": "Stricter host/profile minimum SDK floor is retained and checked even for custom sessions"
+}

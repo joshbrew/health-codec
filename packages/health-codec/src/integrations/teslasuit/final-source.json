@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-11-03",
+  "status": "selected-estimated-software-complete/vendor-validation-gated",
+  "completedSteps": 4,
+  "totalSteps": 4,
+  "deviceBaselineComplete": false,
+  "vendorValidated": false,
+  "abiProfile": "estimated-windows-x64",
+  "primaryContractRefs": ["source.json#references", "native-source.json", "streams-source.json", "owner-source.json", "output-source.json"],
+  "process": {
+    "entrypoint": "health-codec-node/teslasuit/process",
+    "factory": "createTeslasuitProcessHost",
+    "runner": "fixed-package-child/no-provider-module-or-arbitrary-native-dispatch",
+    "usableFrom": ["application-main", "ordinary-server-worker"],
+    "transport": "canonical-health-wire-over-advanced-IPC",
+    "ordinaryCredit": "one-inflight/awaited-consumer/bounded-child-and-native-queues",
+    "priorityLanes": ["selected-terminal-event", "coalesced-cached-status", "close"],
+    "nativeAddressesExposed": false,
+    "outputEnabled": false,
+    "childLogs": "drained-byte-counts-only/no-content-egress",
+    "release": "matching-owner-receipt/successful-owned-stops-handle-SDK/observed-exit0-without-signal",
+    "processExitMeaning": "software-callback-lifetime-over/not-vendor-quiescence-or-physical-stop",
+    "originalNativeReceiptRetained": true,
+    "forcedOrFailedStop": "host-and-service-resource-quarantine",
+    "parentIpcLoss": "owned-close-with-independent-child-deadline"
+  },
+  "server": {
+    "entrypoint": "health-codec-node/teslasuit/server",
+    "factory": "teslasuitServerModule",
+    "deviceId": "suit",
+    "audience": "exact-subject-and-target-before-fork/live-service-authorization-before-egress",
+    "pinned": ["SDK-path-hash-ABI", "owner-policy", "UUID-product-side-serial", "SDK-version", "streams", "resource-domain"],
+    "commands": ["status"],
+    "resourceKey": "teslasuit:<trusted-stable-resourceId>",
+    "crossServiceOwnership": "application-or-OS-supervision-required",
+    "demo": "packages/health-codec-node/examples/teslasuit-server.mjs"
+  },
+  "validation": {
+    "focusedTests": 18,
+    "syntheticOnly": true,
+    "actualForkedSdk": true,
+    "actualHttpAndSocketWorkers": true,
+    "offlineInstallWithoutOptionalPeers": true,
+    "strictConcreteProcessServerTypes": true,
+    "vendorSdkExecuted": false,
+    "physicalOutput": false
+  },
+  "remainingGates": [
+    "approved-SDK-headers-and-binary/export-packing-status-thread-affinity-validation",
+    "vendor-callback-unregister-and-drain-contract",
+    "actual-model-firmware-sensor-throughput-and-clock-acceptance",
+    "physical-local-output-validation/separate-from-read-only-server",
+    "other-platform-ABI-profiles"
+  ]
+}

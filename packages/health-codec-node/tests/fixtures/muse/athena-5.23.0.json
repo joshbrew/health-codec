@@ -1,0 +1,72 @@
+{
+  "libraryVersion": "5.23.0",
+  "boardId": 67,
+  "descriptors": {
+    "0": {
+      "eeg_channels": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "eeg_names": "TP9,AF7,AF8,TP10",
+      "marker_channel": 10,
+      "name": "MuseAthena",
+      "num_rows": 11,
+      "other_channels": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "package_num_channel": 0,
+      "sampling_rate": 256,
+      "timestamp_channel": 9
+    },
+    "1": {
+      "accel_channels": [
+        1,
+        2,
+        3
+      ],
+      "gyro_channels": [
+        4,
+        5,
+        6
+      ],
+      "marker_channel": 8,
+      "name": "MuseAthenaAux",
+      "num_rows": 9,
+      "package_num_channel": 0,
+      "sampling_rate": 52,
+      "timestamp_channel": 7
+    },
+    "2": {
+      "battery_channel": 17,
+      "marker_channel": 19,
+      "name": "MuseAthenaAnc",
+      "num_rows": 20,
+      "optical_channels": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "package_num_channel": 0,
+      "sampling_rate": 64,
+      "timestamp_channel": 18
+    }
+  }
+}

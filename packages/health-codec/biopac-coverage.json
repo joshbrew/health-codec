@@ -1,0 +1,341 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-10-26",
+  "integration": "biopac",
+  "publicCore": "health-codec/local/biopac",
+  "boundary": "Audited2009 XML-RPC controls/latest values plus explicit mixed-rate TCP/UDP codecs and owned Node receiver worker",
+  "source": {
+    "documentationSnapshots": [
+      {
+        "url": "https://jor.se/WP-PDF/BIOPAC/Network-Data-Transfer-Reference.pdf",
+        "author": "BIOPAC Systems,Inc.",
+        "copyright": 2009,
+        "pages": 29,
+        "bytes": 544714,
+        "sha256": "2aa1f97f06d4fc699cff3ac2fb2a8395e7483388dbed057db5adfc3fcbd95c5e",
+        "redistributed": false
+      }
+    ],
+    "currentLicenseContext": "https://www.biopac.com/product/network-data-transfer-licenses/",
+    "xmlRpcSpec": "https://xmlrpc.com/spec.md",
+    "currentVersionCompatibility": false,
+    "vendorCodeAssetsOrSdkRedistributed": false
+  },
+  "methods": {
+    "getMPUnitType": {
+      "parameters": [],
+      "result": "int",
+      "mutates": false
+    },
+    "getEnabledChannels": {
+      "parameters": [
+        "channelType"
+      ],
+      "result": "indices",
+      "mutates": false
+    },
+    "getChannelScaling": {
+      "parameters": [
+        "channel"
+      ],
+      "result": "scaling",
+      "mutates": false
+    },
+    "getSamplingRate": {
+      "parameters": [],
+      "result": "double",
+      "mutates": false
+    },
+    "getDownsamplingDivider": {
+      "parameters": [
+        "channel"
+      ],
+      "result": "int",
+      "mutates": false
+    },
+    "getDataConnectionMethod": {
+      "parameters": [],
+      "result": "connection",
+      "mutates": false
+    },
+    "changeDataConnectionMethod": {
+      "parameters": [
+        "connection"
+      ],
+      "result": "int",
+      "mutates": true
+    },
+    "getDataConnectionHostname": {
+      "parameters": [],
+      "result": "string",
+      "mutates": false
+    },
+    "changeDataConnectionHostname": {
+      "parameters": [
+        "hostname"
+      ],
+      "result": "int",
+      "mutates": true
+    },
+    "getTransportType": {
+      "parameters": [],
+      "result": "transport",
+      "mutates": false
+    },
+    "changeTransportType": {
+      "parameters": [
+        "transport"
+      ],
+      "result": "int",
+      "mutates": true
+    },
+    "getUDPPacketSize": {
+      "parameters": [],
+      "result": "int",
+      "mutates": false
+    },
+    "setUDPPacketSize": {
+      "parameters": [
+        "bytes"
+      ],
+      "result": "int",
+      "mutates": true
+    },
+    "getUDPBroadcastEnabled": {
+      "parameters": [],
+      "result": "bool",
+      "mutates": false
+    },
+    "changeUDPBroadcastEnabled": {
+      "parameters": [
+        "bool"
+      ],
+      "result": "int",
+      "mutates": true
+    },
+    "getSingleConnectionModePort": {
+      "parameters": [],
+      "result": "int",
+      "mutates": false
+    },
+    "changeSingleConnectionModePort": {
+      "parameters": [
+        "port"
+      ],
+      "result": "int",
+      "mutates": true
+    },
+    "getDataDeliveryEnabled": {
+      "parameters": [
+        "channel"
+      ],
+      "result": "bool",
+      "mutates": false
+    },
+    "changeDataDeliveryEnabled": {
+      "parameters": [
+        "channel",
+        "bool"
+      ],
+      "result": "int",
+      "mutates": true
+    },
+    "getMostRecentSampleValueDeliveryEnabled": {
+      "parameters": [
+        "channel"
+      ],
+      "result": "bool",
+      "mutates": false
+    },
+    "changeMostRecentSampleValueDeliveryEnabled": {
+      "parameters": [
+        "channel",
+        "bool"
+      ],
+      "result": "int",
+      "mutates": true
+    },
+    "getDataConnectionPort": {
+      "parameters": [
+        "channel"
+      ],
+      "result": "int",
+      "mutates": false
+    },
+    "changeDataConnectionPort": {
+      "parameters": [
+        "channel",
+        "port"
+      ],
+      "result": "int",
+      "mutates": true
+    },
+    "getDataType": {
+      "parameters": [
+        "channel"
+      ],
+      "result": "format",
+      "mutates": false
+    },
+    "changeDataType": {
+      "parameters": [
+        "channel",
+        "format"
+      ],
+      "result": "int",
+      "mutates": true
+    },
+    "setDataConnectionTimeoutSec": {
+      "parameters": [
+        "seconds"
+      ],
+      "result": "int",
+      "mutates": true
+    },
+    "getMostRecentSampleValue": {
+      "parameters": [
+        "channel"
+      ],
+      "result": "double",
+      "mutates": false
+    },
+    "getMostRecentSampleValueArray": {
+      "parameters": [],
+      "result": "latest",
+      "mutates": false
+    },
+    "loadTemplate": {
+      "parameters": [
+        "template"
+      ],
+      "result": "int",
+      "mutates": true
+    },
+    "getAcquisitionInProgress": {
+      "parameters": [],
+      "result": "bool",
+      "mutates": false
+    },
+    "toggleAcquisition": {
+      "parameters": [],
+      "result": "int",
+      "mutates": true
+    },
+    "setOutputChannel": {
+      "parameters": [
+        "channel",
+        "double"
+      ],
+      "result": "int",
+      "mutates": true
+    }
+  },
+  "methodCount": 32,
+  "readMethods": 18,
+  "mutatingMethods": 14,
+  "snapshotMetrics": [
+    "eeg",
+    "ecg",
+    "emg",
+    "eog",
+    "ppg",
+    "eda",
+    "respiration",
+    "heartRate",
+    "hrv",
+    "temperature",
+    "pressure",
+    "bloodPressure",
+    "oxygenSaturation"
+  ],
+  "validation": {
+    "coreTests": 33,
+    "workerHttpTests": 2,
+    "focusedTests": 47,
+    "strictPublicTypes": true,
+    "actualXmlRpcLoopback": true,
+    "authenticatedWorkerHttp": true,
+    "browserProof": {
+      "browserModuleWorker": true,
+      "commonSnapshots": true,
+      "fullNativeXml": true,
+      "typedNativeTree": true,
+      "structuredClone": true,
+      "boundedXml": true,
+      "privateFaultDetails": true,
+      "noAutomaticControls": true,
+      "binaryTcpFragments": true,
+      "binaryUdpPadding": true,
+      "commonWaveformGetters": true,
+      "optionalBackends": 0,
+      "physicalHardware": false,
+      "licensedAcqKnowledge": false,
+      "browserVersion": "156.0.4314.42"
+    },
+    "fullSuiteRerun": false,
+    "physicalHardware": false,
+    "licensedAcqKnowledge": false,
+    "selectedInstalledPackages": 3,
+    "biopacWorkerHttp": true,
+    "biopacActualXmlRpcLoopback": true,
+    "explicitMissingBackendChecks": 12,
+    "allSixArchivesClean": true,
+    "credentialScan": "passed",
+    "iconHashesChecked": 86,
+    "nativeMethodHoverDocsVerified": 4,
+    "optionalMappingCannotPromiseGetters": true,
+    "coreBinaryTests": 12,
+    "nativeReceiverTests": 12,
+    "newStreamingTests": 25,
+    "previousXmlRpcRegressionTests": 22,
+    "actualReverseTcp": true,
+    "actualUdp": true,
+    "actualMultiConnection": true,
+    "failedBindCleanup": true,
+    "peerRejection": true,
+    "boundedWorkspaceReuse": true,
+    "byteAndPacketOverload": true,
+    "archiveBoundary": "packages/health-codec/package-boundary-evidence.json",
+    "isolatedImports": 156,
+    "httpHosts": 27,
+    "biopacStreamWorkerHttp": true,
+    "biopacReverseTcp": true,
+    "optionalBackendsInstalled": 0
+  },
+  "runtimeDependenciesCore": [],
+  "implicitDownloads": 0,
+  "notImplemented": [
+    "Physical/licensed current AcqKnowledge,model/firmware/platform,sustained throughput and capture-clock acceptance",
+    "Verified current publisher multiple-mode UDP index convention,append/repeat graph counters and hardware capture vectors",
+    "Automatic discovery,multicast membership,IPv6/TLS data ingress and direct MP hardware SDK",
+    "Vendor native file decoding,durable recorder,reorder/interpolation/clock-repair policies"
+  ],
+  "publicNative": "health-codec-node/biopac",
+  "binary": {
+    "formats": [
+      "short",
+      "float",
+      "double"
+    ],
+    "endian": [
+      "little",
+      "big"
+    ],
+    "maxChannelsPerStream": 256,
+    "maxStreams": 16,
+    "indexBasis": [
+      "base-frames",
+      "connection-samples"
+    ],
+    "explicitTcpStartIndex": true,
+    "udpNativeHeaderBytes": 8,
+    "udpHighWatermark": true,
+    "udpAutomaticReorderOrWrap": false,
+    "tcpSourceLossObservable": false,
+    "automaticAcquisitionCommands": false,
+    "reusedTcpWorkspace": true,
+    "transferableOwnedArrays": true,
+    "maxBufferedPacketsDefault": 256,
+    "maxBufferedBytesDefault": 8388608
+  }
+}

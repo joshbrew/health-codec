@@ -1,0 +1,23 @@
+import assert from 'node:assert/strict';
+import { readFile, stat } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+import { assertPriorityReached } from './assert-priority-reached.mjs';
+const root = new URL('../../../', import.meta.url), read = async p => JSON.parse(await readFile(new URL(p, root), 'utf8'));
+const a = await read('packages/health-codec/zepp-depth-step2-audit.json');
+assert.equal(a.completedSteps, 2);assert.equal(a.totalSteps, 3);assert.equal(a.status, 'in_progress');assert.equal(a.selectedBaselineComplete, false);
+assert.equal(a.increments[1].status, 'implemented');assert.equal(a.increments[2].status, 'in_progress');
+for (const [p, digest] of Object.entries({ ...a.runtimeContractHashes, ...a.sourceManifestHashes })) assert.equal(createHash('sha256').update(await readFile(new URL(p, root))).digest('hex'), digest, p);
+assert.deepEqual(a.source, await read('packages/health-codec/src/integrations/zepp/workflow-source.json'));
+for (const name of ['exactNativeApi', 'snapshotCommand', 'rawIsValidatedSelectedSnapshot', 'hostOwnsTransportAndCredentials', 'defaultFetchCallerCancellation', 'lateResultFence', 'watchGenerationFence', 'partialStartRollback', 'failedUnregisterRetry', 'googleBypassPreserved']) assert.equal(a.contract[name], true, name);
+for (const name of ['clocksConverted', 'rawPpgInferred', 'genericDisconnectClosesHost', 'automaticPolling', 'implicitLoginOrServer', 'passiveContinuousAcquisition', 'newExchangeFormat', 'simulatorOpened', 'physicalValidation']) assert.equal(a.contract[name], false, name);
+const v = a.validation;assert.equal(v.totalTests, 40);assert.equal(v.newTests, 15);assert.equal(v.affectedTests, 25);assert.equal(v.failures, 0);assert.equal(v.skipped, 0);assert.equal(v.strictBuildAndHints, true);assert.equal(v.officialWatchBuild, true);
+assert.equal(v.browser.actualModuleWorker, true);assert.equal(v.browser.canonicalEnvelope, true);assert.equal(v.browser.selectedRaw, true);
+assert.deepEqual(v.installed.common.installedPackages, ['health-codec', 'health-codec-zepp']);assert.deepEqual(v.installed.portable.installedPackages, ['health-codec-zepp']);assert.equal(v.installed.portable.proof.portableEntriesWithoutCore, true);
+for (const r of [v.installed.common, v.installed.portable]) { assert.equal(r.offlineTarballInstall, 'passed');assert.equal(r.optionalBackendsInstalled, false);assert.equal(r.workspaceLinks, false); }
+for (const p of a.implementationRefs) await stat(new URL(p, root));
+for (const name of ['health-codec-integration-backlog', 'device-coverage-inventory', 'device-api-progress', 'health-codec-typed-unified-progress']) assert.deepEqual((await read('docs/' + name + '.json')).zepp_workflow_work, a);
+const backlog = await read('docs/health-codec-integration-backlog.json');assertPriorityReached(backlog.priority_plan, 10);
+const target = backlog.priority_plan.priorities.find(p => p.number === 10).targets.find(t => t.id === 'zepp-depth');assert.equal(target.increments[1].status, 'implemented');
+const pkg = await read('packages/health-codec-zepp/package.json'), lock = await read('packages/health-codec-zepp/package-lock.json');assert.ok(pkg.exports['./device']);assert.equal(pkg.peerDependenciesMeta['health-codec'].optional, true);assert.deepEqual(pkg.peerDependencies, lock.packages[''].peerDependencies);assert.deepEqual(pkg.dependencies ?? {}, {});assert.deepEqual(pkg.optionalDependencies ?? {}, {});assert.ok(pkg.files.includes('DEVICE.md'));
+for (const name of v.bundle.modules) assert.ok(['lib/device.mjs', 'lib/data.mjs', 'app/lib/metric-catalog.js', '../health-codec/dist/api/index.js'].includes(name), name);
+console.log(JSON.stringify({ priority: 10, target: 'zepp-depth', completed: '2/3', checks: 40, browserModuleWorker: true, portableInstallWithoutCore: true, physicalWatch: false, next: a.next }));

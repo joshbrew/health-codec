@@ -1,0 +1,232 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-11-01",
+  "priority": 9,
+  "target": "bedside-monitors",
+  "selectedProfile": "ge-datex",
+  "status": "in_progress",
+  "completedSteps": 2,
+  "totalSteps": 3,
+  "currentStep": 3,
+  "step3CompletedParts": 2,
+  "step3TotalParts": 3,
+  "step3Parts": [
+    {
+      "id": "Request-wire codecs and documented UART prerequisites",
+      "status": "implemented"
+    },
+    {
+      "id": "Opt-in active observation request/stop coordinator",
+      "status": "implemented"
+    },
+    {
+      "id": "Final model/resource/long-window audit",
+      "status": "in_progress"
+    }
+  ],
+  "controlWireImplemented": true,
+  "activeStartupImplemented": true,
+  "liveTransportImplemented": true,
+  "liveTransportScope": "explicit-host-reviewed-observation-requests-only",
+  "newPublicImports": 0,
+  "newIntegrationFolders": 0,
+  "newRuntimeDependencies": 0,
+  "scope": "Priority9/bedside monitors: GE/Datex selected baseline remains2/3. Step3 parts1–2/3 implemented: native request wire plus explicit host-reviewed active startup/stop over the canonical duplex byte owner. Frozen source/plans/accepted DRI/plug filters, ordered writes, trend prerequisites, declared600samples/s limit, one idle-until-demand cursor, total setup/stop/cleanup bounds, late-write fencing and truthful no-ACK receipts. Failed setup retains its close receipt through common/server supervision.31new core+3new worker checks;153focused core/Node regressions, strict hints, actual browser/WebStreams/workerHTTP and isolated offline core-only/core+Node installs pass with no optional backend. Final model/resource/long-window audit is next; no physical/all-model/native-acquisition-stop claim.",
+  "controlAudit": "packages/health-codec/datex-step3-control-audit.json",
+  "commonAudit": "packages/health-codec/datex-step2-audit.json",
+  "sourceReview": {
+    "manufacturerQuickGuide": "https://www.scribd.com/document/862231759/Patient-Monitors-Data-Output-Guide-DOC1024106-Rev-3",
+    "document": "DOC1024106 Rev3",
+    "published": "2013",
+    "reviewScope": "Publicly indexed guide text for UART,model families and connector prerequisites;not an obtained original full guide.",
+    "framingCorroboration": "https://patents.google.com/patent/EP4021288A1/en",
+    "framingReviewScope": "Publicly indexed application-data/record+checksum escape description;full page retrieval did not succeed.",
+    "requestFieldClarification": "https://www.nickalls.org/dick/xenon/xenon2014b.pdf",
+    "clarificationReviewScope": "Publicly indexed original author correspondence about sr_type versus phdb_rcrd_type and native special interval effects.",
+    "pinnedDeclarations": "https://github.com/UN-GCPDS/python-pycollect/blob/c6cfdc1d204d412a07dc9dfce30e2a84324b71c2/pycollect/headers.py",
+    "fullManufacturerRecordSpecificationRead": false,
+    "referenceRuntimeExecuted": false,
+    "manufacturerAggregateWaveformBudget": "https://documents.cdn.ifixit.com/hjJOlVXkL1qSMdTU.pdf",
+    "budgetReviewScope": "Publicly indexed S/5 Collect manufacturer guide: maximum600samples/s with channel/rate examples; firmware-specific interval caveat. No fixed rate inferred from channel IDs."
+  },
+  "contract": {
+    "mode": "active-host-reviewed-requests",
+    "readiness": "host-writes-completed",
+    "nativeRequestAcknowledged": false,
+    "nativeAcquisitionStopped": false,
+    "planCommandsPerPhase": 8,
+    "implicitPrerequisiteRequests": false,
+    "backgroundReads": false,
+    "extraFrameQueues": 0,
+    "maxWaveformRequests": 1,
+    "maxDeclaredWaveformSamplesPerSecond": 600,
+    "measuredWaveformRateInferred": false,
+    "acceptedNativeDriLevels": "explicit-host-list",
+    "acceptedNativePlugIds": "optional-host-list",
+    "serialSettings": {
+      "baudRate": 19200,
+      "dataBits": 8,
+      "stopBits": 1,
+      "parity": "even",
+      "flowControl": "hardware"
+    },
+    "totalSetupDefaultMs": 15000,
+    "totalSetupMaxMs": 300000,
+    "totalCleanupDefaultMs": 2000,
+    "totalCleanupMinMs": 30,
+    "totalCleanupMaxMs": 30000,
+    "stopBudget": "min(500,floor(totalCleanupMs/3))",
+    "portBudget": "totalCleanupMs-stopBudget",
+    "rawIoTrackedAfterDeadline": true,
+    "lateStopContinuationAllowed": false,
+    "forcedReceiptPreservedOnFailedSetup": true,
+    "sameObjectLeaseScope": "canonical-runtime-only",
+    "crossWorkerPhysicalEndpointLease": "host-server-resourceKeys",
+    "modelOrFirmwareAutoDetection": false
+  },
+  "validation": {
+    "newDatexCoreTests": 30,
+    "newSharedCoreTests": 1,
+    "newNodeTests": 3,
+    "relatedCoreTests": 95,
+    "relatedNodeTests": 24,
+    "coreTests": 126,
+    "nodeTests": 27,
+    "totalFocusedTests": 153,
+    "strictPublicCoreAndNodeHints": true,
+    "simulatedWebSerial": true,
+    "canonicalByteOwner": true,
+    "failedSetupReceiptPreserved": true,
+    "independentEncoding": {
+      "physiologyRequests": 65536,
+      "waveformRequests": 6912,
+      "distinctChecksums": 256,
+      "recordAndWireBytes": 7639112,
+      "sha256": "63ac78f77b36e5ecbd0aba1e91d863a11aee3bfb9e0eb752caecce4a17ae9457",
+      "checkedIndividualVectors": 352,
+      "referenceRuntimeExecuted": false,
+      "physicalHardware": false,
+      "optionalBackends": 0
+    },
+    "actualBrowserWorker": {
+      "activeStartupAndStop": true,
+      "actualWebStreams": true,
+      "simulatedWebSerial": true,
+      "exactUartSettings": true,
+      "oneDemandCursor": true,
+      "typedNativeReferenceGraph": true,
+      "hostReceiptOnly": true,
+      "cleanClose": true,
+      "physicalHardware": false,
+      "optionalBackendsInstalled": 0,
+      "actualModuleWorker": true,
+      "browserVersion": "156.0.4314.58"
+    },
+    "actualBrowserHttpWorker": {
+      "actualModuleWorker": true,
+      "acquisitionWorkerHttp": true,
+      "hostPinnedPlanAndSource": true,
+      "hostReceiptOnly": true,
+      "oneDemandCursor": true,
+      "typedNativeReferenceGraph": true,
+      "physicalHardware": false,
+      "optionalBackendsInstalled": 0,
+      "browserVersion": "156.0.4314.58"
+    },
+    "physicalHardware": false,
+    "optionalBackendsInstalled": 0,
+    "isolatedCoreInstall": {
+      "offlineTarballInstall": "passed",
+      "installedPackages": [
+        "health-codec"
+      ],
+      "optionalBackendsInstalled": false,
+      "workspaceLinks": false,
+      "proof": {
+        "activeStartupAndStop": true,
+        "actualWebStreams": true,
+        "simulatedWebSerial": true,
+        "exactUartSettings": true,
+        "oneDemandCursor": true,
+        "typedNativeReferenceGraph": true,
+        "hostReceiptOnly": true,
+        "cleanClose": true,
+        "physicalHardware": false,
+        "optionalBackendsInstalled": 0
+      }
+    },
+    "isolatedCoreNodeInstall": {
+      "offlineTarballInstall": "passed",
+      "installedPackages": [
+        "health-codec",
+        "health-codec-node"
+      ],
+      "optionalBackendsInstalled": false,
+      "workspaceLinks": false,
+      "proof": {
+        "clean": {
+          "authenticatedWorkerHttp": true,
+          "hostPinnedPlanAndSource": true,
+          "typedNativeReferenceGraph": true,
+          "oneDemandCursor": true,
+          "readinessHostWritesOnly": true,
+          "ungrantedWritesRejected": true,
+          "forcedReceiptPreserved": false,
+          "confirmedCleanup": true,
+          "physicalHardware": false,
+          "optionalBackendsInstalled": 0
+        },
+        "forced": {
+          "authenticatedWorkerHttp": true,
+          "hostPinnedPlanAndSource": true,
+          "typedNativeReferenceGraph": true,
+          "oneDemandCursor": true,
+          "readinessHostWritesOnly": true,
+          "ungrantedWritesRejected": true,
+          "forcedReceiptPreserved": true,
+          "confirmedCleanup": false,
+          "physicalHardware": false,
+          "optionalBackendsInstalled": 0
+        },
+        "startupFailure": {
+          "failedSetupReceiptPreserved": true,
+          "forcedReceiptPreserved": true,
+          "physicalHardware": false,
+          "optionalBackendsInstalled": 0
+        }
+      }
+    }
+  },
+  "remaining": [
+    "GE step3 part3: final consolidated model/source/resource and long-window audit of the active/passive route, native counter/clock boundaries, cleanup deadlines, late I/O and worker resource supervision. Physical/current firmware acceptance remains priority1,last.",
+    "The legacy270-byte profile preserves newer assignments as reserved; auxiliary physiology and network-only alarm/patient/device records remain opaque. Solar/Dash is a separate big-endian protocol audit; connector lists do not establish current-model compatibility.",
+    "Dräger and Mindray remain queued within bedside monitors. Physical/current firmware/clinical acceptance remains priority1,last; no all-model or native request/acquisition-stop acknowledgment claim."
+  ],
+  "implementationRefs": [
+    "packages/health-codec/DATEX-ACTIVE.md",
+    "packages/health-codec/datex-step3-active-audit.json",
+    "packages/health-codec/src/integrations/ge-datex/active-types.ts",
+    "packages/health-codec/src/integrations/ge-datex/active.ts",
+    "packages/health-codec/src/integrations/ge-datex/session.ts",
+    "packages/health-codec/src/integrations/ge-datex/validation.ts",
+    "packages/health-codec/src/clinical/datex.ts",
+    "packages/health-codec/src/api/pull.ts",
+    "packages/health-codec/tests/api-pull.test.mjs",
+    "packages/health-codec/tests/datex-active.test.mjs",
+    "packages/health-codec/tests/fixtures/datex-active.mjs",
+    "packages/health-codec/tests/consumer-datex-device.ts",
+    "packages/health-codec/tests/datex-active-browser-proof.mjs",
+    "packages/health-codec/tests/datex-active-proof.mjs",
+    "packages/health-codec/scripts/check-datex-active-browser.mjs",
+    "packages/health-codec/scripts/check-datex-active-package.mjs",
+    "packages/health-codec/scripts/check-datex-active-audit.mjs",
+    "packages/health-codec-node/src/server/device-worker.mjs",
+    "packages/health-codec-node/tests/datex-active-http.test.mjs",
+    "packages/health-codec-node/tests/datex-active-http-proof.mjs",
+    "packages/health-codec-node/tests/datex-active-server-fixture.mjs",
+    "packages/health-codec-node/tests/datex-active-fixture.mjs",
+    "packages/health-codec-node/tests/datex-active-proof.mjs",
+    "packages/health-codec-node/scripts/check-datex-active.mjs",
+    "packages/health-codec-node/scripts/check-datex-active-browser.mjs"
+  ]
+}

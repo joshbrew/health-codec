@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-10-27",
+  "integration": "bertec",
+  "publicImports": [
+    "health-codec/local/bertec",
+    "health-codec-node/bertec"
+  ],
+  "profile": "bertec-2.57-le-pack8",
+  "documentation": [
+    "https://www.bertec.com/downloads",
+    "https://downloads.bertec.com/SDK/Bertec_Device_SDK_July_2026.zip"
+  ],
+  "sourceAudit": {
+    "archiveUrl": "https://downloads.bertec.com/SDK/Bertec_Device_SDK_July_2026.zip",
+    "archiveSha256": "7f881a6abdbc4c3895e2d0bd88f497bb48a3843813420ba87b57e48e1f9f4b69",
+    "header": "bertecif.h",
+    "headerSha256": "313b69379491f3709d58a18a1ac33ff894aeddd05c08e785900db97557a63d72",
+    "manual": "80P-0165 Bertec Device Interface Library.pdf",
+    "manualSha256": "4c230443ca7f98d48583c79223c76046448a37abff26228dd58d2fa38581b787",
+    "libraryVersion": 599,
+    "vendorBinariesInstalled": false,
+    "vendorBinariesExecuted": false,
+    "vendorFilesRedistributed": false,
+    "bufferSizeDecision": "Manual sizeof(DataFrame) and pack8 zero-array alignment,verified ctypes offsets and exact runtime SDK allocator size;header sizeof(int) comment not used"
+  },
+  "implemented": [
+    "Independent exact2.57 pack8 DeviceInfo/multi-device frame parser,all active channel fields and exact UInt64 clocks/counters/IEEE words",
+    "Generic explicit force/torque bindings plus full activity/profile/canonical pin-status events and typed native API",
+    "Optional isolated stdlib Python/ctypes SDK host,pinned entire serial set,version/layout/allocator-size checks,consumer-driven native buffer batches and readback",
+    "Shared canonical-wire process framing,deadline/kill/idle lease,parent serial fences and existing server native-cleanup registry",
+    "Read-only SDK status/rates/metadata/buffer introspection,explicit ZeroNow and autozero startup policy;no implicit tare/clock/filter/calibration writes"
+  ],
+  "contractDecisions": [
+    "No blanket device/model/firmware or USB-wire claim;only exact checked Windows-x64 SDK ABI",
+    "Host supplies force/torque units/axes and channel indexes;all other native channels stay unlabeled",
+    "Timestamp hardware-versus-SDK provenance and all64 bits retained;native-tick clocks,no UTC/rate/alignment/loss inference",
+    "Native memory padding/inactive slots zeroed and explicitly marked;defined sample words/counters unedited",
+    "Basic NONE/NONE/all-device mode;no first-device match or silent device filtering",
+    "Vendor runtime is explicit;synthetic C-ABI functions validate ctypes/protocol behavior without loading vendor DLL"
+  ],
+  "validation": {
+    "coreTests": 12,
+    "nodeNativeTests": 13,
+    "focusedTests": 25,
+    "sharedApiRegressions": 45,
+    "totalFocusedTests": 70,
+    "independentDeviceInfoVectors": 2,
+    "independentMultiDeviceFrameVectors": 3,
+    "fixtureActiveChannels": 38,
+    "strictCorePublicTypes": true,
+    "strictNodePublicTypes": true,
+    "browserProof": {
+      "actualModuleWorker": true,
+      "independentDeviceInfoVectors": 2,
+      "independentFrameVectors": 3,
+      "exactUInt64": true,
+      "exactFloatWords": true,
+      "typedForceTorque": true,
+      "optionalBackends": 0,
+      "physicalHardware": false,
+      "browserVersion": "156.0.4314.42"
+    },
+    "actualPythonCtypesBoundary": true,
+    "authenticatedAcquisitionWorkerHttp": true,
+    "physicalHardware": false,
+    "vendorDllExecuted": false,
+    "fullSuiteRerun": false,
+    "archiveBoundary": "packages/health-codec/package-boundary-evidence.json",
+    "isolatedImports": 181,
+    "selectedInstalledPackages": 3,
+    "httpHosts": 41,
+    "bertecWorkerHttp": true,
+    "bertecCtypesBoundary": true,
+    "bertecExactUInt64": true,
+    "optionalBackendsInstalledInConsumer": 0,
+    "explicitMissingBackendChecks": 16,
+    "implicitDownloads": 0,
+    "allSixArchivesClean": true,
+    "credentialScan": "passed",
+    "iconHashesChecked": 101,
+    "dirtyUndefinedMemoryCleared": true
+  },
+  "runtimeDependencies": [],
+  "implicitDownloads": 0,
+  "sourceRedistribution": {
+    "originalImplementation": true,
+    "vendorCode": false,
+    "vendorHeaders": false,
+    "vendorSdk": false,
+    "vendorRecordings": false
+  },
+  "notImplemented": [
+    "Physical vendor DLL/USB-driver/plate/firmware acceptance and sustained acquisition/hotplug/platform tests",
+    "Wider native sync/clock/pin/frequency/aggregation/blending/computed-channel setup,calibration writes and vendor file-log tools",
+    "Other SDK versions/architectures/ABIs,independent USB protocol and force-plate vendors/pressure mats"
+  ]
+}

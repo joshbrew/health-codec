@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "id": "teslasuit",
+  "name": "Teslasuit contracts,common handle and estimated native I/O",
+  "kind": "integration",
+  "guide": "../../../TESLASUIT.md",
+  "routes": [
+    {
+      "kind": "codec",
+      "status": "Stage1/4:138 public C declarations,14 bounded copied-record shapes/49 fields,13 enum groups and10 named callbacks. Exact bigint timestamps/parameters,UUID/channel copies,original IEEE fields and signed/unsigned status interpretation. No native SDK/acquisition/output.",
+      "sources": [
+        "types.ts",
+        "schema.ts",
+        "reader.ts",
+        "catalog.ts",
+        "source.json",
+        "NOTICE"
+      ],
+      "entrypoints": [
+        "health-codec/local/teslasuit",
+        "health-codec/local/teslasuit/catalog"
+      ]
+    },
+    {
+      "kind": "native",
+      "status": "Selected estimated software stages1–4/4 complete:138 raw bindings,nine-family copying,SDK/device/event owner,finite local output and fixed read-only process/server bootstrap.18 process/server+119 affected native synthetic checks pass. Vendor ABI/status/thread-affinity/quiescence and physical acceptance stay gated;no verified vendor device baseline claimed.",
+      "sources": [
+        "source.json",
+        "../../../TESLASUIT.md",
+        "device.ts",
+        "device-types.ts",
+        "device-validation.ts",
+        "native-source.json",
+        "../../../../health-codec-node/src/integrations/teslasuit/sdk.mjs",
+        "../../../../health-codec-node/src/integrations/teslasuit/sdk.d.ts",
+        "../../../../health-codec-node/src/integrations/teslasuit/abi.mjs",
+        "../../../../health-codec-node/src/integrations/teslasuit/README.md",
+        "streams-source.json",
+        "../../../../health-codec-node/src/integrations/teslasuit/streams.mjs",
+        "../../../../health-codec-node/src/integrations/teslasuit/streams.d.ts",
+        "../../../../health-codec-node/src/integrations/teslasuit/frame-reader.mjs",
+        "../../../../health-codec-node/src/integrations/teslasuit/binding-state.mjs",
+        "owner-source.json",
+        "../../../../health-codec-node/src/integrations/teslasuit/host.mjs",
+        "../../../../health-codec-node/src/integrations/teslasuit/host.d.ts",
+        "../../../../health-codec-node/src/integrations/teslasuit/stream-config.mjs",
+        "output-source.json",
+        "../../../../health-codec-node/src/integrations/teslasuit/output.mjs",
+        "../../../../health-codec-node/src/integrations/teslasuit/output.d.ts",
+        "../../../../health-codec-node/src/integrations/teslasuit/owner-state.mjs",
+        "final-source.json",
+        "../../../../health-codec-node/src/integrations/teslasuit/host-config.mjs",
+        "../../../../health-codec-node/src/integrations/teslasuit/process.mjs",
+        "../../../../health-codec-node/src/integrations/teslasuit/process.d.ts",
+        "../../../../health-codec-node/src/integrations/teslasuit/process-config.mjs",
+        "../../../../health-codec-node/src/integrations/teslasuit/process-child.mjs",
+        "../../../../health-codec-node/src/integrations/teslasuit/server.mjs",
+        "../../../../health-codec-node/src/integrations/teslasuit/server.d.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/teslasuit",
+        "health-codec-node/teslasuit/sdk",
+        "health-codec-node/teslasuit/streams",
+        "health-codec-node/teslasuit/host",
+        "health-codec-node/teslasuit/output",
+        "health-codec-node/teslasuit/process",
+        "health-codec-node/teslasuit/server"
+      ]
+    }
+  ],
+  "shared": [
+    {
+      "path": "../../local/native-record.ts",
+      "description": "Canonical internal bounded owned-data snapshot without selecting another integration."
+    },
+    {
+      "path": "../../local/haptics-request.ts",
+      "description": "Own-data option validation only."
+    },
+    {
+      "path": "../../api/callback.ts",
+      "description": "Canonical bounded single-consumer callback/lifetime engine."
+    }
+  ],
+  "access": {
+    "kind": "device",
+    "description": "Canonical teslasuitDevice plus optional binding,copier,SDK owner,finite local output and fixed read-only process/server bootstrap. Selected estimated software4/4 complete;vendor ABI/quiescence/physical validation gated. App/server workers can start the fixed child;core selects no backend."
+  },
+  "commonHandles": [
+    {
+      "name": "teslasuitDevice",
+      "import": "health-codec/local/teslasuit",
+      "source": "device.ts"
+    }
+  ]
+}

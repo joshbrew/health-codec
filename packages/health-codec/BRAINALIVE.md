@@ -1,0 +1,84 @@
+# BrainAlive BA_FLEX raw notifications
+
+![Representative EEG and motion glyph](assets/icons/brainalive.svg)
+
+Public import: **`health-codec/local/brainalive`**. This independent, dependency-free decoder and typed common handle read the BA_FLEX notification layout documented by the pinned BrainFlow source. They do **not** invoke its native driver. That driver allocates sample packages without releasing them; this implementation uses bounded typed arrays per notification instead.
+
+This is a **codec plus host-supplied notification bridge**, not a shipped direct Bluetooth connection or validated headset. Firmware/radio, MTU, platform and physiological calibration acceptance remain outstanding. No device is discovered or configured at import or factory construction.
+
+## Decode or use the common workflow
+
+```js
+import {createBrainAliveDecoder} from 'health-codec/local/brainalive';
+const decoder = createBrainAliveDecoder();
+const reading = decoder.decode(notificationBytes);
+if (reading.kind === 'signal') consume(reading.eeg.counts, reading);
+```
+
+```js
+import {createHealthApi} from 'health-codec/api';
+import {brainAliveDevice} from 'health-codec/local/brainalive';
+
+// connectSelectedBrainAlive is your app's explicitly selected SDK/BLE bridge.
+const brain = createHealthApi({
+  brain: brainAliveDevice({connect: connectSelectedBrainAlive}),
+}).device('brain');
+await brain.setup({source, deviceId: selectedDeviceId});
+try {
+  const result = await brain.getEeg();
+  if (result.status === 'ok') consume(result.data.eeg, result.raw);
+} finally { await brain.disconnect(); }
+```
+
+The host's `connect(input, callbacks, signal)` returns a concrete connection with `closed` and `close()`, and optional `start()`/`stop()`. It routes **whole individual notification Uint8Arrays** to `callbacks.push(bytes)`, handles rejected pushes, honors the lifetime signal, and reports errors with `callbacks.fail(error)`. SDK/device methods remain concretely typed on `.api.connection()`. The host-defined input shape also survives setup autocomplete. `source` is authorized routing context, not proof of physical identity. The host must select/own the actual headset, validate its firmware/configuration, and implement cancellation/teardown; supplying this callback does not grant radio or SDK permissions.
+
+The shared bridge enables acquisition on the first getter/stream and stops on completion/cancellation when host controls exist. Idle pushes are acknowledged and ignored **before decoding**, including setup-time configuration; validate setup using the standalone decoder inside your host bridge if needed. A passive host source without stop controls remains its host's responsibility. No artificial sampling timer or polling loop is added. All common getters share one source reader, so successive EEG/motion getters consume different notifications. Use a signal result's `raw.eeg`, `raw.accelerometer` and `raw.gyroscope` for views from that same notification. `getEvents()`/`stream('events')` yield the complete notification union, including configuration responses.
+
+## Complete expected wire and output shapes
+
+Exactly two notification layouts are accepted:
+
+| Notification | Layout / parsed fields | Preserved output |
+| --- | --- | --- |
+|8-byte configuration|byte0 `0x0a`, byte2 command7, gains3/4, uint16 big-endian reference5/6, final `0x0d`|`kind:'configuration'`, integer gains, `referenceRaw`, all8 original bytes including unknown byte1|
+|220-byte signal|five44-byte records|`kind:'signal'`, all220 original bytes, five samples in sample-major arrays|
+
+Each44-byte signal record has:
+
+| Byte range | Result |
+| --- | --- |
+|0–3|Undocumented header, preserved in `raw`|
+|4–27|Eight signed24-bit big-endian electrical codes → `eeg.counts:Int32Array`,40 total values|
+|28–33|Three signed16-bit big-endian accelerometer words →15 values|
+|34–39|Three signed16-bit big-endian gyroscope words →15 values|
+|40|Undocumented byte, retained|
+|41|Unmodified8-bit counter → `counters:Uint8Array(5)`|
+|42|Unmodified marker byte → `markers:Uint8Array(5)`|
+|43|Undocumented trailer, retained|
+
+The source does not establish signal-header/trailer checksums or authenticating delimiters. A220-byte input is structurally decodable, not authenticated as a headset packet. No CRC, sensor identity, motion unit, contact/quality flag, hardware-loss count or capture clock is invented. `nativeClock:null` and `hardwareLossKnown:false` are explicit. The source's250Hz setup command is not a timestamp field or measured delivery rate; counter wrap is preserved without extending it into a clock or claiming missing samples.
+
+The old native motion conversion subtracts65535 from negative words. This decoder uses actual two's-complement signed16 interpretation (`0xffff` is−1, `0x8000` is−32768), preserving original bytes for comparison. It does not reproduce that off-by-one transform or apply unverified motion calibration. The eight raw electrical codes are never rectified, filtered or replaced with derived features.
+
+### Explicit optional nominal voltage scaling
+
+Default outputs are raw counts. If the host has independently verified the analog configuration, supply:
+
+```js
+const decoder = createBrainAliveDecoder({scale: {
+  referenceVolts: actualReferenceVolts,
+  referenceRaw: verifiedConfigurationReferenceCode,
+  internalGain: actualInternalGain,
+  externalGain: actualExternalGain,
+}});
+```
+
+This adds `eeg.nominalMicrovolts:Float64Array` alongside counts using `counts * referenceVolts *1e6 /(internalGain * externalGain *8388607)`, matching the source denominator convention with an explicitly supplied physical reference. It is **nominal scaling, not measured calibration**. Configuration responses expose a `referenceRaw` integer whose encoding/physical unit is not inferred. Observed configuration gains/reference must match the pinned scale or decoding fails. No packet absence proves unchanged hardware state: the host must verify actual acquisition settings. Configuration is snapshotted at construction, and zero/invalid calibration settings are rejected.
+
+## Bounds, workers, tests and remaining access
+
+Parsing accepts only8 or220 bytes; arbitrary byte fragments/concatenated notifications fail rather than being guessed into records. Every raw buffer copies only the visible input range, including Node Buffer subarrays; unrelated backing bytes cannot be retained. Outputs allocate arrays per notification, not per sample. The common queue defaults to4 readings, conservatively charged8KiB each, and1MiB byte capacity; bounds are configurable through the shared callback bridge. A full queue or active parse failure closes the owned source instead of silently replacing data. Stop results retain the host's concrete return type on `.api.lastStopResult.native`; a write-completed result is not asserted to be a hardware acknowledgement.
+
+The module is worker-safe; an actual worker test decodes and transfers typed buffers. The application chooses where to run its host bridge/decoder or existing DSP worker pipeline. This factory does not silently move native SDK/BLE access into a worker or claim cross-platform browser radio support. There is no native library, vendor package, automatic scan, server or background thread started by import.
+
+The [source/fixture inventory](safe-eeg-coverage.json), [independent Python vectors](tests/fixtures/generate-safe-eeg.py), [focused parser/lifecycle/worker checks](tests/safe-eeg.test.mjs), and [strict declaration/consumer checks](tests/consumer-safe-eeg.ts) document synthetic validation. The source pin is BrainFlow5.23 commit `7994b54b4ee23898456d96446dc7e51ebfa18840`: [driver](https://github.com/brainflow-dev/brainflow/blob/7994b54b4ee23898456d96446dc7e51ebfa18840/src/board_controller/brainalive/brainalive.cpp) and [layout constants](https://github.com/brainflow-dev/brainflow/blob/7994b54b4ee23898456d96446dc7e51ebfa18840/src/board_controller/brainalive/inc/brainalive.h). These are references for a new implementation; no native decoder code is vendored. Direct browser/Capacitor GATT setup, verified command acknowledgements, firmware variants, physical validation, sensor logs and unexposed native tools remain future routes.

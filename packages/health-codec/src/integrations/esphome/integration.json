@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "id": "esphome",
+  "name": "ESPHome",
+  "kind": "integration",
+  "guide": "../../../ESPHOME.md",
+  "routes": [
+    {
+      "kind": "native",
+      "status": "Implemented:typed explicit read-only web GET for23 entity kinds,exact name/sub-device selectors and bounded owned HTTP;final reviewed baseline4/4,physical acceptance priority1,last.",
+      "sources": [
+        "web-schema.ts",
+        "web-types.ts",
+        "web-codec.ts",
+        "web-client.ts",
+        "web-device.ts",
+        "source.json",
+        "NOTICE"
+      ],
+      "entrypoints": [
+        "health-codec/local/esphome/web"
+      ]
+    },
+    {
+      "kind": "native",
+      "status": "Implemented:independent fetch/SSE selected state/configuration/ping/sorting and opt-in logs,bounded cache/callback/common getters;final reviewed baseline4/4.",
+      "sources": [
+        "event-types.ts",
+        "sse.ts",
+        "events.ts",
+        "event-device.ts",
+        "NOTICE",
+        "event-source.json"
+      ],
+      "entrypoints": [
+        "health-codec/local/esphome/events"
+      ]
+    },
+    {
+      "kind": "codec",
+      "status": "Implemented:pure184-shape/160-ID/882-field native protobuf and plaintext/opaque encrypted framing;no network/crypto/backend forced.",
+      "sources": [
+        "native-error.ts",
+        "native-schema.ts",
+        "native-messages.ts",
+        "native-protobuf.ts",
+        "native-frames.ts",
+        "native-source.json",
+        "NATIVE-NOTICE"
+      ],
+      "entrypoints": [
+        "health-codec/local/esphome/native"
+      ]
+    },
+    {
+      "kind": "native",
+      "status": "Implemented:optional Node explicit IP/PSK Noise or explicit local plaintext,full typed native session and bounded owned lifecycle;no SDK/Python dependency.",
+      "sources": [
+        "transport-source.json",
+        "../../../../health-codec-node/src/esphome.mjs",
+        "../../../../health-codec-node/src/esphome.d.ts",
+        "../../../../health-codec-node/src/integrations/esphome/client.mjs",
+        "../../../../health-codec-node/src/integrations/esphome/noise.mjs"
+      ],
+      "entrypoints": [
+        "health-codec-node/esphome"
+      ]
+    },
+    {
+      "kind": "native",
+      "status": "Implemented:selected native discovery/cache/common getters and full proxy/native callbacks;explicit stream-camera lease renewal,pre-credit observer filters and deterministic subscriber mutation.27 schema discovery kinds,stock siren compatibility caveat;final reviewed baseline4/4.",
+      "sources": [
+        "device-source.json",
+        "../../../../health-codec-node/src/esphome-session.d.ts",
+        "../../../../health-codec-node/src/esphome-device.d.ts",
+        "../../../../health-codec-node/src/integrations/esphome/selected.mjs",
+        "../../../../health-codec-node/src/integrations/esphome/profiles.mjs",
+        "../../../../health-codec-node/src/integrations/esphome/profiles.d.mts",
+        "../../../../health-codec-node/src/integrations/esphome/device.mjs",
+        "final-source.json"
+      ],
+      "entrypoints": [
+        "health-codec-node/esphome/session",
+        "health-codec-node/esphome/device"
+      ]
+    }
+  ],
+  "shared": [
+    {
+      "path": "../../api/index.ts",
+      "description": "Canonical common lifecycle/grouped getter results,authorization hooks and native .api vocabulary;no copied coordinator or forced backend."
+    }
+  ],
+  "commonHandles": [
+    {
+      "name": "esphomeWebDevice",
+      "source": "web-device.ts",
+      "import": "health-codec/local/esphome/web"
+    },
+    {
+      "name": "esphomeEventDevice",
+      "source": "event-device.ts",
+      "import": "health-codec/local/esphome/events"
+    },
+    {
+      "name": "esphomeNativeDevice",
+      "source": "../../../../health-codec-node/src/integrations/esphome/device.mjs",
+      "import": "health-codec-node/esphome/device"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "id": "oura",
+  "name": "oura",
+  "kind": "integration",
+  "guide": "../../../OURA.md",
+  "routes": [
+    {
+      "kind": "cloud",
+      "status": "implemented",
+      "sources": [
+        "cloud/expected-oura.ts",
+        "cloud/oura.ts",
+        "device.ts"
+      ],
+      "entrypoints": [
+        "health-codec/cloud/oura"
+      ]
+    }
+  ],
+  "shared": [],
+  "commonHandles": [
+    {
+      "name": "ouraDevice",
+      "source": "device.ts",
+      "import": "health-codec/api/sources"
+    }
+  ]
+}

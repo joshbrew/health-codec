@@ -1,0 +1,11 @@
+{
+  "name": "health-codec-wear", "version": "0.1.0", "private": true, "type": "module",
+  "description": "Optional foreground Wear OS and Samsung sensor bridge for health-codec.",
+  "main": "dist/index.js", "types": "dist/index.d.ts",
+  "exports": { ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" } },
+  "files": ["dist", "android/build.gradle", "android/src", "core/build.gradle", "core/consumer-rules.pro", "core/src", "watch/build.gradle", "watch/src", "README.md"],
+  "capacitor": { "android": { "src": "android" } },
+  "scripts": { "build": "node scripts/build.mjs" },
+  "peerDependencies": { "@capacitor/core": ">=8 <9", "health-codec": ">=0.1.0" },
+  "devDependencies": { "@capacitor/core": "8.5.3", "health-codec": "file:../health-codec", "esbuild": "^0.28.2", "typescript": "^7.0.2" }
+}

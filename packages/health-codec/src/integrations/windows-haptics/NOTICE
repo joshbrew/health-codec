@@ -1,0 +1,3 @@
+Independent public Windows.Devices.Haptics adapter and DTOs.
+Native source remains in optional health-codec-windows-haptics.
+No Microsoft SDK,projection,driver,WebView runtime or compiled binary is included.

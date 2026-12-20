@@ -1,0 +1,162 @@
+{
+  "schemaVersion": 1,
+  "id": "apple-haptics",
+  "name": "Apple native haptics / AHAP patterns",
+  "kind": "integration",
+  "guide": "../../../APPLE-HAPTICS.md",
+  "routes": [
+    {
+      "kind": "codec",
+      "status": "Implemented bounded native AHAP inspection/writing,raw text/tree/unknown fields/omission and canonical private own-data JSON serialization. No playback/audio access from file entry.",
+      "sources": [
+        "types.ts",
+        "ahap.ts",
+        "source.json",
+        "NOTICE",
+        "json.ts"
+      ],
+      "entrypoints": [
+        "health-codec/files/ahap"
+      ]
+    },
+    {
+      "kind": "native",
+      "status": "Optional typed Core Haptics JavaScript and standalone dependency-free Swift/WebKit host source implemented. Reusable engine/advanced players,callbacks,allowlisted audio,common commands,close/abort/late-work ownership. Native Apple SDK compilation/output unverified;other Apple feedback frameworks pending. Physical/native acceptance priority1,last.",
+      "sources": [
+        "native-types.ts",
+        "native-client.ts",
+        "webkit.ts",
+        "device.ts",
+        "../../../../health-codec-apple-haptics/Package.swift",
+        "../../../../health-codec-apple-haptics/Sources/HealthCodecAppleHaptics/CoreHapticsSession.swift",
+        "../../../../health-codec-apple-haptics/Sources/HealthCodecAppleHaptics/WebKitCoreHaptics.swift",
+        "../../../../health-codec-apple-haptics/README.md"
+      ],
+      "entrypoints": [
+        "health-codec/local/apple-haptics"
+      ]
+    },
+    {
+      "kind": "native",
+      "status": "UIKit-only typed JS/Swift-WebKit source implemented;all impact/notification/selection/canvas/prepare/release APIs,location/intensity/native receipt semantics,8 cached generators and bounded late-work ownership. No completion or physical-stop claim. Native SDK build/output unverified;priority1,last.",
+      "sources": [
+        "uikit-types.ts",
+        "uikit-client.ts",
+        "uikit-device.ts",
+        "uikit-webkit.ts",
+        "uikit-source.json",
+        "../../../../health-codec-apple-haptics/Sources/HealthCodecUIKitFeedback/UIKitFeedbackSession.swift",
+        "../../../../health-codec-apple-haptics/Sources/HealthCodecUIKitFeedback/WebKitUIKitFeedback.swift",
+        "../../../../health-codec-apple-haptics/UIKIT.md"
+      ],
+      "entrypoints": [
+        "health-codec/local/apple-uikit"
+      ]
+    },
+    {
+      "kind": "native",
+      "status": "WatchKit typed JS/watchOS endpoint/optional iOS paired-phone relay source implemented:14 semantic cues,host HR/workout policy,pacing/expiry,raw clocks and owned sessions. Reachability/paired-target fence,no offline queue/auto activation/replay/physical stop. Native SDK build/pairing/output unverified;priority1,last.",
+      "sources": [
+        "watchkit-types.ts",
+        "watchkit-client.ts",
+        "watchkit-device.ts",
+        "watchkit-webkit.ts",
+        "watchkit-source.json",
+        "../../../../health-codec-apple-haptics/Sources/HealthCodecWatchKitFeedback/WatchKitFeedbackSession.swift",
+        "../../../../health-codec-apple-haptics/Sources/HealthCodecWatchKitFeedbackRelay/WatchKitFeedbackRelay.swift",
+        "../../../../health-codec-apple-haptics/Sources/HealthCodecWatchKitFeedbackRelay/WebKitWatchKitFeedback.swift",
+        "../../../../health-codec-apple-haptics/WATCHKIT.md"
+      ],
+      "entrypoints": [
+        "health-codec/local/apple-watchkit"
+      ]
+    },
+    {
+      "kind": "native",
+      "status": "AppKit selected JS/macOS Swift-WebKit source implemented:3 performer patterns/3 timings,host user-action policy,active view/native synchronous alignment-filter/performer seams and bounded discrete ownership. No physical-stop/completion claim. Actual Mac SDK build/input/filter/output unverified;priority1,last.",
+      "sources": [
+        "appkit-types.ts",
+        "appkit-client.ts",
+        "appkit-device.ts",
+        "appkit-webkit.ts",
+        "appkit-source.json",
+        "../../../../health-codec-apple-haptics/Sources/HealthCodecAppKitFeedback/AppKitFeedbackSession.swift",
+        "../../../../health-codec-apple-haptics/Sources/HealthCodecAppKitFeedback/WebKitAppKitFeedback.swift",
+        "../../../../health-codec-apple-haptics/APPKIT.md"
+      ],
+      "entrypoints": [
+        "health-codec/local/apple-appkit"
+      ]
+    },
+    {
+      "kind": "native",
+      "status": "Exact connected controller and reported raw locality selection,passive inventory and common/Core advanced player operations. Reuses canonical engine/codec/owner;no host-device capabilities or fallback. Optional iOS/macOS native hub/WebKit source,not compiled or paired/output verified.",
+      "sources": [
+        "gamecontroller-types.ts",
+        "gamecontroller-client.ts",
+        "gamecontroller-device.ts",
+        "gamecontroller-webkit.ts",
+        "gamecontroller-source.json",
+        "../../../../health-codec-apple-haptics/Sources/HealthCodecGameControllerHaptics/GameControllerHapticsHub.swift",
+        "../../../../health-codec-apple-haptics/Sources/HealthCodecGameControllerHaptics/WebKitGameControllerHaptics.swift",
+        "../../../../health-codec-apple-haptics/GAMECONTROLLER.md"
+      ],
+      "entrypoints": [
+        "health-codec/local/apple-gamecontroller"
+      ]
+    }
+  ],
+  "shared": [
+    {
+      "path": "../../files/json.ts",
+      "description": "Canonical bounded strict JSON parser;duplicate keys and unsafe numeric coercion rejected."
+    },
+    {
+      "path": "../../files/binary.ts",
+      "description": "Canonical UTF8 length validation only;no binary source I/O selected."
+    },
+    {
+      "path": "../../api/index.ts",
+      "description": "Canonical common setup/profile/commands/disconnect and host authorization."
+    },
+    {
+      "path": "../../local/haptics-owner.ts",
+      "description": "One shared optional actuator lease;no other haptic driver selected."
+    },
+    {
+      "path": "../../local/haptics-cue-session.ts",
+      "description": "One private bounded discrete-cue session owner;separate from Core Haptics players and physical-stop semantics."
+    },
+    {
+      "path": "final-source.json",
+      "description": "Selected five-route Apple source/lifecycle/type/package review;native SDK and hardware acceptance remain priority1,last."
+    }
+  ],
+  "commonHandles": [
+    {
+      "name": "appleHapticsDevice",
+      "source": "device.ts",
+      "import": "health-codec/local/apple-haptics"
+    },
+    {
+      "name": "uikitFeedbackDevice",
+      "source": "uikit-device.ts",
+      "import": "health-codec/local/apple-uikit"
+    },
+    {
+      "name": "watchKitFeedbackDevice",
+      "source": "watchkit-device.ts",
+      "import": "health-codec/local/apple-watchkit"
+    },
+    {
+      "name": "appKitFeedbackDevice",
+      "source": "appkit-device.ts",
+      "import": "health-codec/local/apple-appkit"
+    },
+    {
+      "name": "gameControllerHapticsDevice",
+      "source": "gamecontroller-device.ts",
+      "import": "health-codec/local/apple-gamecontroller"
+    }
+  ]
+}

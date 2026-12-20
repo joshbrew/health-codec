@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-11-03",
+  "sdk": {
+    "repository": "https://github.com/KhronosGroup/OpenXR-SDK",
+    "commit": "24a1f2b92d212501a2b1b8d30ffd53abf55fcfa8",
+    "extension": "XR_FB_haptic_pcm",
+    "extensionVersion": 1
+  },
+  "headerHashes": {
+    "openxr/openxr.h": "183fce845edd297790082fd23b49f78f023be6438eb529ae59e2af5fbc6d8ee4",
+    "openxr/openxr_platform_defines.h": "a458ba5777415f2de518fdcdcc87fcf8651ba0468c9f69a101378672aad80946"
+  },
+  "scope": "Meta/OpenXR selected source baseline complete:2/2 stages. Typed app-owned XR_FB_haptic_pcm host/common handle and canonical single-dispatcher adapter;exact native XrResult/rate/zero-partial consumption,4000-sample float32 snapshot and lossless demand pump with explicit range policy. Separate source-only C++17 owner resolves actual SDK function pointers,enforces owner thread/focus/reentry/expiry,thread-safe terminal revocation,per-action/subaction leases and failed-stop quarantine;no SDK calls under lease lock,no polling/worker/server or loader/backend installed.20 new/39 affected JS checks,99 native-owner checks compiled against pinned real headers with simulated dispatch and a real revocation thread;strict321factory/concrete host hints,browser module-worker/MessageChannel and offline core-only installed declarations.6-file native source archive,zero runtime dependencies,core bundle excludes renderer/native backend. App supplies valid enabled-extension context/action bindings and its own transport;no standalone XR app or stock Unity/Unreal/Node bridge claim.187 folders/270 inert imports/321 common factories. Platform routes8/8;parent ownership/stop/resource/server review remains. Physical/runtime/headset and non-Windows ABI acceptance stay priority1,last.",
+  "remaining": [
+    "Real runtime/headset and non-Windows native compilation acceptance deferred to priority1"
+  ],
+  "contract": {
+    "appOwnedContext": true,
+    "nonzeroSubactionPath": true,
+    "focusState": 5,
+    "extension": "XR_FB_haptic_pcm",
+    "maxSamples": 4000,
+    "range": [
+      -1,
+      1
+    ],
+    "rawSignedXrResult": true,
+    "partialAndZeroConsumption": true,
+    "replaceAppendExplicit": true,
+    "unixExpiryMaxMs": 60000,
+    "threadSafeTerminalRevocation": true,
+    "failedStopQuarantine": true,
+    "automaticReplay": false,
+    "automaticBackendInstall": false
+  }
+}

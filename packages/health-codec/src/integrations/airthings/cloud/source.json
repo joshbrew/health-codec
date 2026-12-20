@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-11-02",
+  "scope": "Selected cloud review complete:separate current Consumer/Business REST/auth/history and optional current Publisher/webhook host source. Known contract gaps and production/live acceptance remain explicit.",
+  "sources": [
+    {
+      "role": "Current Consumer OpenAPI1.0.0,latest account-scoped REST contract",
+      "url": "https://consumer-api.airthings.com/openapi.yaml",
+      "sha256": "192f6a0259088fec3a6436a10521a6162d24a6837ade764ebb04a760755e0589"
+    },
+    {
+      "role": "Current Business OpenAPI3.1.0,26 selected GET routes/51 reachable schemas",
+      "url": "https://ext-api.airthings.com/v1/api-docs/business",
+      "sha256": "97a1fe8f24f7cf6c5c760f30bbd1aa43607ca8bf40f4998270a677a90813757e"
+    },
+    {
+      "role": "Manufacturer primary reference",
+      "url": "https://consumer-api-doc.airthings.com/docs/api/authorization"
+    },
+    {
+      "role": "Manufacturer primary reference",
+      "url": "https://consumer-api-doc.airthings.com/docs/api/rate-limit"
+    },
+    {
+      "role": "Manufacturer primary reference",
+      "url": "https://consumer-api-doc.airthings.com/docs/api/getting-started"
+    },
+    {
+      "role": "Manufacturer primary reference",
+      "url": "https://developer-business.airthings.com/docs/api-authorization"
+    },
+    {
+      "role": "Manufacturer primary reference",
+      "url": "https://developer-business.airthings.com/page/terms-and-conditions"
+    },
+    {
+      "role": "Manufacturer primary reference",
+      "url": "https://developer-business.airthings.com/docs/mqtt-publisher-introduction"
+    },
+    {
+      "role": "Manufacturer primary reference",
+      "url": "https://developer-business.airthings.com/docs/mqtt-publisher-topics"
+    },
+    {
+      "role": "Manufacturer primary reference",
+      "url": "https://developer-business.airthings.com/docs/mqtt-getting-started"
+    },
+    {
+      "role": "Manufacturer primary reference",
+      "url": "https://developer-business.airthings.com/docs/mqtt-topics"
+    },
+    {
+      "role": "Manufacturer primary reference",
+      "url": "https://developer-business.airthings.com/docs/webhooks-faq"
+    }
+  ],
+  "consumer": {
+    "origin": "https://consumer-api.airthings.com",
+    "scope": "read:device:current_values",
+    "grant": "client_credentials",
+    "quotaPerHour": 120,
+    "nativeMethods": [
+      "accounts",
+      "devices",
+      "sensors",
+      "remoteControlState"
+    ],
+    "pageRecords": 50,
+    "history": false,
+    "readOnly": true,
+    "issues": [
+      {
+        "route": "PUT Renew remote-control",
+        "reason": "OpenAPI documents a control write but current authorization page states read-only/no writing;not exposed pending scope/permission clarification."
+      },
+      {
+        "route": "GET Renew remote-control schema",
+        "reason": "Unresolved RemoteControlResponse reference;typed union derives from the five explicitly listed response variants."
+      }
+    ]
+  },
+  "business": {
+    "origin": "https://ext-api.airthings.com",
+    "scope": "read:device",
+    "nativeGetRoutes": 26,
+    "expectedSchemas": 51,
+    "historyCollections": [
+      "samples",
+      "hourlyRadon",
+      "mold",
+      "virusRisk",
+      "occupancy",
+      "ventilation",
+      "battery"
+    ],
+    "grant": "client_credentials;documented business refresh-token rotation also supported for host-managed code flow",
+    "issues": [
+      {
+        "route": "//v1/thresholds",
+        "reason": "Malformed double-slash path in current schema is not silently rewritten."
+      },
+      {
+        "route": "Authorization-code callback",
+        "reason": "Host owns approved authorization/state/callback flow;no undocumented PKCE downgrade or invented public redirect adapter."
+      }
+    ]
+  },
+  "polling": {
+    "engine": "canonical CloudEngine",
+    "quotaStore": "canonical host-selected encrypted CloudStore",
+    "clientCredentialRegrantOptIn": true,
+    "onePagePerDemand": true,
+    "defaultSyncIntervalMs": 900000,
+    "maxPagesPerCycle": 100,
+    "maxConfiguredPages": 1000,
+    "consumerSerialLimit": 50,
+    "checkpointBoundTo": [
+      "configuration",
+      "account",
+      "owner",
+      "target user",
+      "upstream subject",
+      "metric",
+      "fixed history anchor"
+    ],
+    "nativeResponseRetained": true,
+    "hostTimeNotDeviceTime": true
+  },
+  "remaining": [],
+  "claims": {
+    "cloudRestImplemented": true,
+    "automaticPollingImplemented": true,
+    "clientCredentialRegrantImplemented": true,
+    "consumerHistoryImplemented": false,
+    "businessPushImplemented": true,
+    "remoteActuationImplemented": false,
+    "liveAccount": false,
+    "physicalAirthings": false,
+    "nativeBackendInstalled": false
+  },
+  "pushSource": "push-source.json"
+}

@@ -1,0 +1,221 @@
+{
+  "synthetic": true,
+  "pages": [
+    {
+      "sessionId": "samsung-synthetic",
+      "stream": "samsung.spo2",
+      "sequence": 0,
+      "sampleSequence": 0,
+      "droppedSamples": 0,
+      "clock": "samsung-sdk-ms",
+      "timestamps": [
+        "9223372036854775000"
+      ],
+      "extras": [
+        {
+          "STATUS": 0
+        }
+      ],
+      "channels": [
+        {
+          "key": "spo2",
+          "unit": "%",
+          "values": [
+            97
+          ]
+        },
+        {
+          "key": "heartRate",
+          "unit": "bpm",
+          "values": [
+            65
+          ]
+        }
+      ]
+    },
+    {
+      "sessionId": "samsung-synthetic",
+      "stream": "samsung.skin-temperature-on-demand",
+      "sequence": 0,
+      "sampleSequence": 0,
+      "droppedSamples": 0,
+      "clock": "samsung-sdk-ms",
+      "timestamps": [
+        "9223372036854775000"
+      ],
+      "extras": [
+        {
+          "STATUS": 0
+        }
+      ],
+      "channels": [
+        {
+          "key": "skin",
+          "unit": "degC",
+          "values": [
+            17.125
+          ]
+        },
+        {
+          "key": "ambient",
+          "unit": "degC",
+          "values": [
+            0.125
+          ]
+        }
+      ]
+    },
+    {
+      "sessionId": "samsung-synthetic",
+      "stream": "samsung.bia",
+      "sequence": 0,
+      "sampleSequence": 0,
+      "droppedSamples": 0,
+      "clock": "samsung-sdk-ms",
+      "timestamps": [
+        "9223372036854775000"
+      ],
+      "extras": [
+        {
+          "BODY_IMPEDANCE_DEGREE": 4.125,
+          "BODY_IMPEDANCE_MAGNITUDE": 5.125,
+          "PROGRESS": 18.125,
+          "STATUS": 0
+        }
+      ],
+      "channels": [
+        {
+          "key": "bodyFatMass",
+          "unit": "kg",
+          "values": [
+            2.125
+          ]
+        },
+        {
+          "key": "bodyFatRatio",
+          "unit": "%",
+          "values": [
+            3.125
+          ]
+        },
+        {
+          "key": "fatFreeMass",
+          "unit": "kg",
+          "values": [
+            14.125
+          ]
+        },
+        {
+          "key": "fatFreeRatio",
+          "unit": "%",
+          "values": [
+            15.125
+          ]
+        },
+        {
+          "key": "skeletalMuscleMass",
+          "unit": "kg",
+          "values": [
+            19.125
+          ]
+        },
+        {
+          "key": "skeletalMuscleRatio",
+          "unit": "%",
+          "values": [
+            20.125
+          ]
+        },
+        {
+          "key": "totalBodyWater",
+          "unit": "L",
+          "values": [
+            23.125
+          ]
+        },
+        {
+          "key": "basalMetabolicRate",
+          "unit": "kcal",
+          "values": [
+            1.125
+          ]
+        }
+      ]
+    },
+    {
+      "sessionId": "samsung-synthetic",
+      "stream": "samsung.mf-bia",
+      "sequence": 0,
+      "sampleSequence": 0,
+      "droppedSamples": 0,
+      "clock": "samsung-sdk-ms",
+      "timestamps": [
+        "9223372036854775000"
+      ],
+      "extras": [
+        {
+          "PROGRESS": 18.125,
+          "STATUS": 0
+        }
+      ],
+      "channels": [
+        {
+          "key": "magnitude5kHz",
+          "unit": "native",
+          "values": [
+            9.125
+          ]
+        },
+        {
+          "key": "magnitude10kHz",
+          "unit": "native",
+          "values": [
+            6.125
+          ]
+        },
+        {
+          "key": "magnitude50kHz",
+          "unit": "native",
+          "values": [
+            8.125
+          ]
+        },
+        {
+          "key": "magnitude250kHz",
+          "unit": "native",
+          "values": [
+            7.125
+          ]
+        },
+        {
+          "key": "phase5kHz",
+          "unit": "native",
+          "values": [
+            13.125
+          ]
+        },
+        {
+          "key": "phase10kHz",
+          "unit": "native",
+          "values": [
+            10.125
+          ]
+        },
+        {
+          "key": "phase50kHz",
+          "unit": "native",
+          "values": [
+            12.125
+          ]
+        },
+        {
+          "key": "phase250kHz",
+          "unit": "native",
+          "values": [
+            11.125
+          ]
+        }
+      ]
+    }
+  ]
+}

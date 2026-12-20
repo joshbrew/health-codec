@@ -1,0 +1,125 @@
+{
+  "offlineTarballInstall": "passed",
+  "installedPackages": [
+    "health-codec"
+  ],
+  "optionalBackendsInstalled": false,
+  "workspaceLinks": false,
+  "proof": {
+    "cases": [
+      {
+        "task": "pose",
+        "runningMode": "VIDEO",
+        "positiveGroups": 1,
+        "landmarksPerFirstGroup": 33,
+        "maskPixels": 667000,
+        "sequenceAndClock": "passed",
+        "retainedMask": "passed",
+        "close": {
+          "forced": false,
+          "taskClosed": true,
+          "workerTerminated": true,
+          "frameSourceClosed": null
+        }
+      },
+      {
+        "task": "hand",
+        "runningMode": "VIDEO",
+        "positiveGroups": 2,
+        "landmarksPerFirstGroup": 21,
+        "maskPixels": 0,
+        "sequenceAndClock": "passed",
+        "retainedMask": "passed",
+        "close": {
+          "forced": false,
+          "taskClosed": true,
+          "workerTerminated": true,
+          "frameSourceClosed": null
+        }
+      },
+      {
+        "task": "face",
+        "runningMode": "VIDEO",
+        "positiveGroups": 1,
+        "landmarksPerFirstGroup": 478,
+        "maskPixels": 0,
+        "sequenceAndClock": "passed",
+        "retainedMask": "passed",
+        "close": {
+          "forced": false,
+          "taskClosed": true,
+          "workerTerminated": true,
+          "frameSourceClosed": null
+        }
+      },
+      {
+        "task": "holistic",
+        "runningMode": "VIDEO",
+        "positiveGroups": 1,
+        "landmarksPerFirstGroup": 33,
+        "maskPixels": 667000,
+        "sequenceAndClock": "passed",
+        "retainedMask": "passed",
+        "close": {
+          "forced": false,
+          "taskClosed": true,
+          "workerTerminated": true,
+          "frameSourceClosed": null
+        }
+      },
+      {
+        "task": "gesture",
+        "runningMode": "VIDEO",
+        "positiveGroups": 2,
+        "landmarksPerFirstGroup": 21,
+        "maskPixels": 0,
+        "sequenceAndClock": "passed",
+        "retainedMask": "passed",
+        "close": {
+          "forced": false,
+          "taskClosed": true,
+          "workerTerminated": true,
+          "frameSourceClosed": null
+        }
+      },
+      {
+        "task": "pose",
+        "runningMode": "IMAGE",
+        "rgbaAndVideoFrame": "passed",
+        "repeatedSourceTimestamp": "passed",
+        "close": {
+          "forced": false,
+          "taskClosed": true,
+          "workerTerminated": true,
+          "frameSourceClosed": null
+        }
+      },
+      {
+        "task": "common-handles",
+        "demandProfileActivityMasks": "passed",
+        "frameSourceCleanup": "passed"
+      },
+      {
+        "task": "synthetic-camera",
+        "lazyPermission": "passed",
+        "ownedTrackCleanup": "passed"
+      },
+      {
+        "task": "pose",
+        "delegate": "GPU",
+        "implementation": "headless SwiftShader software WebGL",
+        "positiveInference": "passed",
+        "close": {
+          "forced": false,
+          "taskClosed": true,
+          "workerTerminated": true,
+          "frameSourceClosed": null
+        }
+      }
+    ],
+    "realModelsExecuted": true,
+    "physicalCameraUsed": false,
+    "modelsBundledInApi": false,
+    "browserUserAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36 Edg/156.0.0.0"
+  }
+}

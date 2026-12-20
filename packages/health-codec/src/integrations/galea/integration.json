@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "id": "galea",
+  "name": "OpenBCI Galea",
+  "kind": "integration",
+  "guide": "../../../GALEA.md",
+  "routes": [
+    {
+      "kind": "native",
+      "status": "Typed SDK5.23 model bindings and actual synthetic playback implemented;physical/platform/vendor runtime/direct-wire acceptance remains explicit",
+      "sources": [
+        "../../../../health-codec-node/src/integrations/galea/brainflow.mjs"
+      ],
+      "entrypoints": [
+        "health-codec-node/profiles"
+      ]
+    }
+  ],
+  "shared": [
+    {
+      "path": "../../../../health-codec-node/src/integrations/brainflow/profiles.mjs",
+      "description": "Owned process,preset/row/rate binding,selectors and typed common reads"
+    }
+  ],
+  "commonHandles": [
+    {
+      "name": "brainFlowProfileDevice",
+      "source": "../../../../health-codec-node/src/integrations/brainflow/profiles.mjs",
+      "import": "health-codec-node/profiles"
+    }
+  ]
+}

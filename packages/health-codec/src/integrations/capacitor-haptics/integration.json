@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "id": "capacitor-haptics",
+  "name": "Capacitor Haptics",
+  "kind": "integration",
+  "guide": "../../../CAPACITOR-HAPTICS.md",
+  "routes": [
+    {
+      "kind": "native",
+      "status": "Implemented opt-in host plugin/module-box loader for audited8.0.2. All six native APIs,raw acknowledgements/full concrete .api,canonical profile/play/selection controls and bounded drain/late cleanup. No physical-stop alias or zero-duration cancellation;SDK is not a library dependency. Native device/build acceptance priority1,last.",
+      "sources": [
+        "types.ts",
+        "client.ts",
+        "device.ts",
+        "source.json",
+        "NOTICE"
+      ],
+      "entrypoints": ["health-codec/local/capacitor-haptics"]
+    }
+  ],
+  "shared": [
+    {
+      "path": "../../api/index.ts",
+      "description": "Canonical common setup/profile/commands/disconnect and host authorization."
+    },
+    {
+      "path": "../../local/haptics-owner.ts",
+      "description": "Shared object lease reservation;plugin-specific selection drain reflects its noncancelable output contract."
+    },
+    {
+      "path": "../../local/haptics-request.ts",
+      "description": "Canonical own-data field validation;no unrelated driver or SDK runtime."
+    }
+  ],
+  "commonHandles": [
+    {
+      "name": "capacitorHapticsDevice",
+      "source": "device.ts",
+      "import": "health-codec/local/capacitor-haptics"
+    }
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-11-01",
+  "priority": 9,
+  "target": "bedside-monitors",
+  "selectedProfile": "philips-intellivue",
+  "status": "in_progress",
+  "completedSteps": 2,
+  "totalSteps": 3,
+  "currentStep": 3,
+  "step2Parts": [
+    {
+      "id": "Native AVAs and bounded linked-reply coordination",
+      "status": "implemented"
+    },
+    {
+      "id": "Typed common device/getter workflow",
+      "status": "implemented"
+    },
+    {
+      "id": "Explicit association,negotiation,MDS acknowledgment and polling transport",
+      "status": "implemented"
+    }
+  ],
+  "step2ActiveImplemented": true,
+  "liveControlImplemented": true,
+  "liveTransportImplemented": true,
+  "commonDeviceImplemented": true,
+  "newCoreImports": 0,
+  "newNodeImports": 1,
+  "newRuntimeDependencies": 0,
+  "scope": "Priority9/bedside monitors:selected IntelliVue step2 complete,current step3 final review in progress. Active read-only fixed-peer/source-port UDP association,accepted-capability/MTU checks,MDS acknowledgment,typed common/native reads,single and multi-source periodic polling/renewal,correlation/linked sequence/rate limits,waiting-reader keepalive,bounded queues/ownership/cancellation and confirmed release implemented. Shared datagram read/write grants preserve passive default;native remote errors remain raw without retry. Explicit long-stream budgets permit150s averaged cadence without changing defaults.22new core+6new Node/HTTP+80core/11Node related=119focused checks,strict hints,actual IPv4/IPv6,worker HTTP,browser module worker and isolated core+Node install pass. No optional backend download,physical/current firmware,all-model or clinical compatibility claim. Final model/resource/long-window and nondefault worker cleanup review is next;GE,Dräger,Mindray remain queued.",
+  "validation": {
+    "newCoreTests": 22,
+    "newNodeHttpTests": 6,
+    "relatedCoreTests": 80,
+    "relatedNodeTests": 11,
+    "totalFocusedTests": 119,
+    "strictCoreAndNodeHints": true,
+    "actualIpv4AndIpv6": true,
+    "long150SecondCadenceVirtualTime": true,
+    "readOnlyDefaultAndDuplexOwnership": true,
+    "actualBrowserWorker": {
+      "actualModuleWorker": true,
+      "acquisitionWorkerHttp": true,
+      "activeUdp": true,
+      "hostPinnedSource": true,
+      "negotiatedProfile": true,
+      "nativeNumeric": true,
+      "rawTypedBytes": true,
+      "wireOrder": true,
+      "physicalHardware": false,
+      "optionalBackendsInstalled": 0,
+      "browserVersion": "156.0.4314.58"
+    },
+    "isolatedCoreNodeInstall": {
+      "offlineTarballInstall": "passed",
+      "installedPackages": [
+        "health-codec",
+        "health-codec-node"
+      ],
+      "optionalBackendsInstalled": false,
+      "workspaceLinks": false,
+      "proof": {
+        "acquisitionWorkerHttp": true,
+        "actualUdp": true,
+        "fixedSourcePort": true,
+        "hostPinnedPeerAndOwner": true,
+        "nativeTypedBytes": true,
+        "confirmedMds": true,
+        "confirmedRelease": true,
+        "noImplicitPollOnSetup": true,
+        "longOperationBudget": true,
+        "optionalBackendsInstalled": 0,
+        "physicalHardware": false
+      }
+    },
+    "syntheticPeer": true,
+    "physicalHardware": false,
+    "optionalBackendsInstalled": 0
+  },
+  "controlAudit": "packages/health-codec/intellivue-step2-control-audit.json",
+  "remaining": [
+    "Selected step3 active:final source/model/resource/lifecycle audit for the implemented2015guide route. Review sustained renewal/counter-wrap/late-reply windows,receive/linked ownership,large nondefault cleanup versus worker supervision,platform/model differences and protocol boundary evidence before closing the selected baseline.",
+    "GE,Dräger and Mindray bedside-model/protocol audits remain queued inside this group;standards gateways do not establish direct model compatibility.",
+    "Middle Name/Encounter ID numeric identifiers and unestablished private/versioned layouts remain opaque;do not guess missing IDs.",
+    "Physical/current firmware/platform/source/clinical acceptance remains priority1,last."
+  ],
+  "implementationRefs": [
+    "packages/health-codec/INTELLIVUE-ACTIVE.md",
+    "packages/health-codec/intellivue-step2-active-audit.json",
+    "packages/health-codec/src/integrations/philips-intellivue/active.ts",
+    "packages/health-codec/src/integrations/philips-intellivue/active-types.ts",
+    "packages/health-codec/src/integrations/philips-intellivue/session.ts",
+    "packages/health-codec/src/integrations/philips-intellivue/device.ts",
+    "packages/health-codec/src/integrations/philips-intellivue/types.ts",
+    "packages/health-codec/src/local/datagrams.ts",
+    "packages/health-codec/src/clinical/intellivue.ts",
+    "packages/health-codec/src/api/index.ts",
+    "packages/health-codec/src/api/remote.ts",
+    "packages/health-codec/tests/intellivue-active.test.mjs",
+    "packages/health-codec/tests/datagrams-duplex.test.mjs",
+    "packages/health-codec/tests/api-long-stream.test.mjs",
+    "packages/health-codec/tests/consumer-intellivue-active.ts",
+    "packages/health-codec/tests/fixtures/intellivue-active.mjs",
+    "packages/health-codec/scripts/check-intellivue-active-audit.mjs",
+    "packages/health-codec-node/src/integrations/philips-intellivue/device.mjs",
+    "packages/health-codec-node/src/intellivue.mjs",
+    "packages/health-codec-node/src/intellivue.d.ts",
+    "packages/health-codec-node/src/transports/network/udp.mjs",
+    "packages/health-codec-node/src/transports/network/udp.d.ts",
+    "packages/health-codec-node/src/server.mjs",
+    "packages/health-codec-node/tests/intellivue-active.test.mjs",
+    "packages/health-codec-node/tests/intellivue-active-http.test.mjs",
+    "packages/health-codec-node/tests/intellivue-active-http-proof.mjs",
+    "packages/health-codec-node/tests/intellivue-active-server-fixture.mjs",
+    "packages/health-codec-node/tests/intellivue-active-types.ts",
+    "packages/health-codec-node/tests/intellivue-peer.mjs",
+    "packages/health-codec-node/scripts/check-intellivue-active.mjs",
+    "packages/health-codec-node/scripts/check-intellivue-active-browser.mjs",
+    "packages/health-codec-node/examples/intellivue-devices.mjs"
+  ]
+}

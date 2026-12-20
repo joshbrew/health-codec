@@ -1,0 +1,11 @@
+include ':app'
+include ':capacitor-cordova-android-plugins'
+project(':capacitor-cordova-android-plugins').projectDir = new File('./capacitor-cordova-android-plugins/')
+
+apply from: 'capacitor.settings.gradle'
+
+// Optional wearable development targets. Kept outside the generated Capacitor settings.
+include ':health-codec-wear-core', ':health-codec-wear', ':health-codec-watch'
+project(':health-codec-wear-core').projectDir = new File('../../../health-codec-wear/core')
+project(':health-codec-wear').projectDir = new File('../../../health-codec-wear/android')
+project(':health-codec-watch').projectDir = new File('../../../health-codec-wear/watch')

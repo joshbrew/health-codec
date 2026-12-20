@@ -1,0 +1,223 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-10-23",
+  "entrypoints": [
+    "health-codec/clinical/openigtlink",
+    "health-codec-node/openigtlink"
+  ],
+  "status": "Independent bounded header1/2,CRC64,protocol3 metadata,all8 IMAGE scalar types/subvolumes,TRANSFORM and native opaque messages implemented; no modality/calibration/scanner control inference; Optional demand-driven read-only TCP/worker stream using owned byte ports; no automatic requests/reconnect or SDK install; actual scanner/PLUS/Slicer and encrypted-host acceptance pending",
+  "functions": [
+    "openIgtCrc64",
+    "decodeOpenIgtLink",
+    "createOpenIgtLinkDecoder",
+    "openIgtPixelValues",
+    "connectOpenIgtLink"
+  ],
+  "headers": [
+    1,
+    2
+  ],
+  "imageBodyVersions": [
+    1
+  ],
+  "decodedTypes": [
+    "IMAGE",
+    "TRANSFORM"
+  ],
+  "unknownTypes": "CRC/envelope/metadata verified,content retained opaque,no command execution",
+  "scalarTypes": {
+    "2": "int8",
+    "3": "uint8",
+    "4": "int16",
+    "5": "uint16",
+    "6": "int32",
+    "7": "uint32",
+    "10": "float32",
+    "11": "float64"
+  },
+  "pixelEndian": [
+    "big",
+    "little"
+  ],
+  "coordinateFlags": [
+    "RAS",
+    "LPS"
+  ],
+  "rawTimestamp": "uint64 + exact uint32 seconds/fraction,zero-unused,no normalization",
+  "metadata": "header2 extended bytes/message ID,ordered duplicate keys,ASCII key bytes,opaque value bytes/unknown MIBenum and checked uint32 payload length",
+  "limits": {
+    "bodyDefaultBytes": 67108864,
+    "bodyMaxBytes": 268435456,
+    "coreChunkDefaultBytes": 1048576,
+    "nodeChunkDefaultBytes": 65536,
+    "chunkMaxBytes": 16777216,
+    "messagesPerPushDefault": 64,
+    "messagesPerPushMax": 4096,
+    "metadataEntriesDefault": 256,
+    "metadataEntriesMax": 4096,
+    "metadataDefaultBytes": 1048576,
+    "metadataMaxBytes": 16777216,
+    "nodeBufferDefaultBytes": 1048576,
+    "pendingReads": 1,
+    "connectDefaultMs": 10000,
+    "readDefaultMs": 30000,
+    "partialFrameActiveWaitDefaultMs": 30000,
+    "closeDefaultMs": 2000
+  },
+  "sourceAudit": {
+    "reviewedAt": "2026-10-23",
+    "commit": "94244fed7051e00cbcd4c341a7d7656be8ac404a",
+    "files": [
+      {
+        "path": "Documents/Protocol/header.md",
+        "url": "https://raw.githubusercontent.com/openigtlink/OpenIGTLink/94244fed7051e00cbcd4c341a7d7656be8ac404a/Documents/Protocol/header.md",
+        "bytes": 4582,
+        "sha256": "be46b7cf4d7b23e71cbdc5620fc6f538d80200762badace84b579ecdbbefd3e8"
+      },
+      {
+        "path": "Documents/Protocol/image.md",
+        "url": "https://raw.githubusercontent.com/openigtlink/OpenIGTLink/94244fed7051e00cbcd4c341a7d7656be8ac404a/Documents/Protocol/image.md",
+        "bytes": 3884,
+        "sha256": "c9258bc57e0c5efc08c9d3e88b1c2b2b66ebe09bdcc45247a9471bd1ed372002"
+      },
+      {
+        "path": "Documents/Protocol/transform.md",
+        "url": "https://raw.githubusercontent.com/openigtlink/OpenIGTLink/94244fed7051e00cbcd4c341a7d7656be8ac404a/Documents/Protocol/transform.md",
+        "bytes": 2536,
+        "sha256": "0f9f316bca344d07091822e69f21fd98c98ae67465a1e6c814084bc04f89ff4a"
+      },
+      {
+        "path": "Source/igtlutil/igtl_image.h",
+        "url": "https://raw.githubusercontent.com/openigtlink/OpenIGTLink/94244fed7051e00cbcd4c341a7d7656be8ac404a/Source/igtlutil/igtl_image.h",
+        "bytes": 4956,
+        "sha256": "bc27b54828fbea33fc82c6c8b9a175c69c07d10108d064708d754dc20949dbd4"
+      },
+      {
+        "path": "Source/igtlutil/igtl_image.c",
+        "url": "https://raw.githubusercontent.com/openigtlink/OpenIGTLink/94244fed7051e00cbcd4c341a7d7656be8ac404a/Source/igtlutil/igtl_image.c",
+        "bytes": 7227,
+        "sha256": "e3eefcacda334b4877511fc7c36107b9e1ababeb4e0d9d004374762c7596e730"
+      },
+      {
+        "path": "Source/igtlutil/igtl_util.c",
+        "url": "https://raw.githubusercontent.com/openigtlink/OpenIGTLink/94244fed7051e00cbcd4c341a7d7656be8ac404a/Source/igtlutil/igtl_util.c",
+        "bytes": 9074,
+        "sha256": "467346dff3ae88bb598efe37e6f3ce80aec29ebc20cafdf524a5b4d70c325dc3"
+      },
+      {
+        "path": "Source/igtlMessageBase.cxx",
+        "url": "https://raw.githubusercontent.com/openigtlink/OpenIGTLink/94244fed7051e00cbcd4c341a7d7656be8ac404a/Source/igtlMessageBase.cxx",
+        "bytes": 26498,
+        "sha256": "88e0e7b2d92942a5ad8e62f7c25ed44fdba1ece60f93eac30519350211a66c79"
+      }
+    ],
+    "notes": [
+      "Independent two32-bit-lane CRC table,not copied reference code",
+      "Reference C image-size helper covers only integer widths and omits components; wire validation here follows all8 documented scalar types and component count",
+      "Reference metadata unpacker narrows declared uint32 size to uint16; this implementation validates uint32 lengths and has an independent >64KiB fixture",
+      "IMAGE center/origin terminology differs between specification/helper comments; preserve native matrix/position without voxel-origin conversion"
+    ]
+  },
+  "validation": {
+    "independentPythonVectors": 37,
+    "codecChecks": 22,
+    "nodeChecks": 12,
+    "actualWorkers": true,
+    "actualTcp": true,
+    "knownCrcVector": true,
+    "independentBitwiseCrc": true,
+    "allScalarEndianHeaderCombinations": 32,
+    "strictPublicConsumers": "passed with skipLibCheck:false",
+    "finiteSyntheticDemo": true,
+    "backendsDownloaded": 0,
+    "physicalImaging": false,
+    "liveHospital": false,
+    "realPatientData": false,
+    "selectedChecks": 82,
+    "passed": 82,
+    "failed": 0,
+    "skipped": 0,
+    "newChecks": 34,
+    "regressions": 48,
+    "pyigtlPreflight": {
+      "reviewedAt": "2026-11-12",
+      "peer": "pyigtl 0.3.4",
+      "source": "https://pypi.org/project/pyigtl/0.3.4/",
+      "wheelSha256": "80cdefca7f98ee93c4c42ff1560a914244963df45495dde1784720ac9f28fe29",
+      "platform": "Windows x64",
+      "transport": "loopback TCP",
+      "syntheticMessages": ["IMAGE header 1", "IMAGE header 2", "TRANSFORM", "opaque STRING"],
+      "imageValues": [12, 24],
+      "metadata": "ASCII across the independent sender; UTF-8 raw bytes covered by core tests",
+      "gracefulClose": true,
+      "focusedTestsPassed": 44,
+      "strictTypesPassed": true,
+      "examplesPackaged": true,
+      "physicalImaging": false
+    },
+    "sourceAndIconDigests": "passed",
+    "repositoryGuideLinks": "passed",
+    "isolatedOfflineInstall": {
+      "imports": 118,
+      "installedPackages": 3,
+      "optionalBackends": 0,
+      "httpHosts": 2,
+      "isolatedNativeDrivers": 2,
+      "explicitMissingBackendChecks": 5,
+      "implicitDownloads": 0,
+      "evidence": ".temp/imaging-isolated-install.txt"
+    }
+  },
+  "sourceFiles": [
+    {
+      "path": "src/integrations/openigtlink/codec.ts",
+      "sha256": "2f1b173c70f6c104b96cb1a2780ebcebe5179d65f3c679da2661f6772965daf6"
+    },
+    {
+      "path": "src/clinical/openigtlink.ts",
+      "sha256": "b03970ea940dfcc4866b09e7971df3c407d93b8a9eb8564afc1142e5880bcb7b"
+    },
+    {
+      "path": "../health-codec-node/src/integrations/openigtlink/client.mjs",
+      "sha256": "8e58872af444ad8ccc082ce1e372625e7e50710735f81a3c434c756669e44523"
+    },
+    {
+      "path": "../health-codec-node/src/openigtlink.mjs",
+      "sha256": "632e26fe242e7f06e3a34bebd484fa4fe92fa6d0bec991d537a63ece5967ce1e"
+    },
+    {
+      "path": "../health-codec-node/src/openigtlink.d.ts",
+      "sha256": "24e71c57ac867174df97b029af1ab2094b67afcb217f379187143d421d41d90b"
+    },
+    {
+      "path": "../health-codec-node/examples/openigtlink-demo.mjs",
+      "sha256": "e95591e2aa4e615a0962b7b43660a7269c4725c2fd2e527074b0f7ba7825f221"
+    },
+    {
+      "path": "../health-codec-node/examples/openigtlink-demo-frame.mjs",
+      "sha256": "9a3fa5bd35d59ab39aec3f8c70b9f4454eb1b32d0d96344e435b42ad81ab20dd"
+    },
+    {
+      "path": "../health-codec-node/examples/openigtlink-pyigtl-preflight.mjs",
+      "sha256": "795fc50994e297597a0f70bdb6bc3a9a5daf97cf42663152c4102d26f789a33d"
+    },
+    {
+      "path": "../health-codec-node/examples/openigtlink-pyigtl-peer.py",
+      "sha256": "f74a8e34033abb6ca327964eb60912e81314e8859645c65112f74b029635c25c"
+    }
+  ],
+  "remaining": [
+    "Physical source,model,firmware and PLUS/Slicer acceptance",
+    "Source authentication/encrypted host transport,clinical identity and clock correlation",
+    "Additional message-specific bodies and explicit requested controls if separately authorized",
+    "Volume/time-series assembly,geometry/calibration and registered tracking semantics",
+    "Established ISMRMRD binary route now implemented;HDF5/Yardl/BIDS/real producer and ultrasound RF/IQ/vendor SDK acceptance remain",
+    "Browser host-transport acceptance and peak sustained frame rate"
+  ],
+  "syntheticCpu": {
+    "kind": "local CRC only,1MiB input,median5 warm calls; not device/network/decoder throughput",
+    "crc1MiBMedianMs": 2.133,
+    "crcTableBytes": 2048,
+    "perByteBigIntAllocations": 0
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "id": "cephasonics",
+  "name": "Cephasonics observed CHCAP12 decoder; CuSDK/US-Server access gated",
+  "kind": "integration",
+  "guide": "../../../CEPHASONICS.md",
+  "access": {
+    "kind": "decoder",
+    "description": "Pure pinned SUPRA-observed64-channel CHCAP12 payload decode only. Direct CuSDK/US-Server connection requires exact approved SDK headers/server schema;no device lifecycle or network ABI is guessed."
+  },
+  "routes": [
+    {
+      "kind": "codec",
+      "status": "Independent selected SUPRA-observed64-channel packed signed12 payload decoder. Sample-fast channel rows,source byte ownership,explicit output reuse,bounds and exact raw bytes. No SDK/server/CUDA required;not a generic CuSDK protocol.",
+      "sources": ["types.ts", "packed12.ts", "source.json", "NOTICE.md"],
+      "entrypoints": ["health-codec/local/cephasonics"]
+    },
+    {
+      "kind": "native",
+      "status": "Direct CuSDK C++ ABI is access/version gated. Public SUPRA clients require separately installed vendor ScanData/DataProcessor/PlatformHandle headers and libraries. No current binary layout or symbol ABI is inferred.",
+      "sources": ["README.md", "source.json"],
+      "entrypoints": []
+    },
+    {
+      "kind": "native",
+      "status": "US-Server public architecture is reviewed;exact transport/framing/authentication/schema and native record versions are unavailable in reviewed public sources. No guessed REST/WebSocket endpoint or sample unit is exposed.",
+      "sources": ["README.md", "source.json"],
+      "entrypoints": []
+    }
+  ],
+  "shared": [],
+  "commonHandles": []
+}

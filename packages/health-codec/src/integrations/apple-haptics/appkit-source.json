@@ -1,0 +1,168 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-11-02",
+  "integration": "apple-haptics",
+  "route": "appkit-feedback",
+  "status": "source-implemented",
+  "nativeCompiled": false,
+  "physicalAppKit": false,
+  "scope": "All3 native performer patterns/3 timing choices,typed common/source API,independent macOS Swift/WebKit host and synchronous complete native alignment-filter/performer seams. Host user-action and app/view policy,no physical stop/completion or generic vibration claims.",
+  "sources": [
+    {
+      "title": "NSAlignmentFeedbackFilter",
+      "url": "https://developer.apple.com/documentation/AppKit/NSAlignmentFeedbackFilter",
+      "sha256": "5fd4a4e51e5ce6f1e25ecaae0526ce2df2f2b5e79293e0eee781ca89898e1f80",
+      "platforms": [
+        {
+          "introducedAt": "10.11",
+          "name": "macOS"
+        }
+      ]
+    },
+    {
+      "title": "alignmentFeedbackTokenForMovement(in:previousPoint:alignedPoint:defaultPoint:)",
+      "url": "https://developer.apple.com/documentation/AppKit/NSAlignmentFeedbackFilter/alignmentFeedbackTokenForMovement(in:previousPoint:alignedPoint:defaultPoint:)",
+      "sha256": "aff7d07c96c379e08706eedf5805836c0a23672fa3aeedd4f00e75de827fef4d",
+      "platforms": [
+        {
+          "introducedAt": "10.11",
+          "name": "macOS"
+        }
+      ]
+    },
+    {
+      "title": "performFeedback(_:performanceTime:)",
+      "url": "https://developer.apple.com/documentation/AppKit/NSAlignmentFeedbackFilter/performFeedback(_:performanceTime:)",
+      "sha256": "a1cc19678fc476ef99da02e45acfa1ab2bcad7ccc5e950314b1340bac8d7fa60",
+      "platforms": [
+        {
+          "introducedAt": "10.11",
+          "name": "macOS"
+        }
+      ]
+    },
+    {
+      "title": "update(with:)",
+      "url": "https://developer.apple.com/documentation/AppKit/NSAlignmentFeedbackFilter/update(with:)",
+      "sha256": "66287622fc49fdea92b095c95504fcd9e094463fa1328f929ff89c36e195a104",
+      "platforms": [
+        {
+          "introducedAt": "10.11",
+          "name": "macOS"
+        }
+      ]
+    },
+    {
+      "title": "NSAlignmentFeedbackToken",
+      "url": "https://developer.apple.com/documentation/AppKit/NSAlignmentFeedbackToken",
+      "sha256": "33f39677f23b8b2a8aec5da01e6bbf87e5c37cbb85a371ebdffd28b667a67870",
+      "platforms": [
+        {
+          "name": "Mac Catalyst"
+        },
+        {
+          "name": "macOS"
+        }
+      ]
+    },
+    {
+      "title": "NSHapticFeedbackManager",
+      "url": "https://developer.apple.com/documentation/AppKit/NSHapticFeedbackManager",
+      "sha256": "c487ffb5b79aa6139f602467424467c5382d9394b4f0a6665f0688b840e0186f",
+      "platforms": [
+        {
+          "introducedAt": "10.11",
+          "name": "macOS"
+        }
+      ]
+    },
+    {
+      "title": "NSHapticFeedbackManager.FeedbackPattern",
+      "url": "https://developer.apple.com/documentation/AppKit/NSHapticFeedbackManager/FeedbackPattern",
+      "sha256": "0c6a2fb168d17d0997cd49ad7d53cea403746d9adaaf258f4834dcf0ebe52e0e",
+      "platforms": [
+        {
+          "introducedAt": "10.11",
+          "name": "macOS"
+        }
+      ]
+    },
+    {
+      "title": "NSHapticFeedbackManager.PerformanceTime",
+      "url": "https://developer.apple.com/documentation/AppKit/NSHapticFeedbackManager/PerformanceTime",
+      "sha256": "7a51eed80fe232c44363fccf4bd8d2b0fd264e0abd9fc4d7872c11dc73eaef61",
+      "platforms": [
+        {
+          "introducedAt": "10.11",
+          "name": "macOS"
+        }
+      ]
+    },
+    {
+      "title": "defaultPerformer",
+      "url": "https://developer.apple.com/documentation/AppKit/NSHapticFeedbackManager/defaultPerformer",
+      "sha256": "cbe5703ec27e9ea5478b081b37e6e4936696866823adce5ac3aaaf2fc09768bf",
+      "platforms": [
+        {
+          "introducedAt": "10.11",
+          "name": "macOS"
+        }
+      ]
+    },
+    {
+      "title": "NSHapticFeedbackPerformer",
+      "url": "https://developer.apple.com/documentation/AppKit/NSHapticFeedbackPerformer",
+      "sha256": "6a4860d1bcf5861182916f3371bce7a1d7ba850f528828a8091329b37d012e40",
+      "platforms": [
+        {
+          "name": "macOS"
+        }
+      ]
+    },
+    {
+      "title": "perform(_:performanceTime:)",
+      "url": "https://developer.apple.com/documentation/AppKit/NSHapticFeedbackPerformer/perform(_:performanceTime:)",
+      "sha256": "e6083a285d4719a8bda571569df7729ffcf0206ebb7cafe4736893c2e2302f5d",
+      "platforms": [
+        {
+          "introducedAt": "10.11",
+          "name": "macOS"
+        }
+      ]
+    }
+  ],
+  "contract": {
+    "methods": [
+      "open",
+      "play",
+      "snapshot",
+      "close"
+    ],
+    "patterns": [
+      "generic",
+      "alignment",
+      "levelChange"
+    ],
+    "performanceTimes": [
+      "default",
+      "now",
+      "drawCompleted"
+    ],
+    "nativeUserActionCallbackRequired": true,
+    "authorizationOnQueries": false,
+    "perCallDefaultPerformer": true,
+    "nativeAlignmentFilter": true,
+    "asynchronousFilterCoordinates": false,
+    "physicalStop": false,
+    "completion": false,
+    "outputStop": "unsupported",
+    "maximumOwnedFilters": 1,
+    "coreHapticsDependency": false,
+    "uikitDependency": false,
+    "watchDependency": false
+  },
+  "remaining": [
+    "Actual macOS SDK build and native view/input/touch/preferences/alignment-filter/latency/output acceptance:priority1,last"
+  ],
+  "crossRouteSourceReviewComplete": true
+}

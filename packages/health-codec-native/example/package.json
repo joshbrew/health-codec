@@ -1,0 +1,22 @@
+{
+  "name": "health-codec-native-example",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "sync": "cap sync android"
+  },
+  "dependencies": {
+    "@capacitor-community/bluetooth-le": "^8.3.0",
+    "@capacitor/android": "8.5.3",
+    "@capacitor/core": "8.5.3",
+    "health-codec": "file:../../health-codec",
+    "health-codec-capacitor-ble": "file:../../health-codec-capacitor-ble",
+    "health-codec-native": "file:.."
+  },
+  "devDependencies": {
+    "@capacitor/cli": "8.5.3",
+    "esbuild": "^0.28.2"
+  }
+}

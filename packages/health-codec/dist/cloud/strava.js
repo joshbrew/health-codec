@@ -1,0 +1,553 @@
+// src/integrations/strava/cloud/strava.ts
+import { CloudError, parseCloudJson, retryAfterMs } from "./helpers.js";
+var origin = "https://www.strava.com";
+var api = origin + "/api/v3";
+var encoder = new TextEncoder();
+var object = (v) => {
+  if (!v || typeof v !== "object" || Array.isArray(v)) throw new CloudError("protocol");
+  return v;
+};
+function text(v, max = 512) {
+  if (typeof v !== "string" || !v.length || v.length > max || /[\x00-\x1f\x7f]/.test(v)) throw new CloudError("invalid-input");
+  return v;
+}
+function secret(v) {
+  const s = text(v, 16384);
+  if (/\s/.test(s)) throw new CloudError("invalid-input");
+  return s;
+}
+function integer(v, min = 0, max = Number.MAX_SAFE_INTEGER) {
+  if (!Number.isSafeInteger(v) || v < min || v > max) throw new CloudError("invalid-input");
+  return v;
+}
+function id(v) {
+  if (typeof v === "number") return String(integer(v, 1));
+  const s = text(v, 32);
+  if (!/^[1-9][0-9]{0,31}$/.test(s)) throw new CloudError("invalid-input");
+  return s;
+}
+var hex = (v) => Array.from(v, (b) => b.toString(16).padStart(2, "0")).join("");
+var stravaReadScopes = Object.freeze(["read", "read_all", "profile:read_all", "activity:read", "activity:read_all"]);
+var stravaStreamKeys = Object.freeze(["time", "distance", "latlng", "altitude", "velocity_smooth", "heartrate", "cadence", "watts", "temp", "moving", "grade_smooth"]);
+function scopeList(v) {
+  const a = typeof v === "string" ? v.trim().split(/[\s,]+/) : v;
+  if (!Array.isArray(a) || !a.length || a.length > 5 || a.some((s) => !stravaReadScopes.includes(s))) throw new CloudError("forbidden");
+  return [...new Set(a)].sort();
+}
+var subset = (a, b) => {
+  if (a.some((s) => !b.includes(s))) throw new CloudError("forbidden");
+};
+var nextQuarter = (n) => (Math.floor(n / 9e5) + 1) * 9e5;
+var nextDay = (n) => (Math.floor(n / 864e5) + 1) * 864e5;
+function allowedRoute(method, path) {
+  if (method === "POST") return ["/oauth/token", "/oauth/revoke", "/api/v3/push_subscriptions"].includes(path);
+  if (method === "DELETE") return /^\/api\/v3\/push_subscriptions\/[1-9][0-9]{0,31}$/.test(path);
+  return method === "GET" && /^\/api\/v3\/(?:athlete(?:\/(?:activities|zones))?|athletes\/[1-9][0-9]{0,31}\/(?:stats|routes)|activities\/[1-9][0-9]{0,31}(?:\/(?:laps|zones|streams))?|segments\/(?:starred|[1-9][0-9]{0,31}(?:\/streams)?)|segment_efforts(?:\/[1-9][0-9]{0,31}(?:\/streams)?)?|gear\/[A-Za-z][A-Za-z0-9_-]{0,63}|routes\/[1-9][0-9]{0,31}(?:\/(?:streams|export_gpx|export_tcx))?|push_subscriptions)$/.test(path);
+}
+function stravaRetryAt(headers, nowMs, status) {
+  integer(nowMs, 0, 864e13 - 864e5);
+  const h = /* @__PURE__ */ Object.create(null);
+  for (const [k, v] of Object.entries(headers)) h[k.toLowerCase()] = v;
+  let gate = null;
+  for (const prefix of ["x-ratelimit", "x-readratelimit"]) {
+    const pair = (s) => {
+      if (!s || !/^\s*\d{1,9}\s*,\s*\d{1,9}\s*$/.test(s)) return null;
+      return s.split(",").map(Number);
+    };
+    const limit = pair(h[prefix + "-limit"]), usage = pair(h[prefix + "-usage"]);
+    if (limit && usage) {
+      if (usage[0] >= limit[0]) gate = Math.max(gate ?? 0, nextQuarter(nowMs));
+      if (usage[1] >= limit[1]) gate = Math.max(gate ?? 0, nextDay(nowMs));
+    }
+  }
+  if (status === 429) {
+    const retryAt = retryAfterMs(h["retry-after"], nowMs);
+    gate = Math.max(gate ?? nextQuarter(nowMs), retryAt ?? 0);
+  }
+  return gate;
+}
+function createStravaTransport(options = {}) {
+  const fetcher = options.fetch ?? globalThis.fetch, clock = options.clock ?? Date.now;
+  if (typeof fetcher !== "function" || typeof clock !== "function") throw new CloudError("invalid-input");
+  const timeout = integer(options.timeoutMs ?? 15e3, 10, 12e4), maxBytes = integer(options.maxResponseBytes ?? 1048576, 1, 4194304);
+  const shortLimit = integer(options.readLimit15Minutes ?? 100, 1, 1e6), dailyLimit = integer(options.readLimitPerDay ?? 1e3, 1, 1e7);
+  let shortWindow = -1, dayWindow = -1, shortUsed = 0, dayUsed = 0, gate = 0, busy = false, closed = false, active;
+  const request = async (input) => {
+    if (closed) throw new CloudError("closed");
+    if (busy) throw new CloudError("capacity");
+    const now = integer(clock(), 0, 864e13 - 864e5), quarter = Math.floor(now / 9e5), day = Math.floor(now / 864e5);
+    if (quarter !== shortWindow) {
+      shortWindow = quarter;
+      shortUsed = 0;
+    }
+    if (day !== dayWindow) {
+      dayWindow = day;
+      dayUsed = 0;
+    }
+    let until = gate;
+    if (shortUsed >= shortLimit) until = Math.max(until, nextQuarter(now));
+    if (dayUsed >= dailyLimit) until = Math.max(until, nextDay(now));
+    if (until > now) throw new CloudError("rate-limited", until);
+    let url;
+    try {
+      url = new URL(input.url);
+    } catch {
+      throw new CloudError("invalid-input");
+    }
+    if (url.href.length > 8192 || url.origin !== origin || url.username || url.password || url.hash || !allowedRoute(input.method ?? "GET", url.pathname)) throw new CloudError("forbidden");
+    if (input.responseFormat !== void 0 && !["json", "text"].includes(input.responseFormat)) throw new CloudError("invalid-input");
+    busy = true;
+    shortUsed++;
+    dayUsed++;
+    const controller = new AbortController();
+    active = controller;
+    let timer, reader;
+    function withAbort(operation, onLate) {
+      return new Promise((resolve, reject) => {
+        let settled = false;
+        const abort = () => {
+          if (settled) return;
+          settled = true;
+          controller.signal.removeEventListener("abort", abort);
+          reject(new CloudError(closed ? "closed" : "deadline"));
+        };
+        controller.signal.addEventListener("abort", abort, { once: true });
+        operation.then((value) => {
+          controller.signal.removeEventListener("abort", abort);
+          if (settled) {
+            onLate?.(value);
+            return;
+          }
+          settled = true;
+          resolve(value);
+        }, (error) => {
+          controller.signal.removeEventListener("abort", abort);
+          if (!settled) {
+            settled = true;
+            reject(error);
+          }
+        });
+        if (controller.signal.aborted) abort();
+      });
+    }
+    const deadline = performance.now() + timeout;
+    timer = setTimeout(() => controller.abort(), timeout);
+    try {
+      const response = await withAbort(fetcher(url.href, { method: input.method ?? "GET", headers: input.headers, body: input.body, redirect: "error", credentials: "omit", cache: "no-store", signal: controller.signal }), (late) => {
+        void late.body?.cancel().catch(() => {
+        });
+      });
+      const headers = /* @__PURE__ */ Object.create(null);
+      response.headers.forEach((v, k) => {
+        if (/^(?:content-type|retry-after|x-(?:read)?ratelimit-(?:limit|usage))$/.test(k)) headers[k] = v;
+      });
+      gate = Math.max(gate, stravaRetryAt(headers, integer(clock(), 0, 864e13 - 864e5), response.status) ?? 0);
+      if (!response.ok) {
+        void response.body?.cancel().catch(() => {
+        });
+        throw new CloudError(response.status === 429 ? "rate-limited" : response.status === 401 ? "unauthorized" : response.status === 403 ? "forbidden" : response.status >= 500 ? "transient" : "provider-error", gate > now ? gate : void 0, response.status);
+      }
+      if (Number(response.headers.get("content-length")) > maxBytes) {
+        void response.body?.cancel().catch(() => {
+        });
+        throw new CloudError("capacity");
+      }
+      let bytes = new Uint8Array(Math.min(16384, maxBytes)), size = 0, chunks = 0;
+      if (response.body) {
+        reader = response.body.getReader();
+        for (; ; ) {
+          if (performance.now() >= deadline) throw new CloudError("deadline");
+          const item = await withAbort(reader.read());
+          if (item.done) break;
+          if (++chunks > 65536 || size + item.value.byteLength > maxBytes) throw new CloudError("capacity");
+          if (size + item.value.byteLength > bytes.length) {
+            const next = new Uint8Array(Math.min(maxBytes, Math.max(bytes.length * 2, size + item.value.byteLength)));
+            next.set(bytes.subarray(0, size));
+            bytes = next;
+          }
+          bytes.set(item.value, size);
+          size += item.value.byteLength;
+        }
+      }
+      let source;
+      try {
+        source = new TextDecoder("utf-8", { fatal: true }).decode(bytes.subarray(0, size));
+      } catch {
+        throw new CloudError("protocol");
+      }
+      if (input.allowEmptyResponse && !source.trim()) return { data: null, headers };
+      if (input.responseFormat === "text") return { data: source, headers };
+      if (!/^(?:application\/json|[^;]+\+json)(?:;|$)/i.test(headers["content-type"] ?? "")) throw new CloudError("protocol");
+      try {
+        return { data: parseCloudJson(source, input.numericMode ?? "lossless-integers"), headers };
+      } catch {
+        throw new CloudError("protocol");
+      }
+    } catch (error) {
+      if (error instanceof CloudError) throw error;
+      throw new CloudError(controller.signal.aborted ? closed ? "closed" : "deadline" : "transient");
+    } finally {
+      clearTimeout(timer);
+      if (reader) {
+        void reader.cancel().catch(() => {
+        });
+        reader.releaseLock();
+      }
+      active = void 0;
+      busy = false;
+    }
+  };
+  return Object.freeze({ request, close() {
+    closed = true;
+    active?.abort();
+  } });
+}
+function redirect(v) {
+  let u;
+  try {
+    u = new URL(v);
+  } catch {
+    throw new CloudError("invalid-input");
+  }
+  if (u.protocol !== "https:" && !(u.protocol === "http:" && ["localhost", "127.0.0.1", "[::1]"].includes(u.hostname)) || u.username || u.password || u.hash || u.search) throw new CloudError("invalid-input");
+  return u;
+}
+function createStravaAuthorization(options) {
+  const clientId = id(options.clientId), clientSecret = secret(options.clientSecret), callback = redirect(options.redirectUri), clock = options.clock ?? Date.now;
+  if (typeof options.request !== "function" || typeof clock !== "function") throw new CloudError("invalid-input");
+  const flows = /* @__PURE__ */ new Map();
+  let closed = false;
+  const now = () => integer(clock(), 0, 864e13 - 6e5);
+  const check = () => {
+    if (closed) throw new CloudError("closed");
+  };
+  const collect = () => {
+    const t = now();
+    for (const [k, v] of flows) if (v.expires <= t) flows.delete(k);
+    return t;
+  };
+  function grant(raw, ceiling, athleteId, requireScope) {
+    try {
+      const data = object(raw);
+      if (typeof data.token_type !== "string" || data.token_type.toLowerCase() !== "bearer") throw new CloudError("protocol");
+      const scopes = data.scope === void 0 && !requireScope ? [...ceiling] : scopeList(data.scope);
+      subset(scopes, ceiling);
+      const absolute = integer(data.expires_at, 1, 864e10) * 1e3, life = integer(data.expires_in, 1, 31536e3) * 1e3;
+      const expiresAtMs = Math.min(absolute, now() + life);
+      if (expiresAtMs <= now()) throw new CloudError("protocol");
+      if (data.athlete !== void 0 && id(object(data.athlete).id) !== athleteId) throw new CloudError("forbidden");
+      return Object.freeze({ accessToken: secret(data.access_token), refreshToken: secret(data.refresh_token), expiresAtMs, athleteId, scopes: Object.freeze(scopes) });
+    } catch (e) {
+      if (e instanceof CloudError && e.code === "forbidden") throw e;
+      throw new CloudError("protocol");
+    }
+  }
+  const token = (fields) => options.request({ url: origin + "/oauth/token", method: "POST", headers: { "content-type": "application/x-www-form-urlencoded" }, body: new URLSearchParams({ client_id: clientId, client_secret: clientSecret, ...fields }).toString(), numericMode: "lossless-integers" });
+  return Object.freeze({
+    begin(input) {
+      check();
+      const t = collect(), scopes = scopeList(input.scopes), expected = input.expectedAthleteId === void 0 ? void 0 : id(input.expectedAthleteId);
+      if (flows.size >= 32) throw new CloudError("capacity");
+      if (input.approvalPrompt !== void 0 && !["auto", "force"].includes(input.approvalPrompt)) throw new CloudError("invalid-input");
+      const state = hex(crypto.getRandomValues(new Uint8Array(32)));
+      flows.set(state, { scopes, expected, expires: t + 6e5 });
+      const url = new URL(origin + "/oauth/authorize");
+      url.search = new URLSearchParams({ client_id: clientId, redirect_uri: callback.href, response_type: "code", scope: scopes.join(","), state, approval_prompt: input.approvalPrompt ?? "auto" }).toString();
+      return { url: url.href, state, expiresAtMs: t + 6e5 };
+    },
+    async complete(callbackUrl) {
+      check();
+      collect();
+      let u;
+      try {
+        u = new URL(callbackUrl);
+      } catch {
+        throw new CloudError("invalid-input");
+      }
+      if (u.origin !== callback.origin || u.pathname !== callback.pathname || u.hash || u.username || u.password) throw new CloudError("forbidden");
+      for (const key of ["state", "code", "scope", "error"]) if (u.searchParams.getAll(key).length > 1) throw new CloudError("forbidden");
+      const state = text(u.searchParams.get("state"), 64), flow = flows.get(state);
+      if (!flow) throw new CloudError("forbidden");
+      flows.delete(state);
+      if (u.searchParams.has("error")) throw new CloudError("unauthorized");
+      const accepted = scopeList(u.searchParams.get("scope"));
+      subset(accepted, flow.scopes);
+      const data = object((await token({ grant_type: "authorization_code", code: secret(u.searchParams.get("code")) })).data);
+      check();
+      const athleteId = id(object(data.athlete).id);
+      if (flow.expected !== void 0 && flow.expected !== athleteId) throw new CloudError("forbidden");
+      const credential = grant(data, accepted, athleteId, true);
+      const profile = object((await options.request({ url: api + "/athlete", headers: { authorization: "Bearer " + credential.accessToken }, numericMode: "lossless-integers" })).data);
+      if (id(profile.id) !== athleteId) throw new CloudError("forbidden");
+      check();
+      return credential;
+    },
+    async refresh(previous) {
+      check();
+      const ceiling = scopeList(previous.scopes), athleteId = id(previous.athleteId);
+      const response = await token({ grant_type: "refresh_token", refresh_token: secret(previous.refreshToken) });
+      const result = grant(response.data, ceiling, athleteId, false);
+      check();
+      return result;
+    },
+    async revoke(tokenValue, hint) {
+      check();
+      if (hint !== void 0 && !["access_token", "refresh_token"].includes(hint)) throw new CloudError("invalid-input");
+      const basic = btoa(clientId + ":" + clientSecret);
+      await options.request({ url: origin + "/oauth/revoke", method: "POST", headers: { authorization: "Basic " + basic, "content-type": "application/x-www-form-urlencoded" }, body: new URLSearchParams({ token: secret(tokenValue), ...hint ? { token_type_hint: hint } : {} }).toString(), allowEmptyResponse: true });
+    },
+    close() {
+      closed = true;
+      flows.clear();
+    }
+  });
+}
+function page(v = {}) {
+  return { page: String(integer(v.page ?? 1, 1, 1e6)), per_page: String(integer(v.perPage ?? 30, 1, 200)) };
+}
+var localComparable = (s) => Date.parse(s.endsWith("Z") || /[+-]\d\d:\d\d$/.test(s) ? s : s + "Z");
+function dateLocal(v) {
+  const s = text(v, 64), m = /^(\d{4})-(\d\d)-(\d\d)T(\d\d):(\d\d):(\d\d)(?:\.\d{1,9})?(?:Z|[+-](\d\d):(\d\d))?$/.exec(s);
+  if (!m) throw new CloudError("invalid-input");
+  const year = +m[1], month = +m[2], day = +m[3], leap = year % 4 === 0 && (year % 100 !== 0 || year % 400 === 0), days = [31, leap ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+  if (month < 1 || month > 12 || day < 1 || day > days[month - 1] || +m[4] > 23 || +m[5] > 59 || +m[6] > 59 || m[7] !== void 0 && (+m[7] > 23 || +m[8] > 59) || !Number.isFinite(localComparable(s))) throw new CloudError("invalid-input");
+  return s;
+}
+function createStravaClient(options) {
+  if (typeof options.request !== "function") throw new CloudError("invalid-input");
+  const c = options.credential, athlete = id(c.athleteId), accessToken = secret(c.accessToken), scopes = scopeList(c.scopes), expires = integer(c.expiresAtMs, 1, 864e13), clock = options.clock ?? Date.now;
+  const scopesAny = (a) => {
+    if (!a.some((s) => scopes.includes(s))) throw new CloudError("forbidden");
+  };
+  const activityGrant = () => scopesAny(["activity:read", "activity:read_all"]);
+  const subscriber = () => {
+    if (options.allowSubscriberEndpoints !== true) throw new CloudError("forbidden");
+  };
+  let closed = false;
+  const read = async (path, query = {}, format = "json") => {
+    if (closed) throw new CloudError("closed");
+    if (integer(clock(), 0, 864e13) >= expires) throw new CloudError("reauthorization-required");
+    const url = new URL(api + path);
+    url.search = new URLSearchParams(query).toString();
+    const r = await options.request({ url: url.href, headers: { authorization: "Bearer " + accessToken }, numericMode: "lossless-integers", responseFormat: format });
+    if (closed) throw new CloudError("closed");
+    return r.data;
+  };
+  const owner = (value, key = "athlete") => {
+    const o = object(value);
+    if (id(key === "id" ? o.id : object(o.athlete).id) !== athlete) throw new CloudError("forbidden");
+    return o;
+  };
+  const ownedActivity = async (value, all = false) => {
+    activityGrant();
+    const pathId = id(value);
+    const raw = owner(await read("/activities/" + pathId, { include_all_efforts: String(all) }));
+    if (id(raw.id) !== pathId) throw new CloudError("protocol");
+    return raw;
+  };
+  const ownedRoute = async (value) => {
+    scopesAny(["read", "read_all"]);
+    const pathId = id(value), raw = owner(await read("/routes/" + pathId));
+    if (id(raw.id) !== pathId) throw new CloudError("protocol");
+    return raw;
+  };
+  const ownedEffort = async (value) => {
+    subscriber();
+    activityGrant();
+    const pathId = id(value), raw = owner(await read("/segment_efforts/" + pathId));
+    if (id(raw.id) !== pathId) throw new CloudError("protocol");
+    return raw;
+  };
+  const list = (v, max = 200) => {
+    if (!Array.isArray(v) || v.length > max) throw new CloudError("protocol");
+    return v;
+  };
+  const xml = (v) => {
+    if (typeof v !== "string" || !v.length || v.length > 4194304 || v.includes("\0")) throw new CloudError("protocol");
+    return v;
+  };
+  const streams = (keys, segment = false) => {
+    const allowed = segment ? ["distance", "latlng", "altitude"] : stravaStreamKeys;
+    if (!Array.isArray(keys) || !keys.length || keys.length > 11 || keys.some((k) => !allowed.includes(k))) throw new CloudError("invalid-input");
+    return { keys: [...new Set(keys)].join(","), key_by_type: "true" };
+  };
+  const client = Object.freeze({
+    async athlete() {
+      return owner(await read("/athlete"), "id");
+    },
+    async stats() {
+      scopesAny(["read", "read_all"]);
+      return object(await read("/athletes/" + athlete + "/stats"));
+    },
+    async zones() {
+      scopesAny(["profile:read_all"]);
+      return object(await read("/athlete/zones"));
+    },
+    async activities(input = {}) {
+      activityGrant();
+      const q = page(input);
+      if (input.before !== void 0) q.before = String(integer(input.before));
+      if (input.after !== void 0) q.after = String(integer(input.after));
+      if (input.before !== void 0 && input.after !== void 0 && input.before <= input.after) throw new CloudError("invalid-input");
+      const data = list(await read("/athlete/activities", q));
+      for (const row of data) owner(row);
+      return data;
+    },
+    async activity(activityId, includeAllEfforts = false) {
+      if (typeof includeAllEfforts !== "boolean") throw new CloudError("invalid-input");
+      return ownedActivity(activityId, includeAllEfforts);
+    },
+    async laps(activityId) {
+      await ownedActivity(activityId);
+      const data = list(await read("/activities/" + id(activityId) + "/laps"), 1e4);
+      for (const row of data) owner(row);
+      return data;
+    },
+    async activityZones(activityId) {
+      subscriber();
+      await ownedActivity(activityId);
+      return list(await read("/activities/" + id(activityId) + "/zones"));
+    },
+    async activityStreams(activityId, keys) {
+      const q = streams(keys);
+      await ownedActivity(activityId);
+      return read("/activities/" + id(activityId) + "/streams", q);
+    },
+    async starredSegments(input = {}) {
+      scopesAny(["read", "read_all"]);
+      return list(await read("/segments/starred", page(input)));
+    },
+    async segment(segmentId) {
+      scopesAny(["read", "read_all"]);
+      const raw = object(await read("/segments/" + id(segmentId)));
+      if (id(raw.id) !== id(segmentId)) throw new CloudError("protocol");
+      return raw;
+    },
+    async segmentStreams(segmentId, keys) {
+      scopesAny(["read", "read_all"]);
+      return read("/segments/" + id(segmentId) + "/streams", streams(keys, true));
+    },
+    async segmentEfforts(input) {
+      subscriber();
+      activityGrant();
+      const q = { segment_id: id(input.segmentId), per_page: String(integer(input.perPage ?? 30, 1, 200)) };
+      if (input.startDateLocal !== void 0) q.start_date_local = dateLocal(input.startDateLocal);
+      if (input.endDateLocal !== void 0) q.end_date_local = dateLocal(input.endDateLocal);
+      if (q.start_date_local && q.end_date_local && localComparable(q.start_date_local) >= localComparable(q.end_date_local)) throw new CloudError("invalid-input");
+      const data = list(await read("/segment_efforts", q));
+      for (const row of data) owner(row);
+      return data;
+    },
+    segmentEffort: ownedEffort,
+    async segmentEffortStreams(effortId, keys) {
+      scopesAny(["read_all"]);
+      const q = streams(keys);
+      await ownedEffort(effortId);
+      return read("/segment_efforts/" + id(effortId) + "/streams", q);
+    },
+    async gear(gearId) {
+      scopesAny(["profile:read_all"]);
+      const value = text(gearId, 64);
+      if (!/^[A-Za-z][A-Za-z0-9_-]*$/.test(value)) throw new CloudError("invalid-input");
+      const profile = owner(await read("/athlete"), "id");
+      const inventory = [...Array.isArray(profile.bikes) ? profile.bikes : [], ...Array.isArray(profile.shoes) ? profile.shoes : []];
+      if (!inventory.some((g) => object(g).id === value)) throw new CloudError("forbidden");
+      const raw = object(await read("/gear/" + value));
+      if (raw.id !== value) throw new CloudError("protocol");
+      return raw;
+    },
+    async routes(input = {}) {
+      scopesAny(["read", "read_all"]);
+      const data = list(await read("/athletes/" + athlete + "/routes", page(input)));
+      for (const row of data) owner(row);
+      return data;
+    },
+    route: ownedRoute,
+    async routeStreams(routeId) {
+      await ownedRoute(routeId);
+      return read("/routes/" + id(routeId) + "/streams");
+    },
+    async routeGPX(routeId) {
+      await ownedRoute(routeId);
+      return xml(await read("/routes/" + id(routeId) + "/export_gpx", {}, "text"));
+    },
+    async routeTCX(routeId) {
+      await ownedRoute(routeId);
+      return xml(await read("/routes/" + id(routeId) + "/export_tcx", {}, "text"));
+    },
+    close() {
+      closed = true;
+    }
+  });
+  return client;
+}
+async function verifyStravaWebhook(input) {
+  if (!(input.body instanceof Uint8Array) || input.body.length > 16384) throw new CloudError("capacity");
+  const body = input.body.slice(), now = integer(input.nowMs, 0, 864e13), signature = text(input.signature, 160);
+  const parts = signature.split(",").map((s) => s.trim()), t = parts.find((s) => s.startsWith("t="))?.slice(2), sig = parts.find((s) => s.startsWith("v1="))?.slice(3);
+  if (parts.length !== 2 || !t || !/^\d{1,13}$/.test(t) || !sig || !/^[a-fA-F0-9]{64}$/.test(sig) || Math.abs(now / 1e3 - Number(t)) > 300) throw new CloudError("forbidden");
+  const key = await crypto.subtle.importKey("raw", encoder.encode(secret(input.signingSecret)), { name: "HMAC", hash: "SHA-256" }, false, ["verify"]);
+  const prefix = encoder.encode(t + "."), message = new Uint8Array(prefix.length + body.length);
+  message.set(prefix);
+  message.set(body, prefix.length);
+  if (!await crypto.subtle.verify("HMAC", key, Uint8Array.from(sig.match(/../g), (x) => parseInt(x, 16)), message)) throw new CloudError("forbidden");
+  let raw;
+  try {
+    raw = object(parseCloudJson(new TextDecoder("utf-8", { fatal: true }).decode(body), "lossless-integers"));
+  } catch {
+    throw new CloudError("protocol");
+  }
+  const ownerId = id(raw.owner_id), objectId = id(raw.object_id), subscriptionId = id(raw.subscription_id), eventTimeMs = integer(raw.event_time, 0, 864e10) * 1e3;
+  if (ownerId !== id(input.expectedAthleteId) || subscriptionId !== id(input.subscriptionId) || eventTimeMs > now + 3e5) throw new CloudError("forbidden");
+  if (!["activity", "athlete"].includes(raw.object_type) || !["create", "update", "delete"].includes(raw.aspect_type)) throw new CloudError("protocol");
+  const updates = object(raw.updates);
+  if (raw.object_type === "athlete" && objectId !== ownerId) throw new CloudError("forbidden");
+  const action = raw.object_type === "athlete" ? updates.authorized === "false" || raw.aspect_type === "delete" ? "purge-account" : "athlete-update" : raw.aspect_type === "delete" || updates.private !== void 0 ? "evict-activity" : "refresh-activity";
+  let nodes = 0;
+  const canonical = (v, depth = 0) => {
+    if (++nodes > 4096 || depth > 32) throw new CloudError("capacity");
+    return Array.isArray(v) ? "[" + v.map((x) => canonical(x, depth + 1)).join(",") + "]" : v && typeof v === "object" ? "{" + Object.keys(v).sort().map((k) => JSON.stringify(k) + ":" + canonical(v[k], depth + 1)).join(",") + "}" : JSON.stringify(v);
+  };
+  const eventId = hex(new Uint8Array(await crypto.subtle.digest("SHA-256", encoder.encode(canonical(raw)))));
+  return { id: eventId, ownerId, objectId, subscriptionId, eventTimeMs, action, raw };
+}
+function stravaWebhookChallenge(query, expectedVerifyToken) {
+  const expected = secret(expectedVerifyToken);
+  for (const name of ["hub.mode", "hub.verify_token", "hub.challenge"]) if (query.getAll(name).length !== 1) throw new CloudError("forbidden");
+  if (query.get("hub.mode") !== "subscribe" || query.get("hub.verify_token") !== expected) throw new CloudError("forbidden");
+  return { "hub.challenge": text(query.get("hub.challenge"), 1024) };
+}
+function createStravaSubscriptionClient(options) {
+  if (typeof options.request !== "function") throw new CloudError("invalid-input");
+  const credentials = { client_id: id(options.clientId), client_secret: secret(options.clientSecret) };
+  return Object.freeze({
+    async list() {
+      const url = new URL(api + "/push_subscriptions");
+      url.search = new URLSearchParams(credentials).toString();
+      const raw = (await options.request({ url: url.href, numericMode: "lossless-integers" })).data;
+      if (!Array.isArray(raw) || raw.length > 1) throw new CloudError("protocol");
+      return raw;
+    },
+    async create(callbackUrl, verifyToken) {
+      const callback = redirect(callbackUrl);
+      if (callback.protocol !== "https:" || callback.href.length > 255) throw new CloudError("invalid-input");
+      return object((await options.request({ url: api + "/push_subscriptions", method: "POST", headers: { "content-type": "application/x-www-form-urlencoded" }, body: new URLSearchParams({ ...credentials, callback_url: callback.href, verify_token: secret(verifyToken) }).toString(), numericMode: "lossless-integers" })).data);
+    },
+    async delete(subscriptionId) {
+      const url = new URL(api + "/push_subscriptions/" + id(subscriptionId));
+      url.search = new URLSearchParams(credentials).toString();
+      await options.request({ url: url.href, method: "DELETE", allowEmptyResponse: true });
+    }
+  });
+}
+export {
+  createStravaAuthorization,
+  createStravaClient,
+  createStravaSubscriptionClient,
+  createStravaTransport,
+  stravaReadScopes,
+  stravaRetryAt,
+  stravaStreamKeys,
+  stravaWebhookChallenge,
+  verifyStravaWebhook
+};

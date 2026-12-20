@@ -1,0 +1,1867 @@
+{
+  "generator": "Independent Python struct/bitwise CRC and integer field/humidity expectations",
+  "vectors": {
+    "f3v0": {
+      "hex": "023e0000030001ffffffff00000080c000010002028200be002c01030102002f0a10a70f3c7e851e0f11023b00000378000005121f2c39460179000005bd",
+      "headerHex": "023e0000030001ffffffff00000080c0",
+      "payloadHex": "00010002028200be002c01030102002f0a10a70f3c7e851e0f11023b00000378000005121f2c394601790000",
+      "crc": 48389,
+      "headerBytes": 16,
+      "blockBytes": 62,
+      "version": 2,
+      "type": 0,
+      "family": 3,
+      "familyVersion": 0,
+      "extension": 1,
+      "sessionId": 4294967295,
+      "timestampSeconds": 2147483648,
+      "profile": "f3v0",
+      "codes": [
+        0,
+        2,
+        3,
+        1
+      ],
+      "recordHex": [
+        "010002028200be002c01030102002f0a10a70f3c7e851e0f11",
+        "3b0000",
+        "78000005121f2c3946",
+        "790000"
+      ]
+    },
+    "upper0": {
+      "hex": "02340000030001ffffffff00000080b600010002028200be002c01030102002f0a10a70f3c7e851e0f1102020001010300009e77",
+      "headerHex": "02340000030001ffffffff00000080b6",
+      "payloadHex": "00010002028200be002c01030102002f0a10a70f3c7e851e0f110202000101030000",
+      "crc": 30622,
+      "headerBytes": 16,
+      "blockBytes": 52,
+      "version": 2,
+      "type": 0,
+      "family": 3,
+      "familyVersion": 0,
+      "extension": 1,
+      "sessionId": 4294967295,
+      "timestampSeconds": 2147483648,
+      "profile": "f3v0",
+      "codes": [
+        0,
+        2,
+        1
+      ],
+      "recordHex": [
+        "010002028200be002c01030102002f0a10a70f3c7e851e0f11",
+        "020001",
+        "030000"
+      ]
+    },
+    "reverse0": {
+      "hex": "023a0000030001ffffffff00000080bc00010002028200be002c01030102002f0a10a70f3c7e851e0f1103ffff0005121f2c3946010000002e75",
+      "headerHex": "023a0000030001ffffffff00000080bc",
+      "payloadHex": "00010002028200be002c01030102002f0a10a70f3c7e851e0f1103ffff0005121f2c394601000000",
+      "crc": 29998,
+      "headerBytes": 16,
+      "blockBytes": 58,
+      "version": 2,
+      "type": 0,
+      "family": 3,
+      "familyVersion": 0,
+      "extension": 1,
+      "sessionId": 4294967295,
+      "timestampSeconds": 2147483648,
+      "profile": "f3v0",
+      "codes": [
+        0,
+        3,
+        1
+      ],
+      "recordHex": [
+        "010002028200be002c01030102002f0a10a70f3c7e851e0f11",
+        "ffff0005121f2c3946",
+        "000000"
+      ]
+    },
+    "short0": {
+      "hex": "022b0000030001ffffffff00000080ad00010002028200be002c01030102002f0a10a70f3c7e851e0fdcbd",
+      "headerHex": "022b0000030001ffffffff00000080ad",
+      "payloadHex": "00010002028200be002c01030102002f0a10a70f3c7e851e0f",
+      "crc": 48604,
+      "headerBytes": 16,
+      "blockBytes": 43,
+      "version": 2,
+      "type": 0,
+      "family": 3,
+      "familyVersion": 0,
+      "extension": 1,
+      "sessionId": 4294967295,
+      "timestampSeconds": 2147483648,
+      "profile": "f3v0",
+      "codes": [
+        0
+      ],
+      "recordHex": [
+        "010002028200be002c01030102002f0a10a70f3c7e851e0f"
+      ]
+    },
+    "unknown0": {
+      "hex": "022d0000030001ffffffff00000080af00010002028200be002c01030102002f0a10a70f3c7e851e0f11051143",
+      "headerHex": "022d0000030001ffffffff00000080af",
+      "payloadHex": "00010002028200be002c01030102002f0a10a70f3c7e851e0f1105",
+      "crc": 17169,
+      "headerBytes": 16,
+      "blockBytes": 45,
+      "version": 2,
+      "type": 0,
+      "family": 3,
+      "familyVersion": 0,
+      "extension": 1,
+      "sessionId": 4294967295,
+      "timestampSeconds": 2147483648,
+      "profile": "f3v0",
+      "codes": [
+        0,
+        5
+      ],
+      "recordHex": [
+        "010002028200be002c01030102002f0a10a70f3c7e851e0f11",
+        ""
+      ]
+    },
+    "empty0": {
+      "hex": "02120000030001ffffffff00000080940000",
+      "headerHex": "02120000030001ffffffff0000008094",
+      "payloadHex": "",
+      "crc": 0,
+      "headerBytes": 16,
+      "blockBytes": 18,
+      "version": 2,
+      "type": 0,
+      "family": 3,
+      "familyVersion": 0,
+      "extension": 1,
+      "sessionId": 4294967295,
+      "timestampSeconds": 2147483648,
+      "profile": "f3v0",
+      "codes": [],
+      "recordHex": []
+    },
+    "word0-0": {
+      "hex": "022c0000030001ffffffff00000080ae0001000202000000000000030102002f0a10a70f3c7e851e0f1158f6",
+      "headerHex": "022c0000030001ffffffff00000080ae",
+      "payloadHex": "0001000202000000000000030102002f0a10a70f3c7e851e0f11",
+      "crc": 63064,
+      "headerBytes": 16,
+      "blockBytes": 44,
+      "version": 2,
+      "type": 0,
+      "family": 3,
+      "familyVersion": 0,
+      "extension": 1,
+      "sessionId": 4294967295,
+      "timestampSeconds": 2147483648,
+      "profile": "f3v0",
+      "codes": [
+        0
+      ],
+      "recordHex": [
+        "01000202000000000000030102002f0a10a70f3c7e851e0f11"
+      ]
+    },
+    "word0-1": {
+      "hex": "022c0000030001ffffffff00000080ae0001000202010001000100030102002f0a10a70f3c7e851e0f117242",
+      "headerHex": "022c0000030001ffffffff00000080ae",
+      "payloadHex": "0001000202010001000100030102002f0a10a70f3c7e851e0f11",
+      "crc": 17010,
+      "headerBytes": 16,
+      "blockBytes": 44,
+      "version": 2,
+      "type": 0,
+      "family": 3,
+      "familyVersion": 0,
+      "extension": 1,
+      "sessionId": 4294967295,
+      "timestampSeconds": 2147483648,
+      "profile": "f3v0",
+      "codes": [
+        0
+      ],
+      "recordHex": [
+        "01000202010001000100030102002f0a10a70f3c7e851e0f11"
+      ]
+    },
+    "word0-255": {
+      "hex": "022c0000030001ffffffff00000080ae0001000202ff00ff00ff00030102002f0a10a70f3c7e851e0f1121fd",
+      "headerHex": "022c0000030001ffffffff00000080ae",
+      "payloadHex": "0001000202ff00ff00ff00030102002f0a10a70f3c7e851e0f11",
+      "crc": 64801,
+      "headerBytes": 16,
+      "blockBytes": 44,
+      "version": 2,
+      "type": 0,
+      "family": 3,
+      "familyVersion": 0,
+      "extension": 1,
+      "sessionId": 4294967295,
+      "timestampSeconds": 2147483648,
+      "profile": "f3v0",
+      "codes": [
+        0
+      ],
+      "recordHex": [
+        "01000202ff00ff00ff00030102002f0a10a70f3c7e851e0f11"
+      ]
+    },
+    "word0-256": {
+      "hex": "022c0000030001ffffffff00000080ae0001000202000100010001030102002f0a10a70f3c7e851e0f11f95f",
+      "headerHex": "022c0000030001ffffffff00000080ae",
+      "payloadHex": "0001000202000100010001030102002f0a10a70f3c7e851e0f11",
+      "crc": 24569,
+      "headerBytes": 16,
+      "blockBytes": 44,
+      "version": 2,
+      "type": 0,
+      "family": 3,
+      "familyVersion": 0,
+      "extension": 1,
+      "sessionId": 4294967295,
+      "timestampSeconds": 2147483648,
+      "profile": "f3v0",
+      "codes": [
+        0
+      ],
+      "recordHex": [
+        "01000202000100010001030102002f0a10a70f3c7e851e0f11"
+      ]
+    },
+    "word0-32767": {
+      "hex": "022c0000030001ffffffff00000080ae0001000202ff7fff7fff7f030102002f0a10a70f3c7e851e0f112cb9",
+      "headerHex": "022c0000030001ffffffff00000080ae",
+      "payloadHex": "0001000202ff7fff7fff7f030102002f0a10a70f3c7e851e0f11",
+      "crc": 47404,
+      "headerBytes": 16,
+      "blockBytes": 44,
+      "version": 2,
+      "type": 0,
+      "family": 3,
+      "familyVersion": 0,
+      "extension": 1,
+      "sessionId": 4294967295,
+      "timestampSeconds": 2147483648,
+      "profile": "f3v0",
+      "codes": [
+        0
+      ],
+      "recordHex": [
+        "01000202ff7fff7fff7f030102002f0a10a70f3c7e851e0f11"
+      ]
+    },
+    "word0-32768": {
+      "hex": "022c0000030001ffffffff00000080ae0001000202008000800080030102002f0a10a70f3c7e851e0f11ee93",
+      "headerHex": "022c0000030001ffffffff00000080ae",
+      "payloadHex": "0001000202008000800080030102002f0a10a70f3c7e851e0f11",
+      "crc": 37870,
+      "headerBytes": 16,
+      "blockBytes": 44,
+      "version": 2,
+      "type": 0,
+      "family": 3,
+      "familyVersion": 0,
+      "extension": 1,
+      "sessionId": 4294967295,
+      "timestampSeconds": 2147483648,
+      "profile": "f3v0",
+      "codes": [
+        0
+      ],
+      "recordHex": [
+        "01000202008000800080030102002f0a10a70f3c7e851e0f11"
+      ]
+    },
+    "word0-65535": {
+      "hex": "022c0000030001ffffffff00000080ae0001000202ffffffffffff030102002f0a10a70f3c7e851e0f119adc",
+      "headerHex": "022c0000030001ffffffff00000080ae",
+      "payloadHex": "0001000202ffffffffffff030102002f0a10a70f3c7e851e0f11",
+      "crc": 56474,
+      "headerBytes": 16,
+      "blockBytes": 44,
+      "version": 2,
+      "type": 0,
+      "family": 3,
+      "familyVersion": 0,
+      "extension": 1,
+      "sessionId": 4294967295,
+      "timestampSeconds": 2147483648,
+      "profile": "f3v0",
+      "codes": [
+        0
+      ],
+      "recordHex": [
+        "01000202ffffffffffff030102002f0a10a70f3c7e851e0f11"
+      ]
+    },
+    "f3v3": {
+      "hex": "02420000030301ffffffff00000080c7000002028200be002c01030102002f0a10a70f3c7e6313908fe1e2e3023b000043150378000005121f2c3946017900002b61",
+      "headerHex": "02420000030301ffffffff00000080c7",
+      "payloadHex": "000002028200be002c01030102002f0a10a70f3c7e6313908fe1e2e3023b000043150378000005121f2c394601790000",
+      "crc": 24875,
+      "headerBytes": 16,
+      "blockBytes": 66,
+      "version": 2,
+      "type": 0,
+      "family": 3,
+      "familyVersion": 3,
+      "extension": 1,
+      "sessionId": 4294967295,
+      "timestampSeconds": 2147483648,
+      "profile": "f3v3",
+      "codes": [
+        0,
+        2,
+        3,
+        1
+      ],
+      "recordHex": [
+        "0002028200be002c01030102002f0a10a70f3c7e6313908fe1e2e3",
+        "3b00004315",
+        "78000005121f2c3946",
+        "790000"
+      ]
+    },
+    "upper3": {
+      "hex": "02380000030301ffffffff00000080bd000002028200be002c01030102002f0a10a70f3c7e6313908fe1e2e3020200014020010300009f3f",
+      "headerHex": "02380000030301ffffffff00000080bd",
+      "payloadHex": "000002028200be002c01030102002f0a10a70f3c7e6313908fe1e2e302020001402001030000",
+      "crc": 16287,
+      "headerBytes": 16,
+      "blockBytes": 56,
+      "version": 2,
+      "type": 0,
+      "family": 3,
+      "familyVersion": 3,
+      "extension": 1,
+      "sessionId": 4294967295,
+      "timestampSeconds": 2147483648,
+      "profile": "f3v3",
+      "codes": [
+        0,
+        2,
+        1
+      ],
+      "recordHex": [
+        "0002028200be002c01030102002f0a10a70f3c7e6313908fe1e2e3",
+        "0200014020",
+        "030000"
+      ]
+    },
+    "reverse3": {
+      "hex": "023c0000030301ffffffff00000080c1000002028200be002c01030102002f0a10a70f3c7e6313908fe1e2e303ffff0005121f2c3946010000005dcb",
+      "headerHex": "023c0000030301ffffffff00000080c1",
+      "payloadHex": "000002028200be002c01030102002f0a10a70f3c7e6313908fe1e2e303ffff0005121f2c394601000000",
+      "crc": 52061,
+      "headerBytes": 16,
+      "blockBytes": 60,
+      "version": 2,
+      "type": 0,
+      "family": 3,
+      "familyVersion": 3,
+      "extension": 1,
+      "sessionId": 4294967295,
+      "timestampSeconds": 2147483648,
+      "profile": "f3v3",
+      "codes": [
+        0,
+        3,
+        1
+      ],
+      "recordHex": [
+        "0002028200be002c01030102002f0a10a70f3c7e6313908fe1e2e3",
+        "ffff0005121f2c3946",
+        "000000"
+      ]
+    },
+    "short3": {
+      "hex": "022d0000030301ffffffff00000080b2000002028200be002c01030102002f0a10a70f3c7e6313908fe1e22f3a",
+      "headerHex": "022d0000030301ffffffff00000080b2",
+      "payloadHex": "000002028200be002c01030102002f0a10a70f3c7e6313908fe1e2",
+      "crc": 14895,
+      "headerBytes": 16,
+      "blockBytes": 45,
+      "version": 2,
+      "type": 0,
+      "family": 3,
+      "familyVersion": 3,
+      "extension": 1,
+      "sessionId": 4294967295,
+      "timestampSeconds": 2147483648,
+      "profile": "f3v3",
+      "codes": [
+        0
+      ],
+      "recordHex": [
+        "0002028200be002c01030102002f0a10a70f3c7e6313908fe1e2"
+      ]
+    },
+    "unknown3": {
+      "hex": "022f0000030301ffffffff00000080b4000002028200be002c01030102002f0a10a70f3c7e6313908fe1e2e3057eaa",
+      "headerHex": "022f0000030301ffffffff00000080b4",
+      "payloadHex": "000002028200be002c01030102002f0a10a70f3c7e6313908fe1e2e305",
+      "crc": 43646,
+      "headerBytes": 16,
+      "blockBytes": 47,
+      "version": 2,
+      "type": 0,
+      "family": 3,
+      "familyVersion": 3,
+      "extension": 1,
+      "sessionId": 4294967295,
+      "timestampSeconds": 2147483648,
+      "profile": "f3v3",
+      "codes": [
+        0,
+        5
+      ],
+      "recordHex": [
+        "0002028200be002c01030102002f0a10a70f3c7e6313908fe1e2e3",
+        ""
+      ]
+    },
+    "empty3": {
+      "hex": "02120000030301ffffffff00000080970000",
+      "headerHex": "02120000030301ffffffff0000008097",
+      "payloadHex": "",
+      "crc": 0,
+      "headerBytes": 16,
+      "blockBytes": 18,
+      "version": 2,
+      "type": 0,
+      "family": 3,
+      "familyVersion": 3,
+      "extension": 1,
+      "sessionId": 4294967295,
+      "timestampSeconds": 2147483648,
+      "profile": "f3v3",
+      "codes": [],
+      "recordHex": []
+    },
+    "word3-0": {
+      "hex": "022e0000030301ffffffff00000080b300000202000000000000030102002f0a10a70f3c7e6313908fe1e2e3c8a4",
+      "headerHex": "022e0000030301ffffffff00000080b3",
+      "payloadHex": "00000202000000000000030102002f0a10a70f3c7e6313908fe1e2e3",
+      "crc": 42184,
+      "headerBytes": 16,
+      "blockBytes": 46,
+      "version": 2,
+      "type": 0,
+      "family": 3,
+      "familyVersion": 3,
+      "extension": 1,
+      "sessionId": 4294967295,
+      "timestampSeconds": 2147483648,
+      "profile": "f3v3",
+      "codes": [
+        0
+      ],
+      "recordHex": [
+        "000202000000000000030102002f0a10a70f3c7e6313908fe1e2e3"
+      ]
+    },
+    "word3-1": {
+      "hex": "022e0000030301ffffffff00000080b300000202010001000100030102002f0a10a70f3c7e6313908fe1e2e38789",
+      "headerHex": "022e0000030301ffffffff00000080b3",
+      "payloadHex": "00000202010001000100030102002f0a10a70f3c7e6313908fe1e2e3",
+      "crc": 35207,
+      "headerBytes": 16,
+      "blockBytes": 46,
+      "version": 2,
+      "type": 0,
+      "family": 3,
+      "familyVersion": 3,
+      "extension": 1,
+      "sessionId": 4294967295,
+      "timestampSeconds": 2147483648,
+      "profile": "f3v3",
+      "codes": [
+        0
+      ],
+      "recordHex": [
+        "000202010001000100030102002f0a10a70f3c7e6313908fe1e2e3"
+      ]
+    },
+    "word3-255": {
+      "hex": "022e0000030301ffffffff00000080b300000202ff00ff00ff00030102002f0a10a70f3c7e6313908fe1e2e3a65c",
+      "headerHex": "022e0000030301ffffffff00000080b3",
+      "payloadHex": "00000202ff00ff00ff00030102002f0a10a70f3c7e6313908fe1e2e3",
+      "crc": 23718,
+      "headerBytes": 16,
+      "blockBytes": 46,
+      "version": 2,
+      "type": 0,
+      "family": 3,
+      "familyVersion": 3,
+      "extension": 1,
+      "sessionId": 4294967295,
+      "timestampSeconds": 2147483648,
+      "profile": "f3v3",
+      "codes": [
+        0
+      ],
+      "recordHex": [
+        "000202ff00ff00ff00030102002f0a10a70f3c7e6313908fe1e2e3"
+      ]
+    },
+    "word3-256": {
+      "hex": "022e0000030301ffffffff00000080b300000202000100010001030102002f0a10a70f3c7e6313908fe1e2e32489",
+      "headerHex": "022e0000030301ffffffff00000080b3",
+      "payloadHex": "00000202000100010001030102002f0a10a70f3c7e6313908fe1e2e3",
+      "crc": 35108,
+      "headerBytes": 16,
+      "blockBytes": 46,
+      "version": 2,
+      "type": 0,
+      "family": 3,
+      "familyVersion": 3,
+      "extension": 1,
+      "sessionId": 4294967295,
+      "timestampSeconds": 2147483648,
+      "profile": "f3v3",
+      "codes": [
+        0
+      ],
+      "recordHex": [
+        "000202000100010001030102002f0a10a70f3c7e6313908fe1e2e3"
+      ]
+    },
+    "word3-32767": {
+      "hex": "022e0000030301ffffffff00000080b300000202ff7fff7fff7f030102002f0a10a70f3c7e6313908fe1e2e3df82",
+      "headerHex": "022e0000030301ffffffff00000080b3",
+      "payloadHex": "00000202ff7fff7fff7f030102002f0a10a70f3c7e6313908fe1e2e3",
+      "crc": 33503,
+      "headerBytes": 16,
+      "blockBytes": 46,
+      "version": 2,
+      "type": 0,
+      "family": 3,
+      "familyVersion": 3,
+      "extension": 1,
+      "sessionId": 4294967295,
+      "timestampSeconds": 2147483648,
+      "profile": "f3v3",
+      "codes": [
+        0
+      ],
+      "recordHex": [
+        "000202ff7fff7fff7f030102002f0a10a70f3c7e6313908fe1e2e3"
+      ]
+    },
+    "word3-32768": {
+      "hex": "022e0000030301ffffffff00000080b300000202008000800080030102002f0a10a70f3c7e6313908fe1e2e3bee3",
+      "headerHex": "022e0000030301ffffffff00000080b3",
+      "payloadHex": "00000202008000800080030102002f0a10a70f3c7e6313908fe1e2e3",
+      "crc": 58302,
+      "headerBytes": 16,
+      "blockBytes": 46,
+      "version": 2,
+      "type": 0,
+      "family": 3,
+      "familyVersion": 3,
+      "extension": 1,
+      "sessionId": 4294967295,
+      "timestampSeconds": 2147483648,
+      "profile": "f3v3",
+      "codes": [
+        0
+      ],
+      "recordHex": [
+        "000202008000800080030102002f0a10a70f3c7e6313908fe1e2e3"
+      ]
+    },
+    "word3-65535": {
+      "hex": "022e0000030301ffffffff00000080b300000202ffffffffffff030102002f0a10a70f3c7e6313908fe1e2e3a9c5",
+      "headerHex": "022e0000030301ffffffff00000080b3",
+      "payloadHex": "00000202ffffffffffff030102002f0a10a70f3c7e6313908fe1e2e3",
+      "crc": 50601,
+      "headerBytes": 16,
+      "blockBytes": 46,
+      "version": 2,
+      "type": 0,
+      "family": 3,
+      "familyVersion": 3,
+      "extension": 1,
+      "sessionId": 4294967295,
+      "timestampSeconds": 2147483648,
+      "profile": "f3v3",
+      "codes": [
+        0
+      ],
+      "recordHex": [
+        "000202ffffffffffff030102002f0a10a70f3c7e6313908fe1e2e3"
+      ]
+    },
+    "mode-0-0": {
+      "hex": "022e0000030301ffffffff00000080b3000000008200be002c01030102002f0a10a70f3c7e6313908fe1e2e31d96",
+      "headerHex": "022e0000030301ffffffff00000080b3",
+      "payloadHex": "000000008200be002c01030102002f0a10a70f3c7e6313908fe1e2e3",
+      "crc": 38429,
+      "headerBytes": 16,
+      "blockBytes": 46,
+      "version": 2,
+      "type": 0,
+      "family": 3,
+      "familyVersion": 3,
+      "extension": 1,
+      "sessionId": 4294967295,
+      "timestampSeconds": 2147483648,
+      "profile": "f3v3",
+      "codes": [
+        0
+      ],
+      "recordHex": [
+        "0000008200be002c01030102002f0a10a70f3c7e6313908fe1e2e3"
+      ]
+    },
+    "mode-0-1": {
+      "hex": "022e0000030301ffffffff00000080b3000000018200be002c01030102002f0a10a70f3c7e6313908fe1e2e36692",
+      "headerHex": "022e0000030301ffffffff00000080b3",
+      "payloadHex": "000000018200be002c01030102002f0a10a70f3c7e6313908fe1e2e3",
+      "crc": 37478,
+      "headerBytes": 16,
+      "blockBytes": 46,
+      "version": 2,
+      "type": 0,
+      "family": 3,
+      "familyVersion": 3,
+      "extension": 1,
+      "sessionId": 4294967295,
+      "timestampSeconds": 2147483648,
+      "profile": "f3v3",
+      "codes": [
+        0
+      ],
+      "recordHex": [
+        "0000018200be002c01030102002f0a10a70f3c7e6313908fe1e2e3"
+      ]
+    },
+    "mode-0-2": {
+      "hex": "022e0000030301ffffffff00000080b3000000028200be002c01030102002f0a10a70f3c7e6313908fe1e2e3eb9e",
+      "headerHex": "022e0000030301ffffffff00000080b3",
+      "payloadHex": "000000028200be002c01030102002f0a10a70f3c7e6313908fe1e2e3",
+      "crc": 40683,
+      "headerBytes": 16,
+      "blockBytes": 46,
+      "version": 2,
+      "type": 0,
+      "family": 3,
+      "familyVersion": 3,
+      "extension": 1,
+      "sessionId": 4294967295,
+      "timestampSeconds": 2147483648,
+      "profile": "f3v3",
+      "codes": [
+        0
+      ],
+      "recordHex": [
+        "0000028200be002c01030102002f0a10a70f3c7e6313908fe1e2e3"
+      ]
+    },
+    "mode-0-255": {
+      "hex": "022e0000030301ffffffff00000080b3000000ff8200be002c01030102002f0a10a70f3c7e6313908fe1e2e3075b",
+      "headerHex": "022e0000030301ffffffff00000080b3",
+      "payloadHex": "000000ff8200be002c01030102002f0a10a70f3c7e6313908fe1e2e3",
+      "crc": 23303,
+      "headerBytes": 16,
+      "blockBytes": 46,
+      "version": 2,
+      "type": 0,
+      "family": 3,
+      "familyVersion": 3,
+      "extension": 1,
+      "sessionId": 4294967295,
+      "timestampSeconds": 2147483648,
+      "profile": "f3v3",
+      "codes": [
+        0
+      ],
+      "recordHex": [
+        "0000ff8200be002c01030102002f0a10a70f3c7e6313908fe1e2e3"
+      ]
+    },
+    "mode-1-0": {
+      "hex": "022e0000030301ffffffff00000080b3000001008200be002c01030102002f0a10a70f3c7e6313908fe1e2e34d5b",
+      "headerHex": "022e0000030301ffffffff00000080b3",
+      "payloadHex": "000001008200be002c01030102002f0a10a70f3c7e6313908fe1e2e3",
+      "crc": 23373,
+      "headerBytes": 16,
+      "blockBytes": 46,
+      "version": 2,
+      "type": 0,
+      "family": 3,
+      "familyVersion": 3,
+      "extension": 1,
+      "sessionId": 4294967295,
+      "timestampSeconds": 2147483648,
+      "profile": "f3v3",
+      "codes": [
+        0
+      ],
+      "recordHex": [
+        "0001008200be002c01030102002f0a10a70f3c7e6313908fe1e2e3"
+      ]
+    },
+    "mode-1-1": {
+      "hex": "022e0000030301ffffffff00000080b3000001018200be002c01030102002f0a10a70f3c7e6313908fe1e2e3365f",
+      "headerHex": "022e0000030301ffffffff00000080b3",
+      "payloadHex": "000001018200be002c01030102002f0a10a70f3c7e6313908fe1e2e3",
+      "crc": 24374,
+      "headerBytes": 16,
+      "blockBytes": 46,
+      "version": 2,
+      "type": 0,
+      "family": 3,
+      "familyVersion": 3,
+      "extension": 1,
+      "sessionId": 4294967295,
+      "timestampSeconds": 2147483648,
+      "profile": "f3v3",
+      "codes": [
+        0
+      ],
+      "recordHex": [
+        "0001018200be002c01030102002f0a10a70f3c7e6313908fe1e2e3"
+      ]
+    },
+    "mode-1-2": {
+      "hex": "022e0000030301ffffffff00000080b3000001028200be002c01030102002f0a10a70f3c7e6313908fe1e2e3bb53",
+      "headerHex": "022e0000030301ffffffff00000080b3",
+      "payloadHex": "000001028200be002c01030102002f0a10a70f3c7e6313908fe1e2e3",
+      "crc": 21435,
+      "headerBytes": 16,
+      "blockBytes": 46,
+      "version": 2,
+      "type": 0,
+      "family": 3,
+      "familyVersion": 3,
+      "extension": 1,
+      "sessionId": 4294967295,
+      "timestampSeconds": 2147483648,
+      "profile": "f3v3",
+      "codes": [
+        0
+      ],
+      "recordHex": [
+        "0001028200be002c01030102002f0a10a70f3c7e6313908fe1e2e3"
+      ]
+    },
+    "mode-1-255": {
+      "hex": "022e0000030301ffffffff00000080b3000001ff8200be002c01030102002f0a10a70f3c7e6313908fe1e2e35796",
+      "headerHex": "022e0000030301ffffffff00000080b3",
+      "payloadHex": "000001ff8200be002c01030102002f0a10a70f3c7e6313908fe1e2e3",
+      "crc": 38487,
+      "headerBytes": 16,
+      "blockBytes": 46,
+      "version": 2,
+      "type": 0,
+      "family": 3,
+      "familyVersion": 3,
+      "extension": 1,
+      "sessionId": 4294967295,
+      "timestampSeconds": 2147483648,
+      "profile": "f3v3",
+      "codes": [
+        0
+      ],
+      "recordHex": [
+        "0001ff8200be002c01030102002f0a10a70f3c7e6313908fe1e2e3"
+      ]
+    },
+    "mode-2-0": {
+      "hex": "022e0000030301ffffffff00000080b3000002008200be002c01030102002f0a10a70f3c7e6313908fe1e2e3ac04",
+      "headerHex": "022e0000030301ffffffff00000080b3",
+      "payloadHex": "000002008200be002c01030102002f0a10a70f3c7e6313908fe1e2e3",
+      "crc": 1196,
+      "headerBytes": 16,
+      "blockBytes": 46,
+      "version": 2,
+      "type": 0,
+      "family": 3,
+      "familyVersion": 3,
+      "extension": 1,
+      "sessionId": 4294967295,
+      "timestampSeconds": 2147483648,
+      "profile": "f3v3",
+      "codes": [
+        0
+      ],
+      "recordHex": [
+        "0002008200be002c01030102002f0a10a70f3c7e6313908fe1e2e3"
+      ]
+    },
+    "mode-2-1": {
+      "hex": "022e0000030301ffffffff00000080b3000002018200be002c01030102002f0a10a70f3c7e6313908fe1e2e3d700",
+      "headerHex": "022e0000030301ffffffff00000080b3",
+      "payloadHex": "000002018200be002c01030102002f0a10a70f3c7e6313908fe1e2e3",
+      "crc": 215,
+      "headerBytes": 16,
+      "blockBytes": 46,
+      "version": 2,
+      "type": 0,
+      "family": 3,
+      "familyVersion": 3,
+      "extension": 1,
+      "sessionId": 4294967295,
+      "timestampSeconds": 2147483648,
+      "profile": "f3v3",
+      "codes": [
+        0
+      ],
+      "recordHex": [
+        "0002018200be002c01030102002f0a10a70f3c7e6313908fe1e2e3"
+      ]
+    },
+    "mode-2-2": {
+      "hex": "022e0000030301ffffffff00000080b3000002028200be002c01030102002f0a10a70f3c7e6313908fe1e2e35a0c",
+      "headerHex": "022e0000030301ffffffff00000080b3",
+      "payloadHex": "000002028200be002c01030102002f0a10a70f3c7e6313908fe1e2e3",
+      "crc": 3162,
+      "headerBytes": 16,
+      "blockBytes": 46,
+      "version": 2,
+      "type": 0,
+      "family": 3,
+      "familyVersion": 3,
+      "extension": 1,
+      "sessionId": 4294967295,
+      "timestampSeconds": 2147483648,
+      "profile": "f3v3",
+      "codes": [
+        0
+      ],
+      "recordHex": [
+        "0002028200be002c01030102002f0a10a70f3c7e6313908fe1e2e3"
+      ]
+    },
+    "mode-2-255": {
+      "hex": "022e0000030301ffffffff00000080b3000002ff8200be002c01030102002f0a10a70f3c7e6313908fe1e2e3b6c9",
+      "headerHex": "022e0000030301ffffffff00000080b3",
+      "payloadHex": "000002ff8200be002c01030102002f0a10a70f3c7e6313908fe1e2e3",
+      "crc": 51638,
+      "headerBytes": 16,
+      "blockBytes": 46,
+      "version": 2,
+      "type": 0,
+      "family": 3,
+      "familyVersion": 3,
+      "extension": 1,
+      "sessionId": 4294967295,
+      "timestampSeconds": 2147483648,
+      "profile": "f3v3",
+      "codes": [
+        0
+      ],
+      "recordHex": [
+        "0002ff8200be002c01030102002f0a10a70f3c7e6313908fe1e2e3"
+      ]
+    },
+    "mode-4-0": {
+      "hex": "022e0000030301ffffffff00000080b3000004008200be002c01030102002f0a10a70f3c7e6313908fe1e2e36ebb",
+      "headerHex": "022e0000030301ffffffff00000080b3",
+      "payloadHex": "000004008200be002c01030102002f0a10a70f3c7e6313908fe1e2e3",
+      "crc": 47982,
+      "headerBytes": 16,
+      "blockBytes": 46,
+      "version": 2,
+      "type": 0,
+      "family": 3,
+      "familyVersion": 3,
+      "extension": 1,
+      "sessionId": 4294967295,
+      "timestampSeconds": 2147483648,
+      "profile": "f3v3",
+      "codes": [
+        0
+      ],
+      "recordHex": [
+        "0004008200be002c01030102002f0a10a70f3c7e6313908fe1e2e3"
+      ]
+    },
+    "mode-4-1": {
+      "hex": "022e0000030301ffffffff00000080b3000004018200be002c01030102002f0a10a70f3c7e6313908fe1e2e315bf",
+      "headerHex": "022e0000030301ffffffff00000080b3",
+      "payloadHex": "000004018200be002c01030102002f0a10a70f3c7e6313908fe1e2e3",
+      "crc": 48917,
+      "headerBytes": 16,
+      "blockBytes": 46,
+      "version": 2,
+      "type": 0,
+      "family": 3,
+      "familyVersion": 3,
+      "extension": 1,
+      "sessionId": 4294967295,
+      "timestampSeconds": 2147483648,
+      "profile": "f3v3",
+      "codes": [
+        0
+      ],
+      "recordHex": [
+        "0004018200be002c01030102002f0a10a70f3c7e6313908fe1e2e3"
+      ]
+    },
+    "mode-4-2": {
+      "hex": "022e0000030301ffffffff00000080b3000004028200be002c01030102002f0a10a70f3c7e6313908fe1e2e398b3",
+      "headerHex": "022e0000030301ffffffff00000080b3",
+      "payloadHex": "000004028200be002c01030102002f0a10a70f3c7e6313908fe1e2e3",
+      "crc": 45976,
+      "headerBytes": 16,
+      "blockBytes": 46,
+      "version": 2,
+      "type": 0,
+      "family": 3,
+      "familyVersion": 3,
+      "extension": 1,
+      "sessionId": 4294967295,
+      "timestampSeconds": 2147483648,
+      "profile": "f3v3",
+      "codes": [
+        0
+      ],
+      "recordHex": [
+        "0004028200be002c01030102002f0a10a70f3c7e6313908fe1e2e3"
+      ]
+    },
+    "mode-4-255": {
+      "hex": "022e0000030301ffffffff00000080b3000004ff8200be002c01030102002f0a10a70f3c7e6313908fe1e2e37476",
+      "headerHex": "022e0000030301ffffffff00000080b3",
+      "payloadHex": "000004ff8200be002c01030102002f0a10a70f3c7e6313908fe1e2e3",
+      "crc": 30324,
+      "headerBytes": 16,
+      "blockBytes": 46,
+      "version": 2,
+      "type": 0,
+      "family": 3,
+      "familyVersion": 3,
+      "extension": 1,
+      "sessionId": 4294967295,
+      "timestampSeconds": 2147483648,
+      "profile": "f3v3",
+      "codes": [
+        0
+      ],
+      "recordHex": [
+        "0004ff8200be002c01030102002f0a10a70f3c7e6313908fe1e2e3"
+      ]
+    },
+    "mode-255-0": {
+      "hex": "022e0000030301ffffffff00000080b30000ff008200be002c01030102002f0a10a70f3c7e6313908fe1e2e30b29",
+      "headerHex": "022e0000030301ffffffff00000080b3",
+      "payloadHex": "0000ff008200be002c01030102002f0a10a70f3c7e6313908fe1e2e3",
+      "crc": 10507,
+      "headerBytes": 16,
+      "blockBytes": 46,
+      "version": 2,
+      "type": 0,
+      "family": 3,
+      "familyVersion": 3,
+      "extension": 1,
+      "sessionId": 4294967295,
+      "timestampSeconds": 2147483648,
+      "profile": "f3v3",
+      "codes": [
+        0
+      ],
+      "recordHex": [
+        "00ff008200be002c01030102002f0a10a70f3c7e6313908fe1e2e3"
+      ]
+    },
+    "mode-255-1": {
+      "hex": "022e0000030301ffffffff00000080b30000ff018200be002c01030102002f0a10a70f3c7e6313908fe1e2e3702d",
+      "headerHex": "022e0000030301ffffffff00000080b3",
+      "payloadHex": "0000ff018200be002c01030102002f0a10a70f3c7e6313908fe1e2e3",
+      "crc": 11632,
+      "headerBytes": 16,
+      "blockBytes": 46,
+      "version": 2,
+      "type": 0,
+      "family": 3,
+      "familyVersion": 3,
+      "extension": 1,
+      "sessionId": 4294967295,
+      "timestampSeconds": 2147483648,
+      "profile": "f3v3",
+      "codes": [
+        0
+      ],
+      "recordHex": [
+        "00ff018200be002c01030102002f0a10a70f3c7e6313908fe1e2e3"
+      ]
+    },
+    "mode-255-2": {
+      "hex": "022e0000030301ffffffff00000080b30000ff028200be002c01030102002f0a10a70f3c7e6313908fe1e2e3fd21",
+      "headerHex": "022e0000030301ffffffff00000080b3",
+      "payloadHex": "0000ff028200be002c01030102002f0a10a70f3c7e6313908fe1e2e3",
+      "crc": 8701,
+      "headerBytes": 16,
+      "blockBytes": 46,
+      "version": 2,
+      "type": 0,
+      "family": 3,
+      "familyVersion": 3,
+      "extension": 1,
+      "sessionId": 4294967295,
+      "timestampSeconds": 2147483648,
+      "profile": "f3v3",
+      "codes": [
+        0
+      ],
+      "recordHex": [
+        "00ff028200be002c01030102002f0a10a70f3c7e6313908fe1e2e3"
+      ]
+    },
+    "mode-255-255": {
+      "hex": "022e0000030301ffffffff00000080b30000ffff8200be002c01030102002f0a10a70f3c7e6313908fe1e2e311e4",
+      "headerHex": "022e0000030301ffffffff00000080b3",
+      "payloadHex": "0000ffff8200be002c01030102002f0a10a70f3c7e6313908fe1e2e3",
+      "crc": 58385,
+      "headerBytes": 16,
+      "blockBytes": 46,
+      "version": 2,
+      "type": 0,
+      "family": 3,
+      "familyVersion": 3,
+      "extension": 1,
+      "sessionId": 4294967295,
+      "timestampSeconds": 2147483648,
+      "profile": "f3v3",
+      "codes": [
+        0
+      ],
+      "recordHex": [
+        "00ffff8200be002c01030102002f0a10a70f3c7e6313908fe1e2e3"
+      ]
+    },
+    "f3v6": {
+      "hex": "03b20000030601ffffffff000000800b00010141020c040405020601070208020a180c040307fc0010010001020101020201000301310401400701600801680901f019012f1e03020c102c010f2d01302e01032f018035024cb03601803801053901803b01023c0180700002000102010101020100030100043b004cb0053d0006ff07a1a208b1b20a000102030405060708090a0b0c0d0e0f10111213141516170c02004cb00303000102030405d571cdb7",
+      "headerHex": "03b20000030601ffffffff000000800b00010141020c040405020601070208020a180c040307fc",
+      "payloadHex": "0010010001020101020201000301310401400701600801680901f019012f1e03020c102c010f2d01302e01032f018035024cb03601803801053901803b01023c0180700002000102010101020100030100043b004cb0053d0006ff07a1a208b1b20a000102030405060708090a0b0c0d0e0f10111213141516170c02004cb00303000102030405",
+      "crc": 3083694549,
+      "headerBytes": 39,
+      "blockBytes": 178,
+      "version": 3,
+      "type": 0,
+      "family": 3,
+      "familyVersion": 6,
+      "extension": 1,
+      "sessionId": 4294967295,
+      "timestampSeconds": 2147483648,
+      "profile": "f3v6",
+      "codes": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        6,
+        7,
+        8,
+        10,
+        12,
+        3
+      ],
+      "recordHex": [
+        "10",
+        "0001020101020201000301310401400701600801680901f019012f1e03020c102c010f2d01302e01032f018035024cb03601803801053901803b01023c01807000",
+        "000102010101020100030100",
+        "3b004cb0",
+        "3d00",
+        "ff",
+        "a1a2",
+        "b1b2",
+        "000102030405060708090a0b0c0d0e0f1011121314151617",
+        "02004cb0",
+        "03000102030405"
+      ]
+    },
+    "unknown6": {
+      "hex": "03b50000030601ffffffff000000800c00010141020c040405020601070208020a1870000c040307700010010001020101020201000301310401400701600801680901f019012f1e03020c102c010f2d01302e01032f018035024cb03601803801053901803b01023c0180700002000102010101020100030100043b004cb0053d0006ff07a1a208b1b20a000102030405060708090a0b0c0d0e0f1011121314151617700c02004cb00303000102030405e74d1ded",
+      "headerHex": "03b50000030601ffffffff000000800c00010141020c040405020601070208020a1870000c04030770",
+      "payloadHex": "0010010001020101020201000301310401400701600801680901f019012f1e03020c102c010f2d01302e01032f018035024cb03601803801053901803b01023c0180700002000102010101020100030100043b004cb0053d0006ff07a1a208b1b20a000102030405060708090a0b0c0d0e0f1011121314151617700c02004cb00303000102030405",
+      "crc": 3978120679,
+      "headerBytes": 41,
+      "blockBytes": 181,
+      "version": 3,
+      "type": 0,
+      "family": 3,
+      "familyVersion": 6,
+      "extension": 1,
+      "sessionId": 4294967295,
+      "timestampSeconds": 2147483648,
+      "profile": "f3v6",
+      "codes": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        6,
+        7,
+        8,
+        10,
+        112,
+        12,
+        3
+      ],
+      "recordHex": [
+        "10",
+        "0001020101020201000301310401400701600801680901f019012f1e03020c102c010f2d01302e01032f018035024cb03601803801053901803b01023c01807000",
+        "000102010101020100030100",
+        "3b004cb0",
+        "3d00",
+        "ff",
+        "a1a2",
+        "b1b2",
+        "000102030405060708090a0b0c0d0e0f1011121314151617",
+        "",
+        "02004cb0",
+        "03000102030405"
+      ]
+    },
+    "inactive9": {
+      "hex": "03b60000030601ffffffff000000800c00010141020c040405020601070208020a1809010c0403070b0010010001020101020201000301310401400701600801680901f019012f1e03020c102c010f2d01302e01032f018035024cb03601803801053901803b01023c0180700002000102010101020100030100043b004cb0053d0006ff07a1a208b1b20a000102030405060708090a0b0c0d0e0f101112131415161709010c02004cb00303000102030405c4c832b0",
+      "headerHex": "03b60000030601ffffffff000000800c00010141020c040405020601070208020a1809010c0403070b",
+      "payloadHex": "0010010001020101020201000301310401400701600801680901f019012f1e03020c102c010f2d01302e01032f018035024cb03601803801053901803b01023c0180700002000102010101020100030100043b004cb0053d0006ff07a1a208b1b20a000102030405060708090a0b0c0d0e0f101112131415161709010c02004cb00303000102030405",
+      "crc": 2956118212,
+      "headerBytes": 41,
+      "blockBytes": 182,
+      "version": 3,
+      "type": 0,
+      "family": 3,
+      "familyVersion": 6,
+      "extension": 1,
+      "sessionId": 4294967295,
+      "timestampSeconds": 2147483648,
+      "profile": "f3v6",
+      "codes": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        6,
+        7,
+        8,
+        10,
+        9,
+        12,
+        3
+      ],
+      "recordHex": [
+        "10",
+        "0001020101020201000301310401400701600801680901f019012f1e03020c102c010f2d01302e01032f018035024cb03601803801053901803b01023c01807000",
+        "000102010101020100030100",
+        "3b004cb0",
+        "3d00",
+        "ff",
+        "a1a2",
+        "b1b2",
+        "000102030405060708090a0b0c0d0e0f1011121314151617",
+        "01",
+        "02004cb0",
+        "03000102030405"
+      ]
+    },
+    "inactive11": {
+      "hex": "03b70000030601ffffffff000000800c00010141020c040405020601070208020a180b020c0403070f0010010001020101020201000301310401400701600801680901f019012f1e03020c102c010f2d01302e01032f018035024cb03601803801053901803b01023c0180700002000102010101020100030100043b004cb0053d0006ff07a1a208b1b20a000102030405060708090a0b0c0d0e0f10111213141516170b01000c02004cb0030300010203040539315c9e",
+      "headerHex": "03b70000030601ffffffff000000800c00010141020c040405020601070208020a180b020c0403070f",
+      "payloadHex": "0010010001020101020201000301310401400701600801680901f019012f1e03020c102c010f2d01302e01032f018035024cb03601803801053901803b01023c0180700002000102010101020100030100043b004cb0053d0006ff07a1a208b1b20a000102030405060708090a0b0c0d0e0f10111213141516170b01000c02004cb00303000102030405",
+      "crc": 2656842041,
+      "headerBytes": 41,
+      "blockBytes": 183,
+      "version": 3,
+      "type": 0,
+      "family": 3,
+      "familyVersion": 6,
+      "extension": 1,
+      "sessionId": 4294967295,
+      "timestampSeconds": 2147483648,
+      "profile": "f3v6",
+      "codes": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        6,
+        7,
+        8,
+        10,
+        11,
+        12,
+        3
+      ],
+      "recordHex": [
+        "10",
+        "0001020101020201000301310401400701600801680901f019012f1e03020c102c010f2d01302e01032f018035024cb03601803801053901803b01023c01807000",
+        "000102010101020100030100",
+        "3b004cb0",
+        "3d00",
+        "ff",
+        "a1a2",
+        "b1b2",
+        "000102030405060708090a0b0c0d0e0f1011121314151617",
+        "0100",
+        "02004cb0",
+        "03000102030405"
+      ]
+    },
+    "duplicate6": {
+      "hex": "03830000030601ffffffff000000800b00010112020c040405020601070208020a180c0403079e00100100010200010201010201010204014004014102000102010101020100030100043b004cb0053d0006ff07a1a208b1b20a000102030405060708090a0b0c0d0e0f10111213141516170c02004cb00303000102030405b068f063",
+      "headerHex": "03830000030601ffffffff000000800b00010112020c040405020601070208020a180c0403079e",
+      "payloadHex": "00100100010200010201010201010204014004014102000102010101020100030100043b004cb0053d0006ff07a1a208b1b20a000102030405060708090a0b0c0d0e0f10111213141516170c02004cb00303000102030405",
+      "crc": 1676699824,
+      "headerBytes": 39,
+      "blockBytes": 131,
+      "version": 3,
+      "type": 0,
+      "family": 3,
+      "familyVersion": 6,
+      "extension": 1,
+      "sessionId": 4294967295,
+      "timestampSeconds": 2147483648,
+      "profile": "f3v6",
+      "codes": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        6,
+        7,
+        8,
+        10,
+        12,
+        3
+      ],
+      "recordHex": [
+        "10",
+        "000102000102010102010102040140040141",
+        "000102010101020100030100",
+        "3b004cb0",
+        "3d00",
+        "ff",
+        "a1a2",
+        "b1b2",
+        "000102030405060708090a0b0c0d0e0f1011121314151617",
+        "02004cb0",
+        "03000102030405"
+      ]
+    },
+    "conflict6": {
+      "hex": "03800000030601ffffffff000000800b0001010f020c040405020601070208020a180c040307980010010001020001010101022e01032f010102000102010101020100030100043b004cb0053d0006ff07a1a208b1b20a000102030405060708090a0b0c0d0e0f10111213141516170c02004cb00303000102030405ea3cca5c",
+      "headerHex": "03800000030601ffffffff000000800b0001010f020c040405020601070208020a180c04030798",
+      "payloadHex": "0010010001020001010101022e01032f010102000102010101020100030100043b004cb0053d0006ff07a1a208b1b20a000102030405060708090a0b0c0d0e0f10111213141516170c02004cb00303000102030405",
+      "crc": 1556757738,
+      "headerBytes": 39,
+      "blockBytes": 128,
+      "version": 3,
+      "type": 0,
+      "family": 3,
+      "familyVersion": 6,
+      "extension": 1,
+      "sessionId": 4294967295,
+      "timestampSeconds": 2147483648,
+      "profile": "f3v6",
+      "codes": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        6,
+        7,
+        8,
+        10,
+        12,
+        3
+      ],
+      "recordHex": [
+        "10",
+        "0001020001010101022e01032f0101",
+        "000102010101020100030100",
+        "3b004cb0",
+        "3d00",
+        "ff",
+        "a1a2",
+        "b1b2",
+        "000102030405060708090a0b0c0d0e0f1011121314151617",
+        "02004cb0",
+        "03000102030405"
+      ]
+    },
+    "absent6": {
+      "hex": "037a0000030601ffffffff000000800b00010109020c040405020601070208020a180c0403078c0010010101022e010304014002000102010101020100030100043b004cb0053d0006ff07a1a208b1b20a000102030405060708090a0b0c0d0e0f10111213141516170c02004cb00303000102030405fbba1443",
+      "headerHex": "037a0000030601ffffffff000000800b00010109020c040405020601070208020a180c0403078c",
+      "payloadHex": "0010010101022e010304014002000102010101020100030100043b004cb0053d0006ff07a1a208b1b20a000102030405060708090a0b0c0d0e0f10111213141516170c02004cb00303000102030405",
+      "crc": 1125432059,
+      "headerBytes": 39,
+      "blockBytes": 122,
+      "version": 3,
+      "type": 0,
+      "family": 3,
+      "familyVersion": 6,
+      "extension": 1,
+      "sessionId": 4294967295,
+      "timestampSeconds": 2147483648,
+      "profile": "f3v6",
+      "codes": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        6,
+        7,
+        8,
+        10,
+        12,
+        3
+      ],
+      "recordHex": [
+        "10",
+        "0101022e0103040140",
+        "000102010101020100030100",
+        "3b004cb0",
+        "3d00",
+        "ff",
+        "a1a2",
+        "b1b2",
+        "000102030405060708090a0b0c0d0e0f1011121314151617",
+        "02004cb0",
+        "03000102030405"
+      ]
+    },
+    "order6": {
+      "hex": "037d0000030601ffffffff000000800b0001010c020c040405020601070208020a180c040307920010010101022e01030001022e010402000102010101020100030100043b004cb0053d0006ff07a1a208b1b20a000102030405060708090a0b0c0d0e0f10111213141516170c02004cb00303000102030405e5d978a5",
+      "headerHex": "037d0000030601ffffffff000000800b0001010c020c040405020601070208020a180c04030792",
+      "payloadHex": "0010010101022e01030001022e010402000102010101020100030100043b004cb0053d0006ff07a1a208b1b20a000102030405060708090a0b0c0d0e0f10111213141516170c02004cb00303000102030405",
+      "crc": 2776160741,
+      "headerBytes": 39,
+      "blockBytes": 125,
+      "version": 3,
+      "type": 0,
+      "family": 3,
+      "familyVersion": 6,
+      "extension": 1,
+      "sessionId": 4294967295,
+      "timestampSeconds": 2147483648,
+      "profile": "f3v6",
+      "codes": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        6,
+        7,
+        8,
+        10,
+        12,
+        3
+      ],
+      "recordHex": [
+        "10",
+        "0101022e01030001022e0104",
+        "000102010101020100030100",
+        "3b004cb0",
+        "3d00",
+        "ff",
+        "a1a2",
+        "b1b2",
+        "000102030405060708090a0b0c0d0e0f1011121314151617",
+        "02004cb0",
+        "03000102030405"
+      ]
+    },
+    "suffix6": {
+      "hex": "037d0000030601ffffffff000000800b0001010c020c040405020601070208020a180c04030792001001040240ff1e0301110970016302000102010101020100030100043b004cb0053d0006ff07a1a208b1b20a000102030405060708090a0b0c0d0e0f10111213141516170c02004cb003030001020304050aa29d96",
+      "headerHex": "037d0000030601ffffffff000000800b0001010c020c040405020601070208020a180c04030792",
+      "payloadHex": "001001040240ff1e0301110970016302000102010101020100030100043b004cb0053d0006ff07a1a208b1b20a000102030405060708090a0b0c0d0e0f10111213141516170c02004cb00303000102030405",
+      "crc": 2526913034,
+      "headerBytes": 39,
+      "blockBytes": 125,
+      "version": 3,
+      "type": 0,
+      "family": 3,
+      "familyVersion": 6,
+      "extension": 1,
+      "sessionId": 4294967295,
+      "timestampSeconds": 2147483648,
+      "profile": "f3v6",
+      "codes": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        6,
+        7,
+        8,
+        10,
+        12,
+        3
+      ],
+      "recordHex": [
+        "10",
+        "040240ff1e03011109700163",
+        "000102010101020100030100",
+        "3b004cb0",
+        "3d00",
+        "ff",
+        "a1a2",
+        "b1b2",
+        "000102030405060708090a0b0c0d0e0f1011121314151617",
+        "02004cb0",
+        "03000102030405"
+      ]
+    },
+    "emptySettings6": {
+      "hex": "03710000030601ffffffff000000800b00010100020c040405020601070208020a180c0403077a00100102000102010101020100030100043b004cb0053d0006ff07a1a208b1b20a000102030405060708090a0b0c0d0e0f10111213141516170c02004cb00303000102030405c29351b5",
+      "headerHex": "03710000030601ffffffff000000800b00010100020c040405020601070208020a180c0403077a",
+      "payloadHex": "00100102000102010101020100030100043b004cb0053d0006ff07a1a208b1b20a000102030405060708090a0b0c0d0e0f10111213141516170c02004cb00303000102030405",
+      "crc": 3042022338,
+      "headerBytes": 39,
+      "blockBytes": 113,
+      "version": 3,
+      "type": 0,
+      "family": 3,
+      "familyVersion": 6,
+      "extension": 1,
+      "sessionId": 4294967295,
+      "timestampSeconds": 2147483648,
+      "profile": "f3v6",
+      "codes": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        6,
+        7,
+        8,
+        10,
+        12,
+        3
+      ],
+      "recordHex": [
+        "10",
+        "",
+        "000102010101020100030100",
+        "3b004cb0",
+        "3d00",
+        "ff",
+        "a1a2",
+        "b1b2",
+        "000102030405060708090a0b0c0d0e0f1011121314151617",
+        "02004cb0",
+        "03000102030405"
+      ]
+    },
+    "oddTail6": {
+      "hex": "03720000030601ffffffff000000800b00010101020c040405020601070208020a180c0403077c0010017002000102010101020100030100043b004cb0053d0006ff07a1a208b1b20a000102030405060708090a0b0c0d0e0f10111213141516170c02004cb003030001020304052c129845",
+      "headerHex": "03720000030601ffffffff000000800b00010101020c040405020601070208020a180c0403077c",
+      "payloadHex": "0010017002000102010101020100030100043b004cb0053d0006ff07a1a208b1b20a000102030405060708090a0b0c0d0e0f10111213141516170c02004cb00303000102030405",
+      "crc": 1167594028,
+      "headerBytes": 39,
+      "blockBytes": 114,
+      "version": 3,
+      "type": 0,
+      "family": 3,
+      "familyVersion": 6,
+      "extension": 1,
+      "sessionId": 4294967295,
+      "timestampSeconds": 2147483648,
+      "profile": "f3v6",
+      "codes": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        6,
+        7,
+        8,
+        10,
+        12,
+        3
+      ],
+      "recordHex": [
+        "10",
+        "70",
+        "000102010101020100030100",
+        "3b004cb0",
+        "3d00",
+        "ff",
+        "a1a2",
+        "b1b2",
+        "000102030405060708090a0b0c0d0e0f1011121314151617",
+        "02004cb0",
+        "03000102030405"
+      ]
+    },
+    "overrun6": {
+      "hex": "03740000030601ffffffff000000800b00010103020c040405020601070208020a180c0403078000100170ff0102000102010101020100030100043b004cb0053d0006ff07a1a208b1b20a000102030405060708090a0b0c0d0e0f10111213141516170c02004cb0030300010203040510236f69",
+      "headerHex": "03740000030601ffffffff000000800b00010103020c040405020601070208020a180c04030780",
+      "payloadHex": "00100170ff0102000102010101020100030100043b004cb0053d0006ff07a1a208b1b20a000102030405060708090a0b0c0d0e0f10111213141516170c02004cb00303000102030405",
+      "crc": 1768891152,
+      "headerBytes": 39,
+      "blockBytes": 116,
+      "version": 3,
+      "type": 0,
+      "family": 3,
+      "familyVersion": 6,
+      "extension": 1,
+      "sessionId": 4294967295,
+      "timestampSeconds": 2147483648,
+      "profile": "f3v6",
+      "codes": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        6,
+        7,
+        8,
+        10,
+        12,
+        3
+      ],
+      "recordHex": [
+        "10",
+        "70ff01",
+        "000102010101020100030100",
+        "3b004cb0",
+        "3d00",
+        "ff",
+        "a1a2",
+        "b1b2",
+        "000102030405060708090a0b0c0d0e0f1011121314151617",
+        "02004cb0",
+        "03000102030405"
+      ]
+    },
+    "shortBackup6": {
+      "hex": "03750000030601ffffffff000000800b00010104020c040405020601070208020a180c040307820010011e02020c02000102010101020100030100043b004cb0053d0006ff07a1a208b1b20a000102030405060708090a0b0c0d0e0f10111213141516170c02004cb003030001020304059735fba8",
+      "headerHex": "03750000030601ffffffff000000800b00010104020c040405020601070208020a180c04030782",
+      "payloadHex": "0010011e02020c02000102010101020100030100043b004cb0053d0006ff07a1a208b1b20a000102030405060708090a0b0c0d0e0f10111213141516170c02004cb00303000102030405",
+      "crc": 2835035543,
+      "headerBytes": 39,
+      "blockBytes": 117,
+      "version": 3,
+      "type": 0,
+      "family": 3,
+      "familyVersion": 6,
+      "extension": 1,
+      "sessionId": 4294967295,
+      "timestampSeconds": 2147483648,
+      "profile": "f3v6",
+      "codes": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        6,
+        7,
+        8,
+        10,
+        12,
+        3
+      ],
+      "recordHex": [
+        "10",
+        "1e02020c",
+        "000102010101020100030100",
+        "3b004cb0",
+        "3d00",
+        "ff",
+        "a1a2",
+        "b1b2",
+        "000102030405060708090a0b0c0d0e0f1011121314151617",
+        "02004cb0",
+        "03000102030405"
+      ]
+    },
+    "shortHumidity6": {
+      "hex": "03740000030601ffffffff000000800b00010103020c040405020601070208020a180c0403078000100135010002000102010101020100030100043b004cb0053d0006ff07a1a208b1b20a000102030405060708090a0b0c0d0e0f10111213141516170c02004cb00303000102030405759bd73e",
+      "headerHex": "03740000030601ffffffff000000800b00010103020c040405020601070208020a180c04030780",
+      "payloadHex": "00100135010002000102010101020100030100043b004cb0053d0006ff07a1a208b1b20a000102030405060708090a0b0c0d0e0f10111213141516170c02004cb00303000102030405",
+      "crc": 1054317429,
+      "headerBytes": 39,
+      "blockBytes": 116,
+      "version": 3,
+      "type": 0,
+      "family": 3,
+      "familyVersion": 6,
+      "extension": 1,
+      "sessionId": 4294967295,
+      "timestampSeconds": 2147483648,
+      "profile": "f3v6",
+      "codes": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        6,
+        7,
+        8,
+        10,
+        12,
+        3
+      ],
+      "recordHex": [
+        "10",
+        "350100",
+        "000102010101020100030100",
+        "3b004cb0",
+        "3d00",
+        "ff",
+        "a1a2",
+        "b1b2",
+        "000102030405060708090a0b0c0d0e0f1011121314151617",
+        "02004cb0",
+        "03000102030405"
+      ]
+    },
+    "emptyKnown6": {
+      "hex": "03730000030601ffffffff000000800b00010102020c040405020601070208020a180c0403077e001001000002000102010101020100030100043b004cb0053d0006ff07a1a208b1b20a000102030405060708090a0b0c0d0e0f10111213141516170c02004cb00303000102030405863bd5fe",
+      "headerHex": "03730000030601ffffffff000000800b00010102020c040405020601070208020a180c0403077e",
+      "payloadHex": "001001000002000102010101020100030100043b004cb0053d0006ff07a1a208b1b20a000102030405060708090a0b0c0d0e0f10111213141516170c02004cb00303000102030405",
+      "crc": 4275387270,
+      "headerBytes": 39,
+      "blockBytes": 115,
+      "version": 3,
+      "type": 0,
+      "family": 3,
+      "familyVersion": 6,
+      "extension": 1,
+      "sessionId": 4294967295,
+      "timestampSeconds": 2147483648,
+      "profile": "f3v6",
+      "codes": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        6,
+        7,
+        8,
+        10,
+        12,
+        3
+      ],
+      "recordHex": [
+        "10",
+        "0000",
+        "000102010101020100030100",
+        "3b004cb0",
+        "3d00",
+        "ff",
+        "a1a2",
+        "b1b2",
+        "000102030405060708090a0b0c0d0e0f1011121314151617",
+        "02004cb0",
+        "03000102030405"
+      ]
+    },
+    "unknownAlarm6": {
+      "hex": "03b20000030601ffffffff000000800b00010141020c040405020601070208020a180c040307fc0010010001020101020201000301310401400701600801680901f019012f1e03020c102c010f2d01302e01032f018035024cb03601803801053901803b01023c018070000202010107000001ff00020163043b004cb0053d0006ff07a1a208b1b20a000102030405060708090a0b0c0d0e0f10111213141516170c02004cb00303000102030405686e7852",
+      "headerHex": "03b20000030601ffffffff000000800b00010141020c040405020601070208020a180c040307fc",
+      "payloadHex": "0010010001020101020201000301310401400701600801680901f019012f1e03020c102c010f2d01302e01032f018035024cb03601803801053901803b01023c018070000202010107000001ff00020163043b004cb0053d0006ff07a1a208b1b20a000102030405060708090a0b0c0d0e0f10111213141516170c02004cb00303000102030405",
+      "crc": 1383624296,
+      "headerBytes": 39,
+      "blockBytes": 178,
+      "version": 3,
+      "type": 0,
+      "family": 3,
+      "familyVersion": 6,
+      "extension": 1,
+      "sessionId": 4294967295,
+      "timestampSeconds": 2147483648,
+      "profile": "f3v6",
+      "codes": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        6,
+        7,
+        8,
+        10,
+        12,
+        3
+      ],
+      "recordHex": [
+        "10",
+        "0001020101020201000301310401400701600801680901f019012f1e03020c102c010f2d01302e01032f018035024cb03601803801053901803b01023c01807000",
+        "02010107000001ff00020163",
+        "3b004cb0",
+        "3d00",
+        "ff",
+        "a1a2",
+        "b1b2",
+        "000102030405060708090a0b0c0d0e0f1011121314151617",
+        "02004cb0",
+        "03000102030405"
+      ]
+    },
+    "shortAlarm6": {
+      "hex": "03b20000030601ffffffff000000800b000101410208040405020601070208020a180c040307f80010010001020101020201000301310401400701600801680901f019012f1e03020c102c010f2d01302e01032f018035024cb03601803801053901803b01023c0180700002000102010101020100030100043b004cb0053d0006ff07a1a208b1b20a000102030405060708090a0b0c0d0e0f10111213141516170c02004cb00303000102030405d571cdb7",
+      "headerHex": "03b20000030601ffffffff000000800b000101410208040405020601070208020a180c040307f8",
+      "payloadHex": "0010010001020101020201000301310401400701600801680901f019012f1e03020c102c010f2d01302e01032f018035024cb03601803801053901803b01023c0180700002000102010101020100030100043b004cb0053d0006ff07a1a208b1b20a000102030405060708090a0b0c0d0e0f10111213141516170c02004cb00303000102030405",
+      "crc": 3083694549,
+      "headerBytes": 39,
+      "blockBytes": 178,
+      "version": 3,
+      "type": 0,
+      "family": 3,
+      "familyVersion": 6,
+      "extension": 1,
+      "sessionId": 4294967295,
+      "timestampSeconds": 2147483648,
+      "profile": "f3v6",
+      "codes": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        6,
+        7,
+        8,
+        10,
+        12,
+        3
+      ],
+      "recordHex": [
+        "10",
+        "0001020101020201000301310401400701600801680901f019012f1e03020c102c010f2d01302e01032f018035024cb03601803801053901803b01023c01807000",
+        "000102010101020100030100",
+        "3b004cb0",
+        "3d00",
+        "ff",
+        "a1a2",
+        "b1b2",
+        "000102030405060708090a0b0c0d0e0f1011121314151617",
+        "02004cb0",
+        "03000102030405"
+      ]
+    },
+    "duplicateMap6": {
+      "hex": "03b40000030601ffffffff000000800c00010141020c040405020601070208020a180c0403070404070010010001020101020201000301310401400701600801680901f019012f1e03020c102c010f2d01302e01032f018035024cb03601803801053901803b01023c0180700002000102010101020100030100043b004cb0053d0006ff07a1a208b1b20a000102030405060708090a0b0c0d0e0f10111213141516170c02004cb00303000102030405d571cdb7",
+      "headerHex": "03b40000030601ffffffff000000800c00010141020c040405020601070208020a180c040307040407",
+      "payloadHex": "0010010001020101020201000301310401400701600801680901f019012f1e03020c102c010f2d01302e01032f018035024cb03601803801053901803b01023c0180700002000102010101020100030100043b004cb0053d0006ff07a1a208b1b20a000102030405060708090a0b0c0d0e0f10111213141516170c02004cb00303000102030405",
+      "crc": 3083694549,
+      "headerBytes": 41,
+      "blockBytes": 180,
+      "version": 3,
+      "type": 0,
+      "family": 3,
+      "familyVersion": 6,
+      "extension": 1,
+      "sessionId": 4294967295,
+      "timestampSeconds": 2147483648,
+      "profile": "f3v6",
+      "codes": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        6,
+        7,
+        8,
+        10,
+        12,
+        3
+      ],
+      "recordHex": [
+        "10",
+        "0001020101020201000301310401400701600801680901f019012f1e03020c102c010f2d01302e01032f018035024cb03601803801053901803b01023c01807000",
+        "000102010101020100030100",
+        "3b004cb0",
+        "3d00",
+        "ff",
+        "a1a2",
+        "b1b2",
+        "000102030405060708090a0b0c0d0e0f1011121314151617",
+        "02004cb0",
+        "03000102030405"
+      ]
+    },
+    "shortFloor6": {
+      "hex": "03190000030601ffffffff00000080010001a4001029601525",
+      "headerHex": "03190000030601ffffffff00000080010001a4",
+      "payloadHex": "0010",
+      "crc": 622157865,
+      "headerBytes": 19,
+      "blockBytes": 25,
+      "version": 3,
+      "type": 0,
+      "family": 3,
+      "familyVersion": 6,
+      "extension": 1,
+      "sessionId": 4294967295,
+      "timestampSeconds": 2147483648,
+      "profile": "f3v6",
+      "codes": [
+        0
+      ],
+      "recordHex": [
+        "10"
+      ]
+    },
+    "maskSuffix6": {
+      "hex": "03b40000030601ffffffff000000800b00010141020c040605020601070208020a180c040307000010010001020101020201000301310401400701600801680901f019012f1e03020c102c010f2d01302e01032f018035024cb03601803801053901803b01023c0180700002000102010101020100030100043b004cb0aabb053d0006ff07a1a208b1b20a000102030405060708090a0b0c0d0e0f10111213141516170c02004cb0030300010203040518b14f17",
+      "headerHex": "03b40000030601ffffffff000000800b00010141020c040605020601070208020a180c04030700",
+      "payloadHex": "0010010001020101020201000301310401400701600801680901f019012f1e03020c102c010f2d01302e01032f018035024cb03601803801053901803b01023c0180700002000102010101020100030100043b004cb0aabb053d0006ff07a1a208b1b20a000102030405060708090a0b0c0d0e0f10111213141516170c02004cb00303000102030405",
+      "crc": 391098648,
+      "headerBytes": 39,
+      "blockBytes": 180,
+      "version": 3,
+      "type": 0,
+      "family": 3,
+      "familyVersion": 6,
+      "extension": 1,
+      "sessionId": 4294967295,
+      "timestampSeconds": 2147483648,
+      "profile": "f3v6",
+      "codes": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        6,
+        7,
+        8,
+        10,
+        12,
+        3
+      ],
+      "recordHex": [
+        "10",
+        "0001020101020201000301310401400701600801680901f019012f1e03020c102c010f2d01302e01032f018035024cb03601803801053901803b01023c01807000",
+        "000102010101020100030100",
+        "3b004cb0aabb",
+        "3d00",
+        "ff",
+        "a1a2",
+        "b1b2",
+        "000102030405060708090a0b0c0d0e0f1011121314151617",
+        "02004cb0",
+        "03000102030405"
+      ]
+    }
+  }
+}

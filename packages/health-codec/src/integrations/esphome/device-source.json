@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-11-02",
+  "integration": "esphome",
+  "contractVersion": "2026.10.1",
+  "scope": "Step3c:optional selected native owner and canonical common device factory;full initial discovery,typed selected state/event/chunk cache and full native proxy callbacks/tools. Final step4 review and physical acceptance remain.",
+  "sources": [
+    {
+      "role": "Pinned all27 schema discovery DTOs,25 data DTO relationships,metadata-only services/buttons and native IDs",
+      "url": "https://github.com/esphome/esphome/blob/2026.10.1/esphome/components/api/api.proto",
+      "ref": "2026.10.1"
+    },
+    {
+      "role": "Pinned stock discovery iterator/completion and user-service enumeration;stock iterator does not enumerate schema-retained siren",
+      "url": "https://github.com/esphome/esphome/blob/2026.10.1/esphome/components/api/list_entities.cpp",
+      "ref": "2026.10.1"
+    },
+    {
+      "role": "Native subscriptions,IR/RF delivery,camera request and service/data behavior",
+      "url": "https://github.com/esphome/esphome/blob/2026.10.1/esphome/components/api/api_connection.cpp",
+      "ref": "2026.10.1"
+    }
+  ],
+  "coverage": {
+    "schemaDiscoveryKinds": 27,
+    "schemaDataKinds": 25,
+    "metadataOnlyKinds": 2,
+    "stockEnumeratedEntityKinds": 25,
+    "stockEnumeratedServiceKinds": 1,
+    "schemaCompatibilityOnly": [
+      "siren"
+    ]
+  },
+  "contractNotes": [
+    "One authoritative native profile tree;declarations generated and checked against all current schema discovery names",
+    "Exactly one selector identity field:name,objectId or fixed32 key;deviceId defaults0 only for lookup. No web/legacy identifier conversion or data default filling",
+    "Readiness requires native ListEntitiesDoneResponse and unique selected matches;it does not assert all first states arrived",
+    "Metadata-only buttons/services are inspectable and native commands remain accessible,but cannot be advertised as common measurement getters",
+    "Wire-present state fields,missing_state,zero,false,empty strings and original raw records remain untouched;units/catalog metadata remain separate",
+    "Camera caches latest native chunk only and requires explicit global request;event and IR/RF packets retain event kinds,not durable current-state/history claims",
+    "Shared IR/RF key ambiguity is fenced against the full catalog,including unselected competing domains",
+    "One background native cursor preserves peer controls and selected cache;native onRecord/subscribe exposes all proxy/unknown/control records with bounded callback credits",
+    "Common route filters run before credits. Callback byte estimates include retained entity metadata. Slow consumers close rather than lose selected values",
+    "Bounded discovery/cache/early-data/first-state/callback/listener lifecycle;close clears caches and awaits native cleanup plus reader settlement",
+    "Later explicit native list results remain observable without mutating active identities;reconnect rebuilds catalog",
+    "Host owns sensor semantics,user/device registration,credentials and permissions;no medical meaning,waveform,unit/UTC or hardware identity is manufactured",
+    "Selected owner idle reads defaultnull for quiet event-driven devices;explicit readTimeoutMs still applies,with independent partial-frame/startup/first-state/close bounds"
+  ],
+  "remaining": [
+    "Step4 final source/model/permission/setup/backend review",
+    "Physical configured devices,firmware,PSKs,other platforms,sustained throughput and recovery acceptance priority1,last"
+  ]
+}

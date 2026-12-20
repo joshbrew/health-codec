@@ -1,0 +1,8 @@
+import{execFileSync}from'node:child_process';import{writeFile}from'node:fs/promises';import{fileURLToPath}from'node:url';import assert from'node:assert/strict';
+const root=fileURLToPath(new URL('../../../',import.meta.url)),groups=[
+ {name:'core',base:'packages/health-codec/tests/',files:['haptics-cleanup','gamepad','webxr','web-vibration','capacitor-haptics','apple-haptics','apple-gamecontroller','android-view','windows-input','openxr-pcm']},
+ {name:'nativeLifecycle',base:'packages/health-codec/tests/',pattern:'late|abort|close|cleanup|lease|owner|reject|malform',files:['apple-uikit','apple-watchkit','apple-appkit','android-vibrator','android-manager','windows-frame']},
+ {name:'server',base:'packages/health-codec-node/tests/',files:['haptics-server','server-cleanup','server']},
+],results={};
+for(const g of groups){const output=execFileSync(process.execPath,['--test','--test-reporter=tap',...(g.pattern?['--test-name-pattern='+g.pattern]:[]),...g.files.map(n=>g.base+n+'.test.mjs')],{cwd:root,encoding:'utf8',maxBuffer:8388608,timeout:60000});const count=key=>Number(output.match(new RegExp('^# '+key+' (\\d+)$','m'))?.[1]??NaN);results[g.name]={tests:count('tests'),passed:count('pass'),failed:count('fail'),skipped:count('skipped'),files:g.files.length,...(g.pattern?{nameFilter:g.pattern}:{})};assert.equal(results[g.name].failed,0);console.log(JSON.stringify({group:g.name,...results[g.name]}));}
+const report={groups:results,passed:Object.values(results).reduce((s,r)=>s+r.passed,0),newFocusedTests:19,fixtureOnly:true,physicalOutput:false};if(process.argv[2])await writeFile(process.argv[2],JSON.stringify(report,null,2)+'\n');

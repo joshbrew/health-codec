@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "id": "cobas-c311",
+  "name": "Roche/Hitachi cobas c 311 New Mode v1.3 ASTM reports",
+  "kind": "integration",
+  "guide": "../../../COBAS-C311.md",
+  "routes": [
+    {
+      "kind": "codec",
+      "status": "Source-audited analyzer uploads,14 typed record kinds/83 named fields,results/QC/comments/queries/PCR/ICR/absorbance;no orders or clinical interpretation",
+      "sources": ["fields.json", "models.ts", "field-map.ts", "parser.ts"],
+      "entrypoints": ["health-codec/clinical/cobas-c311"]
+    },
+    {
+      "kind": "serial",
+      "status": "Owned host-supplied RS-232C byte port or passive sender-side mirror,explicit ACK-policy receiver,shared bounded H/L cursor;synthetic worker HTTP only;physical cable/firmware/site acceptance pending",
+      "sources": [
+        "client.ts",
+        "device.ts",
+        "../../../../health-codec-node/examples/cobas-c311-devices.mjs"
+      ],
+      "entrypoints": [
+        "health-codec/clinical/cobas-c311",
+        "health-codec/local/serial-port",
+        "health-codec-node/ports",
+        "health-codec-node/server"
+      ]
+    }
+  ],
+  "shared": [
+    {
+      "path": "../astm/codec.ts",
+      "purpose": "Canonical checksum/frame receiver"
+    },
+    {
+      "path": "../astm/application.ts",
+      "purpose": "Canonical bounded H/L assembly"
+    },
+    {
+      "path": "../astm/message-client.ts",
+      "purpose": "Canonical complete-report ownership,deadline,abort and native retention lifecycle"
+    },
+    {
+      "path": "../astm/client.ts",
+      "purpose": "Selected byte port and explicit ACK acceptance policy"
+    }
+  ],
+  "commonHandles": [
+    {
+      "name": "cobasC311Device",
+      "source": "device.ts",
+      "import": "health-codec/clinical/cobas-c311"
+    }
+  ]
+}

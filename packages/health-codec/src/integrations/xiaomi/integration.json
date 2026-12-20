@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "id": "xiaomi",
+  "name": "Xiaomi / Redmi",
+  "kind": "integration",
+  "guide": "../../../XIAOMI.md",
+  "routes": [
+    {
+      "kind": "native-history",
+      "status": "Explicit observed-publisher/type common profile over canonical HealthKit/Health Connect pages; no universal sync matrix or physical acceptance inferred.",
+      "sources": [
+        "device.ts",
+        "types.ts",
+        "source.json",
+        "final-source.json"
+      ],
+      "entrypoints": [
+        "health-codec/local/xiaomi"
+      ]
+    },
+    {
+      "kind": "file",
+      "status": "Named S5 46mm TCX route export can use the existing canonical parser and isolated finite common file replay;synthetic standard-schema evidence,not actual Xiaomi export acceptance. Full account archive schema remains gated.",
+      "sources": [
+        "final-source.json",
+        "../tcx/source.json",
+        "../../../TCX.md",
+        "../../../XIAOMI-FINAL.md"
+      ],
+      "entrypoints": [
+        "health-codec/files/tcx"
+      ]
+    },
+    {
+      "kind": "cloud",
+      "status": "Partner/legacy Health Cloud references need current approved Mi Fitness contracts. No vendor account login, token scraper or cloud poller supplied.",
+      "sources": [
+        "source.json",
+        "final-source.json"
+      ],
+      "entrypoints": []
+    },
+    {
+      "kind": "bluetooth",
+      "status": "Selected documented-model HR broadcast source implemented over canonical standard HRS probe/decoder;physical GATT/firmware acceptance pending,no private history/raw optical protocol.",
+      "sources": [
+        "heart-rate.ts",
+        "local-source.json",
+        "../../../XIAOMI-LOCAL.md",
+        "final-source.json"
+      ],
+      "entrypoints": [
+        "health-codec/local/xiaomi/heart-rate"
+      ]
+    },
+    {
+      "kind": "native",
+      "status": "Existing Wear companion/common source for explicit OS/capability/permission selection;Watch2/2 Pro source references,not physical or proprietary sensor compatibility.",
+      "sources": [
+        "local-source.json",
+        "../wear-os/device.ts",
+        "../../../XIAOMI-LOCAL.md",
+        "final-source.json"
+      ],
+      "entrypoints": [
+        "health-codec/local/wear",
+        "health-codec/local/wear/device"
+      ]
+    }
+  ],
+  "shared": [
+    {
+      "path": "../../api/health-store-profile.ts",
+      "description": "One typed source-profile coordinator; no duplicated store/session runtime."
+    },
+    {
+      "path": "../../local/health/client.ts",
+      "description": "Canonical scoped history/changes, clocks, records, cursors and cancellation."
+    },
+    {
+      "path": "../wear-os",
+      "description": "Existing optional companion/native decoder and common pull implementation;no duplicate brand-specific runtime."
+    },
+    {
+      "path": "../../api/local.ts",
+      "description": "Canonical SIG HR and callback ownership/budgets;injected mobile transport stays separate."
+    },
+    {
+      "path": "../tcx",
+      "description": "One canonical TCX parser/common finite replay route;no Xiaomi-specific duplicate wire format."
+    }
+  ],
+  "commonHandles": [
+    {
+      "name": "xiaomiHealthDevice",
+      "source": "device.ts",
+      "import": "health-codec/local/xiaomi"
+    },
+    {
+      "name": "xiaomiHeartRateDevice",
+      "source": "heart-rate.ts",
+      "import": "health-codec/local/xiaomi/heart-rate"
+    }
+  ]
+}

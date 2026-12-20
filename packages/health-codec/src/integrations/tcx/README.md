@@ -1,0 +1,64 @@
+# TCXv2 finite file replay
+
+<!-- generated overview -->
+
+[Driver directory](../README.md#streams-and-recordings) · [Guide](../../../TCX.md) · [Manifest](integration.json) · [Backend setup](../../../BACKENDS.md)
+
+**Canonical TCXv2 recording file and finite device replay**
+
+Typed raw XML/activity/HR/cadence/power and EOF checks. Actual vendor export acceptance remains per producer.
+
+~~~js
+import { tcxDevice } from "health-codec/files/tcx"
+~~~
+
+<!-- end overview -->
+
+[integration.json](integration.json) owns route pointers. [Common/native I/O and limits](../../../TCX.md). [Primary schema and fixture evidence](source.json).
+
+`tcxDevice` and `readTcx` import independently from `health-codec/files/tcx`. The common handle reuses the existing `files/health-xml.ts` reader; streams replay to finite EOF, getters return the first matching record, and exact raw point/metadata XML remains available. No second TCX schema/format,full XSD validator or proprietary Xiaomi archive decoder is introduced.
+
+<!-- generated driver guide -->
+
+## TCXv2 file replay
+
+`health-codec/files/tcx` exports the existing canonical `readTcx` parser and `tcxDevice`, a finite common handle. The owned [route metadata](../../../src/integrations/tcx/integration.json) points to the same parser used by `health-codec/files/health-xml` and the existing recording worker. This entry adds no second XML/record format, DOM, SDK, network fetch or worker download.
+
+```js
+import { createHealthApi } from 'health-codec/api';
+import { tcxDevice } from 'health-codec/files/tcx';
+
+const route = createHealthApi({ route: tcxDevice({ maxBytes: 64 * 1024 * 1024 }) }).device('route');
+await route.start(file); // Blob, owned bytes, XML text, or your BinaryFileSource.
+try {
+  for await (const result of route.stream('activity', { signal })) {
+    if (result.status === 'ok') await onRecord(result.data.activity, result.raw);
+  }
+} finally { await route.disconnect(); }
+```
+
+The host owns `file`, `signal`, callbacks and storage. A string is XML text, not a path/URL. `BinaryFileSource` provides `size` and `read(offset,length,signal)`; each request is at most32KiB and its returned bytes must be exact. Blob ranges stay on demand; byte/string parsing uses the canonical reader's snapshot/encoding behavior. Keep replay sources stable. The library does not close a caller-owned file backend or fetch an archive/schema.
+
+Setup retains the input without reading/parsing it. Each getter replays from the beginning and returns its **first** matching record; a stream replays to natural EOF. Returning an iterator releases its lease, permitting another replay. One common scan may run at a time; a competing scan reports a busy source error. Disconnect aborts/fences delivery. A source that ignores cancellation keeps its lease until actual settlement, preventing overlapping restarts. Use the common coordinator's deadlines for bounded callers and honor signals in the underlying range source.
+
+| Getter / stream | Successful common data | Raw |
+| --- | --- | --- |
+| `getActivity()` / `activity` | Original `FitnessXmlEvent` metadata or point | Same event |
+| `getHeartRate()` / `heartRate` | `FitnessXmlPoint` with required `heartRateBpm` | Full source point event |
+| `getCadence()` / `cadence` | Point with required core `cadencePerMinute` | Full source point event |
+| `getSpeed()` / `speed` | Point with required recognized extension `speedMetersPerSecond` | Full source point event |
+| `getPower()` / `power` | Point with required recognized extension `powerWatts` | Full source point event |
+
+Configure no new sensor mapping: a getter returns `unsupported/field-unavailable` if its field is absent after checked EOF; its stream simply ends empty. Zero is retained rather than replaced. There is no sleep/raw PPG/HRV inference. `TcxRequest` accepts only `signal`; there is no hidden cursor or history/time filter. For a large file or several metrics, stream activity once and dispatch each point's available fields to your callbacks, rather than repeatedly rescanning the file.
+
+Native `.api.readTcx(input,options)` and `.api.readXml(input,options)` remain available. Exact source time strings and UTC offsets are not converted to receipt times or epochs. Position,altitude,distance,core HR/cadence and recognized ActivityExtension/v2 Speed/Watts keep their existing field/unit meanings. `containerIndex` and `segmentIndex` retain original activity/course and track boundaries; do not flatten those implicitly. RunCadence and unfamiliar extensions retain their native raw XML rather than acquiring an inferred unit or cadence meaning.
+
+`raw.node`, `raw.rawXml` and `raw.offset` contain the complete selected point/metadata subtree, not the entire enclosing document. Namespace URIs are resolved in nodes, while raw prefixes/text stay exact; a raw subtree can depend on declarations in its parent document. Native XML tools expose other structure when needed. This is a bounded projection reader, **not a full TCX XSD validator**. A finite stream completes only after the parser checks the final XML tail; an early getter or cancelled stream validates only the prefix it consumed. Already-delivered records are not retroactively a whole-document validity claim. Preserve/commit data accordingly when whole-file acceptance matters.
+
+Default common limits:64MiB input,1MiB token,depth64,256attributes,2million events,256KiB per selected subtree and8192nodes per subtree. They can be explicitly changed within finite checked bounds. UTF-8 text is supported;element/attribute names use the existing engine's ASCII XML-name subset. DTD execution is not a device option; external entity/schema references are never fetched. XML errors are sanitized to code/offset. Parsing is linear in input/events plus bounded subtree work; no global route/history index is retained.
+
+For threaded imports, existing `readRecordingInWorker(file,{format:'tcx',batchSize,onBatch,workerFactory})` from `health-codec/files/recording-worker` uses the same parser and acknowledges each bounded batch before granting more work. Supply the existing packaged worker or your own worker factory; no worker/backend starts from a TCX import. See [recording workers](../../../FILES.md). The isolated TCX entry itself does not load the multi-format worker bundle. A host HTTP/socket server may register the same common handle with its own authentication and pinned file selection.
+
+The synthetic reference combines activity and course tracks,missing sensors,zero position/cadence/speed/power,an explicit offset and an unknown extension. It passes independent validation against Garmin's [TCXv2](https://www8.garmin.com/xmlschemas/TrainingCenterDatabasev2.xsd) and [ActivityExtension/v2](https://www8.garmin.com/xmlschemas/ActivityExtensionv2.xsd) schemas. This does not turn the runtime projection into a full validator: for example,the native reader retains supplied numeric zero HR even though the XSD requires positive HR. Tests distinguish that preservation from XSD validity. No schemas or XML validation backend are bundled.
+
+Xiaomi's [S5 46mm support page](https://www.mi.com/global/support/faq/details/KA-703529/) names TCX for My route export. A named route file is not a complete Mi Fitness account-health archive; actual Xiaomi capture/model/firmware/format acceptance remains untested. [Xiaomi model/access matrix](../../../XIAOMI-FINAL.md), [primary source evidence](../../../src/integrations/tcx/source.json).

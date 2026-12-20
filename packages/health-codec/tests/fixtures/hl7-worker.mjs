@@ -1,0 +1,2 @@
+import {workerData,parentPort} from 'node:worker_threads';import {createMllpDecoder,parseHl7V2,hl7Field} from '../../dist/clinical/hl7-v2.js';
+const batch=createMllpDecoder().push(new Uint8Array(workerData));if(batch.status!=='ok')throw Error('Synthetic framing failed');const message=parseHl7V2(batch.frames[0].payload);parentPort.postMessage({header:message.header,field:hl7Field(message,{segment:'OBX',field:5}),raw:message.raw},[message.raw.buffer]);

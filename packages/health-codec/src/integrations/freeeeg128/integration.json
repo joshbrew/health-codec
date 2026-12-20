@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "id": "freeeeg128",
+  "name": "freeeeg128",
+  "kind": "integration",
+  "guide": "../../../DEVICE-PROFILES.md",
+  "routes": [
+    {
+      "kind": "serial",
+      "status": "implemented",
+      "sources": [
+        "profile.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/devices/worker"
+      ]
+    }
+  ],
+  "shared": [
+    {
+      "label": "Shared family decoder / settings",
+      "path": "../freeeeg"
+    }
+  ],
+  "profile": {
+    "id": "freeeeg128",
+    "bluetooth": null,
+    "serial": {
+      "baudRate": 921600,
+      "framing": "freeeeg128"
+    },
+    "reads": null,
+    "startStopCommands": false
+  },
+  "commonHandles": [
+    {
+      "name": "profileSerialDevice",
+      "source": "../../api/local-profile-serial.ts",
+      "import": "health-codec/api/local/profile-serial"
+    }
+  ]
+}

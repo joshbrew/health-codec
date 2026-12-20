@@ -1,0 +1,207 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-11-03",
+  "status": "source-implemented",
+  "completedSteps": 4,
+  "totalSteps": 4,
+  "activeStep": null,
+  "deviceBaselineComplete": true,
+  "repository": "https://github.com/NU-Haptics-Lab/haptx_interfaces",
+  "commit": "7b75c2d4a8bb7d4b0161f771124d390bf11e2731",
+  "files": [
+    {
+      "path": "haptx_interfaces/msg/BiotacNormalized.msg",
+      "gitBlob": "d8d01f89b887f6f70b89962d70ad0f481bfea39a",
+      "referenceTextSha256": "4258d9fe1b83e9a8e00f3fcbb64ea01aeab4e45de7022d797fccb2aec06c0185"
+    },
+    {
+      "path": "haptx_interfaces/msg/FingerBrakeState.msg",
+      "gitBlob": "ce4981f852467628bdde2219a2a94bf534d7bd64",
+      "referenceTextSha256": "008049f93d6b399c87d91bc2895832d467d5e680f51e30431a46e661fb01e05a"
+    },
+    {
+      "path": "haptx_interfaces/msg/FullHandState.msg",
+      "gitBlob": "27261d585892d31d6d5fc83ea707cdd26dcf7ea1",
+      "referenceTextSha256": "67b0f2190d1c393af6c95f4b334811e18c33f7806ceb0d7a17eef9c6d3347a03"
+    },
+    {
+      "path": "haptx_interfaces/msg/HaptxState.msg",
+      "gitBlob": "e6364722aa0ebfda7c9c222e0306178f2a2b1275",
+      "referenceTextSha256": "0469955925d8740cb94b575e149136e38168dbb9485669cfb881de9eef3f94f9"
+    },
+    {
+      "path": "haptx_interfaces/msg/TactorGroupState.msg",
+      "gitBlob": "013f824bf51190389d7962417353ee3f7028c05c",
+      "referenceTextSha256": "3f3a55365418fdc19ecfb52d3e9eb36679737a6b33f512f3d6b740b7becb440d"
+    },
+    {
+      "path": "haptx_interfaces/msg/TactorState.msg",
+      "gitBlob": "76817f774d933f4287439d3cf4281c76c9917433",
+      "referenceTextSha256": "0d112f65997941bc930f118cc81620961448c5adc4e40c819ef1bf26985b0f42"
+    },
+    {
+      "path": "haptx_interfaces/srv/SetProfile.srv",
+      "gitBlob": "553b51224e2bfd692104c66024242e7a6de3c213",
+      "referenceTextSha256": "97cc31cd482de8315cd6302360e69c94507618f200c85046c3bb2d97c410e48c"
+    }
+  ],
+  "standards": [
+    {
+      "repository": "ros2/common_interfaces",
+      "commit": "08434490d3e4abd37ccc5462cdde69b88853b5b8",
+      "path": "std_msgs/msg/Header.msg",
+      "referenceTextSha256": "d2cea14630e39ed0fa5b432ba9160a7c38855b9427d3344f99e83e83facb53c2"
+    },
+    {
+      "repository": "ros2/common_interfaces",
+      "commit": "08434490d3e4abd37ccc5462cdde69b88853b5b8",
+      "path": "geometry_msgs/msg/TransformStamped.msg",
+      "referenceTextSha256": "7597a8f00c93041c86f91ee3a91ea79d726d6913e2e63ffd6b338eed6fca8de6"
+    },
+    {
+      "repository": "ros2/common_interfaces",
+      "commit": "08434490d3e4abd37ccc5462cdde69b88853b5b8",
+      "path": "geometry_msgs/msg/Transform.msg",
+      "referenceTextSha256": "c8916279f0a429dd9561158bd2133bc4e2d780277c3c594116b240a27e7a2993"
+    },
+    {
+      "repository": "ros2/common_interfaces",
+      "commit": "08434490d3e4abd37ccc5462cdde69b88853b5b8",
+      "path": "geometry_msgs/msg/Vector3.msg",
+      "referenceTextSha256": "d8b9ea9aad1f424faf4d2b94dae1e1368af1e5d59de11aeed019399cff7f9e1d"
+    },
+    {
+      "repository": "ros2/common_interfaces",
+      "commit": "08434490d3e4abd37ccc5462cdde69b88853b5b8",
+      "path": "geometry_msgs/msg/Quaternion.msg",
+      "referenceTextSha256": "298495eb67a139642ffd37cc9029eae085e6c39a8789828b7517868a487939ed"
+    },
+    {
+      "repository": "ros2/rcl_interfaces",
+      "commit": "82776fc9068d1e0cd4af11c2e2700195994b2eb1",
+      "path": "builtin_interfaces/msg/Time.msg",
+      "referenceTextSha256": "0e6f429967a29ba34b224c5c0236c938084e82ee1279deeaf0666768cba220ae"
+    }
+  ],
+  "contracts": {
+    "messages": 6,
+    "services": 1,
+    "serviceDirections": 2,
+    "standardTypes": 6,
+    "recordShapes": 14,
+    "fields": 38
+  },
+  "license": "Research package.xml leaves license TODO;no third-party implementation,comments or original .msg/.srv files redistributed. Standard ROS contracts independently typed.",
+  "vendorDocumentation": [
+    {
+      "url": "https://haptx.com/tech/",
+      "scope": "C++/engine/ROS-capable SDK feature description only"
+    },
+    {
+      "url": "https://docs.haptx.com/docs/files/HaptX_Glove_G1_Spec_Sheet_Rev_1.4_Features.pdf",
+      "scope": "G1 Rev1.4 feature inventory;low-level pneumatic access directs developers to HaptX Support"
+    },
+    {
+      "url": "https://docs.haptx.com/",
+      "result": "403 during public audit"
+    },
+    {
+      "url": "https://support.haptx.com/docs/sdk/index.html",
+      "result": "SDK access reference from vendor manual;not accessible during audit"
+    }
+  ],
+  "modelCompatibility": "Not established by the research message declarations;no G1/DK2 driver claim.",
+  "protocol": "Pinned research ROS2 DTO codec,common passive handle and optional rclnodejs process backend;no ROS1/CDR/native vendor SDK or actuator route.",
+  "remaining": [
+    "Authorized proprietary SDK/version/license/ABI/model/pneumatic output and stop contracts remain documentation-gated.",
+    "Actual ROS/RMW/generated research-interface,driver/model/firmware/OS and physical acceptance stays priority1,last.",
+    "No G1/DK2 compatibility,physical stop,distributed lock or hard native-deadlock supervision is established by the selected passive research route."
+  ],
+  "stage2": {
+    "factory": "haptxRosDevice",
+    "import": "health-codec/local/haptx",
+    "host": "explicitly injected",
+    "callbackBridge": "health-codec/api/callback",
+    "messageFamilies": 6,
+    "conditionalPoseGetter": true,
+    "unconfirmedCleanupRetained": true,
+    "actualRosRuntime": false
+  },
+  "rosBackend": {
+    "repository": "https://github.com/RobotWebTools/rclnodejs",
+    "version": "2.2.0",
+    "commit": "f83bb1fd3f66e53f469197802d9c3c13c090a409",
+    "references": [
+      {
+        "path": "index.js",
+        "referenceSha256": "7a6abd6e5520be82428c0f9f9c0f475d7df7a3d23f9dfcf94a4d5340e7cf73e4"
+      },
+      {
+        "path": "lib/node.js",
+        "referenceSha256": "b9927e200ea7ef6d223f024623c31914462ae2b20628745ee6d27dbe96b565f8"
+      },
+      {
+        "path": "lib/message_info.js",
+        "referenceSha256": "073d11f8c0e6ee6b5e6d1e4e654ea8047e52e38729b494bbde71535b6864068f"
+      },
+      {
+        "path": "lib/qos.js",
+        "referenceSha256": "bcc9c7fb1bc5a339a42e44da46bbecec2b1f543010688274ed6eb27cc7cb3c34"
+      },
+      {
+        "path": "lib/context.js",
+        "referenceSha256": "458276b1f68b562275a82c9f24e15cf267d78981b8083b3d837dd2d6af58a332"
+      },
+      {
+        "path": "src/rcl_graph_bindings.cpp",
+        "referenceSha256": "270a42ca67cc586f64c69e168961e1babfff012864c2300aeb4207d0396e702d"
+      },
+      {
+        "path": "src/rcl_utilities.cpp",
+        "referenceSha256": "6b63ecc5597d735b2fe7c3945ff1eb287a3cc47164d0d9072479ecc438e34943"
+      },
+      {
+        "path": "package.json",
+        "referenceSha256": "1b98c0241da8a6126664908cbd36ceb4e3f3ba5bfeb999f6030d74f0a82735fe"
+      }
+    ],
+    "implementationCopied": false,
+    "runtimeExecuted": false
+  },
+  "stage3": {
+    "factory": "createHaptxRosHost",
+    "import": "health-codec-node/haptx",
+    "optionalPeer": "rclnodejs@2.2.0",
+    "isolation": "owned-child-process",
+    "messageFamilies": 6,
+    "graphAndPerMessageGid": true,
+    "perBindingQos": true,
+    "nativeAndHostClocksRetained": true,
+    "genericBackendHints": true,
+    "canonicalWire": true,
+    "oneOutstandingIpcRecord": true,
+    "boundedCountAndBytes": true,
+    "graphSourceLossCheck": true,
+    "cleanReceiptAndProcessExitRequired": true,
+    "uncertainOwnershipRetained": true,
+    "actualRosRuntime": false,
+    "proprietarySdk": "documentation-gated"
+  },
+  "selectedBaseline": "passive-public-research-ros2",
+  "stage4": {
+    "selectedBaseline": "passive-public-research-ros2",
+    "serverImport": "health-codec-node/haptx/server",
+    "hostPinnedSetup": true,
+    "typedRemoteSchema": true,
+    "nativeApiLocalOnly": true,
+    "domainWideOwnership": "within-one-health-service",
+    "uncertainCleanupQuarantine": true,
+    "coordinatedBudgets": true,
+    "asynchronousParentLossDeadline": true,
+    "hardBlockingOrphan": "external-OS-supervisor-required",
+    "backendFiles": "health-codec-node/src/integrations/haptx",
+    "actualRosRuntime": false,
+    "vendorSdkImplemented": false,
+    "physicalAcceptance": false
+  }
+}

@@ -1,0 +1,315 @@
+{
+  "schemaVersion": 1,
+  "id": "ihe-pcd",
+  "reviewedAt": "2026-10-24",
+  "status": "Typed PCD-01/WCM0 read foundation and built-in-only Node TCP/verified TLS route implemented;synthetic Windows acceptance only",
+  "publicImports": [
+    "health-codec/clinical/ihe-pcd",
+    "health-codec-node/ihe-pcd"
+  ],
+  "sourceAudit": {
+    "frameworkIndex": "https://profiles.ihe.net/DEV/index.html",
+    "documents": [
+      {
+        "id": "dev-tf2",
+        "version": "10.0 Final Text",
+        "date": "2024-11-04",
+        "url": "https://www.ihe.net/uploadedFiles/Documents/DEV/IHE_DEV_TF_Vol2.pdf",
+        "pages": 283,
+        "sections": [
+          "3.1 PCD-01",
+          "B.1 MSH",
+          "B.2 MSA",
+          "B.3 ERR",
+          "B.8 OBX and numeric containment",
+          "C Common datatypes",
+          "G.1 Acknowledgment modes"
+        ],
+        "sha256": "4bedeeaecc09ec16721d2e2ffcd41b514c7109d9992e0836170e53ba44a14bb1",
+        "redistributed": false
+      },
+      {
+        "id": "dev-tf3",
+        "version": "10.0 Final Text",
+        "date": "2024-11-04",
+        "url": "https://www.ihe.net/uploadedFiles/Documents/DEV/IHE_DEV_TF_Vol3.pdf",
+        "pages": 35,
+        "sections": [
+          "Semantic content/RTM boundary;not bundled as a licensed terminology database"
+        ],
+        "sha256": "7e4bbc8fd6480e0ebff2a7f27a08bb8e55a074a1a04936378ab59bf73d3302ed",
+        "redistributed": false
+      },
+      {
+        "id": "wcm",
+        "version": "1.3 Trial Implementation",
+        "date": "2018-01-08",
+        "url": "https://www.ihe.net/uploadedFiles/Documents/PCD/IHE_PCD_Suppl_WCM_TI_Rev1.3_2018-01-08.pdf",
+        "pages": 54,
+        "sections": [
+          "X.Y.2 numeric waveform/facet hierarchy",
+          "X.Y.2.1 global/local metadata",
+          "X.Y.3 waveform OBR",
+          "X.Y.4.1 integer counts",
+          "X.Y.4.2 timing precedence",
+          "X.Y.4.3 rate/period",
+          "X.Y.4.4 sample clock/count",
+          "X.Y.4.5 preferred/legacy amplitude resolution",
+          "X.Y.4.6 WCM0 encoding",
+          "X.Y.4.7–4.16 native ranges,technical maps,filter/display metadata and annotations"
+        ],
+        "sha256": "efc3c89bfd5d01430c9c68dd8ddc46d3208985599c27a28ccb9345460bfa0d42",
+        "redistributed": false
+      }
+    ],
+    "license": "IHE source documents remain external copyrighted specifications;only functional protocol identifiers and original implementation are shipped. No PDF,HL7 terminology database or SDK is bundled.",
+    "typeSurface": "All20 native OBX projections,9 common CWE members,4 EI members,10 CX members;other nested clinical objects/native extra fields remain explicitly structural",
+    "canonicalSharedAck": "Existing buildHl7Ack now accepts literal2.5.1 and2.6 general envelopes;explicit policy/host acceptance retained"
+  },
+  "coverage": {
+    "transaction": "PCD-01 / ORU^R01^ORU_R01",
+    "defaultVersion": "2.6",
+    "explicitHistoricalVersions": [
+      "2.5",
+      "2.5.1"
+    ],
+    "requiredDefaultProfileOid": "1.3.6.1.4.1.19376.1.6.1.1.1",
+    "nativeDatatypes": [
+      "NM",
+      "NA",
+      "NR",
+      "SN",
+      "CE",
+      "CWE",
+      "CNE",
+      "EI",
+      "ED",
+      "ST",
+      "TX",
+      "FT",
+      "DT",
+      "TM",
+      "DTM",
+      "TS",
+      "ID",
+      "IS",
+      "opaque"
+    ],
+    "waveformEncoding": "WCM0 signed/unsigned decimal integers;explicit native-only preservation mode",
+    "waveformAttributeKinds": 14,
+    "timingOptions": 3,
+    "clockMath": "Exact rational seconds/nanoseconds;partial/no-offset clocks unresolved;unknown-local -0000 distinguished",
+    "genericUse": "One complete events report/cursor;selectPcdMetrics maps multiple exact code/system/type selections from the same message",
+    "numericConversion": "Explicit safe Float64 or bigint count conversion;technical masking only when requested",
+    "backends": "Existing Node net/TLS transport only;core browser/worker-compatible,no SDK or automatic backend download"
+  },
+  "implementationFiles": [
+    {
+      "path": "src/clinical/ihe-pcd.ts",
+      "sha256": "d3d94d7fa7714e337c33a3959db74388b779c282edc8b42bd0e6f4ee8a2fe3a2"
+    },
+    {
+      "path": "src/integrations/ihe-pcd/types.ts",
+      "sha256": "bee68ab3e7a265d1ac7c7c0fc67d3314aeefaca1a7c48330dedd86d298ec7e31"
+    },
+    {
+      "path": "src/integrations/ihe-pcd/config.ts",
+      "sha256": "d8fd9dad3b9ada77b66a0eddcc1c7d34a07a804191f68b50740fd4fa853d439e"
+    },
+    {
+      "path": "src/integrations/ihe-pcd/fields.ts",
+      "sha256": "b71d9749f005186d46fadc09342e96aa05603b4dd96235a0cb533c34d4740d26"
+    },
+    {
+      "path": "src/integrations/ihe-pcd/attributes.ts",
+      "sha256": "697d6e420603869cb5e718b9e06117d1f4e765fb3307de9a8299f1cf9bbb9544"
+    },
+    {
+      "path": "src/integrations/ihe-pcd/codec.ts",
+      "sha256": "57c488fa0513be1f9b9462a299dee88f7bd5d9c95de5fd5d919069f8fa105fb0"
+    },
+    {
+      "path": "src/integrations/ihe-pcd/waveforms.ts",
+      "sha256": "935e716f447fa79c6f18596df2463928c47a36cdb4404df75e367a5e1ea6f96f"
+    },
+    {
+      "path": "src/integrations/ihe-pcd/numeric.ts",
+      "sha256": "c24988b5b31482c581282cd3937793eada6ebe2024a8a0ee23fa31f118701d35"
+    },
+    {
+      "path": "src/integrations/ihe-pcd/select.ts",
+      "sha256": "026d6cdbb401ccff7a19d23b026c2402f2533594c7059118c61ec1da2db29ac5"
+    },
+    {
+      "path": "src/integrations/ihe-pcd/device.ts",
+      "sha256": "ec3b9056fcdcca9725c45b4ede377cbc4a97818b23f46aa8c03af1e81fe3a462"
+    },
+    {
+      "path": "src/integrations/ihe-pcd/integration.json",
+      "sha256": "4c023b920440ffc9d78b119aca2448e600ec20ad5b1a933698a100856b3741ba"
+    },
+    {
+      "path": "src/integrations/hl7-v2/ack.ts",
+      "sha256": "4b50b4c6435166ce02e90e26d2b3fcab2a727f3683e9613055328b1fe45643f6"
+    },
+    {
+      "path": "tests/ihe-pcd.test.mjs",
+      "sha256": "54d8b09364895ffb2897fd3424598fbbf7497d622864a35e32d0813880285a9a"
+    },
+    {
+      "path": "tests/fixtures/pcd.mjs",
+      "sha256": "1a302c96c6e4b3ae97de4a6b2769796062279a217df6088cbcebee1d9a6a1f9b"
+    },
+    {
+      "path": "tests/consumer-ihe-pcd.ts",
+      "sha256": "04c71f277eee9267c2fd4ddfb3310f85010aef093f707eb2ec7dff60d03d4f9b"
+    },
+    {
+      "path": "../health-codec-node/src/ihe-pcd.mjs",
+      "sha256": "7f56c35c83c0b921ad772180850458ab9d004cea3d5550cb25ee6a03362e8cc5"
+    },
+    {
+      "path": "../health-codec-node/src/ihe-pcd.d.ts",
+      "sha256": "e1312df79d99408618fcba068e9b5fa21b2a9ccec46bb84bbf7c174bbbb3a23e"
+    },
+    {
+      "path": "../health-codec-node/src/integrations/ihe-pcd/client.mjs",
+      "sha256": "9018b7d1551f9d34cd095eca56e35c915fc6818bef86ce4b00a3a72ca24652ac"
+    },
+    {
+      "path": "../health-codec-node/tests/ihe-pcd.test.mjs",
+      "sha256": "065c3c45bfbde603a23839bc5ecee9984359403bac0dfc24f0b17744622fd362"
+    },
+    {
+      "path": "../health-codec-node/tests/pcd-server.test.mjs",
+      "sha256": "66b36d0968c9bd5af0769c6345e03ccd28cbadaf69d10bc7bdc3a05b7a632e1f"
+    },
+    {
+      "path": "../health-codec-node/tests/pcd-server-fixture.mjs",
+      "sha256": "f5e5a68fad5cf08aaa23b8bb02f53e9477e6e2717f7fe3467b261cdeab7b53a5"
+    },
+    {
+      "path": "../health-codec-node/tests/pcd-types.ts",
+      "sha256": "d53fa9afef529437a3079bb6d3d85aa3a6fbacdc7fbe441c77153171736ae9e7"
+    }
+  ],
+  "validation": {
+    "focusedChecks": 117,
+    "newChecks": 76,
+    "affectedAckApiTransportChecks": 41,
+    "passed": 117,
+    "failed": 0,
+    "skipped": 0,
+    "strictCoreConsumers": "passed,including concrete NM/NA hints and negative assertions",
+    "strictNodeConsumers": "passed,including native managed transport/socket API and common events handle",
+    "native": "Synthetic loopback fragmented/coalesced TCP,accepted sockets,verified mutual TLS,explicit2.6 ACK exchange,ownership,busy/abort,frame failure and read deadline",
+    "http": "Actual PCD TCP→worker HTTP→authenticated browser-compatible client",
+    "platform": "Windows x64,Node22.18.0",
+    "sourceChecks": "Owned implementation/source and icon digests;source tables rendered and inspected",
+    "implicitDownloads": 0,
+    "packageBoundaries": {
+      "imports": 134,
+      "installedPackages": 3,
+      "optionalBackends": 0,
+      "httpHosts": 2,
+      "isolatedNativeDrivers": 2,
+      "explicitMissingBackendChecks": 8,
+      "niftiFileWorkers": 2,
+      "ismrmrdFileWorkers": 1,
+      "ismrmrdTcpWorkers": 1,
+      "mrdFileWorkers": 1,
+      "mrdTcpWorkers": 1,
+      "metadataMapTransport": true,
+      "bidsMetadataResolver": true,
+      "pcdWaveformDecoder": true,
+      "pcd26Ack": true,
+      "sdcExactVersionCodec": true,
+      "sdcExplicitRuntimeGate": true,
+      "openIceModelDefinitions": 39,
+      "openIceExplicitRuntimeGate": true,
+      "explicitHdf5RuntimeGate": true,
+      "hdf5NativeContainers": 0,
+      "typedMrdXmlParsers": 2,
+      "implicitDownloads": 0,
+      "evidence": ".temp/pcd-isolated-install.txt"
+    },
+    "packageArchiveAudit": {
+      "packages": 6,
+      "suspectFiles": 0,
+      "bundledNativeOrSdkLibraries": 0,
+      "mandatoryThirdPartyDependencies": 0,
+      "privateUnpublished": true
+    },
+    "integrationFolders": 99,
+    "inertCoreImports": 107,
+    "icons": 75,
+    "hapiPeerPreflight": {
+      "source": "synthetic",
+      "hl7Version": "2.6",
+      "profile": "PCD-01/WCM0",
+      "acknowledgements": [
+        "AA",
+        "AR"
+      ],
+      "scalar": "072.00",
+      "waveformSamples": 3,
+      "sampleRateHz": 500,
+      "gracefulClose": true,
+      "hapiVersion": "2.6.0",
+      "platform": "Windows x64",
+      "focusedTests": 123,
+      "archiveSha256": "d0fcf5dc2a0c8242b76559aa2ce7c85e0929c1bf1ed76f55682aa0e9490a372e",
+      "example": "packages/health-codec-node/examples/pcd-hapi-preflight.mjs",
+      "productionInterfaceEngine": false,
+      "physicalMonitor": false
+    }
+  },
+  "limits": {
+    "messageBytes": {
+      "default": 1048576,
+      "max": 16777216
+    },
+    "patients": {
+      "default": 256,
+      "max": 1024
+    },
+    "orders": {
+      "default": 1024,
+      "max": 4096
+    },
+    "samplesPerNa": {
+      "default": 65536,
+      "max": 262144
+    },
+    "totalNaSamples": {
+      "default": 262144,
+      "max": 1048576
+    },
+    "interpretedTechnicalConditionsPerRange": 256,
+    "nativePendingReads": 1,
+    "unboundedPrefetchOrFanout": false,
+    "mandatoryThirdPartyRuntimeDependencies": 0
+  },
+  "acceptance": {
+    "synthetic": true,
+    "physicalDevice": false,
+    "hospitalInterfaceEngine": false,
+    "connectathonOrNist": false,
+    "clinicalDeployment": false,
+    "fullProfileValidation": false,
+    "licensedTerminologyDatabase": false,
+    "universalUcum": false,
+    "automaticPatientDeviceAssociation": false,
+    "automaticAck": false,
+    "automaticDurableStore": false,
+    "acmAlarmOrDeviceControl": false,
+    "otherPlatforms": false
+  },
+  "remaining": [
+    "Approved site/vendor profiles,physical devices and clinical workflow/identity acceptance",
+    "Full IHE/NIST conformance validation,dictionary ordering and additional nested clinical datatype projections",
+    "Other message/ACK generation versions,VID extensions and application-specific acknowledgement choreography",
+    "Approved terminology/unit mappings,clock epoch/synchronization/continuity,correction/replay/deduplication and actual persistence",
+    "Other waveform encodings/charset/escape conventions require an approved decoder;preserve mode retains native observations"
+  ]
+}

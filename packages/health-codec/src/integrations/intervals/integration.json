@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "id": "intervals",
+  "name": "intervals",
+  "kind": "integration",
+  "guide": "../../../INTERVALS.md",
+  "routes": [
+    {
+      "kind": "cloud",
+      "status": "implemented",
+      "sources": [
+        "cloud/expected-intervals.ts",
+        "cloud/intervals-routes.ts",
+        "cloud/intervals.ts",
+        "device.ts"
+      ],
+      "entrypoints": [
+        "health-codec/cloud/intervals"
+      ]
+    }
+  ],
+  "shared": [],
+  "commonHandles": [
+    {
+      "name": "intervalsDevice",
+      "source": "device.ts",
+      "import": "health-codec/api/sources"
+    }
+  ]
+}

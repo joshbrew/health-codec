@@ -1,0 +1,820 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-10-31",
+  "integration": "brainaccess",
+  "profile": "brainaccess-mobile-1.0-kotlin-2.2",
+  "publicCore": "health-codec/local/brainaccess",
+  "publicNative": "health-codec-node/brainaccess",
+  "source": {
+    "documentationSnapshots": [
+      {
+        "url": "https://www.brainaccess.ai/documentation/mobile-app-docs/1.0.0/lsl.html",
+        "sha256": "5c1260abe29def223e3667f17009df2d883eecae0200673785718f8244495d92",
+        "redistributed": false
+      },
+      {
+        "url": "https://www.brainaccess.ai/documentation/kotlin-sdk/2.2.0/_static/dokka/lsl/com.neurotec.brainaccess.lsl/-brain-access-lsl-outlet/",
+        "sha256": "15db3d87d461ba091f44a6f084a028ae55036f2af6c1cd154d0cc384f5d9e7fb",
+        "redistributed": false
+      },
+      {
+        "url": "https://www.brainaccess.ai/documentation/kotlin-sdk/2.2.0/installation.html",
+        "sha256": "4cf2e2023db66f1154caf5e4d3b750ea3239205a84e1c8a4960c8a985342e459",
+        "redistributed": false
+      },
+      {
+        "url": "https://www.brainaccess.ai/documentation/kotlin-sdk/2.2.0/_static/dokka/protocol/com.neurotec.brainaccess.protocol/-packet-codec/",
+        "sha256": "d1ad62c03bbc90e236650cf504c60591949796e2c313119d92061df2d6cd3770",
+        "redistributed": false
+      }
+    ],
+    "vendorDownloadAccess": "https://www.brainaccess.ai/download/",
+    "customerSdkInspected": false,
+    "vendorCodeAssetsOrSdkRedistributed": false
+  },
+  "implemented": [
+    "Exact UID/sourceId,float32/typeEEG/manufacturer/output_mode/full XML checks",
+    "Explicit ordered EEG/[accelerometer]/[gyroscope]/contact layout,paired float32 contact in every EEG channel",
+    "Normal-by-default/test-signal opt-in,precise literal/dynamic mode types and only explicit motion getters",
+    "Original microvolt/m/s^2/deg/s/value units,source clocks,full raw rows and unknown gap provenance",
+    "One shared XML/envelope/source snapshot and float32 ownership implementation with DSI/TMSi",
+    "Existing isolated native inlet,implicit chunk push time proof,real browser workers and authenticated worker HTTP",
+    "Independent public3.6.1 SDK callback/source snapshots and typed common/native handles;direct step1/3. Existing Mobile/Kotlin LSL route remains separate.",
+    "Independent isolated C3.6.1 runtime/device inspection,discovery,owned callbacks and typed common/native/status/battery/annotation/config/granted-log tools;direct step2/3. Existing LSL and host-source routes stay separate.",
+    "Selected independent C3.6.1 baseline3/3:fixed configuration,gain/bias/impedance plans,grant-specific native controls,C/Python header reconciliation,constant-lifetime callbacks and final source/model/resource/offline audit. No independent BLE decoder claimed."
+  ],
+  "validation": {
+    "focusedTests": 54,
+    "newBrainAccessTests": 18,
+    "coreBrainAccessTests": 15,
+    "nodeBrainAccessTests": 2,
+    "actualBrainAccessNativeTests": 1,
+    "dsiTmsiRegressionTests": 36,
+    "actualLiblsl": "1.17.7",
+    "actualImplicitChunkPushTiming": true,
+    "sharedXmlAndFloat32Ownership": true,
+    "readinessSnapshotBeforeAsyncXml": true,
+    "strictCoreAndNodeConsumers": true,
+    "actualWorkerHttp": true,
+    "browserProof": {
+      "actualModuleWorker": true,
+      "ownedFloat32": true,
+      "pairedContactFlags": true,
+      "explicitNormalMode": true,
+      "motionGetters": 2,
+      "rawNativeRows": 10,
+      "sourceClocks": true,
+      "unknownGapFillPreserved": true,
+      "browserNativeLsl": false,
+      "optionalBackendsInstalled": 0,
+      "physicalHardware": false,
+      "browserVersion": "156.0.4314.42"
+    },
+    "optionalBackendsInstalledForCoreHttp": 0,
+    "physicalHardware": false,
+    "currentVendorPublisherAcceptance": false,
+    "fullSuiteRerun": false,
+    "browserRegressions": {
+      "dsi": {
+        "actualModuleWorker": true,
+        "ownedFloat32": true,
+        "fullMetadataXml": true,
+        "canonicalEvents": 2,
+        "publisherSourceClocks": true,
+        "hostByteSourceOnly": true,
+        "browserNativeLsl": false,
+        "optionalBackendsInstalled": 0,
+        "physicalHardware": false,
+        "browserVersion": "156.0.4314.42"
+      },
+      "tmsi": {
+        "actualModuleWorker": true,
+        "ownedFloat32": true,
+        "fullMetadataXml": true,
+        "nativeRows": 6,
+        "explicitEegEmg": true,
+        "sourceClocksUnchanged": true,
+        "unmodifiedOffsetEvidence": true,
+        "browserNativeLsl": false,
+        "optionalBackendsInstalled": 0,
+        "physicalHardware": false,
+        "browserVersion": "156.0.4314.42"
+      }
+    },
+    "archiveBoundary": "packages/health-codec/package-boundary-evidence.json",
+    "isolatedImports": 154,
+    "selectedInstalledPackages": 3,
+    "httpHosts": 25,
+    "brainAccessWorkerHttp": true,
+    "brainAccessMissingBackendGate": true,
+    "explicitMissingBackendChecks": 12,
+    "allSixArchivesClean": true,
+    "credentialScan": "passed",
+    "iconHashesChecked": 85
+  },
+  "runtimeDependenciesCore": [],
+  "nativeOptIn": [
+    "host-supplied liblsl",
+    "host-installed optional koffi@3.3.3",
+    "Explicit host-installed stdlib Python3 and bacore3.6.1 C library/dependencies for health-codec-node/brainaccess/sdk;no vendor Python/NumPy package required"
+  ],
+  "implicitDownloads": 0,
+  "notImplemented": [
+    "Verified direct BLE byte protocol/golden vectors;no independent BLE decoder claimed",
+    "Physical/current firmware/driver/platform/radio timing and sustained acceptance priority1,last",
+    "Other publisher/recording formats and computed impedance contracts remain separate",
+    "OTA requires a separate explicit firmware/model/rollback and signed-image policy;no automatic update or update-path setter",
+    "Full-battery callback/type is declared but no callable full-battery getter exists in shipped manager header;no fabricated method"
+  ],
+  "directSdk": {
+    "status": "implemented",
+    "priority": 6,
+    "activeTarget": "brainaccess",
+    "selectedBaseline": "Independent public3.6.1 callback/source handles and isolated C acquisition/configuration/grant-scoped controls;selected3/3 complete. Direct BLE and firmware/physical acceptance remain explicit separate contracts.",
+    "completedSteps": 3,
+    "totalSteps": 3,
+    "steps": [
+      {
+        "id": 1,
+        "name": "Audited public SDK contract and typed owned callback/source handles",
+        "status": "implemented"
+      },
+      {
+        "id": 2,
+        "name": "Explicit isolated C runtime/discovery/acquisition/status/battery/annotations/log access",
+        "status": "implemented"
+      },
+      {
+        "id": 3,
+        "name": "Documented explicit controls/configuration and final ABI/model/runtime/resource audit",
+        "status": "implemented"
+      }
+    ],
+    "updatedAt": "2026-10-31",
+    "currentIncrement": "Priority6 BrainAccess selected direct baseline3/3 complete. Explicit per-channel enable/disable/gain/bias and impedance/rate plan,read-back core/log configuration before manager creation,and grant-scoped annotation/clear/charging/pause/resume tools share the existing typed .api.connection() and canonical wire. Literal grant tuples expose only authorized methods,dynamic lists optional hints;backend checks grants independently and remote controls require explicit mapping/allowlist. Charging keeps unsigned timeout,acceptance and actual readback;void clear does not invent verified deletion. Pause awaits stop/state and reports discarded chunks;resume reapplies the fixed plan,awaits config/start/first data and verifies unchanged full row/type/rate before release. Five lifetime callbacks use operation tokens,ignoring stale/duplicate completions with no accumulating callback history. Shipped20 C headers/41signatures reconcile Python ABI errors:uint8 sampling enum converted to Hz,C-close uint8 status,CoreConfig log-level width/following bool offsets,bool-first unsigned charging structure,and two-argument bias setter. Runtime version/export-only inspection confirms38required symbols;no core init/device used.27native Node+1native HTTP+1source HTTP+3process+2wire=34Node,16ctypes lifetime,35core,offline install,actualDLL inspection,independent header-layout proof and synthetic resource audit=89focused checks pass;strict public types and packaging/pointers pass. Synthetic13row/64sample copy path measured separately from radio/pipe/network;1000pause/resume cycles retained5callbacks,empty queue and4024traced bytes growth. Core1924/Node314files,145folders/195inertimports/23selectors/42boards;no bundled backend,SDK binaries,vendor Python/NumPy or implicit downloads. Direct BLE vectors,OTA firmware policy,computed impedance/full-battery contracts and physical/current firmware/driver/platform acceptance remain explicit followups. BrainAccess3/3 done,priority6 now2/8(Mentalab,BrainAccess);advance toTMSi. Physical/account acceptance priority1,last.",
+    "implementationRefs": [
+      "packages/health-codec/BRAINACCESS-SDK.md",
+      "packages/health-codec/brainaccess-sdk-source-audit.json",
+      "packages/health-codec/brainaccess-sdk-browser-validation.json",
+      "packages/health-codec/src/local/brainaccess-sdk.ts",
+      "packages/health-codec/src/integrations/brainaccess/sdk/types.ts",
+      "packages/health-codec/src/integrations/brainaccess/sdk/snapshot.ts",
+      "packages/health-codec/src/integrations/brainaccess/sdk/device.ts",
+      "packages/health-codec/tests/brainaccess-sdk.test.mjs",
+      "packages/health-codec/tests/fixtures/brainaccess-sdk.mjs",
+      "packages/health-codec/tests/consumer-brainaccess-sdk.ts",
+      "packages/health-codec/scripts/reference-brainaccess-sdk.py",
+      "packages/health-codec/scripts/check-brainaccess-sdk-browser.mjs",
+      "packages/health-codec/tests/brainaccess-sdk-browser-proof.mjs",
+      "packages/health-codec-node/tests/brainaccess-sdk.test.mjs",
+      "packages/health-codec-node/tests/brainaccess-sdk-server-fixture.mjs",
+      "packages/health-codec/BRAINACCESS-NATIVE.md",
+      "packages/health-codec/brainaccess-native-validation.json",
+      "packages/health-codec-node/src/brainaccess-sdk.mjs",
+      "packages/health-codec-node/src/brainaccess-sdk.d.ts",
+      "packages/health-codec-node/src/integrations/brainaccess/sdk-client.mjs",
+      "packages/health-codec-node/src/integrations/brainaccess/abi.py",
+      "packages/health-codec-node/src/integrations/brainaccess/runtime.py",
+      "packages/health-codec-node/src/integrations/brainaccess/bridge.py",
+      "packages/health-codec-node/src/transports/process/wire-process.mjs",
+      "packages/health-codec-node/src/transports/process/python/health_wire.py",
+      "packages/health-codec-node/tests/brainaccess-native.test.mjs",
+      "packages/health-codec-node/tests/brainaccess-native-http.test.mjs",
+      "packages/health-codec-node/tests/brainaccess-native-server-fixture.mjs",
+      "packages/health-codec-node/tests/brainaccess-native-types.ts",
+      "packages/health-codec-node/tests/brainaccess_native_fixture.py",
+      "packages/health-codec-node/tests/brainaccess_fake.py",
+      "packages/health-codec-node/tests/brainaccess_runtime_test.py",
+      "packages/health-codec-node/tests/brainaccess-native-proof.mjs",
+      "packages/health-codec-node/tests/health-wire-python.test.mjs",
+      "packages/health-codec-node/scripts/check-brainaccess-native.mjs",
+      "packages/health-codec-node/scripts/audit-brainaccess-native.mjs",
+      "packages/health-codec/brainaccess-c-header-audit.json",
+      "packages/health-codec/brainaccess-native-benchmark.json",
+      "packages/health-codec/scripts/reference-brainaccess-headers.py",
+      "packages/health-codec-node/scripts/benchmark-brainaccess-native.py"
+    ],
+    "validation": {
+      "nativeNodeTests": 27,
+      "nativeWorkerHttp": 1,
+      "existingSdkSourceHttp": 1,
+      "sharedProcessRegressions": 3,
+      "canonicalPythonWireRegressions": 2,
+      "pythonLifetimeChecks": 16,
+      "coreSdkSourceChecks": 20,
+      "coreLslRegressions": 15,
+      "offlineTwoPackageInstall": 1,
+      "actualVersionExportInspection": 1,
+      "headerFactsAndIndependentLayouts": 1,
+      "syntheticResourceProof": 1,
+      "totalFocusedChecks": 89,
+      "strictNodeAndCoreConsumerHints": "passed",
+      "runtimeDependenciesCore": 0,
+      "vendorPythonImported": false,
+      "numpyOrAnalysisPackageRequired": false,
+      "optionalBackendsBundled": false,
+      "vendorSourceBodiesBundled": false,
+      "physicalHardware": false,
+      "fullSuiteRerun": false,
+      "corePackageFiles": 1924,
+      "nodePackageFiles": 314,
+      "inertCoreImports": 195,
+      "integrationFolders": 145,
+      "hardwareSelectors": 23,
+      "nativeBoardProfiles": 42,
+      "credentialArtifactBoundary": "passed"
+    },
+    "nativeTools": ".api.connection() exposes read/metadata/runtime/getCapturePlan/status/battery/charging/annotation/core-config/granted-log/stats/close and grant-specific annotate/clearAnnotations/setChargingSettings/pause/resume;one canonical typed implementation",
+    "format": "Existing canonical health wire;raw native callback rows plus selected common projections,no compatibility alias",
+    "sourceFacts": {
+      "archive": {
+        "url": "https://pypi.org/project/brainaccess/3.6.1/",
+        "archive": "brainaccess-3.6.1.tar.gz",
+        "sha256": "1e8b5f219ebe579f3a1233e895bfeeeb4ed9b419463d83292be8629f0f817111",
+        "license": "Proprietary;no vendor bodies/runtime/recordings redistributed"
+      },
+      "sourceFiles": [
+        {
+          "path": "LICENSE.md",
+          "bytes": 11356,
+          "sha256": "d97702e4ac66e47cc70218ceb4a2ff36f40c4353851451c4e18f34221ae0b46c"
+        },
+        {
+          "path": "brainaccess/core/__init__.py",
+          "bytes": 14750,
+          "sha256": "cb7f49b0a77eae144f5502258c2d40f32186b9355761b068a7bf33fde744ed2c"
+        },
+        {
+          "path": "brainaccess/core/eeg_manager.py",
+          "bytes": 31615,
+          "sha256": "225bbe4a56b301134a4078895eebbfe1b79dff72af2ed1afb043ba99ed92a6a4"
+        },
+        {
+          "path": "brainaccess/core/eeg_channel.py",
+          "bytes": 1571,
+          "sha256": "8747c48d0b50046043fe6bad2d30736cb6d4e9a076454ac061f504ea046844ca"
+        },
+        {
+          "path": "brainaccess/core/device_features.py",
+          "bytes": 3073,
+          "sha256": "820d4321c15dd5e289f25ab82004fa566e51928f4b3c87c78e359ed54b58bf75"
+        },
+        {
+          "path": "brainaccess/core/version.py",
+          "bytes": 1786,
+          "sha256": "19c36bf0b04933e94929843d6a98bbcc055ac09f6fcade9e5d120704d28c0a26"
+        },
+        {
+          "path": "brainaccess/core/device_info.py",
+          "bytes": 1363,
+          "sha256": "910eb885a6e738afa09e5c9aa19a96cfad673af4c955899f339c6e49cf49eb71"
+        },
+        {
+          "path": "brainaccess/core/battery_info.py",
+          "bytes": 836,
+          "sha256": "362d427ef939fc817ccfdf54df27cf72eec009e82996cedc6d7b17943349b641"
+        },
+        {
+          "path": "brainaccess/core/annotation.py",
+          "bytes": 904,
+          "sha256": "4cb6fa33c6958aa68e1fd38950b3776ec37a8e3e709850d39eca523e84760f53"
+        },
+        {
+          "path": "brainaccess/core/ble_device.py",
+          "bytes": 853,
+          "sha256": "e5642fd606bf8f9b178a33ea127db43ab0fbda4f12440f17fbe5d57ebf100757"
+        },
+        {
+          "path": "brainaccess/core/sBacore_config_t.py",
+          "bytes": 1960,
+          "sha256": "32b4c2b1a214d3a6389ea4b92335d7e1676a6008bd932f5e06156aa97fabebcd"
+        },
+        {
+          "path": "brainaccess/core/device_model.py",
+          "bytes": 686,
+          "sha256": "623345ce22e2bd9ac813168cbb9047f2067935f0acf6ad0a5e2300dc7ecdfe8e"
+        },
+        {
+          "path": "brainaccess/core/stream_rate.py",
+          "bytes": 1864,
+          "sha256": "ceff3be2227950614056900e35c49aa5bb7ad34e62e8e5799ed6802a3ce2ef4c"
+        },
+        {
+          "path": "brainaccess/core/gain_mode.py",
+          "bytes": 1902,
+          "sha256": "3e2608187bedd5323c53b0d7524ca3a5810a896edadd305ac7cd36da9dcc949b"
+        },
+        {
+          "path": "brainaccess/core/polarity.py",
+          "bytes": 580,
+          "sha256": "e76ffa4af42b50394047c08ff8e26cd09b55816198db013c2714fdbda09f9d46"
+        },
+        {
+          "path": "brainaccess/core/log_level.py",
+          "bytes": 699,
+          "sha256": "234cc98f58453c32ca474ade4e8b94fd77a81918c3bdaa2ee1e34c8aee4a11af"
+        },
+        {
+          "path": "brainaccess/core/impedance_measurement_mode.py",
+          "bytes": 728,
+          "sha256": "e4cb9383e729356865064a982c3760c5fa701751d909dd18bed6f13f1e2a3f99"
+        },
+        {
+          "path": "brainaccess/utils/exceptions.py",
+          "bytes": 4238,
+          "sha256": "73fd753e2f7b46a691896e1bd9f71da0bd9d5fdda20454e9d7a41ffaf38ba790"
+        },
+        {
+          "path": "brainaccess/libload.py",
+          "bytes": 1429,
+          "sha256": "99c919d6b57e36f5f590eae1ea925ca982ec6b38adeeb2981f05174baa945006"
+        }
+      ],
+      "callbackTypeCodes": [
+        "float32",
+        "uint8",
+        "size_t",
+        "float64"
+      ],
+      "managerMethods": [
+        {
+          "name": "destroy",
+          "arguments": "self",
+          "returnAnnotation": "None"
+        },
+        {
+          "name": "disconnect",
+          "arguments": "self",
+          "returnAnnotation": "None"
+        },
+        {
+          "name": "connect",
+          "arguments": "self, bt_device_name: str",
+          "returnAnnotation": "int"
+        },
+        {
+          "name": "is_connected",
+          "arguments": "self",
+          "returnAnnotation": "bool"
+        },
+        {
+          "name": "start_stream",
+          "arguments": "self, callback: Union[Callable, None]=None",
+          "returnAnnotation": "bool"
+        },
+        {
+          "name": "stop_stream",
+          "arguments": "self, callback: Union[Callable, None]=None",
+          "returnAnnotation": "bool"
+        },
+        {
+          "name": "is_streaming",
+          "arguments": "self",
+          "returnAnnotation": "bool"
+        },
+        {
+          "name": "load_config",
+          "arguments": "self, callback: Union[Callable, None]=None",
+          "returnAnnotation": "None"
+        },
+        {
+          "name": "get_battery_info",
+          "arguments": "self",
+          "returnAnnotation": "BatteryInfo"
+        },
+        {
+          "name": "set_channel_enabled",
+          "arguments": "self, channel: int, state: bool",
+          "returnAnnotation": "None"
+        },
+        {
+          "name": "set_channel_gain",
+          "arguments": "self, channel: int, gain: GainMode",
+          "returnAnnotation": "None"
+        },
+        {
+          "name": "set_channel_bias",
+          "arguments": "self, channel: int, bias: bool",
+          "returnAnnotation": "None"
+        },
+        {
+          "name": "set_channel_bias",
+          "arguments": "self, channel: int, p: Polarity",
+          "returnAnnotation": "None"
+        },
+        {
+          "name": "set_impedance_mode",
+          "arguments": "self, mode: ImpedanceMeasurementMode",
+          "returnAnnotation": null
+        },
+        {
+          "name": "get_device_info",
+          "arguments": "self",
+          "returnAnnotation": "DeviceInfo"
+        },
+        {
+          "name": "get_channel_index",
+          "arguments": "self, channel: int",
+          "returnAnnotation": "int"
+        },
+        {
+          "name": "get_sample_frequency",
+          "arguments": "self",
+          "returnAnnotation": "int"
+        },
+        {
+          "name": "set_callback_chunk",
+          "arguments": "self, f: Callable",
+          "returnAnnotation": "None"
+        },
+        {
+          "name": "set_callback_battery",
+          "arguments": "self, callback: Union[Callable, None]=None",
+          "returnAnnotation": "None"
+        },
+        {
+          "name": "set_callback_disconnect",
+          "arguments": "self, callback: Optional[Callable]=None",
+          "returnAnnotation": "None"
+        },
+        {
+          "name": "annotate",
+          "arguments": "self, annotation: str",
+          "returnAnnotation": "None"
+        },
+        {
+          "name": "get_device_features",
+          "arguments": "self",
+          "returnAnnotation": "DeviceFeatures"
+        },
+        {
+          "name": "get_annotations",
+          "arguments": "self",
+          "returnAnnotation": "dict"
+        },
+        {
+          "name": "clear_annotations",
+          "arguments": "self",
+          "returnAnnotation": "None"
+        },
+        {
+          "name": "start_update",
+          "arguments": "self, callback: Union[Callable, None]=None",
+          "returnAnnotation": "None"
+        },
+        {
+          "name": "set_sample_rate",
+          "arguments": "self, sample_rate: int",
+          "returnAnnotation": "bool"
+        }
+      ],
+      "sourceDefects": {
+        "startCallbackLockMismatch": true,
+        "stopCallbackLockMismatch": true,
+        "notes": [
+          "Constructor uses _mtx;start/stop callback functions reference _mix. Do not rely on those callbacks for native readiness/cleanup.",
+          "connect returns an initiation/error code;do not confuse it with asynchronous successful connection or accept incompatible code2.",
+          "Native callback arrays are borrowed NumPy views;copy inside callback before native memory reuse.",
+          "C/Python impedance excitation and Kotlin computed impedance outputs are separate contracts."
+        ]
+      },
+      "headerFactsRef": "packages/health-codec/brainaccess-c-header-audit.json",
+      "headerArchive": {
+        "url": "https://www.brainaccess.ai/wp-content/uploads/downloads/BrainAccessSDK.zip",
+        "sha256": "4c9a29ebda36e5f11ea71be7c811c9a4370a82fb2e20d927a6a9f40d6f2a7271",
+        "bytes": 1183300,
+        "scope": "Public SDK C headers observed2026-10-31;paired with version3.6.1 exports. Vendor bodies/binaries not redistributed."
+      },
+      "reconciledContracts": [
+        "Sampling getter returns uint8 rate code0..6. Published Python wrapper maps the code to Hz;health-codec does the same and preserves requested rate without fallback.",
+        "core_close returns uint8 ba_init_error. Preserve actual status;only0 can contribute to clean shutdown.",
+        "CoreConfig log_level is uint8,not Python c_int. Following bool offsets209..212 matter even though total432-byte size matches.",
+        "ChargingSettings is bool enabled first,unsigned uint8 timeout second. Python unused signed/reversed structure is not authoritative.",
+        "Bias setter has manager and channel only. Do not pass Python wrapper polarity argument.",
+        "C model codes0MINI_V2,1MIDI,2MAXI,3EMG,4HALO,5HALO_V2 are raw SDK model codes,not marketing/product acceptance."
+      ]
+    },
+    "remaining": [
+      "Verified direct BLE byte protocol/golden vectors;no independent BLE decoder claimed",
+      "Physical/current firmware/driver/platform/radio timing and sustained acceptance priority1,last",
+      "Other publisher/recording formats and computed impedance contracts remain separate",
+      "OTA requires a separate explicit firmware/model/rollback and signed-image policy;no automatic update or update-path setter",
+      "Full-battery callback/type is declared but no callable full-battery getter exists in shipped manager header;no fabricated method"
+    ],
+    "nextImplementation": "Priority6 TMSi direct SDK/source/protocol audit;physical/account acceptance priority1,last",
+    "vendorSdkImported": false,
+    "physicalHardware": false,
+    "increments": [
+      {
+        "step": 1,
+        "summary": "Priority6 BrainAccess direct step1/3 implemented:independent public Python3.6.1 SDK callback/source adapter at health-codec/local/brainaccess/sdk,without vendor imports/runtime/BLE/backend downloads. Host-provided selected connection uses source pins,observed complete ID/index/dtype map,exact device/firmware/feature metadata and immutable profile. Owned bounded snapshots preserve all four callback types,float32/uint8/32-or64-bit size_t/float64,exact serial/sample words,NaN/Inf/-0/subnormals,repeated/wrapped counters,positive/negative/combined contact,digital bytes,streaming and unknown rows. Literal EEG/EMG/ECG/EOG/motion selections yield familiar typed getters;all rows stay raw,common arrays share owned raw rows,and concrete native methods remain at .api.connection(). No inferred per-sample UTC/loss/physical IMU units or computed impedance;unknown/impedance excitation cannot masquerade as voltage. One claimed source/cursor,source/sequence/dtype/binary-state/aggregate/backing/output checks,existing empty backoff/abort/close and no native queue.19 public source hashes,26manager signatures/native structures/enums/type table audited;public SDK contract now available,old blanket SDK access gate superseded,direct BLE still requires customer byte protocol/vectors. Published start/stop callback _mix/_mtx defects recorded for independent native lifecycle work.20new+15LSL=35core checks,1new authenticated worker HTTP+2existing Node regressions,1actual browser worker+1actual core-only offline install=40focused checks passed;strict public types and package/route boundaries pass. No SDK/runtime installed/imported or physical hardware used.145folders/195inert public imports/23selectors/42nativeboards;core1920/Node308files. BrainAccess remainsin_progress1/3;nextstep2 isolated native C library/discovery/acquisition/status/battery/annotations/log access,thenstep3 documented controls/configuration/final ABI/model/resource audit. Priority6 remains1/8 targets complete(Mentalab);physical/account acceptance priority1,last.",
+        "validation": {
+          "newSdkSourceCoreChecks": 20,
+          "brainaccessLslCoreRegressions": 15,
+          "totalCoreChecks": 35,
+          "newAuthenticatedWorkerHttp": 1,
+          "nodeLslRegressions": 2,
+          "actualBrowserModuleWorker": 1,
+          "offlineCoreOnlyInstall": 1,
+          "totalFocusedChecks": 40,
+          "strictCoreAndAllConsumerHints": "passed",
+          "sourceHashes": 19,
+          "managerMethodsAudited": 26,
+          "publicCoreImports": 195,
+          "integrationFolders": 145,
+          "hardwareSelectors": 23,
+          "nativeBoardProfiles": 42,
+          "corePackageFiles": 1920,
+          "nodePackageFiles": 308,
+          "runtimeDependencies": 0,
+          "vendorPackageImported": false,
+          "nativeRuntimeLoaded": false,
+          "physicalHardware": false,
+          "fullSuiteRerun": false
+        }
+      },
+      {
+        "step": 2,
+        "summary": "Priority6 BrainAccess direct step2/3 implemented. Independent health-codec-node/brainaccess/sdk binds the pinned public C/Python3.6.1 ABI in one explicit stdlib-Python child;no vendor Python/NumPy/MNE/LSL/Koffi or SDK binary bundled/downloaded. Inert common registration,explicit runtime version/export inspection,read-only selected-device inspection to obtain serial/features,SDK discovery,and owned live acquisition pin library/device/source/exact serial before capture. Connect/config/start callbacks and first copied data are awaited;incompatible statuses preserved,no fallback. Explicit startup channel enables/voltage mode/rate,full observed ID/index/type mapping plus declared extras,all four original callback dtypes and exact size_t counters/serials,contact/digital/streaming/unknown rows and host receipt remain raw with typed generic getters. First callback reads dtype table per pinned public source;later callbacks only copy bounded rows into O(1)count/byte FIFO before native storage reuse,without JSON/manager calls/per-sample messages. One process main thread owns manager calls;readonly status queries coexist with one raw cursor through a bounded16-operation request queue. Native getStatus/getBattery freshness/getAnnotations/getCoreConfig and explicitly pinned readLog expose original values,raw invalid encodings,exact sample words and bounded pages;remote methods require separate explicit mapping/allowlist. Safe close awaits stop/state,unregisters,disconnects,allows5sWindows/1sLinux settling,frees once/core-close invocation and observes process exit. Unresolved transitions/stop retain callbacks/manager quarantined until owned process exit;no false standalone-recording-stop claim. Canonical Python wire now preserves small explicitly typed bigints as well as wide values;no new wire version/alias.20native Node+1native HTTP+1existing SDK-source HTTP+3process+2Python-wire=27Node checks,8direct ctypes lifetime/ABI checks,20core SDK+15LSL=35core checks,1actual offline two-package pipeline install and1actual public Windows DLL version/export inspection=72focused checks pass. Full Node/core consumer types and package/pointer boundaries pass. Actual DLL inspection only:no ba_core_init,manager/device/hardware used. Six exact structure sizes/31symbols checked;Cclose return/sample-rate docs/bias prototype discrepancies remain explicit.145folders/195inert core imports/23selectors/42boards;core1922/Node314files,no binaries/cache/credential artifacts. BrainAccess remains in_progress2/3;nextstep3 documented controls/configuration,charging/settings and C/Python prototype reconciliation,final ABI/model/runtime/resource/throughput audit. Priority6 remains1/8(Mentalab);physical/account acceptance priority1,last.",
+        "validation": {
+          "nativeNodeTests": 20,
+          "nativeWorkerHttp": 1,
+          "existingSdkSourceHttp": 1,
+          "sharedProcessRegressions": 3,
+          "canonicalPythonWireRegressions": 2,
+          "pythonLifetimeChecks": 8,
+          "coreSdkSourceChecks": 20,
+          "coreLslRegressions": 15,
+          "offlineTwoPackageInstall": 1,
+          "actualVersionExportInspection": 1,
+          "totalFocusedChecks": 72,
+          "strictNodeAndCoreConsumerHints": "passed",
+          "runtimeDependenciesCore": 0,
+          "vendorPythonImported": false,
+          "numpyOrAnalysisPackageRequired": false,
+          "optionalBackendsBundled": false,
+          "vendorSourceBodiesBundled": false,
+          "physicalHardware": false,
+          "fullSuiteRerun": false,
+          "corePackageFiles": 1922,
+          "nodePackageFiles": 314,
+          "inertCoreImports": 195,
+          "integrationFolders": 145,
+          "hardwareSelectors": 23,
+          "nativeBoardProfiles": 42,
+          "credentialArtifactBoundary": "passed"
+        }
+      },
+      {
+        "step": 3,
+        "summary": "Priority6 BrainAccess selected direct baseline3/3 complete. Explicit per-channel enable/disable/gain/bias and impedance/rate plan,read-back core/log configuration before manager creation,and grant-scoped annotation/clear/charging/pause/resume tools share the existing typed .api.connection() and canonical wire. Literal grant tuples expose only authorized methods,dynamic lists optional hints;backend checks grants independently and remote controls require explicit mapping/allowlist. Charging keeps unsigned timeout,acceptance and actual readback;void clear does not invent verified deletion. Pause awaits stop/state and reports discarded chunks;resume reapplies the fixed plan,awaits config/start/first data and verifies unchanged full row/type/rate before release. Five lifetime callbacks use operation tokens,ignoring stale/duplicate completions with no accumulating callback history. Shipped20 C headers/41signatures reconcile Python ABI errors:uint8 sampling enum converted to Hz,C-close uint8 status,CoreConfig log-level width/following bool offsets,bool-first unsigned charging structure,and two-argument bias setter. Runtime version/export-only inspection confirms38required symbols;no core init/device used.27native Node+1native HTTP+1source HTTP+3process+2wire=34Node,16ctypes lifetime,35core,offline install,actualDLL inspection,independent header-layout proof and synthetic resource audit=89focused checks pass;strict public types and packaging/pointers pass. Synthetic13row/64sample copy path measured separately from radio/pipe/network;1000pause/resume cycles retained5callbacks,empty queue and4024traced bytes growth. Core1924/Node314files,145folders/195inertimports/23selectors/42boards;no bundled backend,SDK binaries,vendor Python/NumPy or implicit downloads. Direct BLE vectors,OTA firmware policy,computed impedance/full-battery contracts and physical/current firmware/driver/platform acceptance remain explicit followups. BrainAccess3/3 done,priority6 now2/8(Mentalab,BrainAccess);advance toTMSi. Physical/account acceptance priority1,last.",
+        "validation": {
+          "nativeNodeTests": 27,
+          "nativeWorkerHttp": 1,
+          "existingSdkSourceHttp": 1,
+          "sharedProcessRegressions": 3,
+          "canonicalPythonWireRegressions": 2,
+          "pythonLifetimeChecks": 16,
+          "coreSdkSourceChecks": 20,
+          "coreLslRegressions": 15,
+          "offlineTwoPackageInstall": 1,
+          "actualVersionExportInspection": 1,
+          "headerFactsAndIndependentLayouts": 1,
+          "syntheticResourceProof": 1,
+          "totalFocusedChecks": 89,
+          "strictNodeAndCoreConsumerHints": "passed",
+          "runtimeDependenciesCore": 0,
+          "vendorPythonImported": false,
+          "numpyOrAnalysisPackageRequired": false,
+          "optionalBackendsBundled": false,
+          "vendorSourceBodiesBundled": false,
+          "physicalHardware": false,
+          "fullSuiteRerun": false,
+          "corePackageFiles": 1924,
+          "nodePackageFiles": 314,
+          "inertCoreImports": 195,
+          "integrationFolders": 145,
+          "hardwareSelectors": 23,
+          "nativeBoardProfiles": 42,
+          "credentialArtifactBoundary": "passed"
+        }
+      }
+    ],
+    "nativeAcquisition": {
+      "entry": "health-codec-node/brainaccess/sdk",
+      "methods": [
+        "read",
+        "metadata",
+        "runtime",
+        "getCapturePlan",
+        "getChargingSettings",
+        "getStatus",
+        "getBattery",
+        "getAnnotations",
+        "getCoreConfig",
+        "readLog",
+        "stats",
+        "close"
+      ],
+      "api": [
+        "inspectBrainAccessRuntime",
+        "inspectBrainAccessDevice",
+        "discoverBrainAccessSdk",
+        "createBrainAccessSdk",
+        "brainAccessSdkDevice"
+      ],
+      "contracts": {
+        "profile": "brainaccess-c-3.6.1",
+        "sizeTBits": 64,
+        "byteOrder": "little",
+        "platforms": [
+          "win32",
+          "linux"
+        ],
+        "nativeManagerOwner": "one process main thread;callbacks copy only after first dtype-table read",
+        "startReadiness": "connect+config+start callbacks,state checks and first copied data",
+        "settingPlan": "immutable explicit enabled/disabled channels,gain multipliers,bias,impedance and requested rate;optional core/log patch readback before manager creation;plan provenance not per-channel verification",
+        "samplingFrequencyGetter": "C uint8 enum0..6 mapped to16000..250Hz,as the published Python method does;exact requested-rate check,no fallback",
+        "controls": "literal grants expose exact methods;dynamic lists optional hints;backend independently validates grants;remote mapping/allowlist separate",
+        "resume": "stop callback/state and counted FIFO discard;reapply complete specified plan;config/start/first-data barriers and unchanged full row/type/rate check before release",
+        "futureCallbacks": "two permanent callbacks + unique integer tokens;ignore stale/duplicate completions;five callbacks retained per manager,not per operation",
+        "rowMap": "complete observed indices against known IDs plus caller-declared extras;unresolved rows fail",
+        "nativeCallbackTypeQueries": "once on first data,following pinned Python callback contract;later callbacks make no manager calls",
+        "nativeQueue": "O(1),count/retained-byte bounds,no overwrite;admitted counts are not native packet/loss counts",
+        "requests": "one native request at a time,16 bounded pending operations;one raw reader;status reads coexist without stealing data",
+        "standaloneRecordingStopped": false,
+        "automaticPolling": false,
+        "automaticRetryOrReconnect": false,
+        "data": "all SDK dtypes and exact counters/source clocks/raw rows;no waveform/IMU conversion or inferred UTC/sample-loss/impedance"
+      },
+      "bounds": {
+        "defaultQueuedChunks": 256,
+        "maxQueuedChunks": 8192,
+        "defaultQueuedBytes": 8388608,
+        "maxQueuedBytes": 67108864,
+        "defaultChunkBytes": 1048576,
+        "maxChunkBytes": 4194304,
+        "defaultSamples": 4096,
+        "maxSamples": 65536,
+        "defaultValues": 262144,
+        "maxValues": 1048576,
+        "maxRows": 256,
+        "maxPipeFrameBytes": 8388608,
+        "transitionTimeoutMs": 5000,
+        "parentTimeoutMs": 30000,
+        "closeTimeoutMs": 15000,
+        "idleLeaseMs": 30000,
+        "maxPendingOperations": 16,
+        "discoveryDefaultDevices": 64,
+        "discoveryMaxDevices": 256,
+        "annotationMaxNativeRecords": 4096,
+        "annotationPageRecords": 256,
+        "annotationMaxBytesPerRecord": 1024,
+        "logPageDefaultBytes": 65536,
+        "logPageMaxBytes": 1048576,
+        "totalNativeDriverOrProcessHeapBound": false
+      },
+      "cleanup": {
+        "normal": "stop callback/state check,unregister callbacks,disconnect,5sWindows/1sLinux settle,free once,core-close call and actual process exit",
+        "uncertain": "keep callback/manager references quarantined,never free an unresolved native transition;owned process exits/is terminated after parent grace",
+        "coreCloseStatus": "exact uint8 C status,0 required for clean;null if no call",
+        "deviceRecordingStopped": false
+      },
+      "actualRuntimeInspection": {
+        "file": "bacore.dll",
+        "sha256": "ebe99332fd78946c144804d7d3df844d89a8721e05856aa6a32bf25272ab1213",
+        "runtime": {
+          "profile": "brainaccess-c-3.6.1",
+          "coreVersion": {
+            "major": 3,
+            "minor": 6,
+            "patch": 1
+          },
+          "sizeTBits": 64,
+          "byteOrder": "little",
+          "platform": "win32",
+          "vendorPythonImported": false,
+          "symbols": [
+            "ba_core_get_version",
+            "ba_core_init",
+            "ba_core_close",
+            "ba_core_get_config",
+            "ba_core_set_config",
+            "ba_core_scan",
+            "ba_eeg_manager_new",
+            "ba_eeg_manager_free",
+            "ba_eeg_manager_connect",
+            "ba_eeg_manager_disconnect",
+            "ba_eeg_manager_is_connected",
+            "ba_eeg_manager_is_streaming",
+            "ba_eeg_manager_start_stream",
+            "ba_eeg_manager_stop_stream",
+            "ba_eeg_manager_load_config",
+            "ba_eeg_manager_set_channel_enabled",
+            "ba_eeg_manager_set_channel_gain",
+            "ba_eeg_manager_set_channel_bias",
+            "ba_eeg_manager_set_impedance_mode",
+            "ba_eeg_manager_set_data_stream_rate",
+            "ba_eeg_manager_get_device_info",
+            "ba_eeg_manager_get_sample_frequency",
+            "ba_eeg_manager_get_channel_index",
+            "ba_eeg_manager_get_stream_channel_data_types",
+            "ba_eeg_manager_get_battery_info",
+            "ba_eeg_manager_get_annotations",
+            "ba_eeg_manager_annotate",
+            "ba_eeg_manager_clear_annotations",
+            "ba_eeg_manager_get_charging_settings",
+            "ba_eeg_manager_set_charging_settings",
+            "ba_eeg_manager_set_callback_chunk",
+            "ba_eeg_manager_set_callback_battery",
+            "ba_eeg_manager_set_callback_disconnect",
+            "ba_core_device_features_get",
+            "ba_core_device_features_has_gyro",
+            "ba_core_device_features_has_accel",
+            "ba_core_device_features_is_bipolar",
+            "ba_core_device_features_electrode_count"
+          ],
+          "structSizes": {
+            "Version": 3,
+            "DeviceInfo": 24,
+            "Battery": 3,
+            "ChargingSettings": 2,
+            "BleDevice": 16,
+            "Annotation": 16,
+            "CoreConfig": 432
+          }
+        },
+        "baCoreInitCalled": false,
+        "managerCreated": false,
+        "physicalHardware": false,
+        "scope": "Version/export lookup only;other SDK structure calls/device/driver/platform acceptance remain unverified"
+      },
+      "grantedMethods": {
+        "annotate": [
+          "annotate"
+        ],
+        "clearAnnotations": [
+          "clearAnnotations"
+        ],
+        "charging": [
+          "setChargingSettings"
+        ],
+        "stream": [
+          "pause",
+          "resume"
+        ]
+      }
+    },
+    "contractAmbiguities": [
+      "Callback dtype-table export is pinned from Python3.6.1 source and actual DLL but absent from shipped C headers;actual ABI/model/driver/platform acceptance remains priority1"
+    ],
+    "syntheticResources": {
+      "schemaVersion": 1,
+      "integration": "brainaccess",
+      "reviewedAt": "2026-10-31",
+      "kind": "synthetic-copy-and-lifetime-only",
+      "pythonVersion": "3.11.0",
+      "platform": "win32",
+      "throughput": {
+        "chunks": 10000,
+        "rows": 13,
+        "samplesPerChunk": 64,
+        "rawBytesPerChunk": 3776,
+        "elapsedSeconds": 0.1400885000039125,
+        "chunksPerSecond": 71383.44689050646,
+        "rawMiBPerSecond": 257.05709024291264,
+        "includes": [
+          "synchronous C-pointer owned copies",
+          "bounded deque admission",
+          "identity verification",
+          "queue consumption"
+        ],
+        "excludes": [
+          "real native SDK",
+          "Bluetooth/driver timing",
+          "pipe serialization",
+          "Node/common projection",
+          "network consumers",
+          "signal processing"
+        ]
+      },
+      "resources": {
+        "copyIterationsWithTracing": 1000,
+        "pauseResumeCyclesWithTracing": 1000,
+        "fixedLifetimeCallbackObjects": 5,
+        "activeFutureRecordsAfterTransitions": 0,
+        "queueChunksAtEnd": 0,
+        "queueBytesAtEnd": 0,
+        "pythonTracedRetainedGrowthBytes": 4024,
+        "pythonTracedPeakBytes": 175126,
+        "nativeSdkHeapBoundClaimed": false,
+        "processRssBoundClaimed": false,
+        "managerCallsInSteadyStateCallback": 0,
+        "perSampleMessages": 0,
+        "cleanShutdown": true
+      },
+      "physicalHardware": false,
+      "vendorSdkLoaded": false
+    }
+  }
+}

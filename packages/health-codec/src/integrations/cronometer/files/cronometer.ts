@@ -1,0 +1,35 @@
+import { parseCloudJson, json } from '../../../cloud/helpers.js';
+import type { Json } from '../../../cloud/types.js';
+import { readCsv, readCsvStream, csvCells, CsvImportError } from '../../../files/csv.js';
+import type { CsvReadOptions, CsvEvent } from '../../../files/csv.js';
+export type CronometerExportKind='servings'|'daily-nutrition'|'biometrics'|'exercises'|'notes'|'food'|'recipe'|'chart';
+export type CronometerImportErrorCode='input'|'format'|'capacity'|'aborted'|'deadline'|'worker';
+/** Diagnostics contain only codes and positions, never food names, notes or source bytes. */
+export class CronometerImportError extends Error {
+ readonly code:CronometerImportErrorCode;readonly line:number;
+ constructor(code:CronometerImportErrorCode,line=0){super(`Cronometer import failed: ${code} (line ${line})`);this.name='CronometerImportError';this.code=code;this.line=line;}
+}
+
+export interface CronometerCsvOptions extends Omit<CsvReadOptions,'kind'>{readonly kind:CronometerExportKind}
+export type CronometerCsvEvent=(Omit<Extract<CsvEvent,{type:'header'}>,'kind'>&{readonly kind:CronometerExportKind})|(Omit<Extract<CsvEvent,{type:'row'}>,'kind'>&{readonly kind:CronometerExportKind});
+const kinds=['servings','daily-nutrition','biometrics','exercises','notes','food','recipe','chart'];
+const convert=(e:unknown)=>e instanceof CsvImportError?new CronometerImportError(e.code,e.line):e;
+function check(o:CronometerCsvOptions){if(!o||!kinds.includes(o.kind))throw new CronometerImportError('input');}
+export function readCronometerCsv(input:Uint8Array|string,o:CronometerCsvOptions):Generator<CronometerCsvEvent>{check(o);let iterator:Generator<CsvEvent>;try{iterator=readCsv(input,o);}catch(e){throw convert(e);}return(function*(){try{yield* iterator as Generator<CronometerCsvEvent>;}catch(e){throw convert(e);}})();}
+export async function* readCronometerCsvStream(input:AsyncIterable<Uint8Array>,o:CronometerCsvOptions):AsyncGenerator<CronometerCsvEvent>{check(o);try{yield* readCsvStream(input,o) as AsyncGenerator<CronometerCsvEvent>;}catch(e){throw convert(e);}}
+export const cronometerCells=csvCells;
+const integer=(v:number,min:number,max:number)=>{if(!Number.isSafeInteger(v)||v<min||v>max)throw new CronometerImportError('input');return v;};
+function byteLength(s:string){let bytes=0;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);if(c<128)bytes++;else if(c<2048)bytes+=2;else if(c>=0xd800&&c<=0xdbff){const next=s.charCodeAt(++i);if(!(next>=0xdc00&&next<=0xdfff))throw new CronometerImportError('format');bytes+=4;}else{if(c>=0xdc00&&c<=0xdfff)throw new CronometerImportError('format');bytes+=3;}}return bytes;}
+function snapshot(input:Uint8Array|string,max:number){if(typeof input==='string'){if(input.length>max||byteLength(input)>max)throw new CronometerImportError('capacity');return input;}if(!(input instanceof Uint8Array)||typeof SharedArrayBuffer!=='undefined'&&input.buffer instanceof SharedArrayBuffer)throw new CronometerImportError('input');if(input.byteLength>max)throw new CronometerImportError('capacity');return new Uint8Array(input);}
+export interface CronometerRecipeJson {readonly kind:'recipe';readonly raw:Json;/** Exact original JSON text, including decimals, whitespace, repeated object keys and escaped spellings. */readonly sourceText:string}
+/** Schema-neutral recipe envelope: Cronometer publishes an export feature, not a stable JSON schema. */
+export function readCronometerRecipeJson(input:Uint8Array|string,options:{readonly maxBytes?:number}={}):CronometerRecipeJson {const max=integer(options.maxBytes??4*1024*1024,1,16*1024*1024),owned=snapshot(input,max);let sourceText:string;try{sourceText=typeof owned==='string'?owned:new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}).decode(owned);const source=sourceText.startsWith('\uFEFF')?sourceText.slice(1):sourceText,parsed=parseCloudJson(source,'lossless-integers');if(!parsed||typeof parsed!=='object')throw new CronometerImportError('format');return {kind:'recipe',raw:json(parsed,max),sourceText};}catch(e){throw e instanceof CronometerImportError?e:new CronometerImportError('format');}}
+
+export interface CronometerImportSource {readonly exportId:string;readonly ownerId:string;readonly targetUserId:string;readonly importedTimeMs:number}
+export interface CronometerImportBatch {readonly source:CronometerImportSource&{readonly providerId:'cronometer';readonly transport:'file';readonly identityBinding:'host-asserted-export'};readonly sequence:number;readonly events:readonly CronometerCsvEvent[]}
+/** Persistence stays host-owned: stage batches, then publish only if the returned summary says complete. */
+export function createCronometerImportClient(options:{readonly source:CronometerImportSource;readonly authorize:(source:CronometerImportBatch['source'])=>void|Promise<void>;readonly onBatch:(batch:CronometerImportBatch)=>void|Promise<void>;readonly batchSize?:number}){
+ if(!options||typeof options.authorize!=='function'||typeof options.onBatch!=='function')throw new CronometerImportError('input');const s=options.source;if(!s||[s.exportId,s.ownerId,s.targetUserId].some(v=>typeof v!=='string'||!v.length||v.length>512||/[\x00-\x1f\x7f]/.test(v)))throw new CronometerImportError('input');integer(s.importedTimeMs,0,Number.MAX_SAFE_INTEGER);const authorize=options.authorize,onBatch=options.onBatch;const source=Object.freeze({exportId:s.exportId,ownerId:s.ownerId,targetUserId:s.targetUserId,importedTimeMs:s.importedTimeMs,providerId:'cronometer' as const,transport:'file' as const,identityBinding:'host-asserted-export' as const}),batchSize=integer(options.batchSize??128,1,1024);let busy=false;
+ async function consume(make:()=>Iterable<CronometerCsvEvent>|AsyncIterable<CronometerCsvEvent>,signal?:AbortSignal){if(busy)throw new CronometerImportError('capacity');busy=true;let sequence=0,rows=0;try{await authorize(source);let events:CronometerCsvEvent[]=[];const flush=async()=>{if(signal?.aborted)throw new CronometerImportError('aborted');await authorize(source);if(signal?.aborted)throw new CronometerImportError('aborted');await onBatch(Object.freeze({source,sequence:sequence++,events:Object.freeze(events)}));events=[];};for await(const event of make()){if(signal?.aborted)throw new CronometerImportError('aborted');events.push(Object.freeze(event));if(event.type==='row')rows++;if(events.length>=batchSize)await flush();}if(events.length)await flush();if(signal?.aborted)throw new CronometerImportError('aborted');await authorize(source);if(signal?.aborted)throw new CronometerImportError('aborted');return Object.freeze({complete:true as const,source,rows,batches:sequence});}finally{busy=false;}}
+ return Object.freeze({importCsv:(input:Uint8Array|string,o:CronometerCsvOptions)=>{if(busy)return Promise.reject(new CronometerImportError('capacity'));const iterator=readCronometerCsv(input,o);return consume(()=>iterator,o.signal);},importCsvStream:(input:AsyncIterable<Uint8Array>,o:CronometerCsvOptions)=>consume(()=>readCronometerCsvStream(input,o),o.signal)});
+}

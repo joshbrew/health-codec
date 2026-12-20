@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "id": "astm",
+  "name": "Laboratory ASTM link and application records",
+  "kind": "integration",
+  "guide": "../../../ASTM.md",
+  "routes": [
+    {
+      "kind": "codec",
+      "status": "Independent bounded frame/control,receive-side sequence and H/L application codecs;vendor/site/normative conformance remains separate",
+      "sources": [
+        "types.ts",
+        "codec.ts",
+        "application.ts"
+      ],
+      "entrypoints": [
+        "health-codec/clinical/astm"
+      ]
+    },
+    {
+      "kind": "serial",
+      "status": "Explicit owned structural byte port and optional authorized Web Serial hook;no vendor UART settings or physical compatibility inferred",
+      "sources": [
+        "client.ts",
+        "../../transports/serial/byte-port.ts"
+      ],
+      "entrypoints": [
+        "health-codec/clinical/astm",
+        "health-codec/local/serial-port"
+      ]
+    },
+    {
+      "kind": "native",
+      "status": "Explicit passive mirror or receive-only policy-driven ACK/NAK over host ports;built-in TCP/worker HTTP tested synthetically;no automatic backend installation",
+      "sources": [
+        "client.ts",
+        "../../../../health-codec-node/src/transports/network/tcp-port.mjs",
+        "message-client.ts"
+      ],
+      "entrypoints": [
+        "health-codec/clinical/astm",
+        "health-codec-node/ports"
+      ]
+    }
+  ],
+  "shared": [],
+  "commonHandles": [],
+  "access": {
+    "kind": "protocol",
+    "description": "Use the typed link/application session for reports and ACK/NAK; bind a selected analyzer profile such as Atellica/cobas for common getters."
+  }
+}

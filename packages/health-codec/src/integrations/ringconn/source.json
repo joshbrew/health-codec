@@ -1,0 +1,14 @@
+{
+  "schemaVersion":1,"reviewedAt":"2026-11-01",
+  "scope":"Primary-source route statements and SDK shape;not physical/app-version acceptance.",
+  "sources":[
+    {"url":"https://ringconn.com/blogs/guides/health-connect-sync","role":"Baseline sharing categories,setup chain and HRV limitation;older category list omits the newer4.5.0 additions."},
+    {"url":"https://ringconn.com/zh/blogs/%E6%B6%88%E6%81%AF/ringconn-v4-5-0-is-here","role":"2026-10-26 official4.5.0 release:respiratory rate to both platforms,skin temperature to Android only."},
+    {"url":"https://ringconn.com/blogs/guides/how-sync-health-and-sleep-tracker-data","role":"Shared-store setup;store data is a subset of app data,not a direct ring/cloud protocol."},
+    {"url":"https://ringconn.com/pages/ringconn-app-privacy-policy","role":"Authorized platform sharing/access/portability;not a published versioned CSV schema or developer API."},
+    {"url":"https://developer.android.com/health-and-fitness/health-connect/features/skin-temperature","role":"Feature gate and read permission;optional baseline,delta samples and measurement location are not core body temperature."},
+    {"url":"https://developer.android.com/reference/kotlin/androidx/health/connect/client/records/SkinTemperatureRecord","role":"Exact native record shape;compiled against installed connect-client1.1.0."}
+  ],
+  "directBleImplemented":false,"vendorCloudImplemented":false,"csvSchemaInvented":false,
+  "appMinimumForAdditions":"4.5.0","physicalValidation":false
+}

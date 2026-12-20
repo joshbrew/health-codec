@@ -1,0 +1,23 @@
+{
+  "schemaVersion":1,"reviewedAt":"2026-11-01","sdkVersion":"1.4.1",
+  "configuredTrackerTypes":11,"documentedTrackerTypes":12,
+  "addedTrackerTypes":["SPO2_ON_DEMAND","SKIN_TEMPERATURE_ON_DEMAND","BIA_ON_DEMAND","MF_BIA_ON_DEMAND"],
+  "remainingTrackerTypes":["SWEAT_LOSS"],
+  "sweatLoss":"Unimplemented running-exercise/user-profile/cadence-feed/epoch/state/finalization workflow;not a passive sensor stream or an approval-only gate.",
+  "mfBiaUnits":"unspecified in reviewed public reference;channels use native,without inferred conversion",
+  "biaBmrUnit":"kcal","healthConnectBmrUnit":"W",
+  "profile":{"heightCm":[20,300],"weightKg":[2,500],"age":[0,200],"gender":[0,1],"ageAndGenderInteger":true,"requiredOnlyForBia":true,"retainedAfterStop":false},
+  "sources":[
+    {"url":"https://developer.samsung.com/health/sensor/guide/data-specifications.html","role":"Twelve tracker types;model/foreground/on-demand restrictions. Discovery and real SDK acceptance remain independent."},
+    {"url":"https://developer.samsung.com/health/sensor/api-reference/com/samsung/android/service/health/tracking/HealthTrackingService.html","role":"Distinct tracker acquisition overloads for plain,PPG,user-profile and exercise routes."},
+    {"url":"https://developer.samsung.com/health/sensor/api-reference/com/samsung/android/service/health/tracking/data/ValueKey.BiaSet.html","role":"Twelve body-composition/status/progress/impedance fields;BMR is documented kcal,not Health Connect watts."},
+    {"url":"https://developer.samsung.com/health/sensor/api-reference/com/samsung/android/service/health/tracking/data/ValueKey.MfBiaSet.html","role":"Eight magnitude/phase fields at5/10/50/250kHz plus progress/status. Physical units are not stated;do not infer them."},
+    {"url":"https://developer.samsung.com/health/sensor/api-reference/com/samsung/android/service/health/tracking/data/ValueKey.SpO2Set.html","role":"Integer oxygen/heart-rate/status fields,including completion and error state."},
+    {"url":"https://developer.samsung.com/health/sensor/api-reference/com/samsung/android/service/health/tracking/data/ValueKey.SkinTemperatureSet.html","role":"Separate object and ambient Celsius fields plus native status."},
+    {"url":"https://developer.samsung.com/health/sensor/api-reference/com/samsung/android/service/health/tracking/data/TrackerUserProfile.Builder.html","role":"Four required inputs,exact units,native numeric enums and Builder range limits."},
+    {"url":"https://developer.samsung.com/health/sensor/guide/permission-request.html","role":"Legacy versus granular oxygen/temperature/additional-health permission mapping;separate motion grant."},
+    {"url":"https://developer.samsung.com/health/sensor/api-reference/com/samsung/android/service/health/tracking/HealthTracker.html","role":"Listener exclusivity,unset semantics and exercise cadence/state methods;no per-point JS bridge API."},
+    {"url":"https://developer.samsung.com/health/sensor/guide/tracking-sweat-loss.html","role":"Running only,profile plus external cadence feed and explicit exercise lifecycle;not implemented in this increment."}
+  ],
+  "nativeSdkLoadedOrDownloaded":false,"physicalValidation":false,"sdkBinaryCompatibilityEstablished":false
+}

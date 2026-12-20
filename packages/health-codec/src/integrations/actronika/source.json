@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-11-03",
+  "status": "supplied-host-final-reviewed-native-gated",
+  "completedSteps": 3,
+  "totalSteps": 4,
+  "activeStep": null,
+  "deviceBaselineComplete": false,
+  "repository": "https://gitlab.com/skinetic/examples/mod-template",
+  "commit": "128ecff0e2437643dcf7293338ac7d73970f402e",
+  "sdkContractVersion": "1.6.1",
+  "referenceFiles": {
+    "SkineticSDK.cs": "d36b1ca22c37c49f8d275a37bc8c58cb09fed8c551fde7e91d1f9567b5e78ab9",
+    "Readme.md": "4a41e07300668d8d5f59fc92c4350732e827b78452602fefe441ae5d77d249aa",
+    "LICENSE": "e3a994d82e644b03a792a930f574002658412f62407f5fee083f2555c5f23118",
+    "Skinetic_SkineticManager.cs": "b93af5a3d6eace2efd84d350293a05849c205cfc00471b0674d2a1c6ffc0145f"
+  },
+  "contracts": {
+    "nativeFunctions": 43,
+    "experimentalFunctions": 14,
+    "enumGroups": 6,
+    "statusCodes": 28,
+    "sourceStructs": 5,
+    "decodedRecordShapes": 7,
+    "decodedFields": 40,
+    "nativeCallbackSignatures": 2
+  },
+  "sourceScope": "Functional declarations in the vendor public managed wrapper. Not vendor C/C++ headers,a native ABI certification,SDK runtime,SPN specification or portable radio protocol.",
+  "platformNotes": {
+    "wrapper": "MelonLoader Windows example",
+    "publicDocs": "Indexed SDK1.6.0 material also discusses Linux/macOS/Android;not1.6.1 platform validation.",
+    "knownDeviceEnums": [
+      "Skinetic Vest",
+      "HSD mk.II"
+    ],
+    "firmwareConflict": "Pinned README says vest1.2.1+. Indexed1.6.0 setup says default backend requires firmware1.3.0+ and HSD/older firmware need the explicit experimental backend. Actual SDK/model/firmware acceptance required;no auto switch.",
+    "abi": "Pack8 is declared for3 interop structs;both callback trampolines explicitly Cdecl,most DLL imports leave calling convention unspecified. Pointer width,boolean width,encoding,ownership and callback quiescence need actual native headers/runtime."
+  },
+  "license": "Vendor example LICENSE is LGPL3;SDK has separate commercial/non-commercial terms. Independent functional types/schema/catalog only;no wrapper implementation,original comments,patterns,SDK binaries or license PDF redistributed.",
+  "documentation": [
+    {
+      "url": "https://unitouch.actronika.com/SDK/intro/",
+      "version": "1.6.0",
+      "access": "Search-index content available;direct host DNS resolution failed during this audit."
+    },
+    {
+      "url": "https://gitlab.com/skinetic/examples/mod-template/-/blob/128ecff0e2437643dcf7293338ac7d73970f402e/Skinetic/SkineticSDK.cs",
+      "scope": "Pinned managed/native declarations"
+    },
+    {
+      "url": "https://gitlab.com/skinetic/examples/mod-template/-/blob/128ecff0e2437643dcf7293338ac7d73970f402e/Readme.md",
+      "scope": "SDK1.6.1 selection and firmware claim"
+    }
+  ],
+  "remaining": [
+    "Native SDK loader:matching1.6.1 headers/platform SDK plus ABI,string/memory and callback quiescence contracts are required;see native-source.json.",
+    "Physical/sdk/platform/model/firmware/transport acceptance remains priority1,last.",
+    "SPN schema,direct HID/Bluetooth/WiFi and experimental audio transport are not established by managed declarations."
+  ],
+  "stage2": {
+    "factory": "actronikaDevice",
+    "import": "health-codec/local/actronika",
+    "host": "explicitly-injected",
+    "hostContract": "authored-health-codec-I/O,not-vendor-native-functions",
+    "expectedSdkVersion": "1.6.1",
+    "fixedSelection": [
+      "serialNumber",
+      "outputType",
+      "deviceType",
+      "optional-deviceVersion"
+    ],
+    "commonMetrics": [
+      "profile",
+      "events"
+    ],
+    "logs": "explicit-opt-in/SDK-global-scope",
+    "nativeTools": "exact-original-host-api-and-connection",
+    "callbackBridge": "health-codec/api/callback",
+    "singleOwnedEnvelopeCopy": true,
+    "terminalConnectionEvent": "one-local-bounded-cache/no-log-history",
+    "cleanup": "scoped-callback/disconnect/instance/log-release-receipt",
+    "lateCleanupObserved": true,
+    "unconfirmedOwnershipRetained": true,
+    "actualSdkExecuted": false
+  },
+  "stage3": {
+    "status": "partial-gated",
+    "finiteControls": "implemented",
+    "nativeSdkLoader": "documentation-gated",
+    "source": "native-source.json",
+    "factory": "createActronikaEffectController",
+    "actualSdkExecuted": false
+  },
+  "stage4": {
+    "status": "implemented",
+    "selectedScope": "explicitly-supplied-host-profile-events-status-and-local-finite-controls",
+    "serverEntry": "health-codec-node/actronika/server",
+    "nativeSdkLoader": "documentation-gated",
+    "statusCommand": "reserved-read-only/cached/no-native-I-O/no-global-log-history",
+    "logs": "explicit-exact-subject-and-target-audience-before-provider-import/reauthorize-before-egress",
+    "ownership": "host-pinned-service-resource/native-cleanup-receipt/quarantine",
+    "serverOutputCommands": [],
+    "actualSdkExecuted": false
+  }
+}

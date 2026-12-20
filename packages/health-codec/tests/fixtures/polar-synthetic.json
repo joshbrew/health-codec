@@ -1,0 +1,224 @@
+{
+  "source": "Independent Python standard-library synthetic encoder; protocol formats reviewed against Polar official SDK, not a hardware capture",
+  "deviceTimeNs": "599616023171427291",
+  "cases": [
+    {
+      "name": "signed ECG extrema and zero",
+      "hex": "00dbebc39e9843520800000080ffffff000000ffff7f",
+      "expected": [
+        [
+          -8388608,
+          -1,
+          0,
+          8388607
+        ]
+      ],
+      "factor": 1
+    },
+    {
+      "name": "8-bit acceleration",
+      "hex": "02dbebc39e9843520800807f0001ff40",
+      "expected": [
+        [
+          -128,
+          1
+        ],
+        [
+          127,
+          -1
+        ],
+        [
+          0,
+          64
+        ]
+      ],
+      "factor": 1
+    },
+    {
+      "name": "16-bit acceleration",
+      "hex": "02dbebc39e98435208010080ff7f000064009cffe803",
+      "expected": [
+        [
+          -32768,
+          100
+        ],
+        [
+          32767,
+          -100
+        ],
+        [
+          0,
+          1000
+        ]
+      ],
+      "factor": 1
+    },
+    {
+      "name": "24-bit acceleration",
+      "hex": "02dbebc39e9843520802000080ffff7f0000000000010000ffe80300",
+      "expected": [
+        [
+          -8388608,
+          65536
+        ],
+        [
+          8388607,
+          -65536
+        ],
+        [
+          0,
+          1000
+        ]
+      ],
+      "factor": 1
+    },
+    {
+      "name": "four PPG channels including signed ambient",
+      "hex": "01dbebc39e9843520800010000020000030000ffffffe8030030f8ffb80b0060f0ff",
+      "expected": [
+        [
+          1,
+          1000
+        ],
+        [
+          2,
+          -2000
+        ],
+        [
+          3,
+          3000
+        ],
+        [
+          -1,
+          -4000
+        ]
+      ],
+      "factor": 1
+    },
+    {
+      "name": "ACC multiple delta blocks and byte padding",
+      "hex": "02dbebc39e9843520881aeffc2ffe6030603cf69cbc47f860803021c7201",
+      "factor": 1,
+      "expected": [
+        [
+          -82,
+          -67,
+          -81,
+          -106,
+          -110,
+          -109
+        ],
+        [
+          -62,
+          -87,
+          -83,
+          -114,
+          -111,
+          -112
+        ],
+        [
+          998,
+          988,
+          987,
+          995,
+          995,
+          997
+        ]
+      ]
+    },
+    {
+      "name": "ACC type zero uses G factor converted to milliG",
+      "hex": "02dbebc39e9843520880640038ff2c01090200fffd3f803f01",
+      "factor": 0.125,
+      "expected": [
+        [
+          12500.0,
+          -19500.0,
+          -18625.0
+        ],
+        [
+          -25000.0,
+          6875.0,
+          5875.0
+        ],
+        [
+          37500.0,
+          37375.0,
+          38500.0
+        ]
+      ]
+    },
+    {
+      "name": "PPG multiple blocks, four channels, fractional factor",
+      "hex": "01dbebc39e9843520880640000c80000d4feff9001000202c61911010000ffff0102f8fb0f",
+      "factor": 1.75,
+      "expected": [
+        [
+          175.0,
+          171.5,
+          173.25,
+          -114514.75
+        ],
+        [
+          350.0,
+          351.75,
+          348.25,
+          115034.5
+        ],
+        [
+          -525.0,
+          -525.0,
+          -523.25,
+          -299.25
+        ],
+        [
+          700.0,
+          698.25,
+          698.25,
+          472.5
+        ]
+      ]
+    },
+    {
+      "name": "32-bit signed delta boundaries",
+      "hex": "02dbebc39e9843520881000000000000200200000080ffffff7f00000000ffffff7f00000080ffffffff",
+      "factor": 1,
+      "expected": [
+        [
+          0,
+          -2147483648,
+          -1
+        ],
+        [
+          0,
+          2147483647,
+          -1
+        ],
+        [
+          0,
+          0,
+          -1
+        ]
+      ]
+    },
+    {
+      "name": "reference-only compressed PPG",
+      "hex": "01dbebc39e9843520880ffffff020000fdffff040000",
+      "factor": 1,
+      "expected": [
+        [
+          -1
+        ],
+        [
+          2
+        ],
+        [
+          -3
+        ],
+        [
+          4
+        ]
+      ]
+    }
+  ]
+}

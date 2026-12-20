@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "id": "arduino-ads",
+  "name": "arduino-ads",
+  "kind": "integration",
+  "guide": "../../../DEVICE-PROFILES.md",
+  "routes": [
+    {
+      "kind": "serial",
+      "status": "implemented",
+      "sources": [
+        "profile.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/devices/worker"
+      ]
+    }
+  ],
+  "shared": [
+    {
+      "label": "Shared delimited text/log parser",
+      "path": "../../local/devices/text.ts"
+    }
+  ],
+  "profile": {
+    "id": "arduino-ads",
+    "bluetooth": null,
+    "serial": {
+      "baudRate": 115200,
+      "framing": "line"
+    },
+    "reads": null,
+    "startStopCommands": false
+  },
+  "commonHandles": [
+    {
+      "name": "profileSerialDevice",
+      "source": "../../api/local-profile-serial.ts",
+      "import": "health-codec/api/local/profile-serial"
+    }
+  ]
+}

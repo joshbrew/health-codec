@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "id": "ringconn",
+  "name": "RingConn selected phone-store history",
+  "kind": "integration",
+  "guide": "../../../RINGCONN.md",
+  "routes": [
+    {
+      "kind": "native",
+      "status": "Explicit Health Connect/HealthKit publisher-scoped stored-record workflow. Compact start/getters/profile retain canonical pages,changes,cursors and full native .api. Android skin-temperature delta records are distinct from body temperature and require the native feature. No direct ring BLE,cloud login,unpublished CSV schema or physical validation is claimed.",
+      "sources": [
+        "types.ts",
+        "device.ts",
+        "source.json",
+        "README.md"
+      ],
+      "entrypoints": [
+        "health-codec/local/ringconn"
+      ]
+    }
+  ],
+  "shared": [
+    {
+      "path": "../../local/health/client.ts",
+      "description": "Canonical bounded native-store/history/change client and publisher-scoped cursor validation;no brand-specific copy."
+    },
+    {
+      "path": "../../api/native-health.ts",
+      "description": "Canonical availability/permission/read workflow;fixed convenience record selection only."
+    },
+    {
+      "path": "../../../../health-codec-native/android/src/main/java/org/healthcodec/nativebridge/HealthConnectRecords.kt",
+      "description": "Optional Android bridge;feature-gated SkinTemperatureRecord serialization,paging and point budgets."
+    },
+    {
+      "path": "../../api/health-store-profile.ts",
+      "description": "Single strict typed source-profile coordinator shared with Circular;canonical metric page types and native operation,without a cross-profile dependency."
+    }
+  ],
+  "commonHandles": [
+    {
+      "name": "ringConnDevice",
+      "source": "device.ts",
+      "import": "health-codec/local/ringconn"
+    }
+  ]
+}

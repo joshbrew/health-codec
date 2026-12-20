@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "id": "philips-pap",
+  "name": "Philips PAP PRS1 sessions,events,reports,signals and card files",
+  "kind": "integration",
+  "guide": "../../../PHILIPS-PAP.md",
+  "routes": [
+    {
+      "kind": "file",
+      "status": "Selected plaintext baseline6/6 audited with gates:12report/10event/12signal profiles and bounded native-header/clock session evidence;all CRC/EOF/cleanup/raw/owner/worker HTTP preserved. No guessed duration/merging/recovery. DS2decryption,ambiguous/unobserved formats,uncertain semantics and physical acceptance remain gated.",
+      "sources": [
+        "reader.ts",
+        "types.ts",
+        "checksum.ts",
+        "device.ts",
+        "properties.ts",
+        "card.ts",
+        "selector.ts",
+        "connection.ts",
+        "signals.ts",
+        "signal-types.ts",
+        "reports.ts",
+        "report-settings.ts",
+        "report-types.ts",
+        "events.ts",
+        "event-types.ts",
+        "records.ts",
+        "report-profiles.ts",
+        "fixed-report-types.ts",
+        "fixed-settings.ts",
+        "fixed-reports.ts",
+        "asv-report-types.ts",
+        "asv-settings.ts",
+        "asv-reports.ts",
+        "tagged-settings.ts",
+        "asv-events.ts",
+        "asv-event-types.ts",
+        "event-batch.ts",
+        "event-profiles.ts",
+        "ventilator-report-types.ts",
+        "ventilator-settings.ts",
+        "ventilator-reports.ts",
+        "ventilator-event-types.ts",
+        "ventilator-events.ts",
+        "sessions.ts",
+        "session-types.ts"
+      ],
+      "entrypoints": [
+        "health-codec/files/philips-pap"
+      ]
+    }
+  ],
+  "shared": [
+    {
+      "path": "../../files/owned-input.ts",
+      "purpose": "Single canonical file deadline/abort/late-open/native-close receipt and released parser state"
+    },
+    {
+      "path": "../../files/binary.ts",
+      "purpose": "Canonical owned/range-readable bytes,budgets,abort and sanitized format errors"
+    },
+    {
+      "path": "../../api/pull.ts",
+      "purpose": "Canonical finite common getter/stream and exclusive native cursor without prefetch"
+    }
+  ],
+  "commonHandles": [
+    {
+      "name": "philipsPrs1Device",
+      "source": "device.ts",
+      "import": "health-codec/files/philips-pap"
+    },
+    {
+      "name": "philipsPropertiesDevice",
+      "source": "properties.ts",
+      "import": "health-codec/files/philips-pap"
+    },
+    {
+      "name": "philipsSignalsDevice",
+      "source": "signals.ts",
+      "import": "health-codec/files/philips-pap"
+    },
+    {
+      "name": "philipsReportsDevice",
+      "source": "reports.ts",
+      "import": "health-codec/files/philips-pap"
+    },
+    {
+      "name": "philipsEventsDevice",
+      "source": "events.ts",
+      "import": "health-codec/files/philips-pap"
+    },
+    {
+      "name": "philipsSessionsDevice",
+      "source": "sessions.ts",
+      "import": "health-codec/files/philips-pap"
+    }
+  ]
+}

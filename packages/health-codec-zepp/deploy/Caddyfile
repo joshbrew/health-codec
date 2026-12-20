@@ -1,0 +1,17 @@
+# Replace the domain. Run Caddy separately; obtain DNS/TLS for your host.
+harvest.example.com {
+    @ingest path /snapshots
+    handle @ingest {
+        request_body {
+            max_size 1050KB
+        }
+        reverse_proxy 127.0.0.1:8790 {
+            header_up Host 127.0.0.1:8790
+        }
+    }
+    # /notices is intentionally available only over loopback/private networking.
+    # Never proxy control port 8789, /api/* or OAuth callbacks publicly.
+    handle {
+        respond "Not found" 404
+    }
+}

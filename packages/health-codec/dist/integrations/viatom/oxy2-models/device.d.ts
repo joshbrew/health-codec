@@ -1,0 +1,4 @@
+import type { ViatomMapping } from "../types.js";
+import type { ViatomOxy2Model, ViatomOxy2ModelDeviceOptions, ViatomOxy2ModelConnection, ViatomOxy2ModelMetadata } from "./types.js";
+/** Inert selected common getters;start({}) validates stable native INFO. Raw optical05 and combined display04 stay distinct. Native tools remain on .api.connection(). */
+export declare function viatomOxy2ModelDevice<const M extends ViatomMapping, const N extends ViatomOxy2Model>(mapping: M & Record<Exclude<keyof M, keyof ViatomMapping>, never>, input: ViatomOxy2ModelDeviceOptions<N>): import("../../../api/pull.js").PullDeviceDefinition<Record<string, never>, ViatomOxy2ModelConnection<N>, import("../types.js").ViatomReading, import("../device.js").ViatomRoutes<M, ViatomOxy2ModelConnection<N>, ViatomOxy2ModelMetadata<N>>>;

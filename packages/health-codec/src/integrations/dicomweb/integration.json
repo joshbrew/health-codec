@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "id": "dicomweb",
+  "name": "DICOMweb / PACS imaging and waveform bytes",
+  "kind": "integration",
+  "guide": "../../../DICOMWEB.md",
+  "routes": [
+    {
+      "kind": "cloud",
+      "status": "Read-only native QIDO/WADO search, UID-bound metadata, instances/frames/issued bulk data, 34 VRs and bounded binary multipart implemented; live PACS/vendor acceptance pending",
+      "sources": [
+        "client.ts",
+        "model.ts",
+        "multipart.ts"
+      ],
+      "entrypoints": [
+        "health-codec/clinical/dicomweb"
+      ]
+    }
+  ],
+  "shared": [
+    {
+      "path": "../../clinical/transfer.ts",
+      "description": "Canonical token/deadline/cancellation/concurrency response ownership shared with Bulk Data"
+    },
+    {
+      "path": "../fhir/http.ts",
+      "description": "Canonical clinical URL/input/error/abort and request-option helpers"
+    }
+  ],
+  "commonHandles": [],
+  "access": {
+    "kind": "protocol",
+    "description": "Use the typed QIDO/WADO client for searches, metadata and byte streams; select explicit image/waveform projections rather than treating every PACS result as one sensor batch."
+  }
+}

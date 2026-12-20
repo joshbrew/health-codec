@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "id": "pupil-core",
+  "name": "Pupil Labs Core",
+  "kind": "integration",
+  "guide": "../../../PUPIL-CORE.md",
+  "routes": [
+    {
+      "kind": "native",
+      "status": "Independent Remote/IPC controls,typed common handles and optional actual ZeroMQ worker transport implemented; physical Core acceptance pending",
+      "sources": [
+        "client.ts",
+        "device.ts",
+        "../../../../health-codec-node/src/integrations/pupil-core/transport.mjs"
+      ],
+      "entrypoints": [
+        "health-codec/local/pupil-core",
+        "health-codec-node/pupil-core"
+      ]
+    },
+    {
+      "kind": "codec",
+      "status": "Independent native schemas plus bounded gray/BGR/RGBA,explicit6mode planar YUV source profiles and optional JPEG;reusable transferable workers,raw clocks and bounded lifecycle;physical/throughput pending",
+      "sources": [
+        "models.ts",
+        "codec.ts",
+        "../../codecs/msgpack.ts",
+        "media.ts",
+        "image-decoder.ts",
+        "image-worker.ts",
+        "../../workers/pupil-core-image-browser.ts",
+        "yuv.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/pupil-core"
+      ]
+    }
+  ],
+  "shared": [],
+  "commonHandles": [
+    {
+      "name": "pupilCoreDevice",
+      "source": "device.ts",
+      "import": "health-codec/local/pupil-core"
+    }
+  ]
+}

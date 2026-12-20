@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "id": "nonin",
+  "name": "Nonin OEM III and7500-family serial",
+  "kind": "integration",
+  "guide": "../../../NONIN.md",
+  "routes": [
+    {
+      "kind": "serial",
+      "status": "Independent read-only Rev J formats 1/2/7, exact fields/quality and bounded common handles; physical hardware/firmware acceptance pending",
+      "sources": [
+        "types.ts",
+        "codec.ts",
+        "client.ts",
+        "device.ts",
+        "../../local/byte-session.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/nonin"
+      ]
+    },
+    {
+      "kind": "serial",
+      "status": "Read-only7500/7500FO ASCII readings,opaque headers and canonical event markers;typed common handles,8N2 transport and shared Nonin ownership;synthetic/reference/worker validation,physical acceptance pending",
+      "sources": [
+        "ascii7500.ts",
+        "../../local/byte-session.ts",
+        "../../transports/serial/byte-port.ts",
+        "../../../../health-codec-node/examples/nonin-7500-devices.mjs"
+      ],
+      "entrypoints": [
+        "health-codec/local/nonin",
+        "health-codec/local/serial-port"
+      ]
+    },
+    {
+      "kind": "native",
+      "status": "Explicit host byte-port hook and existing built-in TCP/worker HTTP verified with synthetic producer; no SDK download or vendor model inference",
+      "sources": [
+        "client.ts",
+        "../../../../health-codec-node/src/transports/network/tcp-port.mjs",
+        "../../../../health-codec-node/examples/nonin-devices.mjs"
+      ],
+      "entrypoints": [
+        "health-codec/local/nonin",
+        "health-codec-node/ports",
+        "health-codec-node/server"
+      ]
+    }
+  ],
+  "shared": [
+    {
+      "path": "../../transports/serial/byte-port.ts",
+      "purpose": "Optional owned authorized Web Serial transport; no mode/control writes"
+    }
+  ],
+  "commonHandles": [
+    {
+      "name": "noninDevice",
+      "source": "device.ts",
+      "import": "health-codec/local/nonin"
+    },
+    {
+      "name": "nonin7500Device",
+      "source": "ascii7500.ts",
+      "import": "health-codec/local/nonin"
+    }
+  ]
+}

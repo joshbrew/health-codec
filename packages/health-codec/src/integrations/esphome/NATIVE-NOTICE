@@ -1,0 +1,29 @@
+Native protobuf names,numbers,enum values and field metadata are generated from
+ESPHome2026.10.1 api.proto,which is MIT under ESPHome's split source license.
+https://github.com/esphome/esphome/blob/2026.10.1/esphome/components/api/api.proto
+https://github.com/esphome/esphome/blob/2026.10.1/LICENSE
+
+The wire parser,encoder and frame handling are independent JavaScript code.
+No upstream C++/Python runtime,firmware,SDK,Noise implementation or protobuf
+runtime is distributed here. The schema extractor requires the pinned local
+source and checks its SHA256;the source itself is not included in this package.
+
+Copyright (c) 2019 ESPHome
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

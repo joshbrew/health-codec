@@ -1,0 +1,3 @@
+Independent Core Haptics and WebKit source implementation from Apple's public APIs.
+No Apple SDK, binary, sample source or vendor logo is bundled.
+Native compilation/device acceptance has not been performed on the Windows development host.

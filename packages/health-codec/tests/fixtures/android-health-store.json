@@ -1,0 +1,281 @@
+{
+  "source": "Official FakeHealthConnectClient 1.0.0-alpha03 \/ connect-client 1.1.0 \/ Android 17; synthetic records only",
+  "fromTimeMs": 1790855999000,
+  "toTimeMs": 1790859601000,
+  "pages": [
+    {
+      "metric": "heartRate",
+      "page": {
+        "provider": "health-connect",
+        "changes": [
+          {
+            "type": "upsert",
+            "record": {
+              "id": "testHCid0",
+              "metric": "heartRate",
+              "startTimeMs": 1790856000000,
+              "endTimeMs": 1790856060000,
+              "origin": {
+                "appId": "org.healthcodec.fixtures",
+                "recordingMethod": 3
+              },
+              "nativeType": "HeartRateRecord",
+              "modifiedTimeMs": 1790942400000,
+              "startZoneOffsetSeconds": 0,
+              "endZoneOffsetSeconds": 0,
+              "kind": "series",
+              "unit": "bpm",
+              "timestampsMs": [
+                1790856001000,
+                1790856002000
+              ],
+              "values": [
+                72,
+                73
+              ]
+            }
+          }
+        ],
+        "hasMore": false
+      }
+    },
+    {
+      "metric": "restingHeartRate",
+      "page": {
+        "provider": "health-connect",
+        "changes": [
+          {
+            "type": "upsert",
+            "record": {
+              "id": "testHCid1",
+              "metric": "restingHeartRate",
+              "startTimeMs": 1790856000000,
+              "endTimeMs": 1790856000000,
+              "origin": {
+                "appId": "org.healthcodec.fixtures",
+                "recordingMethod": 3
+              },
+              "nativeType": "RestingHeartRateRecord",
+              "modifiedTimeMs": 1790942400000,
+              "startZoneOffsetSeconds": 0,
+              "endZoneOffsetSeconds": 0,
+              "kind": "quantity",
+              "value": 60,
+              "unit": "bpm"
+            }
+          }
+        ],
+        "hasMore": false
+      }
+    },
+    {
+      "metric": "steps",
+      "page": {
+        "provider": "health-connect",
+        "changes": [
+          {
+            "type": "upsert",
+            "record": {
+              "id": "testHCid2",
+              "metric": "steps",
+              "startTimeMs": 1790856000000,
+              "endTimeMs": 1790856060000,
+              "origin": {
+                "appId": "org.healthcodec.fixtures",
+                "recordingMethod": 3
+              },
+              "nativeType": "StepsRecord",
+              "modifiedTimeMs": 1790942400000,
+              "startZoneOffsetSeconds": 0,
+              "endZoneOffsetSeconds": 0,
+              "kind": "quantity",
+              "value": 100,
+              "unit": "count"
+            }
+          }
+        ],
+        "hasMore": false
+      }
+    },
+    {
+      "metric": "activeEnergy",
+      "page": {
+        "provider": "health-connect",
+        "changes": [
+          {
+            "type": "upsert",
+            "record": {
+              "id": "testHCid3",
+              "metric": "activeEnergy",
+              "startTimeMs": 1790856000000,
+              "endTimeMs": 1790856060000,
+              "origin": {
+                "appId": "org.healthcodec.fixtures",
+                "recordingMethod": 3
+              },
+              "nativeType": "ActiveCaloriesBurnedRecord",
+              "modifiedTimeMs": 1790942400000,
+              "startZoneOffsetSeconds": 0,
+              "endZoneOffsetSeconds": 0,
+              "kind": "quantity",
+              "value": 12.5,
+              "unit": "kcal"
+            }
+          }
+        ],
+        "hasMore": false
+      }
+    },
+    {
+      "metric": "bodyMass",
+      "page": {
+        "provider": "health-connect",
+        "changes": [
+          {
+            "type": "upsert",
+            "record": {
+              "id": "testHCid4",
+              "metric": "bodyMass",
+              "startTimeMs": 1790856001000,
+              "endTimeMs": 1790856001000,
+              "origin": {
+                "appId": "org.healthcodec.fixtures",
+                "recordingMethod": 3
+              },
+              "nativeType": "WeightRecord",
+              "modifiedTimeMs": 1790942400000,
+              "startZoneOffsetSeconds": 0,
+              "endZoneOffsetSeconds": 0,
+              "kind": "quantity",
+              "value": 71,
+              "unit": "kg"
+            }
+          }
+        ],
+        "hasMore": false
+      }
+    },
+    {
+      "metric": "sleep",
+      "page": {
+        "provider": "health-connect",
+        "changes": [
+          {
+            "type": "upsert",
+            "record": {
+              "id": "testHCid5",
+              "metric": "sleep",
+              "startTimeMs": 1790856000000,
+              "endTimeMs": 1790859600000,
+              "origin": {
+                "appId": "org.healthcodec.fixtures",
+                "recordingMethod": 3
+              },
+              "nativeType": "SleepSessionRecord",
+              "modifiedTimeMs": 1790942400000,
+              "startZoneOffsetSeconds": 0,
+              "endZoneOffsetSeconds": 0,
+              "kind": "sleep",
+              "stages": [
+                {
+                  "startTimeMs": 1790856100000,
+                  "endTimeMs": 1790857000000,
+                  "stage": "light",
+                  "nativeStage": 4
+                }
+              ]
+            }
+          }
+        ],
+        "hasMore": false
+      }
+    },
+    {
+      "metric": "bloodOxygen",
+      "page": {
+        "provider": "health-connect",
+        "changes": [
+          {
+            "type": "upsert",
+            "record": {
+              "id": "testHCid6",
+              "metric": "bloodOxygen",
+              "startTimeMs": 1790856000000,
+              "endTimeMs": 1790856000000,
+              "origin": {
+                "appId": "org.healthcodec.fixtures",
+                "recordingMethod": 3
+              },
+              "nativeType": "OxygenSaturationRecord",
+              "modifiedTimeMs": 1790942400000,
+              "startZoneOffsetSeconds": 0,
+              "endZoneOffsetSeconds": 0,
+              "kind": "quantity",
+              "value": 98.5,
+              "unit": "%"
+            }
+          }
+        ],
+        "hasMore": false
+      }
+    },
+    {
+      "metric": "respiratoryRate",
+      "page": {
+        "provider": "health-connect",
+        "changes": [
+          {
+            "type": "upsert",
+            "record": {
+              "id": "testHCid7",
+              "metric": "respiratoryRate",
+              "startTimeMs": 1790856000000,
+              "endTimeMs": 1790856000000,
+              "origin": {
+                "appId": "org.healthcodec.fixtures",
+                "recordingMethod": 3
+              },
+              "nativeType": "RespiratoryRateRecord",
+              "modifiedTimeMs": 1790942400000,
+              "startZoneOffsetSeconds": 0,
+              "endZoneOffsetSeconds": 0,
+              "kind": "quantity",
+              "value": 14.5,
+              "unit": "breaths\/min"
+            }
+          }
+        ],
+        "hasMore": false
+      }
+    },
+    {
+      "metric": "hrvRmssd",
+      "page": {
+        "provider": "health-connect",
+        "changes": [
+          {
+            "type": "upsert",
+            "record": {
+              "id": "testHCid8",
+              "metric": "hrvRmssd",
+              "startTimeMs": 1790856000000,
+              "endTimeMs": 1790856000000,
+              "origin": {
+                "appId": "org.healthcodec.fixtures",
+                "recordingMethod": 3
+              },
+              "nativeType": "HeartRateVariabilityRmssdRecord",
+              "modifiedTimeMs": 1790942400000,
+              "startZoneOffsetSeconds": 0,
+              "endZoneOffsetSeconds": 0,
+              "kind": "quantity",
+              "value": 30.5,
+              "unit": "ms"
+            }
+          }
+        ],
+        "hasMore": false
+      }
+    }
+  ]
+}

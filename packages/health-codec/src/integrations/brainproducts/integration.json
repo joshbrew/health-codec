@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "id": "brainproducts",
+  "name": "Brain Products / BrainVision RDA",
+  "kind": "integration",
+  "guide": "../../../BRAINPRODUCTS.md",
+  "routes": [
+    {
+      "kind": "codec",
+      "status": "Independent shared bounded signed16/float32 RDA Start/Data16/Data32/Stop and full marker decoder;opaque native extras retained;explicit exact format hints and synthetic reference validation;current physical acceptance pending",
+      "sources": [
+        "types.ts",
+        "codec.ts",
+        "signals.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/brainproducts"
+      ]
+    },
+    {
+      "kind": "native",
+      "status": "Owned read-only TCP byte session and common EEG/marker handles for both selected formats;existing acquisition worker/authenticated HTTP verified without SDK;physical Recorder/amplifier/platform acceptance pending",
+      "sources": [
+        "session.ts",
+        "device.ts",
+        "../../../../health-codec-node/src/transports/network/tcp-port.mjs"
+      ],
+      "entrypoints": [
+        "health-codec/local/brainproducts",
+        "health-codec-node/ports",
+        "health-codec-node/server"
+      ]
+    }
+  ],
+  "shared": [],
+  "commonHandles": [
+    {
+      "name": "brainProductsDevice",
+      "source": "device.ts",
+      "import": "health-codec/local/brainproducts"
+    }
+  ]
+}

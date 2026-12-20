@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "ads131m08",
+  "name": "ads131m08",
+  "kind": "integration",
+  "guide": "../../../DEVICE-PROFILES.md",
+  "routes": [
+    {
+      "kind": "codec",
+      "status": "decoder-only",
+      "sources": [
+        "decoder.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/devices"
+      ]
+    }
+  ],
+  "shared": [],
+  "profile": {
+    "id": "ads131m08",
+    "bluetooth": null,
+    "serial": null,
+    "reads": null,
+    "startStopCommands": false
+  },
+  "access": {
+    "kind": "decoder",
+    "description": "Conversion-frame decoder only; supply the real hardware framing/transport in a callbackDevice or pullDevice."
+  }
+}

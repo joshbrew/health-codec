@@ -1,0 +1,157 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-10-23",
+  "entrypoint": "health-codec/clinical/dicomweb",
+  "standard": "DICOM PS3.18 2026d read-only QIDO/WADO subset; not a complete conformance claim",
+  "valueRepresentations": 34,
+  "methodTree": {
+    "search": [
+      "studies",
+      "series",
+      "instances"
+    ],
+    "metadata": [
+      "study",
+      "series",
+      "instance"
+    ],
+    "retrieve": [
+      "study",
+      "series",
+      "instance",
+      "frames",
+      "bulkData"
+    ],
+    "lifecycle": [
+      "close"
+    ]
+  },
+  "nativeSearchResources": 6,
+  "utilities": [
+    "dicomSearchQuery",
+    "parseDicomJson",
+    "dicomAttribute",
+    "dicomUid",
+    "dicomMediaType",
+    "readDicomMultipart"
+  ],
+  "validation": {
+    "newChecks": 37,
+    "selectedChecks": 137,
+    "regressions": 100,
+    "tests": [
+      "tests/dicomweb.test.mjs"
+    ],
+    "strictConsumer": "tests/consumer-dicomweb.ts",
+    "strictConfig": "tests/tsconfig.clinical.json",
+    "skipLibCheck": false,
+    "actualLoopbackHttp": true,
+    "actualNodeWorker": true,
+    "actualHttpGzipDecode": true,
+    "workerFixture": "tests/fixtures/dicomweb-worker.mjs",
+    "everyMultipartSplitPosition": true,
+    "largeVariedChunkGrowth": true,
+    "livePacs": false,
+    "realPatientData": false,
+    "physicalMedicalDevices": false,
+    "orthancPreflight": {
+      "source": "synthetic",
+      "orthanc": "1.13.0",
+      "dicomWebPlugin": "1.24",
+      "checks": [
+        {
+          "modality": "MR",
+          "instanceBytes": 756,
+          "frame": 1,
+          "frameBytes": 4
+        },
+        {
+          "modality": "US",
+          "instanceBytes": 774,
+          "frame": 2,
+          "frameBytes": 4
+        }
+      ],
+      "platform": "Windows x64",
+      "focusedTests": 38,
+      "realPatientData": false,
+      "scannerConnected": false,
+      "example": "examples/dicomweb-orthanc-preflight.mjs"
+    }
+  },
+  "bounds": {
+    "activeHttpDefault": 4,
+    "activeHttpMaximum": 32,
+    "httpDeadlineDefaultMs": 15000,
+    "jsonResponseDefaultBytes": 1048576,
+    "jsonResponseMaximumBytes": 67108864,
+    "jsonDatasetsDefault": 10000,
+    "jsonNodesDefault": 100000,
+    "jsonDepthDefault": 32,
+    "partDefaultBytes": 67108864,
+    "responseDefaultBytes": 268435456,
+    "partsDefault": 1024,
+    "headerDefaultBytes": 16384,
+    "chunkDefaultBytes": 1048576,
+    "envelopeDefaultBytes": 1024,
+    "consecutiveEmptyChunksMaximum": 1024,
+    "errorReportMaximumBytes": 16384,
+    "frameSelectionMaximum": 4096
+  },
+  "nativePreservation": [
+    "data/raw identical native JSON dataset array and original rawText",
+    "All34 VRs, numeric strings, PN representations, empty/null distinctions, SQ items, private/native members",
+    "Issued BulkDataURI reference paths and original URI values",
+    "Exact binary part bodies, original MIME header bytes and normalized native HTTP headers",
+    "Native Warning/206/legacy204 responses without automatic report or next-page retrieval",
+    "Actual response transfer syntax or null; no requested-syntax labeling or positional part-to-frame assumption"
+  ],
+  "authorization": [
+    "Explicit service base, HTTPS or explicit numeric loopback, no redirect/cookie/referrer/cache",
+    "Metadata UID identity binding; captured selector survives host mutation",
+    "Bulk URI reads require same-client issued handles and explicit none/bearer policy",
+    "External download prefix and token recipient prefix are separate permissions",
+    "Metadata/native URI mutations cannot retarget private issued reference records"
+  ],
+  "sourceFiles": [
+    {
+      "path": "src/integrations/dicomweb/client.ts",
+      "sha256": "52e6fad410caf1408b1307efb950254c6b22cd0e445523dede7b1cdf77f99233"
+    },
+    {
+      "path": "src/integrations/dicomweb/model.ts",
+      "sha256": "ded9c32edd0968f938b2cc7714fde03350a958402f3fa0525a75cf5e6b76ebb3"
+    },
+    {
+      "path": "src/integrations/dicomweb/multipart.ts",
+      "sha256": "a9a0f63c639e1b613deb92ef711a70539ae6ee632dd34076dd0f2521244f3428"
+    },
+    {
+      "path": "src/clinical/transfer.ts",
+      "sha256": "7824e6789585ba532ddeb732fbc62c344b15ce10604a9c322924f10f1ca32925"
+    },
+    {
+      "path": "src/clinical/dicomweb.ts",
+      "sha256": "0babef985a1e2a899c4f25bebdc1e7bc9f434beed2b4301c2cf2b3cf141610a3"
+    }
+  ],
+  "sources": [
+    "https://dicom.nema.org/medical/dicom/current/output/chtml/part18/chapter_10.html",
+    "https://dicom.nema.org/medical/dicom/current/output/chtml/part18/sect_10.4.html",
+    "https://dicom.nema.org/medical/dicom/current/output/chtml/part18/sect_10.6.html",
+    "https://dicom.nema.org/medical/dicom/current/output/chtml/part18/sect_F.2.2.html",
+    "https://dicom.nema.org/medical/dicom/current/output/chtml/part18/sect_F.2.3.html",
+    "https://dicom.nema.org/medical/dicom/current/output/chtml/part18/sect_F.2.5.html",
+    "https://dicom.nema.org/medical/dicom/current/output/chtml/part18/sect_8.7.3.5.2.html",
+    "https://www.rfc-editor.org/rfc/rfc2046.html#section-5.1.1"
+  ],
+  "remaining": [
+    "Live PACS/vendor/private profile/auth/CORS acceptance",
+    "STOW-RS writes/update/delete and DIMSE transport",
+    "Rendered/thumbnail/MPR/volume resources and XML metadata",
+    "Part10 and compressed pixel/video decoding, calibration/orientation/waveform interpretation",
+    "Full IOD/VM/numeric-domain/dictionary/conformance validation",
+    "Automatic paging/checkpoints, archive import persistence and sub-part streaming",
+    "MIME folded headers, delimiter transport padding and encoded/nested MIME decoding"
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "id": "tekscan",
+  "name": "Tekscan observed MOVIE ASCII exports",
+  "kind": "integration",
+  "guide": "../../../TEKSCAN-AUDIT.md",
+  "routes": [
+    {
+      "kind": "file",
+      "status": "Selected Tekscan baseline3/3 complete:observed MOVIE ASCII parser,typed profile/activity/explicit-unit pressure,native .api,and host-fixed readonly Node worker/HTTP. Final source/model/resource audit adds custom-connector geometry/frame/completion fences and 8192-frame demand/reference-identity checks.34focused tests,strict core/Node hints,514public-reference frames/500556cells,actual browser workers/HTTP and acknowledged/forced cleanup. Overall partial/contract-gated:direct SDK/DRT/.FSX and unobserved current exporters/models remain separate;physical acceptance is priority1,last.",
+      "sources": [
+        "types.ts",
+        "options.ts",
+        "movie.ts",
+        "device.ts",
+        "../../../../health-codec-node/src/integrations/tekscan/device.mjs",
+        "../../../../health-codec-node/src/integrations/tekscan/client.mjs",
+        "../../../../health-codec-node/src/integrations/tekscan/worker.mjs"
+      ],
+      "entrypoints": [
+        "health-codec/files/tekscan",
+        "health-codec-node/tekscan"
+      ]
+    }
+  ],
+  "shared": [
+    {
+      "path": "../../files/text-lines.ts",
+      "description": "Canonical bounded UTF8 random-access reader shared with Novel/Moticon;deadlines,abort,exclusive range reads and host-owned external source."
+    },
+    {
+      "path": "../../api/pull.ts",
+      "description": "One canonical exclusive demand cursor,typed getters/raw,late setup fences and finite frame completion."
+    },
+    {
+      "path": "../../../../health-codec-node/src/transports/files/binary-file.mjs",
+      "description": "Existing readonly regular-file owner,exact bounded ranges and FD identity/size/mtime checks;no whole-file filesystem cache."
+    },
+    {
+      "path": "../../../../health-codec-node/src/transports/files/file-worker.mjs",
+      "description": "Canonical readonly parser-worker lifecycle shared with AMTI;Tekscan native frame decoding and stats remain integration-specific."
+    }
+  ],
+  "commonHandles": [
+    {
+      "name": "tekscanMovieDevice",
+      "source": "device.ts",
+      "import": "health-codec/files/tekscan"
+    },
+    {
+      "name": "tekscanMovieDevice",
+      "source": "../../../../health-codec-node/src/integrations/tekscan/device.mjs",
+      "import": "health-codec-node/tekscan"
+    }
+  ]
+}

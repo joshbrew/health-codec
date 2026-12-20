@@ -1,0 +1,13 @@
+import {readFile,writeFile} from 'node:fs/promises';
+const folder=new URL('../src/integrations/atellica/',import.meta.url),schema=JSON.parse(await readFile(new URL('fields.json',folder),'utf8'));
+const name=k=>'Atellica'+k.split('-').map(s=>s[0].toUpperCase()+s.slice(1)).join('')+'Fields';
+let out="// Generated from the owned factual fields.json inventory. Regenerate with scripts/generate-atellica-types.mjs.\nimport type {AstmField,AstmRecord,AstmMessage} from '../astm/types.js';\n";
+for(const [kind,{fields}] of Object.entries(schema.records))out+=`export interface ${name(kind)} {\n`+fields.map(({name,position,doc})=>`  /** ${kind} field${position}. ${doc} */\n  readonly ${name}:AstmField;\n`).join('')+'}\n';
+out+='export interface AtellicaNativeFieldMap {\n'+Object.keys(schema.records).map(k=>`  readonly '${k}':${name(k)};\n`).join('')+'}\n';
+out+=`export type AtellicaRecordKind=keyof AtellicaNativeFieldMap;\nexport type AtellicaRecord={readonly [K in AtellicaRecordKind]:{readonly kind:K;readonly native:AtellicaNativeFieldMap[K];readonly record:AstmRecord;/** Index of the structural parent record in this message,not patient identity. */readonly parentRecordIndex:number|null}}[AtellicaRecordKind];\n`;
+out+=`export interface AtellicaMessage {readonly profile:'atellica-lis-rev12';readonly records:readonly AtellicaRecord[];readonly original:AstmMessage;}\n`;
+out+=`export interface AtellicaResult {readonly recordIndex:number;readonly patientRecordIndex:number;readonly orderRecordIndex:number;readonly sampleKind:'quality-control'|'calibration'|'patient-or-unspecified'|'ambiguous';readonly native:AtellicaResultFields;readonly commentRecordIndices:readonly number[];/** Native SetID is scoped to this message/instrument,not globally unique. */readonly test:{readonly manufacturerCode:string|undefined;readonly dilutionProtocol:string|undefined;readonly dilutionCoefficient:string|undefined;readonly replicate:string|undefined;readonly aspect:string|undefined;readonly setId:string|undefined};}\n`;
+await writeFile(new URL('models.ts',folder),out);
+const mapping=Object.fromEntries(Object.entries(schema.records).map(([kind,{fields}])=>[kind,Object.fromEntries(fields.map(f=>[f.name,f.position]))]));
+await writeFile(new URL('field-map.ts',folder),'// Generated from fields.json;no runtime JSON load.\nexport const atellicaFields='+JSON.stringify(mapping,null,2)+' as const;\n');
+console.log(JSON.stringify({recordKinds:Object.keys(mapping).length,fieldMappings:Object.values(mapping).reduce((n,v)=>n+Object.keys(v).length,0)}));

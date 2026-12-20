@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "id": "openhaptics",
+  "name": "OpenHaptics selected monitoring4/4",
+  "kind": "integration",
+  "guide": "../../../OPENHAPTICS-SERVER.md",
+  "routes": [
+    {
+      "kind": "native",
+      "status": "Pure pinned HD/HL native contracts:two reviewed SDK artifacts,122 function descriptors per profile and49 selected typed getter receipt formats. Core import loads no backend.",
+      "sources": [
+        "native-catalog.ts",
+        "reads.ts",
+        "source.json",
+        "NOTICE"
+      ],
+      "entrypoints": [
+        "health-codec/local/openhaptics"
+      ]
+    },
+    {
+      "kind": "native",
+      "status": "Selected software monitoring baseline4/4:optional native49-format host,typed common getters/streams/awaited callbacks,and authenticated HTTP/socket registry. Exact audience,host-pinned setup,mandatory byte-serial ownership,status-only RPC,retained cleanup quarantine and strict offline/browser proofs use a synthetic SDK. Vendor SDK/physical/Linux runtime and managed output remain separate.",
+      "sources": [
+        "../../../../health-codec-node/src/integrations/openhaptics/monitor.cpp",
+        "../../../../health-codec-node/src/integrations/openhaptics/monitor.h",
+        "../../../../health-codec-node/src/integrations/openhaptics/bridge.py",
+        "../../../../health-codec-node/src/integrations/openhaptics/client.mjs",
+        "../../../../health-codec-node/src/integrations/openhaptics/options.mjs",
+        "../../../../health-codec-node/src/integrations/openhaptics/read-plan.json",
+        "../../../../health-codec-node/src/integrations/openhaptics/read-plan.inc",
+        "../../../../health-codec-node/src/integrations/openhaptics/README.md",
+        "../../../../health-codec-node/src/openhaptics.mjs",
+        "../../../../health-codec-node/src/openhaptics.d.ts",
+        "../../../../health-codec-node/src/integrations/openhaptics/contract.json",
+        "../../../../health-codec-node/src/integrations/openhaptics/contract.inc",
+        "device-source.json",
+        "../../../../health-codec-node/src/integrations/openhaptics/device.mjs",
+        "../../../../health-codec-node/src/openhaptics-device.mjs",
+        "../../../../health-codec-node/src/openhaptics-device.d.ts",
+        "server-source.json",
+        "../../../../health-codec-node/src/integrations/openhaptics/server.mjs",
+        "../../../../health-codec-node/src/integrations/openhaptics/server.d.ts"
+      ],
+      "entrypoints": [
+        "health-codec-node/openhaptics",
+        "health-codec-node/openhaptics/device",
+        "health-codec-node/openhaptics/server"
+      ]
+    }
+  ],
+  "shared": [
+    {
+      "path": "../../local/native-record.ts",
+      "reason": "Bounded owned-data snapshot without invoking accessors"
+    },
+    {
+      "path": "../../../../health-codec-node/src/transports/process/wire-process.mjs",
+      "reason": "Bounded canonical-wire native process IPC"
+    },
+    {
+      "path": "../../../../health-codec-node/src/transports/process/native-validation.mjs",
+      "reason": "Owned configuration snapshots without accessor execution"
+    },
+    {
+      "path": "../../../../health-codec-node/src/transports/process/python/health_wire.py",
+      "reason": "Canonical Python health-wire codec"
+    },
+    {
+      "path": "../../../../health-codec-node/src/native/lifecycle.mjs",
+      "reason": "Worker-owned startup and actual-exit cleanup registry"
+    },
+    {
+      "path": "../../api/pull.ts",
+      "reason": "Canonical demand-driven common getter/stream ownership and shared consumer credit"
+    },
+    {
+      "path": "../../api/index.ts",
+      "reason": "Typed common coordinator,batches,cancellation and canonical health payloads"
+    },
+    {
+      "path": "../../../../health-codec-node/src/server.mjs",
+      "reason": "Existing authenticated service-local resource ownership,reauthorization and retained quarantine"
+    },
+    {
+      "path": "../../../../health-codec-node/src/server/device-worker.mjs",
+      "reason": "Existing canonical RPC worker,host-pinned controls and cleanup evidence review"
+    }
+  ],
+  "commonHandles": [
+    {
+      "name": "openHapticsDevice",
+      "source": "../../../../health-codec-node/src/integrations/openhaptics/device.mjs",
+      "import": "health-codec-node/openhaptics/device"
+    }
+  ]
+}

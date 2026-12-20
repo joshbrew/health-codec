@@ -1,0 +1,6 @@
+Independent health-codec adapter. The host supplies its optional Capacitor plugin;
+no Ionic runtime,native implementation or SDK is copied/bundled in this entry.
+Referenced @capacitor/haptics8.0.2 and Capacitor core8.0.0 sources are MIT-licensed.
+Exact repository revisions and source roles are recorded in source.json.
+Published packages are used only by development compatibility proofs.
+The mobile bridge icon is an original CC0 glyph,not an official Ionic logo.

@@ -1,0 +1,12 @@
+import {readFile,writeFile} from 'node:fs/promises';
+const folder=new URL('../src/integrations/cobas-c311/',import.meta.url),schema=JSON.parse(await readFile(new URL('fields.json',folder),'utf8'));
+const name=k=>'CobasC311'+k.split('-').map(s=>s[0].toUpperCase()+s.slice(1)).join('')+'Fields';
+let out="// Generated from the owned factual fields.json inventory. Regenerate with scripts/generate-cobas-c311-types.mjs.\nimport type {AstmField,AstmRecord,AstmMessage} from '../astm/types.js';\n";
+for(const [kind,{fields}] of Object.entries(schema.records))out+=`export interface ${name(kind)} {\n`+fields.map(({name,position,doc})=>`  /** ${kind} field${position}. ${doc} */\n  readonly ${name}:AstmField;\n`).join('')+'}\n';
+out+='export interface CobasC311NativeFieldMap {\n'+Object.keys(schema.records).map(k=>`  readonly '${k}':${name(k)};\n`).join('')+'}\n';
+out+=`export type CobasC311RecordKind=keyof CobasC311NativeFieldMap;\nexport type CobasC311Record={readonly [K in CobasC311RecordKind]:{readonly kind:K;readonly native:CobasC311NativeFieldMap[K];readonly record:AstmRecord;/** Index of the structural parent record in this message,not patient identity. */readonly parentRecordIndex:number|null}}[CobasC311RecordKind];\n`;
+out+=`export interface CobasC311Message {readonly profile:'cobas-c311-new-mode-v1.3';readonly records:readonly CobasC311Record[];readonly original:AstmMessage;}\n`;
+await writeFile(new URL('models.ts',folder),out);
+const mapping=Object.fromEntries(Object.entries(schema.records).map(([kind,{fields}])=>[kind,Object.fromEntries(fields.map(f=>[f.name,f.position]))]));
+await writeFile(new URL('field-map.ts',folder),'// Generated from fields.json;no runtime JSON load.\nexport const cobasC311Fields='+JSON.stringify(mapping,null,2)+' as const;\n');
+console.log(JSON.stringify({recordKinds:Object.keys(mapping).length,fieldMappings:Object.values(mapping).reduce((n,v)=>n+Object.keys(v).length,0)}));

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-10-28",
+  "status": "partial_gated",
+  "implemented": {
+    "profile": "radical7-service-4649a",
+    "document": "13928/4649A-0307 section5.12",
+    "transport": "host-selected read-only9600/8N1/no-handshake serial",
+    "framing": "caller-confirmed CRLF or LF,not inferred from printed sample",
+    "expectedKeys": ["SN", "SPO2", "BPM", "PI", "SPCO", "SPMET", "DESAT", "PIDELTA", "PVI", "ALARM", "EXC"],
+    "commonGetters": ["getOxygenSaturation", "getHeartRate"],
+    "nativeTools": ".api.connection().read()/stats()/close()",
+    "raw": ["owned body bytes", "exact field tokens", "unknown fields", "unresolved native calendar", "host receipt clock", "local accepted order"],
+    "quality": "opaque native masks;no validity/alert interpretation",
+    "runtimeDependencies": [],
+    "verification": "manufacturer missing-value sample plus synthetic framing/lifecycle/typing;physical and current firmware acceptance pending"
+  },
+  "routes": [
+    {"id": "mightysat-healthkit", "status": "existing-generic-route", "requirements": "Native permission bridge,host-observed publisher ID,app actually writing records;no assumed raw waveform", "source": "https://www.masimo.com/products/wearables/mightysatrx/professional-health/"},
+    {"id": "mightysat-direct-ble", "status": "contract-unavailable", "requirements": "Authorized model/firmware-specific GATT/wire or SDK contract;no guessed SIG/UUID support"},
+    {"id": "mightysat-csv", "status": "schema-unavailable", "requirements": "Actual deidentified native export/schema with columns,units and clock context;export existence alone is insufficient"},
+    {"id": "safetynet-radius", "status": "access-gated", "requirements": "Approved sensor/cloud data access,authorization and schema contract", "source": "https://www.mymasimo.com/products/masimo-safetynet/support/"},
+    {"id": "root-moc9", "status": "access-gated", "requirements": "Partner SDK/documentation and distribution rights", "source": "https://www.masimo.com/company/news/news-media/2017/"},
+    {"id": "other-monitor-modes", "status": "not-implemented", "requirements": "Separate exact mode/firmware/dock specification;no ASCII1 fallback"}
+  ],
+  "sources": [
+    {"url": "https://manualmachine.com/masimo/radical7/7457007-service-manual/", "kind": "manufacturer-authored-manual-mirror", "document": "13928/4649A-0307 section5.12", "redistributed": false},
+    {"url": "https://techdocs.masimo.com/globalassets/techdocs/pdf/lab-5475j_master.pdf", "kind": "manufacturer-current-operator-manual", "scope": "dock/output restrictions,not older wire parity", "redistributed": false}
+  ],
+  "notClaimed": ["MightySat direct wireless", "SafetyNet endpoints", "raw PPG", "clinical event/mask meaning", "authenticated patient identity", "UTC mapping", "current firmware compatibility", "physical acceptance"]
+}

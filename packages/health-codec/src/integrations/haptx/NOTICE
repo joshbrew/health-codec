@@ -1,0 +1,9 @@
+Independent functional schema/type and validation implementation.
+
+The research interface contract is referenced from NU-Haptics-Lab/haptx_interfaces at commit 7b75c2d4a8bb7d4b0161f771124d390bf11e2731. That repository's package.xml contains a TODO license declaration;its implementations,comments,images and package sources are not redistributed here. Functional message field names and primitive layouts inform these independent types.
+
+Standard ROS2 message field contracts are referenced from ros2/common_interfaces and ros2/rcl_interfaces at the commits recorded in source.json. No ROS runtime or generated message implementation is redistributed.
+
+No HaptX SDK,header,licensed documentation,vendor implementation,binary,device firmware,credentials or trademark logo is included. The local icon is an original coverage marker. Public research messages are not a vendor SDK ABI or device protocol certification.
+
+The separate optional Node ROS host is independently implemented against public rclnodejs2.2.0 APIs at commit f83bb1fd3f66e53f469197802d9c3c13c090a409. No rclnodejs runtime,source implementation,generated bindings or ROS dependency is redistributed. Its optional installation is performed explicitly by the host application. Reference paths and hashes are recorded in source.json.

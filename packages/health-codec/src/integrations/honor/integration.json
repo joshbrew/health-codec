@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "id": "honor",
+  "name": "HONOR Health Kit",
+  "kind": "integration",
+  "guide": "../../../HONOR.md",
+  "routes": [
+    {
+      "kind": "cloud",
+      "status": "Selected public software3/3:four signed native reads,ten common getters,seventeen published row projections with exact observed collection names,and optional confidential account/owner-bound polling. Production app/region/model/data acceptance stays separate.",
+      "sources": [
+        "cloud/client.ts",
+        "cloud/models.ts",
+        "device.ts",
+        "source.json",
+        "cloud/auth.ts",
+        "cloud/provider.ts",
+        "account-source.json",
+        "../../../HONOR-ACCOUNT.md",
+        "cloud/records.ts",
+        "final-source.json",
+        "../../../HONOR-FINAL.md"
+      ],
+      "entrypoints": [
+        "health-codec/cloud/honor",
+        "health-codec/cloud/honor/account"
+      ]
+    },
+    {
+      "kind": "native",
+      "status": "Reviewed native SDK1.1.0.300/app17.5.0.302+/Android8+phone-tablet/mainland-China and enterprise signed-app gates;realtime contracts recorded. Native acquisition backend not shipped or claimed.",
+      "sources": [
+        "final-source.json",
+        "../../../HONOR-FINAL.md"
+      ],
+      "entrypoints": []
+    },
+    {
+      "kind": "native-history",
+      "status": "No authoritative HONOR publisher/type sharing matrix established;canonical stores only for actually present authorized provenance. No unsupported brand wrapper.",
+      "sources": [
+        "final-source.json",
+        "../../../HONOR-FINAL.md"
+      ],
+      "entrypoints": []
+    },
+    {
+      "kind": "file",
+      "status": "Account archive schema remains unestablished;no guessed native CSV/JSON parser.",
+      "sources": [
+        "final-source.json",
+        "../../../HONOR-FINAL.md"
+      ],
+      "entrypoints": []
+    }
+  ],
+  "shared": [
+    {
+      "path": "../../cloud/types.ts",
+      "description": "Existing host-owned CloudContext request boundary;no duplicate fetch/poller or storage format."
+    },
+    {
+      "path": "../../api/index.ts",
+      "description": "Canonical common workflow, cancellation, metric envelopes and native .api."
+    }
+  ],
+  "commonHandles": [
+    {
+      "name": "honorDevice",
+      "source": "device.ts",
+      "import": "health-codec/cloud/honor"
+    }
+  ]
+}

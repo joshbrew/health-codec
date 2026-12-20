@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-11-02",
+  "integration": "android-haptics",
+  "route": "direct-vibrator",
+  "status": "source-implemented",
+  "sdkCompiled": true,
+  "dexCompiled": true,
+  "androidRuntimeExecuted": false,
+  "physicalAndroid": false,
+  "scope": "One-shot/waveform/all4 predefined/all8 primitive/repeating effects;SDK gates;raw ordered support/durations and Android30 reliability;audio/vibration namespaces;native worker/process lease/lifecycle/expiry/cancel cleanup;typed common/native handles. Injected direct transport;stock View frame route stays UI-specific. SDK/D8 source compiled,Android runtime/output unverified.",
+  "sources": [
+    {
+      "title": "haptics-apis",
+      "url": "https://developer.android.com/develop/ui/views/haptics/haptics-apis?hl=en",
+      "sha256": "4df4b7a456a754455cbf98cc6cd5d5ecd299b27eb536fe13bc1fc0c580e8c755"
+    },
+    {
+      "title": "Vibrator",
+      "url": "https://developer.android.com/reference/android/os/Vibrator?hl=en",
+      "sha256": "650165cae15076cdde9b61d915a2bdb3a7c232fd30969ada353a59f91fe938cf"
+    },
+    {
+      "title": "VibrationEffect",
+      "url": "https://developer.android.com/reference/android/os/VibrationEffect?hl=en",
+      "sha256": "2cfe1f08d63cb6e105af700566e5afc89085816257f54f79d797907b7902f6a6"
+    }
+  ],
+  "additionalReferences": [
+    "https://developer.android.com/reference/android/os/VibrationEffect.Composition",
+    "https://developer.android.com/reference/android/os/VibrationAttributes",
+    "https://developer.android.com/reference/android/media/AudioAttributes"
+  ],
+  "contract": {
+    "minimumSdk": 26,
+    "predefinedMinimumSdk": 29,
+    "compositionMinimumSdk": 30,
+    "primitiveDurationsMinimumSdk": 31,
+    "vibrationAttributesOverloadMinimumSdk": 33,
+    "repeatingAndDelayTypeMinimumSdk": 36,
+    "predefinedEffectIds": [
+      0,
+      1,
+      2,
+      5
+    ],
+    "primitiveIds": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "sdk31PrimitiveIds": [
+      2,
+      3,
+      8
+    ],
+    "effectSupportCodes": {
+      "unknown": 0,
+      "yes": 1,
+      "no": 2
+    },
+    "sdk30IndividualPrimitiveResultsReliable": false,
+    "nativeZeroDurationPreserved": true,
+    "orderedSupportQueries": true,
+    "attributesNamespacesSeparate": true,
+    "rawSdkExceptions": true,
+    "nativeWorker": true,
+    "idleWorkerTimeoutSeconds": 15,
+    "maxOrdinaryNativeRequests": 15,
+    "reservedCloseSlot": true,
+    "coalescedLifecycleSlot": true,
+    "maxWaveformEntries": 4096,
+    "maxCompositionPrimitives": 256,
+    "maxSupportIds": 64,
+    "boundedRequestSnapshots": true,
+    "separatePolicySnapshot": true,
+    "mandatoryNativeAuthorization": true,
+    "receiverDeadline": true,
+    "maximumFutureDeadlineMs": 60000,
+    "exactSessionCleanup": true,
+    "lifecycleEpochFence": true,
+    "globalDirectTargetLease": true,
+    "nativeCancelBeforeRelease": true,
+    "cancelFailureQuarantine": true,
+    "fullNativeWorkerEscape": true,
+    "completion": false,
+    "physicalOutput": "unknown",
+    "nativeCancelAcknowledgementNotPhysicalMeasurement": true,
+    "nativeClocksSeparate": true,
+    "stockViewFrameChannelSupportsActuator": false,
+    "injectedTransport": true,
+    "coreNativeDependency": false,
+    "automaticReplay": false,
+    "idlePolling": false,
+    "sharedDirectManagerLease": true,
+    "canonicalNativeActuatorWorker": true,
+    "canonicalPerTargetCapabilities": true,
+    "canonicalRuntimeErrorIdentity": true
+  },
+  "remaining": [
+    "Next:Windows input haptics",
+    "Then Meta/OpenXR haptic rendering and parent ownership/resource/server source review",
+    "Priority1,last:Gradle/AAR/APK/Android runtime/OEM/phone/watch/settings/background/lifecycle/topology/clock/output/latency acceptance"
+  ],
+  "currentTransportGuide": "../../../ANDROID-FINAL.md"
+}

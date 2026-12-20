@@ -1,0 +1,143 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-10-30",
+  "status": "selected-baseline-audited-with-explicit-gates",
+  "selectedImplementationSteps": 6,
+  "totalImplementationSteps": 6,
+  "runtimeEntry": "health-codec/files/resmed",
+  "profileRegistry": "resmedEdfProfiles",
+  "profiles": {
+    "BRP": [
+      "flow",
+      "maskPressure",
+      "respiratoryEventCodes"
+    ],
+    "TCV": [
+      "respiratoryEventCodes"
+    ],
+    "PLD": [
+      "maskPressure",
+      "nativePressure",
+      "leak",
+      "respiratoryRate",
+      "minuteVentilation",
+      "tidalVolume",
+      "inspiratoryExpiratoryRatio",
+      "snore",
+      "flowLimitation",
+      "inspiratoryTime",
+      "expiratoryTime",
+      "targetVentilation",
+      "inspiratoryPressure",
+      "expiratoryPressure",
+      "alveolarMinuteVentilation",
+      "spontaneousCycleRatio",
+      "spontaneousTriggerRatio"
+    ],
+    "SAD": [
+      "pulse",
+      "oxygenSaturation"
+    ],
+    "SA2": [
+      "pulse",
+      "oxygenSaturation"
+    ],
+    "EVE": [],
+    "CSL": []
+  },
+  "uniqueAsciiLabelsAudited": 60,
+  "sourceFacts": [
+    {
+      "url": "https://gitlab.com/CrimsonNape/oscar-sql/-/blob/58bfe121498d1e0059ac3b697a8c4c0698117110/oscar/SleepLib/loader_plugins/resmed_loader.cpp",
+      "sha256": "4d2d4eb506cc8a2239648cc2b5f6696a780098f9e0a8027d2548691e10805465",
+      "scope": "SA2/SAD routing,exact selected label registry,AEV unhandled,CRC files copied/Crc16 skipped;no vendor CRC validation or copied implementation"
+    },
+    {
+      "url": "https://github.com/m-kozlowski/airbreak-plus/blob/355090e03913bf8703b1936073ea242add60fb19/docs/as11/edf_signals.md",
+      "sha256": "c350fe2929b3ea3f1b82678eee86b6216c479ca2afe3e0bb0226485a6a9c8087",
+      "scope": "Stock TCV standalone sampled code export and exact PLD Ti.2s label;stock-vs-patched/superset provenance retained. No firmware tools,patched 134-row assumptions or numeric enum remapping imported"
+    },
+    {
+      "url": "https://compression.spec.whatwg.org/",
+      "scope": "Platform gzip/DEFLATE/header validation;independent final aggregate CRC32/ISIZE and byte/ratio fences added. Member boundaries are not inferred"
+    },
+    {
+      "url": "https://www.rfc-editor.org/rfc/rfc1952",
+      "scope": "Gzip trailer CRC32/ISIZE little-endian format facts,not vendor .crc/Crc16 semantics"
+    },
+    {
+      "url": "https://www.resmed.com.au/hubfs/ResMed%20-%20ANZ%20-%202022/AirSense%2010%20SD%20Card%20Data%20Transfer%20Instructions%20Using%20Email%20-%20WS.pdf",
+      "scope": "Official Identification.crc presence alongside TGT/STR;no inferred covered content or checksum algorithm"
+    }
+  ],
+  "implemented": [
+    "BRP/TCV/PLD/SAD/SA2 explicit typed numeric profiles",
+    "EVE/CSL uninterpreted native EDF annotation profiles",
+    "STR selected summaries/settings with all duplicate/unknown native data",
+    "JSON/TGT reported Identification metadata",
+    "lazy indexed card/header and closed-positive-mask local session association",
+    "bounded native gzip preparation inside canonical EDF lifetime;final aggregate CRC32/ISIZE validated",
+    "STR.crc,Identification.crc and detail-sidecar bounded opaque reads with explicit candidate paths",
+    "AEV header inventory only",
+    "closed owner clears parser/decoded state and readiness promise carries no parser buffers"
+  ],
+  "gates": [
+    {
+      "id": "vendor-crc",
+      "status": "source-contract-needed",
+      "preserved": "sidecar raw bytes,all filename candidates,Crc16 header/signed words/raw bytes",
+      "notClaimed": "vendor CRC polynomial/seed/reflection/byte coverage/endian/firmware semantics or device authentication",
+      "nextRequirement": "Documented vendor algorithm/coverage and independent good/bad reference vectors for each selected firmware family"
+    },
+    {
+      "id": "unstandard-headers",
+      "status": "source-contract-needed",
+      "preserved": "strict normal EDF raw headers/data for accepted files;host selected source remains untouched on rejection",
+      "notClaimed": "non-ASCII/overlength/vendor-malformed header repair,localized byte-decoding guesses or invalid-record recovery",
+      "nextRequirement": "Exact encoding/layout and independently checked source files;one separate explicit audited parser/profile policy rather than silent normalization"
+    },
+    {
+      "id": "unresolved-signal-semantics",
+      "status": "source-contract-needed",
+      "preserved": "AEV file/header identity plus unknown Va/empty/other channels in full native records",
+      "notClaimed": "AEV meaning,Va/empty positional names,all firmware STR fields or patched-superset compatibility",
+      "nextRequirement": "Exact stock firmware/schema/units/clock definitions and independent vectors;primary patched rows are not stock-model evidence"
+    },
+    {
+      "id": "session-recovery",
+      "status": "explicit-policy-needed",
+      "preserved": "all clocks,sentinels,zero/open intervals,discontinuities,overlaps and conflicting serial/calendar evidence",
+      "notClaimed": "manufactured noon endpoints,UTC/century/DST/header repair or stitched discontinuous numeric recordings",
+      "nextRequirement": "Model-specific semantics or explicit host recovery policy with raw provenance and independently verified examples"
+    },
+    {
+      "id": "archive-member-layout",
+      "status": "outside-selected-container-scope",
+      "preserved": "full accepted gzip bytes once per native connection,metadata/final aggregate CRC32/size and exact decoded EDF payload",
+      "notClaimed": "general ZIP/TAR extraction,gzip member count/segmentation or portable concatenated-member handling",
+      "nextRequirement": "Separate bounded archive/member parser contract;current path accepts only output whose aggregate matches the final gzip trailer"
+    },
+    {
+      "id": "physical-platform",
+      "status": "deferred-priority-1",
+      "preserved": "synthetic protocol/typing/worker tests and model provenance limits",
+      "notClaimed": "full AirSense/AirCurve/S9/Lumis/firmware compatibility or clinical validity",
+      "nextRequirement": "Real authorized cards/platform acceptance in priority1 after the implementation queue"
+    }
+  ],
+  "validation": {
+    "newFocusedTests": 25,
+    "existingFocusedCoreTests": 136,
+    "totalCoreTests": 161,
+    "acquisitionWorkerHttpTests": 4,
+    "totalFocusedChecks": 165,
+    "strictPublicHints": true,
+    "independentPythonGzipFixtures": true,
+    "primaryHashesVerified": true,
+    "physicalDevice": false,
+    "fullSuiteRerun": false,
+    "runtimeDependencies": 0
+  },
+  "nextPriority": 3,
+  "nextTarget": "philips-pap"
+}

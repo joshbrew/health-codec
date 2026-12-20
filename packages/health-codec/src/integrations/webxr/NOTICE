@@ -1,0 +1,6 @@
+Independent health-codec adapter;no browser/native runtime,driver or upstream
+implementation is bundled. Interface contracts reference W3C/Immersive Web,
+Chromium(BSD-style source license) and Mozilla(MPL-2.0 source license) at the
+exact revisions in source.json. No implementation code from those projects is
+copied into the adapter. The headset icon is an original CC0 glyph,not an
+official browser or headset logo.

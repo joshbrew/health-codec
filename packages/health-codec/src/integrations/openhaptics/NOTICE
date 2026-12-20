@@ -1,0 +1,8 @@
+Independent interface facts and original validation code referencing the official
+OpenHaptics Windows3.5.0 and Linux3.4-0 SDK artifacts from 3D Systems.
+OpenHaptics,Touch,Touch X and Phantom are marks of their respective owners.
+No vendor SDK implementation,header,manual prose,driver,binary or example is redistributed.
+The development generator reads explicitly supplied extracted headers and documents;
+it does not download,install or execute the vendor SDK.
+Users of a future optional native backend obtain their SDK/driver separately and
+are responsible for the vendor's applicable development/deployment licensing.

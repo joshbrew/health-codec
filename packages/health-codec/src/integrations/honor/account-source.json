@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-11-02",
+  "integration": "honor",
+  "scope": "Selected step2/3:confidential account OAuth, cached introspection, revocation tool and canonical owner-bound CloudEngine polling. No actual account/entitlement acceptance.",
+  "sources": [
+    { "role": "Exact authorize endpoint, required openid, space-separated scopes, offline refresh, callback/state fields; PKCE not specified", "url": "https://developer.honor.com/cn/docs/11001/reference/web-authorize" },
+    { "role": "Exact authorization_code POST form, secret, redirect binding and native token output", "url": "https://developer.honor.com/cn/docs/11001/reference/web-code2at" },
+    { "role": "Exact refresh_token POST and output, omission/rotation handling, error codes; sample includes redirect but parameter table does not require it", "url": "https://developer.honor.com/cn/docs/11001/reference/web-rt2at" },
+    { "role": "App/subject/scopes verification; cache same access-token result rather than repeated introspection; NSP_STATUS header", "url": "https://developer.honor.com/cn/docs/11001/reference/web-parse-at" },
+    { "role": "Revocation AT-only form invalidates AT/RT pair; success is empty JSON object, not an empty HTTP body", "url": "https://developer.honor.com/cn/docs/11001/reference/web-revoke" },
+    { "role": "Account service body and NSP_STATUS errors", "url": "https://developer.honor.com/cn/docs/11001/guides/errorcode" },
+    { "role": "Account-domain transition from cloud.hihonor.com to cloud.honor.com documented in 2024; do not use a portal-login redirect as an API contract", "url": "https://developer.honor.com/cn/docs/11001/guides/update-instructions" },
+    { "role": "Health REST versus app/platform scope eligibility remains inconsistent; native/data access review still separate", "url": "https://developer.honor.com/cn/docs/11005/guides/scope" }
+  ],
+  "boundaries": [
+    "Uses exact hnoauth-login.cloud.honor.com account endpoints and original HONOR health read client; no Huawei or application-publishing client_credentials substitution.",
+    "Public confidential authorization/code-exchange references do not document PKCE parameters/S256 enforcement. Explicit declared confidential limitation; no attempted-PKCE downgrade.",
+    "Host login callback must use CloudEngine one-use persisted principal/provider/target/redirect state. Low-level OAuth functions are privileged integration tools, not public unauthenticated HTTP handlers.",
+    "Successful token info is cached per hashed access token until expiry, bounded without evicting valid entries; cache is process-local and private. Restart requires fresh verification; no cached expiry extension. Failed requests may retry.",
+    "Rotated refresh credential is persisted by existing CloudEngine before introspection; verificationPending survives 429 and resumes without another refresh. No unsigned decoded ID Token is used as identity proof.",
+    "Native health JSON is stored directly in canonical CloudProviderRecord.data as a query snapshot, with opaque host query ID and content revision; no new vendor archive format, invented sample identity/deletion or completeness inference.",
+    "Explicit history floors including per-feed override preserve original first-authorization/calendar/region rules as provider entitlement, not guessed UTC retention. No hidden pagination, truncation or automatic size-bisection.",
+    "Rate policy is explicitly supplied by the host; minimum interval default is host safety policy, not a published HONOR quota. Shared 429/Retry-After, deadlines, byte/request limits and abort handling remain authoritative.",
+    "Native revocation tool and local engine disconnect/purge are distinct: local removal must happen even if remote revocation fails. Full/specific scope changes need user reauthorization; no invented remote per-scope revoke endpoint.",
+    "Shared transport now retains bounded lowercase nsp_status alongside its existing header allowlist; cookies/other headers remain excluded. Non-success HTTP status handling remains the existing engine policy.",
+    "No real HONOR account, native SDK, watch/phone/firmware/model or production approval is validated. Physical/accounts remain priority1,last."
+  ]
+}

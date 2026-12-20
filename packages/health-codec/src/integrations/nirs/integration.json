@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "nirs",
+  "name": "Near-infrared / fNIRS LSL",
+  "kind": "integration",
+  "guide": "../../../NIRS.md",
+  "routes": [
+    {
+      "kind": "native",
+      "status": "explicit LSL route and typed NIRS semantics;vendor/hardware acceptance pending",
+      "sources": [
+        "lsl.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/nirs",
+        "health-codec-node/nirs"
+      ]
+    }
+  ],
+  "shared": [],
+  "commonHandles": [
+    {
+      "name": "nirsDevice",
+      "source": "lsl.ts",
+      "import": "health-codec/local/nirs"
+    }
+  ]
+}

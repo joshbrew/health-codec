@@ -1,0 +1,6 @@
+Independent health-codec Gamepad adapter. No upstream runtime or driver is bundled.
+Browser interface contracts are referenced from W3C's Gamepad specification and
+Chromium's native IDL at the exact revisions in source.json. Chromium's interface
+source identifies Copyright 2017 The Chromium Authors,BSD-style source license;
+W3C specification attribution remains with W3C and its contributors.
+This repository's Gamepad icon is an original CC0 glyph,not an official vendor logo.

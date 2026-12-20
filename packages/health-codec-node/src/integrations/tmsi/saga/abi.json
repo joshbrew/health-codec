@@ -1,0 +1,828 @@
+{
+  "profile": "tmsi-saga-python-interface-5.3.0.0-c",
+  "source": {
+    "commit": "a681b36e4ba7eb8c64a78453f740fad654dc1627",
+    "files": [
+      {
+        "path": "saga_API.py",
+        "sha256": "ffa10c0094a339289688800c8eb7b9adbffad560c6e9cee7a50d86fce98ef8ee"
+      },
+      {
+        "path": "saga_API_structures.py",
+        "sha256": "5453fc0b8bbf72548ece9402ffbe5901cf4d38d38e3fb77d6db097eb664bc477"
+      },
+      {
+        "path": "saga_API_enums.py",
+        "sha256": "47159a36617bd56d48c0ff9a42a5c5ec7359cde3f50dd2e27cc5c4e9be98c30c"
+      }
+    ]
+  },
+  "structures": {
+    "TMSiDevList": {
+      "pack": 2,
+      "fields": [
+        [
+          "TMSiDeviceID",
+          "u16"
+        ],
+        [
+          "DSSerialNr",
+          "u32"
+        ],
+        [
+          "DRAvailable",
+          "u16"
+        ],
+        [
+          "DRSerialNr",
+          "u32"
+        ]
+      ]
+    },
+    "TMSiDevStatReport": {
+      "pack": 2,
+      "fields": [
+        [
+          "DSSerialNr",
+          "u32"
+        ],
+        [
+          "DRSerialNr",
+          "u32"
+        ],
+        [
+          "DSInterface",
+          "u16"
+        ],
+        [
+          "DRInterface",
+          "u16"
+        ],
+        [
+          "DSDevAPIVersion",
+          "u16"
+        ],
+        [
+          "DRAvailable",
+          "u16"
+        ],
+        [
+          "NrOfBatteries",
+          "u16"
+        ],
+        [
+          "NrOfChannels",
+          "u16"
+        ]
+      ]
+    },
+    "TMSiDevFullStatReport": {
+      "pack": 2,
+      "fields": [
+        [
+          "DSSerialNr",
+          "u32"
+        ],
+        [
+          "DRSerialNr",
+          "u32"
+        ],
+        [
+          "DRWiFiPaired",
+          "u32"
+        ],
+        [
+          "KeepAliveTimeout",
+          "i16"
+        ],
+        [
+          "PowerState",
+          "u16"
+        ],
+        [
+          "DSTemp",
+          "i16"
+        ],
+        [
+          "DRTemp",
+          "i16"
+        ]
+      ]
+    },
+    "TMSiDevBatReport": {
+      "pack": 2,
+      "fields": [
+        [
+          "BatID",
+          "i16"
+        ],
+        [
+          "BatTemp",
+          "i16"
+        ],
+        [
+          "BatVoltage",
+          "i16"
+        ],
+        [
+          "BatRemainingCapacity",
+          "i16"
+        ],
+        [
+          "BatFullChargeCapacity",
+          "i16"
+        ],
+        [
+          "BatAverageCurrent",
+          "i16"
+        ],
+        [
+          "BatTimeToEmpty",
+          "i16"
+        ],
+        [
+          "BatStateOfCharge",
+          "i16"
+        ],
+        [
+          "BatStateOfHealth",
+          "i16"
+        ],
+        [
+          "BatCycleCount",
+          "i16"
+        ]
+      ]
+    },
+    "TMSiTime": {
+      "pack": 2,
+      "fields": [
+        [
+          "Seconds",
+          "i16"
+        ],
+        [
+          "Minutes",
+          "i16"
+        ],
+        [
+          "Hours",
+          "i16"
+        ],
+        [
+          "DayOfMonth",
+          "i16"
+        ],
+        [
+          "Month",
+          "i16"
+        ],
+        [
+          "Year",
+          "i16"
+        ],
+        [
+          "WeekDay",
+          "i16"
+        ],
+        [
+          "YearDay",
+          "i16"
+        ]
+      ]
+    },
+    "TMSiDevStorageReport": {
+      "pack": 2,
+      "fields": [
+        [
+          "TotalSizeMB",
+          "u32"
+        ],
+        [
+          "UsedSizeMB",
+          "u32"
+        ]
+      ]
+    },
+    "TMSiDevGetConfig": {
+      "pack": 2,
+      "fields": [
+        [
+          "DRSerialNumber",
+          "u32"
+        ],
+        [
+          "DRDevID",
+          "u16"
+        ],
+        [
+          "NrOfHWChannels",
+          "u16"
+        ],
+        [
+          "NrOfChannels",
+          "u16"
+        ],
+        [
+          "NrOfSensors",
+          "u16"
+        ],
+        [
+          "BaseSampleRateHz",
+          "u16"
+        ],
+        [
+          "AltBaseSampleRateHz",
+          "u16"
+        ],
+        [
+          "ConfiguredInterface",
+          "u16"
+        ],
+        [
+          "InterFaceBandWidth",
+          "i32"
+        ],
+        [
+          "TriggersEnabled",
+          "i16"
+        ],
+        [
+          "RefMethod",
+          "i16"
+        ],
+        [
+          "AutoRefMethod",
+          "i16"
+        ],
+        [
+          "DRSyncOutDiv",
+          "i16"
+        ],
+        [
+          "DRSyncOutDutyCycl",
+          "i16"
+        ],
+        [
+          "DSSyncOutDiv",
+          "i16"
+        ],
+        [
+          "DSSyncOutDutyCycl",
+          "i16"
+        ],
+        [
+          "RepairLogging",
+          "i16"
+        ],
+        [
+          "AmbRecording",
+          "i16"
+        ],
+        [
+          "AvailableRecordings",
+          "i16"
+        ],
+        [
+          "DeviceName",
+          [
+            "char",
+            18
+          ]
+        ]
+      ]
+    },
+    "TMSiDevChDesc": {
+      "pack": 2,
+      "fields": [
+        [
+          "ChannelType",
+          "u16"
+        ],
+        [
+          "ChannelFormat",
+          "u16"
+        ],
+        [
+          "ChanDivider",
+          "i16"
+        ],
+        [
+          "ImpDivider",
+          "i16"
+        ],
+        [
+          "ChannelBandWidth",
+          "i32"
+        ],
+        [
+          "Exp",
+          "i16"
+        ],
+        [
+          "UnitName",
+          [
+            "char",
+            10
+          ]
+        ],
+        [
+          "DefChanName",
+          [
+            "char",
+            10
+          ]
+        ],
+        [
+          "AltChanName",
+          [
+            "char",
+            10
+          ]
+        ]
+      ]
+    },
+    "TMSiDevGetSens": {
+      "pack": 2,
+      "fields": [
+        [
+          "ChanNr",
+          "u16"
+        ],
+        [
+          "IOMode",
+          "i16"
+        ],
+        [
+          "SensorID",
+          "i16"
+        ],
+        [
+          "SensorMetaData",
+          [
+            "i8",
+            128
+          ]
+        ]
+      ]
+    },
+    "TMSiDevSampleReq": {
+      "pack": 2,
+      "fields": [
+        [
+          "SetSamplingMode",
+          "u16"
+        ],
+        [
+          "DisableAutoswitch",
+          "u16"
+        ],
+        [
+          "DisableRepairLogging",
+          "u16"
+        ],
+        [
+          "DisableAvrRefCalc",
+          "u16"
+        ]
+      ]
+    },
+    "TMSiDevImpReq": {
+      "pack": 2,
+      "fields": [
+        [
+          "SetImpedanceMode",
+          "u16"
+        ]
+      ]
+    },
+    "TMSiDevSetConfig": {
+      "pack": 2,
+      "fields": [
+        [
+          "DRSerialNumber",
+          "u32"
+        ],
+        [
+          "NrOfChannels",
+          "u16"
+        ],
+        [
+          "SetBaseSampleRateHz",
+          "u16"
+        ],
+        [
+          "SetConfiguredInterface",
+          "u16"
+        ],
+        [
+          "SetTriggers",
+          "i16"
+        ],
+        [
+          "SetRefMethod",
+          "i16"
+        ],
+        [
+          "SetAutoRefMethod",
+          "i16"
+        ],
+        [
+          "SetDRSyncOutDiv",
+          "i16"
+        ],
+        [
+          "DRSyncOutDutyCycl",
+          "i16"
+        ],
+        [
+          "SetRepairLogging",
+          "i16"
+        ],
+        [
+          "PerformFactoryReset",
+          "i16"
+        ],
+        [
+          "StoreAsDefault",
+          "i16"
+        ],
+        [
+          "WebIfCtrl",
+          "u16"
+        ],
+        [
+          "PinKey",
+          [
+            "i8",
+            4
+          ]
+        ]
+      ]
+    },
+    "TMSiDevSetChCfg": {
+      "pack": 2,
+      "fields": [
+        [
+          "ChanNr",
+          "u16"
+        ],
+        [
+          "ChanDivider",
+          "i16"
+        ],
+        [
+          "AltChanName",
+          [
+            "i8",
+            10
+          ]
+        ]
+      ]
+    },
+    "TMSiDevRecList": {
+      "pack": 2,
+      "fields": [
+        [
+          "RecFileID",
+          "u16"
+        ],
+        [
+          "RecFileName",
+          [
+            "char",
+            32
+          ]
+        ],
+        [
+          "StartTime",
+          "TMSiTime"
+        ],
+        [
+          "StopTime",
+          "TMSiTime"
+        ]
+      ]
+    },
+    "TMSiDevRecDetails": {
+      "pack": 2,
+      "fields": [
+        [
+          "StructID",
+          "i16"
+        ],
+        [
+          "ProtoVer",
+          "i16"
+        ],
+        [
+          "RecFileType",
+          "i16"
+        ],
+        [
+          "RecFileID",
+          "i16"
+        ],
+        [
+          "StorageStatus",
+          "i32"
+        ],
+        [
+          "NoOfSamples",
+          "i32"
+        ],
+        [
+          "RecFileName",
+          [
+            "char",
+            32
+          ]
+        ],
+        [
+          "StartTime",
+          "TMSiTime"
+        ],
+        [
+          "StopTime",
+          "TMSiTime"
+        ],
+        [
+          "ImpAvailable",
+          "i16"
+        ],
+        [
+          "PatientID",
+          [
+            "char",
+            128
+          ]
+        ],
+        [
+          "UserString1",
+          [
+            "char",
+            64
+          ]
+        ],
+        [
+          "UserString2",
+          [
+            "char",
+            64
+          ]
+        ]
+      ]
+    },
+    "TMSiDevImpReport": {
+      "pack": 2,
+      "fields": [
+        [
+          "ChanNr",
+          "u16"
+        ],
+        [
+          "Impedance",
+          "f32"
+        ]
+      ]
+    },
+    "TMSiDevRecCfg": {
+      "pack": 2,
+      "fields": [
+        [
+          "ProtoVer",
+          "i16"
+        ],
+        [
+          "FileType",
+          "i16"
+        ],
+        [
+          "StartControl",
+          "i16"
+        ],
+        [
+          "EndControl",
+          "i32"
+        ],
+        [
+          "StorageStatus",
+          "i32"
+        ],
+        [
+          "InitIdentifier",
+          "i32"
+        ],
+        [
+          "PrefixFileName",
+          [
+            "i8",
+            16
+          ]
+        ],
+        [
+          "StartTime",
+          "TMSiTime"
+        ],
+        [
+          "StopTime",
+          "TMSiTime"
+        ],
+        [
+          "IntervalSeconds",
+          "i16"
+        ],
+        [
+          "IntervalMinutes",
+          "i16"
+        ],
+        [
+          "IntervalHours",
+          "i16"
+        ],
+        [
+          "IntervalDays",
+          "i16"
+        ],
+        [
+          "AlarmTimeCount",
+          "i32"
+        ],
+        [
+          "PreImp",
+          "i16"
+        ],
+        [
+          "PreImpSec",
+          "i16"
+        ],
+        [
+          "PatientID",
+          [
+            "i8",
+            128
+          ]
+        ],
+        [
+          "UserString1",
+          [
+            "i8",
+            64
+          ]
+        ],
+        [
+          "UserString2",
+          [
+            "i8",
+            64
+          ]
+        ]
+      ]
+    }
+  },
+  "functions": {
+    "TMSiGetDeviceList": {
+      "arguments": [
+        "*TMSiDevList",
+        "i32",
+        "u32",
+        "u32"
+      ],
+      "returns": "u32"
+    },
+    "TMSiOpenDevice": {
+      "arguments": [
+        "*handle",
+        "u32",
+        "u32"
+      ],
+      "returns": "u32"
+    },
+    "TMSiCloseDevice": {
+      "arguments": [
+        "handle"
+      ],
+      "returns": "u32"
+    },
+    "TMSiGetDeviceStatus": {
+      "arguments": [
+        "handle",
+        "*TMSiDevStatReport"
+      ],
+      "returns": "u32"
+    },
+    "TMSiGetFullDeviceStatus": {
+      "arguments": [
+        "handle",
+        "*TMSiDevFullStatReport",
+        "*TMSiDevBatReport",
+        "i32",
+        "*TMSiTime",
+        "*TMSiDevStorageReport"
+      ],
+      "returns": "u32"
+    },
+    "TMSiGetDeviceConfig": {
+      "arguments": [
+        "handle",
+        "*TMSiDevGetConfig",
+        "*TMSiDevChDesc",
+        "i32"
+      ],
+      "returns": "u32"
+    },
+    "TMSiGetDeviceSensor": {
+      "arguments": [
+        "handle",
+        "*TMSiDevGetSens",
+        "u32",
+        "*u32"
+      ],
+      "returns": "u32"
+    },
+    "TMSiSetDeviceSampling": {
+      "arguments": [
+        "handle",
+        "*TMSiDevSampleReq"
+      ],
+      "returns": "u32"
+    },
+    "TMSiSetDeviceImpedance": {
+      "arguments": [
+        "handle",
+        "*TMSiDevImpReq"
+      ],
+      "returns": "u32"
+    },
+    "TMSiGetDeviceData": {
+      "arguments": [
+        "handle",
+        "*f32",
+        "u32",
+        "*u32",
+        "*i32"
+      ],
+      "returns": "u32"
+    },
+    "TMSiResetDeviceDataBuffer": {
+      "arguments": [
+        "handle"
+      ],
+      "returns": "u32"
+    }
+  },
+  "wrapperArgtypeTypoCorrected": true,
+  "runtimeVersionExportAvailable": false,
+  "controlFunctions": {
+    "TMSiSetDeviceConfig": {
+      "arguments": [
+        "handle",
+        "*TMSiDevSetConfig",
+        "*TMSiDevSetChCfg",
+        "i32"
+      ],
+      "returns": "u32"
+    },
+    "TMSiSetDeviceRTC": {
+      "arguments": [
+        "handle",
+        "*TMSiTime"
+      ],
+      "returns": "u32"
+    },
+    "TMSiGetDeviceStorageList": {
+      "arguments": [
+        "handle",
+        "*TMSiDevRecList",
+        "u32",
+        "*u32"
+      ],
+      "returns": "u32"
+    },
+    "TMSiGetRecordingFile": {
+      "arguments": [
+        "handle",
+        "u16",
+        "u16",
+        "*TMSiDevRecDetails",
+        "*TMSiDevImpReport",
+        "u32"
+      ],
+      "returns": "u32"
+    },
+    "TMSiGetDeviceAmbConfig": {
+      "arguments": [
+        "handle",
+        "*TMSiDevRecCfg"
+      ],
+      "returns": "u32"
+    },
+    "TMSiSetDeviceAmbConfig": {
+      "arguments": [
+        "handle",
+        "*TMSiDevRecCfg"
+      ],
+      "returns": "u32"
+    }
+  }
+}

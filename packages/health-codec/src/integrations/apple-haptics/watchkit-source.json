@@ -1,0 +1,251 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-11-02",
+  "integration": "apple-haptics",
+  "route": "watchkit-feedback",
+  "status": "source-implemented",
+  "nativeCompiled": false,
+  "physicalWatchKit": false,
+  "scope": "All14 native WatchKit cues,typed common/source API,watchOS9+ endpoint and optional iOS WatchConnectivity/WebKit relay source. Explicit host acquisition/workout policy,native pacing/expiry,session/paired-target ownership;no physical stop/completion or watch browser claim.",
+  "sources": [
+    {
+      "title": "Running workout sessions",
+      "url": "https://developer.apple.com/documentation/HealthKit/running-workout-sessions",
+      "sha256": "5af9186b908d83bae3e6850f9d17cfff2ca0a90b62fbb5aa747da8b7f6dbfb2a"
+    },
+    {
+      "title": "isReachable",
+      "url": "https://developer.apple.com/documentation/WatchConnectivity/WCSession/isReachable",
+      "sha256": "33fcb415643b5aabfd00cae5600d128e776ab7411d8c4619bdbdb0ba9282263e",
+      "platforms": [
+        {
+          "introducedAt": "9.0",
+          "name": "iOS"
+        },
+        {
+          "introducedAt": "9.0",
+          "name": "iPadOS"
+        },
+        {
+          "introducedAt": "9.0",
+          "name": "Mac Catalyst"
+        },
+        {
+          "introducedAt": "1.0",
+          "name": "visionOS"
+        },
+        {
+          "introducedAt": "2.0",
+          "name": "watchOS"
+        }
+      ]
+    },
+    {
+      "title": "sendMessage(_:replyHandler:errorHandler:)",
+      "url": "https://developer.apple.com/documentation/WatchConnectivity/WCSession/sendMessage(_:replyHandler:errorHandler:)",
+      "sha256": "dfbf41350f42440925ff2dcf703a1e7442f5ac8963bbc560a1db3a69a11024c2",
+      "platforms": [
+        {
+          "introducedAt": "9.0",
+          "name": "iOS"
+        },
+        {
+          "introducedAt": "9.0",
+          "name": "iPadOS"
+        },
+        {
+          "introducedAt": "9.0",
+          "name": "Mac Catalyst"
+        },
+        {
+          "introducedAt": "1.0",
+          "name": "visionOS"
+        },
+        {
+          "introducedAt": "2.0",
+          "name": "watchOS"
+        }
+      ]
+    },
+    {
+      "title": "session(_:didReceiveMessage:replyHandler:)",
+      "url": "https://developer.apple.com/documentation/WatchConnectivity/WCSessionDelegate/session(_:didReceiveMessage:replyHandler:)",
+      "sha256": "a41c237d410c05aa1abfd9c48a51c728ad3bdbb607a6fa9fd055d4164a1adf56",
+      "platforms": [
+        {
+          "introducedAt": "9.0",
+          "name": "iOS"
+        },
+        {
+          "introducedAt": "9.0",
+          "name": "iPadOS"
+        },
+        {
+          "introducedAt": "13.0",
+          "name": "Mac Catalyst"
+        },
+        {
+          "introducedAt": "1.0",
+          "name": "visionOS"
+        },
+        {
+          "introducedAt": "2.0",
+          "name": "watchOS"
+        }
+      ]
+    },
+    {
+      "title": "WKApplication",
+      "url": "https://developer.apple.com/documentation/WatchKit/WKApplication",
+      "sha256": "00d893c9b0de987db7a6ac4b0e4835b7bb700ed3e3d458f27c6f85e9ffc6fefe",
+      "platforms": [
+        {
+          "introducedAt": "7.0",
+          "name": "watchOS"
+        }
+      ]
+    },
+    {
+      "title": "applicationState",
+      "url": "https://developer.apple.com/documentation/WatchKit/WKApplication/applicationState",
+      "sha256": "e6e0d018da35ee70e5ac3938e31bd333c10a6c5c973d28ee7ffccb563ba73388",
+      "platforms": [
+        {
+          "introducedAt": "7.0",
+          "name": "watchOS"
+        }
+      ]
+    },
+    {
+      "title": "WKApplicationState",
+      "url": "https://developer.apple.com/documentation/WatchKit/WKApplicationState",
+      "sha256": "41cbb9b51d5e97c4860f07171392b2eb72f5039e0fe2740d95542d34f6a4e933",
+      "platforms": [
+        {
+          "introducedAt": "3.0",
+          "name": "watchOS"
+        }
+      ]
+    },
+    {
+      "title": "applicationState",
+      "url": "https://developer.apple.com/documentation/WatchKit/WKExtension/applicationState",
+      "sha256": "c8cca910847d76f305a966887f4b2d313f38d9c71f79fa5c59de318eb30ac06f",
+      "platforms": [
+        {
+          "deprecatedAt": "9.2",
+          "introducedAt": "3.0",
+          "name": "watchOS"
+        }
+      ]
+    },
+    {
+      "title": "WKHapticType",
+      "url": "https://developer.apple.com/documentation/WatchKit/WKHapticType",
+      "sha256": "831113624de6056f398ab585f3bc0a3fa564c4738710e56ccf9873ed7a591388",
+      "platforms": [
+        {
+          "introducedAt": "2.0",
+          "name": "watchOS"
+        }
+      ]
+    },
+    {
+      "title": "WKHapticType.navigationGenericManeuver",
+      "url": "https://developer.apple.com/documentation/WatchKit/WKHapticType/navigationGenericManeuver",
+      "sha256": "3d42a44acefc7a9fcaa19a9dfe9f45b6b20a5c806763eaaab4a44e481831a69c",
+      "platforms": [
+        {
+          "introducedAt": "7.0",
+          "name": "watchOS"
+        }
+      ]
+    },
+    {
+      "title": "WKHapticType.navigationLeftTurn",
+      "url": "https://developer.apple.com/documentation/WatchKit/WKHapticType/navigationLeftTurn",
+      "sha256": "dabfbce3995876750567533b50b97306b46a1efefa0fc9ed8e4f7ae53123e467",
+      "platforms": [
+        {
+          "introducedAt": "7.0",
+          "name": "watchOS"
+        }
+      ]
+    },
+    {
+      "title": "WKHapticType.navigationRightTurn",
+      "url": "https://developer.apple.com/documentation/WatchKit/WKHapticType/navigationRightTurn",
+      "sha256": "8bb513bf96ab04323d7a2d76a67c5ad3fa6a3d1f34477b488cf3628d251d0f8a",
+      "platforms": [
+        {
+          "introducedAt": "7.0",
+          "name": "watchOS"
+        }
+      ]
+    },
+    {
+      "title": "WKHapticType.underwaterDepthCriticalPrompt",
+      "url": "https://developer.apple.com/documentation/WatchKit/WKHapticType/underwaterDepthCriticalPrompt",
+      "sha256": "0a95a1791a2ba4bc278b01bf67b1e7bd64d8fd29385f1f5a24e377e814fb9199",
+      "platforms": [
+        {
+          "introducedAt": "9.0",
+          "name": "watchOS"
+        }
+      ]
+    },
+    {
+      "title": "WKHapticType.underwaterDepthPrompt",
+      "url": "https://developer.apple.com/documentation/WatchKit/WKHapticType/underwaterDepthPrompt",
+      "sha256": "a55713e1bd9ea83de678084ef9a76f8a048d2755a31fde38ca520b86bb0f0b23",
+      "platforms": [
+        {
+          "introducedAt": "9.0",
+          "name": "watchOS"
+        }
+      ]
+    },
+    {
+      "title": "play(_:)",
+      "url": "https://developer.apple.com/documentation/WatchKit/WKInterfaceDevice/play(_:)",
+      "sha256": "8806d13854d9c4ea0aa03f740b38ddc65c0952c580572123fc908a0af7ca8eeb",
+      "platforms": [
+        {
+          "introducedAt": "2.0",
+          "name": "watchOS"
+        }
+      ]
+    }
+  ],
+  "contract": {
+    "methods": [
+      "open",
+      "play",
+      "snapshot",
+      "close"
+    ],
+    "cueCount": 14,
+    "minimumWatchOS": "9.0",
+    "usesWKApplication": true,
+    "heartRateStateCallbackRequired": true,
+    "defaultHeartRateInterruptionAllowed": false,
+    "defaultMinimumIntervalMs": 100,
+    "maximumFutureDeadlineMs": 60000,
+    "maximumWatchReceiveCredits": 8,
+    "maximumRelaySends": 2,
+    "watchBrowser": false,
+    "physicalStop": false,
+    "completion": false,
+    "outputStop": "unsupported",
+    "implicitWCActivation": false,
+    "delegateReplacement": false,
+    "offlineQueue": false,
+    "automaticReplay": false,
+    "pairedTargetFence": true,
+    "hardRealtimeExpiry": false
+  },
+  "remaining": [
+    "Actual watchOS/iOS SDK builds and real pairing/reachability/workout/app-state/heart-rate interruption/clock skew/settings/output/latency checks:priority1,last"
+  ],
+  "crossRouteSourceReviewComplete": true
+}

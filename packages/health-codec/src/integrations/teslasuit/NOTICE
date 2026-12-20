@@ -1,0 +1,8 @@
+The types,field schemas and function catalog independently describe functional
+contracts published by Teslasuit in its public C API documentation,snapshotted
+2026-11-03. No original documentation prose,SDK implementation,headers,binaries,
+haptic assets or sample implementation is redistributed.
+
+Teslasuit names identify the source technology and do not imply endorsement.
+Actual SDK use/distribution requires the vendor's applicable license and native
+platform contracts. The documentation snapshot is not a detected SDK version.

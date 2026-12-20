@@ -1,0 +1,92 @@
+{
+  "reviewedAt": "2026-10-22",
+  "status": "Read preset profiles implemented; physical sensors and vendor configuration unverified",
+  "source": "Actual installed BrainFlow 5.19.0 BoardController read-only metadata queries; no prepare/start/device discovery",
+  "libraryVersion": "5.19.0",
+  "modelProfiles": [
+    {
+      "id": "callibri-eeg",
+      "boardId": 9,
+      "metrics": {
+        "eeg": {
+          "preset": 0,
+          "field": "eeg_channels"
+        }
+      },
+      "descriptors": [
+        {
+          "preset": 0,
+          "eeg_channels": [
+            1
+          ],
+          "marker_channel": 3,
+          "name": "CallibriEEG",
+          "num_rows": 4,
+          "package_num_channel": 0,
+          "sampling_rate": 250,
+          "timestamp_channel": 2
+        }
+      ]
+    },
+    {
+      "id": "callibri-emg",
+      "boardId": 10,
+      "metrics": {
+        "emg": {
+          "preset": 0,
+          "field": "emg_channels"
+        }
+      },
+      "descriptors": [
+        {
+          "preset": 0,
+          "emg_channels": [
+            1
+          ],
+          "marker_channel": 3,
+          "name": "CallibriEMG",
+          "num_rows": 4,
+          "package_num_channel": 0,
+          "sampling_rate": 1000,
+          "timestamp_channel": 2
+        }
+      ]
+    },
+    {
+      "id": "callibri-ecg",
+      "boardId": 11,
+      "metrics": {
+        "ecg": {
+          "preset": 0,
+          "field": "ecg_channels"
+        }
+      },
+      "descriptors": [
+        {
+          "preset": 0,
+          "ecg_channels": [
+            1
+          ],
+          "marker_channel": 3,
+          "name": "CallibriECG",
+          "num_rows": 4,
+          "package_num_channel": 0,
+          "sampling_rate": 125,
+          "timestamp_channel": 2
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "No hardware/driver entitlement validation",
+    "No automatic resampling, unit guessing or synchronized cross-preset data",
+    "Vendor configuration commands and debug log controls not added",
+    "Native raw retains all preset rows and queue/clock evidence"
+  ],
+  "validation": {
+    "fixtureTests": 8,
+    "nativeTests": 3,
+    "physicalDevice": false,
+    "realAccount": false
+  }
+}

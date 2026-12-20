@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "suunto",
+  "name": "suunto",
+  "kind": "integration",
+  "guide": "../../../SUUNTO.md",
+  "routes": [
+    {
+      "kind": "cloud",
+      "status": "implemented",
+      "sources": [
+        "cloud/expected-suunto.ts",
+        "cloud/suunto-extensions.ts",
+        "cloud/suunto-webhooks.ts",
+        "cloud/suunto.ts",
+        "device.ts"
+      ],
+      "entrypoints": [
+        "health-codec/cloud/suunto"
+      ]
+    }
+  ],
+  "shared": [],
+  "commonHandles": [
+    {
+      "name": "suuntoDevice",
+      "source": "device.ts",
+      "import": "health-codec/api/sources"
+    }
+  ]
+}

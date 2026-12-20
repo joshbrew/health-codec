@@ -1,0 +1,154 @@
+{
+  "schemaVersion": 1,
+  "id": "obelab-step1",
+  "reviewedAt": "2026-11-01",
+  "status": "observed-lsl-profile-and-reference-implemented",
+  "completedSteps": 1,
+  "totalSteps": 3,
+  "adapterImplemented": true,
+  "scope": "OBELAB step1/3 observed host-LSL/common/gateway profile and historical Lite Adult/Kids channel reference implemented. Exact observed UID/keys/units/quantities/probe declarations;optional checked physical-channel mapping,all native raw channels/precision/clocks/XML/quality/markers retained. No guessed wavelength/rate/order/units/coherence/hemoglobin conversion or proprietary BLE/serial/file decoder. Overall target in_progress,not physical/current-vendor acceptance.",
+  "publicEntries": [
+    "health-codec/local/obelab",
+    "health-codec-node/obelab"
+  ],
+  "sources": [
+    {
+      "file": "tmp/pdfs/lite-channels.pdf",
+      "url": "https://www.obelab.com/upload_file/notice/editor/NIRSIT_LITE_Channel_Information%2812%29.pdf",
+      "bytes": 1447337,
+      "sha256": "d86dbf55e01534839a6df6281ceeb188a0ad81f1e4361cdc6a5c36ef52ceddac",
+      "boundary": "2022 channel table/page20 and Kids diagram/page18 checked visually;21pairings,model/auxiliary spacing/availability differences,not actual stream order or physical probe coordinates.",
+      "packaged": false,
+      "executed": false
+    },
+    {
+      "file": "tmp/pdfs/lite-analysis-3.1.0.pdf",
+      "url": "https://obelab.com/upload_file/down/%5BOBELAB%5DNIRSIT_Lite_Analysis_Tool_Manual_v3.1.0_ENG.pdf",
+      "bytes": 5985063,
+      "sha256": "eb350564cfcc7cdea50c7c7a8b1544b18166b2e2c98416624f99503b9dd3fa04",
+      "boundary": "Analysis3.1.0 DB/MAT/raw and processed Excel/conversion workflows;not complete versioned parser contracts.",
+      "packaged": false,
+      "executed": false
+    },
+    {
+      "file": "tmp/pdfs/lite-user-3.5.pdf",
+      "url": "https://obelab.com/upload_file/down/%5BOBELAB%5DNIRSIT_Lite_Manual_v3.5ENG.pdf",
+      "bytes": 2150642,
+      "sha256": "29b11467247039f38baa161413746c7545c92f174e274c206d7309acf65d352e",
+      "boundary": "User3.5 BLED112/OBELAB serial-dongle workflows and nominal optical specifications;no complete BLE/serial framing/control contract.",
+      "packaged": false,
+      "executed": false
+    },
+    {
+      "file": "lsl_demo_code.py",
+      "url": "https://github.com/CognitiveAutonomy/Site_Visit_2024_ITSDemo/blob/f90538bdb883fde5cd9473ecd53f16b4e8d39c46/QuadrotorEnv/lsl_demo_code.py",
+      "bytes": 2110,
+      "sha256": "1a46ef3a6b05c9153922e6a7064ad8369e082cf04acb6c72a6616dae477ae0ce",
+      "boundary": "Original research observed-source example only;cached UTF8/LF with final newline,not run/copied into API. First-stream selection/subsetting/rebased timestamps/unbounded history not copied.",
+      "packaged": false,
+      "executed": false
+    }
+  ],
+  "additionalReferences": [
+    {
+      "url": "https://www.obelab.com/product/product_nirsit-lite.php",
+      "boundary": "Product capabilities not exact radio/export contracts."
+    },
+    {
+      "url": "https://www.obelab.com/kr/info/notice_view.php?nt_idx=88&return_param=page%3D1",
+      "boundary": "Manufacturer source of channel attachment."
+    },
+    {
+      "url": "https://github.com/fNIRS/snirf",
+      "boundary": "Standard project lists OBELAB exporters;not per-model/software/file acceptance."
+    }
+  ],
+  "channelReference": {
+    "rows": 21,
+    "models": [
+      "nirsit-lite-adult",
+      "nirsit-lite-kids"
+    ],
+    "sources": 5,
+    "detectors": 13,
+    "unsupportedAutomaticMapping": [
+      18,
+      21
+    ],
+    "kidsUnknownAuxiliarySpacing": [
+      17,
+      18,
+      20,
+      21
+    ],
+    "noAtlasOrIndividualProbeCoordinates": true
+  },
+  "validation": {
+    "newCoreChecks": 11,
+    "sharedNirsRegressionChecks": 16,
+    "actualLslChecks": 2,
+    "actualLslSkipped": 0,
+    "offlineTarballChecks": 1,
+    "totalFocusedChecks": 30,
+    "strictCoreAndNodeHints": true,
+    "liblsl": "existing-1.17.7",
+    "syntheticPublisher": true,
+    "actualBrowserEngine": false,
+    "browserGatewayCodeInNodeWorker": true,
+    "authenticatedLocalGateway": true,
+    "vendorRuntimeLoaded": false,
+    "vendorCodeExecuted": false,
+    "physicalHardware": false,
+    "newRuntimeDownloads": 0,
+    "newBackendInstalls": 0
+  },
+  "installedPackageProof": {
+    "offlineTarballInstall": "passed",
+    "installedPackages": [
+      "health-codec",
+      "health-codec-node"
+    ],
+    "optionalBackendsInstalled": false,
+    "workspaceLinks": false,
+    "proof": {
+      "coreObservedProfile": true,
+      "nodeImportAndConstructionWithoutPeers": true,
+      "physicalHardware": false,
+      "vendorRuntimeLoaded": false,
+      "nativeBackendLoaded": false,
+      "rawIdentity": true,
+      "allNativeChannels": true,
+      "literalReferenceUncertainty": true,
+      "cleanClose": true,
+      "optionalPackagesInstalled": 0
+    }
+  },
+  "implementationRefs": [
+    "packages/health-codec/OBELAB.md",
+    "packages/health-codec/obelab-step1-audit.json",
+    "packages/health-codec/src/local/obelab.ts",
+    "packages/health-codec/src/integrations/obelab/topology.ts",
+    "packages/health-codec/src/integrations/obelab/lsl.ts",
+    "packages/health-codec/src/integrations/obelab/gateway.ts",
+    "packages/health-codec/src/integrations/obelab/README.md",
+    "packages/health-codec/src/integrations/obelab/integration.json",
+    "packages/health-codec/assets/icons/obelab.svg",
+    "packages/health-codec/tests/obelab.test.mjs",
+    "packages/health-codec/tests/fixtures/obelab.mjs",
+    "packages/health-codec/tests/consumer-obelab.ts",
+    "packages/health-codec-node/src/obelab.mjs",
+    "packages/health-codec-node/src/obelab.d.ts",
+    "packages/health-codec-node/src/integrations/obelab/device.mjs",
+    "packages/health-codec-node/tests/obelab-types.ts",
+    "packages/health-codec-node/tests/obelab.native.integration.mjs",
+    "packages/health-codec-node/tests/obelab-proof.mjs",
+    "packages/health-codec-node/scripts/check-obelab.mjs",
+    "packages/health-codec/scripts/check-obelab-audit.mjs"
+  ],
+  "remaining": [
+    "Step2 exact SNIRF and DB/MAT/XLSX/CSV native recording contracts;implement independently specified routes without guessing headers/units/time/identity.",
+    "Step3 final model/native/runtime/resource audit and explicit access dispositions.",
+    "Direct BLE/USBserial/SDK requires actual versioned protocol/runtime,identity/control/buffer/clock and cleanup contracts.",
+    "Current vendor/model/firmware/source permissions/physical/sustained acceptance remains priority1,last."
+  ]
+}

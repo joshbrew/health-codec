@@ -1,0 +1,7 @@
+Independent health-codec adapter. No browser implementation,SDK or driver is
+copied,bundled or linked. Contracts are referenced from the W3C specification
+and exact Chromium revisions in source.json. The referenced Chromium vibration
+controller/IDL files carry Copyright(C)2012 Samsung Electronics and GNU Library
+General Public License2-or-later notices;those files are reference evidence,
+not distributed implementation code. W3C attribution remains with W3C and its
+contributors. The phone/waves icon is an original CC0 glyph,not a vendor logo.

@@ -1,0 +1,45 @@
+{
+  "libraryVersion": "5.23.0",
+  "boardId": 68,
+  "descriptors": {
+    "0": {
+      "accel_channels": [
+        1,
+        2,
+        3
+      ],
+      "battery_channel": 16,
+      "ecg_channels": [
+        10,
+        11,
+        12,
+        13
+      ],
+      "eda_channels": [
+        14
+      ],
+      "gyro_channels": [
+        4,
+        5,
+        6
+      ],
+      "magnetometer_channels": [
+        7,
+        8,
+        9
+      ],
+      "marker_channel": 19,
+      "name": "Shimmer3",
+      "num_rows": 20,
+      "other_channels": [
+        17
+      ],
+      "package_num_channel": 0,
+      "sampling_rate": 512,
+      "temperature_channels": [
+        15
+      ],
+      "timestamp_channel": 18
+    }
+  }
+}

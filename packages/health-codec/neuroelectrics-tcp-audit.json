@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "integration": "neuroelectrics",
+  "reviewedAt": "2026-10-31",
+  "status": "implemented",
+  "step": 1,
+  "completedSteps": 1,
+  "totalSteps": 3,
+  "source": {
+    "protocolArchive": "https://ne-wiki.netlify.app/index.php/interacting_with_nic",
+    "retrievedAt": "2026-10-31",
+    "originalVendorUrl": "https://www.neuroelectrics.com/wiki/index.php/Interacting_with_NIC",
+    "originalVendorUrlCurrentStatus": "404 during review;archive contract remains explicitly historical",
+    "htmlSha256": "8526777932b6791ce68921edf9dda39ac232b19fd1777996beec14ca6d611151",
+    "currentVendorOverview": "https://www.neuroelectrics.com/products/research/software-integrations",
+    "sourceCodeOrPageRedistributed": false,
+    "facts": {
+      "eeg": "channel-ordered signed32 two-complement big-endian,nanovolts",
+      "markerWord": "optional4-byte trailing native integer;exact int32 bits preserved",
+      "framing": "repeating configured-width frames,no header/clock/counter/checksum described",
+      "outboundMarker": "ASCII uppercase TRIGGER tag,nonzero range[-2147483647,2147483647],no acknowledgement described",
+      "nominalRate": "operator supplied;public NIC EEG example500Hz",
+      "versionScope": "historical vendor NIC interaction page;mentions LSL outlet changes at1.3.12,not proof of current NIC2 binary compatibility"
+    }
+  },
+  "contract": {
+    "coreEntry": "health-codec/local/neuroelectrics/tcp",
+    "nativeEntry": "health-codec-node/neuroelectrics/tcp",
+    "common": "neuroelectricsTcpDevice / neuroelectricsTcpSourceDevice",
+    "native": "createNeuroelectricsTcp / openNeuroelectricsTcp",
+    "raw": "owned complete Int32be frame bytes,full signed Int32 channel/marker arrays,explicit layout,host source/receipt/diagnostics",
+    "clock": "connection-local counted sample index,nominal declared rate;no source timestamps or inferred UTC/loss",
+    "readiness": "explicit transport open only,no device identity/layout handshake or start/control write",
+    "ownership": "shared canonical byte-session port-object lease,read/write fences,actual settled close,aborts/deadlines,one continuous shared common cursor;injected sources use canonical openPort/decoder owner",
+    "writes": "absent unless markerWrites:true,one explicit encodedmarker at a time,only local transport receipt,no NIC acknowledgement/recording/timing assertion",
+    "resources": {
+      "batchDefault": 128,
+      "batchMaximum": 4096,
+      "eegColumnsMax": 256,
+      "rawPlusDecodedOutputMax": 4194304,
+      "workspaceMax": 2097152,
+      "chunkDefault": 65536,
+      "chunkMaximum": 1048576,
+      "socketBufferDefault": 1048576,
+      "socketBufferMax": 67108864,
+      "deadlineDefaultMs": 15000,
+      "deadlineMaxMs": 300000,
+      "closeDefaultMs": 2000,
+      "closeMaxMs": 30000,
+      "callerHistoryAndNativeNetworkBuffersBounded": false
+    },
+    "threading": "synchronous bulk decoder and asynchronous socket I/O run in existing acquisition worker;no new thread/backend/global poller or per-sample messages",
+    "server": "existing authenticated worker HTTP/socket,host-fixed IP/port/source/layout,empty remote setup,explicit native command allowlist,canonical health wire v1",
+    "recording": "existing EASY/INFO route unchanged;TCP has no verified finite recording EOF or source stop receipt",
+    "physicalHardware": false
+  },
+  "validation": {
+    "coreTcpChecks": 16,
+    "coreEasyRegressions": 17,
+    "coreSharedByteOwnerRegressions": 22,
+    "nodeTcpChecks": 5,
+    "nodeTcpWorkerHttp": 1,
+    "nodeEasyWorkerHttpRegression": 1,
+    "nodeSharedTcpRegressions": 8,
+    "offlineTwoPackageInstall": 1,
+    "totalFocusedChecks": 71,
+    "strictCoreAndNodeConsumerHints": "passed",
+    "packagePointers": "passed",
+    "credentialArtifactBoundary": "passed",
+    "vendorSdkLoaded": false,
+    "optionalBackendsBundled": false,
+    "physicalHardware": false,
+    "fullSuiteRerun": false,
+    "corePackageFiles": 1979,
+    "nodePackageFiles": 360,
+    "integrationFolders": 145,
+    "inertCoreImports": 200,
+    "hardwareSelectors": 23,
+    "nativeBoardProfiles": 42
+  },
+  "resourceCase": {
+    "channels": 32,
+    "markers": true,
+    "frames": 4096,
+    "originalFrameBytes": 540672,
+    "decodedWordBytes": 540672,
+    "workspaceBytes": 540672,
+    "emittedBlocks": 1,
+    "workspaceAfterFinishBytes": 0,
+    "synthetic": true
+  },
+  "remaining": [
+    "native-sdk:Authorized exact header/library version/architecture,callback/ownership/error/cleanup documentation and permitted runtime for explicit optional isolated binding.",
+    "matnic-wire:Versioned usable wire specification and fixtures or authorized exact MATLAB toolkit sources;separate data/control port,explicit capabilities and honest observed-state/acknowledgement contracts before admission.",
+    "sdk-logs-and-management:Exact named methods/output schemas and error/cleanup semantics from authorized SDK or versioned public control contract.",
+    "nedf-stimulation-only:Review independent non-EEG capability/group clock contract and add exact original word/layout/mode fixtures before extending reader.",
+    "nedf-other-variants:Exact variant byte contract and fixtures followed by typed parser/lifecycle/reference validation.",
+    "sdeeg:Versioned SDEEG byte schema and fixtures or authorized exact decoder/SDK.",
+    "native-writers-and-conversion:Exact writer/export/control contracts and accepted fixtures;no new application wire or renamed native format.",
+    "model-and-runtime-acceptance:Exact authorized product/runtime/layout/OS/firmware and physical sustained-device/calibration/clock checks in priority1,last."
+  ],
+  "installedPackageProof": {
+    "offlineTarballInstall": "passed",
+    "installedPackages": [
+      "health-codec",
+      "health-codec-node"
+    ],
+    "optionalBackendsInstalled": false,
+    "workspaceLinks": false,
+    "proof": {
+      "actualTcpSocket": true,
+      "authenticatedWorkerHttp": true,
+      "originalInt32AndFrameBytes": true,
+      "explicitMarkerAllowlist": true,
+      "noSourceClockInvented": true,
+      "canonicalWireOnly": true,
+      "optionalBackends": 0,
+      "physicalHardware": false
+    }
+  },
+  "nativeNedfAudit": "neuroelectrics-nedf-audit.json",
+  "finalScopeAudit": "neuroelectrics-final-audit.json"
+}

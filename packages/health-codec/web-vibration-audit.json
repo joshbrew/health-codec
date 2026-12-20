@@ -1,0 +1,195 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-11-02",
+  "priority": 10,
+  "candidate": "web-vibration",
+  "parentTarget": "browser-mobile-haptics",
+  "status": "implemented",
+  "selectedBaselineComplete": true,
+  "scope": "Optional browser Window navigator.vibrate scalar/dense-array output with typed synchronous booleans,original navigator/full hints and canonical profile/play/stop/disconnect. Owned immutable requests preserve zero/empty/trailing-pause forms;budgets reject instead of silently normalizing. W3C10-entry and Chromium99-entry references stay distinct,no applied-pattern/completion/hardware inference. Shared bounded actuator owner,identity/visibility/pagehide/abort and native zero cancellation.32 focused checks,strict310 factory/native hints,actual browser native-zero-only/injected-positive proof and core-only installed proof. No SDK/backend;physical acceptance priority1,last.",
+  "source": {
+    "schemaVersion": 1,
+    "reviewedAt": "2026-11-02",
+    "integration": "web-vibration",
+    "scope": "Optional Window navigator.vibrate scalar/dense-array requests and synchronous native boolean receipts. Shared bounded ownership,raw navigator and canonical common commands;no hardware detection,amplitude or completion inference.",
+    "sources": [
+      {
+        "role": "Published2026 snapshot:10 entries/10000ms,visibility/sticky activation,boolean before asynchronous playback,cancel forms and implementation status",
+        "url": "https://www.w3.org/TR/2026/CRD-vibration-20260521/",
+        "version": "CRD-vibration-20260521"
+      },
+      {
+        "role": "Pinned exact corresponding specification source",
+        "url": "https://github.com/w3c/vibration/blob/11df75f4a349140e88a46e8bcbde2ef6056a6301/index.html",
+        "ref": "11df75f4a349140e88a46e8bcbde2ef6056a6301"
+      },
+      {
+        "role": "Actual Chromium99-entry/10000ms normalization,trailing-pause removal,activation/visibility,cancel and asynchronous scheduling",
+        "url": "https://github.com/chromium/chromium/blob/0488f340b54088e3ecf978b6a2ff7227ccb187de/third_party/blink/renderer/modules/vibration/vibration_controller.cc",
+        "ref": "0488f340b54088e3ecf978b6a2ff7227ccb187de"
+      },
+      {
+        "role": "Native synchronous boolean scalar/sequence IDL overloads",
+        "url": "https://github.com/chromium/chromium/blob/ea4d661f6e6c3ec80cffc66854b86a79075ed766/third_party/blink/renderer/modules/vibration/navigator_vibration.idl",
+        "ref": "ea4d661f6e6c3ec80cffc66854b86a79075ed766"
+      }
+    ],
+    "coverage": {
+      "patternForms": [
+        "scalar",
+        "dense-array"
+      ],
+      "nativeResult": "synchronous boolean",
+      "nativeStopPattern": 0,
+      "w3cPatternEntries": 10,
+      "chromiumPatternEntries": 99,
+      "nativeSegmentCapMs": 10000,
+      "adapterDefaultEntries": 10,
+      "adapterMaxEntries": 99,
+      "adapterDefaultTotalMs": 10000,
+      "adapterMaxTotalMs": 60000,
+      "reconstructsAppliedPattern": false,
+      "completionEvents": false,
+      "amplitudeControl": false,
+      "hardwareAvailability": "unknown",
+      "physicalVibration": false
+    },
+    "contractNotes": [
+      "No lookup/output on registration;native presence/visible Window checked at connect without a probing pulse",
+      "Original scalar/array,zero/empty/trailing pause and native boolean retained;dense owned copies are bounded and immutable",
+      "Adapter rejects unsupported/coerced/sparse/accessor/extra/iterable inputs rather than silently normalizing;raw native API remains accessible",
+      "W3C reference10 and actual Chromium99 are distinct evidence;no fabricated applied pattern or measured timing",
+      "Canonical shared owner bounds wrappers/reentry/stop/close,with no pattern queue,polling,replay or required backend",
+      "Native synchronous dispatch occurs before first await;wrapper fulfillment/true cannot establish duration completion or physical output",
+      "Visibility/pagehide/abort fences owner and uses captured native vibrate(0);source navigator/method identity fixed",
+      "Raw navigator/concrete native hints and canonical common profile/play/stop/authorization retained",
+      "Source user/connection labels are registration information,not hardware attestation"
+    ],
+    "distribution": {
+      "upstreamImplementationCopied": false,
+      "runtimeDependencies": [],
+      "optionalDependencies": [],
+      "sdkOrPolyfillFetched": false
+    },
+    "remaining": [
+      "Priority1: real phone/browser/user-settings/hardware output,pattern truncation/timing,visibility/cancellation and sustained-use acceptance,last",
+      "Parent target: Apple,Android/Wear,Windows,Meta/OpenXR and final cross-platform/server audit"
+    ]
+  },
+  "contract": {
+    "inertRegistration": true,
+    "noSetupOutput": true,
+    "typedSynchronousBoolean": true,
+    "requestedPatternPreserved": true,
+    "denseImmutableRequests": true,
+    "strictNoncoercion": true,
+    "referenceLimitsSeparate": true,
+    "rawNavigatorAndGenericHints": true,
+    "capturedMethodAndReceiver": true,
+    "sharedCanonicalActuatorOwner": true,
+    "boundedReentryAndCleanup": true,
+    "canonicalCommonCommands": true,
+    "hostAuthorization": true,
+    "optionalBackend": true,
+    "reconstructsAppliedPattern": false,
+    "hardwareDetection": false,
+    "physicalVibration": false
+  },
+  "validation": {
+    "focusedTests": 32,
+    "strictConsumerHints": true,
+    "commonFactoryBindings": 310,
+    "browser": {
+      "inertRegistration": true,
+      "setupHasNoOutput": true,
+      "patternsAndTrailingPausePreserved": true,
+      "nativeBooleanNotCompletion": true,
+      "rawNavigatorAndCapabilities": true,
+      "referenceLimitsSeparate": true,
+      "explicitZeroCancellation": true,
+      "ownedCleanup": true,
+      "optionalBackendsInstalled": false,
+      "physicalVibration": false,
+      "actualWindow": true,
+      "injectedPositivePatterns": true,
+      "nativeZeroOnly": {
+        "apiPresent": true,
+        "zeroCancellationReceipt": true,
+        "positivePatternRequested": false
+      },
+      "workerAcquisition": false,
+      "browser": "156.0.4314.58"
+    },
+    "bundle": {
+      "bytes": 15062,
+      "modules": [
+        "dist/local/haptics-owner.js",
+        "dist/api/index.js",
+        "dist/local/web-vibration.js"
+      ],
+      "otherHapticDrivers": false,
+      "otherIntegrations": false,
+      "optionalBackend": false,
+      "node": false,
+      "workerRuntime": false
+    },
+    "installed": {
+      "offlineTarballInstall": "passed",
+      "installedPackages": [
+        "health-codec"
+      ],
+      "optionalBackendsInstalled": false,
+      "workspaceLinks": false,
+      "proof": {
+        "inertRegistration": true,
+        "setupHasNoOutput": true,
+        "patternsAndTrailingPausePreserved": true,
+        "nativeBooleanNotCompletion": true,
+        "rawNavigatorAndCapabilities": true,
+        "referenceLimitsSeparate": true,
+        "explicitZeroCancellation": true,
+        "ownedCleanup": true,
+        "optionalBackendsInstalled": false,
+        "physicalVibration": false,
+        "strictInstalledDeclarations": true
+      }
+    }
+  },
+  "runtimeContractHashes": {
+    "packages/health-codec/WEB-VIBRATION.md": "6fc80d382e052bd86140b89460c77d6946086de53b5b909927aad623184e2acd",
+    "packages/health-codec/src/local/web-vibration.ts": "67a152b1e96dd35b06b4c28272dc6bd6ff23fbbee15392511eeace2b3e26482a",
+    "packages/health-codec/src/local/haptics-owner.ts": "b48d91fbaeb0e3090a2f882284902edcafe5800186559f608a4874c94b532dfe",
+    "packages/health-codec/src/local/haptics-request.ts": "677fd16d2e1cb3d6a6fa0b120f33db98e46dd8263c8ee1ba83b25abcf67b3fb0",
+    "packages/health-codec/src/integrations/web-vibration/types.ts": "10db4ab665b3ec4579f40f5ade8670071e2de4328536f46b447b29d8b7204b34",
+    "packages/health-codec/src/integrations/web-vibration/client.ts": "d3a2a4208a2985dfdff322e8d6f2d3a19410deb79f58aea0a733daa60d20c81f",
+    "packages/health-codec/src/integrations/web-vibration/device.ts": "7745c4a07dcee6839c965e9180ab2be422ee70e98d6506682a9316b1063879f1",
+    "packages/health-codec/tests/web-vibration.test.mjs": "a615806aeed38db3611ae73824d91b3955c1789a4dd406dc81b51a897caeb571",
+    "packages/health-codec-node/tests/web-vibration-types.ts": "da8f0ba78c3da296d135d9a923f0425dffc8241ea4b41b14dc6a45c5d393665c"
+  },
+  "sourceManifestHashes": {
+    "packages/health-codec/src/integrations/web-vibration/source.json": "57428c7317e6edbcbc402ac84d8ed95a59faaeb72189d7ae03402772cb8c5ade",
+    "packages/health-codec/src/integrations/web-vibration/integration.json": "f4fe1acb9e8a5ca6c436bc26088c482590c976995ebc1ecd35db65f2a5e6dec6",
+    "packages/health-codec/src/integrations/web-vibration/NOTICE": "13a402d620d818b754c42dc4a29d5adf72196da7b00c442c83d0cd6b201322dc"
+  },
+  "implementationRefs": [
+    "packages/health-codec/WEB-VIBRATION.md",
+    "packages/health-codec/src/integrations/web-vibration/types.ts",
+    "packages/health-codec/src/integrations/web-vibration/client.ts",
+    "packages/health-codec/src/integrations/web-vibration/device.ts",
+    "packages/health-codec/src/integrations/web-vibration/source.json",
+    "packages/health-codec/src/local/web-vibration.ts",
+    "packages/health-codec/src/local/haptics-owner.ts",
+    "packages/health-codec/src/local/haptics-request.ts",
+    "packages/health-codec/tests/web-vibration.test.mjs",
+    "packages/health-codec/tests/web-vibration-proof.mjs",
+    "packages/health-codec-node/tests/web-vibration-types.ts",
+    "packages/health-codec/scripts/check-web-vibration.mjs",
+    "packages/health-codec/scripts/check-web-vibration-browser.mjs",
+    "packages/health-codec/scripts/check-web-vibration-bundle.mjs",
+    "packages/health-codec/scripts/check-web-vibration-installed.mjs"
+  ],
+  "remaining": [
+    "Priority1: real phone/browser/user-settings/hardware output,pattern truncation/timing,visibility/cancellation and sustained-use acceptance,last",
+    "Parent target: Apple,Android/Wear,Windows,Meta/OpenXR and final cross-platform/server audit"
+  ]
+}

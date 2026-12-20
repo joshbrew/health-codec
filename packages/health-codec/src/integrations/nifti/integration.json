@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "id": "nifti",
+  "name": "NIfTI MRI and multidimensional files",
+  "kind": "integration",
+  "guide": "../../../NIFTI.md",
+  "routes": [
+    {
+      "kind": "file",
+      "status": "Independent NIfTI1/2 native header/extension/range reader,all16 voxel datatypes retained,explicit conversions/affines and finite common imaging handle;binary128 opaque,BIDS metadata/provenance available in separate file import;physical-file acceptance pending",
+      "sources": [
+        "reader.ts",
+        "device.ts",
+        "../../files/nifti.ts"
+      ],
+      "entrypoints": [
+        "health-codec/files/nifti"
+      ]
+    },
+    {
+      "kind": "native",
+      "status": "Optional owned Node file worker,positioned plain-file reads and explicitly bounded built-in gzip;no imaging SDK or auto-download",
+      "sources": [
+        "../../../../health-codec-node/src/integrations/nifti/client.mjs",
+        "../../../../health-codec-node/src/integrations/nifti/worker.mjs",
+        "../../../../health-codec-node/src/integrations/nifti/device.mjs",
+        "../../../../health-codec-node/src/nifti.mjs",
+        "../../../../health-codec-node/src/nifti.d.ts"
+      ],
+      "entrypoints": [
+        "health-codec-node/nifti"
+      ]
+    }
+  ],
+  "shared": [
+    {
+      "path": "../../api/index.ts",
+      "description": "Common lifecycle,grouped native readings and finite streams"
+    },
+    {
+      "path": "../../api/types.ts",
+      "description": "Typed common getImaging/stream lexicon"
+    }
+  ],
+  "commonHandles": [
+    {
+      "name": "niftiDevice",
+      "source": "device.ts",
+      "import": "health-codec/files/nifti"
+    }
+  ]
+}

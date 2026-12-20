@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "id": "optitrack",
+  "name": "OptiTrack NatNet4.2",
+  "kind": "integration",
+  "guide": "../../../OPTITRACK.md",
+  "routes": [
+    {
+      "kind": "codec",
+      "status": "Checked4.2 full frame/seven model types/server metadata/log/response and raw packet codec;other profiles/physical validation remain",
+      "sources": [
+        "types.ts",
+        "codec.ts",
+        "client.ts",
+        "device.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/optitrack"
+      ]
+    },
+    {
+      "kind": "native",
+      "status": "Passive selected built-in UDP/explicit IPv4 multicast and existing acquisition-worker HTTP;no SDK or negotiation",
+      "sources": [
+        "../../../../health-codec-node/src/integrations/optitrack/device.mjs",
+        "../../../../health-codec-node/src/integrations/optitrack/device.d.ts"
+      ],
+      "entrypoints": [
+        "health-codec-node/optitrack"
+      ]
+    }
+  ],
+  "shared": [
+    {
+      "path": "../../local/datagrams.ts",
+      "purpose": "Canonical feed ownership/deadline/late cleanup across vendors"
+    },
+    {
+      "path": "../../api/pull.ts",
+      "purpose": "Canonical common exclusive cursor and grouped raw/data"
+    },
+    {
+      "path": "../../../../health-codec-node/src/transports/network/udp.mjs",
+      "purpose": "Single selected UDP fixed-capacity ring and explicit snapshotted IPv4 membership"
+    }
+  ],
+  "commonHandles": [
+    {
+      "name": "natNetDevice",
+      "source": "device.ts",
+      "import": "health-codec/local/optitrack"
+    },
+    {
+      "name": "natNetUdpDevice",
+      "source": "../../../../health-codec-node/src/integrations/optitrack/device.mjs",
+      "import": "health-codec-node/optitrack"
+    }
+  ]
+}

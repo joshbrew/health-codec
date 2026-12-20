@@ -1,0 +1,28 @@
+{
+  "synthetic": true,
+  "page": {
+    "sessionId": "sweat-synthetic",
+    "stream": "samsung.sweat-loss",
+    "sequence": 0,
+    "sampleSequence": 0,
+    "droppedSamples": 0,
+    "clock": "samsung-sdk-ms",
+    "timestamps": [
+      "9223372036854775000"
+    ],
+    "extras": [
+      {
+        "STATUS": 0
+      }
+    ],
+    "channels": [
+      {
+        "key": "sweatLoss",
+        "unit": "mL",
+        "values": [
+          450.5
+        ]
+      }
+    ]
+  }
+}

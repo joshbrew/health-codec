@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "id": "xsens",
+  "name": "Xsens MVN network stream",
+  "kind": "integration",
+  "guide": "../../../XSENS.md",
+  "routes": [
+    {
+      "kind": "codec",
+      "status": "Independent modern MXTP12-layout/profile codec and explicit fragments/native clocks;physical/current source validation pending",
+      "sources": [
+        "types.ts",
+        "codec.ts",
+        "client.ts",
+        "device.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/xsens"
+      ]
+    },
+    {
+      "kind": "native",
+      "status": "Passive selected built-in UDP,shared bounded ring and existing acquisition-worker/authenticated HTTP;no SDK/backend",
+      "sources": [
+        "../../../../health-codec-node/src/integrations/xsens/device.mjs",
+        "../../../../health-codec-node/src/integrations/xsens/device.d.ts"
+      ],
+      "entrypoints": [
+        "health-codec-node/xsens"
+      ]
+    }
+  ],
+  "shared": [
+    {
+      "path": "../../api/pull.ts",
+      "purpose": "Canonical exclusive pull readers and grouped data/raw"
+    },
+    {
+      "path": "../../local/datagrams.ts",
+      "purpose": "Single datagram feed ownership/deadline/late-close lifecycle across vendors"
+    },
+    {
+      "path": "../../../../health-codec-node/src/transports/network/udp.mjs",
+      "purpose": "Single built-in selected-peer UDP fixed-capacity ring and close lifecycle"
+    }
+  ],
+  "commonHandles": [
+    {
+      "name": "mvnDevice",
+      "source": "device.ts",
+      "import": "health-codec/local/xsens"
+    },
+    {
+      "name": "mvnUdpDevice",
+      "source": "../../../../health-codec-node/src/integrations/xsens/device.mjs",
+      "import": "health-codec-node/xsens"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-11-04",
+  "status": "selected-monitoring-baseline-complete",
+  "completedSteps": 4,
+  "totalSteps": 4,
+  "deviceBaselineComplete": true,
+  "readOnly": true,
+  "controlOutputImplemented": false,
+  "contracts": {
+    "jsonPinnedHostRegistry": true,
+    "exactSubjectAndTarget": true,
+    "wholeEndpointAndServiceEventPermissionsSeparate": true,
+    "noRemoteRetargetOrPermissionEscalation": true,
+    "onlyStatusCommand": true,
+    "nativeApiHostOnly": true,
+    "authorizeBeforeEgress": true,
+    "parallelReadOnlyMonitorsByDefault": true,
+    "optionalStableResourceAliases": true,
+    "resourceMapSnapshot": true,
+    "perHandleResourceGenerations": true,
+    "lastAliasReleaseOnly": true,
+    "unconfirmedStartupDisconnectQuarantine": true,
+    "canonicalWire": true,
+    "optionalBackendsNotForced": true
+  },
+  "scope": "Selected software monitoring baseline,not a force/position controller or physical-device acceptance.",
+  "remaining": [
+    "Managed force/position output requires resolved units/persistence/stop contracts",
+    "Additional native HTTP format/SettingValue discrepancy remains a separate follow-up",
+    "Actual vendor service,CORS/origin,model/firmware/OS and sustained throughput acceptance remains priority1,last"
+  ],
+  "vendorServiceExecuted": false,
+  "physicalDevice": false,
+  "outputDispatched": false
+}

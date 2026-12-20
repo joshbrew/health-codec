@@ -1,0 +1,4 @@
+import assert from'node:assert/strict';import{registerHooks}from'node:module';
+const seen=[];const hook=registerHooks({load(url,context,next){seen.push(url);assert.ok(!/node_modules\/(koffi|ws|zeromq|rclnodejs|h5wasm)\//.test(url));assert.ok(!/health-codec\/dist\/local\/(index|serial|bangle|polar)/.test(url));return next(url,context);}});
+const{runSensoServerProof}=await import('./flow.mjs');await runSensoServerProof();await runSensoServerProof({protocol:'dk3',transport:'udp'});hook.deregister();
+assert.ok(seen.some(url=>url.endsWith('/integrations/senso/server.mjs')));console.log(JSON.stringify({authenticatedHttpWorker:true,actualDriverTcp:true,actualDk3Udp:true,pinnedSetup:true,sourceAttribution:true,rawBytesSignedZeroAndClocks:true,hostPolicyOnlyOutput:true,reservedOwnStop:true,checkedCleanup:true,inertOptionalServerEntry:true,optionalBackendLoaded:false,unrelatedRadioImported:false,vendorNetworkExecuted:false,physicalOutput:false}));

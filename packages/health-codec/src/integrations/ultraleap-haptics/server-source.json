@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-11-09",
+  "entrypoint": "health-codec-node/ultraleap-haptics/server",
+  "factory": "ultraleapHapticsServerModule",
+  "nativeSource": "native-source.json",
+  "commonSource": "device-source.json",
+  "setup": "Host-pinned SDK4.1.1 Windows x64 HDK-REC192, explicit device or SDK mock, nonemitting-monitor and peek",
+  "rpc": {
+    "reads": [
+      "activity",
+      "profile"
+    ],
+    "streams": [
+      "activity"
+    ],
+    "commands": [
+      "status"
+    ],
+    "maxHistoryPoints": 4096,
+    "historyMutation": false,
+    "emissionExecutor": false
+  },
+  "ownership": {
+    "audience": "Exact authenticated subject and target pair plus outer device grant",
+    "resource": "Required host resourceId with service-local SHA256 reservation key",
+    "recheck": "Before dispatch and egress",
+    "uncertainCleanup": "Quarantine persists after process exit"
+  },
+  "outputReview": {
+    "source": "source.json",
+    "header": "Headers/ultraleap/haptics/ulhaptics.h",
+    "instructionStatus": [
+      "ulh_device_hape_start",
+      "ulh_device_hape_stop"
+    ],
+    "emissionQuery": "ulh_device_hape_is_emitting",
+    "stateReset": "ulh_device_hapev3_reset_to_default",
+    "indefiniteRepeatPossible": true,
+    "physicalStopAcknowledgement": false,
+    "result": "Monitoring implemented. Managed output requires a separately verified finite completion and physical stop contract."
+  }
+}

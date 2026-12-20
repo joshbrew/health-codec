@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "id": "phidgets",
+  "name": "Phidgets load-cell/analog/motion SDK channels",
+  "kind": "integration",
+  "guide": "../../../PHIDGETS.md",
+  "routes": [
+    {
+      "kind": "native",
+      "status": "Nine3.26.1 SDK channel families via lazy host module,owned network or explicitly granted USB connection;physical/model/platform acceptance remains",
+      "sources": [
+        "types.ts",
+        "client.ts",
+        "device.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/phidgets"
+      ]
+    },
+    {
+      "kind": "codec",
+      "status": "Bounded native callback tuple snapshots and explicit calibrated/common scalar/motion/event/profile views;not independent wire decoding",
+      "sources": [
+        "types.ts",
+        "events.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/phidgets"
+      ]
+    }
+  ],
+  "shared": [
+    {
+      "path": "../../api/pull.ts",
+      "purpose": "Canonical exclusive demand cursor,typed selected getters/raw and stream lifecycle"
+    },
+    {
+      "path": "../../rpc/wire.ts",
+      "purpose": "Existing exact-native-value representation for optional server/worker routing"
+    }
+  ],
+  "commonHandles": [
+    {
+      "name": "phidgetDevice",
+      "source": "device.ts",
+      "import": "health-codec/local/phidgets"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "strict": true,
+    "noEmit": true,
+    "lib": ["ES2022", "DOM"],
+    "paths": {
+      "health-codec/api": ["../../../health-codec/dist/api/index.d.ts"],
+      "health-codec/local/android-view-feedback": [
+        "../../../health-codec/dist/local/android-view-feedback.d.ts"
+      ],
+      "health-codec/local/android-actuator-transport":["../../../health-codec/dist/local/android-actuator-transport.d.ts"],
+      "health-codec/local/android-vibrator":["../../../health-codec/dist/local/android-vibrator.d.ts"],
+      "health-codec/local/android-vibrator-manager":["../../../health-codec/dist/local/android-vibrator-manager.d.ts"]
+    }
+  },
+  "files": ["demo.ts","actuator.ts"]
+}

@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-11-03",
+  "stage": 3,
+  "status": "partial-gated",
+  "finiteEffectPolicy": "implemented-over-explicitly-supplied-synchronous-sdk-tools",
+  "nativeSdkLoader": "documentation-gated",
+  "sdkContractVersion": "1.6.1",
+  "primaryReference": {
+    "url": "https://gitlab.com/skinetic/examples/mod-template/-/blob/128ecff0e2437643dcf7293338ac7d73970f402e/Skinetic/SkineticSDK.cs",
+    "commit": "128ecff0e2437643dcf7293338ac7d73970f402e",
+    "sha256": "d36b1ca22c37c49f8d275a37bc8c58cb09fed8c551fde7e91d1f9567b5e78ab9",
+    "scope": "SDK1.6.1 functional managed declarations and effect semantics;not matching C/C++ headers or a callback quiescence guarantee."
+  },
+  "supplementaryReference": {
+    "url": "https://unitouch.actronika.com/SDK/intro/",
+    "version": "1.6.0",
+    "access": "Search-index material available;direct HTTPS fetch returned502 during this review.",
+    "scope": "Platform prerequisites and firmware/backend warning;not a1.6.1 ABI or lifecycle contract."
+  },
+  "nativeRequirements": [
+    "Matching1.6.1 native C/C++ headers and platform/architecture SDK distribution with applicable license terms.",
+    "Calling convention,boolean widths,struct packing/by-value ABI,pointer width,string encoding and native memory ownership established for the selected platform.",
+    "Connection/global log callback unregistration and drain/quiescence guarantees,including disconnect/free and callbacks racing native release.",
+    "Native effect stop/disconnect/free semantics and explicit ownership of each instance,global callback and selected device.",
+    "An isolated optional worker/process backend compiled or bound against those established contracts,without distributing vendor binaries in core."
+  ],
+  "implemented": {
+    "factory": "createActronikaEffectController",
+    "entrypoint": "health-codec/local/actronika",
+    "nativeFunctions": ["ski_playEffect","ski_stopEffect","ski_effectState","ski_connectionStatus","ski_getSkineticSerialNumber","ski_getSkineticType"],
+    "requiredEffectFields": 18,
+    "maximumDurationSeconds": {"default": 30, "maximum": 300},
+    "maximumSimultaneousEffects": {"default": 4, "maximum": 32},
+    "policy": "Explicit full finite properties,no pattern loading/SPN parsing or boost/audio/global stop side effect;current identity check,scoped SDK IDs,one deadline per effect and cancellation/close stop each owned effect.",
+    "stopReceipt": "Original signed stop/state results;status0 plus state-1 means SDK-reported-stopped,never physical confirmation. Unknown output/stop ownership remains quarantined until independently reported clean native release.",
+    "scope": "Same JavaScript SDK object and native instance ID only;not OS/distributed ownership. Native bypass requires caller supervision.",
+    "sdkLoaded": false,
+    "physicalOutput": false
+  }
+}

@@ -1,0 +1,237 @@
+{
+  "libraryVersion": "5.23.0",
+  "sourceCommit": "7994b54b4ee23898456d96446dc7e51ebfa18840",
+  "sources": [
+    {
+      "path": "src/board_controller/oymotion/gforce_pro.cpp",
+      "gitBlob": "842009a600e307d947987856e7c8995914b1899f",
+      "sha256": "f5aa02237b6492251cb16dafd402f71e8ffeb73fe0d86994df5fd8dae895e7f9",
+      "url": "https://github.com/brainflow-dev/brainflow/blob/7994b54b4ee23898456d96446dc7e51ebfa18840/src/board_controller/oymotion/gforce_pro.cpp"
+    },
+    {
+      "path": "src/board_controller/oymotion/gforce_dual.cpp",
+      "gitBlob": "7b32d9873e8b23996b1685630a0b6518386ee919",
+      "sha256": "10f2e0be6778d7d46e692f4173e4b203638296246151e1d08f902f00319f907c",
+      "url": "https://github.com/brainflow-dev/brainflow/blob/7994b54b4ee23898456d96446dc7e51ebfa18840/src/board_controller/oymotion/gforce_dual.cpp"
+    },
+    {
+      "path": "third_party/gForceSDKCXX/src/inc/gforce_handle.h",
+      "gitBlob": "9ea411ddd535e44d5f963ded26687be25eb524ec",
+      "sha256": "7ad89cf9899724139f59efda58a9bc69e5825610420140925c7ea52d3667a1ce",
+      "url": "https://github.com/brainflow-dev/brainflow/blob/7994b54b4ee23898456d96446dc7e51ebfa18840/third_party/gForceSDKCXX/src/inc/gforce_handle.h"
+    },
+    {
+      "path": "src/board_controller/enophone/enophone.cpp",
+      "gitBlob": "437ff52351afec319a7a05ef4a29ed19c86fdb4c",
+      "sha256": "32d08c7a2434abc18708afcccfe9f5a4f9ea270cede5b4aac55e2433bdafe05b",
+      "url": "https://github.com/brainflow-dev/brainflow/blob/7994b54b4ee23898456d96446dc7e51ebfa18840/src/board_controller/enophone/enophone.cpp"
+    },
+    {
+      "path": "src/board_controller/bt_lib_board.cpp",
+      "gitBlob": "93e117193bb259d0c7fc00c7c297c205137754d5",
+      "sha256": "4ac08ac07b29e8ddf93bd521cbc4788578d69a7c8cc40c6069328ea902533129",
+      "url": "https://github.com/brainflow-dev/brainflow/blob/7994b54b4ee23898456d96446dc7e51ebfa18840/src/board_controller/bt_lib_board.cpp"
+    },
+    {
+      "path": "src/board_controller/synchroni/synchroni_board.cpp",
+      "gitBlob": "0b61160d2212c0afdd24b06416f0703503021f98",
+      "sha256": "16cb1ad2e8bf3fcc211fead82e46a6712155b339cd022435f6fe9e87e963d884",
+      "url": "https://github.com/brainflow-dev/brainflow/blob/7994b54b4ee23898456d96446dc7e51ebfa18840/src/board_controller/synchroni/synchroni_board.cpp"
+    },
+    {
+      "path": "third_party/synchroni/src/synchroni_wrapper.cpp",
+      "gitBlob": "5b8872dd633353568271b3eaee0399fdcd61ecca",
+      "sha256": "2a284fb807430d9e5f9bc41cb4791f07af8d911d1f84279afb89e97b7836e0bd",
+      "url": "https://github.com/brainflow-dev/brainflow/blob/7994b54b4ee23898456d96446dc7e51ebfa18840/third_party/synchroni/src/synchroni_wrapper.cpp"
+    },
+    {
+      "path": "third_party/synchroni/inc/SensorData.hpp",
+      "gitBlob": "9edb41bfb973a9bbba91008e0d403c19e187a39d",
+      "sha256": "00a636e6b2b9ce0e0e81c652bed2fd8ecd95fd2eb0e46801fde87d9629da2cd3",
+      "url": "https://github.com/brainflow-dev/brainflow/blob/7994b54b4ee23898456d96446dc7e51ebfa18840/third_party/synchroni/inc/SensorData.hpp"
+    }
+  ],
+  "boards": {
+    "16": {
+      "0": {
+        "emg_channels": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "marker_channel": 10,
+        "name": "GforcePro",
+        "num_rows": 11,
+        "package_num_channel": 0,
+        "sampling_rate": 500,
+        "timestamp_channel": 9
+      }
+    },
+    "19": {
+      "0": {
+        "emg_channels": [
+          1,
+          2
+        ],
+        "marker_channel": 4,
+        "name": "GforceDual",
+        "num_rows": 5,
+        "package_num_channel": 0,
+        "sampling_rate": 500,
+        "timestamp_channel": 3
+      }
+    },
+    "37": {
+      "0": {
+        "eeg_channels": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "eeg_names": "A2,A1,C4,C3",
+        "marker_channel": 6,
+        "name": "Enophone",
+        "num_rows": 7,
+        "package_num_channel": 0,
+        "sampling_rate": 250,
+        "timestamp_channel": 5
+      }
+    },
+    "58": {
+      "0": {
+        "ecg_channels": [
+          3
+        ],
+        "eeg_channels": [
+          1,
+          2
+        ],
+        "marker_channel": 5,
+        "name": "Sync-Trio",
+        "num_rows": 6,
+        "package_num_channel": 0,
+        "sampling_rate": 250,
+        "timestamp_channel": 4
+      }
+    },
+    "59": {
+      "0": {
+        "ecg_channels": [
+          8
+        ],
+        "eeg_channels": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "marker_channel": 10,
+        "name": "Sync-Octo",
+        "num_rows": 11,
+        "package_num_channel": 0,
+        "sampling_rate": 250,
+        "timestamp_channel": 9
+      }
+    },
+    "60": {
+      "0": {
+        "eeg_channels": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "marker_channel": 10,
+        "name": "OB5000MAX",
+        "num_rows": 11,
+        "package_num_channel": 0,
+        "sampling_rate": 250,
+        "timestamp_channel": 9
+      }
+    },
+    "61": {
+      "0": {
+        "eeg_channels": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "marker_channel": 10,
+        "name": "Sync-Neo",
+        "num_rows": 11,
+        "package_num_channel": 0,
+        "sampling_rate": 250,
+        "timestamp_channel": 9
+      }
+    },
+    "62": {
+      "0": {
+        "eeg_channels": [
+          1
+        ],
+        "marker_channel": 3,
+        "name": "Sync-Uno",
+        "num_rows": 4,
+        "package_num_channel": 0,
+        "sampling_rate": 250,
+        "timestamp_channel": 2
+      }
+    },
+    "63": {
+      "0": {
+        "ecg_channels": [
+          24
+        ],
+        "eeg_channels": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23
+        ],
+        "marker_channel": 26,
+        "name": "OB3000",
+        "num_rows": 27,
+        "package_num_channel": 0,
+        "sampling_rate": 500,
+        "timestamp_channel": 25
+      }
+    }
+  }
+}

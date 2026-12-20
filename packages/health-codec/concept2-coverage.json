@@ -1,0 +1,2231 @@
+{
+  "reviewedAt": "2026-10-21",
+  "export": "health-codec/cloud/concept2",
+  "implementation": "Independent own-account read provider, public catalog client, explicit authenticated exports and untrusted callback parser. No user-account credentials or actual hardware used.",
+  "sources": [
+    "https://log.concept2.com/developers/documentation/",
+    "https://log.concept2.com/developers/home",
+    "https://log.concept2.com/terms"
+  ],
+  "sourceHtmlSha256": "cd4ba1a8e2b5a92ea40f86cad17033463a1f9088031484f052c14b4dbf00b44d",
+  "counts": {
+    "documentedMethodUrlOperations": 23,
+    "implementedDataGets": 11,
+    "privateJsonGets": 4,
+    "exportRoute": 1,
+    "exportFormats": 3,
+    "publicCatalogGets": 6,
+    "oauthRoutes": 2,
+    "excluded": 10,
+    "uniqueSampleFieldPaths": 170,
+    "sampleFieldEntries": 317
+  },
+  "operations": [
+    {
+      "id": "authentication-authorization-code-get",
+      "title": "Get Authorization Code",
+      "method": "GET",
+      "path": "/oauth/authorize?client_id={client_id}&scope={scope}&response_type={response_type}&redirect_uri={redirect_uri}",
+      "source": "https://log.concept2.com/developers/documentation/#authentication-authorization-code-get",
+      "status": "implemented-fixture-tested",
+      "methodName": "CloudEngine.beginAuthorization",
+      "parameters": [],
+      "sampleFieldInventory": []
+    },
+    {
+      "id": "authentication-access-token-post",
+      "title": "Fetch authorization token",
+      "method": "POST",
+      "path": "/oauth/access_token",
+      "source": "https://log.concept2.com/developers/documentation/#authentication-access-token-post",
+      "status": "implemented-fixture-tested",
+      "methodName": "provider.exchangeCode / refresh",
+      "parameters": [
+        {
+          "name": "client_id",
+          "requiredOrType": "Yes",
+          "type": "Obtained from Concept2"
+        },
+        {
+          "name": "client_secret",
+          "requiredOrType": "Yes",
+          "type": "Obtained from Concept2"
+        },
+        {
+          "name": "grant_type",
+          "requiredOrType": "Yes",
+          "type": "Must be one of: authorization_code password client_credentials refresh_token"
+        },
+        {
+          "name": "scope",
+          "requiredOrType": "Yes",
+          "type": "A list of comma-separated permissions. See \"Scopes\" above for the full list."
+        },
+        {
+          "name": "code",
+          "requiredOrType": "No",
+          "type": "Needed when using the authorization_code grant_type"
+        },
+        {
+          "name": "username",
+          "requiredOrType": "No",
+          "type": "Needed when using the password grant_type"
+        },
+        {
+          "name": "password",
+          "requiredOrType": "No",
+          "type": "Needed when using the password grant_type"
+        },
+        {
+          "name": "redirect_uri",
+          "requiredOrType": "No",
+          "type": "Needed when using the authorization_code grant_type. This must match the value sent in the call to oauth/authorize."
+        },
+        {
+          "name": "refresh_token",
+          "requiredOrType": "No",
+          "type": "Needed when using the refresh grant_type"
+        }
+      ],
+      "sampleFieldInventory": [
+        {
+          "path": "access_token",
+          "type": "string"
+        },
+        {
+          "path": "token_type",
+          "type": "string"
+        },
+        {
+          "path": "expires_in",
+          "type": "number"
+        },
+        {
+          "path": "refresh_token",
+          "type": "string"
+        },
+        {
+          "path": "error",
+          "type": "string"
+        },
+        {
+          "path": "error_description",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "id": "logbook-users-users-post",
+      "title": "Create User",
+      "method": "POST",
+      "path": "/api/users",
+      "source": "https://log.concept2.com/developers/documentation/#logbook-users-users-post",
+      "status": "excluded-write-or-message",
+      "reason": "Account/profile/image/workout creation/modification or irreversible deletion; outside read acquisition scope.",
+      "parameters": [
+        {
+          "name": "username",
+          "requiredOrType": "Yes",
+          "type": "string"
+        },
+        {
+          "name": "first_name",
+          "requiredOrType": "Yes",
+          "type": "string"
+        },
+        {
+          "name": "last_name",
+          "requiredOrType": "Yes",
+          "type": "string"
+        },
+        {
+          "name": "gender",
+          "requiredOrType": "Yes",
+          "type": "string"
+        },
+        {
+          "name": "password",
+          "requiredOrType": "Yes",
+          "type": "string"
+        },
+        {
+          "name": "dob",
+          "requiredOrType": "Yes",
+          "type": "date"
+        },
+        {
+          "name": "email",
+          "requiredOrType": "Yes",
+          "type": "string"
+        },
+        {
+          "name": "country",
+          "requiredOrType": "Yes",
+          "type": "string"
+        },
+        {
+          "name": "email_permission",
+          "requiredOrType": "No",
+          "type": "boolean"
+        },
+        {
+          "name": "max_heart_rate",
+          "requiredOrType": "No",
+          "type": "integer"
+        },
+        {
+          "name": "weight",
+          "requiredOrType": "No",
+          "type": "integer"
+        },
+        {
+          "name": "logbook_privacy",
+          "requiredOrType": "No",
+          "type": "string"
+        },
+        {
+          "name": "profile_image",
+          "requiredOrType": "string",
+          "type": "The full URL for the profile image. By changing the URL, you can get different size images [square (cropped to 75x75), medium (maximum 320px wide), large (maximum 640px wide)]"
+        },
+        {
+          "name": "age_restricted",
+          "requiredOrType": "boolean",
+          "type": "If the user is under 13, then certain details (full surname etc) are not stored unless the parents or guardian of the user has filled in a COPPA registration form."
+        }
+      ],
+      "sampleFieldInventory": [
+        {
+          "path": "username",
+          "type": "string"
+        },
+        {
+          "path": "password",
+          "type": "string"
+        },
+        {
+          "path": "first_name",
+          "type": "string"
+        },
+        {
+          "path": "last_name",
+          "type": "string"
+        },
+        {
+          "path": "gender",
+          "type": "string"
+        },
+        {
+          "path": "dob",
+          "type": "string"
+        },
+        {
+          "path": "email",
+          "type": "string"
+        },
+        {
+          "path": "country",
+          "type": "string"
+        },
+        {
+          "path": "data",
+          "type": "object"
+        },
+        {
+          "path": "data.id",
+          "type": "number"
+        },
+        {
+          "path": "data.username",
+          "type": "string"
+        },
+        {
+          "path": "data.first_name",
+          "type": "string"
+        },
+        {
+          "path": "data.last_name",
+          "type": "string"
+        },
+        {
+          "path": "data.gender",
+          "type": "string"
+        },
+        {
+          "path": "data.dob",
+          "type": "string"
+        },
+        {
+          "path": "data.email",
+          "type": "string"
+        },
+        {
+          "path": "data.country",
+          "type": "string"
+        },
+        {
+          "path": "data.profile_image",
+          "type": "string"
+        },
+        {
+          "path": "data.age_restricted",
+          "type": "boolean"
+        },
+        {
+          "path": "data.email_permission",
+          "type": "boolean"
+        },
+        {
+          "path": "data.max_heart_rate",
+          "type": "null"
+        },
+        {
+          "path": "data.logbook_privacy",
+          "type": "string"
+        },
+        {
+          "path": "message",
+          "type": "string"
+        },
+        {
+          "path": "status_code",
+          "type": "number"
+        },
+        {
+          "path": "errors",
+          "type": "object"
+        },
+        {
+          "path": "errors.gender",
+          "type": "array"
+        },
+        {
+          "path": "errors.username",
+          "type": "array"
+        }
+      ]
+    },
+    {
+      "id": "logbook-users-user-get",
+      "title": "Get User",
+      "method": "GET",
+      "path": "/api/users/{user}",
+      "source": "https://log.concept2.com/developers/documentation/#logbook-users-user-get",
+      "status": "implemented-fixture-tested",
+      "methodName": "client.user",
+      "parameters": [],
+      "sampleFieldInventory": [
+        {
+          "path": "data",
+          "type": "object"
+        },
+        {
+          "path": "data.id",
+          "type": "number"
+        },
+        {
+          "path": "data.username",
+          "type": "string"
+        },
+        {
+          "path": "data.first_name",
+          "type": "string"
+        },
+        {
+          "path": "data.last_name",
+          "type": "string"
+        },
+        {
+          "path": "data.gender",
+          "type": "string"
+        },
+        {
+          "path": "data.dob",
+          "type": "string"
+        },
+        {
+          "path": "data.email",
+          "type": "string"
+        },
+        {
+          "path": "data.country",
+          "type": "string"
+        },
+        {
+          "path": "data.profile_image",
+          "type": "string"
+        },
+        {
+          "path": "data.age_restricted",
+          "type": "boolean"
+        },
+        {
+          "path": "data.email_permission",
+          "type": "boolean"
+        },
+        {
+          "path": "data.max_heart_rate",
+          "type": "null"
+        },
+        {
+          "path": "data.logbook_privacy",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "id": "logbook-users-user-patch",
+      "title": "Edit User",
+      "method": "PATCH",
+      "path": "/api/users/{user}",
+      "source": "https://log.concept2.com/developers/documentation/#logbook-users-user-patch",
+      "status": "excluded-write-or-message",
+      "reason": "Account/profile/image/workout creation/modification or irreversible deletion; outside read acquisition scope.",
+      "parameters": [],
+      "sampleFieldInventory": [
+        {
+          "path": "email",
+          "type": "string"
+        },
+        {
+          "path": "data",
+          "type": "object"
+        },
+        {
+          "path": "data.id",
+          "type": "number"
+        },
+        {
+          "path": "data.username",
+          "type": "string"
+        },
+        {
+          "path": "data.first_name",
+          "type": "string"
+        },
+        {
+          "path": "data.last_name",
+          "type": "string"
+        },
+        {
+          "path": "data.gender",
+          "type": "string"
+        },
+        {
+          "path": "data.dob",
+          "type": "string"
+        },
+        {
+          "path": "data.email",
+          "type": "string"
+        },
+        {
+          "path": "data.country",
+          "type": "string"
+        },
+        {
+          "path": "message",
+          "type": "string"
+        },
+        {
+          "path": "status_code",
+          "type": "number"
+        },
+        {
+          "path": "errors",
+          "type": "object"
+        },
+        {
+          "path": "errors.email",
+          "type": "array"
+        }
+      ]
+    },
+    {
+      "id": "logbook-users-profile-image-post",
+      "title": "Update Image",
+      "method": "POST",
+      "path": "/api/users/{user}/image",
+      "source": "https://log.concept2.com/developers/documentation/#logbook-users-profile-image-post",
+      "status": "excluded-write-or-message",
+      "reason": "Account/profile/image/workout creation/modification or irreversible deletion; outside read acquisition scope.",
+      "parameters": [],
+      "sampleFieldInventory": [
+        {
+          "path": "data",
+          "type": "object"
+        },
+        {
+          "path": "data.profile_image",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "id": "logbook-users-results-get",
+      "title": "Get Results",
+      "method": "GET",
+      "path": "/api/users/{user}/results",
+      "source": "https://log.concept2.com/developers/documentation/#logbook-users-results-get",
+      "status": "implemented-fixture-tested",
+      "methodName": "client.results",
+      "parameters": [
+        {
+          "name": "from",
+          "requiredOrType": "Fetches only results where the workout date is on or after this. Should be in YYYY-MM-DD format. Note: You can also use full \"YYYY-MM-DD H:M:S\" if required."
+        },
+        {
+          "name": "to",
+          "requiredOrType": "Fetches only results where the workout date is on or before this. Should be in YYYY-MM-DD format. Note: You can also use full \"YYYY-MM-DD H:M:S\" if required."
+        },
+        {
+          "name": "type",
+          "requiredOrType": "Fetches only results of this type. Must be one of rower skierg bike dynamic slides paddle water snow rollerski multierg"
+        },
+        {
+          "name": "updated_after",
+          "requiredOrType": "Fetches only results created or updated on or after this date. Should be in YYYY-MM-DD format. Note: You can also use full \"YYYY-MM-DD H:M:S\" if required. The timezone of the updated_after date is GMT, so you should convert to this when making the call."
+        }
+      ],
+      "sampleFieldInventory": [
+        {
+          "path": "data",
+          "type": "array"
+        },
+        {
+          "path": "data[].id",
+          "type": "number"
+        },
+        {
+          "path": "data[].user_id",
+          "type": "number"
+        },
+        {
+          "path": "data[].date",
+          "type": "string"
+        },
+        {
+          "path": "data[].timezone",
+          "type": "null"
+        },
+        {
+          "path": "data[].date_utc",
+          "type": "null"
+        },
+        {
+          "path": "data[].distance",
+          "type": "number"
+        },
+        {
+          "path": "data[].type",
+          "type": "string"
+        },
+        {
+          "path": "data[].time",
+          "type": "number"
+        },
+        {
+          "path": "data[].time_formatted",
+          "type": "string"
+        },
+        {
+          "path": "data[].workout_type",
+          "type": "string"
+        },
+        {
+          "path": "data[].source",
+          "type": "string"
+        },
+        {
+          "path": "data[].weight_class",
+          "type": "string"
+        },
+        {
+          "path": "data[].verified",
+          "type": "boolean"
+        },
+        {
+          "path": "data[].ranked",
+          "type": "boolean"
+        },
+        {
+          "path": "data[].comments",
+          "type": "null"
+        },
+        {
+          "path": "data[].privacy",
+          "type": "string"
+        },
+        {
+          "path": "meta",
+          "type": "object"
+        },
+        {
+          "path": "meta.pagination",
+          "type": "object"
+        },
+        {
+          "path": "meta.pagination.total",
+          "type": "number"
+        },
+        {
+          "path": "meta.pagination.count",
+          "type": "number"
+        },
+        {
+          "path": "meta.pagination.per_page",
+          "type": "number"
+        },
+        {
+          "path": "meta.pagination.current_page",
+          "type": "number"
+        },
+        {
+          "path": "meta.pagination.total_pages",
+          "type": "number"
+        },
+        {
+          "path": "meta.pagination.links",
+          "type": "array"
+        }
+      ]
+    },
+    {
+      "id": "logbook-users-results-post",
+      "title": "Add Result",
+      "method": "POST",
+      "path": "/api/users/{user}/results",
+      "source": "https://log.concept2.com/developers/documentation/#logbook-users-results-post",
+      "status": "excluded-write-or-message",
+      "reason": "Account/profile/image/workout creation/modification or irreversible deletion; outside read acquisition scope.",
+      "parameters": [
+        {
+          "name": "type",
+          "requiredOrType": "Yes",
+          "type": "string"
+        },
+        {
+          "name": "date",
+          "requiredOrType": "Yes",
+          "type": "datetime"
+        },
+        {
+          "name": "timezone",
+          "requiredOrType": "No",
+          "type": "string"
+        },
+        {
+          "name": "distance",
+          "requiredOrType": "Yes",
+          "type": "integer"
+        },
+        {
+          "name": "time",
+          "requiredOrType": "Yes",
+          "type": "integer"
+        },
+        {
+          "name": "weight_class",
+          "requiredOrType": "Depends",
+          "type": "string"
+        },
+        {
+          "name": "comments",
+          "requiredOrType": "No",
+          "type": "string"
+        },
+        {
+          "name": "privacy",
+          "requiredOrType": "No",
+          "type": "string"
+        },
+        {
+          "name": "workout_type",
+          "requiredOrType": "No",
+          "type": "string"
+        },
+        {
+          "name": "stroke_rate",
+          "requiredOrType": "No",
+          "type": "integer"
+        },
+        {
+          "name": "heart_rate",
+          "requiredOrType": "No",
+          "type": "object"
+        },
+        {
+          "name": "stroke_count",
+          "requiredOrType": "No",
+          "type": "integer"
+        },
+        {
+          "name": "calories_total",
+          "requiredOrType": "No",
+          "type": "integer"
+        },
+        {
+          "name": "wattminutes_total",
+          "requiredOrType": "No",
+          "type": "integer"
+        },
+        {
+          "name": "drag_factor",
+          "requiredOrType": "No",
+          "type": "integer"
+        },
+        {
+          "name": "rest_distance",
+          "requiredOrType": "Depends",
+          "type": "integer"
+        },
+        {
+          "name": "rest_time",
+          "requiredOrType": "Depends",
+          "type": "integer"
+        },
+        {
+          "name": "verified",
+          "requiredOrType": "optional",
+          "type": "boolean"
+        },
+        {
+          "name": "verification_code",
+          "requiredOrType": "optional",
+          "type": "string"
+        },
+        {
+          "name": "workout",
+          "requiredOrType": "No",
+          "type": "array"
+        },
+        {
+          "name": "stroke_data",
+          "requiredOrType": "No",
+          "type": "array"
+        },
+        {
+          "name": "metadata",
+          "requiredOrType": "No",
+          "type": "object"
+        },
+        {
+          "name": "splits",
+          "requiredOrType": "No"
+        },
+        {
+          "name": "intervals",
+          "requiredOrType": "No"
+        },
+        {
+          "name": "targets",
+          "requiredOrType": "No"
+        },
+        {
+          "name": "distance",
+          "requiredOrType": "Yes",
+          "type": "integer"
+        },
+        {
+          "name": "time",
+          "requiredOrType": "Yes",
+          "type": "integer"
+        },
+        {
+          "name": "stroke_rate",
+          "requiredOrType": "No",
+          "type": "integer"
+        },
+        {
+          "name": "calories_total",
+          "requiredOrType": "No",
+          "type": "integer"
+        },
+        {
+          "name": "wattminutes_total",
+          "requiredOrType": "No",
+          "type": "integer"
+        },
+        {
+          "name": "heart_rate",
+          "requiredOrType": "No",
+          "type": "object"
+        },
+        {
+          "name": "type",
+          "requiredOrType": "Yes",
+          "type": "string"
+        },
+        {
+          "name": "rest_time",
+          "requiredOrType": "Yes",
+          "type": "integer"
+        },
+        {
+          "name": "rest_distance",
+          "requiredOrType": "No",
+          "type": "integer"
+        },
+        {
+          "name": "machine",
+          "requiredOrType": "No",
+          "type": "string"
+        },
+        {
+          "name": "stroke_rate",
+          "requiredOrType": "No",
+          "type": "integer"
+        },
+        {
+          "name": "heart_rate_zone",
+          "requiredOrType": "No",
+          "type": "integer"
+        },
+        {
+          "name": "pace",
+          "requiredOrType": "No",
+          "type": "integer"
+        },
+        {
+          "name": "watts",
+          "requiredOrType": "No",
+          "type": "integer"
+        },
+        {
+          "name": "calories",
+          "requiredOrType": "No",
+          "type": "integer"
+        },
+        {
+          "name": "t",
+          "requiredOrType": "No",
+          "type": "integer"
+        },
+        {
+          "name": "d",
+          "requiredOrType": "No",
+          "type": "integer"
+        },
+        {
+          "name": "p",
+          "requiredOrType": "No",
+          "type": "integer"
+        },
+        {
+          "name": "spm",
+          "requiredOrType": "No",
+          "type": "integer"
+        },
+        {
+          "name": "hr",
+          "requiredOrType": "No",
+          "type": "integer"
+        },
+        {
+          "name": "client_version",
+          "requiredOrType": "The version number of your client"
+        },
+        {
+          "name": "pm_version",
+          "requiredOrType": "The performance monitor number, e.g. 3, 4, 5"
+        },
+        {
+          "name": "firmware_version",
+          "requiredOrType": "The version number of the firmware running on the monitor"
+        },
+        {
+          "name": "serial_number",
+          "requiredOrType": "The serial number of the monitor"
+        },
+        {
+          "name": "device",
+          "requiredOrType": "The name of the device the client is running on"
+        },
+        {
+          "name": "device_os",
+          "requiredOrType": "The operating system the device is running"
+        },
+        {
+          "name": "device_os_version",
+          "requiredOrType": "The version of the operating system the device is running"
+        },
+        {
+          "name": "erg_model_type",
+          "requiredOrType": "If on a RowErg, the model type the PM is configured for. Values are integers defined in OBJ_ERGMODELTYPE_T in the BLE specification. 0 = D/E/RowErg/Dynamic, 1 = C/B, 2 = A"
+        },
+        {
+          "name": "hr_type",
+          "requiredOrType": "Either BT, ANT or Apple"
+        },
+        {
+          "name": "other",
+          "requiredOrType": "Additional logging or debugging information. For example, if your app can use the USB LogBook or PM memory or BLE, you can pass these for analytics."
+        }
+      ],
+      "sampleFieldInventory": [
+        {
+          "path": "type",
+          "type": "string"
+        },
+        {
+          "path": "date",
+          "type": "string"
+        },
+        {
+          "path": "timezone",
+          "type": "string"
+        },
+        {
+          "path": "distance",
+          "type": "number"
+        },
+        {
+          "path": "time",
+          "type": "number"
+        },
+        {
+          "path": "weight_class",
+          "type": "string"
+        },
+        {
+          "path": "workout_type",
+          "type": "string"
+        },
+        {
+          "path": "comments",
+          "type": "null"
+        },
+        {
+          "path": "drag_factor",
+          "type": "number"
+        },
+        {
+          "path": "calories_total",
+          "type": "number"
+        },
+        {
+          "path": "stroke_rate",
+          "type": "number"
+        },
+        {
+          "path": "stroke_count",
+          "type": "number"
+        },
+        {
+          "path": "workout",
+          "type": "object"
+        },
+        {
+          "path": "workout.splits",
+          "type": "array"
+        },
+        {
+          "path": "workout.splits[].distance",
+          "type": "number"
+        },
+        {
+          "path": "workout.splits[].time",
+          "type": "number"
+        },
+        {
+          "path": "workout.splits[].stroke_rate",
+          "type": "number"
+        },
+        {
+          "path": "workout.splits[].calories_total",
+          "type": "number"
+        },
+        {
+          "path": "workout.splits[].heart_rate",
+          "type": "object"
+        },
+        {
+          "path": "workout.splits[].heart_rate.ending",
+          "type": "number"
+        },
+        {
+          "path": "heart_rate",
+          "type": "object"
+        },
+        {
+          "path": "heart_rate.average",
+          "type": "number"
+        },
+        {
+          "path": "rest_distance",
+          "type": "number"
+        },
+        {
+          "path": "rest_time",
+          "type": "number"
+        },
+        {
+          "path": "workout.targets",
+          "type": "object"
+        },
+        {
+          "path": "workout.targets.stroke_rate",
+          "type": "number"
+        },
+        {
+          "path": "workout.targets.heart_rate_zone",
+          "type": "number"
+        },
+        {
+          "path": "workout.targets.pace",
+          "type": "number"
+        },
+        {
+          "path": "workout.intervals",
+          "type": "array"
+        },
+        {
+          "path": "workout.intervals[].type",
+          "type": "string"
+        },
+        {
+          "path": "workout.intervals[].time",
+          "type": "number"
+        },
+        {
+          "path": "workout.intervals[].rest_time",
+          "type": "number"
+        },
+        {
+          "path": "workout.intervals[].stroke_rate",
+          "type": "number"
+        },
+        {
+          "path": "workout.intervals[].distance",
+          "type": "number"
+        },
+        {
+          "path": "workout.intervals[].heart_rate",
+          "type": "object"
+        },
+        {
+          "path": "workout.intervals[].heart_rate.ending",
+          "type": "number"
+        },
+        {
+          "path": "workout.intervals[].heart_rate.rest",
+          "type": "number"
+        },
+        {
+          "path": "workout.intervals[].rest_distance",
+          "type": "number"
+        },
+        {
+          "path": "workout.intervals[].calories_total",
+          "type": "number"
+        },
+        {
+          "path": "data",
+          "type": "object"
+        },
+        {
+          "path": "data.id",
+          "type": "number"
+        },
+        {
+          "path": "data.user_id",
+          "type": "number"
+        },
+        {
+          "path": "data.date",
+          "type": "string"
+        },
+        {
+          "path": "data.timezone",
+          "type": "string"
+        },
+        {
+          "path": "data.date_utc",
+          "type": "string"
+        },
+        {
+          "path": "data.distance",
+          "type": "number"
+        },
+        {
+          "path": "data.type",
+          "type": "string"
+        },
+        {
+          "path": "data.time",
+          "type": "number"
+        },
+        {
+          "path": "data.time_formatted",
+          "type": "string"
+        },
+        {
+          "path": "data.workout_type",
+          "type": "string"
+        },
+        {
+          "path": "data.source",
+          "type": "string"
+        },
+        {
+          "path": "data.weight_class",
+          "type": "string"
+        },
+        {
+          "path": "data.verified",
+          "type": "boolean"
+        },
+        {
+          "path": "data.ranked",
+          "type": "boolean"
+        },
+        {
+          "path": "message",
+          "type": "string"
+        },
+        {
+          "path": "status_code",
+          "type": "number"
+        },
+        {
+          "path": "errors",
+          "type": "object"
+        },
+        {
+          "path": "errors.distance",
+          "type": "array"
+        }
+      ],
+      "sampleErrors": [
+        "Malformed source JSON example; no invalid JSON accepted at runtime."
+      ]
+    },
+    {
+      "id": "logbook-users-multiple-results-post",
+      "title": "Add Results",
+      "method": "POST",
+      "path": "/api/users/{user}/results/bulk",
+      "source": "https://log.concept2.com/developers/documentation/#logbook-users-multiple-results-post",
+      "status": "excluded-write-or-message",
+      "reason": "Account/profile/image/workout creation/modification or irreversible deletion; outside read acquisition scope.",
+      "parameters": [],
+      "sampleFieldInventory": [
+        {
+          "path": "$",
+          "type": "array"
+        },
+        {
+          "path": "[].type",
+          "type": "string"
+        },
+        {
+          "path": "[].date",
+          "type": "string"
+        },
+        {
+          "path": "[].distance",
+          "type": "number"
+        },
+        {
+          "path": "[].time",
+          "type": "number"
+        },
+        {
+          "path": "[].weight_class",
+          "type": "string"
+        },
+        {
+          "path": "[].workout_type",
+          "type": "string"
+        },
+        {
+          "path": "[].status_code",
+          "type": "number"
+        },
+        {
+          "path": "[].data",
+          "type": "object"
+        },
+        {
+          "path": "[].data.id",
+          "type": "number"
+        },
+        {
+          "path": "[].data.user_id",
+          "type": "number"
+        },
+        {
+          "path": "[].data.date",
+          "type": "string"
+        },
+        {
+          "path": "[].data.timezone",
+          "type": "null"
+        },
+        {
+          "path": "[].data.date_utc",
+          "type": "null"
+        },
+        {
+          "path": "[].data.distance",
+          "type": "number"
+        },
+        {
+          "path": "[].data.type",
+          "type": "string"
+        },
+        {
+          "path": "[].data.time",
+          "type": "number"
+        },
+        {
+          "path": "[].data.time_formatted",
+          "type": "string"
+        },
+        {
+          "path": "[].data.workout_type",
+          "type": "string"
+        },
+        {
+          "path": "[].data.source",
+          "type": "string"
+        },
+        {
+          "path": "[].data.weight_class",
+          "type": "string"
+        },
+        {
+          "path": "[].data.verified",
+          "type": "boolean"
+        },
+        {
+          "path": "[].data.ranked",
+          "type": "boolean"
+        },
+        {
+          "path": "[].data.comments",
+          "type": "null"
+        },
+        {
+          "path": "[].message",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "id": "logbook-users-result-get",
+      "title": "Get Result",
+      "method": "GET",
+      "path": "/api/users/{user}/results/{result_id}",
+      "source": "https://log.concept2.com/developers/documentation/#logbook-users-result-get",
+      "status": "implemented-fixture-tested",
+      "methodName": "client.result",
+      "parameters": [],
+      "sampleFieldInventory": [
+        {
+          "path": "data",
+          "type": "object"
+        },
+        {
+          "path": "data.id",
+          "type": "number"
+        },
+        {
+          "path": "data.user_id",
+          "type": "number"
+        },
+        {
+          "path": "data.date",
+          "type": "string"
+        },
+        {
+          "path": "data.distance",
+          "type": "number"
+        },
+        {
+          "path": "data.type",
+          "type": "string"
+        },
+        {
+          "path": "data.time",
+          "type": "number"
+        },
+        {
+          "path": "data.time_formatted",
+          "type": "string"
+        },
+        {
+          "path": "data.workout_type",
+          "type": "string"
+        },
+        {
+          "path": "data.source",
+          "type": "string"
+        },
+        {
+          "path": "data.weight_class",
+          "type": "string"
+        },
+        {
+          "path": "data.verified",
+          "type": "boolean"
+        },
+        {
+          "path": "data.ranked",
+          "type": "boolean"
+        },
+        {
+          "path": "data.comments",
+          "type": "null"
+        },
+        {
+          "path": "data.privacy",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "id": "logbook-users-result-patch",
+      "title": "Edit Result",
+      "method": "PATCH",
+      "path": "/api/users/{user}/results/{result_id}",
+      "source": "https://log.concept2.com/developers/documentation/#logbook-users-result-patch",
+      "status": "excluded-write-or-message",
+      "reason": "Account/profile/image/workout creation/modification or irreversible deletion; outside read acquisition scope.",
+      "parameters": [],
+      "sampleFieldInventory": [
+        {
+          "path": "weight_class",
+          "type": "string"
+        },
+        {
+          "path": "comments",
+          "type": "string"
+        },
+        {
+          "path": "data",
+          "type": "object"
+        },
+        {
+          "path": "data.id",
+          "type": "number"
+        },
+        {
+          "path": "data.user_id",
+          "type": "number"
+        },
+        {
+          "path": "data.date",
+          "type": "string"
+        },
+        {
+          "path": "data.distance",
+          "type": "number"
+        },
+        {
+          "path": "data.type",
+          "type": "string"
+        },
+        {
+          "path": "data.time",
+          "type": "number"
+        },
+        {
+          "path": "data.time_formatted",
+          "type": "string"
+        },
+        {
+          "path": "data.workout_type",
+          "type": "string"
+        },
+        {
+          "path": "data.source",
+          "type": "string"
+        },
+        {
+          "path": "data.weight_class",
+          "type": "string"
+        },
+        {
+          "path": "data.verified",
+          "type": "boolean"
+        },
+        {
+          "path": "data.ranked",
+          "type": "boolean"
+        },
+        {
+          "path": "data.comments",
+          "type": "string"
+        },
+        {
+          "path": "data.privacy",
+          "type": "string"
+        },
+        {
+          "path": "message",
+          "type": "string"
+        },
+        {
+          "path": "status_code",
+          "type": "number"
+        },
+        {
+          "path": "errors",
+          "type": "object"
+        },
+        {
+          "path": "errors.distance",
+          "type": "array"
+        }
+      ]
+    },
+    {
+      "id": "logbook-users-result-delete",
+      "title": "Delete Result",
+      "method": "DELETE",
+      "path": "/api/users/{user}/results/{result_id}",
+      "source": "https://log.concept2.com/developers/documentation/#logbook-users-result-delete",
+      "status": "excluded-write-or-message",
+      "reason": "Account/profile/image/workout creation/modification or irreversible deletion; outside read acquisition scope.",
+      "parameters": [],
+      "sampleFieldInventory": [
+        {
+          "path": "message",
+          "type": "string"
+        },
+        {
+          "path": "status_code",
+          "type": "number"
+        }
+      ]
+    },
+    {
+      "id": "logbook-users-stroke-data-get",
+      "title": "Get Stroke Data",
+      "method": "GET",
+      "path": "/api/users/{user}/results/{result_id}/strokes",
+      "source": "https://log.concept2.com/developers/documentation/#logbook-users-stroke-data-get",
+      "status": "implemented-fixture-tested",
+      "methodName": "client.strokes",
+      "parameters": [],
+      "sampleFieldInventory": [
+        {
+          "path": "data",
+          "type": "array"
+        },
+        {
+          "path": "data[].t",
+          "type": "number"
+        },
+        {
+          "path": "data[].d",
+          "type": "number"
+        },
+        {
+          "path": "data[].p",
+          "type": "number"
+        },
+        {
+          "path": "data[].spm",
+          "type": "number"
+        },
+        {
+          "path": "data[].hr",
+          "type": "number"
+        },
+        {
+          "path": "message",
+          "type": "string"
+        },
+        {
+          "path": "status_code",
+          "type": "number"
+        }
+      ]
+    },
+    {
+      "id": "logbook-users-stroke-data-delete",
+      "title": "Delete Strokes",
+      "method": "DELETE",
+      "path": "/api/users/{user}/results/{result_id}/strokes",
+      "source": "https://log.concept2.com/developers/documentation/#logbook-users-stroke-data-delete",
+      "status": "excluded-write-or-message",
+      "reason": "Account/profile/image/workout creation/modification or irreversible deletion; outside read acquisition scope.",
+      "parameters": [],
+      "sampleFieldInventory": [
+        {
+          "path": "message",
+          "type": "string"
+        },
+        {
+          "path": "status_code",
+          "type": "number"
+        }
+      ]
+    },
+    {
+      "id": "logbook-users-file-export-get",
+      "title": "Get Result File Export",
+      "method": "GET",
+      "path": "/api/users/{user}/results/{result_id}/export/{type}",
+      "source": "https://log.concept2.com/developers/documentation/#logbook-users-file-export-get",
+      "status": "implemented-fixture-tested",
+      "methodName": "files.download",
+      "parameters": [],
+      "sampleFieldInventory": [
+        {
+          "path": "message",
+          "type": "string"
+        },
+        {
+          "path": "status_code",
+          "type": "number"
+        },
+        {
+          "path": "data",
+          "type": "object"
+        },
+        {
+          "path": "data.type",
+          "type": "string"
+        },
+        {
+          "path": "data.result",
+          "type": "object"
+        },
+        {
+          "path": "data.result.id",
+          "type": "number"
+        },
+        {
+          "path": "data.result.user_id",
+          "type": "number"
+        },
+        {
+          "path": "data.result.date",
+          "type": "string"
+        },
+        {
+          "path": "data.result.distance",
+          "type": "number"
+        },
+        {
+          "path": "data.result.type",
+          "type": "string"
+        },
+        {
+          "path": "data.result.time",
+          "type": "number"
+        },
+        {
+          "path": "data.result.time_formatted",
+          "type": "string"
+        },
+        {
+          "path": "data.result.workout_type",
+          "type": "string"
+        },
+        {
+          "path": "data.result.source",
+          "type": "string"
+        },
+        {
+          "path": "data.result.weight_class",
+          "type": "string"
+        },
+        {
+          "path": "data.result.verified",
+          "type": "boolean"
+        },
+        {
+          "path": "data.result.ranked",
+          "type": "boolean"
+        },
+        {
+          "path": "data.result.comments",
+          "type": "null"
+        },
+        {
+          "path": "data.result_id",
+          "type": "number"
+        }
+      ]
+    },
+    {
+      "id": "reminders-password-reset-post",
+      "title": "Create Password Reset",
+      "method": "POST",
+      "path": "/api/reminder/password",
+      "source": "https://log.concept2.com/developers/documentation/#reminders-password-reset-post",
+      "status": "excluded-write-or-message",
+      "reason": "Sends account messages; not a data-acquisition/read operation.",
+      "parameters": [],
+      "sampleFieldInventory": [
+        {
+          "path": "username",
+          "type": "string"
+        },
+        {
+          "path": "message",
+          "type": "string"
+        },
+        {
+          "path": "status_code",
+          "type": "number"
+        },
+        {
+          "path": "errors",
+          "type": "object"
+        },
+        {
+          "path": "errors.username",
+          "type": "array"
+        }
+      ]
+    },
+    {
+      "id": "reminders-username-reminder-post",
+      "title": "Create Username Reminder",
+      "method": "POST",
+      "path": "/api/reminder/username",
+      "source": "https://log.concept2.com/developers/documentation/#reminders-username-reminder-post",
+      "status": "excluded-write-or-message",
+      "reason": "Sends account messages; not a data-acquisition/read operation.",
+      "parameters": [],
+      "sampleFieldInventory": [
+        {
+          "path": "email",
+          "type": "string"
+        },
+        {
+          "path": "message",
+          "type": "string"
+        },
+        {
+          "path": "status_code",
+          "type": "number"
+        },
+        {
+          "path": "errors",
+          "type": "object"
+        },
+        {
+          "path": "errors.email",
+          "type": "array"
+        }
+      ]
+    },
+    {
+      "id": "logbook-challenges-all-challenges-get",
+      "title": "Get all challenges",
+      "method": "GET",
+      "path": "/api/challenges",
+      "source": "https://log.concept2.com/developers/documentation/#logbook-challenges-all-challenges-get",
+      "status": "implemented-fixture-tested",
+      "methodName": "catalog.all",
+      "parameters": [],
+      "sampleFieldInventory": [
+        {
+          "path": "data",
+          "type": "array"
+        },
+        {
+          "path": "data[].key",
+          "type": "string"
+        },
+        {
+          "path": "data[].name",
+          "type": "string"
+        },
+        {
+          "path": "data[].season",
+          "type": "number"
+        },
+        {
+          "path": "data[].start",
+          "type": "string"
+        },
+        {
+          "path": "data[].end",
+          "type": "string"
+        },
+        {
+          "path": "data[].activity",
+          "type": "string"
+        },
+        {
+          "path": "data[].category",
+          "type": "string"
+        },
+        {
+          "path": "data[].description",
+          "type": "string"
+        },
+        {
+          "path": "data[].short_description",
+          "type": "string"
+        },
+        {
+          "path": "data[].link",
+          "type": "string"
+        },
+        {
+          "path": "data[].image",
+          "type": "string"
+        },
+        {
+          "path": "meta",
+          "type": "object"
+        },
+        {
+          "path": "meta.pagination",
+          "type": "object"
+        },
+        {
+          "path": "meta.pagination.total",
+          "type": "number"
+        },
+        {
+          "path": "meta.pagination.count",
+          "type": "number"
+        },
+        {
+          "path": "meta.pagination.per_page",
+          "type": "number"
+        },
+        {
+          "path": "meta.pagination.current_page",
+          "type": "number"
+        },
+        {
+          "path": "meta.pagination.total_pages",
+          "type": "number"
+        },
+        {
+          "path": "meta.pagination.links",
+          "type": "object"
+        },
+        {
+          "path": "meta.pagination.links.next",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "id": "logbook-challenges-current-challenges-get",
+      "title": "Get current challenges",
+      "method": "GET",
+      "path": "/api/challenges/current",
+      "source": "https://log.concept2.com/developers/documentation/#logbook-challenges-current-challenges-get",
+      "status": "implemented-fixture-tested",
+      "methodName": "catalog.current",
+      "parameters": [],
+      "sampleFieldInventory": [
+        {
+          "path": "data",
+          "type": "array"
+        },
+        {
+          "path": "data[].key",
+          "type": "string"
+        },
+        {
+          "path": "data[].name",
+          "type": "string"
+        },
+        {
+          "path": "data[].season",
+          "type": "number"
+        },
+        {
+          "path": "data[].start",
+          "type": "string"
+        },
+        {
+          "path": "data[].end",
+          "type": "string"
+        },
+        {
+          "path": "data[].activity",
+          "type": "string"
+        },
+        {
+          "path": "data[].category",
+          "type": "string"
+        },
+        {
+          "path": "data[].description",
+          "type": "string"
+        },
+        {
+          "path": "data[].short_description",
+          "type": "boolean"
+        },
+        {
+          "path": "data[].link",
+          "type": "string"
+        },
+        {
+          "path": "data[].image",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "id": "logbook-challenges-upcoming-challenges-get",
+      "title": "Get upcoming challenges",
+      "method": "GET",
+      "path": "/api/challenges/upcoming/{days}",
+      "source": "https://log.concept2.com/developers/documentation/#logbook-challenges-upcoming-challenges-get",
+      "status": "implemented-fixture-tested",
+      "methodName": "catalog.upcoming",
+      "parameters": [],
+      "sampleFieldInventory": [
+        {
+          "path": "data",
+          "type": "array"
+        },
+        {
+          "path": "data[].key",
+          "type": "string"
+        },
+        {
+          "path": "data[].name",
+          "type": "string"
+        },
+        {
+          "path": "data[].season",
+          "type": "number"
+        },
+        {
+          "path": "data[].start",
+          "type": "string"
+        },
+        {
+          "path": "data[].end",
+          "type": "string"
+        },
+        {
+          "path": "data[].activity",
+          "type": "string"
+        },
+        {
+          "path": "data[].category",
+          "type": "string"
+        },
+        {
+          "path": "data[].description",
+          "type": "string"
+        },
+        {
+          "path": "data[].short_description",
+          "type": "boolean"
+        },
+        {
+          "path": "data[].link",
+          "type": "string"
+        },
+        {
+          "path": "data[].image",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "id": "logbook-challenges-recent-challenges-get",
+      "title": "Get recent challenges",
+      "method": "GET",
+      "path": "/api/challenges/recent/{days}",
+      "source": "https://log.concept2.com/developers/documentation/#logbook-challenges-recent-challenges-get",
+      "status": "implemented-fixture-tested",
+      "methodName": "catalog.recent",
+      "parameters": [],
+      "sampleFieldInventory": [
+        {
+          "path": "data",
+          "type": "array"
+        },
+        {
+          "path": "data[].key",
+          "type": "string"
+        },
+        {
+          "path": "data[].name",
+          "type": "string"
+        },
+        {
+          "path": "data[].season",
+          "type": "number"
+        },
+        {
+          "path": "data[].start",
+          "type": "string"
+        },
+        {
+          "path": "data[].end",
+          "type": "string"
+        },
+        {
+          "path": "data[].activity",
+          "type": "string"
+        },
+        {
+          "path": "data[].category",
+          "type": "string"
+        },
+        {
+          "path": "data[].description",
+          "type": "string"
+        },
+        {
+          "path": "data[].short_description",
+          "type": "boolean"
+        },
+        {
+          "path": "data[].link",
+          "type": "string"
+        },
+        {
+          "path": "data[].image",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "id": "logbook-challenges-challenges-for-season-get",
+      "title": "Get challenges for a season",
+      "method": "GET",
+      "path": "/api/challenges/season/{season}",
+      "source": "https://log.concept2.com/developers/documentation/#logbook-challenges-challenges-for-season-get",
+      "status": "implemented-fixture-tested",
+      "methodName": "catalog.season",
+      "parameters": [],
+      "sampleFieldInventory": [
+        {
+          "path": "data",
+          "type": "array"
+        },
+        {
+          "path": "data[].key",
+          "type": "string"
+        },
+        {
+          "path": "data[].name",
+          "type": "string"
+        },
+        {
+          "path": "data[].season",
+          "type": "number"
+        },
+        {
+          "path": "data[].start",
+          "type": "string"
+        },
+        {
+          "path": "data[].end",
+          "type": "string"
+        },
+        {
+          "path": "data[].activity",
+          "type": "string"
+        },
+        {
+          "path": "data[].category",
+          "type": "string"
+        },
+        {
+          "path": "data[].description",
+          "type": "string"
+        },
+        {
+          "path": "data[].short_description",
+          "type": "string"
+        },
+        {
+          "path": "data[].link",
+          "type": "string"
+        },
+        {
+          "path": "data[].image",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "id": "logbook-challenges-non-challenge-events-get",
+      "title": "Get events for a year",
+      "method": "GET",
+      "path": "/api/challenges/events/{year}",
+      "source": "https://log.concept2.com/developers/documentation/#logbook-challenges-non-challenge-events-get",
+      "status": "implemented-fixture-tested",
+      "methodName": "catalog.events",
+      "parameters": [],
+      "sampleFieldInventory": [],
+      "sampleErrors": [
+        "Malformed source JSON example; no invalid JSON accepted at runtime."
+      ]
+    }
+  ],
+  "authorizations": {
+    "oauth": {
+      "grantTypesImplemented": [
+        "authorization_code",
+        "refresh_token"
+      ],
+      "scopes": [
+        "user:read",
+        "results:read"
+      ],
+      "scopeTransport": "Explicit comma-separated authorization, code exchange and refresh. Never omit: documented default includes results:write.",
+      "scopeConfirmation": "Token scope when present; documented scope-less token requires live protected profile and results-read checks before committing account/rotation.",
+      "pkce": "S256 emitted and verifier required locally. Public guide does not advertise PKCE; upstream acceptance/enforcement requires registered-app validation. No silent fallback.",
+      "unsupportedGrants": [
+        "password",
+        "client_credentials"
+      ],
+      "remoteRevoke": "No published revoke API; user-facing applications settings plus host disconnect/purge."
+    },
+    "personal": {
+      "kind": "personal-token",
+      "source": "Own account Edit Profile > Applications > Concept2 Logbook API integration",
+      "checks": [
+        "authenticated /users/me subject",
+        "every claimed read capability"
+      ],
+      "refresh": "none invented"
+    }
+  },
+  "scheduledMetrics": [
+    "profile",
+    "results",
+    "result-details",
+    "strokes"
+  ],
+  "data": {
+    "includes": [
+      "strokes",
+      "metadata",
+      "user"
+    ],
+    "machineFilters": [
+      "rower",
+      "skierg",
+      "bike",
+      "dynamic",
+      "slides",
+      "paddle",
+      "water",
+      "snow",
+      "rollerski",
+      "multierg"
+    ],
+    "resultFields": [
+      "id",
+      "user_id",
+      "date",
+      "timezone",
+      "date_utc",
+      "distance",
+      "type",
+      "time",
+      "time_formatted",
+      "workout_type",
+      "source",
+      "weight_class",
+      "verified",
+      "verification_code",
+      "ranked",
+      "comments",
+      "privacy",
+      "stroke_rate",
+      "heart_rate",
+      "stroke_count",
+      "calories_total",
+      "wattminutes_total",
+      "drag_factor",
+      "rest_time",
+      "rest_distance",
+      "workout",
+      "stroke_data",
+      "metadata"
+    ],
+    "workoutPaths": [
+      "splits[]",
+      "intervals[]",
+      "targets",
+      "intervals[].machine",
+      "intervals[].type",
+      "intervals[].rest_time",
+      "intervals[].rest_distance",
+      "intervals[].heart_rate",
+      "intervals[].targets"
+    ],
+    "heartRateFields": [
+      "average",
+      "min",
+      "max",
+      "ending",
+      "rest",
+      "recovery"
+    ],
+    "targetFields": [
+      "stroke_rate",
+      "heart_rate_zone",
+      "pace",
+      "watts",
+      "calories"
+    ],
+    "strokeFields": [
+      "t",
+      "d",
+      "p",
+      "spm",
+      "hr"
+    ],
+    "metadataFields": [
+      "client_version",
+      "pm_version",
+      "firmware_version",
+      "serial_number",
+      "device",
+      "device_os",
+      "device_os_version",
+      "erg_model_type",
+      "hr_type",
+      "other"
+    ],
+    "unknownFields": "Preserved; native JSON values/units/zero/null kept. Client envelopes retained; scheduled records retain raw resource items or stroke response wrapper."
+  },
+  "units": {
+    "resultTime": "0.1 seconds, work only for intervals",
+    "restTime": "0.1 seconds",
+    "resultDistance": "metres, work only for intervals",
+    "restDistance": "metres",
+    "strokeTime": "0.1 seconds; resets per interval",
+    "strokeDistance": "0.1 metres; resets per interval",
+    "strokePace": "0.1 seconds per500m RowErg/SkiErg or per1000m BikeErg",
+    "strokeRate": "original spm field; source nomenclature also used for BikeErg",
+    "heartRate": "bpm",
+    "date": "Monitor-local workout END, not start",
+    "dateUtc": "Explicit GMT/UTC workout end; no observed timestamp synthesized if absent",
+    "updatedAfter": "GMT calendar datetime",
+    "wattminutes": "vendor watt-minutes, not watts/joules conversion"
+  },
+  "callbacks": {
+    "events": [
+      "result-added",
+      "result-updated",
+      "result-deleted"
+    ],
+    "authentication": "None documented; no token/signature/freshness guessed",
+    "deleteOwner": "Absent in documented payload",
+    "implementation": "Bounded parser returns claims only; no CloudProvider.verifyWebhook/direct mutation. Host authenticates/authorizes context, coalesces and enqueues exact authenticated rechecks.",
+    "noAutomaticAccountFanout": true,
+    "updatePayloadArchived": false
+  },
+  "targetedReconciliation": {
+    "api": "engine.enqueueObject",
+    "hostAction": "enqueue",
+    "metricOptIn": "CloudMetric.objectReconciliation=true",
+    "storeOperation": "CloudStoreOperations.enqueueObject",
+    "input": "Authenticated principal/account/metric/object ID only. No raw body, event time or deleted flag.",
+    "semantics": "Bounded encrypted deduplicated per-object queue with unique version fencing, no new webhook-event log. Authenticated own GET404 alone writes tombstone; missing stroke404 checks parent first. Cursor remains unchanged.",
+    "scope": "Concept2 result/result-details/strokes; other providers need explicit opt-in/support."
+  },
+  "limits": {
+    "vendorFixedQuota": "None currently documented; host conservative budgets only",
+    "defaultHostRequestsPerMinute": 60,
+    "defaultHostRequestsPerDay": 2000,
+    "defaultPollIntervalMs": 3600000,
+    "defaultOverlapMs": 300000,
+    "defaultFullReconciliationMs": 86400000,
+    "defaultProviderPage": 25,
+    "maxProviderPage": 100,
+    "maxDirectPage": 250,
+    "defaultMaxPages": 10000,
+    "defaultExportBytes": 8388608,
+    "maxExportBytes": 33554432,
+    "maxHintBytes": 65536,
+    "engineDefaultResponseBytes": 1048576,
+    "engineMaxResponseBytes": 4194304,
+    "engineJsonNodeCap": 65536,
+    "largeStrokeResponse": "No undocumented paging/truncation. Large payloads fail bounded JSON limits; direct controlled request or explicit export remains available."
+  },
+  "livePublicValidation": [
+    {
+      "name": "all",
+      "status": 200,
+      "rows": 20,
+      "envelopeKeys": [
+        "data",
+        "meta"
+      ],
+      "pagination": {
+        "total": 267,
+        "count": 20,
+        "per_page": 20,
+        "current_page": 1,
+        "total_pages": 14
+      }
+    },
+    {
+      "name": "upcoming",
+      "status": 200,
+      "rows": 2,
+      "envelopeKeys": [
+        "data"
+      ],
+      "pagination": null
+    },
+    {
+      "name": "recent",
+      "status": 200,
+      "rows": 1,
+      "envelopeKeys": [
+        "data"
+      ],
+      "pagination": null
+    },
+    {
+      "name": "season",
+      "status": 200,
+      "rows": 18,
+      "envelopeKeys": [
+        "data"
+      ],
+      "pagination": null
+    },
+    {
+      "name": "events",
+      "status": 200,
+      "rows": 3,
+      "envelopeKeys": [
+        "data"
+      ],
+      "pagination": null
+    },
+    {
+      "name": "current",
+      "status": 200,
+      "rows": 0,
+      "rootArray": false,
+      "envelopeKeys": [],
+      "pagination": null
+    }
+  ],
+  "knownGaps": [
+    "No authenticated personal/OAuth scope, PKCE enforcement/acceptance, rotation, private result/stroke, export, webhook setup or physical PM/hardware validation.",
+    "Initial public current-challenges returned empty object instead of documented data envelope; handled without losing raw root.",
+    "Public all-challenges ignored number=1 and returned20 with actual meta pagination. Other tested catalogs also returned actual full data arrays; no page-size assumption applied.",
+    "Pagination sample counts are inconsistent with shown array length; metadata count is range-checked, not treated as exact array length.",
+    "Source pagination next links use HTTP, and may name another user; never followed. Numeric page is reconstructed on fixed HTTPS own-account paths.",
+    "Public event response example misses a comma; malformed source JSON examples are inventoried rather than copied.",
+    "No remote token revocation endpoint, webhook authenticity/freshness, delete subject or subscription CRUD protocol is published.",
+    "updated_after is inclusive GMT with no upper-bound/snapshot guarantee. Overlap/full reconciliation reduces race gaps; missing pages alone do not prove deletion.",
+    "Long stroke payloads can exceed the intentionally bounded engine JSON node/byte cap. No silent clipping or fake pagination; use controlled direct reads or explicit CSV/FIT/TCX exports.",
+    "No raw force-curve/live electrical/PPG/EEG/EMG/IBI stream or hardware diagnostic log API established by this cloud reference.",
+    "Commercial use/registration/consent/privacy must match applicable terms; technical support does not grant those rights."
+  ],
+  "validation": "32 synthetic Concept2/object-reconciliation tests; strict zero-runtime-dependency ESM/public declarations and real encrypted SQLite workers. All six public catalog URLs tested anonymously; private/OAuth/hardware remains unverified."
+}

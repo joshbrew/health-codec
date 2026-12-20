@@ -1,0 +1,1 @@
+import{esphomeWebDevice}from'health-codec/local/esphome/web';import{espFixture,espEntities}from'../../health-codec/tests/esphome-web-fixture.mjs';export function createDevices(){const f=espFixture();return{node:{setup:{},device:esphomeWebDevice(espEntities,f.options)}};}

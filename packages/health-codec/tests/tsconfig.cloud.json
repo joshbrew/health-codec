@@ -1,0 +1,51 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "lib": [
+      "ES2022",
+      "DOM"
+    ],
+    "types": [],
+    "strict": true,
+    "skipLibCheck": false,
+    "noEmit": true
+  },
+  "files": [
+    "health-origins-types.ts",
+    "cloud-types.ts",
+    "polar-accesslink-types.ts",
+    "garmin-personal-types.ts",
+    "garmin-business-types.ts",
+    "strava-types.ts",
+    "wahoo-types.ts",
+    "concept2-types.ts",
+    "intervals-types.ts",
+    "ridewithgps-types.ts",
+    "nightscout-types.ts",
+    "google-health-types.ts",
+    "suunto-types.ts",
+    "trainingpeaks-types.ts",
+    "biostrap-types.ts",
+    "dexcom-types.ts",
+    "cronometer-types.ts",
+    "myfitnesspal-types.ts",
+    "api-types.ts",
+    "output-model-types.ts",
+    "local-api-types.ts",
+    "local-source-types.ts",
+    "standard-sensor-types.ts",
+    "health-history-types.ts",
+    "recording-types.ts",
+    "ports-types.ts",
+    "remote-types.ts",
+    "ultrahuman-types.ts",
+    "coros-types.ts",
+    "huawei-types.ts",
+    "omron-types.ts",
+    "ihealth-types.ts",
+    "consumer-airthings-cloud.ts",
+    "consumer-airthings-push.ts"
+  ]
+}

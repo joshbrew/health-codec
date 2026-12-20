@@ -1,0 +1,4722 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-10-21",
+  "principle": "Independent protocol implementation; no Suunto SDK or old device-decoder package runtime. Public protocol facts retained, vendor prose/examples omitted.",
+  "summary": {
+    "apis": 10,
+    "operations": 32,
+    "schemaEntries": 110,
+    "propertyEntries": 278,
+    "extensions": 37,
+    "dataReadOperations": 20,
+    "jsonReadOperations": 16,
+    "fileReadOperations": 4,
+    "oauthOperations": 3,
+    "excludedWrites": 9,
+    "defaultPollingBranches": 5,
+    "totalPollingBranches": 8
+  },
+  "apis": [
+    {
+      "id": "new-247-api",
+      "path": "247samples",
+      "name": "SUUNTO 247 DATA API"
+    },
+    {
+      "id": "oauth2-api",
+      "path": "",
+      "name": "SUUNTO AUTHORISATION API"
+    },
+    {
+      "id": "activity-and-sleep-data-api",
+      "path": "247",
+      "name": "SUUNTO DAILY ACTIVITY API"
+    },
+    {
+      "id": "suunto-guides-api",
+      "path": "v2/guides",
+      "name": "SUUNTO GUIDES API"
+    },
+    {
+      "id": "suunto-point-of-interest-api",
+      "path": "v2/poi",
+      "name": "SUUNTO POINT OF INTEREST API"
+    },
+    {
+      "id": "route-api",
+      "path": "v2/route",
+      "name": "SUUNTO ROUTE API"
+    },
+    {
+      "id": "suunto-upload-api",
+      "path": "v2/upload",
+      "name": "SUUNTO UPLOAD API"
+    },
+    {
+      "id": "suunto-workout-api",
+      "path": "v3/workouts",
+      "name": "SUUNTO WORKOUT API"
+    },
+    {
+      "id": "workout-api",
+      "path": "v2",
+      "name": "SUUNTO WORKOUT API (DEPRECATED)"
+    },
+    {
+      "id": "suunto-workout-description-api",
+      "path": "v1/workouts",
+      "name": "SUUNTO WORKOUT DESCRIPTION API"
+    }
+  ],
+  "operations": [
+    {
+      "api": "new-247-api",
+      "id": "daily-activity-samples",
+      "method": "GET",
+      "path": "/247samples/activity?from={from}&to={to}",
+      "decision": "implemented read helper; legacy compatibility explicit, files opt-in",
+      "detailAvailability": "public detail HTTP200",
+      "definition": {
+        "id": "daily-activity-samples",
+        "name": "Daily activity samples",
+        "method": "GET",
+        "urlTemplate": "/activity?from={from}&to={to}",
+        "templateParameters": [
+          {
+            "name": "from",
+            "type": "integer",
+            "required": true,
+            "values": []
+          },
+          {
+            "name": "to",
+            "type": "integer",
+            "required": true,
+            "values": []
+          }
+        ],
+        "request": {
+          "queryParameters": [],
+          "headers": [
+            {
+              "name": "Authorization",
+              "type": "string",
+              "required": true,
+              "values": []
+            },
+            {
+              "name": "Content-Type",
+              "type": "string",
+              "required": true,
+              "values": [
+                "application/json"
+              ]
+            }
+          ],
+          "representations": []
+        },
+        "responses": [
+          {
+            "statusCode": 200,
+            "representations": [
+              {
+                "contentType": "application/json",
+                "schemaId": "678657a5aee9ed172cf14a4c",
+                "typeName": "DailyActivityEntryDataArray"
+              }
+            ],
+            "headers": []
+          },
+          {
+            "statusCode": 400,
+            "representations": [
+              {
+                "contentType": "application/json"
+              }
+            ],
+            "headers": []
+          },
+          {
+            "statusCode": 401,
+            "representations": [
+              {
+                "contentType": "application/json"
+              }
+            ],
+            "headers": []
+          },
+          {
+            "statusCode": 500,
+            "representations": [
+              {
+                "contentType": "application/json"
+              }
+            ],
+            "headers": []
+          },
+          {
+            "statusCode": 503,
+            "representations": [
+              {
+                "contentType": "application/json"
+              }
+            ],
+            "headers": []
+          }
+        ]
+      }
+    },
+    {
+      "api": "new-247-api",
+      "id": "daily-activity-statistics",
+      "method": "GET",
+      "path": "/247samples/daily-activity-statistics?startdate={startdate}&enddate={enddate}",
+      "decision": "implemented read helper; legacy compatibility explicit, files opt-in",
+      "detailAvailability": "public detail HTTP200",
+      "definition": {
+        "id": "daily-activity-statistics",
+        "name": "Daily activity statistics",
+        "method": "GET",
+        "urlTemplate": "/daily-activity-statistics?startdate={startdate}&enddate={enddate}",
+        "templateParameters": [
+          {
+            "name": "startdate",
+            "type": "string",
+            "required": true,
+            "values": []
+          },
+          {
+            "name": "enddate",
+            "type": "string",
+            "required": true,
+            "values": []
+          }
+        ],
+        "request": {
+          "queryParameters": [],
+          "headers": [
+            {
+              "name": "Authorization",
+              "type": "string",
+              "required": true,
+              "values": []
+            }
+          ],
+          "representations": []
+        },
+        "responses": [
+          {
+            "statusCode": 200,
+            "representations": [
+              {
+                "contentType": "application/json",
+                "schemaId": "678657a5aee9ed172cf14a4c",
+                "typeName": "AggregatedActivityDataArray"
+              }
+            ],
+            "headers": []
+          },
+          {
+            "statusCode": 400,
+            "representations": [
+              {
+                "contentType": "application/json"
+              }
+            ],
+            "headers": []
+          },
+          {
+            "statusCode": 401,
+            "representations": [
+              {
+                "contentType": "application/json"
+              }
+            ],
+            "headers": []
+          },
+          {
+            "statusCode": 500,
+            "representations": [
+              {
+                "contentType": "application/json"
+              }
+            ],
+            "headers": []
+          },
+          {
+            "statusCode": 503,
+            "representations": [
+              {
+                "contentType": "application/json"
+              }
+            ],
+            "headers": []
+          }
+        ]
+      }
+    },
+    {
+      "api": "new-247-api",
+      "id": "recovery-data",
+      "method": "GET",
+      "path": "/247samples/recovery?from={from}&to={to}",
+      "decision": "implemented read helper; legacy compatibility explicit, files opt-in",
+      "detailAvailability": "public detail HTTP200",
+      "definition": {
+        "id": "recovery-data",
+        "name": "Recovery data",
+        "method": "GET",
+        "urlTemplate": "/recovery?from={from}&to={to}",
+        "templateParameters": [
+          {
+            "name": "from",
+            "type": "integer",
+            "required": true,
+            "values": []
+          },
+          {
+            "name": "to",
+            "type": "integer",
+            "required": true,
+            "values": []
+          }
+        ],
+        "request": {
+          "queryParameters": [],
+          "headers": [
+            {
+              "name": "Authorization",
+              "type": "string",
+              "required": true,
+              "values": []
+            },
+            {
+              "name": "Content-Type ",
+              "type": "string",
+              "required": true,
+              "values": [
+                "application/json"
+              ]
+            }
+          ],
+          "representations": []
+        },
+        "responses": [
+          {
+            "statusCode": 200,
+            "representations": [
+              {
+                "contentType": "application/json",
+                "schemaId": "678657a5aee9ed172cf14a4c",
+                "typeName": "RecoveryEntryArray"
+              }
+            ],
+            "headers": []
+          },
+          {
+            "statusCode": 400,
+            "representations": [
+              {
+                "contentType": "application/json"
+              }
+            ],
+            "headers": []
+          },
+          {
+            "statusCode": 401,
+            "representations": [
+              {
+                "contentType": "application/json"
+              }
+            ],
+            "headers": []
+          },
+          {
+            "statusCode": 500,
+            "representations": [
+              {
+                "contentType": "application/json"
+              }
+            ],
+            "headers": []
+          },
+          {
+            "statusCode": 503,
+            "representations": [
+              {
+                "contentType": "application/json"
+              }
+            ],
+            "headers": []
+          }
+        ]
+      }
+    },
+    {
+      "api": "new-247-api",
+      "id": "sleep-data",
+      "method": "GET",
+      "path": "/247samples/sleep?from={from}&to={to}",
+      "decision": "implemented read helper; legacy compatibility explicit, files opt-in",
+      "detailAvailability": "public detail HTTP200",
+      "definition": {
+        "id": "sleep-data",
+        "name": "Sleep data",
+        "method": "GET",
+        "urlTemplate": "/sleep?from={from}&to={to}",
+        "templateParameters": [
+          {
+            "name": "from",
+            "type": "integer",
+            "required": true,
+            "values": []
+          },
+          {
+            "name": "to",
+            "type": "integer",
+            "required": true,
+            "values": []
+          }
+        ],
+        "request": {
+          "queryParameters": [],
+          "headers": [
+            {
+              "name": "Authorization",
+              "type": "string",
+              "required": true,
+              "values": []
+            },
+            {
+              "name": "Content-Type ",
+              "type": "string",
+              "required": true,
+              "values": [
+                "application/json"
+              ]
+            }
+          ],
+          "representations": []
+        },
+        "responses": [
+          {
+            "statusCode": 200,
+            "representations": [
+              {
+                "contentType": "application/json",
+                "schemaId": "678657a5aee9ed172cf14a4c",
+                "typeName": "SleepEntryArray"
+              }
+            ],
+            "headers": []
+          },
+          {
+            "statusCode": 400,
+            "representations": [
+              {
+                "contentType": "application/json"
+              }
+            ],
+            "headers": []
+          },
+          {
+            "statusCode": 401,
+            "representations": [
+              {
+                "contentType": "application/json"
+              }
+            ],
+            "headers": []
+          },
+          {
+            "statusCode": 500,
+            "representations": [
+              {
+                "contentType": "application/json"
+              }
+            ],
+            "headers": []
+          },
+          {
+            "statusCode": 503,
+            "representations": [
+              {
+                "contentType": "application/json"
+              }
+            ],
+            "headers": []
+          }
+        ]
+      }
+    },
+    {
+      "api": "oauth2-api",
+      "id": "authorize",
+      "method": "GET",
+      "path": "//oauth/authorize?response_type={response_type}&client_id={client_id}&redirect_uri={redirect_uri}",
+      "decision": "explicit OAuth/state/confidential token exchange/refresh and separate deauthorization helper",
+      "detailAvailability": "public detail HTTP200",
+      "definition": {
+        "id": "authorize",
+        "name": "Authorization page",
+        "method": "GET",
+        "urlTemplate": "/oauth/authorize?response_type={response_type}&client_id={client_id}&redirect_uri={redirect_uri}",
+        "templateParameters": [
+          {
+            "name": "response_type",
+            "type": "string",
+            "required": true,
+            "values": [
+              "code"
+            ],
+            "schemaId": "65f17bbf07d919116c7c1cab",
+            "typeName": "OauthAuthorizeGetRequest"
+          },
+          {
+            "name": "client_id",
+            "type": "string",
+            "required": true,
+            "values": [],
+            "schemaId": "65f17bbf07d919116c7c1cab",
+            "typeName": "OauthAuthorizeGetRequest-1"
+          },
+          {
+            "name": "redirect_uri",
+            "type": "string",
+            "required": true,
+            "values": [],
+            "schemaId": "65f17bbf07d919116c7c1cab",
+            "typeName": "OauthAuthorizeGetRequest-2"
+          }
+        ],
+        "request": {
+          "queryParameters": [],
+          "headers": [],
+          "representations": []
+        },
+        "responses": [
+          {
+            "statusCode": 200,
+            "representations": [],
+            "headers": []
+          }
+        ]
+      }
+    },
+    {
+      "api": "oauth2-api",
+      "id": "deauthorize",
+      "method": "GET",
+      "path": "//oauth/deauthorize?client_id={client_id}",
+      "decision": "explicit OAuth/state/confidential token exchange/refresh and separate deauthorization helper",
+      "detailAvailability": "public detail HTTP400; public catalog operation and referenced schema remain available",
+      "definition": {
+        "id": "deauthorize",
+        "name": "Deauthorize",
+        "method": "GET",
+        "urlTemplate": "/oauth/deauthorize?client_id={client_id}",
+        "request": null
+      }
+    },
+    {
+      "api": "oauth2-api",
+      "id": "token",
+      "method": "POST",
+      "path": "//oauth/token?grant_type={grant_type}",
+      "decision": "explicit OAuth/state/confidential token exchange/refresh and separate deauthorization helper",
+      "detailAvailability": "public detail HTTP200",
+      "definition": {
+        "id": "token",
+        "name": "Token",
+        "method": "POST",
+        "urlTemplate": "/oauth/token?grant_type={grant_type}",
+        "templateParameters": [
+          {
+            "name": "grant_type",
+            "type": "string",
+            "required": true,
+            "values": [
+              "authorization_code",
+              "refresh_token"
+            ],
+            "schemaId": "65f17bbf07d919116c7c1cab",
+            "typeName": "OauthTokenPostRequest"
+          }
+        ],
+        "request": {
+          "queryParameters": [
+            {
+              "name": "code",
+              "type": "string",
+              "values": [],
+              "schemaId": "65f17bbf07d919116c7c1cab",
+              "typeName": "OauthTokenPostRequest-1"
+            },
+            {
+              "name": "refresh_token",
+              "type": "string",
+              "values": [],
+              "schemaId": "65f17bbf07d919116c7c1cab",
+              "typeName": "OauthTokenPostRequest-2"
+            },
+            {
+              "name": "redirect_uri",
+              "type": "string",
+              "values": [],
+              "schemaId": "65f17bbf07d919116c7c1cab",
+              "typeName": "OauthTokenPostRequest-3"
+            }
+          ],
+          "headers": [
+            {
+              "name": "Authorization",
+              "type": "string",
+              "required": true,
+              "values": [],
+              "schemaId": "65f17bbf07d919116c7c1cab",
+              "typeName": "OauthTokenPostRequest-4"
+            }
+          ],
+          "representations": []
+        },
+        "responses": [
+          {
+            "statusCode": 200,
+            "representations": [],
+            "headers": []
+          },
+          {
+            "statusCode": 400,
+            "representations": [],
+            "headers": []
+          }
+        ]
+      }
+    },
+    {
+      "api": "activity-and-sleep-data-api",
+      "id": "daily-activity-statistics",
+      "method": "GET",
+      "path": "/247/daily-activity-statistics?startdate={startdate}&enddate={enddate}",
+      "decision": "implemented read helper; legacy compatibility explicit, files opt-in",
+      "detailAvailability": "public detail HTTP200",
+      "definition": {
+        "id": "daily-activity-statistics",
+        "name": "Daily activity statistics",
+        "method": "GET",
+        "urlTemplate": "/daily-activity-statistics?startdate={startdate}&enddate={enddate}",
+        "templateParameters": [
+          {
+            "name": "startdate",
+            "type": "string",
+            "required": true,
+            "values": []
+          },
+          {
+            "name": "enddate",
+            "type": "string",
+            "required": true,
+            "values": []
+          }
+        ],
+        "request": {
+          "queryParameters": [],
+          "headers": [
+            {
+              "name": "Authorization",
+              "type": "string",
+              "required": true,
+              "values": []
+            }
+          ],
+          "representations": []
+        },
+        "responses": [
+          {
+            "statusCode": 200,
+            "representations": [
+              {
+                "contentType": "application/json",
+                "schemaId": "5c769b556de91605c08d693a",
+                "typeName": "AggregatedActivityDataArray"
+              }
+            ],
+            "headers": []
+          },
+          {
+            "statusCode": 400,
+            "representations": [
+              {
+                "contentType": "application/json"
+              }
+            ],
+            "headers": []
+          },
+          {
+            "statusCode": 401,
+            "representations": [
+              {
+                "contentType": "application/json"
+              }
+            ],
+            "headers": []
+          },
+          {
+            "statusCode": 500,
+            "representations": [
+              {
+                "contentType": "application/json"
+              }
+            ],
+            "headers": []
+          },
+          {
+            "statusCode": 503,
+            "representations": [
+              {
+                "contentType": "application/json"
+              }
+            ],
+            "headers": []
+          }
+        ]
+      }
+    },
+    {
+      "api": "suunto-guides-api",
+      "id": "createGuideUsingPOST",
+      "method": "POST",
+      "path": "/v2/guides/files",
+      "decision": "excluded: health/navigation/guide/upload writes",
+      "detailAvailability": "public detail HTTP200",
+      "definition": {
+        "id": "createGuideUsingPOST",
+        "name": "Create guide",
+        "method": "POST",
+        "urlTemplate": "/files",
+        "templateParameters": [],
+        "request": {
+          "queryParameters": [],
+          "headers": [],
+          "representations": [
+            {
+              "contentType": "application/zip",
+              "schemaId": "65d880e707d91912d0ff9be8",
+              "typeName": "Binary"
+            }
+          ]
+        },
+        "responses": [
+          {
+            "statusCode": 201,
+            "representations": [
+              {
+                "contentType": "application/json",
+                "schemaId": "65d880e707d91912d0ff9be8",
+                "typeName": "STTResponse«GuideSuuntoplusPlugin»"
+              }
+            ],
+            "headers": []
+          },
+          {
+            "statusCode": 400,
+            "representations": [
+              {
+                "contentType": "application/json",
+                "schemaId": "65d880e707d91912d0ff9be8",
+                "typeName": "STTResponse«GuideSuuntoplusPlugin»"
+              }
+            ],
+            "headers": []
+          },
+          {
+            "statusCode": 403,
+            "representations": [
+              {
+                "contentType": "application/json"
+              }
+            ],
+            "headers": []
+          },
+          {
+            "statusCode": 409,
+            "representations": [
+              {
+                "contentType": "application/json",
+                "schemaId": "65d880e707d91912d0ff9be8",
+                "typeName": "STTResponse«GuideSuuntoplusPlugin»"
+              }
+            ],
+            "headers": []
+          }
+        ]
+      }
+    },
+    {
+      "api": "suunto-guides-api",
+      "id": "deleteGuideUsingDELETE",
+      "method": "DELETE",
+      "path": "/v2/guides/files/{id}",
+      "decision": "excluded: health/navigation/guide/upload writes",
+      "detailAvailability": "public detail HTTP200",
+      "definition": {
+        "id": "deleteGuideUsingDELETE",
+        "name": "Delete guide",
+        "method": "DELETE",
+        "urlTemplate": "/files/{id}",
+        "templateParameters": [
+          {
+            "name": "id",
+            "type": "string",
+            "required": true,
+            "values": []
+          }
+        ],
+        "request": {
+          "queryParameters": [],
+          "headers": [],
+          "representations": []
+        },
+        "responses": [
+          {
+            "statusCode": 200,
+            "representations": [
+              {
+                "contentType": "*/*"
+              }
+            ],
+            "headers": []
+          },
+          {
+            "statusCode": 403,
+            "representations": [
+              {
+                "contentType": "*/*"
+              }
+            ],
+            "headers": []
+          },
+          {
+            "statusCode": 404,
+            "representations": [
+              {
+                "contentType": "*/*"
+              }
+            ],
+            "headers": []
+          }
+        ]
+      }
+    },
+    {
+      "api": "suunto-guides-api",
+      "id": "getFileUsingGET",
+      "method": "GET",
+      "path": "/v2/guides/files/{id}",
+      "decision": "implemented read helper; legacy compatibility explicit, files opt-in",
+      "detailAvailability": "public detail HTTP200",
+      "definition": {
+        "id": "getFileUsingGET",
+        "name": "Get guide",
+        "method": "GET",
+        "urlTemplate": "/files/{id}",
+        "templateParameters": [
+          {
+            "name": "id",
+            "type": "string",
+            "required": true,
+            "values": []
+          }
+        ],
+        "request": {
+          "queryParameters": [],
+          "headers": [],
+          "representations": []
+        },
+        "responses": [
+          {
+            "statusCode": 200,
+            "representations": [
+              {
+                "contentType": "application/zip",
+                "schemaId": "65d880e707d91912d0ff9be8",
+                "typeName": "Binary"
+              }
+            ],
+            "headers": []
+          },
+          {
+            "statusCode": 403,
+            "representations": [
+              {
+                "contentType": "application/zip"
+              }
+            ],
+            "headers": []
+          },
+          {
+            "statusCode": 404,
+            "representations": [
+              {
+                "contentType": "application/zip"
+              }
+            ],
+            "headers": []
+          }
+        ]
+      }
+    },
+    {
+      "api": "suunto-guides-api",
+      "id": "getItemsUsingGET",
+      "method": "GET",
+      "path": "/v2/guides/items",
+      "decision": "implemented read helper; legacy compatibility explicit, files opt-in",
+      "detailAvailability": "public detail HTTP200",
+      "definition": {
+        "id": "getItemsUsingGET",
+        "name": "List guides",
+        "method": "GET",
+        "urlTemplate": "/items",
+        "templateParameters": [],
+        "request": {
+          "queryParameters": [],
+          "headers": [],
+          "representations": []
+        },
+        "responses": [
+          {
+            "statusCode": 200,
+            "representations": [
+              {
+                "contentType": "application/json",
+                "schemaId": "65d880e707d91912d0ff9be8",
+                "typeName": "STTResponse«List«GuideSuuntoplusPlugin»»"
+              }
+            ],
+            "headers": []
+          },
+          {
+            "statusCode": 403,
+            "representations": [
+              {
+                "contentType": "application/json"
+              }
+            ],
+            "headers": []
+          }
+        ]
+      }
+    },
+    {
+      "api": "suunto-guides-api",
+      "id": "updateGuideFileUsingPUT",
+      "method": "PUT",
+      "path": "/v2/guides/files/{id}",
+      "decision": "excluded: health/navigation/guide/upload writes",
+      "detailAvailability": "public detail HTTP200",
+      "definition": {
+        "id": "updateGuideFileUsingPUT",
+        "name": "Update guide",
+        "method": "PUT",
+        "urlTemplate": "/files/{id}",
+        "templateParameters": [
+          {
+            "name": "id",
+            "type": "string",
+            "required": true,
+            "values": []
+          }
+        ],
+        "request": {
+          "queryParameters": [],
+          "headers": [],
+          "representations": [
+            {
+              "contentType": "application/zip",
+              "schemaId": "65d880e707d91912d0ff9be8",
+              "typeName": "Binary"
+            }
+          ]
+        },
+        "responses": [
+          {
+            "statusCode": 200,
+            "representations": [
+              {
+                "contentType": "application/json",
+                "schemaId": "65d880e707d91912d0ff9be8",
+                "typeName": "STTResponse«GuideSuuntoplusPlugin»"
+              }
+            ],
+            "headers": []
+          },
+          {
+            "statusCode": 400,
+            "representations": [
+              {
+                "contentType": "application/json",
+                "schemaId": "65d880e707d91912d0ff9be8",
+                "typeName": "STTResponse«GuideSuuntoplusPlugin»"
+              }
+            ],
+            "headers": []
+          },
+          {
+            "statusCode": 403,
+            "representations": [
+              {
+                "contentType": "application/json"
+              }
+            ],
+            "headers": []
+          },
+          {
+            "statusCode": 409,
+            "representations": [
+              {
+                "contentType": "application/json",
+                "schemaId": "65d880e707d91912d0ff9be8",
+                "typeName": "STTResponse«GuideSuuntoplusPlugin»"
+              }
+            ],
+            "headers": []
+          }
+        ]
+      }
+    },
+    {
+      "api": "suunto-point-of-interest-api",
+      "id": "createPointOfInterest",
+      "method": "POST",
+      "path": "/v2/poi/create",
+      "decision": "excluded: health/navigation/guide/upload writes",
+      "detailAvailability": "public detail HTTP200",
+      "definition": {
+        "id": "createPointOfInterest",
+        "name": "Create point of interest",
+        "method": "POST",
+        "urlTemplate": "/create",
+        "templateParameters": [],
+        "request": {
+          "queryParameters": [],
+          "headers": [
+            {
+              "name": "Ocp-Apim-Subscription-Key",
+              "type": "string",
+              "required": true,
+              "values": [],
+              "schemaId": "6a8446db0ba1e918484ec690",
+              "typeName": "CreatePostRequest"
+            },
+            {
+              "name": "Authorization",
+              "type": "string",
+              "required": true,
+              "values": [],
+              "schemaId": "6a8446db0ba1e918484ec690",
+              "typeName": "CreatePostRequest-1"
+            }
+          ],
+          "representations": [
+            {
+              "contentType": "application/json",
+              "schemaId": "6a8446db0ba1e918484ec690",
+              "typeName": "PointOfInterestCreateRequest"
+            }
+          ]
+        },
+        "responses": [
+          {
+            "statusCode": 200,
+            "representations": [
+              {
+                "contentType": "application/json",
+                "schemaId": "6a8446db0ba1e918484ec690",
+                "typeName": "PointOfInterestResult"
+              }
+            ],
+            "headers": []
+          },
+          {
+            "statusCode": 400,
+            "representations": [
+              {
+                "contentType": "application/json"
+              }
+            ],
+            "headers": []
+          },
+          {
+            "statusCode": 403,
+            "representations": [
+              {
+                "contentType": "application/json"
+              }
+            ],
+            "headers": []
+          },
+          {
+            "statusCode": 500,
+            "representations": [
+              {
+                "contentType": "application/json"
+              }
+            ],
+            "headers": []
+          }
+        ]
+      }
+    },
+    {
+      "api": "suunto-point-of-interest-api",
+      "id": "getPointOfInterest",
+      "method": "GET",
+      "path": "/v2/poi/detail?poiKey={poiKey}",
+      "decision": "implemented read helper; legacy compatibility explicit, files opt-in",
+      "detailAvailability": "public detail HTTP200",
+      "definition": {
+        "id": "getPointOfInterest",
+        "name": "Get point of interest",
+        "method": "GET",
+        "urlTemplate": "/detail?poiKey={poiKey}",
+        "templateParameters": [
+          {
+            "name": "poiKey",
+            "type": "string",
+            "required": true,
+            "values": [],
+            "schemaId": "6a8446db0ba1e918484ec690",
+            "typeName": "DetailGetRequest"
+          }
+        ],
+        "request": {
+          "queryParameters": [],
+          "headers": [
+            {
+              "name": "Ocp-Apim-Subscription-Key",
+              "type": "string",
+              "required": true,
+              "values": [],
+              "schemaId": "6a8446db0ba1e918484ec690",
+              "typeName": "DetailGetRequest-1"
+            },
+            {
+              "name": "Authorization",
+              "type": "string",
+              "required": true,
+              "values": [],
+              "schemaId": "6a8446db0ba1e918484ec690",
+              "typeName": "DetailGetRequest-2"
+            }
+          ],
+          "representations": []
+        },
+        "responses": [
+          {
+            "statusCode": 200,
+            "representations": [
+              {
+                "contentType": "application/json",
+                "schemaId": "6a8446db0ba1e918484ec690",
+                "typeName": "PointOfInterestResult"
+              }
+            ],
+            "headers": []
+          },
+          {
+            "statusCode": 400,
+            "representations": [
+              {
+                "contentType": "application/json"
+              }
+            ],
+            "headers": []
+          },
+          {
+            "statusCode": 403,
+            "representations": [
+              {
+                "contentType": "application/json"
+              }
+            ],
+            "headers": []
+          },
+          {
+            "statusCode": 404,
+            "representations": [
+              {
+                "contentType": "application/json"
+              }
+            ],
+            "headers": []
+          },
+          {
+            "statusCode": 500,
+            "representations": [
+              {
+                "contentType": "application/json"
+              }
+            ],
+            "headers": []
+          }
+        ]
+      }
+    },
+    {
+      "api": "suunto-point-of-interest-api",
+      "id": "listPointOfInterests",
+      "method": "GET",
+      "path": "/v2/poi/",
+      "decision": "implemented read helper; legacy compatibility explicit, files opt-in",
+      "detailAvailability": "public detail HTTP200",
+      "definition": {
+        "id": "listPointOfInterests",
+        "name": "Get points of interest list",
+        "method": "GET",
+        "urlTemplate": "/",
+        "templateParameters": [],
+        "request": {
+          "queryParameters": [
+            {
+              "name": "limit",
+              "type": "integer",
+              "format": "int32",
+              "values": [],
+              "schemaId": "6a8446db0ba1e918484ec690",
+              "typeName": "GetRequest"
+            },
+            {
+              "name": "offset",
+              "type": "integer",
+              "format": "int32",
+              "values": [],
+              "schemaId": "6a8446db0ba1e918484ec690",
+              "typeName": "GetRequest-1"
+            }
+          ],
+          "headers": [
+            {
+              "name": "Ocp-Apim-Subscription-Key",
+              "type": "string",
+              "required": true,
+              "values": [],
+              "schemaId": "6a8446db0ba1e918484ec690",
+              "typeName": "GetRequest-2"
+            },
+            {
+              "name": "Authorization",
+              "type": "string",
+              "required": true,
+              "values": [],
+              "schemaId": "6a8446db0ba1e918484ec690",
+              "typeName": "GetRequest-3"
+            }
+          ],
+          "representations": []
+        },
+        "responses": [
+          {
+            "statusCode": 200,
+            "representations": [
+              {
+                "contentType": "application/json",
+                "schemaId": "6a8446db0ba1e918484ec690",
+                "typeName": "Get200ApplicationJsonResponse"
+              }
+            ],
+            "headers": []
+          },
+          {
+            "statusCode": 400,
+            "representations": [
+              {
+                "contentType": "application/json"
+              }
+            ],
+            "headers": []
+          },
+          {
+            "statusCode": 403,
+            "representations": [
+              {
+                "contentType": "application/json"
+              }
+            ],
+            "headers": []
+          },
+          {
+            "statusCode": 500,
+            "representations": [
+              {
+                "contentType": "application/json"
+              }
+            ],
+            "headers": []
+          }
+        ]
+      }
+    },
+    {
+      "api": "suunto-point-of-interest-api",
+      "id": "upsertPointOfInterest",
+      "method": "PUT",
+      "path": "/v2/poi/{poiKey}",
+      "decision": "excluded: health/navigation/guide/upload writes",
+      "detailAvailability": "public detail HTTP200",
+      "definition": {
+        "id": "upsertPointOfInterest",
+        "name": "Upsert point of interest",
+        "method": "PUT",
+        "urlTemplate": "/{poiKey}",
+        "templateParameters": [
+          {
+            "name": "poiKey",
+            "type": "string",
+            "required": true,
+            "values": [],
+            "schemaId": "6a8446db0ba1e918484ec690",
+            "typeName": "poiKey-PutRequest"
+          }
+        ],
+        "request": {
+          "queryParameters": [],
+          "headers": [
+            {
+              "name": "Ocp-Apim-Subscription-Key",
+              "type": "string",
+              "required": true,
+              "values": [],
+              "schemaId": "6a8446db0ba1e918484ec690",
+              "typeName": "poiKey-PutRequest-1"
+            },
+            {
+              "name": "Authorization",
+              "type": "string",
+              "required": true,
+              "values": [],
+              "schemaId": "6a8446db0ba1e918484ec690",
+              "typeName": "poiKey-PutRequest-2"
+            }
+          ],
+          "representations": [
+            {
+              "contentType": "application/json",
+              "schemaId": "6a8446db0ba1e918484ec690",
+              "typeName": "PointOfInterestUpsertRequest"
+            }
+          ]
+        },
+        "responses": [
+          {
+            "statusCode": 200,
+            "representations": [
+              {
+                "contentType": "application/json",
+                "schemaId": "6a8446db0ba1e918484ec690",
+                "typeName": "PointOfInterestResult"
+              }
+            ],
+            "headers": []
+          },
+          {
+            "statusCode": 400,
+            "representations": [
+              {
+                "contentType": "application/json"
+              }
+            ],
+            "headers": []
+          },
+          {
+            "statusCode": 403,
+            "representations": [
+              {
+                "contentType": "application/json"
+              }
+            ],
+            "headers": []
+          },
+          {
+            "statusCode": 500,
+            "representations": [
+              {
+                "contentType": "application/json"
+              }
+            ],
+            "headers": []
+          }
+        ]
+      }
+    },
+    {
+      "api": "route-api",
+      "id": "export-gpx-route",
+      "method": "GET",
+      "path": "/v2/route/{oid}/export",
+      "decision": "implemented read helper; legacy compatibility explicit, files opt-in",
+      "detailAvailability": "public detail HTTP200",
+      "definition": {
+        "id": "export-gpx-route",
+        "name": "Export Route as GPX",
+        "method": "GET",
+        "urlTemplate": "/{oid}/export",
+        "templateParameters": [
+          {
+            "name": "oid",
+            "type": "string",
+            "required": true,
+            "values": [],
+            "schemaId": "6ac4f4b0cc3fdc1d04c03f27",
+            "typeName": "oid-ExportGetRequest"
+          }
+        ],
+        "request": {
+          "queryParameters": [],
+          "headers": [
+            {
+              "name": "Authorization",
+              "type": "string",
+              "required": true,
+              "values": [],
+              "schemaId": "6ac4f4b0cc3fdc1d04c03f27",
+              "typeName": "oid-ExportGetRequest-1"
+            },
+            {
+              "name": "Accept",
+              "type": "",
+              "required": true,
+              "values": [
+                ""
+              ],
+              "schemaId": "6ac4f4b0cc3fdc1d04c03f27",
+              "typeName": "oid-ExportGetRequest-2"
+            }
+          ],
+          "representations": []
+        },
+        "responses": [
+          {
+            "statusCode": 200,
+            "representations": [
+              {
+                "contentType": "application/gpx+xml",
+                "schemaId": "6ac4f4b0cc3fdc1d04c03f27",
+                "typeName": "oid-ExportGet200ApplicationGpx-xmlResponse"
+              }
+            ],
+            "headers": []
+          },
+          {
+            "statusCode": 400,
+            "representations": [],
+            "headers": []
+          },
+          {
+            "statusCode": 401,
+            "representations": [],
+            "headers": []
+          },
+          {
+            "statusCode": 403,
+            "representations": [],
+            "headers": []
+          },
+          {
+            "statusCode": 404,
+            "representations": [],
+            "headers": []
+          }
+        ]
+      }
+    },
+    {
+      "api": "route-api",
+      "id": "get-route",
+      "method": "GET",
+      "path": "/v2/route/{oid}",
+      "decision": "implemented read helper; legacy compatibility explicit, files opt-in",
+      "detailAvailability": "public detail HTTP200",
+      "definition": {
+        "id": "get-route",
+        "name": "Get Route",
+        "method": "GET",
+        "urlTemplate": "/{oid}",
+        "templateParameters": [
+          {
+            "name": "oid",
+            "type": "string",
+            "required": true,
+            "values": [],
+            "schemaId": "6ac4f4b0cc3fdc1d04c03f27",
+            "typeName": "oid-GetRequest"
+          }
+        ],
+        "request": {
+          "queryParameters": [],
+          "headers": [
+            {
+              "name": "Authorization",
+              "type": "string",
+              "required": true,
+              "values": [],
+              "schemaId": "6ac4f4b0cc3fdc1d04c03f27",
+              "typeName": "oid-GetRequest-1"
+            }
+          ],
+          "representations": []
+        },
+        "responses": [
+          {
+            "statusCode": 200,
+            "representations": [
+              {
+                "contentType": "application/json",
+                "schemaId": "6ac4f4b0cc3fdc1d04c03f27",
+                "typeName": "PartnerRoute"
+              }
+            ],
+            "headers": []
+          },
+          {
+            "statusCode": 400,
+            "representations": [],
+            "headers": []
+          },
+          {
+            "statusCode": 401,
+            "representations": [],
+            "headers": []
+          },
+          {
+            "statusCode": 403,
+            "representations": [],
+            "headers": []
+          },
+          {
+            "statusCode": 404,
+            "representations": [],
+            "headers": []
+          }
+        ]
+      }
+    },
+    {
+      "api": "route-api",
+      "id": "get-routes",
+      "method": "GET",
+      "path": "/v2/route/",
+      "decision": "implemented read helper; legacy compatibility explicit, files opt-in",
+      "detailAvailability": "public detail HTTP200",
+      "definition": {
+        "id": "get-routes",
+        "name": "Get Routes List",
+        "method": "GET",
+        "urlTemplate": "/",
+        "templateParameters": [],
+        "request": {
+          "queryParameters": [
+            {
+              "name": "page",
+              "type": "integer",
+              "format": "int32",
+              "values": [],
+              "schemaId": "6ac4f4b0cc3fdc1d04c03f27",
+              "typeName": "GetRequest"
+            },
+            {
+              "name": "since",
+              "type": "integer",
+              "format": "int64",
+              "values": [],
+              "schemaId": "6ac4f4b0cc3fdc1d04c03f27",
+              "typeName": "GetRequest-1"
+            },
+            {
+              "name": "size",
+              "type": "integer",
+              "format": "int32",
+              "values": [],
+              "schemaId": "6ac4f4b0cc3fdc1d04c03f27",
+              "typeName": "GetRequest-2"
+            },
+            {
+              "name": "sort",
+              "type": "string",
+              "values": [],
+              "schemaId": "6ac4f4b0cc3fdc1d04c03f27",
+              "typeName": "GetRequest-3"
+            }
+          ],
+          "headers": [
+            {
+              "name": "Authorization",
+              "type": "string",
+              "required": true,
+              "values": [],
+              "schemaId": "6ac4f4b0cc3fdc1d04c03f27",
+              "typeName": "GetRequest-4"
+            }
+          ],
+          "representations": []
+        },
+        "responses": [
+          {
+            "statusCode": 200,
+            "representations": [
+              {
+                "contentType": "application/json",
+                "schemaId": "6ac4f4b0cc3fdc1d04c03f27",
+                "typeName": "Get200ApplicationJsonResponse"
+              }
+            ],
+            "headers": []
+          },
+          {
+            "statusCode": 400,
+            "representations": [],
+            "headers": []
+          },
+          {
+            "statusCode": 401,
+            "representations": [],
+            "headers": []
+          },
+          {
+            "statusCode": 403,
+            "representations": [],
+            "headers": []
+          },
+          {
+            "statusCode": 404,
+            "representations": [],
+            "headers": []
+          }
+        ]
+      }
+    },
+    {
+      "api": "route-api",
+      "id": "import-gpx-route",
+      "method": "POST",
+      "path": "/v2/route/import",
+      "decision": "excluded: health/navigation/guide/upload writes",
+      "detailAvailability": "public detail HTTP200",
+      "definition": {
+        "id": "import-gpx-route",
+        "name": "Import GPX",
+        "method": "POST",
+        "urlTemplate": "/import",
+        "templateParameters": [],
+        "request": {
+          "queryParameters": [
+            {
+              "name": "activities",
+              "type": "string",
+              "values": [],
+              "schemaId": "6ac4f4b0cc3fdc1d04c03f27",
+              "typeName": "ImportPostRequest"
+            }
+          ],
+          "headers": [
+            {
+              "name": "Authorization",
+              "type": "string",
+              "required": true,
+              "values": [],
+              "schemaId": "6ac4f4b0cc3fdc1d04c03f27",
+              "typeName": "ImportPostRequest-1"
+            }
+          ],
+          "representations": [
+            {
+              "contentType": "application/gpx+xml",
+              "schemaId": "6ac4f4b0cc3fdc1d04c03f27",
+              "typeName": "ImportPostRequest-2"
+            }
+          ]
+        },
+        "responses": [
+          {
+            "statusCode": 200,
+            "representations": [
+              {
+                "contentType": "application/json"
+              }
+            ],
+            "headers": []
+          },
+          {
+            "statusCode": 400,
+            "representations": [
+              {
+                "contentType": "application/json"
+              }
+            ],
+            "headers": []
+          },
+          {
+            "statusCode": 403,
+            "representations": [
+              {
+                "contentType": "application/json"
+              }
+            ],
+            "headers": []
+          },
+          {
+            "statusCode": 500,
+            "representations": [
+              {
+                "contentType": "application/json"
+              }
+            ],
+            "headers": []
+          }
+        ]
+      }
+    },
+    {
+      "api": "route-api",
+      "id": "update-gpx-route",
+      "method": "PUT",
+      "path": "/v2/route/{oid}",
+      "decision": "excluded: health/navigation/guide/upload writes",
+      "detailAvailability": "public detail HTTP200",
+      "definition": {
+        "id": "update-gpx-route",
+        "name": "Update route as GPX",
+        "method": "PUT",
+        "urlTemplate": "/{oid}",
+        "templateParameters": [
+          {
+            "name": "oid",
+            "type": "string",
+            "required": true,
+            "values": [],
+            "schemaId": "6ac4f4b0cc3fdc1d04c03f27",
+            "typeName": "oid-PutRequest"
+          }
+        ],
+        "request": {
+          "queryParameters": [],
+          "headers": [],
+          "representations": [
+            {
+              "contentType": "application/gpx+xml",
+              "schemaId": "6ac4f4b0cc3fdc1d04c03f27",
+              "typeName": "oid-PutRequest-1"
+            }
+          ]
+        },
+        "responses": [
+          {
+            "statusCode": 200,
+            "representations": [
+              {
+                "contentType": "application/gpx+xml",
+                "schemaId": "6ac4f4b0cc3fdc1d04c03f27",
+                "typeName": "oid-Put200ApplicationGpx-xmlResponse"
+              }
+            ],
+            "headers": []
+          },
+          {
+            "statusCode": 400,
+            "representations": [
+              {
+                "contentType": "application/json"
+              }
+            ],
+            "headers": []
+          },
+          {
+            "statusCode": 403,
+            "representations": [
+              {
+                "contentType": "application/json"
+              }
+            ],
+            "headers": []
+          },
+          {
+            "statusCode": 404,
+            "representations": [
+              {
+                "contentType": "application/json"
+              }
+            ],
+            "headers": []
+          },
+          {
+            "statusCode": 409,
+            "representations": [
+              {
+                "contentType": "application/json"
+              }
+            ],
+            "headers": []
+          },
+          {
+            "statusCode": 500,
+            "representations": [
+              {
+                "contentType": "application/json"
+              }
+            ],
+            "headers": []
+          }
+        ]
+      }
+    },
+    {
+      "api": "suunto-upload-api",
+      "id": "init-upload",
+      "method": "POST",
+      "path": "/v2/upload/",
+      "decision": "excluded: health/navigation/guide/upload writes",
+      "detailAvailability": "public detail HTTP200",
+      "definition": {
+        "id": "init-upload",
+        "name": "Init Upload",
+        "method": "POST",
+        "urlTemplate": "/",
+        "templateParameters": [],
+        "request": {
+          "queryParameters": [],
+          "headers": [
+            {
+              "name": "Authorization",
+              "type": "string",
+              "required": true,
+              "values": []
+            }
+          ],
+          "representations": [
+            {
+              "contentType": "application/json",
+              "schemaId": "5f69ba827c5e660eb0226f65",
+              "typeName": "InitUpload"
+            }
+          ]
+        },
+        "responses": [
+          {
+            "statusCode": 200,
+            "representations": [
+              {
+                "contentType": "application/json",
+                "schemaId": "5f69ba827c5e660eb0226f65",
+                "typeName": "Upload"
+              }
+            ],
+            "headers": []
+          },
+          {
+            "statusCode": 400,
+            "representations": [
+              {
+                "contentType": "application/json"
+              }
+            ],
+            "headers": []
+          },
+          {
+            "statusCode": 403,
+            "representations": [
+              {
+                "contentType": "application/json"
+              }
+            ],
+            "headers": []
+          },
+          {
+            "statusCode": 422,
+            "representations": [
+              {
+                "contentType": "application/json"
+              }
+            ],
+            "headers": []
+          }
+        ]
+      }
+    },
+    {
+      "api": "suunto-upload-api",
+      "id": "status",
+      "method": "GET",
+      "path": "/v2/upload/{id}",
+      "decision": "implemented read helper; legacy compatibility explicit, files opt-in",
+      "detailAvailability": "public detail HTTP200",
+      "definition": {
+        "id": "status",
+        "name": "Status",
+        "method": "GET",
+        "urlTemplate": "/{id}",
+        "templateParameters": [
+          {
+            "name": "id",
+            "type": "string",
+            "required": true,
+            "values": []
+          }
+        ],
+        "request": {
+          "queryParameters": [],
+          "headers": [
+            {
+              "name": "Authorization",
+              "type": "string",
+              "required": true,
+              "values": []
+            }
+          ],
+          "representations": []
+        },
+        "responses": [
+          {
+            "statusCode": 200,
+            "representations": [
+              {
+                "contentType": "application/json",
+                "schemaId": "5f69ba827c5e660eb0226f65",
+                "typeName": "UploadStatus"
+              }
+            ],
+            "headers": []
+          },
+          {
+            "statusCode": 403,
+            "representations": [
+              {
+                "contentType": "application/json"
+              }
+            ],
+            "headers": []
+          },
+          {
+            "statusCode": 404,
+            "representations": [
+              {
+                "contentType": "application/json"
+              }
+            ],
+            "headers": []
+          },
+          {
+            "statusCode": 422,
+            "representations": [
+              {
+                "contentType": "application/json"
+              }
+            ],
+            "headers": []
+          }
+        ]
+      }
+    },
+    {
+      "api": "suunto-workout-api",
+      "id": "export-workout-fit",
+      "method": "GET",
+      "path": "/v3/workouts/{workoutIdOrKey}/fit",
+      "decision": "implemented read helper; legacy compatibility explicit, files opt-in",
+      "detailAvailability": "public detail HTTP200",
+      "definition": {
+        "id": "export-workout-fit",
+        "name": "Export workout in FIT format",
+        "method": "GET",
+        "urlTemplate": "/{workoutIdOrKey}/fit",
+        "templateParameters": [
+          {
+            "name": "workoutIdOrKey",
+            "type": "string",
+            "required": true,
+            "values": []
+          }
+        ],
+        "request": {
+          "queryParameters": [],
+          "headers": [
+            {
+              "name": "Authorization",
+              "type": "string",
+              "required": true,
+              "values": []
+            }
+          ],
+          "representations": []
+        },
+        "responses": [
+          {
+            "statusCode": 200,
+            "representations": [
+              {
+                "contentType": "application/octet-stream"
+              }
+            ],
+            "headers": []
+          },
+          {
+            "statusCode": 400,
+            "representations": [
+              {
+                "contentType": "application/octet-stream"
+              }
+            ],
+            "headers": []
+          },
+          {
+            "statusCode": 403,
+            "representations": [
+              {
+                "contentType": "application/octet-stream"
+              }
+            ],
+            "headers": []
+          },
+          {
+            "statusCode": 404,
+            "representations": [
+              {
+                "contentType": "application/octet-stream"
+              }
+            ],
+            "headers": []
+          }
+        ]
+      }
+    },
+    {
+      "api": "suunto-workout-api",
+      "id": "get-workout",
+      "method": "GET",
+      "path": "/v3/workouts/{workoutKey}",
+      "decision": "implemented read helper; legacy compatibility explicit, files opt-in",
+      "detailAvailability": "public detail HTTP200",
+      "definition": {
+        "id": "get-workout",
+        "name": "Get workout",
+        "method": "GET",
+        "urlTemplate": "/{workoutKey}",
+        "templateParameters": [
+          {
+            "name": "workoutKey",
+            "type": "string",
+            "required": true,
+            "values": []
+          }
+        ],
+        "request": {
+          "queryParameters": [
+            {
+              "name": "extensions",
+              "type": "string",
+              "values": []
+            }
+          ],
+          "headers": [
+            {
+              "name": "Authorization",
+              "type": "string",
+              "required": true,
+              "values": []
+            }
+          ],
+          "representations": []
+        },
+        "responses": [
+          {
+            "statusCode": 200,
+            "representations": [
+              {
+                "contentType": "application/json",
+                "schemaId": "660fe0d22e817800c4a6222a",
+                "typeName": "STTResponse«LimitedWorkout»"
+              }
+            ],
+            "headers": []
+          },
+          {
+            "statusCode": 400,
+            "representations": [
+              {
+                "contentType": "application/json"
+              }
+            ],
+            "headers": []
+          },
+          {
+            "statusCode": 403,
+            "representations": [
+              {
+                "contentType": "application/json"
+              }
+            ],
+            "headers": []
+          }
+        ]
+      }
+    },
+    {
+      "api": "suunto-workout-api",
+      "id": "get-workout-lists",
+      "method": "GET",
+      "path": "/v3/workouts/",
+      "decision": "implemented read helper; legacy compatibility explicit, files opt-in",
+      "detailAvailability": "public detail HTTP200",
+      "definition": {
+        "id": "get-workout-lists",
+        "name": "List workouts",
+        "method": "GET",
+        "urlTemplate": "/",
+        "templateParameters": [],
+        "request": {
+          "queryParameters": [
+            {
+              "name": "since",
+              "type": "integer",
+              "values": []
+            },
+            {
+              "name": "until",
+              "type": "integer",
+              "values": []
+            },
+            {
+              "name": "limit",
+              "type": "integer",
+              "values": []
+            },
+            {
+              "name": "offset",
+              "type": "integer",
+              "values": []
+            },
+            {
+              "name": "filter-by-modification-time",
+              "type": "boolean",
+              "values": [
+                "True",
+                "False"
+              ]
+            }
+          ],
+          "headers": [
+            {
+              "name": "Authorization",
+              "type": "string",
+              "required": true,
+              "values": []
+            }
+          ],
+          "representations": []
+        },
+        "responses": [
+          {
+            "statusCode": 200,
+            "representations": [
+              {
+                "contentType": "application/json",
+                "schemaId": "660fe0d22e817800c4a6222a",
+                "typeName": "STTResponse«LimitedWorkouts»"
+              }
+            ],
+            "headers": []
+          },
+          {
+            "statusCode": 400,
+            "representations": [
+              {
+                "contentType": "application/json"
+              }
+            ],
+            "headers": []
+          },
+          {
+            "statusCode": 403,
+            "representations": [
+              {
+                "contentType": "application/json"
+              }
+            ],
+            "headers": []
+          }
+        ]
+      }
+    },
+    {
+      "api": "workout-api",
+      "id": "export-user-workout-in-fit",
+      "method": "GET",
+      "path": "/v2/workout/exportFit/{workoutIdOrKey}",
+      "decision": "implemented read helper; legacy compatibility explicit, files opt-in",
+      "detailAvailability": "public detail HTTP400; public catalog operation and referenced schema remain available",
+      "definition": {
+        "id": "export-user-workout-in-fit",
+        "name": "Export workout in FIT format",
+        "method": "GET",
+        "urlTemplate": "/workout/exportFit/{workoutIdOrKey}",
+        "request": null
+      }
+    },
+    {
+      "api": "workout-api",
+      "id": "get-workout-data-as-json",
+      "method": "GET",
+      "path": "/v2/workouts/{workoutKey}",
+      "decision": "implemented read helper; legacy compatibility explicit, files opt-in",
+      "detailAvailability": "public detail HTTP200",
+      "definition": {
+        "id": "get-workout-data-as-json",
+        "name": "Get workout (with location points)",
+        "method": "GET",
+        "urlTemplate": "/workouts/{workoutKey}",
+        "templateParameters": [
+          {
+            "name": "workoutKey",
+            "type": "string",
+            "required": true,
+            "values": []
+          }
+        ],
+        "request": {
+          "queryParameters": [],
+          "headers": [
+            {
+              "name": "Authorization",
+              "type": "string",
+              "required": true,
+              "values": []
+            }
+          ],
+          "representations": []
+        },
+        "responses": [
+          {
+            "statusCode": 200,
+            "representations": [
+              {
+                "contentType": "application/json",
+                "schemaId": "660ed691fb426812e47193b1",
+                "typeName": "STTResponse«LimitedWorkout»"
+              }
+            ],
+            "headers": []
+          },
+          {
+            "statusCode": 400,
+            "representations": [
+              {
+                "contentType": "application/json"
+              }
+            ],
+            "headers": []
+          },
+          {
+            "statusCode": 403,
+            "representations": [
+              {
+                "contentType": "application/json"
+              }
+            ],
+            "headers": []
+          }
+        ]
+      }
+    },
+    {
+      "api": "workout-api",
+      "id": "62bcb649837e25a77fc037d3",
+      "method": "GET",
+      "path": "/v2/workouts/{workoutKey}/summary",
+      "decision": "implemented read helper; legacy compatibility explicit, files opt-in",
+      "detailAvailability": "public detail HTTP200",
+      "definition": {
+        "id": "62bcb649837e25a77fc037d3",
+        "name": "Get workout (without location points)",
+        "method": "GET",
+        "urlTemplate": "/workouts/{workoutKey}/summary",
+        "templateParameters": [
+          {
+            "name": "workoutKey",
+            "type": "string",
+            "required": true,
+            "values": []
+          }
+        ],
+        "request": {
+          "queryParameters": [],
+          "headers": [
+            {
+              "name": "Authorization",
+              "type": "string",
+              "required": true,
+              "values": []
+            }
+          ],
+          "representations": []
+        },
+        "responses": [
+          {
+            "statusCode": 200,
+            "representations": [
+              {
+                "contentType": "application/json",
+                "schemaId": "660ed691fb426812e47193b1",
+                "typeName": "STTResponse«LimitedWorkout»"
+              }
+            ],
+            "headers": []
+          },
+          {
+            "statusCode": 400,
+            "representations": [
+              {
+                "contentType": "application/json"
+              }
+            ],
+            "headers": []
+          },
+          {
+            "statusCode": 403,
+            "representations": [
+              {
+                "contentType": "application/json"
+              }
+            ],
+            "headers": []
+          }
+        ]
+      }
+    },
+    {
+      "api": "workout-api",
+      "id": "get-workout-lists",
+      "method": "GET",
+      "path": "/v2/workouts",
+      "decision": "implemented read helper; legacy compatibility explicit, files opt-in",
+      "detailAvailability": "public detail HTTP200",
+      "definition": {
+        "id": "get-workout-lists",
+        "name": "List workouts",
+        "method": "GET",
+        "urlTemplate": "/workouts",
+        "templateParameters": [],
+        "request": {
+          "queryParameters": [
+            {
+              "name": "since",
+              "type": "integer",
+              "values": []
+            },
+            {
+              "name": "until",
+              "type": "integer",
+              "values": []
+            },
+            {
+              "name": "limit",
+              "type": "integer",
+              "values": []
+            },
+            {
+              "name": "offset",
+              "type": "integer",
+              "values": []
+            },
+            {
+              "name": "filter-by-modification-time",
+              "type": "boolean",
+              "values": [
+                "True",
+                "False"
+              ]
+            }
+          ],
+          "headers": [
+            {
+              "name": "Authorization",
+              "type": "string",
+              "required": true,
+              "values": []
+            }
+          ],
+          "representations": []
+        },
+        "responses": [
+          {
+            "statusCode": 200,
+            "representations": [
+              {
+                "contentType": "application/json",
+                "schemaId": "660ed691fb426812e47193b1",
+                "typeName": "STTResponse«LimitedWorkouts»"
+              }
+            ],
+            "headers": []
+          },
+          {
+            "statusCode": 400,
+            "representations": [
+              {
+                "contentType": "application/json"
+              }
+            ],
+            "headers": []
+          },
+          {
+            "statusCode": 403,
+            "representations": [
+              {
+                "contentType": "application/json"
+              }
+            ],
+            "headers": []
+          }
+        ]
+      }
+    },
+    {
+      "api": "suunto-workout-description-api",
+      "id": "5f0eecc8ac7d5687c60d67c7",
+      "method": "POST",
+      "path": "/v1/workouts/addinfo/{workoutId}",
+      "decision": "excluded: health/navigation/guide/upload writes",
+      "detailAvailability": "public detail HTTP200",
+      "definition": {
+        "id": "5f0eecc8ac7d5687c60d67c7",
+        "name": "Add info to workout description",
+        "method": "POST",
+        "urlTemplate": "/addinfo/{workoutId}",
+        "templateParameters": [
+          {
+            "name": "workoutId",
+            "type": "string",
+            "required": true,
+            "values": []
+          }
+        ],
+        "request": {
+          "queryParameters": [],
+          "headers": [
+            {
+              "name": "Authorization",
+              "type": "string",
+              "required": true,
+              "values": []
+            }
+          ],
+          "representations": []
+        },
+        "responses": [
+          {
+            "statusCode": 200,
+            "representations": [
+              {
+                "contentType": "application/json"
+              }
+            ],
+            "headers": []
+          },
+          {
+            "statusCode": 400,
+            "representations": [
+              {
+                "contentType": "application/json"
+              }
+            ],
+            "headers": []
+          },
+          {
+            "statusCode": 403,
+            "representations": [
+              {
+                "contentType": "application/json"
+              }
+            ],
+            "headers": []
+          },
+          {
+            "statusCode": 500,
+            "representations": [
+              {
+                "contentType": "application/json"
+              }
+            ],
+            "headers": []
+          }
+        ]
+      }
+    }
+  ],
+  "schemas": {
+    "new-247-api": {
+      "ActivityData": {
+        "type": "object",
+        "properties": {
+          "Name": {
+            "type": "string"
+          },
+          "Samples": {
+            "type": "array",
+            "items": {
+              "$ref": "#/definitions/ActivitySample"
+            }
+          }
+        }
+      },
+      "AggregatedActivityData": {
+        "type": "object",
+        "properties": {
+          "Name": {
+            "type": "string"
+          },
+          "Aggregation": {
+            "type": "string"
+          },
+          "Sources": {
+            "type": "array",
+            "items": {
+              "$ref": "#/definitions/ActivityData"
+            }
+          }
+        }
+      },
+      "ActivitySample": {
+        "type": "object",
+        "properties": {
+          "Value": {
+            "type": "string"
+          },
+          "TimeISO8601": {
+            "type": "string"
+          }
+        }
+      },
+      "AggregatedActivityDataArray": {
+        "type": "array",
+        "items": {
+          "$ref": "#/definitions/AggregatedActivityData"
+        }
+      },
+      "DailyActivitySample": {
+        "type": "object",
+        "properties": {
+          "Step": {
+            "type": "integer"
+          },
+          "Energy": {
+            "type": "integer"
+          },
+          "HR": {
+            "type": "number"
+          },
+          "SampleTimeISO8601": {
+            "type": "string"
+          }
+        }
+      },
+      "DailyActivityDataArray": {
+        "type": "array",
+        "items": {
+          "$ref": "#/definitions/DailyActivitySample"
+        }
+      },
+      "DailyActivityEntry": {
+        "type": "object",
+        "properties": {
+          "timestamp": {
+            "type": "string"
+          },
+          "entryData": {
+            "$ref": "#/definitions/DailyActivityEntryData"
+          }
+        }
+      },
+      "DailyActivityEntryDataArray": {
+        "type": "array",
+        "items": {
+          "$ref": "#/definitions/DailyActivityEntry"
+        }
+      },
+      "SleepEntry": {
+        "type": "object",
+        "properties": {
+          "timestamp": {
+            "type": "string"
+          },
+          "entryData": {
+            "$ref": "#/definitions/SleepEntryData"
+          }
+        }
+      },
+      "SleepEntryArray": {
+        "type": "array",
+        "items": {
+          "$ref": "#/definitions/SleepEntry"
+        }
+      },
+      "DailyActivityEntryData": {
+        "type": "object",
+        "properties": {
+          "HR": {
+            "type": "number",
+            "format": "float"
+          },
+          "StepCount": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "EnergyConsumption": {
+            "type": "number",
+            "format": "float"
+          },
+          "SpO2": {
+            "type": "number",
+            "format": "float"
+          },
+          "Altitude": {
+            "type": "number",
+            "format": "float"
+          },
+          "HRExt": {
+            "$ref": "#/components/schemas/MinMax"
+          },
+          "HRV": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "MinMax": {
+        "type": "object",
+        "properties": {
+          "Min": {
+            "type": "number",
+            "format": "float"
+          },
+          "Max": {
+            "type": "number",
+            "format": "float"
+          }
+        }
+      },
+      "SleepEntryData": {
+        "type": "object",
+        "properties": {
+          "DeepSleepDuration": {
+            "type": "number",
+            "format": "float"
+          },
+          "LightSleepDuration": {
+            "type": "number",
+            "format": "float"
+          },
+          "REMSleepDuration": {
+            "type": "number",
+            "format": "float"
+          },
+          "Duration": {
+            "type": "number",
+            "format": "float"
+          },
+          "Feeling": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "HRAvg": {
+            "type": "number",
+            "format": "float"
+          },
+          "HRMin": {
+            "type": "number",
+            "format": "float"
+          },
+          "SleepQualityScore": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "BodyResourcesInsightId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "SleepId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "BedtimeStart": {
+            "type": "string"
+          },
+          "BedtimeEnd": {
+            "type": "string"
+          },
+          "MaxSpo2": {
+            "type": "number",
+            "format": "float"
+          },
+          "Altitude": {
+            "type": "number",
+            "format": "float"
+          },
+          "AvgHRV": {
+            "type": "number",
+            "format": "float"
+          },
+          "AvgHRVSampleCount": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "IsNap": {
+            "type": "boolean"
+          },
+          "SleepOnsetLatencyDuration": {
+            "type": "number",
+            "format": "float"
+          },
+          "WakeAfterSleepOnsetDuration": {
+            "type": "number",
+            "format": "float"
+          },
+          "WakeBeforeOffBedDuration": {
+            "type": "number",
+            "format": "float"
+          },
+          "DateTime": {
+            "type": "string"
+          }
+        }
+      },
+      "RecoveryEntryData": {
+        "type": "object",
+        "properties": {
+          "Balance": {
+            "type": "number",
+            "format": "float"
+          },
+          "StressState": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "RecoveryEntry": {
+        "type": "object",
+        "properties": {
+          "timestamp": {
+            "type": "string"
+          },
+          "entryData": {
+            "$ref": "#/definitions/RecoveryEntryData"
+          }
+        }
+      },
+      "RecoveryEntryArray": {
+        "type": "array",
+        "items": {
+          "$ref": "#/definitions/RecoveryEntry"
+        }
+      }
+    },
+    "oauth2-api": {
+      "OauthAuthorizeGetRequest": {
+        "enum": [
+          "code"
+        ],
+        "type": "string",
+        "x-apim-inline": true
+      },
+      "OauthAuthorizeGetRequest-1": {
+        "type": "string",
+        "x-apim-inline": true
+      },
+      "OauthAuthorizeGetRequest-2": {
+        "type": "string",
+        "x-apim-inline": true
+      },
+      "OauthTokenPostRequest": {
+        "enum": [
+          "authorization_code",
+          "refresh_token"
+        ],
+        "type": "string",
+        "x-apim-inline": true
+      },
+      "OauthTokenPostRequest-1": {
+        "type": "string",
+        "x-apim-inline": true
+      },
+      "OauthTokenPostRequest-2": {
+        "type": "string",
+        "x-apim-inline": true
+      },
+      "OauthTokenPostRequest-3": {
+        "type": "string",
+        "x-apim-inline": true
+      },
+      "OauthTokenPostRequest-4": {
+        "type": "string",
+        "x-apim-inline": true
+      },
+      "OauthDeauthorizeGetRequest": {
+        "type": "string",
+        "x-apim-inline": true
+      },
+      "OauthDeauthorizeGetRequest-1": {
+        "type": "string",
+        "x-apim-inline": true
+      }
+    },
+    "activity-and-sleep-data-api": {
+      "ActivityData": {
+        "type": "object",
+        "properties": {
+          "Name": {
+            "type": "string"
+          },
+          "Samples": {
+            "type": "array",
+            "items": {
+              "$ref": "#/definitions/ActivitySample"
+            }
+          }
+        }
+      },
+      "AggregatedActivityData": {
+        "type": "object",
+        "properties": {
+          "Name": {
+            "type": "string"
+          },
+          "Aggregation": {
+            "type": "string"
+          },
+          "Sources": {
+            "type": "array",
+            "items": {
+              "$ref": "#/definitions/ActivityData"
+            }
+          }
+        }
+      },
+      "ActivitySample": {
+        "type": "object",
+        "properties": {
+          "Value": {
+            "type": "string"
+          },
+          "TimeISO8601": {
+            "type": "string"
+          }
+        }
+      },
+      "AggregatedActivityDataArray": {
+        "type": "array",
+        "items": {
+          "$ref": "#/definitions/AggregatedActivityData"
+        }
+      }
+    },
+    "suunto-guides-api": {
+      "STTError": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          }
+        }
+      },
+      "STTResponse«GuideSuuntoplusPlugin»": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "$ref": "#/definitions/STTError"
+          },
+          "metadata": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "payload": {
+            "$ref": "#/definitions/GuideSuuntoplusPlugin"
+          }
+        }
+      },
+      "ActivityId": {
+        "type": "integer",
+        "enum": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          69,
+          70,
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          79,
+          80,
+          81,
+          82,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          97,
+          98,
+          99,
+          100,
+          101,
+          102
+        ]
+      },
+      "GuideSuuntoplusPlugin": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "username": {
+            "type": "string"
+          },
+          "modificationTime": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "fileModificationTime": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "name": {
+            "type": "string"
+          },
+          "shortDescription": {
+            "type": "string"
+          },
+          "richText": {
+            "type": "string"
+          },
+          "owner": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "iconUrl": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "SEQUENCE"
+            ]
+          },
+          "activities": {
+            "type": "array",
+            "items": {
+              "$ref": "#/definitions/ActivityId"
+            }
+          },
+          "localDate": {
+            "type": "string"
+          },
+          "usage": {
+            "type": "string",
+            "enum": [
+              "WORKOUT"
+            ]
+          },
+          "pinned": {
+            "type": "boolean"
+          },
+          "externalId": {
+            "type": "string"
+          }
+        }
+      },
+      "Binary": {
+        "type": "string",
+        "format": "binary"
+      }
+    },
+    "suunto-point-of-interest-api": {
+      "PointOfInterestCreateRequest": {
+        "title": "PointOfInterestCreateRequest",
+        "required": [
+          "point",
+          "watchEnabled"
+        ],
+        "type": "object",
+        "properties": {
+          "creation": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "modified": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "point": {
+            "$ref": "#/components/schemas/RemotePoint"
+          },
+          "activityId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "country": {
+            "type": "string"
+          },
+          "locality": {
+            "type": "string"
+          },
+          "watchEnabled": {
+            "enum": [
+              true
+            ],
+            "type": "boolean"
+          },
+          "key": {
+            "type": "string"
+          }
+        }
+      },
+      "PointOfInterestUpsertRequest": {
+        "title": "PointOfInterestUpsertRequest",
+        "required": [
+          "key",
+          "point",
+          "watchEnabled"
+        ],
+        "type": "object",
+        "properties": {
+          "creation": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "modified": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "point": {
+            "$ref": "#/components/schemas/RemotePoint"
+          },
+          "activityId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "country": {
+            "type": "string"
+          },
+          "locality": {
+            "type": "string"
+          },
+          "watchEnabled": {
+            "enum": [
+              true
+            ],
+            "type": "boolean"
+          },
+          "key": {
+            "type": "string"
+          }
+        }
+      },
+      "PointOfInterest": {
+        "title": "PointOfInterest",
+        "type": "object",
+        "properties": {
+          "creation": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "modified": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "point": {
+            "$ref": "#/components/schemas/RemotePoint"
+          },
+          "activityId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "country": {
+            "type": "string"
+          },
+          "locality": {
+            "type": "string"
+          },
+          "watchEnabled": {
+            "type": "boolean"
+          },
+          "key": {
+            "type": "string"
+          }
+        }
+      },
+      "PointOfInterestResult": {
+        "title": "PointOfInterestResult",
+        "type": "object",
+        "properties": {
+          "pointOfInterest": {
+            "$ref": "#/components/schemas/PointOfInterest"
+          },
+          "errorCode": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "RemotePoint": {
+        "title": "RemotePoint",
+        "required": [
+          "x",
+          "y",
+          "type"
+        ],
+        "type": "object",
+        "properties": {
+          "x": {
+            "type": "number",
+            "format": "double"
+          },
+          "y": {
+            "type": "number",
+            "format": "double"
+          },
+          "z": {
+            "type": "number",
+            "format": "double"
+          },
+          "name": {
+            "type": "string"
+          },
+          "type": {
+            "$ref": "#/components/schemas/PoiType"
+          }
+        }
+      },
+      "PoiType": {
+        "title": "PoiType",
+        "enum": [
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          64,
+          65,
+          66,
+          67,
+          68,
+          69,
+          70,
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77
+        ],
+        "type": "integer",
+        "format": "int32"
+      },
+      "GetRequest": {
+        "type": "integer",
+        "format": "int32",
+        "x-apim-inline": true
+      },
+      "GetRequest-1": {
+        "type": "integer",
+        "format": "int32",
+        "x-apim-inline": true
+      },
+      "GetRequest-2": {
+        "type": "string",
+        "x-apim-inline": true
+      },
+      "GetRequest-3": {
+        "type": "string",
+        "x-apim-inline": true
+      },
+      "Get200ApplicationJsonResponse": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/PointOfInterestResult"
+        },
+        "x-apim-inline": true
+      },
+      "DetailGetRequest": {
+        "type": "string",
+        "x-apim-inline": true
+      },
+      "DetailGetRequest-1": {
+        "type": "string",
+        "x-apim-inline": true
+      },
+      "DetailGetRequest-2": {
+        "type": "string",
+        "x-apim-inline": true
+      },
+      "poiKey-PutRequest": {
+        "type": "string",
+        "x-apim-inline": true
+      },
+      "poiKey-PutRequest-1": {
+        "type": "string",
+        "x-apim-inline": true
+      },
+      "poiKey-PutRequest-2": {
+        "type": "string",
+        "x-apim-inline": true
+      },
+      "CreatePostRequest": {
+        "type": "string",
+        "x-apim-inline": true
+      },
+      "CreatePostRequest-1": {
+        "type": "string",
+        "x-apim-inline": true
+      }
+    },
+    "route-api": {
+      "activities": {
+        "type": "array",
+        "items": {
+          "enum": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67,
+            68,
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79,
+            80,
+            81,
+            82,
+            83,
+            84,
+            85,
+            86,
+            87,
+            88,
+            89,
+            90,
+            91,
+            92,
+            93
+          ],
+          "type": "integer"
+        }
+      },
+      "PartnerRoute": {
+        "title": "PartnerRoute",
+        "required": [
+          "activityIds",
+          "visibility",
+          "watchEnabled"
+        ],
+        "type": "object",
+        "properties": {
+          "activityIds": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          "averageSpeed": {
+            "type": "number",
+            "format": "float"
+          },
+          "centerPoint": {
+            "$ref": "#/components/schemas/PartnerRoutePoint"
+          },
+          "created": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "endPoint": {
+            "$ref": "#/components/schemas/PartnerRoutePoint"
+          },
+          "id": {
+            "type": "string"
+          },
+          "modified": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "startPoint": {
+            "$ref": "#/components/schemas/PartnerRoutePoint"
+          },
+          "totalDistance": {
+            "type": "number",
+            "format": "float"
+          },
+          "turnWaypointsEnabled": {
+            "type": "boolean"
+          },
+          "visibility": {
+            "type": "string"
+          },
+          "watchEnabled": {
+            "type": "boolean"
+          }
+        }
+      },
+      "PartnerRoutePoint": {
+        "title": "PartnerRoutePoint",
+        "type": "object",
+        "properties": {
+          "altitude": {
+            "type": "number",
+            "format": "float"
+          },
+          "latitude": {
+            "type": "number",
+            "format": "float"
+          },
+          "longitude": {
+            "type": "number",
+            "format": "float"
+          }
+        }
+      },
+      "ImportPostRequest": {
+        "type": "string",
+        "x-apim-inline": true
+      },
+      "ImportPostRequest-1": {
+        "type": "string",
+        "x-apim-inline": true
+      },
+      "ImportPostRequest-2": {
+        "type": "string",
+        "x-apim-inline": true
+      },
+      "GetRequest": {
+        "type": "integer",
+        "format": "int32",
+        "default": 0,
+        "x-apim-inline": true
+      },
+      "GetRequest-1": {
+        "type": "integer",
+        "format": "int64",
+        "x-apim-inline": true
+      },
+      "GetRequest-2": {
+        "type": "integer",
+        "format": "int32",
+        "default": 5,
+        "x-apim-inline": true
+      },
+      "GetRequest-3": {
+        "type": "string",
+        "x-apim-inline": true
+      },
+      "GetRequest-4": {
+        "type": "string",
+        "x-apim-inline": true
+      },
+      "Get200ApplicationJsonResponse": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/PartnerRoute"
+        },
+        "x-apim-inline": true
+      },
+      "oid-GetRequest": {
+        "type": "string",
+        "x-apim-inline": true
+      },
+      "oid-GetRequest-1": {
+        "type": "string",
+        "x-apim-inline": true
+      },
+      "oid-PutRequest": {
+        "type": "string",
+        "x-apim-inline": true
+      },
+      "oid-PutRequest-1": {
+        "type": "string",
+        "x-apim-inline": true
+      },
+      "oid-Put200ApplicationGpx-xmlResponse": {
+        "type": "string",
+        "x-apim-inline": true
+      },
+      "oid-ExportGetRequest": {
+        "type": "string",
+        "x-apim-inline": true
+      },
+      "oid-ExportGetRequest-1": {
+        "type": "string",
+        "x-apim-inline": true
+      },
+      "oid-ExportGetRequest-2": {
+        "enum": [
+          ""
+        ],
+        "type": "",
+        "x-apim-inline": true
+      },
+      "oid-ExportGet200ApplicationGpx-xmlResponse": {
+        "type": "string",
+        "x-apim-inline": true
+      }
+    },
+    "suunto-upload-api": {
+      "UploadStatus": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "dataType": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "workoutKey": {
+            "type": "string"
+          },
+          "comment": {
+            "type": "string"
+          },
+          "notifyUser": {
+            "type": "boolean"
+          }
+        }
+      },
+      "Upload": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "headers": {
+            "type": "object",
+            "properties": {
+              "x-ms-blob-type": {
+                "type": "string"
+              }
+            }
+          },
+          "method": {
+            "type": "string"
+          },
+          "dataType": {
+            "type": "string"
+          },
+          "comment": {
+            "type": "string"
+          },
+          "notifyUser": {
+            "type": "boolean"
+          },
+          "curlString": {
+            "type": "string"
+          }
+        }
+      },
+      "InitUpload": {
+        "type": "object",
+        "properties": {
+          "comment": {
+            "type": "string"
+          },
+          "notifyUser": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "suunto-workout-api": {
+      "STTError": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          }
+        }
+      },
+      "STTResponse": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "$ref": "#/definitions/STTError"
+          },
+          "metadata": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "payload": {
+            "type": "object"
+          }
+        }
+      },
+      "STTResponse«LimitedWorkouts»": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "$ref": "#/definitions/STTError"
+          },
+          "metadata": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "payload": {
+            "$ref": "#/definitions/LimitedWorkouts"
+          }
+        }
+      },
+      "STTResponse«LimitedWorkout»": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "$ref": "#/definitions/STTError"
+          },
+          "metadata": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "payload": {
+            "$ref": "#/definitions/LimitedWorkout"
+          }
+        }
+      },
+      "Point": {
+        "type": "object",
+        "properties": {
+          "x": {
+            "type": "number",
+            "format": "double"
+          },
+          "y": {
+            "type": "number",
+            "format": "double"
+          }
+        }
+      },
+      "Cadence": {
+        "type": "number",
+        "format": "float"
+      },
+      "Hrdata": {
+        "type": "object",
+        "properties": {
+          "userMaxHR": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "workoutAvgHR": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "workoutMaxHR": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "ObjectID": {
+        "type": "integer",
+        "format": "int32"
+      },
+      "Optional«ObjectId»": {
+        "type": "object",
+        "properties": {
+          "present": {
+            "type": "boolean"
+          }
+        }
+      },
+      "WorkoutAchievement": {
+        "type": "object",
+        "properties": {
+          "replacedByWorkout": {
+            "$ref": "#/definitions/Optional«ObjectId»"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "TIME_FOR_100M",
+              "TIME_FOR_500M",
+              "TIME_FOR_1KM",
+              "TIME_FOR_5KM",
+              "TIME_FOR_10KM",
+              "TIME_FOR_HALF_MARATHON",
+              "TIME_FOR_MARATHON",
+              "AVERAGE_PACE",
+              "AVERAGE_SPEED",
+              "DISTANCE"
+            ]
+          },
+          "value": {
+            "type": "number",
+            "format": "double"
+          }
+        }
+      },
+      "AWorkoutExtensionForm": {
+        "type": "object"
+      },
+      "Activity": {
+        "type": "object",
+        "properties": {
+          "addedBy": {
+            "type": "string"
+          },
+          "approved": {
+            "type": "boolean"
+          },
+          "givenname": {
+            "type": "string"
+          },
+          "icon": {
+            "type": "string"
+          },
+          "id": {
+            "$ref": "#/definitions/ObjectId"
+          },
+          "sttid": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
+      "OriginalRanking": {
+        "type": "object",
+        "properties": {
+          "originalNumberOfWorkouts": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "originalRanking": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "OriginalRankings": {
+        "type": "object",
+        "properties": {
+          "totalTimeOnRouteRanking": {
+            "$ref": "#/definitions/OriginalRanking"
+          }
+        }
+      },
+      "LimitedWorkout": {
+        "type": "object",
+        "properties": {
+          "accessible": {
+            "type": "boolean"
+          },
+          "achievements": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "activityId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "avgPace": {
+            "type": "number",
+            "format": "double"
+          },
+          "avgSpeed": {
+            "type": "number",
+            "format": "double"
+          },
+          "cadence": {
+            "$ref": "#/definitions/Cadence"
+          },
+          "centerPosition": {
+            "$ref": "#/definitions/Point"
+          },
+          "commentCount": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "created": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "cumulativeRecoveryTime": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "energyConsumption": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "extensionTypes": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "SKI",
+                "MULTISPORTMARKER",
+                "SUMMARY",
+                "EPOCSTREAM",
+                "VERTICALSPEEDSTREAM",
+                "CADENCESTREAM",
+                "DEPTHSTREAM",
+                "POWERSTREAM",
+                "SEALEVELPRESSURESTREAM",
+                "STROKERATESTREAM",
+                "SWOLFSTREAM",
+                "TEMPERATURESTREAM",
+                "SWIMMINGHEADER",
+                "INTENSITY",
+                "FITNESS",
+                "HEARTRATE",
+                "ALTITUDESTREAM",
+                "HEARTRATESTREAM",
+                "LOCATIONSTREAM",
+                "SPEEDSTREAM",
+                "PAUSEMARKER",
+                "MANUALLAP",
+                "INTERVAL",
+                "VERTICALLAP",
+                "DISTANCEDELTA",
+                "STEPCOUNTDELTA",
+                "STROKESDELTA",
+                "SKITURN",
+                "SKIHEADER",
+                "APPBUNDLEID"
+              ]
+            }
+          },
+          "extensions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/definitions/AWorkoutExtensionForm"
+            }
+          },
+          "hrdata": {
+            "$ref": "#/definitions/Hrdata"
+          },
+          "key": {
+            "type": "string"
+          },
+          "maxAltitude": {
+            "type": "number",
+            "format": "float"
+          },
+          "maxSpeed": {
+            "type": "number",
+            "format": "float"
+          },
+          "minAltitude": {
+            "type": "number",
+            "format": "float"
+          },
+          "pictureCount": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "rankings": {
+            "$ref": "#/definitions/OriginalRankings"
+          },
+          "recoveryTime": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "startPosition": {
+            "$ref": "#/definitions/Point"
+          },
+          "startTime": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "stepCount": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "stopPosition": {
+            "$ref": "#/definitions/Point"
+          },
+          "stopTime": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "totalAscent": {
+            "type": "number",
+            "format": "double"
+          },
+          "totalDescent": {
+            "type": "number",
+            "format": "double"
+          },
+          "totalDistance": {
+            "type": "number",
+            "format": "double"
+          },
+          "totalTime": {
+            "type": "number",
+            "format": "double"
+          },
+          "timeOffsetInMinutes": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "workoutAchievements": {
+            "type": "array",
+            "items": {
+              "$ref": "#/definitions/WorkoutAchievement"
+            }
+          },
+          "workoutId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "workoutKey": {
+            "type": "string"
+          },
+          "workoutName": {
+            "type": "string"
+          },
+          "isEdited": {
+            "type": "boolean"
+          }
+        }
+      },
+      "LimitedWorkouts": {
+        "type": "array",
+        "items": {
+          "$ref": "#/definitions/LimitedWorkout"
+        }
+      }
+    },
+    "workout-api": {
+      "STTError": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          }
+        }
+      },
+      "STTResponse": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "$ref": "#/definitions/STTError"
+          },
+          "metadata": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "payload": {
+            "type": "object"
+          }
+        }
+      },
+      "STTResponse«LimitedWorkouts»": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "$ref": "#/definitions/STTError"
+          },
+          "metadata": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "payload": {
+            "$ref": "#/definitions/LimitedWorkouts"
+          }
+        }
+      },
+      "STTResponse«LimitedWorkout»": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "$ref": "#/definitions/STTError"
+          },
+          "metadata": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "payload": {
+            "$ref": "#/definitions/LimitedWorkout"
+          }
+        }
+      },
+      "Point": {
+        "type": "object",
+        "properties": {
+          "x": {
+            "type": "number",
+            "format": "double"
+          },
+          "y": {
+            "type": "number",
+            "format": "double"
+          }
+        }
+      },
+      "Cadence": {
+        "type": "number",
+        "format": "float"
+      },
+      "Hrdata": {
+        "type": "object",
+        "properties": {
+          "userMaxHR": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "workoutAvgHR": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "workoutMaxHR": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "ObjectID": {
+        "type": "integer",
+        "format": "int32"
+      },
+      "Optional«ObjectId»": {
+        "type": "object",
+        "properties": {
+          "present": {
+            "type": "boolean"
+          }
+        }
+      },
+      "WorkoutAchievement": {
+        "type": "object",
+        "properties": {
+          "replacedByWorkout": {
+            "$ref": "#/definitions/Optional«ObjectId»"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "TIME_FOR_100M",
+              "TIME_FOR_500M",
+              "TIME_FOR_1KM",
+              "TIME_FOR_5KM",
+              "TIME_FOR_10KM",
+              "TIME_FOR_HALF_MARATHON",
+              "TIME_FOR_MARATHON",
+              "AVERAGE_PACE",
+              "AVERAGE_SPEED",
+              "DISTANCE"
+            ]
+          },
+          "value": {
+            "type": "number",
+            "format": "double"
+          }
+        }
+      },
+      "AWorkoutExtensionForm": {
+        "type": "object"
+      },
+      "Activity": {
+        "type": "object",
+        "properties": {
+          "addedBy": {
+            "type": "string"
+          },
+          "approved": {
+            "type": "boolean"
+          },
+          "givenname": {
+            "type": "string"
+          },
+          "icon": {
+            "type": "string"
+          },
+          "id": {
+            "$ref": "#/definitions/ObjectId"
+          },
+          "sttid": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
+      "OriginalRanking": {
+        "type": "object",
+        "properties": {
+          "originalNumberOfWorkouts": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "originalRanking": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "OriginalRankings": {
+        "type": "object",
+        "properties": {
+          "totalTimeOnRouteRanking": {
+            "$ref": "#/definitions/OriginalRanking"
+          }
+        }
+      },
+      "LimitedWorkout": {
+        "type": "object",
+        "properties": {
+          "accessible": {
+            "type": "boolean"
+          },
+          "achievements": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "activityId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "avgPace": {
+            "type": "number",
+            "format": "double"
+          },
+          "avgSpeed": {
+            "type": "number",
+            "format": "double"
+          },
+          "cadence": {
+            "$ref": "#/definitions/Cadence"
+          },
+          "centerPosition": {
+            "$ref": "#/definitions/Point"
+          },
+          "commentCount": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "created": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "cumulativeRecoveryTime": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "energyConsumption": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "extensionTypes": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "SKI",
+                "MULTISPORTMARKER",
+                "SUMMARY",
+                "EPOCSTREAM",
+                "VERTICALSPEEDSTREAM",
+                "CADENCESTREAM",
+                "DEPTHSTREAM",
+                "POWERSTREAM",
+                "SEALEVELPRESSURESTREAM",
+                "STROKERATESTREAM",
+                "SWOLFSTREAM",
+                "TEMPERATURESTREAM",
+                "SWIMMINGHEADER",
+                "INTENSITY",
+                "FITNESS",
+                "HEARTRATE",
+                "ALTITUDESTREAM",
+                "HEARTRATESTREAM",
+                "LOCATIONSTREAM",
+                "SPEEDSTREAM",
+                "PAUSEMARKER",
+                "MANUALLAP",
+                "INTERVAL",
+                "VERTICALLAP",
+                "DISTANCEDELTA",
+                "STEPCOUNTDELTA",
+                "STROKESDELTA",
+                "SKITURN",
+                "SKIHEADER",
+                "APPBUNDLEID"
+              ]
+            }
+          },
+          "extensions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/definitions/AWorkoutExtensionForm"
+            }
+          },
+          "hrdata": {
+            "$ref": "#/definitions/Hrdata"
+          },
+          "key": {
+            "type": "string"
+          },
+          "maxAltitude": {
+            "type": "number",
+            "format": "float"
+          },
+          "maxSpeed": {
+            "type": "number",
+            "format": "float"
+          },
+          "minAltitude": {
+            "type": "number",
+            "format": "float"
+          },
+          "pictureCount": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "rankings": {
+            "$ref": "#/definitions/OriginalRankings"
+          },
+          "recoveryTime": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "startPosition": {
+            "$ref": "#/definitions/Point"
+          },
+          "startTime": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "stepCount": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "stopPosition": {
+            "$ref": "#/definitions/Point"
+          },
+          "stopTime": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "totalAscent": {
+            "type": "number",
+            "format": "double"
+          },
+          "totalDescent": {
+            "type": "number",
+            "format": "double"
+          },
+          "totalDistance": {
+            "type": "number",
+            "format": "double"
+          },
+          "totalTime": {
+            "type": "number",
+            "format": "double"
+          },
+          "timeOffsetInMinutes": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "workoutAchievements": {
+            "type": "array",
+            "items": {
+              "$ref": "#/definitions/WorkoutAchievement"
+            }
+          },
+          "workoutId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "workoutKey": {
+            "type": "string"
+          },
+          "workoutName": {
+            "type": "string"
+          },
+          "isEdited": {
+            "type": "boolean"
+          }
+        }
+      },
+      "LimitedWorkouts": {
+        "type": "array",
+        "items": {
+          "$ref": "#/definitions/LimitedWorkout"
+        }
+      }
+    }
+  },
+  "workoutExtensionSelectors": [
+    "AltitudeStreamExtension",
+    "BatteryLevelStreamExtension",
+    "CadenceStreamExtension",
+    "DepthStreamExtension",
+    "DistanceDeltaStreamExtension",
+    "DistanceLapExtension",
+    "DiveHeaderExtension",
+    "DurationLapExtension",
+    "EnergyConsumptionStreamExtension",
+    "EpocStreamExtension",
+    "FitnessExtension",
+    "HeartRateExtension",
+    "HeartrateStreamExtension",
+    "IBIStreamExtension",
+    "IntensityExtension",
+    "IntervalStreamExtension",
+    "LocationStreamExtension",
+    "ManualLapStreamExtension",
+    "MultisportMarker",
+    "PauseMarkerExtension",
+    "PoolLengthExtension",
+    "PowerStreamExtension",
+    "RelativePerformanceLevelStreamExtension",
+    "SeaLevelPressureStreamExtension",
+    "SkiExtension",
+    "SpeedStreamExtension",
+    "StepCountDeltaStreamExtension",
+    "StrokeRateStreamExtension",
+    "StrokesDeltaStreamExtension",
+    "SummaryExtension",
+    "SwimmingHeaderExtension",
+    "SwolfStreamExtension",
+    "TemperatureStreamExtension",
+    "VerticalLapExtension",
+    "VerticalSpeedStreamExtension",
+    "WeatherExtension",
+    "ZappChannelsExtension"
+  ],
+  "authentication": {
+    "host": "https://cloudapi-oauth.suunto.com",
+    "dataHost": "https://cloudapi.suunto.com",
+    "headers": {
+      "data": [
+        "Authorization: Bearer",
+        "Ocp-Apim-Subscription-Key"
+      ],
+      "oauthToken": [
+        "Authorization: Basic",
+        "Content-Type: application/x-www-form-urlencoded"
+      ]
+    },
+    "scope": "workout; coarse grant, not an asserted read-only scope",
+    "identity": "user claim from fresh HTTPS token response, response user cross-check if supplied, local HMAC-bound credential; bearer API proof. No public JWT verifier or guessed profile endpoint.",
+    "pkce": "No PKCE contract documented in current public reference; confidential Basic OAuth with state. No S256 claim.",
+    "deauthorization": "GET /oauth/deauthorize?client_id=... with Bearer per public catalog; detail service returnedHTTP400. Explicit only."
+  },
+  "quota": {
+    "developer": {
+      "requestsPerMinute": 10,
+      "requestsPerWeek": 200
+    },
+    "source": "public Developer API product; no asserted Production limit",
+    "adapter": "Same conservative app-level gates account for all adapter requests including OAuth; production host may explicitly override actual contracted policy."
+  },
+  "unitsAndClocks": {
+    "activityEnergy": "joules",
+    "workoutEnergy": "kcal per current workout schema",
+    "activitySpo2": "fraction0..1",
+    "sleepMaxSpo2": "fraction0..1",
+    "hr": "bpm",
+    "hrv": "milliseconds",
+    "sleepDurations": "seconds",
+    "recoveryBalance": "0..1",
+    "stressState": "0invalid/1relaxing/2active/3passive/4stressful",
+    "queryTimes": "since/until/from/to milliseconds",
+    "sampleTimes": "native ISO8601 strings with offsets",
+    "workoutTimes": "CONFLICT: schema startTime/stopTime descriptions say seconds; FAQ/examples say milliseconds. Raw retained; no inferred common observedTimeMs.",
+    "workoutSpeed": "schema says km/hour; preserve raw as published, do not infer stream units from summary fields",
+    "opaqueExtensions": "37 selectors but extension field schema is open object. Raw supplied units/clocks/unknown fields preserved; no fabricated uniform sample clock/scale."
+  },
+  "polling": {
+    "workouts": "fixed modification-time anchor, overlap, paginated IDs and durable fresh exact-object reads",
+    "samples": "UTC logical weeks up to7days (within28-day server max), current query clipped at anchor; capacity/413 halves queued intervals down to1second, bounded stack/pages. Raw parts plus matching completion manifest retain duplicates/null/source groups.",
+    "libraries": "optional routes/POI/guides reads; per-key exact checks where endpoint exists; app-owned guide list. No metadata delete inferred from absence.",
+    "boundary": "24/7 inclusive/exclusive interval semantics not stated publicly; retain explicit query coverage and raw boundaries; no silent dedup by timestamp.",
+    "limits": "512KiB raw part budget,14KiB cursor,maximum32 pending split ranges,per-cycle page ceiling. No truncation; dense/oversize workout JSON may require selected extensions or explicit FIT."
+  },
+  "webhooks": {
+    "header": "X-HMAC-SHA256-Signature",
+    "signature": "hexHMAC-SHA256 over original owned bytes",
+    "types": [
+      "WORKOUT_CREATED",
+      "ROUTE_CREATED",
+      "SUUNTO_247_ACTIVITY_CREATED",
+      "SUUNTO_247_SLEEP_CREATED",
+      "SUUNTO_247_RECOVERY_CREATED"
+    ],
+    "legacy": "Explicit signed form workoutid/username",
+    "freshness": "No signed creation/event time or event ID; authenticated hints only. Never direct health upsert/delete. Host resolves participant, coalesces durably and re-queries.",
+    "timing": "Official response deadline2seconds; host durable receipt then2xx; callback retries/backoff/circuit breaker documented, no retry duration guessed."
+  },
+  "exclusions": [
+    {
+      "surface": "Nine health/navigation/guide/upload writes",
+      "reason": "Acquisition only: no route/POI creation or updates,guide create/update/delete,workout upload or description changes"
+    },
+    {
+      "surface": "Undocumented profile/body data and per-extension decoders",
+      "reason": "No personal profile endpoint or typed extension waveform schema published here; preserve raw declared fields, do not invent endpoints/scales/sample clocks"
+    },
+    {
+      "surface": "Automatic callback provisioning, sample-range jobs, remote deauthorization, uploads or sharing",
+      "reason": "Portal setup belongs to the owner. Hints expose old sample ranges for an explicitly authorized host queue; normal polling does not claim arbitrary-range callback scheduling."
+    }
+  ],
+  "sourceDiscrepancies": [
+    "FAQ says no sleep/POI/activity webhooks; current catalog and newer notification reference provide those operations/types. Prefer current operation definitions.",
+    "Two operation-detail resources return public HTTP400 Invalid Verb; exact legacy FIT and deauthorization contracts remain listed in public catalog/schemas.",
+    "DailyActivityEntryData.HRExt has a components/schemas ref in a definitions container; inventory preserves that source mismatch without manufacturing a different payload.",
+    "Scope workout is a coarse Suunto grant. Adapter omits writes but cannot narrow provider consent into invented read-only/sensor scopes."
+  ],
+  "sources": [
+    {
+      "url": "https://apizone.suunto.com/developer/apis/new-247-api/operations?api-version=2022-04-01-preview",
+      "sha256": "9dea5045bbb1d038587f0493bc7621dda5a3792c50afc860927f9444302d8766"
+    },
+    {
+      "url": "https://apizone.suunto.com/developer/apis/new-247-api/operations/daily-activity-samples?api-version=2022-04-01-preview",
+      "sha256": "fb388c99442fd46b13a466e490a1bf0a246b357e0d3026dcd9e7eff7b05ead18"
+    },
+    {
+      "url": "https://apizone.suunto.com/developer/apis/new-247-api/operations/daily-activity-statistics?api-version=2022-04-01-preview",
+      "sha256": "1fdf71b9d570623316629fd94510433363bffadd4f925fe456ed322546dd3b18"
+    },
+    {
+      "url": "https://apizone.suunto.com/developer/apis/new-247-api/operations/recovery-data?api-version=2022-04-01-preview",
+      "sha256": "7d5a8ee8d26d9a7879d1029ce5aa5f498bec6ee667c6ffa5ad7c26cdcf620101"
+    },
+    {
+      "url": "https://apizone.suunto.com/developer/apis/new-247-api/operations/sleep-data?api-version=2022-04-01-preview",
+      "sha256": "4e827461dc50e13159e1e61a2cda50d32965215aa2c75d1ca5ae604a9d9e783a"
+    },
+    {
+      "url": "https://apizone.suunto.com/developer/apis/new-247-api/schemas/678657a5aee9ed172cf14a4c?api-version=2022-04-01-preview",
+      "sha256": "73602e2ac34e6aeb6bf091278bde8a92789251d93ab4b98f87b3bbf181d78c05"
+    },
+    {
+      "url": "https://apizone.suunto.com/developer/apis/oauth2-api/operations?api-version=2022-04-01-preview",
+      "sha256": "d23ae31a24ac1e6477a81ec18e62b00bcb121d728ab0b524ba631b6f18b1c92b"
+    },
+    {
+      "url": "https://apizone.suunto.com/developer/apis/oauth2-api/operations/authorize?api-version=2022-04-01-preview",
+      "sha256": "2e78286c692bd09d2948261c7113daa436e278999d8f3afd2f435041ce7bea0f"
+    },
+    {
+      "url": "https://apizone.suunto.com/developer/apis/oauth2-api/operations/deauthorize?api-version=2022-04-01-preview",
+      "sha256": "f6745a0da42a2abddefbed90e528e8c6b14dc83d9b8a0b336694c5f0152c01df"
+    },
+    {
+      "url": "https://apizone.suunto.com/developer/apis/oauth2-api/operations/token?api-version=2022-04-01-preview",
+      "sha256": "457a1f9672850f4ac3878ff914888acedba824c259544787fc821e1f93fd7ba2"
+    },
+    {
+      "url": "https://apizone.suunto.com/developer/apis/oauth2-api/schemas/65f17bbf07d919116c7c1cab?api-version=2022-04-01-preview",
+      "sha256": "052eeba1f4f3498f61b6158f7af8d1ee191195ba48289bf17e6048f0a49d8b30"
+    },
+    {
+      "url": "https://apizone.suunto.com/developer/apis/activity-and-sleep-data-api/operations?api-version=2022-04-01-preview",
+      "sha256": "68f409b956daa024c7397d24110784f83f7de0fa59104b6a71d6706f1294bd31"
+    },
+    {
+      "url": "https://apizone.suunto.com/developer/apis/activity-and-sleep-data-api/operations/daily-activity-statistics?api-version=2022-04-01-preview",
+      "sha256": "1de2254e09c04c2f8982164fa5bde812ee6f27f3f7c3cda0bb06a93dfed27030"
+    },
+    {
+      "url": "https://apizone.suunto.com/developer/apis/activity-and-sleep-data-api/schemas/5c769b556de91605c08d693a?api-version=2022-04-01-preview",
+      "sha256": "81a5515621e4892cc1d18a11ccfc5b6b9cbd5bd4c74210e4fca6acd2c8a8a3aa"
+    },
+    {
+      "url": "https://apizone.suunto.com/developer/apis/suunto-guides-api/operations?api-version=2022-04-01-preview",
+      "sha256": "5ac9ab764a247ec062a23a27f57e48b3d51733f6be16b51d9f1e6ba4dde720aa"
+    },
+    {
+      "url": "https://apizone.suunto.com/developer/apis/suunto-guides-api/operations/createGuideUsingPOST?api-version=2022-04-01-preview",
+      "sha256": "52a0ee82850487356caa49b9e9816a4dc6f36680fc802f6dd0dea7f45d9356ab"
+    },
+    {
+      "url": "https://apizone.suunto.com/developer/apis/suunto-guides-api/operations/deleteGuideUsingDELETE?api-version=2022-04-01-preview",
+      "sha256": "750ec223b09e17fb1f0cdde7202cf0955857a9e3d9ec7d5a846b61ee4b649b92"
+    },
+    {
+      "url": "https://apizone.suunto.com/developer/apis/suunto-guides-api/operations/getFileUsingGET?api-version=2022-04-01-preview",
+      "sha256": "1d4b1e450bf25e15876fbd97cc10c6424e2ae5faf8ec1bd4da13df17384a7893"
+    },
+    {
+      "url": "https://apizone.suunto.com/developer/apis/suunto-guides-api/operations/getItemsUsingGET?api-version=2022-04-01-preview",
+      "sha256": "31b094f48bbdb997573eb95f0fcc399602e7331bb945bd6a3582afe24b84e116"
+    },
+    {
+      "url": "https://apizone.suunto.com/developer/apis/suunto-guides-api/operations/updateGuideFileUsingPUT?api-version=2022-04-01-preview",
+      "sha256": "82acfa1b3312db9ef885c9591fd2d1b44bebc0ae3f3c6a0edce17cb98c2d942f"
+    },
+    {
+      "url": "https://apizone.suunto.com/developer/apis/suunto-guides-api/schemas/65d880e707d91912d0ff9be8?api-version=2022-04-01-preview",
+      "sha256": "48e13e156c4477900905e99c577f5e7bcdc5fe7605fa26e2905656b08a3dd71a"
+    },
+    {
+      "url": "https://apizone.suunto.com/developer/apis/suunto-point-of-interest-api/operations?api-version=2022-04-01-preview",
+      "sha256": "19931bc1df863e3247e4f19d62344442d3e74406047a753a8d07ed448ed00821"
+    },
+    {
+      "url": "https://apizone.suunto.com/developer/apis/suunto-point-of-interest-api/operations/createPointOfInterest?api-version=2022-04-01-preview",
+      "sha256": "ea08ae84a95173f2a66c0e6404c0a2bcd525bfe4cf8d7d1e9f93838b8300ef2d"
+    },
+    {
+      "url": "https://apizone.suunto.com/developer/apis/suunto-point-of-interest-api/operations/getPointOfInterest?api-version=2022-04-01-preview",
+      "sha256": "5dde82ffbcf76564f7367122e91d90fa8607ac5605e8100f4a08c1d66be6cd27"
+    },
+    {
+      "url": "https://apizone.suunto.com/developer/apis/suunto-point-of-interest-api/operations/listPointOfInterests?api-version=2022-04-01-preview",
+      "sha256": "02e072457850d59edcebad8b757b851b165db8f8f1bde184f3c326e0c1c2bf08"
+    },
+    {
+      "url": "https://apizone.suunto.com/developer/apis/suunto-point-of-interest-api/operations/upsertPointOfInterest?api-version=2022-04-01-preview",
+      "sha256": "992e416b04d47e5ee0cd4d3451d703dcf336a4ebf79958d19d4e97d826ef8c62"
+    },
+    {
+      "url": "https://apizone.suunto.com/developer/apis/suunto-point-of-interest-api/schemas/6a8446db0ba1e918484ec690?api-version=2022-04-01-preview",
+      "sha256": "84a932fa29027a02e3947b8dc9aed2e7c8e2ee56963f10000d16636bc0a6d671"
+    },
+    {
+      "url": "https://apizone.suunto.com/developer/apis/route-api/operations?api-version=2022-04-01-preview",
+      "sha256": "b53e09f52ca3e5a30944cec7ec1d66d92f7baa3f9bc5ce29b81019bd9d6d1fab"
+    },
+    {
+      "url": "https://apizone.suunto.com/developer/apis/route-api/operations/export-gpx-route?api-version=2022-04-01-preview",
+      "sha256": "1af36de15bfc880759a6444e0ba75ad2256f015d07dca04203d3dac8b262cab2"
+    },
+    {
+      "url": "https://apizone.suunto.com/developer/apis/route-api/operations/get-route?api-version=2022-04-01-preview",
+      "sha256": "e45330685abf7d4abd7933f5c317e5a6b2e7c00ba754b91c2ada7de1fc65c323"
+    },
+    {
+      "url": "https://apizone.suunto.com/developer/apis/route-api/operations/get-routes?api-version=2022-04-01-preview",
+      "sha256": "a187c52a2b15e45a57d10b76ec0fcc4e1be2a0b8abef0d9f70f9e81c7ad33e0a"
+    },
+    {
+      "url": "https://apizone.suunto.com/developer/apis/route-api/operations/import-gpx-route?api-version=2022-04-01-preview",
+      "sha256": "67d06727dbcd69ce3d412d6cafcdfe60381b8182283f7780f46fd078daa3eae5"
+    },
+    {
+      "url": "https://apizone.suunto.com/developer/apis/route-api/operations/update-gpx-route?api-version=2022-04-01-preview",
+      "sha256": "9a53ec1d3e50aacc1fadc5c52f33b73acda1447e947c1db9e94aa39ccf1e0fc6"
+    },
+    {
+      "url": "https://apizone.suunto.com/developer/apis/route-api/schemas/6ac4f4b0cc3fdc1d04c03f27?api-version=2022-04-01-preview",
+      "sha256": "22c0da4159dd0d1dc83db9144c855f96ad96575a6aae16d0abaca07d964e6db6"
+    },
+    {
+      "url": "https://apizone.suunto.com/developer/apis/suunto-upload-api/operations?api-version=2022-04-01-preview",
+      "sha256": "ac38e73cc93c9e6de015e3353dbb3e007b718bf0979571a19daa803b7fefe0f2"
+    },
+    {
+      "url": "https://apizone.suunto.com/developer/apis/suunto-upload-api/operations/init-upload?api-version=2022-04-01-preview",
+      "sha256": "821d580d2ce2f20acc70baf43e2f6aa301c9f8a1d8649e8e6ef45b465d26b0c9"
+    },
+    {
+      "url": "https://apizone.suunto.com/developer/apis/suunto-upload-api/operations/status?api-version=2022-04-01-preview",
+      "sha256": "0e79a0159ec571743d5c6c8257e6f9803f3c6fc8ae163e27bcc0e132e864b286"
+    },
+    {
+      "url": "https://apizone.suunto.com/developer/apis/suunto-upload-api/schemas/5f69ba827c5e660eb0226f65?api-version=2022-04-01-preview",
+      "sha256": "899b3aa7b9687efd54d7a20bdbfd2de526d81a3e565de8ad24f0a0c30f3233c6"
+    },
+    {
+      "url": "https://apizone.suunto.com/developer/apis/suunto-workout-api/operations?api-version=2022-04-01-preview",
+      "sha256": "7549d6305cf2ef3b67af6b62854334bb06a0266ce987cb51d9eb80ed232e106c"
+    },
+    {
+      "url": "https://apizone.suunto.com/developer/apis/suunto-workout-api/operations/export-workout-fit?api-version=2022-04-01-preview",
+      "sha256": "a736e8cce2f885ee19e8d981ff86624a4a7dad9ecd682eb6f35837efac23f2cd"
+    },
+    {
+      "url": "https://apizone.suunto.com/developer/apis/suunto-workout-api/operations/get-workout?api-version=2022-04-01-preview",
+      "sha256": "4c493285a3ae81a846ef811a647a2d8d8114dd414b48488b688f59be07629432"
+    },
+    {
+      "url": "https://apizone.suunto.com/developer/apis/suunto-workout-api/operations/get-workout-lists?api-version=2022-04-01-preview",
+      "sha256": "7ba2c49c8b2e4f89a6ac86ac51d06e28ff1595ffa14f4189b6a132b58cd5baa2"
+    },
+    {
+      "url": "https://apizone.suunto.com/developer/apis/suunto-workout-api/schemas/660fe0d22e817800c4a6222a?api-version=2022-04-01-preview",
+      "sha256": "36a035fea1c36f6693ebe4c3410be7833726898ee3bccf80eb396d9acc75dc9d"
+    },
+    {
+      "url": "https://apizone.suunto.com/developer/apis/workout-api/operations?api-version=2022-04-01-preview",
+      "sha256": "bc2f9547694e7ab6386bf0ce3fb14fe5a98abe96d16b6d2fc1a91ba1b73add0d"
+    },
+    {
+      "url": "https://apizone.suunto.com/developer/apis/workout-api/operations/export-user-workout-in-fit?api-version=2022-04-01-preview",
+      "sha256": "f6745a0da42a2abddefbed90e528e8c6b14dc83d9b8a0b336694c5f0152c01df"
+    },
+    {
+      "url": "https://apizone.suunto.com/developer/apis/workout-api/operations/get-workout-data-as-json?api-version=2022-04-01-preview",
+      "sha256": "fd9c0b83b4077944e76c6b5923db2502e3cf9739b7b4caa95745b4072216a4e2"
+    },
+    {
+      "url": "https://apizone.suunto.com/developer/apis/workout-api/operations/62bcb649837e25a77fc037d3?api-version=2022-04-01-preview",
+      "sha256": "122a6a5a392bb93882f6c87e3818c5c3d98c2ab5d75cde9d456f0e06dea503cd"
+    },
+    {
+      "url": "https://apizone.suunto.com/developer/apis/workout-api/operations/get-workout-lists?api-version=2022-04-01-preview",
+      "sha256": "6727c885c9350ddfda35215bb5471b999574ddbd6558926f0af139f07d63bdf5"
+    },
+    {
+      "url": "https://apizone.suunto.com/developer/apis/workout-api/schemas/660ed691fb426812e47193b1?api-version=2022-04-01-preview",
+      "sha256": "b2e25bf75e5c91cfc62f429ca1f14fc85a9dcbade67e67cb3f54051500380acd"
+    },
+    {
+      "url": "https://apizone.suunto.com/developer/apis/suunto-workout-description-api/operations?api-version=2022-04-01-preview",
+      "sha256": "d661b7c19b23164627cca14e92e207410fe1b6a823d80ac1d5fab320d6692a2d"
+    },
+    {
+      "url": "https://apizone.suunto.com/developer/apis/suunto-workout-description-api/operations/5f0eecc8ac7d5687c60d67c7?api-version=2022-04-01-preview",
+      "sha256": "c85c488f8066153e9290572e70473b36661f342a88579e9a03d0d2fb562a8227"
+    },
+    {
+      "url": "https://apizone.suunto.com/",
+      "sha256": "647eb34dcf2543ed32d5285646997c61cc7a5a2b84f73819a60f2f9517d70b36"
+    },
+    {
+      "url": "https://apizone.suunto.com/how-to-start",
+      "sha256": "535e2fe1e1b98db20ab47c86678e8cb93daf7ea933b28b34969c8a62921684bf"
+    },
+    {
+      "url": "https://apizone.suunto.com/faq",
+      "sha256": "c78c72ee52721e350cb957e6193ca54faabe5a6174a083acc7b9a13243431748"
+    },
+    {
+      "url": "https://apizone.suunto.com/webhooks",
+      "sha256": "662a8775d57b519ad795dc35cf5f3f96e49f921956ccd8608c795cc3176e06b6"
+    },
+    {
+      "url": "https://apizone.suunto.com/developer/products?api-version=2022-04-01-preview",
+      "sha256": "4464a5e5b9fb672d6fcddcde31b1cb4b7b70467967aaafafa022be09dc8e7ab3"
+    }
+  ]
+}

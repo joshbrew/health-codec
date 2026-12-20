@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "id": "philips-intellivue",
+  "name": "Philips IntelliVue read-only Data Export sessions",
+  "kind": "integration",
+  "guide": "../../../INTELLIVUE.md",
+  "routes": [
+    {
+      "kind": "codec",
+      "status": "Independent bounded native68AVA/linked decoder and read-only association/MDS/poll/control wire codecs implemented;accepted capability/MTU negotiation and independent reference/browser/package proofs. Active transport is the separate native route below;no all-model/physical claim",
+      "sources": [
+        "types.ts",
+        "metadata-types.ts",
+        "binary.ts",
+        "values.ts",
+        "attributes.ts",
+        "metadata.ts",
+        "codec.ts",
+        "transactions.ts",
+        "NOTICE.md",
+        "../../clinical/intellivue.ts",
+        "association-types.ts",
+        "association.ts",
+        "control-binary.ts",
+        "commands.ts"
+      ],
+      "entrypoints": [
+        "health-codec/clinical/intellivue"
+      ]
+    },
+    {
+      "kind": "native",
+      "status": "Selected2015guide read-only UDP/common/session/worker baseline3/3 complete,including final model/resource audit;150focused checks,browser and isolated package evidence. Physical/current firmware/all-model compatibility remains unverified;serial framing not implemented",
+      "sources": [
+        "session.ts",
+        "device.ts",
+        "active.ts",
+        "active-types.ts",
+        "../../../../health-codec-node/src/integrations/philips-intellivue/device.mjs",
+        "../../../../health-codec-node/src/intellivue.d.ts"
+      ],
+      "entrypoints": [
+        "health-codec/clinical/intellivue",
+        "health-codec-node/intellivue"
+      ]
+    }
+  ],
+  "shared": [
+    {
+      "path": "../../local/datagrams.ts",
+      "purpose": "One canonical cross-integration packet-port lease,deadlines,abort and acknowledged close"
+    },
+    {
+      "path": "../../api/pull.ts",
+      "purpose": "Common typed selected getters/one exclusive demand cursor and cleanup"
+    },
+    {
+      "path": "../../../../health-codec-node/src/transports/network/udp.mjs",
+      "purpose": "Shared bounded selected UDP receiver and explicitly granted fixed-destination writer"
+    }
+  ],
+  "commonHandles": [
+    {
+      "name": "intellivueDevice",
+      "source": "device.ts",
+      "import": "health-codec/clinical/intellivue"
+    },
+    {
+      "name": "intellivueUdpDevice",
+      "source": "../../../../health-codec-node/src/integrations/philips-intellivue/device.mjs",
+      "import": "health-codec-node/intellivue"
+    }
+  ]
+}

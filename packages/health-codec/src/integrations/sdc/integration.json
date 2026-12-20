@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "id": "sdc",
+  "name": "IEEE11073 SDC / read-only BICEPS gateway",
+  "kind": "integration",
+  "guide": "../../../SDC.md",
+  "routes": [
+    {
+      "kind": "codec",
+      "status": "255 pinned BICEPS type shapes,54 message roots,exact lexical scalars/raw SOAP,opaque extension handling and version/reset observations;not a clinical rules engine or SDPi conformance certification",
+      "sources": [
+        "types.ts",
+        "model.ts",
+        "schema.ts",
+        "schema/model.json",
+        "schema/BICEPS_ParticipantModel.xsd",
+        "schema/BICEPS_MessageModel.xsd",
+        "schema/ExtensionPoint.xsd",
+        "schema/LICENSE",
+        "codec.ts",
+        "version.ts",
+        "device.ts",
+        "../../clinical/sdc.ts"
+      ],
+      "entrypoints": [
+        "health-codec/clinical/sdc"
+      ]
+    },
+    {
+      "kind": "native",
+      "status": "Explicit optional sdc11073 3.0.0 owned Python process,read-only query/subscription route,bounded report queue,mutual TLS and worker HTTP synthetically tested;upstream excludes clinical use,physical/profile acceptance pending",
+      "sources": [
+        "../../../../health-codec-node/src/integrations/sdc/client.mjs",
+        "../../../../health-codec-node/src/integrations/sdc/bridge.py",
+        "../../../../health-codec-node/src/integrations/sdc/device.mjs",
+        "../../../../health-codec-node/src/sdc.mjs",
+        "../../../../health-codec-node/src/sdc.d.ts"
+      ],
+      "entrypoints": [
+        "health-codec-node/sdc"
+      ]
+    }
+  ],
+  "shared": [
+    {
+      "path": "../../files/xml.ts",
+      "description": "Bounded namespace-aware XML without external DTD/entity/schema resolution"
+    },
+    {
+      "path": "../../api/index.ts",
+      "description": "Common lifecycle,native api,getters and explicit streams"
+    },
+    {
+      "path": "../../rpc/wire.ts",
+      "description": "Existing authenticated worker HTTP/socket transport"
+    }
+  ],
+  "commonHandles": [
+    {
+      "name": "sdcDevice",
+      "source": "device.ts",
+      "import": "health-codec/clinical/sdc"
+    },
+    {
+      "name": "sdcDevice",
+      "source": "../../../../health-codec-node/src/integrations/sdc/device.mjs",
+      "import": "health-codec-node/sdc"
+    }
+  ]
+}

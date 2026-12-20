@@ -1,0 +1,171 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-11-03",
+  "status": "selected-estimated-software-complete/vendor-validation-gated",
+  "completedSteps": 4,
+  "totalSteps": 4,
+  "activeStep": null,
+  "deviceBaselineComplete": false,
+  "documentationSnapshot": "2026-11-03",
+  "documentedMinimumSdk": "2.5.1+",
+  "documentedMinimumHardware": "4.5+",
+  "sdkVersionDetected": false,
+  "references": [
+    {
+      "url": "https://documentation.teslasuit.io/docs/apis/c/introduction/getting-started",
+      "file": "getting-started.html",
+      "bytes": 83572,
+      "sha256": "38635ab95355e1e5a165f1008f3be674d2ac54b972325e0d78bea87a0ac24244"
+    },
+    {
+      "url": "https://documentation.teslasuit.io/docs/apis/c/core/ts-types",
+      "file": "ts-types.html",
+      "bytes": 143841,
+      "sha256": "f4e3dc5783b6a4291a66051beecd18f7b16c1ec429106e355419c30b5e2aea2c"
+    },
+    {
+      "url": "https://documentation.teslasuit.io/docs/apis/c/core/ts-core-api",
+      "file": "ts-core-api.html",
+      "bytes": 39119,
+      "sha256": "9386b6416be82f0e8457e2d7799037914a1cb42929c2a4b31033c37c1176e9f2"
+    },
+    {
+      "url": "https://documentation.teslasuit.io/docs/apis/c/core/ts-device-api",
+      "file": "ts-device-api.html",
+      "bytes": 59943,
+      "sha256": "a0ca2604d7e7e701a41092da2d681c51174e1a5a985b0a6ac7a5a64541201373"
+    },
+    {
+      "url": "https://documentation.teslasuit.io/docs/apis/c/core/ts-mapping-api",
+      "file": "ts-mapping-api.html",
+      "bytes": 89383,
+      "sha256": "d37c35e34ff0c488ac2fc16396df9f47ac95006cafda4cef1777d3c0386a8e1e"
+    },
+    {
+      "url": "https://documentation.teslasuit.io/docs/apis/c/core/ts-asset-api",
+      "file": "ts-asset-api.html",
+      "bytes": 41648,
+      "sha256": "9a83431e734cd1eba439fae16035ddd51dbf79aee4cc128210f87a27c58e09f5"
+    },
+    {
+      "url": "https://documentation.teslasuit.io/docs/apis/c/subsystems/ts-mocap-api",
+      "file": "ts-mocap-api.html",
+      "bytes": 66086,
+      "sha256": "8079cecd81b0cef6415856036e2334840fa232dfef091ab913a547f5e7edccc7"
+    },
+    {
+      "url": "https://documentation.teslasuit.io/docs/apis/c/subsystems/ts-biometry-api",
+      "file": "ts-biometry-api.html",
+      "bytes": 240313,
+      "sha256": "ef2b48aeb30c5883401f410a5a015147a33fde592efcadc510cabdd1f0ecd913"
+    },
+    {
+      "url": "https://documentation.teslasuit.io/docs/apis/c/subsystems/ts-haptic-api",
+      "file": "ts-haptic-api.html",
+      "bytes": 177433,
+      "sha256": "2ed0e91c18e4d08a0ad51efa89c8292a825b29a97887124d62a60546aa635dbb"
+    },
+    {
+      "url": "https://documentation.teslasuit.io/docs/apis/c/subsystems/ts-force-feedback-api",
+      "file": "ts-force-feedback-api.html",
+      "bytes": 58579,
+      "sha256": "0a699cf11eb47dbc6aa98e44c7d4e39b91ddcf9834313e5bc971ab59db9d9d1d"
+    }
+  ],
+  "contracts": {
+    "nativeFunctions": 138,
+    "recordShapes": 14,
+    "recordFields": 49,
+    "enumGroups": 13,
+    "callbackSignatures": 10
+  },
+  "gates": [
+    "Native SDK/headers are supplied with Teslasuit Studio;not installed in the reviewed default local paths. No SDK/binary downloaded or executed.",
+    "Control Center owns physical connection/calibration;discovery/open alone do not establish hardware readiness or wearer calibration.",
+    "Web signatures do not establish native packing,int/enum/bool widths,calling conventions,string encoding,callback memory lifetime or callback quiescence.",
+    "Electrical stimulation/EMS,BIA/current excitation and glove force feedback require source-specific ownership/control policies;no output is implemented by record validation."
+  ],
+  "remaining": [
+    "Stage3:verify matching native SDK/ABI/callback lifetime,then feasible isolated optional backend and explicit output policies. No native binary/acquisition/output implementation is claimed by the injected-host workflow.",
+    "Stage4:final source/worker/server/package and authorization/ownership review.",
+    "Physical/runtime/device/model/firmware acceptance priority1,last."
+  ],
+  "statusCodes": {
+    "nativeAlias": "int",
+    "knownNumericAnchors": {
+      "Good": 0,
+      "Bad": 2147483648
+    },
+    "namedCategories": [
+      "Good",
+      "GoodNotInitialized",
+      "GoodAlreadyInitialized",
+      "GoodAlreadyExists",
+      "GoodNothingTodo",
+      "Bad",
+      "InvalidArgument",
+      "BadPointer",
+      "BadAlreadyExists",
+      "OutOfMemory",
+      "NotInitialized",
+      "BadCommand",
+      "NotImplemented",
+      "NotFound",
+      "NotValid",
+      "NotSupported",
+      "BadState",
+      "BadSize",
+      "IpcFail",
+      "SessionLimitExceeded",
+      "ParseFail",
+      "FileOpenFailed",
+      "FileFlushFailed",
+      "FileWriteFailed",
+      "AccessDenied",
+      "ServiceNotStarted",
+      "NoDevice",
+      "InProgress",
+      "Unexpected"
+    ],
+    "note": "Other status names have no explicit numeric values on the page;do not invent sequential codes. Signed returns use the same32-bit pattern as the published unsigned high-bit boundary."
+  },
+  "stage2": {
+    "factory": "teslasuitDevice",
+    "entrypoint": "health-codec/local/teslasuit",
+    "host": "explicitly-injected",
+    "hostIo": "authored-copied-getter-aggregation,not-vendor-container-structs",
+    "callbackFamilies": 9,
+    "producerGroups": 7,
+    "target": [
+      "private-16-byte-UUID",
+      "product",
+      "side",
+      "optional-serial",
+      "four-SDK-version-components",
+      "requested-streams-and-modes"
+    ],
+    "commonMetrics": [
+      "profile",
+      "events",
+      "activity",
+      "accelerometer",
+      "gyroscope",
+      "magnetometer",
+      "ppg",
+      "heartRate",
+      "hrv",
+      "emg",
+      "bodyComposition"
+    ],
+    "status": "reserved-read-only/native-terminal-event/no-sensor-history",
+    "ownership": "owned-or-attached/shared-mocap-and-PPG-HRV/bia-attach-only",
+    "availability": "original-native-status+explicit-available+copied-value-or-null",
+    "sampleArrays": "BigInt64Array/BigUint64Array/exact-source-counts",
+    "singleWrapperEnvelopeCopy": true,
+    "nativeTools": "original-host-api-and-connection",
+    "cleanup": "checked-subsystem-callback/owned-stream/device-event/handle/SDK-receipt",
+    "actualSdkExecuted": false
+  },
+  "selectedEstimatedSoftwareComplete": true,
+  "finalSource": "final-source.json"
+}

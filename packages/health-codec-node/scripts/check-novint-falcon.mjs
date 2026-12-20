@@ -1,0 +1,15 @@
+import fs from 'node:fs';import assert from 'node:assert/strict';import {createHash} from 'node:crypto';
+import {createNovintFalcon} from '../src/novint-falcon.mjs';
+const root=new URL('../../../',import.meta.url),read=p=>JSON.parse(fs.readFileSync(new URL(p,root),'utf8'));
+const a=read('packages/health-codec/novint-falcon-audit.json'),s=a.stage2.windowsFtd2xx;
+assert.equal(a.completedSteps,4);assert.equal(a.activeStep,null);assert.equal(a.deviceBaselineComplete,true);assert.equal(a.nativeBackendImplemented,true);
+assert.equal(a.stage2.status,'implemented');assert.equal(s.status,'implemented');assert.equal(a.stage2.libusb.status,'implemented');
+assert.equal(s.functions.length,17);assert.equal(s.validation.focusedTests,36);assert.equal(s.validation.compiledSyntheticDriver,true);assert.equal(s.validation.nodeModuleWorker,true);
+assert.equal(s.validation.installed.strictInstalledDeclarations,true);assert.equal(s.validation.installed.optionalBackendsInstalled,false);assert.equal(s.validation.installed.proof.actualProcessExit,true);assert.equal(s.validation.installed.proof.vendorDriverLoaded,false);
+assert.equal(s.validation.physicalStopAcknowledged,false);assert.equal(s.validation.deviceConnected,false);
+const u=a.stage2.libusb;assert.equal(u.functions.length,18);assert.equal(u.validation.focusedTests,47);assert.equal(u.validation.abi.compiledSignatureChecks,18);assert.equal(u.validation.abi.compiledStructureLayoutChecks,12);assert.equal(u.validation.abi.vendorLibraryLinked,false);assert.equal(u.validation.installed.proof.libusb.selectedLibusb,true);assert.equal(u.validation.installed.proof.libusb.separateReleaseAndVoidClose,true);assert.equal(u.validation.linuxNativeRuntimeExercised,false);assert.equal(u.validation.macosNativeRuntimeExercised,false);assert.equal(u.validation.nativeCloseAcknowledged,false);
+for(const [p,h] of Object.entries(a.runtimeContractHashes))assert.equal(createHash('sha256').update(fs.readFileSync(new URL(p,root))).digest('hex'),h,p);
+for(const name of ['health-codec-integration-backlog','device-coverage-inventory','device-api-progress','health-codec-typed-unified-progress'])assert.deepEqual(read('docs/'+name+'.json').force_feedback_work.novintFalcon,a);
+const manifest=read('packages/health-codec/src/integrations/novint-falcon/monitor-source.json');assert.deepEqual(Object.keys(manifest.abi.functions),s.functions);assert.equal(typeof createNovintFalcon,'function');
+const usb=read('packages/health-codec/src/integrations/novint-falcon/libusb-source.json');assert.deepEqual(Object.keys(usb.abi.functions),u.functions);assert.equal(usb.sources[0].sha256,u.validation.abi.publicHeaderSha256);
+console.log(JSON.stringify({priority:10,candidate:'novint-falcon',stage:'2/4 complete',windowsFtd2xx:'implemented',libusb:'implemented',focusedNativeTests:83,officialHeaderSignatures:18,compiledSyntheticDrivers:true,vendorDriverLoaded:false,deviceConnected:false,next:'midair-haptics'}));

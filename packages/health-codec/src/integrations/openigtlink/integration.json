@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "id": "openigtlink",
+  "name": "OpenIGTLink image/volume/transform streams",
+  "kind": "integration",
+  "guide": "../../../OPENIGTLINK.md",
+  "routes": [
+    {
+      "kind": "codec",
+      "status": "Independent bounded header1/2,CRC64,protocol3 metadata,all8 IMAGE scalar types/subvolumes,TRANSFORM and native opaque messages implemented; no modality/calibration/scanner control inference",
+      "sources": [
+        "codec.ts"
+      ],
+      "entrypoints": [
+        "health-codec/clinical/openigtlink"
+      ]
+    },
+    {
+      "kind": "native",
+      "status": "Optional demand-driven read-only TCP/worker stream using owned byte ports; no automatic requests/reconnect or SDK install; actual scanner/PLUS/Slicer and encrypted-host acceptance pending",
+      "sources": [
+        "../../../../health-codec-node/src/integrations/openigtlink/client.mjs",
+        "../../../../health-codec-node/src/openigtlink.mjs",
+        "../../../../health-codec-node/src/openigtlink.d.ts"
+      ],
+      "entrypoints": [
+        "health-codec-node/openigtlink"
+      ]
+    }
+  ],
+  "shared": [],
+  "commonHandles": [],
+  "access": {
+    "kind": "protocol",
+    "description": "Use the native demand-driven message session for image/transform/unknown messages; supply an explicit pullDevice projection when a semantic getter is needed."
+  }
+}

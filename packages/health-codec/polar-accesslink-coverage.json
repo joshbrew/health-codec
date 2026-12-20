@@ -1,0 +1,5577 @@
+{
+  "provider": "polar-accesslink",
+  "reviewedAt": "2026-10-21",
+  "sources": [
+    "https://www.polar.com/accesslink-api/",
+    "https://www.polar.com/accesslink-api/swagger.yaml"
+  ],
+  "schemaSha256": "d778d116fde9aab7c3376a00f307e3a6ee87dd0c536058f45384e34d7757a412",
+  "schemaOperations": 61,
+  "oauthOperations": 2,
+  "operationCount": 63,
+  "operations": [
+    {
+      "method": "GET",
+      "path": "/v3/exercises",
+      "operationId": "listExercisesWithoutTransaction",
+      "implementation": "user-client",
+      "transport": "bounded-json",
+      "legacyDeprecatedByReference": false,
+      "parameters": [
+        {
+          "name": "samples",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "boolean"
+          }
+        },
+        {
+          "name": "zones",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "boolean"
+          }
+        },
+        {
+          "name": "route",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "boolean"
+          }
+        }
+      ],
+      "security": [
+        {
+          "OAuth2": [
+            "accesslink.read_all"
+          ]
+        }
+      ],
+      "responseStatuses": [
+        "200",
+        "403"
+      ],
+      "status": "implemented-fixture-tested",
+      "liveValidated": false
+    },
+    {
+      "method": "GET",
+      "path": "/v3/exercises/{exerciseId}",
+      "operationId": "getExerciseWithoutTransaction",
+      "implementation": "user-client",
+      "transport": "bounded-json",
+      "legacyDeprecatedByReference": false,
+      "parameters": [
+        {
+          "name": "exerciseId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "samples",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "boolean"
+          }
+        },
+        {
+          "name": "zones",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "boolean"
+          }
+        },
+        {
+          "name": "route",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "boolean"
+          }
+        }
+      ],
+      "security": [
+        {
+          "OAuth2": [
+            "accesslink.read_all"
+          ]
+        }
+      ],
+      "responseStatuses": [
+        "200",
+        "404",
+        "403"
+      ],
+      "status": "implemented-fixture-tested",
+      "liveValidated": false
+    },
+    {
+      "method": "GET",
+      "path": "/v3/exercises/{exerciseId}/fit",
+      "operationId": "getExerciseFitWithoutTransaction",
+      "implementation": "user-client",
+      "transport": "explicit-bounded-host-export-hook",
+      "legacyDeprecatedByReference": false,
+      "parameters": [
+        {
+          "name": "exerciseId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "security": [
+        {
+          "OAuth2": [
+            "accesslink.read_all"
+          ]
+        }
+      ],
+      "responseStatuses": [
+        "200",
+        "404",
+        "403"
+      ],
+      "status": "implemented-fixture-tested",
+      "liveValidated": false
+    },
+    {
+      "method": "GET",
+      "path": "/v3/exercises/{exerciseId}/tcx",
+      "operationId": "getExerciseTcxWithoutTransaction",
+      "implementation": "user-client",
+      "transport": "explicit-bounded-host-export-hook",
+      "legacyDeprecatedByReference": false,
+      "parameters": [
+        {
+          "name": "exerciseId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "security": [
+        {
+          "OAuth2": [
+            "accesslink.read_all"
+          ]
+        }
+      ],
+      "responseStatuses": [
+        "200",
+        "404",
+        "403"
+      ],
+      "status": "implemented-fixture-tested",
+      "liveValidated": false
+    },
+    {
+      "method": "GET",
+      "path": "/v3/exercises/{exerciseId}/gpx",
+      "operationId": "getExerciseGpxWithoutTransaction",
+      "implementation": "user-client",
+      "transport": "explicit-bounded-host-export-hook",
+      "legacyDeprecatedByReference": false,
+      "parameters": [
+        {
+          "name": "exerciseId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "security": [
+        {
+          "OAuth2": [
+            "accesslink.read_all"
+          ]
+        }
+      ],
+      "responseStatuses": [
+        "200",
+        "404",
+        "403"
+      ],
+      "status": "implemented-fixture-tested",
+      "liveValidated": false
+    },
+    {
+      "method": "POST",
+      "path": "/v3/users",
+      "operationId": "registerUser",
+      "implementation": "user-client",
+      "transport": "bounded-json",
+      "legacyDeprecatedByReference": false,
+      "parameters": [],
+      "security": [
+        {
+          "OAuth2": [
+            "accesslink.read_all"
+          ]
+        }
+      ],
+      "responseStatuses": [
+        "200",
+        "204",
+        "409",
+        "403"
+      ],
+      "status": "implemented-fixture-tested",
+      "liveValidated": false
+    },
+    {
+      "method": "GET",
+      "path": "/v3/users/{user-id}",
+      "operationId": "getUserInformation",
+      "implementation": "user-client",
+      "transport": "bounded-json",
+      "legacyDeprecatedByReference": false,
+      "parameters": [
+        {
+          "name": "user-id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "format": "int64",
+            "pattern": "[0-9]+"
+          }
+        }
+      ],
+      "security": [
+        {
+          "OAuth2": [
+            "accesslink.read_all"
+          ]
+        }
+      ],
+      "responseStatuses": [
+        "200",
+        "204",
+        "403"
+      ],
+      "status": "implemented-fixture-tested",
+      "liveValidated": false
+    },
+    {
+      "method": "DELETE",
+      "path": "/v3/users/{user-id}",
+      "operationId": "deleteUser",
+      "implementation": "user-client",
+      "transport": "bounded-json",
+      "legacyDeprecatedByReference": false,
+      "parameters": [
+        {
+          "name": "user-id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "format": "int64",
+            "pattern": "[0-9]+"
+          }
+        }
+      ],
+      "security": [
+        {
+          "OAuth2": [
+            "accesslink.read_all"
+          ]
+        }
+      ],
+      "responseStatuses": [
+        "204"
+      ],
+      "status": "implemented-fixture-tested",
+      "liveValidated": false
+    },
+    {
+      "method": "GET",
+      "path": "/v3/users/physical-info",
+      "operationId": "getUserPhysicalInformation",
+      "implementation": "user-client",
+      "transport": "bounded-json",
+      "legacyDeprecatedByReference": false,
+      "parameters": [],
+      "security": [
+        {
+          "OAuth2": [
+            "accesslink.read_all"
+          ]
+        }
+      ],
+      "responseStatuses": [
+        "200",
+        "401",
+        "403",
+        "404"
+      ],
+      "status": "implemented-fixture-tested",
+      "liveValidated": false
+    },
+    {
+      "method": "GET",
+      "path": "/v3/notifications",
+      "operationId": "list",
+      "implementation": "client-wide-admin",
+      "transport": "bounded-json",
+      "legacyDeprecatedByReference": false,
+      "parameters": [],
+      "security": [
+        {
+          "Basic": []
+        }
+      ],
+      "responseStatuses": [
+        "200",
+        "204"
+      ],
+      "status": "implemented-fixture-tested",
+      "liveValidated": false
+    },
+    {
+      "method": "POST",
+      "path": "/v3/users/{user-id}/exercise-transactions",
+      "operationId": "createExerciseTransaction",
+      "implementation": "legacy",
+      "transport": "bounded-json",
+      "legacyDeprecatedByReference": true,
+      "parameters": [
+        {
+          "name": "user-id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "pattern": "[0-9]+"
+          }
+        }
+      ],
+      "security": [
+        {
+          "OAuth2": [
+            "accesslink.read_all"
+          ]
+        }
+      ],
+      "responseStatuses": [
+        "201",
+        "204",
+        "403"
+      ],
+      "status": "implemented-fixture-tested",
+      "liveValidated": false
+    },
+    {
+      "method": "GET",
+      "path": "/v3/users/{user-id}/exercise-transactions/{transaction-id}",
+      "operationId": "listExercises",
+      "implementation": "legacy",
+      "transport": "bounded-json",
+      "legacyDeprecatedByReference": true,
+      "parameters": [
+        {
+          "name": "transaction-id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "format": "int64",
+            "pattern": "[0-9]+"
+          }
+        },
+        {
+          "name": "user-id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "pattern": "[0-9]+"
+          }
+        }
+      ],
+      "security": [
+        {
+          "OAuth2": [
+            "accesslink.read_all"
+          ]
+        }
+      ],
+      "responseStatuses": [
+        "200",
+        "204",
+        "403"
+      ],
+      "status": "implemented-fixture-tested",
+      "liveValidated": false
+    },
+    {
+      "method": "PUT",
+      "path": "/v3/users/{user-id}/exercise-transactions/{transaction-id}",
+      "operationId": "commitExerciseTransaction",
+      "implementation": "legacy",
+      "transport": "bounded-json",
+      "legacyDeprecatedByReference": true,
+      "parameters": [
+        {
+          "name": "transaction-id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "format": "int64",
+            "pattern": "[0-9]+"
+          }
+        },
+        {
+          "name": "user-id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "pattern": "[0-9]+"
+          }
+        }
+      ],
+      "security": [
+        {
+          "OAuth2": [
+            "accesslink.read_all"
+          ]
+        }
+      ],
+      "responseStatuses": [
+        "200",
+        "204",
+        "404",
+        "403"
+      ],
+      "status": "implemented-fixture-tested",
+      "liveValidated": false
+    },
+    {
+      "method": "GET",
+      "path": "/v3/users/{user-id}/exercise-transactions/{transaction-id}/exercises/{exercise-id}",
+      "operationId": "getExerciseSummary",
+      "implementation": "legacy",
+      "transport": "bounded-json",
+      "legacyDeprecatedByReference": true,
+      "parameters": [
+        {
+          "name": "user-id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer"
+          }
+        },
+        {
+          "name": "transaction-id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer"
+          }
+        },
+        {
+          "name": "exercise-id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer"
+          }
+        }
+      ],
+      "security": [
+        {
+          "OAuth2": [
+            "accesslink.read_all"
+          ]
+        }
+      ],
+      "responseStatuses": [
+        "200",
+        "204",
+        "403"
+      ],
+      "status": "implemented-fixture-tested",
+      "liveValidated": false
+    },
+    {
+      "method": "GET",
+      "path": "/v3/users/{user-id}/exercise-transactions/{transaction-id}/exercises/{exercise-id}/fit",
+      "operationId": "getFit",
+      "implementation": "legacy",
+      "transport": "explicit-bounded-host-export-hook",
+      "legacyDeprecatedByReference": true,
+      "parameters": [
+        {
+          "name": "user-id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer"
+          }
+        },
+        {
+          "name": "transaction-id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer"
+          }
+        },
+        {
+          "name": "exercise-id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer"
+          }
+        }
+      ],
+      "security": [
+        {
+          "OAuth2": [
+            "accesslink.read_all"
+          ]
+        }
+      ],
+      "responseStatuses": [
+        "200",
+        "204",
+        "403"
+      ],
+      "status": "implemented-fixture-tested",
+      "liveValidated": false
+    },
+    {
+      "method": "GET",
+      "path": "/v3/users/{user-id}/exercise-transactions/{transaction-id}/exercises/{exercise-id}/gpx",
+      "operationId": "getGpx",
+      "implementation": "legacy",
+      "transport": "explicit-bounded-host-export-hook",
+      "legacyDeprecatedByReference": true,
+      "parameters": [
+        {
+          "name": "user-id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer"
+          }
+        },
+        {
+          "name": "transaction-id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer"
+          }
+        },
+        {
+          "name": "exercise-id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer"
+          }
+        },
+        {
+          "name": "includePauseTimes",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "boolean",
+            "default": false
+          }
+        }
+      ],
+      "security": [
+        {
+          "OAuth2": [
+            "accesslink.read_all"
+          ]
+        }
+      ],
+      "responseStatuses": [
+        "200",
+        "204",
+        "403"
+      ],
+      "status": "implemented-fixture-tested",
+      "liveValidated": false
+    },
+    {
+      "method": "GET",
+      "path": "/v3/users/{user-id}/exercise-transactions/{transaction-id}/exercises/{exercise-id}/heart-rate-zones",
+      "operationId": "getHeartRateZones",
+      "implementation": "legacy",
+      "transport": "bounded-json",
+      "legacyDeprecatedByReference": true,
+      "parameters": [
+        {
+          "name": "user-id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer"
+          }
+        },
+        {
+          "name": "transaction-id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer"
+          }
+        },
+        {
+          "name": "exercise-id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer"
+          }
+        }
+      ],
+      "security": [
+        {
+          "OAuth2": [
+            "accesslink.read_all"
+          ]
+        }
+      ],
+      "responseStatuses": [
+        "200",
+        "204",
+        "403"
+      ],
+      "status": "implemented-fixture-tested",
+      "liveValidated": false
+    },
+    {
+      "method": "GET",
+      "path": "/v3/users/{user-id}/exercise-transactions/{transaction-id}/exercises/{exercise-id}/samples",
+      "operationId": "getAvailableSamples",
+      "implementation": "legacy",
+      "transport": "bounded-json",
+      "legacyDeprecatedByReference": true,
+      "parameters": [
+        {
+          "name": "user-id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer"
+          }
+        },
+        {
+          "name": "transaction-id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer"
+          }
+        },
+        {
+          "name": "exercise-id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer"
+          }
+        }
+      ],
+      "security": [
+        {
+          "OAuth2": [
+            "accesslink.read_all"
+          ]
+        }
+      ],
+      "responseStatuses": [
+        "200",
+        "204",
+        "403"
+      ],
+      "status": "implemented-fixture-tested",
+      "liveValidated": false
+    },
+    {
+      "method": "GET",
+      "path": "/v3/users/{user-id}/exercise-transactions/{transaction-id}/exercises/{exercise-id}/samples/{type-id}",
+      "operationId": "getSamples",
+      "implementation": "legacy",
+      "transport": "bounded-json",
+      "legacyDeprecatedByReference": true,
+      "parameters": [
+        {
+          "name": "type-id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "byte",
+            "pattern": "[0-9]+"
+          }
+        },
+        {
+          "name": "user-id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer"
+          }
+        },
+        {
+          "name": "transaction-id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer"
+          }
+        },
+        {
+          "name": "exercise-id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer"
+          }
+        }
+      ],
+      "security": [
+        {
+          "OAuth2": [
+            "accesslink.read_all"
+          ]
+        }
+      ],
+      "responseStatuses": [
+        "200",
+        "204",
+        "403"
+      ],
+      "status": "implemented-fixture-tested",
+      "liveValidated": false
+    },
+    {
+      "method": "GET",
+      "path": "/v3/users/{user-id}/exercise-transactions/{transaction-id}/exercises/{exercise-id}/tcx",
+      "operationId": "getTcx",
+      "implementation": "legacy",
+      "transport": "explicit-bounded-host-export-hook",
+      "legacyDeprecatedByReference": true,
+      "parameters": [
+        {
+          "name": "user-id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer"
+          }
+        },
+        {
+          "name": "transaction-id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer"
+          }
+        },
+        {
+          "name": "exercise-id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer"
+          }
+        }
+      ],
+      "security": [
+        {
+          "OAuth2": [
+            "accesslink.read_all"
+          ]
+        }
+      ],
+      "responseStatuses": [
+        "200",
+        "204",
+        "403"
+      ],
+      "status": "implemented-fixture-tested",
+      "liveValidated": false
+    },
+    {
+      "method": "POST",
+      "path": "/v3/users/{user-id}/activity-transactions",
+      "operationId": "createActivityTransaction",
+      "implementation": "legacy",
+      "transport": "bounded-json",
+      "legacyDeprecatedByReference": true,
+      "parameters": [
+        {
+          "name": "user-id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "pattern": "[0-9]+"
+          }
+        }
+      ],
+      "security": [
+        {
+          "OAuth2": [
+            "accesslink.read_all"
+          ]
+        }
+      ],
+      "responseStatuses": [
+        "201",
+        "204",
+        "403"
+      ],
+      "status": "implemented-fixture-tested",
+      "liveValidated": false
+    },
+    {
+      "method": "GET",
+      "path": "/v3/users/{user-id}/activity-transactions/{transaction-id}",
+      "operationId": "listActivities",
+      "implementation": "legacy",
+      "transport": "bounded-json",
+      "legacyDeprecatedByReference": true,
+      "parameters": [
+        {
+          "name": "transaction-id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "format": "int64",
+            "pattern": "[0-9]+"
+          }
+        },
+        {
+          "name": "user-id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "pattern": "[0-9]+"
+          }
+        }
+      ],
+      "security": [
+        {
+          "OAuth2": [
+            "accesslink.read_all"
+          ]
+        }
+      ],
+      "responseStatuses": [
+        "200",
+        "204",
+        "404",
+        "403"
+      ],
+      "status": "implemented-fixture-tested",
+      "liveValidated": false
+    },
+    {
+      "method": "PUT",
+      "path": "/v3/users/{user-id}/activity-transactions/{transaction-id}",
+      "operationId": "commitActivityTransaction",
+      "implementation": "legacy",
+      "transport": "bounded-json",
+      "legacyDeprecatedByReference": true,
+      "parameters": [
+        {
+          "name": "transaction-id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "format": "int64",
+            "pattern": "[0-9]+"
+          }
+        },
+        {
+          "name": "user-id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "pattern": "[0-9]+"
+          }
+        }
+      ],
+      "security": [
+        {
+          "OAuth2": [
+            "accesslink.read_all"
+          ]
+        }
+      ],
+      "responseStatuses": [
+        "200",
+        "204",
+        "403"
+      ],
+      "status": "implemented-fixture-tested",
+      "liveValidated": false
+    },
+    {
+      "method": "GET",
+      "path": "/v3/users/{user-id}/activity-transactions/{transaction-id}/activities/{activity-id}",
+      "operationId": "getActivitySummary",
+      "implementation": "legacy",
+      "transport": "bounded-json",
+      "legacyDeprecatedByReference": true,
+      "parameters": [
+        {
+          "name": "user-id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer"
+          }
+        },
+        {
+          "name": "transaction-id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer"
+          }
+        },
+        {
+          "name": "activity-id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer"
+          }
+        }
+      ],
+      "security": [
+        {
+          "OAuth2": [
+            "accesslink.read_all"
+          ]
+        }
+      ],
+      "responseStatuses": [
+        "200",
+        "204",
+        "403"
+      ],
+      "status": "implemented-fixture-tested",
+      "liveValidated": false
+    },
+    {
+      "method": "GET",
+      "path": "/v3/users/{user-id}/activity-transactions/{transaction-id}/activities/{activity-id}/step-samples",
+      "operationId": "getStepSamples",
+      "implementation": "legacy",
+      "transport": "bounded-json",
+      "legacyDeprecatedByReference": true,
+      "parameters": [
+        {
+          "name": "user-id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer"
+          }
+        },
+        {
+          "name": "transaction-id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer"
+          }
+        },
+        {
+          "name": "activity-id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer"
+          }
+        }
+      ],
+      "security": [
+        {
+          "OAuth2": [
+            "accesslink.read_all"
+          ]
+        }
+      ],
+      "responseStatuses": [
+        "200",
+        "204",
+        "403"
+      ],
+      "status": "implemented-fixture-tested",
+      "liveValidated": false
+    },
+    {
+      "method": "GET",
+      "path": "/v3/users/{user-id}/activity-transactions/{transaction-id}/activities/{activity-id}/zone-samples",
+      "operationId": "getZoneSamples",
+      "implementation": "legacy",
+      "transport": "bounded-json",
+      "legacyDeprecatedByReference": true,
+      "parameters": [
+        {
+          "name": "user-id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer"
+          }
+        },
+        {
+          "name": "transaction-id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer"
+          }
+        },
+        {
+          "name": "activity-id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer"
+          }
+        }
+      ],
+      "security": [
+        {
+          "OAuth2": [
+            "accesslink.read_all"
+          ]
+        }
+      ],
+      "responseStatuses": [
+        "200",
+        "204",
+        "403"
+      ],
+      "status": "implemented-fixture-tested",
+      "liveValidated": false
+    },
+    {
+      "method": "GET",
+      "path": "/v3/users/activities",
+      "operationId": "listActivitiesWithoutTransaction",
+      "implementation": "user-client",
+      "transport": "bounded-json",
+      "legacyDeprecatedByReference": false,
+      "parameters": [
+        {
+          "name": "from",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "format": "date",
+            "example": "2023-01-01"
+          }
+        },
+        {
+          "name": "to",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "format": "date",
+            "example": "2023-01-28"
+          }
+        },
+        {
+          "name": "steps",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "boolean"
+          }
+        },
+        {
+          "name": "activity_zones",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "boolean"
+          }
+        },
+        {
+          "name": "inactivity_stamps",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "boolean"
+          }
+        }
+      ],
+      "security": [
+        {
+          "OAuth2": [
+            "accesslink.read_all"
+          ]
+        }
+      ],
+      "responseStatuses": [
+        "200",
+        "400",
+        "401",
+        "403"
+      ],
+      "status": "implemented-fixture-tested",
+      "liveValidated": false
+    },
+    {
+      "method": "GET",
+      "path": "/v3/users/activities/{date}",
+      "operationId": "getActivityWithoutTransaction",
+      "implementation": "user-client",
+      "transport": "bounded-json",
+      "legacyDeprecatedByReference": false,
+      "parameters": [
+        {
+          "name": "date",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "date"
+          }
+        },
+        {
+          "name": "steps",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "boolean"
+          }
+        },
+        {
+          "name": "activity_zones",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "boolean"
+          }
+        },
+        {
+          "name": "inactivity_stamps",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "boolean"
+          }
+        }
+      ],
+      "security": [
+        {
+          "OAuth2": [
+            "accesslink.read_all"
+          ]
+        }
+      ],
+      "responseStatuses": [
+        "200",
+        "204",
+        "403",
+        "401",
+        "400"
+      ],
+      "status": "implemented-fixture-tested",
+      "liveValidated": false
+    },
+    {
+      "method": "GET",
+      "path": "/v3/users/activities/samples",
+      "operationId": "listActivitySamplesWithoutTransaction",
+      "implementation": "user-client",
+      "transport": "bounded-json",
+      "legacyDeprecatedByReference": false,
+      "parameters": [
+        {
+          "name": "from",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "format": "date",
+            "example": "2023-01-01"
+          }
+        },
+        {
+          "name": "to",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "format": "date",
+            "example": "2023-01-31"
+          }
+        }
+      ],
+      "security": [
+        {
+          "OAuth2": [
+            "accesslink.read_all"
+          ]
+        }
+      ],
+      "responseStatuses": [
+        "200",
+        "400",
+        "401",
+        "403"
+      ],
+      "status": "implemented-fixture-tested",
+      "liveValidated": false
+    },
+    {
+      "method": "GET",
+      "path": "/v3/users/activities/samples/{date}",
+      "operationId": "getActivitySamplesWithoutTransaction",
+      "implementation": "user-client",
+      "transport": "bounded-json",
+      "legacyDeprecatedByReference": false,
+      "parameters": [
+        {
+          "name": "date",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "date"
+          }
+        }
+      ],
+      "security": [
+        {
+          "OAuth2": [
+            "accesslink.read_all"
+          ]
+        }
+      ],
+      "responseStatuses": [
+        "200",
+        "204",
+        "403",
+        "401",
+        "400"
+      ],
+      "status": "implemented-fixture-tested",
+      "liveValidated": false
+    },
+    {
+      "method": "POST",
+      "path": "/v3/users/{user-id}/physical-information-transactions",
+      "operationId": "createPhysicalInfoTransaction",
+      "implementation": "legacy",
+      "transport": "bounded-json",
+      "legacyDeprecatedByReference": true,
+      "parameters": [
+        {
+          "name": "user-id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer"
+          }
+        }
+      ],
+      "security": [
+        {
+          "OAuth2": [
+            "accesslink.read_all"
+          ]
+        }
+      ],
+      "responseStatuses": [
+        "201",
+        "204",
+        "403",
+        "401"
+      ],
+      "status": "implemented-fixture-tested",
+      "liveValidated": false
+    },
+    {
+      "method": "GET",
+      "path": "/v3/users/{user-id}/physical-information-transactions/{transaction-id}",
+      "operationId": "listPhysicalInfos",
+      "implementation": "legacy",
+      "transport": "bounded-json",
+      "legacyDeprecatedByReference": true,
+      "parameters": [
+        {
+          "name": "transaction-id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "format": "int64"
+          }
+        },
+        {
+          "name": "user-id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer"
+          }
+        }
+      ],
+      "security": [
+        {
+          "OAuth2": [
+            "accesslink.read_all"
+          ]
+        }
+      ],
+      "responseStatuses": [
+        "200",
+        "204",
+        "404",
+        "403"
+      ],
+      "status": "implemented-fixture-tested",
+      "liveValidated": false
+    },
+    {
+      "method": "PUT",
+      "path": "/v3/users/{user-id}/physical-information-transactions/{transaction-id}",
+      "operationId": "commitPhysicalInfoTransaction",
+      "implementation": "legacy",
+      "transport": "bounded-json",
+      "legacyDeprecatedByReference": true,
+      "parameters": [
+        {
+          "name": "transaction-id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "format": "int64"
+          }
+        },
+        {
+          "name": "user-id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer"
+          }
+        }
+      ],
+      "security": [
+        {
+          "OAuth2": [
+            "accesslink.read_all"
+          ]
+        }
+      ],
+      "responseStatuses": [
+        "200",
+        "204",
+        "403"
+      ],
+      "status": "implemented-fixture-tested",
+      "liveValidated": false
+    },
+    {
+      "method": "GET",
+      "path": "/v3/users/{user-id}/physical-information-transactions/{transaction-id}/physical-informations/{physical-info-id}",
+      "operationId": "getPhysicalInfo",
+      "implementation": "legacy",
+      "transport": "bounded-json",
+      "legacyDeprecatedByReference": true,
+      "parameters": [
+        {
+          "name": "user-id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer"
+          }
+        },
+        {
+          "name": "transaction-id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer"
+          }
+        },
+        {
+          "name": "physical-info-id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer"
+          }
+        }
+      ],
+      "security": [
+        {
+          "OAuth2": [
+            "accesslink.read_all"
+          ]
+        }
+      ],
+      "responseStatuses": [
+        "200",
+        "204",
+        "403"
+      ],
+      "status": "implemented-fixture-tested",
+      "liveValidated": false
+    },
+    {
+      "method": "POST",
+      "path": "/v3/webhooks",
+      "operationId": "createWebhook",
+      "implementation": "client-wide-admin",
+      "transport": "bounded-json",
+      "legacyDeprecatedByReference": false,
+      "parameters": [],
+      "security": [
+        {
+          "Basic": []
+        }
+      ],
+      "responseStatuses": [
+        "201",
+        "400",
+        "409"
+      ],
+      "status": "implemented-fixture-tested",
+      "liveValidated": false
+    },
+    {
+      "method": "GET",
+      "path": "/v3/webhooks",
+      "operationId": "getWebhook",
+      "implementation": "client-wide-admin",
+      "transport": "bounded-json",
+      "legacyDeprecatedByReference": false,
+      "parameters": [],
+      "security": [
+        {
+          "Basic": []
+        }
+      ],
+      "responseStatuses": [
+        "200"
+      ],
+      "status": "implemented-fixture-tested",
+      "liveValidated": false
+    },
+    {
+      "method": "POST",
+      "path": "/v3/webhooks/activate",
+      "operationId": null,
+      "implementation": "client-wide-admin",
+      "transport": "bounded-json",
+      "legacyDeprecatedByReference": false,
+      "parameters": [],
+      "security": [
+        {
+          "Basic": []
+        }
+      ],
+      "responseStatuses": [
+        "200",
+        "204"
+      ],
+      "status": "implemented-fixture-tested",
+      "liveValidated": false
+    },
+    {
+      "method": "POST",
+      "path": "/v3/webhooks/deactivate",
+      "operationId": null,
+      "implementation": "client-wide-admin",
+      "transport": "bounded-json",
+      "legacyDeprecatedByReference": false,
+      "parameters": [],
+      "security": [
+        {
+          "Basic": []
+        }
+      ],
+      "responseStatuses": [
+        "200",
+        "204"
+      ],
+      "status": "implemented-fixture-tested",
+      "liveValidated": false
+    },
+    {
+      "method": "PATCH",
+      "path": "/v3/webhooks/{webhook-id}",
+      "operationId": "updateWebhook",
+      "implementation": "client-wide-admin",
+      "transport": "bounded-json",
+      "legacyDeprecatedByReference": false,
+      "parameters": [
+        {
+          "name": "webhook-id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "security": [
+        {
+          "Basic": []
+        }
+      ],
+      "responseStatuses": [
+        "200",
+        "400",
+        "404"
+      ],
+      "status": "implemented-fixture-tested",
+      "liveValidated": false
+    },
+    {
+      "method": "DELETE",
+      "path": "/v3/webhooks/{webhook-id}",
+      "operationId": "deleteWebhook",
+      "implementation": "client-wide-admin",
+      "transport": "bounded-json",
+      "legacyDeprecatedByReference": false,
+      "parameters": [
+        {
+          "name": "webhook-id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "security": [
+        {
+          "Basic": []
+        }
+      ],
+      "responseStatuses": [
+        "204",
+        "404"
+      ],
+      "status": "implemented-fixture-tested",
+      "liveValidated": false
+    },
+    {
+      "method": "GET",
+      "path": "/v3/users/sleep",
+      "operationId": "listNights",
+      "implementation": "user-client",
+      "transport": "bounded-json",
+      "legacyDeprecatedByReference": false,
+      "parameters": [],
+      "security": [
+        {
+          "OAuth2": [
+            "accesslink.read_all"
+          ]
+        }
+      ],
+      "responseStatuses": [
+        "200",
+        "403"
+      ],
+      "status": "implemented-fixture-tested",
+      "liveValidated": false
+    },
+    {
+      "method": "GET",
+      "path": "/v3/users/sleep/{date}",
+      "operationId": null,
+      "implementation": "user-client",
+      "transport": "bounded-json",
+      "legacyDeprecatedByReference": false,
+      "parameters": [
+        {
+          "name": "date",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "security": [
+        {
+          "OAuth2": [
+            "accesslink.read_all"
+          ]
+        }
+      ],
+      "responseStatuses": [
+        "200",
+        "400",
+        "404",
+        "403"
+      ],
+      "status": "implemented-fixture-tested",
+      "liveValidated": false
+    },
+    {
+      "method": "GET",
+      "path": "/v3/users/sleep/available",
+      "operationId": null,
+      "implementation": "user-client",
+      "transport": "bounded-json",
+      "legacyDeprecatedByReference": false,
+      "parameters": [],
+      "security": [
+        {
+          "OAuth2": [
+            "accesslink.read_all"
+          ]
+        }
+      ],
+      "responseStatuses": [
+        "200",
+        "403"
+      ],
+      "status": "implemented-fixture-tested",
+      "liveValidated": false
+    },
+    {
+      "method": "GET",
+      "path": "/v3/users/nightly-recharge",
+      "operationId": "listNightlyRecharge",
+      "implementation": "user-client",
+      "transport": "bounded-json",
+      "legacyDeprecatedByReference": false,
+      "parameters": [],
+      "security": [
+        {
+          "OAuth2": [
+            "accesslink.read_all"
+          ]
+        }
+      ],
+      "responseStatuses": [
+        "200",
+        "403"
+      ],
+      "status": "implemented-fixture-tested",
+      "liveValidated": false
+    },
+    {
+      "method": "GET",
+      "path": "/v3/users/nightly-recharge/{date}",
+      "operationId": null,
+      "implementation": "user-client",
+      "transport": "bounded-json",
+      "legacyDeprecatedByReference": false,
+      "parameters": [
+        {
+          "name": "date",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "security": [
+        {
+          "OAuth2": [
+            "accesslink.read_all"
+          ]
+        }
+      ],
+      "responseStatuses": [
+        "200",
+        "400",
+        "404",
+        "403"
+      ],
+      "status": "implemented-fixture-tested",
+      "liveValidated": false
+    },
+    {
+      "method": "GET",
+      "path": "/v3/users/continuous-heart-rate/{date}",
+      "operationId": null,
+      "implementation": "user-client",
+      "transport": "bounded-json",
+      "legacyDeprecatedByReference": false,
+      "parameters": [
+        {
+          "name": "date",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "date"
+          }
+        }
+      ],
+      "security": [
+        {
+          "OAuth2": [
+            "accesslink.read_all"
+          ]
+        }
+      ],
+      "responseStatuses": [
+        "200",
+        "400",
+        "401",
+        "404",
+        "403"
+      ],
+      "status": "implemented-fixture-tested",
+      "liveValidated": false
+    },
+    {
+      "method": "GET",
+      "path": "/v3/users/continuous-heart-rate",
+      "operationId": null,
+      "implementation": "user-client",
+      "transport": "bounded-json",
+      "legacyDeprecatedByReference": false,
+      "parameters": [
+        {
+          "name": "from",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "date"
+          }
+        },
+        {
+          "name": "to",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "date"
+          }
+        }
+      ],
+      "security": [
+        {
+          "OAuth2": [
+            "accesslink.read_all"
+          ]
+        }
+      ],
+      "responseStatuses": [
+        "200",
+        "400",
+        "401",
+        "403"
+      ],
+      "status": "implemented-fixture-tested",
+      "liveValidated": false
+    },
+    {
+      "method": "GET",
+      "path": "/v3/users/cardio-load",
+      "operationId": null,
+      "implementation": "user-client",
+      "transport": "bounded-json",
+      "legacyDeprecatedByReference": false,
+      "parameters": [],
+      "security": [
+        {
+          "OAuth2": [
+            "accesslink.read_all"
+          ]
+        }
+      ],
+      "responseStatuses": [
+        "200",
+        "401",
+        "403"
+      ],
+      "status": "implemented-fixture-tested",
+      "liveValidated": false
+    },
+    {
+      "method": "GET",
+      "path": "/v3/users/cardio-load/{date}",
+      "operationId": null,
+      "implementation": "user-client",
+      "transport": "bounded-json",
+      "legacyDeprecatedByReference": false,
+      "parameters": [
+        {
+          "name": "date",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "date"
+          }
+        }
+      ],
+      "security": [
+        {
+          "OAuth2": [
+            "accesslink.read_all"
+          ]
+        }
+      ],
+      "responseStatuses": [
+        "200",
+        "400",
+        "401",
+        "403"
+      ],
+      "status": "implemented-fixture-tested",
+      "liveValidated": false
+    },
+    {
+      "method": "GET",
+      "path": "/v3/users/cardio-load/date",
+      "operationId": null,
+      "implementation": "user-client",
+      "transport": "bounded-json",
+      "legacyDeprecatedByReference": false,
+      "parameters": [
+        {
+          "name": "from",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "date"
+          }
+        },
+        {
+          "name": "to",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "date"
+          }
+        }
+      ],
+      "security": [
+        {
+          "OAuth2": [
+            "accesslink.read_all"
+          ]
+        }
+      ],
+      "responseStatuses": [
+        "200",
+        "400",
+        "401",
+        "403"
+      ],
+      "status": "implemented-fixture-tested",
+      "liveValidated": false
+    },
+    {
+      "method": "GET",
+      "path": "/v3/users/cardio-load/period/days/{days}",
+      "operationId": null,
+      "implementation": "user-client",
+      "transport": "bounded-json",
+      "legacyDeprecatedByReference": false,
+      "parameters": [
+        {
+          "name": "days",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 180
+          }
+        }
+      ],
+      "security": [
+        {
+          "OAuth2": [
+            "accesslink.read_all"
+          ]
+        }
+      ],
+      "responseStatuses": [
+        "200",
+        "400",
+        "401",
+        "403"
+      ],
+      "status": "implemented-fixture-tested",
+      "liveValidated": false
+    },
+    {
+      "method": "GET",
+      "path": "/v3/users/cardio-load/period/months/{months}",
+      "operationId": null,
+      "implementation": "user-client",
+      "transport": "bounded-json",
+      "legacyDeprecatedByReference": false,
+      "parameters": [
+        {
+          "name": "months",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 6
+          }
+        }
+      ],
+      "security": [
+        {
+          "OAuth2": [
+            "accesslink.read_all"
+          ]
+        }
+      ],
+      "responseStatuses": [
+        "200",
+        "400",
+        "401",
+        "403"
+      ],
+      "status": "implemented-fixture-tested",
+      "liveValidated": false
+    },
+    {
+      "method": "GET",
+      "path": "/v3/users/sleepwise/alertness",
+      "operationId": null,
+      "implementation": "user-client",
+      "transport": "bounded-json",
+      "legacyDeprecatedByReference": false,
+      "parameters": [],
+      "security": [
+        {
+          "OAuth2": [
+            "accesslink.read_all"
+          ]
+        }
+      ],
+      "responseStatuses": [
+        "200",
+        "204",
+        "400",
+        "401",
+        "403"
+      ],
+      "status": "implemented-fixture-tested",
+      "liveValidated": false
+    },
+    {
+      "method": "GET",
+      "path": "/v3/users/sleepwise/alertness/date",
+      "operationId": null,
+      "implementation": "user-client",
+      "transport": "bounded-json",
+      "legacyDeprecatedByReference": false,
+      "parameters": [
+        {
+          "name": "from",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "date"
+          }
+        },
+        {
+          "name": "to",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "date"
+          }
+        }
+      ],
+      "security": [
+        {
+          "OAuth2": [
+            "accesslink.read_all"
+          ]
+        }
+      ],
+      "responseStatuses": [
+        "200",
+        "204",
+        "400",
+        "401",
+        "403"
+      ],
+      "status": "implemented-fixture-tested",
+      "liveValidated": false
+    },
+    {
+      "method": "GET",
+      "path": "/v3/users/sleepwise/circadian-bedtime",
+      "operationId": null,
+      "implementation": "user-client",
+      "transport": "bounded-json",
+      "legacyDeprecatedByReference": false,
+      "parameters": [],
+      "security": [
+        {
+          "OAuth2": [
+            "accesslink.read_all"
+          ]
+        }
+      ],
+      "responseStatuses": [
+        "200",
+        "204",
+        "400",
+        "401",
+        "403"
+      ],
+      "status": "implemented-fixture-tested",
+      "liveValidated": false
+    },
+    {
+      "method": "GET",
+      "path": "/v3/users/sleepwise/circadian-bedtime/date",
+      "operationId": null,
+      "implementation": "user-client",
+      "transport": "bounded-json",
+      "legacyDeprecatedByReference": false,
+      "parameters": [
+        {
+          "name": "from",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "date"
+          }
+        },
+        {
+          "name": "to",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "date"
+          }
+        }
+      ],
+      "security": [
+        {
+          "OAuth2": [
+            "accesslink.read_all"
+          ]
+        }
+      ],
+      "responseStatuses": [
+        "200",
+        "204",
+        "400",
+        "401",
+        "403"
+      ],
+      "status": "implemented-fixture-tested",
+      "liveValidated": false
+    },
+    {
+      "method": "GET",
+      "path": "/v3/users/biosensing/bodytemperature",
+      "operationId": null,
+      "implementation": "user-client",
+      "transport": "bounded-json",
+      "legacyDeprecatedByReference": false,
+      "parameters": [
+        {
+          "name": "from",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "format": "date"
+          }
+        },
+        {
+          "name": "to",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "format": "date"
+          }
+        }
+      ],
+      "security": [
+        {
+          "OAuth2": [
+            "accesslink.read_all"
+          ]
+        }
+      ],
+      "responseStatuses": [
+        "200",
+        "400",
+        "401",
+        "204",
+        "403"
+      ],
+      "status": "implemented-fixture-tested",
+      "liveValidated": false
+    },
+    {
+      "method": "GET",
+      "path": "/v3/users/biosensing/skintemperature",
+      "operationId": null,
+      "implementation": "user-client",
+      "transport": "bounded-json",
+      "legacyDeprecatedByReference": false,
+      "parameters": [
+        {
+          "name": "from",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "format": "date"
+          }
+        },
+        {
+          "name": "to",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "format": "date"
+          }
+        }
+      ],
+      "security": [
+        {
+          "OAuth2": [
+            "accesslink.read_all"
+          ]
+        }
+      ],
+      "responseStatuses": [
+        "200",
+        "400",
+        "401",
+        "204",
+        "403"
+      ],
+      "status": "implemented-fixture-tested",
+      "liveValidated": false
+    },
+    {
+      "method": "GET",
+      "path": "/v3/users/biosensing/skincontacts",
+      "operationId": null,
+      "implementation": "user-client",
+      "transport": "bounded-json",
+      "legacyDeprecatedByReference": false,
+      "parameters": [
+        {
+          "name": "from",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "format": "date"
+          }
+        },
+        {
+          "name": "to",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "format": "date"
+          }
+        }
+      ],
+      "security": [
+        {
+          "OAuth2": [
+            "accesslink.read_all"
+          ]
+        }
+      ],
+      "responseStatuses": [
+        "200",
+        "400",
+        "401",
+        "204",
+        "403"
+      ],
+      "status": "implemented-fixture-tested",
+      "liveValidated": false
+    },
+    {
+      "method": "GET",
+      "path": "/v3/users/biosensing/ecg",
+      "operationId": null,
+      "implementation": "user-client",
+      "transport": "bounded-json",
+      "legacyDeprecatedByReference": false,
+      "parameters": [
+        {
+          "name": "from",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "format": "date"
+          }
+        },
+        {
+          "name": "to",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "format": "date"
+          }
+        }
+      ],
+      "security": [
+        {
+          "OAuth2": [
+            "accesslink.read_all"
+          ]
+        }
+      ],
+      "responseStatuses": [
+        "200",
+        "400",
+        "401",
+        "204",
+        "403"
+      ],
+      "status": "implemented-fixture-tested",
+      "liveValidated": false
+    },
+    {
+      "method": "GET",
+      "path": "/v3/users/biosensing/spo2",
+      "operationId": null,
+      "implementation": "user-client",
+      "transport": "bounded-json",
+      "legacyDeprecatedByReference": false,
+      "parameters": [
+        {
+          "name": "from",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "format": "date"
+          }
+        },
+        {
+          "name": "to",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "format": "date"
+          }
+        }
+      ],
+      "security": [
+        {
+          "OAuth2": [
+            "accesslink.read_all"
+          ]
+        }
+      ],
+      "responseStatuses": [
+        "200",
+        "400",
+        "401",
+        "204",
+        "403"
+      ],
+      "status": "implemented-fixture-tested",
+      "liveValidated": false
+    },
+    {
+      "method": "GET",
+      "path": "/oauth2/authorization",
+      "implementation": "engine-single-use-OAuth-state",
+      "status": "implemented-fixture-tested",
+      "liveValidated": false
+    },
+    {
+      "method": "POST",
+      "path": "/v2/oauth2/token",
+      "implementation": "confidential-client-Basic-code-exchange",
+      "status": "implemented-fixture-tested",
+      "liveValidated": false
+    }
+  ],
+  "schemas": {
+    "training-load-pro-rpe-enum": {
+      "fields": [],
+      "itemsReference": null,
+      "enum": [
+        "UNKNOWN",
+        "RPE_NONE",
+        "RPE_EASY",
+        "RPE_LIGHT",
+        "RPE_FAIRLY_BRISK",
+        "RPE_BRISK",
+        "RPE_MODERATE",
+        "RPE_FAIRLY_HARD",
+        "RPE_HARD",
+        "RPE_EXHAUSTING",
+        "RPE_EXTREME"
+      ]
+    },
+    "training-load-pro-load-enum": {
+      "fields": [],
+      "itemsReference": null,
+      "enum": [
+        "UNKNOWN",
+        "VERY_LOW",
+        "LOW",
+        "MEDIUM",
+        "HIGH",
+        "VERY_HIGH",
+        "NOT_AVAILABLE"
+      ]
+    },
+    "training-load-pro-sample": {
+      "fields": [
+        {
+          "path": "date",
+          "type": "string",
+          "format": "date",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "cardio-load",
+          "type": "number",
+          "format": "float",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "muscle-load",
+          "type": "number",
+          "format": "float",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "perceived-load",
+          "type": "number",
+          "format": "float",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "cardio-load-interpretation",
+          "type": null,
+          "format": null,
+          "reference": "#/components/schemas/training-load-pro-load-enum",
+          "enum": null
+        },
+        {
+          "path": "muscle-load-interpretation",
+          "type": null,
+          "format": null,
+          "reference": "#/components/schemas/training-load-pro-load-enum",
+          "enum": null
+        },
+        {
+          "path": "perceived-load-interpretation",
+          "type": null,
+          "format": null,
+          "reference": "#/components/schemas/training-load-pro-load-enum",
+          "enum": null
+        },
+        {
+          "path": "user-rpe",
+          "type": null,
+          "format": null,
+          "reference": "#/components/schemas/training-load-pro-rpe-enum",
+          "enum": null
+        }
+      ],
+      "itemsReference": null,
+      "enum": null
+    },
+    "cardio-load-schema": {
+      "fields": [],
+      "itemsReference": "#/components/schemas/cardio-load",
+      "enum": null
+    },
+    "cardio-load": {
+      "fields": [
+        {
+          "path": "date",
+          "type": "string",
+          "format": "date",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "cardio_load_status",
+          "type": null,
+          "format": null,
+          "reference": "#/components/schemas/cardio-load-status-enum",
+          "enum": null
+        },
+        {
+          "path": "cardio_load",
+          "type": "number",
+          "format": "float",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "strain",
+          "type": "number",
+          "format": "float",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "tolerance",
+          "type": "number",
+          "format": "float",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "cardio_load_ratio",
+          "type": "number",
+          "format": "float",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "cardio_load_level",
+          "type": null,
+          "format": null,
+          "reference": "#/components/schemas/cardio-load-levels",
+          "enum": null
+        }
+      ],
+      "itemsReference": null,
+      "enum": null
+    },
+    "cardio-load-status-enum": {
+      "fields": [],
+      "itemsReference": null,
+      "enum": [
+        "LOAD_STATUS_NOT_AVAILABLE",
+        "DETRAINING",
+        "MAINTAINING",
+        "PRODUCTIVE",
+        "OVERREACHING",
+        "RECOVERY_AFTER_OVERREACHING",
+        "PRODUCTIVE_DROPPED_FROM_OVERREACHING",
+        "PRODUCTIVE_ALMOST_OVERREACHING",
+        "UNRECOGNIZED"
+      ]
+    },
+    "cardio-load-levels": {
+      "fields": [
+        {
+          "path": "very_low",
+          "type": "number",
+          "format": "float",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "low",
+          "type": "number",
+          "format": "float",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "medium",
+          "type": "number",
+          "format": "float",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "high",
+          "type": "number",
+          "format": "float",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "very-high",
+          "type": "number",
+          "format": "float",
+          "reference": null,
+          "enum": null
+        }
+      ],
+      "itemsReference": null,
+      "enum": null
+    },
+    "AvailableUserData": {
+      "fields": [
+        {
+          "path": "user-id",
+          "type": "integer",
+          "format": "int64",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "data-type",
+          "type": "string",
+          "format": null,
+          "reference": null,
+          "enum": [
+            "EXERCISE",
+            "ACTIVITY_SUMMARY",
+            "PHYSICAL_INFORMATION"
+          ]
+        },
+        {
+          "path": "url",
+          "type": "string",
+          "format": null,
+          "reference": null,
+          "enum": null
+        }
+      ],
+      "itemsReference": null,
+      "enum": null
+    },
+    "DurationZone": {
+      "fields": [
+        {
+          "path": "index",
+          "type": "integer",
+          "format": "int32",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "inzone",
+          "type": "string",
+          "format": null,
+          "reference": null,
+          "enum": null
+        }
+      ],
+      "itemsReference": null,
+      "enum": null
+    },
+    "HeartRate": {
+      "fields": [
+        {
+          "path": "average",
+          "type": "integer",
+          "format": "int32",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "maximum",
+          "type": "integer",
+          "format": "int32",
+          "reference": null,
+          "enum": null
+        }
+      ],
+      "itemsReference": null,
+      "enum": null
+    },
+    "UserExtraInfo": {
+      "fields": [
+        {
+          "path": "value",
+          "type": "string",
+          "format": null,
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "index",
+          "type": "integer",
+          "format": "int32",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "name",
+          "type": "string",
+          "format": null,
+          "reference": null,
+          "enum": null
+        }
+      ],
+      "itemsReference": null,
+      "enum": null
+    },
+    "activity": {
+      "fields": [
+        {
+          "path": "id",
+          "type": "integer",
+          "format": "int64",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "polar-user",
+          "type": "string",
+          "format": null,
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "transaction-id",
+          "type": "integer",
+          "format": "int64",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "date",
+          "type": "string",
+          "format": null,
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "created",
+          "type": "string",
+          "format": null,
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "calories",
+          "type": "integer",
+          "format": "int32",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "active-calories",
+          "type": "integer",
+          "format": "int32",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "duration",
+          "type": "string",
+          "format": null,
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "active-steps",
+          "type": "integer",
+          "format": "int32",
+          "reference": null,
+          "enum": null
+        }
+      ],
+      "itemsReference": null,
+      "enum": null
+    },
+    "array-of-activity-summary-with-all-samples": {
+      "fields": [],
+      "itemsReference": "#/components/schemas/activity-summary-with-all-samples",
+      "enum": null
+    },
+    "activity-summary-with-all-samples": {
+      "fields": [
+        {
+          "path": "start_time",
+          "type": "string",
+          "format": null,
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "end_time",
+          "type": "string",
+          "format": null,
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "active_duration",
+          "type": "string",
+          "format": null,
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "inactive_duration",
+          "type": "string",
+          "format": null,
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "daily_activity",
+          "type": "number",
+          "format": "float",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "calories",
+          "type": "integer",
+          "format": "int32",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "active_calories",
+          "type": "integer",
+          "format": "int32",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "steps",
+          "type": "integer",
+          "format": "int32",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "inactivity_alert_count",
+          "type": "integer",
+          "format": "int32",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "distance_from_steps",
+          "type": "number",
+          "format": "float",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "samples",
+          "type": null,
+          "format": null,
+          "reference": "#/components/schemas/activity-day-with-samples",
+          "enum": null
+        }
+      ],
+      "itemsReference": null,
+      "enum": null
+    },
+    "activity-summary": {
+      "fields": [
+        {
+          "path": "start_time",
+          "type": "string",
+          "format": null,
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "end_time",
+          "type": "string",
+          "format": null,
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "active_duration",
+          "type": "string",
+          "format": null,
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "inactive_duration",
+          "type": "string",
+          "format": null,
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "daily_activity",
+          "type": "number",
+          "format": "float",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "calories",
+          "type": "integer",
+          "format": "int32",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "active_calories",
+          "type": "integer",
+          "format": "int32",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "steps",
+          "type": "integer",
+          "format": "int32",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "inactivity_alert_count",
+          "type": "integer",
+          "format": "int32",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "distance_from_steps",
+          "type": "number",
+          "format": "float",
+          "reference": null,
+          "enum": null
+        }
+      ],
+      "itemsReference": null,
+      "enum": null
+    },
+    "activity-log": {
+      "fields": [
+        {
+          "path": "activity-log",
+          "type": "array",
+          "format": null,
+          "reference": null,
+          "enum": null
+        }
+      ],
+      "itemsReference": null,
+      "enum": null
+    },
+    "activity-step-sample": {
+      "fields": [
+        {
+          "path": "steps",
+          "type": "integer",
+          "format": "int32",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "time",
+          "type": "string",
+          "format": null,
+          "reference": null,
+          "enum": null
+        }
+      ],
+      "itemsReference": null,
+      "enum": null
+    },
+    "array-of-activity-day-with-samples": {
+      "fields": [],
+      "itemsReference": "#/components/schemas/activity-day-with-samples",
+      "enum": null
+    },
+    "activity-day-with-samples": {
+      "fields": [
+        {
+          "path": "date",
+          "type": "string",
+          "format": null,
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "steps",
+          "type": null,
+          "format": null,
+          "reference": "#/components/schemas/activity-steps2",
+          "enum": null
+        },
+        {
+          "path": "activity_zones",
+          "type": null,
+          "format": null,
+          "reference": "#/components/schemas/activity-zone-samples2",
+          "enum": null
+        },
+        {
+          "path": "inactivity_stamps",
+          "type": "array",
+          "format": null,
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "inactivity_stamps[].stamp",
+          "type": "string",
+          "format": null,
+          "reference": null,
+          "enum": null
+        }
+      ],
+      "itemsReference": null,
+      "enum": null
+    },
+    "activity-steps2": {
+      "fields": [
+        {
+          "path": "interval_ms",
+          "type": "integer",
+          "format": "int32",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "total_steps",
+          "type": "integer",
+          "format": "int32",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "samples",
+          "type": "array",
+          "format": null,
+          "reference": null,
+          "enum": null
+        }
+      ],
+      "itemsReference": null,
+      "enum": null
+    },
+    "activity-step-sample2": {
+      "fields": [
+        {
+          "path": "steps",
+          "type": "integer",
+          "format": "int32",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "timestamp",
+          "type": "string",
+          "format": null,
+          "reference": null,
+          "enum": null
+        }
+      ],
+      "itemsReference": null,
+      "enum": null
+    },
+    "activity-step-samples": {
+      "fields": [
+        {
+          "path": "date",
+          "type": "string",
+          "format": null,
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "interval",
+          "type": "integer",
+          "format": "int32",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "samples",
+          "type": "array",
+          "format": null,
+          "reference": null,
+          "enum": null
+        }
+      ],
+      "itemsReference": null,
+      "enum": null
+    },
+    "activity-zone-sample": {
+      "fields": [
+        {
+          "path": "activity-zones",
+          "type": "array",
+          "format": null,
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "time",
+          "type": "string",
+          "format": null,
+          "reference": null,
+          "enum": null
+        }
+      ],
+      "itemsReference": null,
+      "enum": null
+    },
+    "activity-zone-sample2": {
+      "fields": [
+        {
+          "path": "zone",
+          "type": "string",
+          "format": null,
+          "reference": null,
+          "enum": [
+            "SEDENTARY",
+            "LIGHT",
+            "SLEEP",
+            "MODERATE",
+            "VIGOROUS"
+          ]
+        },
+        {
+          "path": "timestamp",
+          "type": "string",
+          "format": null,
+          "reference": null,
+          "enum": null
+        }
+      ],
+      "itemsReference": null,
+      "enum": null
+    },
+    "activity-zone-samples2": {
+      "fields": [
+        {
+          "path": "samples",
+          "type": "array",
+          "format": null,
+          "reference": null,
+          "enum": null
+        }
+      ],
+      "itemsReference": null,
+      "enum": null
+    },
+    "activity-zone-samples": {
+      "fields": [
+        {
+          "path": "date",
+          "type": "string",
+          "format": null,
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "interval",
+          "type": "integer",
+          "format": "int32",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "samples",
+          "type": "array",
+          "format": null,
+          "reference": null,
+          "enum": null
+        }
+      ],
+      "itemsReference": null,
+      "enum": null
+    },
+    "available-user-datas": {
+      "fields": [
+        {
+          "path": "available-user-data",
+          "type": "array",
+          "format": null,
+          "reference": null,
+          "enum": null
+        }
+      ],
+      "itemsReference": null,
+      "enum": null
+    },
+    "error": {
+      "fields": [
+        {
+          "path": "timestamp",
+          "type": "string",
+          "format": "date-time",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "status",
+          "type": "integer",
+          "format": null,
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "errorType",
+          "type": "string",
+          "format": null,
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "message",
+          "type": "string",
+          "format": null,
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "corrId",
+          "type": "string",
+          "format": null,
+          "reference": null,
+          "enum": null
+        }
+      ],
+      "itemsReference": null,
+      "enum": null
+    },
+    "exercise": {
+      "fields": [
+        {
+          "path": "id",
+          "type": "integer",
+          "format": "int64",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "upload-time",
+          "type": "string",
+          "format": null,
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "polar-user",
+          "type": "string",
+          "format": null,
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "transaction-id",
+          "type": "integer",
+          "format": "int64",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "device",
+          "type": "string",
+          "format": null,
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "device-id",
+          "type": "string",
+          "format": null,
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "start-time",
+          "type": "string",
+          "format": null,
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "start-time-utc-offset",
+          "type": "integer",
+          "format": "int32",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "duration",
+          "type": "string",
+          "format": null,
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "calories",
+          "type": "integer",
+          "format": "int32",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "distance",
+          "type": "number",
+          "format": "float",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "heart-rate",
+          "type": null,
+          "format": null,
+          "reference": "#/components/schemas/HeartRate",
+          "enum": null
+        },
+        {
+          "path": "training-load",
+          "type": "number",
+          "format": "float",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "sport",
+          "type": "string",
+          "format": null,
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "has-route",
+          "type": "boolean",
+          "format": null,
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "club-id",
+          "type": "integer",
+          "format": "int64",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "club-name",
+          "type": "string",
+          "format": null,
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "detailed-sport-info",
+          "type": "string",
+          "format": null,
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "fat-percentage",
+          "type": "integer",
+          "format": "int32",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "carbohydrate-percentage",
+          "type": "integer",
+          "format": "int32",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "protein-percentage",
+          "type": "integer",
+          "format": "int32",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "running-index",
+          "type": "integer",
+          "format": "int32",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "training-load-pro",
+          "type": null,
+          "format": null,
+          "reference": "#/components/schemas/training-load-pro-sample",
+          "enum": null
+        }
+      ],
+      "itemsReference": null,
+      "enum": null
+    },
+    "exerciseHashId": {
+      "fields": [
+        {
+          "path": "id",
+          "type": "string",
+          "format": null,
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "upload_time",
+          "type": "string",
+          "format": null,
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "polar_user",
+          "type": "string",
+          "format": null,
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "device",
+          "type": "string",
+          "format": null,
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "device_id",
+          "type": "string",
+          "format": null,
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "start_time",
+          "type": "string",
+          "format": null,
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "start_time_utc_offset",
+          "type": "integer",
+          "format": "int32",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "duration",
+          "type": "string",
+          "format": null,
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "calories",
+          "type": "integer",
+          "format": "int32",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "distance",
+          "type": "number",
+          "format": "float",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "heart_rate",
+          "type": null,
+          "format": null,
+          "reference": "#/components/schemas/HeartRate",
+          "enum": null
+        },
+        {
+          "path": "training_load",
+          "type": "number",
+          "format": "float",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "sport",
+          "type": "string",
+          "format": null,
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "has_route",
+          "type": "boolean",
+          "format": null,
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "club_id",
+          "type": "integer",
+          "format": "int64",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "club_name",
+          "type": "string",
+          "format": null,
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "detailed_sport_info",
+          "type": "string",
+          "format": null,
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "fat_percentage",
+          "type": "integer",
+          "format": "int32",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "carbohydrate_percentage",
+          "type": "integer",
+          "format": "int32",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "protein_percentage",
+          "type": "integer",
+          "format": "int32",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "running-index",
+          "type": "integer",
+          "format": "int32",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "heart_rate_zones",
+          "type": "array",
+          "format": null,
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "samples",
+          "type": "array",
+          "format": null,
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "route",
+          "type": "array",
+          "format": null,
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "training_load_pro",
+          "type": null,
+          "format": null,
+          "reference": "#/components/schemas/training-load-pro-sample",
+          "enum": null
+        }
+      ],
+      "itemsReference": null,
+      "enum": null
+    },
+    "exercisesHashId": {
+      "fields": [],
+      "itemsReference": "#/components/schemas/exerciseHashId",
+      "enum": null
+    },
+    "exercises": {
+      "fields": [
+        {
+          "path": "exercises",
+          "type": "array",
+          "format": null,
+          "reference": null,
+          "enum": null
+        }
+      ],
+      "itemsReference": null,
+      "enum": null
+    },
+    "physical-info": {
+      "fields": [
+        {
+          "path": "weight",
+          "type": "number",
+          "format": "float",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "height",
+          "type": "number",
+          "format": "float",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "created",
+          "type": "string",
+          "format": "date-time",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "modified",
+          "type": "string",
+          "format": "date-time",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "birthday",
+          "type": "string",
+          "format": "date",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "gender",
+          "type": "string",
+          "format": null,
+          "reference": null,
+          "enum": [
+            "MALE",
+            "FEMALE"
+          ]
+        },
+        {
+          "path": "maximum_heart_rate",
+          "type": "integer",
+          "format": "int32",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "resting_heart_rate",
+          "type": "integer",
+          "format": "int32",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "aerobic_threshold",
+          "type": "integer",
+          "format": "int32",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "anaerobic_threshold",
+          "type": "integer",
+          "format": "int32",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "vo2_max",
+          "type": "integer",
+          "format": "int32",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "weight_source",
+          "type": "string",
+          "format": null,
+          "reference": null,
+          "enum": [
+            "SOURCE_DEFAULT",
+            "SOURCE_ESTIMATE",
+            "SOURCE_USER",
+            "SOURCE_MEASURED",
+            "SOURCE_KEEP"
+          ]
+        },
+        {
+          "path": "training_background",
+          "type": "string",
+          "format": null,
+          "reference": null,
+          "enum": [
+            "OCCASIONAL",
+            "REGULAR",
+            "FREQUENT",
+            "HEAVY",
+            "SEMI_PRO",
+            "PRO"
+          ]
+        },
+        {
+          "path": "typical_day",
+          "type": "string",
+          "format": null,
+          "reference": null,
+          "enum": [
+            "MOSTLY_SITTING",
+            "MOSTLY_STANDING",
+            "MOSTLY_MOVING"
+          ]
+        },
+        {
+          "path": "sleep_goal",
+          "type": "string",
+          "format": null,
+          "reference": null,
+          "enum": null
+        }
+      ],
+      "itemsReference": null,
+      "enum": null
+    },
+    "physical-information": {
+      "fields": [
+        {
+          "path": "id",
+          "type": "integer",
+          "format": "int64",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "transaction-id",
+          "type": "integer",
+          "format": "int64",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "created",
+          "type": "string",
+          "format": null,
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "polar-user",
+          "type": "string",
+          "format": null,
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "weight",
+          "type": "number",
+          "format": "float",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "height",
+          "type": "number",
+          "format": "float",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "maximum-heart-rate",
+          "type": "integer",
+          "format": "int32",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "resting-heart-rate",
+          "type": "integer",
+          "format": "int32",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "aerobic-threshold",
+          "type": "integer",
+          "format": "int32",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "anaerobic-threshold",
+          "type": "integer",
+          "format": "int32",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "vo2-max",
+          "type": "integer",
+          "format": "int32",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "weight-source",
+          "type": "string",
+          "format": null,
+          "reference": null,
+          "enum": [
+            "SOURCE_MEASURED",
+            "SOURCE_USER"
+          ]
+        }
+      ],
+      "itemsReference": null,
+      "enum": null
+    },
+    "physical-informations": {
+      "fields": [
+        {
+          "path": "physical-informations",
+          "type": "array",
+          "format": null,
+          "reference": null,
+          "enum": null
+        }
+      ],
+      "itemsReference": null,
+      "enum": null
+    },
+    "register": {
+      "fields": [
+        {
+          "path": "member-id",
+          "type": "string",
+          "format": null,
+          "reference": null,
+          "enum": null
+        }
+      ],
+      "itemsReference": null,
+      "enum": null
+    },
+    "sample": {
+      "fields": [
+        {
+          "path": "recording-rate",
+          "type": "integer",
+          "format": "int32",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "sample-type",
+          "type": "string",
+          "format": "byte",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "data",
+          "type": "string",
+          "format": null,
+          "reference": null,
+          "enum": null
+        }
+      ],
+      "itemsReference": null,
+      "enum": null
+    },
+    "samples": {
+      "fields": [
+        {
+          "path": "samples",
+          "type": "array",
+          "format": null,
+          "reference": null,
+          "enum": null
+        }
+      ],
+      "itemsReference": null,
+      "enum": null
+    },
+    "location": {
+      "fields": [
+        {
+          "path": "latitude",
+          "type": "number",
+          "format": "double",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "longitude",
+          "type": "number",
+          "format": "double",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "time",
+          "type": "string",
+          "format": null,
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "satellites",
+          "type": "integer",
+          "format": "int64",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "fix",
+          "type": "integer",
+          "format": "int64",
+          "reference": null,
+          "enum": null
+        }
+      ],
+      "itemsReference": null,
+      "enum": null
+    },
+    "route": {
+      "fields": [],
+      "itemsReference": "#/components/schemas/location",
+      "enum": null
+    },
+    "transaction-location": {
+      "fields": [
+        {
+          "path": "transaction-id",
+          "type": "integer",
+          "format": "int64",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "resource-uri",
+          "type": "string",
+          "format": "uri",
+          "reference": null,
+          "enum": null
+        }
+      ],
+      "itemsReference": null,
+      "enum": null
+    },
+    "user": {
+      "fields": [
+        {
+          "path": "polar-user-id",
+          "type": "integer",
+          "format": "int64",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "member-id",
+          "type": "string",
+          "format": null,
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "registration-date",
+          "type": "string",
+          "format": "date-time",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "first-name",
+          "type": "string",
+          "format": null,
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "last-name",
+          "type": "string",
+          "format": null,
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "birthdate",
+          "type": "string",
+          "format": null,
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "gender",
+          "type": "string",
+          "format": null,
+          "reference": null,
+          "enum": [
+            "MALE",
+            "FEMALE"
+          ]
+        },
+        {
+          "path": "weight",
+          "type": "number",
+          "format": "float",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "height",
+          "type": "number",
+          "format": "float",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "extra-info",
+          "type": "array",
+          "format": null,
+          "reference": null,
+          "enum": null
+        }
+      ],
+      "itemsReference": null,
+      "enum": null
+    },
+    "createdWebhook": {
+      "fields": [
+        {
+          "path": "data",
+          "type": "object",
+          "format": null,
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "data.id",
+          "type": "string",
+          "format": null,
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "data.events",
+          "type": "array",
+          "format": null,
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "data.url",
+          "type": "string",
+          "format": "uri",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "data.signature_secret_key",
+          "type": "string",
+          "format": null,
+          "reference": null,
+          "enum": null
+        }
+      ],
+      "itemsReference": null,
+      "enum": null
+    },
+    "webhookInfo": {
+      "fields": [
+        {
+          "path": "data",
+          "type": "array",
+          "format": null,
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "data[].id",
+          "type": "string",
+          "format": null,
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "data[].events",
+          "type": "array",
+          "format": null,
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "data[].url",
+          "type": "string",
+          "format": "uri",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "data[].active",
+          "type": "boolean",
+          "format": null,
+          "reference": null,
+          "enum": null
+        }
+      ],
+      "itemsReference": null,
+      "enum": null
+    },
+    "webhookPatch": {
+      "fields": [
+        {
+          "path": "events",
+          "type": "array",
+          "format": null,
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "url",
+          "type": "string",
+          "format": "uri",
+          "reference": null,
+          "enum": null
+        }
+      ],
+      "itemsReference": null,
+      "enum": null
+    },
+    "webhookPayloadExercise": {
+      "fields": [
+        {
+          "path": "event",
+          "type": "string",
+          "format": null,
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "user_id",
+          "type": "integer",
+          "format": "int64",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "entity_id",
+          "type": "string",
+          "format": null,
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "timestamp",
+          "type": "string",
+          "format": "date-time",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "url",
+          "type": "string",
+          "format": "uri",
+          "reference": null,
+          "enum": null
+        }
+      ],
+      "itemsReference": null,
+      "enum": null
+    },
+    "webhookPayloadSleep": {
+      "fields": [
+        {
+          "path": "event",
+          "type": "string",
+          "format": null,
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "user_id",
+          "type": "integer",
+          "format": "int64",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "date",
+          "type": "string",
+          "format": null,
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "timestamp",
+          "type": "string",
+          "format": "date-time",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "url",
+          "type": "string",
+          "format": "uri",
+          "reference": null,
+          "enum": null
+        }
+      ],
+      "itemsReference": null,
+      "enum": null
+    },
+    "webhookPayloadContinuousHeartRate": {
+      "fields": [
+        {
+          "path": "event",
+          "type": "string",
+          "format": null,
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "user_id",
+          "type": "integer",
+          "format": "int64",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "date",
+          "type": "string",
+          "format": null,
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "timestamp",
+          "type": "string",
+          "format": "date-time",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "url",
+          "type": "string",
+          "format": "uri",
+          "reference": null,
+          "enum": null
+        }
+      ],
+      "itemsReference": null,
+      "enum": null
+    },
+    "webhookPayloadCircadianBedtime": {
+      "fields": [
+        {
+          "path": "event",
+          "type": "string",
+          "format": null,
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "user_id",
+          "type": "integer",
+          "format": "int64",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "from",
+          "type": "string",
+          "format": null,
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "to",
+          "type": "string",
+          "format": null,
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "timestamp",
+          "type": "string",
+          "format": "date-time",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "url",
+          "type": "string",
+          "format": "uri",
+          "reference": null,
+          "enum": null
+        }
+      ],
+      "itemsReference": null,
+      "enum": null
+    },
+    "webhookPayloadAlertness": {
+      "fields": [
+        {
+          "path": "event",
+          "type": "string",
+          "format": null,
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "user_id",
+          "type": "integer",
+          "format": "int64",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "from",
+          "type": "string",
+          "format": null,
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "to",
+          "type": "string",
+          "format": null,
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "timestamp",
+          "type": "string",
+          "format": "date-time",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "url",
+          "type": "string",
+          "format": "uri",
+          "reference": null,
+          "enum": null
+        }
+      ],
+      "itemsReference": null,
+      "enum": null
+    },
+    "webhookPayloadActivitySummary": {
+      "fields": [
+        {
+          "path": "event",
+          "type": "string",
+          "format": null,
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "user_id",
+          "type": "integer",
+          "format": "int64",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "date",
+          "type": "string",
+          "format": null,
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "timestamp",
+          "type": "string",
+          "format": "date-time",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "url",
+          "type": "string",
+          "format": "uri",
+          "reference": null,
+          "enum": null
+        }
+      ],
+      "itemsReference": null,
+      "enum": null
+    },
+    "webhookPayloadPhysicalInformation": {
+      "fields": [
+        {
+          "path": "event",
+          "type": "string",
+          "format": null,
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "user_id",
+          "type": "integer",
+          "format": "int64",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "timestamp",
+          "type": "string",
+          "format": "date-time",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "url",
+          "type": "string",
+          "format": "uri",
+          "reference": null,
+          "enum": null
+        }
+      ],
+      "itemsReference": null,
+      "enum": null
+    },
+    "webhookPing": {
+      "fields": [
+        {
+          "path": "timestamp",
+          "type": "string",
+          "format": "date-time",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "event",
+          "type": "string",
+          "format": null,
+          "reference": null,
+          "enum": [
+            "PING"
+          ]
+        }
+      ],
+      "itemsReference": null,
+      "enum": null
+    },
+    "webhookRequest": {
+      "fields": [
+        {
+          "path": "events",
+          "type": "array",
+          "format": null,
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "url",
+          "type": "string",
+          "format": "uri",
+          "reference": null,
+          "enum": null
+        }
+      ],
+      "itemsReference": null,
+      "enum": null
+    },
+    "webhookType": {
+      "fields": [],
+      "itemsReference": null,
+      "enum": [
+        "EXERCISE",
+        "SLEEP",
+        "CONTINUOUS_HEART_RATE",
+        "SLEEP_WISE_CIRCADIAN_BEDTIME",
+        "SLEEP_WISE_ALERTNESS",
+        "ACTIVITY_SUMMARY",
+        "PHYSICAL_INFORMATION"
+      ]
+    },
+    "zone": {
+      "fields": [
+        {
+          "path": "index",
+          "type": "integer",
+          "format": "int32",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "lower-limit",
+          "type": "integer",
+          "format": "int32",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "upper-limit",
+          "type": "integer",
+          "format": "int32",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "in-zone",
+          "type": "string",
+          "format": null,
+          "reference": null,
+          "enum": null
+        }
+      ],
+      "itemsReference": null,
+      "enum": null
+    },
+    "zones": {
+      "fields": [
+        {
+          "path": "zone",
+          "type": "array",
+          "format": null,
+          "reference": null,
+          "enum": null
+        }
+      ],
+      "itemsReference": null,
+      "enum": null
+    },
+    "sleep": {
+      "fields": [
+        {
+          "path": "polar_user",
+          "type": "string",
+          "format": null,
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "date",
+          "type": "string",
+          "format": "date",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "sleep_start_time",
+          "type": "string",
+          "format": "date-time",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "sleep_end_time",
+          "type": "string",
+          "format": "date-time",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "device_id",
+          "type": "string",
+          "format": null,
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "continuity",
+          "type": "number",
+          "format": "float",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "continuity_class",
+          "type": "integer",
+          "format": "int32",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "light_sleep",
+          "type": "integer",
+          "format": "int32",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "deep_sleep",
+          "type": "integer",
+          "format": "int32",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "rem_sleep",
+          "type": "integer",
+          "format": "int32",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "unrecognized_sleep_stage",
+          "type": "integer",
+          "format": "int32",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "sleep_score",
+          "type": "integer",
+          "format": "int32",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "total_interruption_duration",
+          "type": "integer",
+          "format": "int32",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "sleep_charge",
+          "type": "integer",
+          "format": "int32",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "sleep_goal",
+          "type": "integer",
+          "format": "int32",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "sleep_rating",
+          "type": "integer",
+          "format": "int32",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "short_interruption_duration",
+          "type": "integer",
+          "format": "int32",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "long_interruption_duration",
+          "type": "integer",
+          "format": "int32",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "sleep_cycles",
+          "type": "integer",
+          "format": "int32",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "group_duration_score",
+          "type": "number",
+          "format": "float",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "group_solidity_score",
+          "type": "number",
+          "format": "float",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "group_regeneration_score",
+          "type": "number",
+          "format": "float",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "hypnogram",
+          "type": "object",
+          "format": null,
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "heart_rate_samples",
+          "type": "object",
+          "format": null,
+          "reference": null,
+          "enum": null
+        }
+      ],
+      "itemsReference": null,
+      "enum": null
+    },
+    "nights": {
+      "fields": [
+        {
+          "path": "nights",
+          "type": "array",
+          "format": null,
+          "reference": null,
+          "enum": null
+        }
+      ],
+      "itemsReference": null,
+      "enum": null
+    },
+    "available-sleep": {
+      "fields": [
+        {
+          "path": "date",
+          "type": "string",
+          "format": "date",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "start_time",
+          "type": "string",
+          "format": "date-time",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "end_time",
+          "type": "string",
+          "format": "date-time",
+          "reference": null,
+          "enum": null
+        }
+      ],
+      "itemsReference": null,
+      "enum": null
+    },
+    "available-sleeps": {
+      "fields": [
+        {
+          "path": "available",
+          "type": "array",
+          "format": null,
+          "reference": null,
+          "enum": null
+        }
+      ],
+      "itemsReference": null,
+      "enum": null
+    },
+    "nightly-recharge": {
+      "fields": [
+        {
+          "path": "polar_user",
+          "type": "string",
+          "format": null,
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "date",
+          "type": "string",
+          "format": "date",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "heart_rate_avg",
+          "type": "integer",
+          "format": "int32",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "beat_to_beat_avg",
+          "type": "integer",
+          "format": "int32",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "heart_rate_variability_avg",
+          "type": "integer",
+          "format": "int32",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "breathing_rate_avg",
+          "type": "number",
+          "format": "float",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "nightly_recharge_status",
+          "type": "integer",
+          "format": "int32",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "ans_charge",
+          "type": "number",
+          "format": "float",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "ans_charge_status",
+          "type": "integer",
+          "format": "int32",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "hrv_samples",
+          "type": "object",
+          "format": null,
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "breathing_samples",
+          "type": "object",
+          "format": null,
+          "reference": null,
+          "enum": null
+        }
+      ],
+      "itemsReference": null,
+      "enum": null
+    },
+    "continuous-heartrate": {
+      "fields": [
+        {
+          "path": "polar_user",
+          "type": "string",
+          "format": null,
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "date",
+          "type": "string",
+          "format": "date",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "heart_rate_samples",
+          "type": "array",
+          "format": null,
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "heart_rate_samples[].heart_rate",
+          "type": "integer",
+          "format": null,
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "heart_rate_samples[].sample_time",
+          "type": "string",
+          "format": null,
+          "reference": null,
+          "enum": null
+        }
+      ],
+      "itemsReference": null,
+      "enum": null
+    },
+    "recharges": {
+      "fields": [
+        {
+          "path": "recharges",
+          "type": "array",
+          "format": null,
+          "reference": null,
+          "enum": null
+        }
+      ],
+      "itemsReference": null,
+      "enum": null
+    },
+    "alertness": {
+      "fields": [
+        {
+          "path": "grade",
+          "type": "number",
+          "format": "double",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "grade_validity_seconds",
+          "type": "integer",
+          "format": "int32",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "grade_type",
+          "type": "string",
+          "format": null,
+          "reference": null,
+          "enum": [
+            "GRADE_TYPE_UNKNOWN",
+            "GRADE_TYPE_PRIMARY",
+            "GRADE_TYPE_ADDITIONAL"
+          ]
+        },
+        {
+          "path": "grade_classification",
+          "type": "string",
+          "format": null,
+          "reference": null,
+          "enum": [
+            "GRADE_CLASSIFICATION_UNKNOWN",
+            "GRADE_CLASSIFICATION_WEAK",
+            "GRADE_CLASSIFICATION_FAIR",
+            "GRADE_CLASSIFICATION_STRONG",
+            "GRADE_CLASSIFICATION_EXCELLENT"
+          ]
+        },
+        {
+          "path": "validity",
+          "type": "string",
+          "format": null,
+          "reference": null,
+          "enum": [
+            "VALIDITY_UNKNOWN",
+            "VALIDITY_RESET",
+            "VALIDITY_NOT_VALID",
+            "VALIDITY_ESTIMATE",
+            "VALIDITY_VALID"
+          ]
+        },
+        {
+          "path": "sleep_inertia",
+          "type": "string",
+          "format": null,
+          "reference": null,
+          "enum": [
+            "SLEEP_INERTIA_UNKNOWN",
+            "SLEEP_INERTIA_NO_INERTIA",
+            "SLEEP_INERTIA_MILD",
+            "SLEEP_INERTIA_MODERATE",
+            "SLEEP_INERTIA_HEAVY"
+          ]
+        },
+        {
+          "path": "sleep_type",
+          "type": "string",
+          "format": null,
+          "reference": null,
+          "enum": [
+            "SLEEP_TYPE_UNKNOWN",
+            "SLEEP_TYPE_PRIMARY",
+            "SLEEP_TYPE_SECONDARY",
+            "SLEEP_TYPE_ARTIFICIAL"
+          ]
+        },
+        {
+          "path": "result_type",
+          "type": "string",
+          "format": null,
+          "reference": null,
+          "enum": [
+            "ALERTNESS_TYPE_UNKNOWN",
+            "ALERTNESS_TYPE_PREDICTION",
+            "ALERTNESS_TYPE_HISTORY"
+          ]
+        },
+        {
+          "path": "period_start_time",
+          "type": "string",
+          "format": "date-time",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "period_end_time",
+          "type": "string",
+          "format": "date-time",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "sleep_period_start_time",
+          "type": "string",
+          "format": "date-time",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "sleep_period_end_time",
+          "type": "string",
+          "format": "date-time",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "sleep_timezone_offset_minutes",
+          "type": "integer",
+          "format": "int32",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "hourly_data",
+          "type": "array",
+          "format": null,
+          "reference": null,
+          "enum": null
+        }
+      ],
+      "itemsReference": null,
+      "enum": null
+    },
+    "circadian-bedtime": {
+      "fields": [
+        {
+          "path": "validity",
+          "type": "string",
+          "format": null,
+          "reference": null,
+          "enum": [
+            "VALIDITY_UNKNOWN",
+            "VALIDITY_RESET",
+            "VALIDITY_NOT_VALID",
+            "VALIDITY_ESTIMATE",
+            "VALIDITY_VALID"
+          ]
+        },
+        {
+          "path": "quality",
+          "type": "string",
+          "format": null,
+          "reference": null,
+          "enum": [
+            "CIRCADIAN_BEDTIME_QUALITY_UNKNOWN",
+            "CIRCADIAN_BEDTIME_QUALITY_WEAK",
+            "CIRCADIAN_BEDTIME_QUALITY_COMPROMISED",
+            "CIRCADIAN_BEDTIME_QUALITY_CLEARLY_RECOGNIZABLE"
+          ]
+        },
+        {
+          "path": "result_type",
+          "type": "string",
+          "format": null,
+          "reference": null,
+          "enum": [
+            "CIRCADIAN_BEDTIME_TYPE_UNKNOWN",
+            "CIRCADIAN_BEDTIME_TYPE_PREDICTION",
+            "CIRCADIAN_BEDTIME_TYPE_HISTORY"
+          ]
+        },
+        {
+          "path": "period_start_time",
+          "type": "string",
+          "format": "date-time",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "period_end_time",
+          "type": "string",
+          "format": "date-time",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "preferred_sleep_period_start_time",
+          "type": "string",
+          "format": "date-time",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "preferred_sleep_period_end_time",
+          "type": "string",
+          "format": "date-time",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "sleep_gate_start_time",
+          "type": "string",
+          "format": "date-time",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "sleep_gate_end_time",
+          "type": "string",
+          "format": "date-time",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "sleep_timezone_offset_minutes",
+          "type": "integer",
+          "format": "int32",
+          "reference": null,
+          "enum": null
+        }
+      ],
+      "itemsReference": null,
+      "enum": null
+    },
+    "alertness-hourly-data": {
+      "fields": [
+        {
+          "path": "validity",
+          "type": "string",
+          "format": null,
+          "reference": null,
+          "enum": [
+            "VALIDITY_UNKNOWN",
+            "VALIDITY_RESET",
+            "VALIDITY_NOT_VALID",
+            "VALIDITY_ESTIMATE",
+            "VALIDITY_VALID"
+          ]
+        },
+        {
+          "path": "alertness_level",
+          "type": "string",
+          "format": null,
+          "reference": null,
+          "enum": [
+            "ALERTNESS_LEVEL_UNKNOWN",
+            "ALERTNESS_LEVEL_MINIMAL",
+            "ALERTNESS_LEVEL_VERY_LOW",
+            "ALERTNESS_LEVEL_LOW",
+            "ALERTNESS_LEVEL_HIGH",
+            "ALERTNESS_LEVEL_VERY_HIGH"
+          ]
+        },
+        {
+          "path": "start_time",
+          "type": "string",
+          "format": "date-time",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "end_time",
+          "type": "string",
+          "format": "date-time",
+          "reference": null,
+          "enum": null
+        }
+      ],
+      "itemsReference": null,
+      "enum": null
+    },
+    "body-temperature-period": {
+      "fields": [
+        {
+          "path": "source_device_id",
+          "type": "string",
+          "format": null,
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "measurement_type",
+          "type": "string",
+          "format": null,
+          "reference": null,
+          "enum": [
+            "TM_UNKNOWN",
+            "TM_SKIN_TEMPERATURE",
+            "TM_CORE_TEMPERATURE"
+          ]
+        },
+        {
+          "path": "sensor_location",
+          "type": "string",
+          "format": null,
+          "reference": null,
+          "enum": [
+            "SL_UNKNOWN",
+            "SL_DISTAL",
+            "SL_PROXIMAL"
+          ]
+        },
+        {
+          "path": "start_time",
+          "type": "string",
+          "format": "date-time",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "end_time",
+          "type": "string",
+          "format": "date-time",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "modified_time",
+          "type": "string",
+          "format": "date-time",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "samples",
+          "type": "array",
+          "format": null,
+          "reference": null,
+          "enum": null
+        }
+      ],
+      "itemsReference": null,
+      "enum": null
+    },
+    "body-temperature-sample": {
+      "fields": [
+        {
+          "path": "temperature_celsius",
+          "type": "number",
+          "format": "float",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "recording_time_delta_milliseconds",
+          "type": "integer",
+          "format": "int64",
+          "reference": null,
+          "enum": null
+        }
+      ],
+      "itemsReference": null,
+      "enum": null
+    },
+    "skin-temperature": {
+      "fields": [
+        {
+          "path": "sleep_time_skin_temperature_celsius",
+          "type": "number",
+          "format": "float",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "deviation_from_baseline_celsius",
+          "type": "number",
+          "format": "float",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "sleep_date",
+          "type": "string",
+          "format": "date",
+          "reference": null,
+          "enum": null
+        }
+      ],
+      "itemsReference": null,
+      "enum": null
+    },
+    "skin-contact-period": {
+      "fields": [
+        {
+          "path": "source_device_id",
+          "type": "string",
+          "format": null,
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "start_time",
+          "type": "string",
+          "format": "date-time",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "end_time",
+          "type": "string",
+          "format": "date-time",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "modified_time",
+          "type": "string",
+          "format": "date-time",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "skin_contact_changes",
+          "type": "array",
+          "format": null,
+          "reference": null,
+          "enum": null
+        }
+      ],
+      "itemsReference": null,
+      "enum": null
+    },
+    "skin-contact-change": {
+      "fields": [
+        {
+          "path": "skin_contact",
+          "type": "boolean",
+          "format": null,
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "recording_time_delta_milliseconds",
+          "type": "integer",
+          "format": "int64",
+          "reference": null,
+          "enum": null
+        }
+      ],
+      "itemsReference": null,
+      "enum": null
+    },
+    "ecg-test-result": {
+      "fields": [
+        {
+          "path": "source_device_id",
+          "type": "string",
+          "format": null,
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "test_time",
+          "type": "integer",
+          "format": "int64",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "time_zone_offset",
+          "type": "integer",
+          "format": "int32",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "average_heart_rate_bpm",
+          "type": "integer",
+          "format": "int32",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "heart_rate_variability_ms",
+          "type": "number",
+          "format": "float",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "heart_rate_variability_level",
+          "type": "string",
+          "format": null,
+          "reference": null,
+          "enum": [
+            "ECG_HRV_LEVEL_NO_BASELINE",
+            "ECG_HRV_LEVEL_BELOW_USUAL",
+            "ECG_HRV_LEVEL_USUAL",
+            "ECG_HRV_LEVEL_ABOVE_USUAL"
+          ]
+        },
+        {
+          "path": "rri_ms",
+          "type": "number",
+          "format": "float",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "pulse_transit_time_systolic_ms",
+          "type": "number",
+          "format": "float",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "pulse_transit_time_diastolic_ms",
+          "type": "number",
+          "format": "float",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "pulse_transit_time_quality_index",
+          "type": "number",
+          "format": "float",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "samples",
+          "type": "array",
+          "format": null,
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "quality_measurements",
+          "type": "array",
+          "format": null,
+          "reference": null,
+          "enum": null
+        }
+      ],
+      "itemsReference": null,
+      "enum": null
+    },
+    "ecg-sample": {
+      "fields": [
+        {
+          "path": "recording_time_delta_ms",
+          "type": "integer",
+          "format": "int32",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "amplitude_mv",
+          "type": "number",
+          "format": "float",
+          "reference": null,
+          "enum": null
+        }
+      ],
+      "itemsReference": null,
+      "enum": null
+    },
+    "quality-measurement": {
+      "fields": [
+        {
+          "path": "recording_time_delta_ms",
+          "type": "integer",
+          "format": "int32",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "quality_level",
+          "type": "string",
+          "format": null,
+          "reference": null,
+          "enum": [
+            "ECG_QUALITY_UNKNOWN",
+            "ECG_QUALITY_NO_CONTACT",
+            "ECG_QUALITY_LOW",
+            "ECG_QUALITY_HIGH"
+          ]
+        }
+      ],
+      "itemsReference": null,
+      "enum": null
+    },
+    "spo2-test-result": {
+      "fields": [
+        {
+          "path": "source_device_id",
+          "type": "string",
+          "format": null,
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "test_time",
+          "type": "integer",
+          "format": "int64",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "time_zone_offset",
+          "type": "integer",
+          "format": "int32",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "test_status",
+          "type": "string",
+          "format": null,
+          "reference": null,
+          "enum": [
+            "SPO2_TEST_PASSED",
+            "SPO2_TEST_INCONCLUSIVE_TOO_LOW_QUALITY_IN_SAMPLES",
+            "SPO2_TEST_INCONCLUSIVE_TOO_LOW_OVERALL_QUALITY",
+            "SPO2_TEST_INCONCLUSIVE_TOO_MANY_MISSING_SAMPLES"
+          ]
+        },
+        {
+          "path": "blood_oxygen_percent",
+          "type": "integer",
+          "format": "int32",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "spo2_class",
+          "type": "string",
+          "format": null,
+          "reference": null,
+          "enum": [
+            "SPO2_CLASS_UNKNOWN",
+            "SPO2_CLASS_VERY_LOW",
+            "SPO2_CLASS_LOW",
+            "SPO2_CLASS_NORMAL"
+          ]
+        },
+        {
+          "path": "spo2_value_deviation_from_baseline",
+          "type": "string",
+          "format": null,
+          "reference": null,
+          "enum": [
+            "DEVIATION_NO_BASELINE",
+            "DEVIATION_BELOW_USUAL",
+            "DEVIATION_USUAL",
+            "DEVIATION_ABOVE_USUAL"
+          ]
+        },
+        {
+          "path": "spo2_quality_average_percent",
+          "type": "number",
+          "format": "float",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "average_heart_rate_bpm",
+          "type": "integer",
+          "format": "int32",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "heart_rate_variability_ms",
+          "type": "number",
+          "format": "float",
+          "reference": null,
+          "enum": null
+        },
+        {
+          "path": "spo2_hrv_deviation_from_baseline",
+          "type": "string",
+          "format": null,
+          "reference": null,
+          "enum": [
+            "DEVIATION_NO_BASELINE",
+            "DEVIATION_BELOW_USUAL",
+            "DEVIATION_USUAL",
+            "DEVIATION_ABOVE_USUAL"
+          ]
+        },
+        {
+          "path": "altitude_meters",
+          "type": "number",
+          "format": "float",
+          "reference": null,
+          "enum": null
+        }
+      ],
+      "itemsReference": null,
+      "enum": null
+    }
+  },
+  "retention": {
+    "exercises": "Only Flow uploads within 30 days and after app registration",
+    "sleepNightlyRechargeSnapshots": "28 days",
+    "activities": "From within 365 days; request windows bounded to 28 inclusive dates",
+    "biosensingSleepWise": "28-day default windows and explicit bounded range helpers; actual availability depends on supported device/firmware/consent",
+    "cardioHistoryHelpers": "1..180 days / 1..6 months"
+  },
+  "lifecycle": {
+    "registration": "Require existing by default; optional explicit host-owned member-ID callback may register missing user",
+    "oauth": "Single-use durable state and S256 by default; support unadvertised by Polar and remains unverified. No silent fallback. Token endpoint Basic auth. No refresh grant implemented/advertised; expiry/revocation requires reauthorization. Contradictory expires_in/non-expiry docs: honor returned expiry conservatively.",
+    "deletion": "Explicit remote unregister revokes token; separate local disconnect. Missing list data never becomes a deletion.",
+    "legacy": "Explicit transaction create/read/commit; commits never occur during polling",
+    "webhooks": "One app-wide webhook; explicit CRUD/activate/deactivate, raw HMAC verification, bounded signed timestamp age and durable dedupe; PING handled separately",
+    "exports": "All six modern/legacy FIT/GPX/TCX endpoints implemented with an explicit bounded/quota/policy host byte hook; no automatic file downloads"
+  },
+  "validation": {
+    "status": "implemented-fixture-tested; live validation pending",
+    "liveOAuth": false,
+    "realAccountOrHardware": false,
+    "credentialsNeeded": [
+      "Polar client ID/secret and registered redirect",
+      "Consenting Polar Flow user and supported synced device",
+      "Webhook endpoint and saved signature_secret_key for live event validation"
+    ],
+    "remainingAvailableOperations": [],
+    "testCount": 21,
+    "totalJavaScriptTests": 391,
+    "results": "391 JavaScript tests passed: 21 Polar AccessLink tests plus 370 existing checks. Strict dependency-free ESM/declarations and public consumer imports passed; standalone synthetic SQLite example passed. Full 61-schema-route matrix plus both OAuth operations audited (76 schemas / 367 field paths). Actual SQLite workers test 17 data branches, exact subject/member binding, dates/cursors, HMAC/event routing/deduplication/policy, paired quota headers, PATCH, empty acknowledgements, raw quality/status fields and binary copy/limits. Live OAuth/PKCE acceptance, registrations/consents, webhook setup/delivery, export host transport/files and physical devices remain unverified.",
+    "publicTypecheck": true,
+    "syntheticExample": true,
+    "packaging": {
+      "files": 164,
+      "apiDeclarationsGuideAuditIconExampleIncluded": true,
+      "temporaryToolsAndCredentialsExcluded": true,
+      "published": false
+    }
+  }
+}

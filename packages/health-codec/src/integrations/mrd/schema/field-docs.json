@@ -1,0 +1,155 @@
+{
+  "EncodingCounters": {
+    "kspaceEncodeStep1": "Phase encoding line",
+    "kspaceEncodeStep2": "Partition encoding",
+    "average": "Signal average",
+    "slice": "Slice number (multi-slice 2D)",
+    "contrast": "Echo number in multi-echo",
+    "phase": "Cardiac phase",
+    "repetition": "Counter in repeated/dynamic acquisitions",
+    "set": "Sets of different preparation, e.g. flow encoding, diffusion weighting",
+    "segment": "Counter for segmented acquisitions",
+    "user": "User-defined counters"
+  },
+  "AcquisitionHeader": {
+    "flags": "A bit mask of common attributes applicable to individual acquisition",
+    "idx": "Encoding loop counters",
+    "measurementUid": "Unique ID corresponding to the readout",
+    "scanCounter": "Zero-indexed incrementing counter for readouts",
+    "acquisitionCenterFrequency": "Acquisition center frequency in Hz",
+    "acquisitionTimeStampNs": "Clock time stamp (e.g. nanoseconds since midnight)",
+    "physiologyTimeStampNs": "Time stamps relative to physiological triggering in nanoseconds",
+    "channelOrder": "Channel numbers",
+    "discardPre": "Number of readout samples to be discarded at the beginning\n      (e.g. if the ADC is active during gradient events)\n    ",
+    "discardPost": "Number of readout samples to be discarded at the end\n      (e.g. if the ADC is active during gradient events)\n    ",
+    "centerSample": "Index of the readout sample corresponing to k-space center (zero indexed)",
+    "encodingSpaceRef": "Indexed reference to the encoding spaces enumerated in the MRD Header",
+    "sampleTimeNs": "Readout bandwidth, as time between samples in nanoseconds",
+    "position": "Center of the excited volume, in LPS coordinates relative to isocenter in millimeters",
+    "readDir": "Directional cosine of readout/frequency encoding",
+    "phaseDir": "Directional cosine of phase encoding (2D)",
+    "sliceDir": "Directional cosine of slice normal, i.e. cross-product of read_dir and phase_dir",
+    "patientTablePosition": "Offset position of the patient table, in LPS coordinates",
+    "userInt": "User-defined integer parameters",
+    "userFloat": "User-defined float parameters"
+  },
+  "Acquisition": {
+    "head": "Acquisition header",
+    "data": "Raw k-space samples array",
+    "phase": "Phase offset array as optional field",
+    "trajectory": "Trajectory array"
+  },
+  "AcquisitionPrototype": {
+    "head": "Acquisition header template",
+    "dataSampleCounts": "Sample counts by coil"
+  },
+  "ImageHeader": {
+    "flags": "A bit mask of common attributes applicable to individual images",
+    "measurementUid": "Unique ID corresponding to the image",
+    "fieldOfView": "Physical size (in mm) in each of the 3 dimensions in the image",
+    "position": "Center of the excited volume, in LPS coordinates relative to isocenter in millimeters",
+    "colDir": "Directional cosine of readout/frequency encoding",
+    "lineDir": "Directional cosine of phase encoding (2D)",
+    "sliceDir": "Directional cosine of 3D phase encoding direction",
+    "patientTablePosition": "Offset position of the patient table, in LPS coordinates",
+    "average": "Signal average",
+    "slice": "Slice number (multi-slice 2D)",
+    "contrast": "Echo number in multi-echo",
+    "phase": "Cardiac phase",
+    "repetition": "Counter in repeated/dynamic acquisitions",
+    "set": "Sets of different preparation, e.g. flow encoding, diffusion weighting",
+    "acquisitionTimeStampNs": "Clock time stamp (e.g. nanoseconds since midnight)",
+    "physiologyTimeStampNs": "Time stamps relative to physiological triggering in nanoseconds, e.g. ECG, pulse oximetry, respiratory",
+    "imageType": "Interpretation type of the image",
+    "imageIndex": "Image index number within a series of images, corresponding to DICOM InstanceNumber (0020,0013)",
+    "imageSeriesIndex": "Series index, used to separate images into different series, corresponding to DICOM SeriesNumber (0020,0011)",
+    "userInt": "User-defined int parameters",
+    "userFloat": "User-defined float parameters"
+  },
+  "Image": {
+    "head": "Image header",
+    "data": "Image data array",
+    "meta": "Meta attributes"
+  },
+  "Waveform": {
+    "flags": "Bit field of flags. Currently unused",
+    "measurementUid": "Unique ID for this measurement",
+    "scanCounter": "Number of the acquisition after this waveform",
+    "timeStampNs": "Starting timestamp of this waveform",
+    "sampleTimeNs": "Time between samples in nanoseconds",
+    "waveformId": "ID matching the waveform in the MRD header",
+    "data": "Waveform sample array"
+  },
+  "ReconBuffer": {
+    "data": "Buffered Acquisition data",
+    "trajectory": "Buffered Trajectory data",
+    "density": "Buffered Density weights",
+    "headers": "Buffered AcquisitionHeaders",
+    "sampling": "Sampling details for these Acquisitions"
+  },
+  "PulseqDefinitions": {
+    "gradientRasterTime": "Default raster time (dwell time) of the shaped gradient events, specified in seconds",
+    "radiofrequencyRasterTime": "Default raster time (dwell time) of the radio-frequency pulse shapes, specified in seconds",
+    "adcRasterTime": "The value defining the alignment of the ADC dwell times.\n    ADC dwell time must be integer multiple of the specified adcRasterTime.\n    adcRasterTime is specified in seconds\n    ",
+    "blockDurationRaster": "The value defining the alignment of the block durations, specified in seconds;\n    the physical block duration must be integer multiple of the specified blockDurationRaster.\n    Block duration in the blocks section are specified in the units of blockDurationRaster\n    ",
+    "name": "Human-readable name of the sequence",
+    "fov": "Field of view specified in meters.",
+    "totalDuration": "Total duration of the sequence is seconds"
+  },
+  "PulseqBlock": {
+    "id": "ID of the sequence block",
+    "duration": "Duration of the block in units of Definitions.blockDurationRaster",
+    "rf": "ID of the RF event",
+    "gx": "ID of the gradient event on the X channel",
+    "gy": "ID of the gradient event on the Y channel",
+    "gz": "ID of the gradient event on the Z channel",
+    "adc": "ID of the ADC event",
+    "ext": "ID of the extension table entry"
+  },
+  "PulseqRFEvent": {
+    "id": "ID of the RF event",
+    "amp": "Peak amplitude in Hz",
+    "magId": "Shape ID for the magnitude profile",
+    "phaseId": "Shape ID for the phase profile",
+    "timeId": "Shape ID for the time sampling points, specified in the units of\n    RadiofrequencyRasterTime.\n    0 means default time raster\n    ",
+    "center": "Time point in microseconds relative to the beginning of\n    the RF shape at which the effective rotation takes place\n    ",
+    "delay": "Delay before starting the RF pulse, specified in microseconds",
+    "freqPPM": "Frequency offset relative to the main system's frequency,\n    specified in parts per million (ppm)\n    ",
+    "phasePPM": "Phase offset proportional to the main system's frequency,\n    specified in rad/MHz\n    ",
+    "freqOffset": "Frequency offset in absolute units, specified in Hz",
+    "phaseOffset": "Phase offset in absolute units, specified in radians"
+  },
+  "PulseqArbitraryGradient": {
+    "id": "ID of the gradient event. Must be unique among all arbitrary and trapezoidal gradient events.",
+    "amp": "Peak amplitude in Hz/m",
+    "first": "The amplitude at the start of the gradient.",
+    "last": "The amplitude at the end of the gradient.",
+    "shapeId": "Shape ID for the gradient shape",
+    "timeId": "Shape ID for the time sampling points, specified in the units of GradientRasterTime.\n    0 means default time raster, -1 means 1/2 of the default time raster (gradient oversampling case).\n    ",
+    "delay": "Delay before starting the gradient, specified in microseconds"
+  },
+  "PulseqTrapezoidalGradient": {
+    "id": "ID of the gradient event. Must be unique among all arbitrary and trapezoidal gradient events.",
+    "amp": "Peak amplitude in Hz/m",
+    "rise": "Rise time of the trapezoid in microseconds",
+    "flat": "Flat-top time of the trapezoid in microseconds",
+    "fall": "Fall time of the trapezoid in microseconds",
+    "delay": "Delay before starting the gradient, specified in microseconds"
+  },
+  "PulseqADCEvent": {
+    "id": "ID of the ADC event",
+    "num": "Number of samples",
+    "dwell": "The ADC dwell time, specified in nanoseconds",
+    "delay": "Delay between start of block and first sample, specified in microseconds",
+    "freqPPM": "Frequency offset of the ADC receiver relative to the system frequency,\n    specified in parts per million (ppm)\n    ",
+    "phasePPM": "Phase offset of the ADC receiver proportional to the system frequency,\n    specified in rad/MHz\n    ",
+    "freq": "Frequency offset of the ADC receiver in absolute units, specified in Hz",
+    "phase": "Phase offset in absolute units, specified in radians",
+    "phaseShapeId": "The shape ID"
+  },
+  "PulseqShape": {
+    "id": "ID of the shape",
+    "numSamples": "Number of samples of the uncompressed shape",
+    "data": "Samples of the (potentially) compressed shape. See the Pulseq specification for compression details.\n    In the spec, this should be float32, but PyPulseq uses float64.\n    "
+  }
+}

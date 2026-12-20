@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "id": "epic",
+  "name": "Epic standards-facing FHIR R4 route",
+  "kind": "integration",
+  "guide": "../../../EPIC.md",
+  "routes": [
+    {
+      "kind": "cloud",
+      "status": "Canonical FHIR R4 standards client reuse implemented; proprietary Epic APIs, registration and actual tenant/API acceptance remain pending",
+      "sources": [
+        "client.ts"
+      ],
+      "entrypoints": [
+        "health-codec/clinical/epic"
+      ]
+    }
+  ],
+  "shared": [
+    {
+      "path": "../fhir/client.ts",
+      "description": "One canonical standards HTTP client; no duplicated Epic-native HTTP implementation"
+    }
+  ],
+  "commonHandles": [],
+  "access": {
+    "kind": "protocol",
+    "description": "Use the canonical FHIR client/fhirDevice with explicit patient/code mapping; Epic registration and site scopes remain host-owned."
+  }
+}

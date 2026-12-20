@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "id": "synchroni",
+  "name": "Synchroni EEG / ECG models",
+  "kind": "integration",
+  "guide": "../../../SYNCHRONI.md",
+  "routes": [
+    {
+      "kind": "native",
+      "status": "Typed SDK5.23 bindings and actual synthetic playback implemented; native EEG/ECG queue pairing does not establish hardware synchronization; physical/vendor runtime acceptance pending",
+      "sources": [
+        "../../../../health-codec-node/src/integrations/synchroni/brainflow.mjs"
+      ],
+      "entrypoints": [
+        "health-codec-node/profiles"
+      ]
+    }
+  ],
+  "shared": [
+    {
+      "path": "../../../../health-codec-node/src/integrations/brainflow/profiles.mjs",
+      "description": "Shared owned native process, selector/version/descriptor validation, demand-driven typed getters and bounded gateway"
+    }
+  ],
+  "commonHandles": [
+    {
+      "name": "brainFlowProfileDevice",
+      "source": "../../../../health-codec-node/src/integrations/brainflow/profiles.mjs",
+      "import": "health-codec-node/profiles"
+    }
+  ]
+}

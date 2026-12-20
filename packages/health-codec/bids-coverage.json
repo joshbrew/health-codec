@@ -1,0 +1,236 @@
+{
+  "schemaVersion": 1,
+  "id": "bids",
+  "reviewedAt": "2026-10-24",
+  "status": "implemented metadata/provenance boundary;full BIDS validator and actual producer acceptance pending",
+  "publicImports": [
+    "health-codec/files/bids"
+  ],
+  "sourceAudit": {
+    "version": "1.11.2",
+    "schemaVersion": "2.0.0",
+    "commit": "fbe1af9aa1fa1bb32811d0e5f4be4bee3130bc3b",
+    "schemaUrl": "https://bids-specification.readthedocs.io/en/v1.11.2/schema.json",
+    "schemaSha256": "cf327a82ac629e2c0cbae0d4a52b9a1fdc148db437c50d1f7229a915e3f2575c",
+    "license": "CC BY 4.0 — BIDS Contributors",
+    "licenseSource": "https://github.com/bids-standard/bids-specification/blob/fbe1af9aa1fa1bb32811d0e5f4be4bee3130bc3b/LICENSE",
+    "bundled": [
+      {
+        "path": "src/integrations/bids/schema.json",
+        "sha256": "a302447480a7aa7596637b0b2a4e4a66dd373d63f415308bcab9029b2df4d963"
+      },
+      {
+        "path": "src/integrations/bids/LICENSE",
+        "sha256": "91d38a3defa044ca6c20417e19a232068e824d3de575014d0ad4cc833bc99cc7"
+      }
+    ],
+    "normativeCorrections": [
+      {
+        "field": "Container",
+        "occurrences": 2,
+        "compiledSchemaKeys": [
+          "ContainerType",
+          "ContainerTag",
+          "ContainerURI"
+        ],
+        "normativeKeys": [
+          "Type",
+          "Tag",
+          "URI"
+        ],
+        "source": "https://bids-specification.readthedocs.io/en/v1.11.2/modality-agnostic-files/dataset-description.html"
+      }
+    ],
+    "reproduction": [
+      "node scripts/import-bids-schema.mjs SOURCE_SCHEMA --check",
+      "node scripts/generate-bids.mjs --check"
+    ],
+    "referenceBoundary": "Published inheritance example plus synthetic edge cases;no upstream validator invocation,real producer/patient/scanner or vendor acceptance claimed"
+  },
+  "coverage": {
+    "schemaDefinitions": 451,
+    "typedMetadataFields": 441,
+    "typedEntities": 35,
+    "canonicalNativeTools": ".api",
+    "nativeMethods": [
+      "metadata",
+      "associated",
+      "reference",
+      "file",
+      "close"
+    ],
+    "commonHandles": [
+      "setup",
+      "getImaging",
+      "stream(imaging)",
+      "disconnect"
+    ],
+    "formats": [
+      "strict UTF-8 JSON metadata",
+      "explicit BIDS entity/suffix filenames",
+      "inert BIDS URI descriptors",
+      "nearest simple sidecar selection"
+    ],
+    "raw": "Owned exact source JSON bytes plus frozen parsed native values and per-field source/override chains",
+    "inheritance": "Exact entity values,root-to-leaf shallow JSON keys,one applicable sidecar per directory level;ambiguity rejects",
+    "backendPolicy": "Zero runtime dependencies/no filesystem/network imports/no auto-download;host sources and workers explicit",
+    "runtimeValidationBytes": 59726
+  },
+  "limits": {
+    "maxFiles": {
+      "default": 10000,
+      "max": 100000
+    },
+    "maxPathBytes": {
+      "default": 4194304,
+      "max": 33554432
+    },
+    "maxJsonBytes": {
+      "default": 1048576,
+      "max": 16777216
+    },
+    "maxTotalJsonBytes": {
+      "default": 8388608,
+      "max": 67108864
+    },
+    "maxValues": {
+      "default": 100000,
+      "max": 1000000
+    },
+    "maxDepth": {
+      "default": 32,
+      "max": 64
+    },
+    "timeoutMs": {
+      "default": 30000,
+      "max": 120000
+    },
+    "pathComponents": 64,
+    "pathCodeUnits": 4096,
+    "pending": 1
+  },
+  "validation": {
+    "newCoreChecks": 53,
+    "newHttpWorkerChecks": 2,
+    "affectedCoreChecks": 50,
+    "focusedChecks": 105,
+    "passed": 105,
+    "failed": 0,
+    "skipped": 0,
+    "strictConsumerTypes": "passed",
+    "generation": "all metadata variants accounted for,source audit and offline generation checks passed",
+    "http": "real authenticated loopback direct/worker HTTP with common getters,finite streams,raw JSON and provenance",
+    "packageBoundaries": {
+      "imports": 128,
+      "installedPackages": 3,
+      "optionalBackends": 0,
+      "httpHosts": 2,
+      "isolatedNativeDrivers": 2,
+      "explicitMissingBackendChecks": 6,
+      "niftiFileWorkers": 2,
+      "ismrmrdFileWorkers": 1,
+      "ismrmrdTcpWorkers": 1,
+      "mrdFileWorkers": 1,
+      "mrdTcpWorkers": 1,
+      "metadataMapTransport": true,
+      "bidsMetadataResolver": true,
+      "explicitHdf5RuntimeGate": true,
+      "hdf5NativeContainers": 0,
+      "typedMrdXmlParsers": 2,
+      "implicitDownloads": 0,
+      "evidence": ".temp/bids-isolated-install.txt"
+    },
+    "icons": 72,
+    "example": "offline synthetic metadata example passed"
+  },
+  "remaining": [
+    "Full BIDS validator/selectors/format/cross-field checks and TSV modality semantics",
+    "Native source snapshot/ownership/authentication/de-identification and sharing policy remain host-owned",
+    "Explicit directory walkers and dedicated metadata workers are not bundled;existing selected server worker verified",
+    "Automatic link retrieval is deliberately not implemented;named bases require host resolution/access policy",
+    "Binary payload decoding/decompression/geometry/calibration remain separate selected readers",
+    "Actual producer datasets and vendor/platform/site acceptance"
+  ],
+  "implementationFiles": [
+    {
+      "path": "src/integrations/bids/types.ts",
+      "sha256": "edf5332ea1cb2938cdd203daacde43e0638e3a14539285bdabbf654734db7d23"
+    },
+    {
+      "path": "src/integrations/bids/model.ts",
+      "sha256": "4f0f757e197fd1494f045b2bbbaaabf8b865f8631a3c091d729c70404d79cee9"
+    },
+    {
+      "path": "src/integrations/bids/runtime.ts",
+      "sha256": "5bf5c3644d0dd3c48a46fe1fa1ad34d6b46646874b63ffcd49206da6345752a1"
+    },
+    {
+      "path": "src/integrations/bids/schema.ts",
+      "sha256": "69d44300990abae6aa88c4ebb19a751f9920b66342802f1d7cc3f157f7257ffc"
+    },
+    {
+      "path": "src/integrations/bids/json.ts",
+      "sha256": "652b01374e3f647eb14f56aa9b27e96c5ebd2fc7af761006eafc2f993f1df1cf"
+    },
+    {
+      "path": "src/integrations/bids/path.ts",
+      "sha256": "b80786ffa3cd2113155af75be54eb763b84413890ef28f34ae1b78720675ce36"
+    },
+    {
+      "path": "src/integrations/bids/dataset.ts",
+      "sha256": "458a7bb5db98ab411ad7ceddc05ad5f5c52a75389cf7b8597008080ae57904e6"
+    },
+    {
+      "path": "src/integrations/bids/device.ts",
+      "sha256": "819adca686cd683efa4aa62731bc99ac41fc4f006b32484710a02fd75dc40c56"
+    },
+    {
+      "path": "src/integrations/bids/integration.json",
+      "sha256": "7cefd27d26abe49f62a5e5802d99eafee280df551bcd9faa4ec1304580fae95d"
+    },
+    {
+      "path": "src/integrations/bids/README.md",
+      "sha256": "ffb31f24fd13ea56d0c9a5d26cbb06fe8dab442b5a749eb241c1ce2ce85363eb"
+    },
+    {
+      "path": "src/files/bids.ts",
+      "sha256": "cf2cedbb4ebdaa158cd9fcbba5028c74d5d0a9bf6bcfbac0196f99e761e233a5"
+    },
+    {
+      "path": "scripts/generate-bids.mjs",
+      "sha256": "33d3ebcb65b70b288c558ac25ae7376ebf772591966e90eeaec85f0d13f1e562"
+    },
+    {
+      "path": "scripts/import-bids-schema.mjs",
+      "sha256": "66ffec189de96c65e9b3bb9662a27898d4c47489eeb617351dd5cd9592b75656"
+    },
+    {
+      "path": "scripts/check-bids.mjs",
+      "sha256": "a78e1c016f476f600c791f9c860104680495f929750224e83bc3f2c6fb89beea"
+    },
+    {
+      "path": "BIDS.md",
+      "sha256": "b6cfd39d974cfabe270bcc530d6971085ce2e2e67b5a801fdf74e6cc6551f887"
+    },
+    {
+      "path": "tests/bids.test.mjs",
+      "sha256": "6807bc3939461139e755a850e80e204e387bb6dedc637875c8cec1c20005a576"
+    },
+    {
+      "path": "tests/consumer-bids.ts",
+      "sha256": "cef98ee07f2f331aa0c4a841a147df9deefeca2e3ca7bf0332f9c1092c8bdfe2"
+    },
+    {
+      "path": "examples/bids-metadata.mjs",
+      "sha256": "20c3e6855051fac84cd0ca816ac601fc45ceede25655fc9956c78bc698453270"
+    },
+    {
+      "path": "../health-codec-node/tests/bids-server.test.mjs",
+      "sha256": "880ef4429589e3fc7adc15572251e0cdf1ee705f5cf297dfccd67e058ddcc9b7"
+    },
+    {
+      "path": "../health-codec-node/tests/bids-server-fixture.mjs",
+      "sha256": "b99c2f55975d489ac951773b5eaa0bdc744fc66d068d665b7487de4a35afdd83"
+    }
+  ]
+}

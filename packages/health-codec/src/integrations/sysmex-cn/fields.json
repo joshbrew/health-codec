@@ -1,0 +1,782 @@
+{
+  "source": "Sysmex CN-6000/CN-3000,CN-6500/CN-3500 ASTM Host Interface Specifications,Revision9.03,December8,2025",
+  "url": "https://doclib.siemens-healthineers.com/rest/v1/view?document-id=1178778",
+  "sha256": "57675720a29025d367a4296998fd8c429bd4974e63d5c1960fe52279b74f904f",
+  "pages": 171,
+  "bodyDate": "2025-12-08",
+  "mapping": "Original factual CN-specific analyzer-to-host field inventory. Selected CR-terminated E1394-97 application reports and host-configured ISO-8859-1. Source PDF/vendor software not redistributed. Physical model/firmware/site acceptance pending.",
+  "records": {
+    "header": {
+      "pages": [
+        25,
+        26
+      ],
+      "fields": [
+        {
+          "name": "recordType",
+          "position": 1,
+          "doc": "Fixed uppercase H."
+        },
+        {
+          "name": "delimiters",
+          "position": 2,
+          "doc": "Fixed field |,repeat ASCII0x5C,component ^,escape &. Backslash is a byte,not a yen character."
+        },
+        {
+          "name": "messageControlId",
+          "position": 3,
+          "doc": "Marked unused by the outgoing CN table;unexpected native contents are retained."
+        },
+        {
+          "name": "accessPassword",
+          "position": 4,
+          "doc": "Marked unused by the outgoing CN table;unexpected native contents are retained."
+        },
+        {
+          "name": "sender",
+          "position": 5,
+          "doc": "CN-6000/CN-3000/CN-6500/CN-3500 ^ software version ^ analyzer serial ^ unused interface ^ unused logical ID ^ nickname ^ destination-specific PS code. Model must match the host selection;not identity authentication or firmware/revision detection."
+        },
+        {
+          "name": "senderAddress",
+          "position": 6,
+          "doc": "Marked unused by the outgoing CN table;unexpected native contents are retained."
+        },
+        {
+          "name": "reserved",
+          "position": 7,
+          "doc": "Marked unused by the outgoing CN table;unexpected native contents are retained."
+        },
+        {
+          "name": "senderTelephone",
+          "position": 8,
+          "doc": "Marked unused by the outgoing CN table;unexpected native contents are retained."
+        },
+        {
+          "name": "senderCharacteristics",
+          "position": 9,
+          "doc": "Marked unused by the outgoing CN table;unexpected native contents are retained."
+        },
+        {
+          "name": "receiverId",
+          "position": 10,
+          "doc": "Marked unused by the outgoing CN table;unexpected native contents are retained."
+        },
+        {
+          "name": "comment",
+          "position": 11,
+          "doc": "Marked unused by the outgoing CN table;unexpected native contents are retained."
+        },
+        {
+          "name": "processingId",
+          "position": 12,
+          "doc": "Marked unused by the outgoing CN table;unexpected native contents are retained."
+        },
+        {
+          "name": "version",
+          "position": 13,
+          "doc": "Fixed E1394-97. The ASTM header does not identify protocol revision9.03 or region."
+        },
+        {
+          "name": "messageTime",
+          "position": 14,
+          "doc": "Marked unused by the outgoing CN table;unexpected native contents are retained."
+        }
+      ]
+    },
+    "patient": {
+      "pages": [
+        27,
+        28
+      ],
+      "fields": [
+        {
+          "name": "recordType",
+          "position": 1,
+          "doc": "Native record type,retained verbatim."
+        },
+        {
+          "name": "sequence",
+          "position": 2,
+          "doc": "Native lexical record sequence,reset under a higher-level record;not a global sequence or unique ID."
+        },
+        {
+          "name": "practicePatientId",
+          "position": 3,
+          "doc": "Marked unused by the outgoing CN table;unexpected native contents are retained."
+        },
+        {
+          "name": "laboratoryPatientId",
+          "position": 4,
+          "doc": "Marked unused by the outgoing CN table;unexpected native contents are retained."
+        },
+        {
+          "name": "patientId",
+          "position": 5,
+          "doc": "Outgoing P5 patient ID is used:up to16alphanumeric characters/hyphens. Never used as account ownership. Fields beyond P2 are unused for QC output;unexpected contents remain native."
+        },
+        {
+          "name": "patientName",
+          "position": 6,
+          "doc": "Unused first component ^ first name ^ last name,up to20characters each. Preserve native bytes,padding and missing components;QC fields are normally unused."
+        },
+        {
+          "name": "motherMaidenName",
+          "position": 7,
+          "doc": "Marked unused by the outgoing CN table;unexpected native contents are retained."
+        },
+        {
+          "name": "birthDate",
+          "position": 8,
+          "doc": "Marked unused by the outgoing CN table;unexpected native contents are retained."
+        },
+        {
+          "name": "sex",
+          "position": 9,
+          "doc": "Marked unused by the outgoing CN table;unexpected native contents are retained."
+        },
+        {
+          "name": "race",
+          "position": 10,
+          "doc": "Marked unused by the outgoing CN table;unexpected native contents are retained."
+        },
+        {
+          "name": "address",
+          "position": 11,
+          "doc": "Marked unused by the outgoing CN table;unexpected native contents are retained."
+        },
+        {
+          "name": "reserved",
+          "position": 12,
+          "doc": "Marked unused by the outgoing CN table;unexpected native contents are retained."
+        },
+        {
+          "name": "telephone",
+          "position": 13,
+          "doc": "Marked unused by the outgoing CN table;unexpected native contents are retained."
+        },
+        {
+          "name": "physician",
+          "position": 14,
+          "doc": "Marked unused by the outgoing CN table;unexpected native contents are retained."
+        },
+        {
+          "name": "special1",
+          "position": 15,
+          "doc": "Marked unused by the outgoing CN table;unexpected native contents are retained."
+        },
+        {
+          "name": "special2",
+          "position": 16,
+          "doc": "Marked unused by the outgoing CN table;unexpected native contents are retained."
+        },
+        {
+          "name": "height",
+          "position": 17,
+          "doc": "Marked unused by the outgoing CN table;unexpected native contents are retained."
+        },
+        {
+          "name": "weight",
+          "position": 18,
+          "doc": "Marked unused by the outgoing CN table;unexpected native contents are retained."
+        },
+        {
+          "name": "diagnosis",
+          "position": 19,
+          "doc": "Marked unused by the outgoing CN table;unexpected native contents are retained."
+        },
+        {
+          "name": "medications",
+          "position": 20,
+          "doc": "Marked unused by the outgoing CN table;unexpected native contents are retained."
+        },
+        {
+          "name": "diet",
+          "position": 21,
+          "doc": "Marked unused by the outgoing CN table;unexpected native contents are retained."
+        },
+        {
+          "name": "practice1",
+          "position": 22,
+          "doc": "Marked unused by the outgoing CN table;unexpected native contents are retained."
+        },
+        {
+          "name": "practice2",
+          "position": 23,
+          "doc": "Marked unused by the outgoing CN table;unexpected native contents are retained."
+        },
+        {
+          "name": "admissionDischarge",
+          "position": 24,
+          "doc": "Marked unused by the outgoing CN table;unexpected native contents are retained."
+        },
+        {
+          "name": "admissionStatus",
+          "position": 25,
+          "doc": "Marked unused by the outgoing CN table;unexpected native contents are retained."
+        },
+        {
+          "name": "location",
+          "position": 26,
+          "doc": "Marked unused by the outgoing CN table;unexpected native contents are retained."
+        },
+        {
+          "name": "drg1",
+          "position": 27,
+          "doc": "Marked unused by the outgoing CN table;unexpected native contents are retained."
+        },
+        {
+          "name": "drg2",
+          "position": 28,
+          "doc": "Marked unused by the outgoing CN table;unexpected native contents are retained."
+        },
+        {
+          "name": "religion",
+          "position": 29,
+          "doc": "Marked unused by the outgoing CN table;unexpected native contents are retained."
+        },
+        {
+          "name": "maritalStatus",
+          "position": 30,
+          "doc": "Marked unused by the outgoing CN table;unexpected native contents are retained."
+        },
+        {
+          "name": "isolation",
+          "position": 31,
+          "doc": "Marked unused by the outgoing CN table;unexpected native contents are retained."
+        },
+        {
+          "name": "language",
+          "position": 32,
+          "doc": "Marked unused by the outgoing CN table;unexpected native contents are retained."
+        },
+        {
+          "name": "hospitalService",
+          "position": 33,
+          "doc": "Marked unused by the outgoing CN table;unexpected native contents are retained."
+        },
+        {
+          "name": "hospitalInstitution",
+          "position": 34,
+          "doc": "Marked unused by the outgoing CN table;unexpected native contents are retained."
+        },
+        {
+          "name": "dosageCategory",
+          "position": 35,
+          "doc": "Marked unused by the outgoing CN table;unexpected native contents are retained."
+        }
+      ]
+    },
+    "query": {
+      "pages": [
+        29,
+        30,
+        31,
+        32,
+        33,
+        34
+      ],
+      "fields": [
+        {
+          "name": "recordType",
+          "position": 1,
+          "doc": "Native record type,retained verbatim."
+        },
+        {
+          "name": "sequence",
+          "position": 2,
+          "doc": "Native lexical record sequence,reset under a higher-level record;not a global sequence or unique ID."
+        },
+        {
+          "name": "startingRange",
+          "position": 3,
+          "doc": "Rack ^ tube position ^ source-padded sample ID ^ M/A/B entry attribute. Rack/sample formats depend on settings and transfer system. No patient binding or trimming."
+        },
+        {
+          "name": "endingRange",
+          "position": 4,
+          "doc": "Marked unused by the outgoing CN table;unexpected native contents are retained."
+        },
+        {
+          "name": "testId",
+          "position": 5,
+          "doc": "Repeated ^^^test code^test name. The configured host ID is not a global registry. Immuno inquiry settings/coagulation priority vary for CN-6500/CN-3500."
+        },
+        {
+          "name": "requestNature",
+          "position": 6,
+          "doc": "Native0 indicates request date;no inferred date range."
+        },
+        {
+          "name": "requestTime",
+          "position": 7,
+          "doc": "Native unzoned YYYYMMDDHHMMSS;no host/UTC substitution."
+        },
+        {
+          "name": "endingRequestTime",
+          "position": 8,
+          "doc": "Marked unused by the outgoing CN table;unexpected native contents are retained."
+        },
+        {
+          "name": "requestingPhysician",
+          "position": 9,
+          "doc": "Marked unused by the outgoing CN table;unexpected native contents are retained."
+        },
+        {
+          "name": "requestingTelephone",
+          "position": 10,
+          "doc": "Marked unused by the outgoing CN table;unexpected native contents are retained."
+        },
+        {
+          "name": "user1",
+          "position": 11,
+          "doc": "Optional P platelet aggregation/C immediate cross-mixing inquiry;not a command."
+        },
+        {
+          "name": "user2",
+          "position": 12,
+          "doc": "Marked unused by the outgoing CN table;unexpected native contents are retained."
+        },
+        {
+          "name": "inquiryType",
+          "position": 13,
+          "doc": "Optional N first measurement/C re-analysis,depending on inquiry/output-order-type settings. Observed only;no response is sent."
+        }
+      ]
+    },
+    "order": {
+      "pages": [
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43
+      ],
+      "fields": [
+        {
+          "name": "recordType",
+          "position": 1,
+          "doc": "Native record type,retained verbatim."
+        },
+        {
+          "name": "sequence",
+          "position": 2,
+          "doc": "Native lexical record sequence,reset under a higher-level record;not a global sequence or unique ID."
+        },
+        {
+          "name": "specimenId",
+          "position": 3,
+          "doc": "Unused in outgoing analyzer reports. Nonempty O3 indicates an incoming host order with different meanings;rejected by this receive-only codec."
+        },
+        {
+          "name": "instrumentSpecimenId",
+          "position": 4,
+          "doc": "Rack ^ tube ^ padded sample ID ^ M/A/B source attribute ^ E extended request ^ optional N/M sampling mode ^ optional four-digit sample sequence. QC/overlay may omit the sequence;do not parse as a global ID."
+        },
+        {
+          "name": "testId",
+          "position": 5,
+          "doc": "Unused in outgoing reports. Nonempty O5 belongs to host order parameters;rejected."
+        },
+        {
+          "name": "priority",
+          "position": 6,
+          "doc": "Native S STAT/R routine;unknown values retained."
+        },
+        {
+          "name": "orderTime",
+          "position": 7,
+          "doc": "Marked unused by the outgoing CN table;unexpected native contents are retained."
+        },
+        {
+          "name": "collectionTime",
+          "position": 8,
+          "doc": "Marked unused by the outgoing CN table;unexpected native contents are retained."
+        },
+        {
+          "name": "collectionEnd",
+          "position": 9,
+          "doc": "Marked unused by the outgoing CN table;unexpected native contents are retained."
+        },
+        {
+          "name": "volume",
+          "position": 10,
+          "doc": "Marked unused by the outgoing CN table;unexpected native contents are retained."
+        },
+        {
+          "name": "collector",
+          "position": 11,
+          "doc": "Marked unused by the outgoing CN table;unexpected native contents are retained."
+        },
+        {
+          "name": "actionCode",
+          "position": 12,
+          "doc": "N normal sample/Q QC material. No inference from sample ID text or other ASTM vendors."
+        },
+        {
+          "name": "danger",
+          "position": 13,
+          "doc": "Marked unused by the outgoing CN table;unexpected native contents are retained."
+        },
+        {
+          "name": "clinicalInformation",
+          "position": 14,
+          "doc": "Marked unused by the outgoing CN table;unexpected native contents are retained."
+        },
+        {
+          "name": "receivedTime",
+          "position": 15,
+          "doc": "Marked unused by the outgoing CN table;unexpected native contents are retained."
+        },
+        {
+          "name": "specimenDescriptor",
+          "position": 16,
+          "doc": "Marked unused by the outgoing CN table;unexpected native contents are retained."
+        },
+        {
+          "name": "orderingPhysician",
+          "position": 17,
+          "doc": "Marked unused by the outgoing CN table;unexpected native contents are retained."
+        },
+        {
+          "name": "physicianTelephone",
+          "position": 18,
+          "doc": "Marked unused by the outgoing CN table;unexpected native contents are retained."
+        },
+        {
+          "name": "user1",
+          "position": 19,
+          "doc": "Marked unused by the outgoing CN table;unexpected native contents are retained."
+        },
+        {
+          "name": "user2",
+          "position": 20,
+          "doc": "Marked unused by the outgoing CN table;unexpected native contents are retained."
+        },
+        {
+          "name": "laboratory1",
+          "position": 21,
+          "doc": "Marked unused by the outgoing CN table;unexpected native contents are retained."
+        },
+        {
+          "name": "laboratory2",
+          "position": 22,
+          "doc": "Marked unused by the outgoing CN table;unexpected native contents are retained."
+        },
+        {
+          "name": "reportedTime",
+          "position": 23,
+          "doc": "Marked unused by the outgoing CN table;unexpected native contents are retained."
+        },
+        {
+          "name": "charge",
+          "position": 24,
+          "doc": "Marked unused by the outgoing CN table;unexpected native contents are retained."
+        },
+        {
+          "name": "section",
+          "position": 25,
+          "doc": "Marked unused by the outgoing CN table;unexpected native contents are retained."
+        },
+        {
+          "name": "reportType",
+          "position": 26,
+          "doc": "Marked unused by the outgoing CN table;unexpected native contents are retained."
+        },
+        {
+          "name": "reserved",
+          "position": 27,
+          "doc": "Marked unused by the outgoing CN table;unexpected native contents are retained."
+        },
+        {
+          "name": "location",
+          "position": 28,
+          "doc": "Marked unused by the outgoing CN table;unexpected native contents are retained."
+        },
+        {
+          "name": "infection",
+          "position": 29,
+          "doc": "Marked unused by the outgoing CN table;unexpected native contents are retained."
+        },
+        {
+          "name": "specimenService",
+          "position": 30,
+          "doc": "Marked unused by the outgoing CN table;unexpected native contents are retained."
+        },
+        {
+          "name": "institution",
+          "position": 31,
+          "doc": "Marked unused by the outgoing CN table;unexpected native contents are retained."
+        }
+      ]
+    },
+    "result": {
+      "pages": [
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74
+      ],
+      "fields": [
+        {
+          "name": "recordType",
+          "position": 1,
+          "doc": "Native record type,retained verbatim."
+        },
+        {
+          "name": "sequence",
+          "position": 2,
+          "doc": "Native lexical record sequence,reset under a higher-level record;not a global sequence or unique ID."
+        },
+        {
+          "name": "testId",
+          "position": 3,
+          "doc": "^^^test code^parameter^dilution percent^analysis result type^extended request^extended result^reflex request^optional replication. Count/concentration immuno outputs only on CN-6500/CN-3500. Configurable codes/names,MDA,platelet,sample flags and PNG/CSV references share this structure;unknowns remain native."
+        },
+        {
+          "name": "value",
+          "position": 4,
+          "doc": "Exact padded/masked value (* / + - X),immuno count/concentration,MDA reference,platelet evaluation,HIL level or raw escaped image/CSV path. Immuno concentration can exceed the table six-character ordinary width;no numeric truncation,conversion or path access."
+        },
+        {
+          "name": "units",
+          "position": 5,
+          "doc": "Actual configured source units. Ratio/INR and immuno Count may omit units. No inferred unit or conversion."
+        },
+        {
+          "name": "referenceRange",
+          "position": 6,
+          "doc": "Marked unused by the outgoing CN table;unexpected native contents are retained."
+        },
+        {
+          "name": "abnormalFlags",
+          "position": 7,
+          "doc": "Flag ^ bracketed evaluation errors ^ bracketed instrument errors. Priority depends on report-limit settings;HIL/error details remain unedited. No clinical interpretation."
+        },
+        {
+          "name": "abnormalityNature",
+          "position": 8,
+          "doc": "Marked unused by the outgoing CN table;unexpected native contents are retained."
+        },
+        {
+          "name": "status",
+          "position": 9,
+          "doc": "Optional S partial assay-group/F all-sample result. Platelet measurement status is F;platelet evaluations and MDA references mark this unused. Unexpected contents remain native;not a clinical validation assertion. Cross-mixing selected points use I immediate/D delayed independent of item-unit settings;manual points may omit completion time."
+        },
+        {
+          "name": "normativeChangeTime",
+          "position": 10,
+          "doc": "Marked unused by the outgoing CN table;unexpected native contents are retained."
+        },
+        {
+          "name": "operator",
+          "position": 11,
+          "doc": "Marked unused by the outgoing CN table;unexpected native contents are retained."
+        },
+        {
+          "name": "startedTime",
+          "position": 12,
+          "doc": "Marked unused by the outgoing CN table;unexpected native contents are retained."
+        },
+        {
+          "name": "completedTime",
+          "position": 13,
+          "doc": "Native unzoned YYYYMMDDHHMMSS. Partial S may be blank. ~APAL/~CPAL use calculation time;Superimpose uses image creation;final graph(MDA) output uses validation time. Preserve without UTC/host-clock replacement."
+        },
+        {
+          "name": "instrument",
+          "position": 14,
+          "doc": "Marked unused by the outgoing CN table;unexpected native contents are retained."
+        }
+      ]
+    },
+    "termination": {
+      "pages": [
+        81
+      ],
+      "fields": [
+        {
+          "name": "recordType",
+          "position": 1,
+          "doc": "Native record type,retained verbatim."
+        },
+        {
+          "name": "sequence",
+          "position": 2,
+          "doc": "Native lexical record sequence,reset under a higher-level record;not a global sequence or unique ID."
+        },
+        {
+          "name": "code",
+          "position": 3,
+          "doc": "Native N normal message termination,not acquisition stop or clinical acceptance."
+        }
+      ]
+    },
+    "calibration-comment": {
+      "pages": [
+        75,
+        76,
+        77
+      ],
+      "fields": [
+        {
+          "name": "recordType",
+          "position": 1,
+          "doc": "Native record type,retained verbatim."
+        },
+        {
+          "name": "sequence",
+          "position": 2,
+          "doc": "Native lexical record sequence,reset under a higher-level record;not a global sequence or unique ID."
+        },
+        {
+          "name": "source",
+          "position": 3,
+          "doc": "I instrument source/format is required to classify a known CAL/LOT/QC comment. Unknown formats remain native."
+        },
+        {
+          "name": "text",
+          "position": 4,
+          "doc": "CAL ^ calculated parameter code ^ standard curve date YYYYMMDD ^ seven-digit calibration ID ^ calibrator LOT. Missing values and extra components retained."
+        },
+        {
+          "name": "format",
+          "position": 5,
+          "doc": "I instrument source/format is required to classify a known CAL/LOT/QC comment. Unknown formats remain native."
+        }
+      ]
+    },
+    "reagent-lot-comment": {
+      "pages": [
+        78,
+        79
+      ],
+      "fields": [
+        {
+          "name": "recordType",
+          "position": 1,
+          "doc": "Native record type,retained verbatim."
+        },
+        {
+          "name": "sequence",
+          "position": 2,
+          "doc": "Native lexical record sequence,reset under a higher-level record;not a global sequence or unique ID."
+        },
+        {
+          "name": "source",
+          "position": 3,
+          "doc": "I instrument source/format is required to classify a known CAL/LOT/QC comment. Unknown formats remain native."
+        },
+        {
+          "name": "text",
+          "position": 4,
+          "doc": "LOT ^ assay-group code ^ reagent LOT1 ^ LOT2 ^ LOT3 ^ LOT4 ^ LOT5. Plain lots,not name/lot pairs. Immuno has R1R2R3/R4R5 reagent lots. Extra components retained."
+        },
+        {
+          "name": "format",
+          "position": 5,
+          "doc": "I instrument source/format is required to classify a known CAL/LOT/QC comment. Unknown formats remain native."
+        }
+      ]
+    },
+    "qc-comment": {
+      "pages": [
+        80,
+        81
+      ],
+      "fields": [
+        {
+          "name": "recordType",
+          "position": 1,
+          "doc": "Native record type,retained verbatim."
+        },
+        {
+          "name": "sequence",
+          "position": 2,
+          "doc": "Native lexical record sequence,reset under a higher-level record;not a global sequence or unique ID."
+        },
+        {
+          "name": "source",
+          "position": 3,
+          "doc": "I instrument source/format is required to classify a known CAL/LOT/QC comment. Unknown formats remain native."
+        },
+        {
+          "name": "text",
+          "position": 4,
+          "doc": "Repeated QC ^ assay-group code ^ latest QC measurement date/time ^ control name (unused) ^ control LOT. Multiple controls are separated by the repetition delimiter. Preserve native dates,names and additional components."
+        },
+        {
+          "name": "format",
+          "position": 5,
+          "doc": "I instrument source/format is required to classify a known CAL/LOT/QC comment. Unknown formats remain native."
+        }
+      ]
+    },
+    "comment-unknown": {
+      "pages": [
+        75,
+        76,
+        78,
+        80
+      ],
+      "fields": [
+        {
+          "name": "recordType",
+          "position": 1,
+          "doc": "Native record type,retained verbatim."
+        },
+        {
+          "name": "sequence",
+          "position": 2,
+          "doc": "Native lexical record sequence,reset under a higher-level record;not a global sequence or unique ID."
+        },
+        {
+          "name": "source",
+          "position": 3,
+          "doc": "I instrument source/format is required to classify a known CAL/LOT/QC comment. Unknown formats remain native."
+        },
+        {
+          "name": "text",
+          "position": 4,
+          "doc": "Unknown or mixed comment text is retained without classification or inferred scope."
+        },
+        {
+          "name": "format",
+          "position": 5,
+          "doc": "I instrument source/format is required to classify a known CAL/LOT/QC comment. Unknown formats remain native."
+        }
+      ]
+    },
+    "unknown": {
+      "pages": [],
+      "fields": []
+    }
+  }
+}

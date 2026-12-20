@@ -1,0 +1,1 @@
+{"name":"health-codec-openxr","version":"0.1.0","private":true,"description":"Optional source-only OpenXR PCM owner; no SDK or runtime dependency.","files":["CMakeLists.txt","include","src","README.md","source.json"],"scripts":{}}

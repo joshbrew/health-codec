@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "id": "dsi",
+  "name": "Wearable Sensing DSI / LSL and optional direct C SDK",
+  "kind": "integration",
+  "guide": "../../../DSI.md",
+  "routes": [
+    {
+      "kind": "codec",
+      "status": "Independent bounded exact-UID/XML float32 publisher profile,owned EEG/optional TRG common handles;real browser worker/synthetic checks;physical/current publisher acceptance pending",
+      "sources": [
+        "types.ts",
+        "metadata.ts",
+        "device.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/dsi"
+      ]
+    },
+    {
+      "kind": "native",
+      "status": "Pinned read-only isolated LSL inlet registration;actual liblsl outlet/inlet and acquisition worker HTTP verified;host-supplied runtime and physical/current model acceptance remain explicit",
+      "sources": [
+        "../../../../health-codec-node/src/integrations/dsi/device.mjs",
+        "../../../../health-codec-node/src/integrations/lsl/native.mjs"
+      ],
+      "entrypoints": [
+        "health-codec-node/dsi"
+      ]
+    },
+    {
+      "kind": "native",
+      "status": "Selected public C1.13.1 operational baseline3/3:90effective bindings and all115declarations disposition-audited,with25 alternate/debug/custom-processing exclusions. Foreground raw/common acquisition plus explicit idle configuration/impedance/battery/alarms/reset/logs/stage inspection. No SDK/backend bundled;physical/current SDK/export acceptance remains explicit. Priority6 now4/8;next Neuroelectrics.",
+      "sources": [
+        "../../../../health-codec-node/src/integrations/dsi/sdk/runtime.mjs",
+        "../../../../health-codec-node/src/integrations/dsi/sdk/probe.py",
+        "../../../../health-codec-node/src/integrations/dsi/sdk/abi.json",
+        "../../../../health-codec-node/src/dsi-sdk.d.ts",
+        "../../../../health-codec-node/src/integrations/dsi/sdk/client.mjs",
+        "../../../../health-codec-node/src/integrations/dsi/sdk/acquisition.py",
+        "../../../../health-codec-node/src/integrations/dsi/sdk/bridge.py",
+        "../../../../health-codec-node/src/integrations/dsi/sdk/management.py",
+        "../../../../health-codec-node/src/integrations/dsi/sdk/management.mjs",
+        "../../../../health-codec-node/src/integrations/dsi/sdk/management.d.ts",
+        "../../../../health-codec-node/src/integrations/dsi/sdk/owner.mjs"
+      ],
+      "entrypoints": [
+        "health-codec-node/dsi/sdk"
+      ]
+    },
+    {
+      "kind": "codec",
+      "status": "Independent browser/worker-compatible native C-data source:owned raw Float64 callback matrices plus all native metadata/bytes,strict queue/source/layout/clock/storage checks and selected EEG/EMG/ECG/EOG handles. No device/runtime loaded;actual browser/device acceptance remains separate.",
+      "sources": [
+        "sdk/types.ts",
+        "sdk/snapshot.ts",
+        "sdk/device.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/dsi/sdk"
+      ]
+    }
+  ],
+  "shared": [
+    {
+      "path": "../../files/xml.ts",
+      "description": "Bounded no-entity/no-network XML events"
+    },
+    {
+      "path": "../../api/pull.ts",
+      "description": "Canonical exclusive pull/cancel/cleanup lifecycle"
+    },
+    {
+      "path": "../../bridges/lsl-profile.ts",
+      "description": "Canonical XML/envelope/readiness snapshot and float32 batch/claim checks across DSI,TMSi,BrainAccess"
+    },
+    {
+      "path": "../../../../health-codec-node/src/transports/process/native-validation.mjs",
+      "description": "Canonical strict option/array/path bounds shared with native TMSi coordination;no model runtime dependency."
+    },
+    {
+      "path": "../../../../health-codec-node/src/transports/process/python/declaration_abi.py",
+      "description": "Fingerprint-first explicit C loader and effective signatures;no vendor Python import."
+    },
+    {
+      "path": "../../../../health-codec-node/src/transports/process/python/native_bridge.py",
+      "description": "Canonical bounded native dispatcher and actual owned process cleanup."
+    },
+    {
+      "path": "../../../../health-codec-node/src/transports/process/native-requests.mjs",
+      "description": "Canonical process/request coordinator,16queued operations and one active data pull,shared without a vendor dependency."
+    }
+  ],
+  "commonHandles": [
+    {
+      "name": "dsiLslDevice",
+      "source": "device.ts",
+      "import": "health-codec/local/dsi"
+    },
+    {
+      "name": "dsiDevice",
+      "source": "../../../../health-codec-node/src/integrations/dsi/device.mjs",
+      "import": "health-codec-node/dsi"
+    },
+    {
+      "name": "dsiSdkSourceDevice",
+      "source": "sdk/device.ts",
+      "import": "health-codec/local/dsi/sdk"
+    },
+    {
+      "name": "dsiSdkDevice",
+      "source": "../../../../health-codec-node/src/integrations/dsi/sdk/client.mjs",
+      "import": "health-codec-node/dsi/sdk"
+    }
+  ]
+}

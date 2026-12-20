@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "id": "moxy",
+  "name": "Moxy Rev A converter codec and owned serial/common route",
+  "kind": "integration",
+  "guide": "../../../MOXY-AUDIT.md",
+  "routes": [
+    {
+      "kind": "codec",
+      "status": "Independent bounded Rev A20-byte converter framing,raw pages and explicit profile1/page1 muscle-oxygen projection;selected native serial/common route in separate manifest entry.",
+      "sources": ["codec.ts", "types.ts"],
+      "entrypoints": ["health-codec/local/moxy"]
+    },
+    {
+      "kind": "serial",
+      "status": "Selected Moxy Rev A converter baseline3/3 complete:independent bounded codec,owned serial/common/native and optional browser-worker/TCP/threaded HTTP routes,final source/model/resource/access audit. Overall partial/contract-gated for direct sensor BLE,current stored/cloud/native exports,historical USB and full ANT+ contracts. No physical/current firmware acceptance claimed.",
+      "sources": ["client.ts", "device.ts", "session-types.ts"],
+      "entrypoints": ["health-codec/local/moxy"]
+    }
+  ],
+  "shared": [
+    {
+      "path": "../../local/byte-session.ts",
+      "description": "Shared exclusive native owner,whole-read/open deadlines,one copied chunk,bounded close and quarantine."
+    },
+    {
+      "path": "../../transports/serial/byte-port.ts",
+      "description": "Existing explicit selected Web Serial structural facade;no device control writes."
+    },
+    {
+      "path": "../../api/pull.ts",
+      "description": "Canonical common nirs getters/stream,one reader and bounded skipped pages;no prefetch."
+    }
+  ],
+  "commonHandles": [
+    {
+      "name": "moxyDevice",
+      "source": "device.ts",
+      "import": "health-codec/local/moxy"
+    }
+  ]
+}

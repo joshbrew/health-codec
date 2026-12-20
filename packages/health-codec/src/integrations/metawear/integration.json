@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "id": "metawear",
+  "name": "MbientLab MetaWear / MetaMotion",
+  "kind": "integration",
+  "guide": "../../../METAWEAR.md",
+  "routes": [
+    {
+      "kind": "bluetooth",
+      "status": "Independent selected GATT/Capacitor session,BMI160/BMI270/BMM150 and four fusion plans;physical/firmware acceptance remains",
+      "sources": [
+        "types.ts",
+        "codec.ts",
+        "plan.ts",
+        "client.ts",
+        "device.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/metawear"
+      ]
+    },
+    {
+      "kind": "codec",
+      "status": "Bounded raw/packed motion,seven fusion outputs,temperature,battery,switch,pressure/altitude/light,logger fragments/native clocks and opaque registers",
+      "sources": [
+        "types.ts",
+        "codec.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/metawear"
+      ]
+    }
+  ],
+  "shared": [
+    {
+      "path": "../../transports/bluetooth/command-gatt.ts",
+      "purpose": "Canonical selected GATT owner/notification/write/read/late cleanup also used by Go Direct"
+    },
+    {
+      "path": "../../transports/bluetooth/capacitor.ts",
+      "purpose": "Existing optional structural native Bluetooth adapter"
+    },
+    {
+      "path": "../../api/pull.ts",
+      "purpose": "Canonical common exclusive demand cursor/raw data"
+    }
+  ],
+  "commonHandles": [
+    {
+      "name": "metaWearDevice",
+      "source": "device.ts",
+      "import": "health-codec/local/metawear"
+    }
+  ]
+}

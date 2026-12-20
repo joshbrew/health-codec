@@ -1,0 +1,363 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-11-02",
+  "priority": 10,
+  "candidate": "home-assistant",
+  "status": "in_progress",
+  "selectedBaselineComplete": false,
+  "completedSteps": 2,
+  "totalSteps": 3,
+  "scope": "Home Assistant step2/3 complete:separate optional native HTTP/current/full or compact Recorder history/logbook and explicit host-owned code/refresh/revoke tools. Fixed selected common getters,original owned bytes/text/JSON/native ISO/units/null/zero/omission and participant labels remain visible;REST services array and history-without-current-context stay distinct. Bounded request/provider/body/close lifecycle,strict no-redirect/no-cookie/cache policy,late credential/fetch fencing and context-logbook opt-in.28 new REST tests plus29 unchanged WebSocket regressions,strict304 factory/installed hints,actual Node/browser-worker HTTP peer,authenticated canonical HTTP worker and offline core-only proofs. REST32,095bytes/two selected modules;no WebSocket/callback/cloud engine/other integration/backend forced. Previous WebSocket runtime unchanged. Final source/permission/identity/deployment matrix is next;actual HA/accounts/devices stay priority1,last.",
+  "increments": [
+    {
+      "id": "home-assistant-websocket",
+      "name": "Filtered native current entities,typed common/native APIs and bounded owned callbacks",
+      "status": "implemented"
+    },
+    {
+      "id": "home-assistant-rest-history",
+      "name": "Separate optional HTTP states/history/logbook and host auth setup",
+      "status": "implemented"
+    },
+    {
+      "id": "home-assistant-final-review",
+      "name": "Final permission/source/device ownership/deployment/backend review",
+      "status": "queued"
+    }
+  ],
+  "source": {
+    "schemaVersion": 1,
+    "reviewedAt": "2026-11-02",
+    "integration": "home-assistant",
+    "contractVersion": "Home Assistant Core 2026.10.0",
+    "scope": "Step1/3:filtered native WebSocket subscription,compressed current cache and explicit native read tools. No historical REST,service actuation or live-server acceptance claimed.",
+    "sources": [
+      {
+        "role": "Official current authentication,commands,ping and subscription documentation",
+        "url": "https://contributors.home-assistant.io/core/internals/websocket-api/"
+      },
+      {
+        "role": "Pinned selected entity filtering,permission checks,ACK/initial ordering,unsubscription,config/state/service/ping commands",
+        "url": "https://github.com/home-assistant/core/blob/2026.10.0/homeassistant/components/websocket_api/commands.py",
+        "ref": "2026.10.0"
+      },
+      {
+        "role": "Pinned addition/change/removal wire,attribute deletion,partial context and last_changed/updated delta semantics",
+        "url": "https://github.com/home-assistant/core/blob/2026.10.0/homeassistant/components/websocket_api/messages.py",
+        "ref": "2026.10.0"
+      },
+      {
+        "role": "Pinned full compressed state,optional lu and string/object context encoding",
+        "url": "https://github.com/home-assistant/core/blob/2026.10.0/homeassistant/core.py",
+        "ref": "2026.10.0"
+      },
+      {
+        "role": "Pinned compressed field names",
+        "url": "https://github.com/home-assistant/core/blob/2026.10.0/homeassistant/const.py",
+        "ref": "2026.10.0"
+      },
+      {
+        "role": "Pinned auth/current_user expected credentials/MFA/principal fields",
+        "url": "https://github.com/home-assistant/core/blob/2026.10.0/homeassistant/components/auth/__init__.py",
+        "ref": "2026.10.0"
+      },
+      {
+        "role": "Future REST/history/logbook contract research;not implemented in this increment",
+        "url": "https://contributors.home-assistant.io/core/internals/rest-api/"
+      }
+    ],
+    "wireNotes": [
+      "auth_required then auth then auth_ok;native token remains host-owned",
+      "subscribe_entities always has a nonempty exact entity_ids array",
+      "Native successful result precedes initial a map;startup waits for both",
+      "a additions,c partial + and - diffs,r removals;lc without lu updates both",
+      "Context-ID-only diffs preserve earlier parent/user;explicit null clears",
+      "No coalesce_messages feature is enabled;each frame is a single bounded text object",
+      "Native API permission filtering is preserved;missing selected state does not prove forbidden or nonexistent",
+      "No unit,clinical identity,waveform,timezone or fresh acquisition is inferred"
+    ],
+    "distribution": {
+      "independentImplementation": true,
+      "homeAssistantRuntimeBundled": false,
+      "vendorSourceBundled": false,
+      "sourceLicense": "Apache-2.0",
+      "requiredThirdPartyRuntime": false
+    },
+    "remaining": [
+      "Step2 separate optional REST current/history/logbook and auth-host setup",
+      "Step3 final source/permission/deployment/ownership review",
+      "Actual HA server/device/TLS/Origin/CSP/private-network and sustained-delivery acceptance priority1,last"
+    ]
+  },
+  "restSource": {
+    "schemaVersion": 1,
+    "reviewedAt": "2026-11-02",
+    "integration": "home-assistant",
+    "contractVersion": "Home Assistant Core2026.10.0",
+    "scope": "Step2/3:separate optional HTTP read/current/history/logbook and explicit native code/refresh/revoke grants. No automatic scheduling,service actuation or live acceptance.",
+    "sources": [
+      {
+        "role": "Current official REST reference",
+        "url": "https://contributors.home-assistant.io/core/internals/rest-api/"
+      },
+      {
+        "role": "Current official host-owned authorization/client/PKCE/grant/revoke setup",
+        "url": "https://contributors.home-assistant.io/core/internals/auth-api/"
+      },
+      {
+        "role": "Pinned GET status/config/core/components/states/services/events routes and REST services array",
+        "url": "https://github.com/home-assistant/core/blob/2026.10.0/homeassistant/components/api/__init__.py",
+        "ref": "2026.10.0"
+      },
+      {
+        "role": "Pinned history flags,required entity filter,permission filtering,query bounds and grouping",
+        "url": "https://github.com/home-assistant/core/blob/2026.10.0/homeassistant/components/history/__init__.py",
+        "ref": "2026.10.0"
+      },
+      {
+        "role": "Pinned compact Recorder row shape and attribute-domain exceptions",
+        "url": "https://github.com/home-assistant/core/blob/2026.10.0/homeassistant/components/recorder/history/__init__.py",
+        "ref": "2026.10.0"
+      },
+      {
+        "role": "Pinned full Recorder history serializer lacks current-state context/last_reported",
+        "url": "https://github.com/home-assistant/core/blob/2026.10.0/homeassistant/components/recorder/models/state.py",
+        "ref": "2026.10.0"
+      },
+      {
+        "role": "Pinned logbook entity/context exclusion and explicit end-time route;different permission implementation from history",
+        "url": "https://github.com/home-assistant/core/blob/2026.10.0/homeassistant/components/logbook/rest_api.py",
+        "ref": "2026.10.0"
+      },
+      {
+        "role": "Pinned native ISO when,nulls,continuous-sensor exclusion and related context augmentation",
+        "url": "https://github.com/home-assistant/core/blob/2026.10.0/homeassistant/components/logbook/processor.py",
+        "ref": "2026.10.0"
+      },
+      {
+        "role": "Pinned context field names",
+        "url": "https://github.com/home-assistant/core/blob/2026.10.0/homeassistant/components/logbook/const.py",
+        "ref": "2026.10.0"
+      },
+      {
+        "role": "Pinned code/refresh shapes,PKCE verifier and current empty200 revoke route",
+        "url": "https://github.com/home-assistant/core/blob/2026.10.0/homeassistant/components/auth/__init__.py",
+        "ref": "2026.10.0"
+      }
+    ],
+    "nativeNotes": [
+      "REST services returns domain/description array;WebSocket catalog is an object",
+      "Full Recorder rows lack context/last_reported;compact intermediates can omit entity_id/attributes/last_updated",
+      "Presence-based history flags are omitted when false;significant_changes_only=0 explicit",
+      "Both clocks/bounds sent as exact explicit-zone text;no local-day/default-period or invented cursor",
+      "Entity filters/source labels are not access rights;REST logbook differs from history permission filtering",
+      "Related logbook context can identify another entity without becoming a selected sensor",
+      "Context-only logbook requires explicit host opt-in and excludes entity filter",
+      "Token grant responses contain secrets;refresh does not promise rotation;disconnect does not revoke",
+      "Current revoke200empty says nothing about prior token existence",
+      "Host owns callback state/PKCE generation,secure credential persistence/single-flight renewal and app/device authorization"
+    ],
+    "distribution": {
+      "independentImplementation": true,
+      "vendorSourceBundled": false,
+      "homeAssistantRuntimeBundled": false,
+      "requiredThirdPartyRuntime": false,
+      "webSocketClientForced": false,
+      "serverForced": false,
+      "sourceLicense": "Apache-2.0"
+    },
+    "remaining": [
+      "Step3 final source/permission/identity/deployment route matrix",
+      "Physical/live HA/account/device/production TLS/CORS/Origin/CSP/private-network and sustained-throughput acceptance priority1,last"
+    ]
+  },
+  "previousIncrement": {
+    "file": "packages/health-codec/home-assistant-step1-audit.json",
+    "sha256": "d9173788c6c81a4e1fbdc93ec4a7323716f1a2211558cc134406dd3f76b436f2",
+    "mirrorKey": "home_assistant_websocket_work",
+    "supersededFiles": [
+      "packages/health-codec/src/integrations/home-assistant/integration.json"
+    ]
+  },
+  "contract": {
+    "filteredSubscription": true,
+    "compressedContextAndClockSemantics": true,
+    "nativeRawFrames": true,
+    "explicitMetricBindings": true,
+    "cachedGetters": true,
+    "markedStreamReplay": true,
+    "optionalPrincipalPin": true,
+    "hostOwnedTokens": true,
+    "canonicalCallbackRuntime": true,
+    "idleGetterQueue": false,
+    "boundedCacheRequestsAndPush": true,
+    "ownedUnsubscribeSocketClose": true,
+    "optionalBackend": true,
+    "httpHistoryImplemented": true,
+    "serviceActuationImplemented": false,
+    "liveHomeAssistant": false,
+    "explicitAuthGrants": true,
+    "nativeRestServicesArray": true,
+    "minimalHistoryMissingFields": true,
+    "ownedNativeHttpBytes": true,
+    "explicitZoneWindowText": true,
+    "noInventedHistoryCursor": true,
+    "contextLogbookExplicit": true,
+    "restPermissionDifferencesDocumented": true,
+    "canonicalCommonApi": true,
+    "restForcedWebSocket": false,
+    "restForcedPoller": false,
+    "noRedirectOrCookieForwarding": true,
+    "boundedHttpLifecycle": true,
+    "lateCredentialsAndFetchFenced": true,
+    "webSocketRuntimeUnchanged": true
+  },
+  "validation": {
+    "totalTests": 57,
+    "newTests": 28,
+    "webSocketRegressions": 29,
+    "strictConsumerHints": true,
+    "commonFactoryBindings": 304,
+    "webSocketRuntimeUnchanged": true,
+    "browser": {
+      "currentAndMinimalHistory": true,
+      "nativeIsoPrecisionAndRawBytes": true,
+      "pinnedSourceAndEntity": true,
+      "nativeLogbookContext": true,
+      "explicitCodeRefreshRevoke": true,
+      "restNativeServiceArray": true,
+      "noInventedPolling": true,
+      "boundedOwnedCleanup": true,
+      "actualHttp": false,
+      "optionalBackendInstalled": false,
+      "liveHomeAssistant": false,
+      "actualModuleWorker": true,
+      "browserVersion": "156.0.4314.58"
+    },
+    "network": {
+      "node": {
+        "currentAndMinimalHistory": true,
+        "nativeIsoPrecisionAndRawBytes": true,
+        "pinnedSourceAndEntity": true,
+        "nativeLogbookContext": true,
+        "explicitCodeRefreshRevoke": true,
+        "restNativeServiceArray": true,
+        "noInventedPolling": true,
+        "boundedOwnedCleanup": true,
+        "actualHttp": true,
+        "optionalBackendInstalled": false,
+        "liveHomeAssistant": false
+      },
+      "browser": {
+        "currentAndMinimalHistory": true,
+        "nativeIsoPrecisionAndRawBytes": true,
+        "pinnedSourceAndEntity": true,
+        "nativeLogbookContext": true,
+        "explicitCodeRefreshRevoke": true,
+        "restNativeServiceArray": true,
+        "noInventedPolling": true,
+        "boundedOwnedCleanup": true,
+        "actualHttp": true,
+        "optionalBackendInstalled": false,
+        "liveHomeAssistant": false,
+        "actualModuleWorker": true
+      },
+      "actualLoopbackHttp": true,
+      "apiBearerAndAuthForms": true,
+      "noCookieForwarding": true,
+      "independentSessions": true,
+      "testProtocolPeerOnly": true,
+      "liveHomeAssistant": false
+    },
+    "http": {
+      "authenticatedWorkerHttp": true,
+      "unauthorizedRejected": true,
+      "compactHistoryAndLogbook": true,
+      "originalWireBytes": true,
+      "pinnedParticipant": true,
+      "unlistedAuthMutationDenied": true,
+      "cleanClose": true,
+      "liveHomeAssistant": false
+    },
+    "bundle": {
+      "bytes": 32095,
+      "modules": [
+        "dist/api/index.js",
+        "dist/local/home-assistant/rest.js"
+      ],
+      "webSocketClient": false,
+      "callbackBridge": false,
+      "cloudEngine": false,
+      "otherIntegrations": false,
+      "nativeBackend": false
+    },
+    "installed": {
+      "offlineTarballInstall": "passed",
+      "installedPackages": [
+        "health-codec"
+      ],
+      "optionalBackendsInstalled": false,
+      "workspaceLinks": false,
+      "proof": {
+        "currentAndMinimalHistory": true,
+        "nativeIsoPrecisionAndRawBytes": true,
+        "pinnedSourceAndEntity": true,
+        "nativeLogbookContext": true,
+        "explicitCodeRefreshRevoke": true,
+        "restNativeServiceArray": true,
+        "noInventedPolling": true,
+        "boundedOwnedCleanup": true,
+        "actualHttp": false,
+        "optionalBackendInstalled": false,
+        "liveHomeAssistant": false,
+        "strictInstalledDeclarations": true
+      }
+    }
+  },
+  "runtimeContractHashes": {
+    "packages/health-codec/src/integrations/home-assistant/client.ts": "b4552b60b547b750ae8bf283b8853b4fa3ad5a23baaf5a83ef8b6ffc97efece0",
+    "packages/health-codec/src/integrations/home-assistant/codec.ts": "7e6a19804b365a80d8c86f8e18fe8268fd1bc48964c502f4dd91657588bb6adf",
+    "packages/health-codec/src/integrations/home-assistant/device.ts": "de00a6724fdb0a491bd1bb1e927c614195a605ea82afe91e2731fd2307463409",
+    "packages/health-codec/src/integrations/home-assistant/types.ts": "938623f18097336228004f4eb818748a0bd5fbc272f6e450f246b122e31d87f8",
+    "packages/health-codec/src/local/home-assistant.ts": "89322089f11ca1a0e8cb45705364af2c5f46c9c62498eb28eb43655c49434d6f",
+    "packages/health-codec/src/integrations/home-assistant/rest-types.ts": "31af5e559bffe36607c4b4687a4e045a0056160f04b999229ac0b407c00b0622",
+    "packages/health-codec/src/integrations/home-assistant/rest-validation.ts": "c86e5aaa1428762fff40289198bfe1a02a2d4a102d06cb0858fb5cccaff209c0",
+    "packages/health-codec/src/integrations/home-assistant/rest-http.ts": "181b56bce41031741b585c633eb6f61b8e658a3a6448b776a2198fc665fd22b8",
+    "packages/health-codec/src/integrations/home-assistant/rest-client.ts": "9af770b2557cf9efb333e94ec242eaa66402a54a252375b50063d10e7bd1deb5",
+    "packages/health-codec/src/integrations/home-assistant/rest-auth.ts": "fcbaa57bb4dbea3b438b79db02438d3f802d7242f79a1a0d3b1b4134d5802255",
+    "packages/health-codec/src/integrations/home-assistant/rest-device.ts": "a8f7ac2a40ec992a4ba650d3559553c6e1d38c68ab2efdbf39160ff399014ce7",
+    "packages/health-codec/src/local/home-assistant/rest.ts": "6ed667bfbc5df8d06b6aa82cd4428d8bfebf1f2e425d49fef69d4ffa8e0dafc4"
+  },
+  "reusedRuntimeHashes": {
+    "packages/health-codec/src/api/callback.ts": "0c1180e3f7eb46efedd4e214680ae6a859f41a4cf594a78aa1554f478032c5cc",
+    "packages/health-codec/src/api/index.ts": "18a98bba266202413b3e3370bd1dbcc154c6397e8f276c4cae944e489bed02ab",
+    "packages/health-codec/src/api/types.ts": "30f808a9b0431ab1acc350782bbfb40a15367027630ac5eea8d48f672a13d428"
+  },
+  "sourceManifestHashes": {
+    "packages/health-codec/src/integrations/home-assistant/integration.json": "c2cea826a2a825087f4327704b6768c5e7a4cd9a9db6c9535946fba9c6f18397",
+    "packages/health-codec/src/integrations/home-assistant/source.json": "888dd99a90ffb63a38ccce6d6bed76272ca98e60fa702805b35c351787222618",
+    "packages/health-codec/src/integrations/home-assistant/rest-source.json": "9c4bde948cef8768da11ca87048550fc222bc8e94b1543cbf1dfc32b72313ebe"
+  },
+  "implementationRefs": [
+    "packages/health-codec/HOME-ASSISTANT.md",
+    "packages/health-codec/src/local/home-assistant.ts",
+    "packages/health-codec/src/integrations/home-assistant/integration.json",
+    "packages/health-codec/src/integrations/home-assistant/source.json",
+    "packages/health-codec/tests/home-assistant.test.mjs",
+    "packages/health-codec/tests/consumer-home-assistant.ts",
+    "packages/health-codec/scripts/check-home-assistant-socket.mjs",
+    "packages/health-codec/scripts/check-home-assistant-http.mjs",
+    "packages/health-codec/HOME-ASSISTANT-REST.md",
+    "packages/health-codec/src/local/home-assistant/rest.ts",
+    "packages/health-codec/src/integrations/home-assistant/rest-source.json",
+    "packages/health-codec/tests/home-assistant-rest.test.mjs",
+    "packages/health-codec/tests/consumer-home-assistant-rest.ts",
+    "packages/health-codec/scripts/check-home-assistant-rest-network.mjs",
+    "packages/health-codec/scripts/check-home-assistant-rest-http.mjs"
+  ],
+  "remaining": [
+    "Step3 final source/permission/identity/deployment route matrix",
+    "Physical/live HA/account/device/production TLS/CORS/Origin/CSP/private-network and sustained-throughput acceptance priority1,last"
+  ],
+  "next": "Priority10 / Home Assistant step3:final permission/source/identity/deployment review;physical/accounts priority1,last."
+}

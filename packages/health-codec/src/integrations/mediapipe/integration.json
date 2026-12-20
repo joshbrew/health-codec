@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "id": "mediapipe",
+  "name": "MediaPipe browser landmark and gesture inference",
+  "kind": "integration",
+  "guide": "../../../MEDIAPIPE.md",
+  "routes": [
+    {
+      "kind": "native",
+      "status": "Explicit browser Tasks Vision1.2.0 module-worker route for pose/hand/face/holistic/gesture,typed native task outputs/source clocks/callback-mask ownership and demand-only common activity/profile/opted-in imaging. Host-selected lazy SDK/WASM/models,one frame in flight,bounded cleanup and camera/video lifecycle;model estimates remain distinct from measured signals.12unit checks,9real-browser/model scenarios and actual core-only offline package proof;physical/mobile/other-browser acceptance priority1,last.",
+      "sources": [
+        "types.ts",
+        "codec.ts",
+        "client.ts",
+        "worker.ts",
+        "camera.ts",
+        "device.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/mediapipe",
+        "health-codec/workers/mediapipe-browser"
+      ]
+    }
+  ],
+  "shared": [
+    {
+      "path": "../../api/pull.ts",
+      "purpose": "Existing common exclusive demand lifecycle/raw retention,without background model polling"
+    },
+    {
+      "path": "../../rpc/wire.ts",
+      "purpose": "Existing application transport for owned result values;no SDK classes or alternate application format"
+    },
+    {
+      "path": "../../workers/mediapipe-browser.ts",
+      "purpose": "Owned worker entry;no backend import until init"
+    }
+  ],
+  "commonHandles": [
+    {
+      "name": "mediaPipeDevice",
+      "source": "device.ts",
+      "import": "health-codec/local/mediapipe"
+    }
+  ]
+}

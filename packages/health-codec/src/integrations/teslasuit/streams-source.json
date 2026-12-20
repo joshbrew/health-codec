@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-11-03",
+  "status": "estimated-borrowed-handle-native-streams-implemented",
+  "entrypoint": "health-codec-node/teslasuit/streams",
+  "vendorValidated": false,
+  "abiProfile": "estimated-windows-x64",
+  "rawBinding": "native-source.json",
+  "contractSnapshot": "source.json#references",
+  "callbackFamilies": [
+    "mocapSensors",
+    "mocapSkeleton",
+    "ppg",
+    "hrv",
+    "rawPpg",
+    "emg",
+    "bia",
+    "currentFeedback",
+    "forcePositions"
+  ],
+  "producerGroups": 7,
+  "ownership": {
+    "nativeHandle": "caller-initialized-and-open;caller-owns-SDK/device/global-events/shutdown",
+    "callbackSlots": "exclusive-caller-owned;external-prior-callback-is-not-inspected/restored",
+    "streams": "owned-or-attached;paired-mocap-and-PPG/HRV-must-agree",
+    "bia": "attached-only;no-excitation/configuration",
+    "close": "fence-delivery;await-pending-start;attempt-each-owned-stop-once;never-stop-attached",
+    "callbackQuiescence": "unestablished;never-unregister/publish-drained:true",
+    "retention": "registered-trampolines-and-handle-lease-until-process-exit",
+    "commonHostFactory": false
+  },
+  "copy": {
+    "when": "all-getters-and-owned-decodes-before-native-callback-return",
+    "nativeArena": "one-reused-bounded-arena;freed-after-producer-stop-attempts",
+    "limits": {
+      "defaultFrameBytes": 4194304,
+      "defaultElements": 65536,
+      "defaultNativeCalls": 1024,
+      "defaultQueuedFrames": 8,
+      "defaultQueuedBytes": 16777216
+    },
+    "admission": "queued-plus-inflight;drop-new-before-copy-when-full;charge=used-native-bytes+256+64-per-getter",
+    "statuses": "explicit-initialized-output-and-successful-command-lists-required;no-guessed-status-values",
+    "prerequisites": "failed-count/size-rejects-frame-with-original-getter/status;no-fabricated-dependent-status",
+    "sourceValues": "exact-BigInt64Array/BigUint64Array;independent-timestamp-counts;negative-zero;false-validity;native-status;duplicate-BIA-frequencies",
+    "enumeration": "explicit-motion/joint-indexes-and-full-per-node-EMG-channel-IDs;no-zero-based-channel-assumption"
+  },
+  "threading": {
+    "ffi": "Koffi3.3.3 optional,already-loaded-by-explicit-raw-loader",
+    "nativeCalls": "asynchronous-registration/start/stop;getters-synchronous-inside-marshalled-callback",
+    "consumer": "one-awaited-application-callback;one-coalesced-diagnostic-handler",
+    "worker": "dedicated-forked-Node-process;no-other-backend-forced"
+  },
+  "notImplemented": [
+    "vendor-header/binary/thread-affinity/quiescence-and-physical-validation",
+    "hard-realtime-or-hardware-force-release-guarantee",
+    "automatic-calibration/clinical-parameter-limits",
+    "final-authenticated-server/isolated-bootstrap/source-review"
+  ],
+  "validation": {
+    "focusedTests": 33,
+    "passed": true,
+    "actualNativeCallbacks": true,
+    "callbackFamilies": 9,
+    "sharedProducerGroups": 7,
+    "oneReusableBoundedArena": true,
+    "awaitedBoundedConsumer": true,
+    "boundedCoalescedDiagnostics": true,
+    "exactInt64AndUint64": true,
+    "sourceNegativeZero": true,
+    "sourceStatusAndAvailability": true,
+    "noFabricatedDependentGetterStatus": true,
+    "allFamiliesThroughCanonicalCoreGetter": true,
+    "foreignThreadCallbacks": true,
+    "startWaitingForCallbackThread": true,
+    "asyncRegistrationStartStop": true,
+    "abortWaitsForLateStart": true,
+    "ownedStopsExactlyOnce": true,
+    "attachedProducersNeverStopped": true,
+    "biaNeverStarted": true,
+    "lateCallbacksRetained": true,
+    "quiescenceClaimed": false,
+    "byValueEmgRecord": true,
+    "optionalPeer": "koffi@3.3.3",
+    "syntheticOnly": true,
+    "vendorValidated": false,
+    "sdkRuntimeExecuted": false,
+    "physicalOutput": false
+  },
+  "sources": [
+    {
+      "url": "https://documentation.teslasuit.io/docs/apis/c/subsystems/ts-mocap-api",
+      "notes": "Opaque raw/solved callback frame handles;getters run inside callbacks;shared mocap producer."
+    },
+    {
+      "url": "https://documentation.teslasuit.io/docs/apis/c/subsystems/ts-biometry-api",
+      "notes": "Registered callback/start/stop workflow;native counts and typed buffers;EMG channel index API does not publish an index-enumeration getter."
+    },
+    {
+      "url": "https://documentation.teslasuit.io/docs/apis/c/subsystems/ts-force-feedback-api",
+      "notes": "Position observations are separate from actuator enable/configuration."
+    },
+    {
+      "url": "https://documentation.teslasuit.io/docs/apis/c/core/ts-types",
+      "notes": "Nine sensor callbacks use three-address void callbacks;device events use a different signature and are not installed here."
+    },
+    {
+      "url": "https://koffi.dev/callbacks",
+      "notes": "Pinned locally installed Koffi3.3.3 docs establish registered callback lifetime,foreign-thread marshalling and synchronous join deadlock risk;vendor-specific thread affinity remains unverified."
+    }
+  ],
+  "sdkRuntimeExecuted": false,
+  "physicalOutput": false,
+  "owner": "owner-source.json",
+  "delegatedToOwner": [
+    "SDK-initialization/device-identity/global-events/shutdown",
+    "canonical-core-common-host"
+  ],
+  "output": "output-source.json"
+}

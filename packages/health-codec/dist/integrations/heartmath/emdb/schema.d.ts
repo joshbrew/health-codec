@@ -1,0 +1,31 @@
+/** Exact selected historical PrimaryData schema;SQLite container parsing remains host-owned. */
+export declare const emWaveMetadataKinds: Readonly<{
+    readonly TestRecID: "integer";
+    readonly ClientRecID: "integer";
+    readonly DateCreated: "integer";
+    readonly LastModified: "integer";
+    readonly Title: "text";
+    readonly Comment: "text";
+    readonly CoreModuleVersion: "text";
+    readonly SensorVersion: "text";
+    readonly ChallengeLevel: "integer";
+    readonly PulseStartTime: "integer";
+    readonly PulseEndTime: "integer";
+    readonly IBIStartTime: "integer";
+    readonly IBIEndTime: "integer";
+    readonly ZoneEPStartTime: "integer";
+    readonly ZoneEPEndTime: "integer";
+    readonly PulseIntervalTime: "real";
+    readonly IBIIntervalTime: "real";
+    readonly EntrainmentIntervalTime: "real";
+    readonly PctMedium: "real";
+    readonly PctHigh: "real";
+    readonly Endian: "integer";
+    readonly e2Starttime: "integer";
+    readonly e2DevID: "text";
+    readonly e2FWVer: "text";
+}>;
+export declare const emWaveInt32Fields: readonly ["LiveIBI", "SampledIBI", "ArtifactFlag", "AccumZoneScore", "ZoneScore", "EntrainmentParameter"];
+export declare const emWaveOpaqueFields: readonly ["Free2", "Free3", "Tags", "PowerSpectrum"];
+export declare const emWaveBlobFields: readonly ["Pulse", "LiveIBI", "SampledIBI", "ArtifactFlag", "AccumZoneScore", "ZoneScore", "EntrainmentParameter", "Free2", "Free3", "Tags", "PowerSpectrum"];
+export declare const emWavePrimaryColumns: readonly string[];

@@ -1,0 +1,5 @@
+Independent interface facts and implementation referencing Force Dimension SDK3.17.7.
+Force Dimension and product names belong to their respective owners.
+No vendor SDK implementation,headers,manual prose,binaries,drivers or bundled examples are redistributed.
+The development generator reads an explicitly supplied SDK folder;it does not download or install anything.
+Users of the optional native backend must separately obtain the SDK and satisfy its license.

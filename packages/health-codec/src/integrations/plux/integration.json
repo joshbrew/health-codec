@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "id": "plux",
+  "name": "PLUX / biosignalsplux / OpenSignals",
+  "kind": "integration",
+  "guide": "../../../PLUX.md",
+  "routes": [
+    {
+      "kind": "native",
+      "status": "SDK1.10 isolated live/finite replay,eight explicit controls,typed native metadata,common terminal-reset lifecycle and authorized worker HTTP;parameter/stimulation/OpenSignals TCP and physical gates remain",
+      "sources": [
+        "../../../../health-codec-node/src/integrations/plux/client.mjs",
+        "../../../../health-codec-node/src/integrations/plux/bridge.py",
+        "../../../../health-codec-node/src/integrations/plux/device.mjs",
+        "../../../../health-codec-node/src/plux.d.ts",
+        "../../../../health-codec-node/src/transports/process/python/health_wire.py",
+        "../../../../health-codec-node/examples/plux-devices.mjs",
+        "../../../../health-codec-node/src/integrations/plux/replay.py",
+        "../../../../health-codec-node/examples/plux-replay-devices.mjs",
+        "../../../../health-codec-node/src/integrations/plux/controls.mjs",
+        "../../../../health-codec-node/src/integrations/plux/controls.py",
+        "../../../../health-codec-node/examples/plux-control-devices.mjs"
+      ],
+      "entrypoints": [
+        "health-codec-node/plux",
+        "health-codec-node/server"
+      ]
+    },
+    {
+      "kind": "native",
+      "status": "existing LSL gateway usable with operator-configured OpenSignals streams; physical validation pending",
+      "sources": [
+        "../../../../health-codec-node/src/integrations/lsl/native.mjs",
+        "../../../../health-codec-node/src/integrations/lsl/device.mjs"
+      ],
+      "entrypoints": [
+        "health-codec-node/api"
+      ]
+    },
+    {
+      "kind": "native",
+      "status": "OpenSignals TCP expected configuration models only; stream/control implementation deferred pending framing verification",
+      "sources": [
+        "opensignals/models.ts"
+      ],
+      "entrypoints": []
+    }
+  ],
+  "shared": [
+    {
+      "path": "../../api/index.ts",
+      "purpose": "Shared terminal command disconnect/setup-required lifecycle"
+    }
+  ],
+  "commonHandles": [
+    {
+      "name": "pluxDevice",
+      "source": "../../../../health-codec-node/src/integrations/plux/device.mjs",
+      "import": "health-codec-node/plux"
+    }
+  ]
+}

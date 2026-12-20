@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "id": "mendi",
+  "name": "Mendi V4 selected BLE optical,IMU and status access",
+  "kind": "integration",
+  "guide": "../../../MENDI-AUDIT.md",
+  "routes": [
+    {
+      "kind": "codec",
+      "status": "Independent bounded community V4 decoder for all6messages/33field declarations,raw/presence/unknown/duplicates;session access is a separate BLE route.",
+      "sources": ["codec.ts", "types.ts", "protocol.ts"],
+      "entrypoints": ["health-codec/local/mendi"]
+    },
+    {
+      "kind": "bluetooth",
+      "status": "Selected Mendi V4 baseline3/3 complete:full six-message codec,pinned BLE/Capacitor/common/native/server workflow and final source/model/resource audit. Hardened shared close budget,late I/O/clock fences,descriptor-based command snapshots and pre-copy list bounds. Overall partial/access-gated for official Neurosight API/SDK and approved research JSON contracts;physical current-device acceptance remains priority1,last.",
+      "sources": ["client.ts", "commands.ts", "device.ts", "session-types.ts"],
+      "entrypoints": ["health-codec/local/mendi"]
+    }
+  ],
+  "shared": [
+    {
+      "path": "../../transports/bluetooth/command-gatt.ts",
+      "description": "Existing selected-device multichannel lease/GATT engine;explicit read-only channels,empty statuses,write-with-response and acknowledged unsubscribe."
+    },
+    {
+      "path": "../../transports/bluetooth/capacitor.ts",
+      "description": "Existing injected optional Capacitor structural facade;no native dependency import."
+    },
+    {
+      "path": "../../api/callback.ts",
+      "description": "Canonical one-reader credit/bounded callback-to-getter/stream owner."
+    }
+  ],
+  "commonHandles": [
+    {
+      "name": "mendiDevice",
+      "source": "device.ts",
+      "import": "health-codec/local/mendi"
+    }
+  ]
+}

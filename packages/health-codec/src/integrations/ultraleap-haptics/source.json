@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-11-04",
+  "archiveUrl": "https://s3.eu-west-1.amazonaws.com/downloads.ultraleap.com/software/haptics-sdk/4.1.1/haptics-sdk-windows-4.1.1.zip",
+  "archiveSha256": "4f6024b8c243de1de937ceacc678ef77aaa58f784f9e660685816ef0fc8b9249",
+  "downloadPage": "https://www.ultraleap.com/downloads/haptics-dev-kit/",
+  "licensePage": "https://www.ultraleap.com/legal/haptics-eula/",
+  "files": [
+    {
+      "path": "Headers/ultraleap/haptics/ulhaptics.h",
+      "bytes": 32883,
+      "sha256": "4d148e9be47127bd2373dc26ab1d6ec4896f13a4310bae566533e21bbc078f41"
+    },
+    {
+      "path": "Headers/ultraleap/haptics/common.h",
+      "bytes": 2566,
+      "sha256": "83e57f60f744eebf6a8a11953106bbb052b32b9d13846b70301f5f29847ce16a"
+    },
+    {
+      "path": "Headers/ultraleap/haptics/version.h",
+      "bytes": 2778,
+      "sha256": "c3850edb5dffef4d0ea881435f07917a70caa318a26e118e938e3991bff84ec6"
+    },
+    {
+      "path": "Examples/c/CMakeLists.txt",
+      "bytes": 2581,
+      "sha256": "9215b1223e2a88054b96c011c8ccd6d3abe38732c5946e525d3335294da5af14"
+    },
+    {
+      "path": "Examples/c/list_devices.c",
+      "bytes": 4528,
+      "sha256": "375f3336cefbb27a05844e88b7543c9e32493910a9af1de927b2f31eb22e4d5d"
+    },
+    {
+      "path": "Examples/c/hape_common.h",
+      "bytes": 5554,
+      "sha256": "790ab92a0f421345a264efc3443bb9f498c701b249a87392ea412cbf319de430"
+    },
+    {
+      "path": "Examples/c/hape_load_file.c",
+      "bytes": 5542,
+      "sha256": "c71e9df51396cf66cfcde134841f3514eb66c8fc18fead336b1b6465ce57659d"
+    },
+    {
+      "path": "Examples/c/hape_load_file_tracked.c",
+      "bytes": 7206,
+      "sha256": "0efb5a65e05d2ad0d8415247dda824f29613dc2d7245bb961ccde9a1060d0bcd"
+    },
+    {
+      "path": "Examples/c/hape_circle.c",
+      "bytes": 11100,
+      "sha256": "1c5ef0380c73f485275bd78cdfeb96530b67a52033e60f01ccdf34a094fcc86b"
+    },
+    {
+      "path": "Examples/c/hape_circle_expanding.c",
+      "bytes": 14315,
+      "sha256": "6c9b57f78772318f9907285aa401f2c77150bcc581af07974bb4336fc7f65df2"
+    },
+    {
+      "path": "Examples/c/hape_dial.c",
+      "bytes": 13471,
+      "sha256": "eec5a08d81643026b86811ee1c4dc7e798122544958ee5abcb36c56935936861"
+    },
+    {
+      "path": "Examples/c/hape_line.c",
+      "bytes": 12116,
+      "sha256": "5405df57493fb34e9a45addb61a884b7694a56826af00186594edf3b73d6609d"
+    },
+    {
+      "path": "Examples/c/hape_line_scan.c",
+      "bytes": 13633,
+      "sha256": "58c81ed0e78020db6058adb3546be16b40729e2c5b5d03e2ebbbfa841a18627d"
+    },
+    {
+      "path": "Documentation/GettingStarted.html",
+      "bytes": 11965,
+      "sha256": "bd8a511d63f375e6dc1f467f623c7a6c83ab48ed87030dba3a55c08184ae7697"
+    },
+    {
+      "path": "Documentation/HowItWorks.html",
+      "bytes": 11263,
+      "sha256": "2bfda57fa2c20b019f7b78cb604c4828ae2df50831e85da342455cf9e4e56059"
+    },
+    {
+      "path": "Documentation/Examples.html",
+      "bytes": 12595,
+      "sha256": "0df1cdfbd65a39ce421fc8ba3360592f10ed41de666ab85da100d0df1c00dcc8"
+    },
+    {
+      "path": "readme.rtf",
+      "bytes": 19225,
+      "sha256": "3171e92473e0c5de5071dda3cf058a84e25b839d020ac92163c49905aa7de356"
+    },
+    {
+      "path": "ThirdPartyNotices.md",
+      "bytes": 120080,
+      "sha256": "fb5cb84334d0b584c45ccc59441eb6916818b7ba7a3a8a96cb3d402eca8f6de4"
+    }
+  ],
+  "sourceCodeShipped": false,
+  "headersShipped": false,
+  "binariesShipped": false,
+  "vendorLibraryExecuted": false,
+  "installerExecuted": false,
+  "deviceOpened": false,
+  "outputDispatched": false,
+  "stratosExample": {
+    "repository": "https://github.com/ultraleap/ultraleap-labs-haptictextures",
+    "commit": "5e18f7d16b4fc985e7ecbbaf1da7857e636e6a2a",
+    "sdkMention": "2.6.5",
+    "source": "README.md",
+    "sha256": "13ae46f7c0440835386977d1045fb60bd06306d3c2ee31b1abaec0a5092c9b42",
+    "license": "Ultraleap Closed Source Licence.pdf;no implementation copied",
+    "nativeArtifactInspected": false
+  }
+}

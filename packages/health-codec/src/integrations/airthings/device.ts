@@ -1,0 +1,22 @@
+import{pullDevice,type PullRoute,type PullDeviceDefinition}from'../../api/pull.js';import{healthAction}from'../../api/index.js';import type{HealthOperationContext,HealthSetupResult}from'../../api/types.js';
+import{connectAirthings,airthingsOptions}from'./client.js';import{AirthingsError,type AirthingsWaveModel,type AirthingsOptions,type AirthingsSetup,type AirthingsConnection,type AirthingsReading,type AirthingsProfile,type AirthingsQuantity}from'./types.js';
+type Native<M extends AirthingsWaveModel>=AirthingsReading<M>|AirthingsProfile<M>;
+type Route<M extends AirthingsWaveModel,K extends string>=PullRoute<AirthingsConnection<M>,Native<M>>&{read(c:AirthingsConnection<M>):Promise<K extends'profile'?AirthingsProfile<M>:AirthingsReading<M>>;select(r:Native<M>):K extends'profile'?AirthingsProfile<M>:AirthingsQuantity<K extends'temperature'?'degC':'hPa'>};
+export type AirthingsRoutes<M extends AirthingsWaveModel>={readonly profile:Route<M,'profile'>;readonly temperature:Route<M,'temperature'>}&([M] extends['wave-plus'|'wave-mini']?{readonly pressure:Route<M,'pressure'>}:{});
+export type AirthingsDeviceDefinition<M extends AirthingsWaveModel>=Omit<PullDeviceDefinition<AirthingsSetup,AirthingsConnection<M>,Native<M>,AirthingsRoutes<M>>,'setup'>&{readonly setup:(input:AirthingsSetup,context:HealthOperationContext)=>Promise<HealthSetupResult<AirthingsConnection<M>>>};
+/** Selected Wave start/getProfile/ambient temperature/pressure/stream/disconnect lifecycle with exact model data hints.
+ * Complete native CO2,VOC,humidity,radon/light/raw and standard information stay on .api.connection().
+ * Readings are environmental;no physiological values,waveforms,history or cloud access is inferred.
+ */
+export function airthingsDevice<const M extends AirthingsWaveModel>(model:M,input:Omit<AirthingsOptions<M>,'model'|'signal'>):AirthingsDeviceDefinition<M>{
+  if(!input||typeof input!=='object'||![Object.prototype,null].includes(Object.getPrototypeOf(input)))throw new AirthingsError('input');const fields:Record<string,unknown>={};for(const k of Reflect.ownKeys(input)){const d=Object.getOwnPropertyDescriptor(input,k)!;if(typeof k!=='string'||k==='model'||k==='signal'||!d.enumerable||!('value'in d))throw new AirthingsError('input');fields[k]=d.value;}
+  const options=airthingsOptions({...fields,model}as unknown as AirthingsOptions<M>),routes:Record<string,unknown>={profile:{readerKey:'profile',read:async(c:AirthingsConnection<M>)=>c.profile,select:(r:AirthingsProfile<M>)=>r},temperature:{read:(c:AirthingsConnection<M>)=>c.current(),select:(r:AirthingsReading)=>r.current.temperature}};
+  if(['wave-plus','wave-mini'].includes(model))routes.pressure={read:(c:AirthingsConnection<M>)=>c.current(),select:(r:AirthingsReading)=>'pressure'in r.current?r.current.pressure:undefined};
+  const base=pullDevice<AirthingsSetup,AirthingsConnection<M>,Native<M>,AirthingsRoutes<M>>({id:`airthings-${model}`,transport:'bluetooth',routes:routes as AirthingsRoutes<M>,connect:(setup,signal)=>connectAirthings({...options,...setup,signal}as AirthingsOptions<M>)});
+  return Object.freeze({...base,async setup(input:AirthingsSetup,context:HealthOperationContext){
+    if(!input||typeof input!=='object'||![Object.prototype,null].includes(Object.getPrototypeOf(input)))throw new AirthingsError('input');const setup:Record<string,unknown>={};for(const k of Reflect.ownKeys(input)){const d=Object.getOwnPropertyDescriptor(input,k)!;if(typeof k!=='string'||!['device','bluetooth','bluetoothReady'].includes(k)||!d.enumerable||!('value'in d))throw new AirthingsError('input');setup[k]=d.value;}
+    if(options.device&&setup.device&&options.device!==setup.device||options.bluetooth&&setup.bluetooth&&options.bluetooth!==setup.bluetooth)throw new AirthingsError('ownership');const ready=setup.bluetoothReady??options.bluetoothReady;if(ready!==undefined&&typeof ready!=='boolean')throw new AirthingsError('input');
+    if(ready===false)return healthAction({kind:'bluetooth',description:'Use a supported Wave model in BLE mode,advertising and free of another phone/Hub connection. SmartLink is a different route;View/Hub/Renew sensor data is not inferred from BLE onboarding. Once available,clear the false bluetoothReady hint or set true,then select the device. Gen1 needs observed characteristic service bindings.'});
+    return base.setup(setup as AirthingsSetup,context as HealthOperationContext<AirthingsConnection<M>>);
+  }});
+}

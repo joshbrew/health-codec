@@ -1,0 +1,611 @@
+{
+  "schema_version": 1,
+  "reviewed_at": "2026-10-23",
+  "purpose": "Cloud/account coverage backlog for health-codec, including all 15 integrations in the user's Habitdash example. This is not implemented compatibility, an exhaustive census of every product, or an assertion that every listed brand offers a public API.",
+  "implementation": "Withings/Oura/WHOOP/Polar/Garmin Personal/Wahoo/Concept2/Intervals.icu/Ride with GPS/user-owned Nightscout/Google Health/Suunto/TrainingPeaks/Biostrap-Sensor Bio data adapters plus Garmin Business account controls implemented. Biostrap uses current domains,21JSON reads/14current branches,selected org/OAuth grants,optional pooled built-in Node HTTP2 and explicit SDK-token/EVO-export helpers. Retired streams disabled by default; newer-device raw export and live entitlements remain unverified. Strava stays a separate transient own-account client. Vendor callback/range jobs,source clocks/scopes and actual access restrictions are documented per adapter. Dexcom now implements all six official v3 reads, client-scoped confidential rotating OAuth, US/EU/JP/sandbox and upload-watermark backfill with optional built-in Node TLS1.3; Cronometer user-export readers now implement eight structural CSV categories,exact-source recipe JSON and optional worker/staged owner-bound imports; partner API gated,current actual export/native nutrition compatibility pending. MyFitnessPal existing-partner typed read/provider/admin and local exports implemented;current new access closed. Output typing/common-device-handle pass now requested; no live credentials retained. The expected-output/common-handle pass and existing integration sweep are complete. Current native tools use only .api. The four approval-gated mainstays remain deferred. Existing integration-catalog.json is the implementation ledger; the extended research candidates below are not supported-account claims.",
+  "status_definitions": {
+    "documented": "Primary developer documentation verified; credentials, permitted scopes, production terms and authenticated tests still required.",
+    "gated": "Documented API with approval/onboarding or organization restrictions.",
+    "migration": "Legacy API; target its supported replacement instead of a new legacy implementation.",
+    "native-store": "On-device SDK/permissions route, separate from a server cloud connector.",
+    "broker-route": "Provider integration documented by an aggregator; direct API access has not been established.",
+    "unverified": "Coverage candidate only. Public/partner API access, exports, platform support and exact metrics require provider-specific investigation."
+  },
+  "habitdash_baseline": [
+    {
+      "id": "apple-health",
+      "name": "Apple Health / HealthKit",
+      "status": "native-store",
+      "route": "Native iOS HealthKit bridge; upload only through a separately authorized host flow. No generic Apple Health server API is assumed.",
+      "sources": [
+        "healthkit"
+      ]
+    },
+    {
+      "id": "google-fit",
+      "name": "Google Fit",
+      "status": "migration",
+      "route": "Current migration guidance supports legacy APIs through end of 2026. Cloud target: Google Health API; on-device aggregation: Health Connect. These are distinct adapters.",
+      "sources": [
+        "fit_migration"
+      ]
+    },
+    {
+      "id": "fitbit",
+      "name": "Fitbit / Pixel Watch via Google Health API",
+      "status": "gated",
+      "route": "Google OAuth/project enablement and granular read grants; current public overview/migration onboarding text and setup guide differ, so actual project eligibility remains unvalidated. Legacy Fitbit shutdown2026-10-30; new independent Google Health v4 adapter implemented, no legacy token reuse.",
+      "sync_plan": "Existing provider supports scheduled raw/reconciled/rollup window polling and completion manifests. Signed webhooks are explicit hints; host resolves authorized Health IDs and durably re-queries actual intervals, including old edits outside routine overlap.",
+      "sources": [
+        "google_health",
+        "google_health_setup"
+      ],
+      "implementation": {
+        "status": "implemented with synthetic/SQLite/signature validation; authenticated project/user/data/production approval pending",
+        "guide": "packages/health-codec/GOOGLE-HEALTH.md",
+        "entry": "health-codec/cloud/google-health",
+        "stableReadTypes": 39,
+        "betaOptInReadTypes": 1,
+        "stableMethodsAudited": 27,
+        "stableSchemasAudited": 151,
+        "focusedTests": 32,
+        "webhookLimit": "Signed hints available; host durable interval-range re-query integration required"
+      }
+    },
+    {
+      "id": "garmin",
+      "name": "Garmin Connect",
+      "status": "documented",
+      "route": "Personal: own-account API key/tokens, pull only. Business: apply for Starter or Enterprise access; user capacity, push/pull and backfill differ by tier.",
+      "sync_plan": "Personal incremental polling or approved business push/ping-pull; never assume Starter supports historical backfill.",
+      "sources": [
+        "garmin"
+      ],
+      "implementation": "Personal implemented with all public operations/fields and 23 polling branches; live token/settings/subject check passed. Other live data/export/quotas and separate Business access pending.",
+      "docs": "packages/health-codec/GARMIN-PERSONAL.md",
+      "business_implementation": "Public OAuth/account controls fixture-tested (20 checks). Sensor data/notifications remain approved-reference gated; no live Business credentials used.",
+      "business_docs": "packages/health-codec/GARMIN-BUSINESS.md"
+    },
+    {
+      "id": "whoop",
+      "name": "WHOOP",
+      "status": "documented",
+      "route": "V2 user OAuth, read:profile for verified identity, six read scopes and offline refresh. Current app tiers10/100/1000/5000/unlimited; no public generated consumer sandbox. Separate WHOOP-approved healthcare partner credentials required for clinical reads.",
+      "sync_plan": "Initial paginated/date-window backfill plus authenticated V2 events, durable exact-object update/deletion work and bounded reconciliation. Recovery webhook is sleep UUID; default targeted mode resolves sleep->cycle->recovery and requires both grants. Explicit narrower reconcile mode documents old-edit/delivery-order limits; cycles/body/profile need polling.",
+      "sources": [
+        "whoop",
+        "whoop_limits",
+        "whoop_schema",
+        "whoop_oauth",
+        "whoop_webhooks",
+        "whoop_partner"
+      ],
+      "implementation": "health-codec/cloud/whoop and /partner; 22-operation audit, 18 implemented operations including all 13 consumer/migration/revoke routes and 5 partner token/read operations. Six data/three log metrics, exact sleep/cycle recovery events, controlled partner binary hook and separate HMAC. 22 WHOOP synthetic tests; see WHOOP.md. Real OAuth/partner validation pending."
+    },
+    {
+      "id": "cronometer",
+      "name": "Cronometer",
+      "status": "gated",
+      "route": "Current official partnership page offers case-by-case API access for selected organizations;no public endpoint/auth/scope/quota contract established. User-selected web CSV/custom-recipe JSON exports have an independent local reader. No public-API absence inferred from historical posts.",
+      "sources": [
+        "cronometer_partner",
+        "cronometer_pro",
+        "cronometer_exports",
+        "cronometer_recipe"
+      ],
+      "implementation": {
+        "status": "local structural export readers implemented;partner cloud contract and actual export layouts/native nutrition pending",
+        "entry": "health-codec/files/cronometer",
+        "worker": "health-codec/files/cronometer-worker",
+        "guide": "packages/health-codec/CRONOMETER.md",
+        "csvCategories": 8,
+        "recipeJson": true,
+        "implementedRemoteOperations": 0,
+        "focusedTests": 32,
+        "identity": "host-asserted-export;not OAuth verified",
+        "sharing": "Host authorization required;no automatic Drive/provider sharing"
+      }
+    },
+    {
+      "id": "myfitnesspal",
+      "name": "MyFitnessPal",
+      "status": "gated",
+      "route": "Existing approved partner v2 clients;current portal rejects new access requests. Public77page contract audited;nine reads/fivebranches/13typed models implemented. Premium/Premium+ user-email ZIP exports manually unpacked for three local CSV readers.",
+      "sources": [
+        "myfitnesspal",
+        "myfitnesspal_auth"
+      ],
+      "implementation": {
+        "guide": "packages/health-codec/MYFITNESSPAL.md",
+        "entry": "health-codec/cloud/myfitnesspal",
+        "reads": 9,
+        "branches": 5,
+        "typedModels": 13,
+        "typedFields": 80,
+        "focusedTests": 27,
+        "changedCsvRegressions": 32,
+        "live": "not validated"
+      }
+    },
+    {
+      "id": "dexcom",
+      "name": "Dexcom",
+      "status": "gated",
+      "route": "Official v3 confidential OAuth; free registered sandbox, individual Limited Access upgrade up to five authorized users, commercial Full Access and separate research route. Explicit US/EU/JP origins. Mobile availability delays and device clocks remain distinct from live data.",
+      "sources": [
+        "dexcom"
+      ],
+      "sync_plan": "Hourly default; dataRange upload watermark with overlap for old backfills, full passes, seven-day alert overlap, bounded complete nominal-day manifests. No real-time/private Share API or unpublished callback assumed.",
+      "implementation": {
+        "status": "implemented with synthetic/actual SQLite/TLS validation; real registered/approved OAuth,regional devices/latency/quotas pending",
+        "guide": "packages/health-codec/DEXCOM.md",
+        "entry": "health-codec/cloud/dexcom",
+        "dataReads": 6,
+        "pollingBranches": 6,
+        "operationsAudited": 8,
+        "schemasAudited": 21,
+        "fieldEntriesAudited": 128,
+        "focusedTests": 40
+      }
+    },
+    {
+      "id": "freestyle-libre",
+      "name": "Abbott FreeStyle Libre / LibreView",
+      "status": "unverified",
+      "route": "Official partner integrations exist and vary by country. A self-serve developer API was not established. Confirm an Abbott agreement or permitted indirect/export route; private LibreLinkUp app endpoints are not treated as an official API.",
+      "sources": [
+        "abbott_partners"
+      ]
+    },
+    {
+      "id": "strava",
+      "name": "Strava",
+      "status": "documented",
+      "route": "Registered own-app OAuth, current scope/subscription/tier and production-use review. No generic aggregator or persistent archive permission assumed.",
+      "sync_plan": "Transient explicit reads plus signed event verification/invalidation helpers; no automatic durable polling or bulk backfill.",
+      "sources": [
+        "strava"
+      ],
+      "implementation": "20 of26 public GETs, with6 social/tier/write-grant reads and5 writes excluded; all31 schema operations and public models audited. OAuth/refresh/revoke, subscriptions and raw signed webhook verification fixture-tested.",
+      "docs": "packages/health-codec/STRAVA.md"
+    },
+    {
+      "id": "withings",
+      "name": "Withings",
+      "status": "documented",
+      "route": "OAuth info/metrics/activity grants; sleep-event and contracted survey/raw/clinical access are distinct. The current free plan requires Withings+ for accounts created after October 12, 2026 and review beyond its initial user cap.",
+      "implementation": "health-codec/cloud/withings; 25 operations fixture-tested with a full 63-operation audit. WITHINGS.md and withings-coverage.json record every implemented/gated/excluded surface. No authenticated service validation.",
+      "sync_plan": "Notifications plus overlapped lastupdate; window-only endpoints use bounded backfill/reconciliation. Notification-only logs are durable and host-authorized. Withings Sleep is within this connector, not a duplicate provider.",
+      "sources": [
+        "withings",
+        "withings_notifications",
+        "withings_plans",
+        "withings_raw",
+        "withings_biomarkers"
+      ]
+    },
+    {
+      "id": "oura",
+      "name": "Oura Ring",
+      "status": "documented",
+      "route": "V2 OAuth/S256 PKCE with identity and consent verification; daily, HR, SpO2, sessions, workouts/tags and heart_health. Active-member/app review gates documented. PAT deprecated December 2025; never implemented.",
+      "sync_plan": "Initial paginated backfill then durable authenticated exact-object webhooks for 16 document types; bounded reconciliation and explicit series polling. Per-object event/delete watermarks survive restart. 18 public generated collection reads succeeded, sandbox by-ID paths returned HTTP 500.",
+      "sources": [
+        "oura",
+        "oura_auth",
+        "oura_schema",
+        "oura_membership"
+      ],
+      "implementation": "health-codec/cloud/oura; 75-operation audit, 19 data branches, all single-document reads, latest HR/battery, explicit subscription CRUD/renew, separate public sandbox and authenticated event logs. 23 Oura/44 cloud tests; see OURA.md and oura-coverage.json. Real OAuth pending."
+    },
+    {
+      "id": "polar",
+      "name": "Polar AccessLink",
+      "status": "documented",
+      "route": "OAuth and registered users; cloud exercise/activity/sleep/recovery and supported biosensing results. Independent from local Polar PMD raw streaming.",
+      "sync_plan": "AccessLink webhooks/pull notifications and scoped historical endpoints.",
+      "sources": [
+        "polar"
+      ],
+      "implementation": "health-codec/cloud/polar; 63-operation audit (61 schema + 2 OAuth), 17 scheduled data branches, raw sensor/status/history fields, seven signed event types/logs, explicit client-wide controls, legacy transactions and bounded-host export hooks. 21 synthetic tests; POLAR-ACCESSLINK.md records all fields, setup and live access limits."
+    },
+    {
+      "id": "biostrap",
+      "name": "Biostrap / Sensor Bio",
+      "status": "gated",
+      "route": "Current Sensor Bio domains and public developer schema: organization key with host member policy/exact user proof,or current documented individual confidential OAuth with known official README conflict. No legacy-host fallback. Requires developer/app/org access.",
+      "sources": [
+        "biostrap"
+      ],
+      "sync_plan": "14 current polling branches with explicit IANA timezone,UTC-day paginated slices/local snapshots,strict checkpoints and completion manifests. Default six hours,conservative local quotas;HTTP2 required. Retired continuous series default off. Raw waveform export deprecated EVO-only;new-device raw/API/native validation remains vendor-specific.",
+      "implementation": {
+        "status": "implemented with44focused checks; current vendor credentials/app/device validation pending",
+        "guide": "packages/health-codec/BIOSTRAP.md",
+        "entries": [
+          "health-codec/cloud/biostrap",
+          "health-codec/cloud/biostrap-admin",
+          "health-codec/cloud/biostrap-node"
+        ],
+        "jsonReads": 21,
+        "retiredOptInReads": 2,
+        "pollingBranches": 14,
+        "currentOperationsAudited": 33,
+        "currentSchemasAudited": 97,
+        "currentPropertyEntries": 344,
+        "focusedTests": 44
+      }
+    },
+    {
+      "id": "eight-sleep",
+      "name": "Eight Sleep",
+      "status": "broker-route",
+      "route": "Terra announced consented Eight Sleep OAuth integration on October 7, 2026. A self-serve direct Eight Sleep API was not verified. Keep a broker adapter optional and separate from any future direct adapter.",
+      "sync_plan": "Through Terra, newly available nights are delivered through its configured webhook/data destination; no bed control required.",
+      "sources": [
+        "eight_sleep_terra"
+      ]
+    }
+  ],
+  "additional_documented_targets": [
+    {
+      "id": "health-connect",
+      "name": "Android Health Connect",
+      "category": "platform",
+      "status": "native-store",
+      "route": "Native on-device permissions and SDK, not a cloud API key. Existing health-codec bridge is separate from future upload/sync.",
+      "sources": [
+        "fit_migration"
+      ]
+    },
+    {
+      "id": "samsung-health",
+      "name": "Samsung Health / Galaxy Watch / Galaxy Ring history",
+      "category": "platform",
+      "status": "native-store",
+      "route": "Samsung Health Data SDK and/or permitted Health Connect exports. Galaxy Ring/Watch history in the phone app is distinct from the Samsung raw watch Sensor SDK already bridged.",
+      "sources": [
+        "samsung_health"
+      ]
+    },
+    {
+      "id": "suunto",
+      "name": "Suunto Cloud",
+      "category": "training",
+      "status": "gated",
+      "route": "Approved Suunto partner/client+user OAuth and subscription product. Independent current/explicit legacy read adapter implemented; no private app login or personal-access bypass. Public Developer product10/minute,200/week; Production entitlements require approval. FAQ vs current24/7/POI/webhook conflicts recorded.",
+      "sources": [
+        "suunto"
+      ],
+      "implementation": {
+        "status": "implemented;34 synthetic/SQLite/HMAC checks;live partner/keys/device acceptance pending",
+        "guide": "packages/health-codec/SUUNTO.md",
+        "entry": "health-codec/cloud/suunto",
+        "dataReads": 20,
+        "extensionSelectors": 37,
+        "defaultBranches": 5,
+        "totalSelectableBranches": 8,
+        "operationsAudited": 32,
+        "schemaEntriesAudited": 110,
+        "webhookLimit": "Signed hints only; host exact-object enqueue or durable sample-range re-query required"
+      }
+    },
+    {
+      "id": "wahoo",
+      "name": "Wahoo Cloud",
+      "category": "training",
+      "status": "documented",
+      "route": "Separate approved sandbox/production registrations at the same API origin; S256 for nonconfidential apps or explicit confidential credentials; optional Wahoo Plans entitlement.",
+      "sync_plan": "Host-scheduled recent pages plus full reconciliation, revision-memo summary jobs and shared app budgets. Shared-token callbacks are untrusted-freshness hints only; exact reads require current host authorization.",
+      "sources": [
+        "wahoo"
+      ],
+      "implementation": "11 data GETs, six polling branches, OAuth/PKCE verifier retention, modern token rotation/subject re-verification and explicit deauthorization/files. All28 REST operations and142 unique sample field paths audited. Thirty synthetic/purge tests; live app/entitlement/CDN/device validation pending.",
+      "docs": "packages/health-codec/WAHOO.md"
+    },
+    {
+      "id": "concept2",
+      "name": "Concept2 Logbook",
+      "category": "training",
+      "status": "documented",
+      "route": "Registered OAuth code/refresh with explicit narrow read scopes, or own long-lived personal bearer. Production read development allowed; separate sandbox/approval required for writes. Actual S256/server acceptance unverified.",
+      "sync_plan": "GMT updated_after with fixed cycle-start watermark/overlap and full reconciliation. Unauthenticated callbacks are claims only; host-bound exact authenticated rechecks decide data/deletion. No delete-owner guess or account fanout.",
+      "sources": [
+        "concept2"
+      ],
+      "implementation": "11 data GETs, four polling branches and all23 operations audited across170 unique sample field paths.32 synthetic/SQLite object-queue checks and six live public catalog URLs. CSV/FIT/TCX exports explicit; private tokens/OAuth/exports/PM hardware unverified.",
+      "docs": "packages/health-codec/CONCEPT2.md"
+    },
+    {
+      "id": "intervals",
+      "name": "Intervals.icu",
+      "category": "training",
+      "status": "implemented; authenticated live validation pending",
+      "route": "Own personal API key with Basic API_KEY authentication, or registered/approved per-user OAuth with mandatory S256. Public/confidential clients; no documented refresh lifecycle. Own athlete0 routes; no arbitrary coaching targets.",
+      "sources": [
+        "intervals"
+      ],
+      "sync_plan": "Fourteen default branches plus opt-in raw recorded streams; bounded overlapping date windows with saturation splitting, weekly full reconciliation and authenticated exact rechecks. Conservative paired quota gates; body-shared-secret webhook hints are not trusted mutations.",
+      "implementation": "70 read operations,149 schema operations/111 schemas/2310 field entries audited;37 focused SQLite/synthetic checks. Raw streams, wellness/HRV, calendar/library/settings/analysis and explicit files. No live credentials or hardware validated.",
+      "docs": "packages/health-codec/INTERVALS.md"
+    },
+    {
+      "id": "ridewithgps",
+      "name": "Ride with GPS",
+      "category": "training",
+      "status": "implemented; authenticated live validation pending",
+      "route": "API client required. Own personal/organization auth token uses Basic api_key:auth_token; per-user confidential OAuth uses fixed user scope, state/S256 with upstream enforcement unverified. No invented refresh/expiry or password-token collection.",
+      "sources": [
+        "ridewithgps"
+      ],
+      "sync_plan": "Server rwgps_datetime watermark with overlap, paginated baseline plus immediate follow-up sync, archived passes, pending exact IDs and periodic full scans. Pins retain authorship/membership and never imply original deletion. Signed callbacks are hints without documented freshness; fixed HTTPS v1 URLs only.",
+      "implementation": "24 read operations/8 exports;61 schema operations/41 schemas/405 fields audited.6 default and2 opt-in organization polling branches;29 focused encrypted-SQLite/synthetic checks and offline example. Raw trip points/route cues,task diagnostics,collections/events and explicit org content. Oversized tracks/backlogs fail visibly; no live auth/hardware validation.",
+      "docs": "packages/health-codec/RIDEWITHGPS.md"
+    },
+    {
+      "id": "trainingpeaks",
+      "name": "TrainingPeaks",
+      "category": "training",
+      "status": "gated",
+      "route": "Approved commercial partners; personal use excluded. New sandbox-default confidential OAuth adapter with separate athlete/coach grants; selected coach target requires host permission plus current direct roster. Granular read rights, Premium and route conflicts need partner validation.",
+      "sources": [
+        "trainingpeaks",
+        "trainingpeaks_oauth"
+      ],
+      "sync_plan": "Bounded UTC change-feed/exact reads and calendar-window manifests; 6-hour default minimum. Explicit subscription administrator; no public signed-delivery/replay contract, so no built-in webhook verifier.",
+      "implementation": {
+        "status": "implemented with focused synthetic/real encrypted SQLite validation; authenticated partner/live access pending",
+        "guide": "packages/health-codec/TRAININGPEAKS.md",
+        "entry": "health-codec/cloud/trainingpeaks",
+        "jsonReads": 35,
+        "additionalUploadLogReads": 2,
+        "pollingBranches": 14,
+        "indexOperationsAudited": 51,
+        "wikiPagesAudited": 83,
+        "focusedTests": 36
+      }
+    },
+    {
+      "id": "nightscout",
+      "name": "Nightscout",
+      "category": "glucose",
+      "status": "documented",
+      "route": "Host-approved HTTPS instance with subject-token/JWT read grants; participant bound explicitly by host. Five v3 data collections, explicit legacy/derived/file reads and bounded optional Socket.IO hints. Settings/control/treatment writes excluded.",
+      "sources": [
+        "nightscout"
+      ],
+      "implementation": {
+        "status": "implemented; synthetic API/SQLite plus actual optional Socket.IO loopback; real server/uploader/CGM validation pending",
+        "entry": "health-codec/cloud/nightscout",
+        "liveEntry": "health-codec/cloud/nightscout-storage",
+        "guide": "packages/health-codec/NIGHTSCOUT.md",
+        "collections": 5,
+        "concreteV3Reads": 23,
+        "legacyReads": 10,
+        "derivedV2Reads": 2,
+        "upstreamOperationsAudited": 29,
+        "schemasAudited": 52,
+        "focusedTests": 34
+      }
+    },
+    {
+      "id": "tidepool",
+      "name": "Tidepool",
+      "category": "glucose",
+      "status": "gated",
+      "route": "Documented API/open-source data platform. Official portal asks developers to use integration environment and contact Tidepool before production testing.",
+      "sources": [
+        "tidepool"
+      ]
+    }
+  ],
+  "extended_research_candidates": [
+    {
+      "category": "watches-and-rings",
+      "names": [
+        "COROS",
+        "Huawei Health Kit",
+        "Amazfit / Zepp / Helio",
+        "Xiaomi / Mi Fitness / Zepp Life",
+        "Honor Health",
+        "OnePlus / OHealth",
+        "RingConn",
+        "Ultrahuman",
+        "Circular",
+        "Movano Evie"
+      ],
+      "status": "unverified",
+      "notes": "Audit each official cloud/partner API and native health-store/export fallback. A device brand is not automatically a cloud endpoint; exact models, regions, metrics and data provenance must be confirmed."
+    },
+    {
+      "category": "training-and-routes",
+      "names": [
+        "Komoot",
+        "Zwift",
+        "Peloton",
+        "TrainerRoad",
+        "ROUVY",
+        "Stryd",
+        "Runalyze",
+        "HRV4Training"
+      ],
+      "status": "unverified",
+      "notes": "Public, partner and private app endpoints must be distinguished. First consider authorized FIT/TCX/GPX exports or already-connected source accounts to avoid duplicate workouts."
+    },
+    {
+      "category": "nutrition",
+      "names": [
+        "FatSecret Platform",
+        "Lose It!",
+        "Lifesum",
+        "MacroFactor",
+        "NutraCheck",
+        "YAZIO",
+        "MyNetDiary"
+      ],
+      "status": "unverified",
+      "notes": "Food databases, user diary APIs and platform nutrition exports are separate capabilities. Verify read permissions rather than treating a food-database key as access to a person's log."
+    },
+    {
+      "category": "glucose-and-diabetes",
+      "names": [
+        "Medtronic CareLink",
+        "Senseonics / Ascensia Eversense",
+        "Glooko",
+        "Roche Accu-Chek",
+        "OneTouch Reveal",
+        "Contour Diabetes"
+      ],
+      "status": "unverified",
+      "notes": "Official partner access, approved data exports and user-authorized platform routes require individual review. Region, availability delays and participant consent apply; ingestion only, no therapy controls."
+    },
+    {
+      "category": "sleep-and-respiration",
+      "names": [
+        "Sleep Number",
+        "ResMed myAir / AirView",
+        "Philips DreamMapper / DreamStation",
+        "Sleep Cycle",
+        "Sleep as Android",
+        "Somnofy"
+      ],
+      "status": "unverified",
+      "notes": "Consumer sleep summaries and clinical PAP telemetry are different access routes. Do not infer a public cloud API from an app or a device's Wi-Fi connection."
+    },
+    {
+      "category": "research-and-biosignals",
+      "names": [
+        "Empatica E4 / EmbracePlus",
+        "Neurosity",
+        "EMOTIV cloud session data",
+        "Muse partner/cloud records"
+      ],
+      "status": "unverified",
+      "notes": "Evaluate documented account-history/research export separately from local SDK streaming and BrainFlow/LSL. Licensing, lifecycle and cloud raw-data availability remain unverified."
+    },
+    {
+      "category": "connected-vitals",
+      "names": [
+        "OMRON connect",
+        "Aktiia / Hilo",
+        "Biobeat",
+        "Qardio"
+      ],
+      "status": "unverified",
+      "notes": "Start with official partner APIs or permitted health-store exports. Standard BLE ingestion, where present, is independent from cloud access."
+    }
+  ],
+  "optional_aggregators": [
+    {
+      "name": "Terra",
+      "status": "documented",
+      "route": "Optional separately credentialed/commercial adapter for provider data, including its documented Eight Sleep route. Mobile SDK-backed stores remain native data sources; retaining original provider provenance is essential.",
+      "sources": [
+        "terra",
+        "eight_sleep_terra"
+      ]
+    },
+    {
+      "name": "Validic",
+      "status": "unverified",
+      "route": "Evaluate enterprise data-ingestion contract, provider coverage and export rights; not a required health-codec runtime dependency."
+    },
+    {
+      "name": "Human API / comparable contracted aggregators",
+      "status": "unverified",
+      "route": "Confirm current product availability, provider coverage and commercial access before selecting; not counted as direct hardware support."
+    }
+  ],
+  "engine_requirements": [
+    "Separate app credentials, per-user grants, organization grants and target participant IDs. An arbitrary user ID or app key cannot authorize another person's data.",
+    "Host-owned encrypted credential storage; no secrets in browser bundles, localStorage, logs or shareable task-manager records. Refresh tokens serialized per grant; expiry, revocation and reconnect states explicit.",
+    "Provider-configured scopes, exact granted metric capabilities, region and sandbox/production access. Separate native, direct cloud and aggregator provenance.",
+    "Webhook-first where supported. Verify signatures/challenges and bound payload size. Durable deduplicated incremental jobs with provider/account/metric cursors; reconciliation for missing updates/deletes.",
+    "Polling schedules obey each API's terms, rate headers, Retry-After, available data latency and per-app/per-user budgets. Jitter, backoff and bounded global/per-provider concurrency; no one-second polling of overnight summaries.",
+    "Cancellation, leases and explicit shutdown; durable polling only when the host schedules it. No timers or external account reads on package import.",
+    "Retain native units, quality, calendar/timezone and exact source records. Derived vendor HRV/recovery scores stay distinct from raw RR/PPG/ECG and from each other's algorithms.",
+    "Where provider terms permit cross-source reconciliation, avoid duplicate workouts using upstream IDs/source/revisions. Strava is isolated: its current policy restricts combining data with other customer data, so generic reconciliation does not apply to that client.",
+    "Participant-owned grants, support/delegation permissions and task-manager/Drive sharing remain separate host authorization decisions; sharing a task never shares its account token or automatically grants access to health history.",
+    "Read-only ingestion first; writing workouts/nutrition, provider account creation and device/treatment control are separate explicitly enabled capabilities."
+  ],
+  "proposed_order": [
+    "Build a new independent cloud coordination/auth/job contract using deterministic fixtures; no account credentials needed for that foundation.",
+    "Withings first for vitals/scales/sleep and webhooks, then Oura, WHOOP and Polar; actual order can follow whichever developer account is ready.",
+    "Garmin Personal for own-account pull testing or approved Business route; Strava within current access/use limits.",
+    "Wahoo, Concept2, Intervals.icu, Ride with GPS and user-owned Nightscout.",
+    "Google Health when project access is available; migrate any existing Fitbit work rather than starting a new legacy Fitbit adapter. Suunto, TrainingPeaks, Biostrap and Dexcom when appropriate approvals are available.",
+    "Nutrition, Libre and extended vendors one at a time after documented access is established. Optional aggregator integration can cover approved broker-only routes without making it a mandatory dependency."
+  ],
+  "sources": {
+    "healthkit": "https://developer.apple.com/documentation/healthkit",
+    "fit_migration": "https://developer.android.com/health-and-fitness/health-connect/migration/fit",
+    "google_health": "https://developers.google.com/health/reference/rest",
+    "google_health_setup": "https://developers.google.com/health/setup",
+    "garmin": "https://developer.garmin.com/gc-developer-program/overview/",
+    "whoop": "https://developer.whoop.com/",
+    "whoop_limits": "https://developer.whoop.com/docs/developing/rate-limiting/",
+    "cronometer_staff": "https://forums.cronometer.com/discussion/comment/9028",
+    "myfitnesspal": "https://myfitnesspalapi.com/",
+    "myfitnesspal_auth": "https://myfitnesspalapi.com/docs/user-authentication/",
+    "dexcom": "https://developer.dexcom.com/docs/dexcomv3/endpoint-overview",
+    "abbott_partners": "https://www.diabetescare.abbott/partnerships/integrations/en.html",
+    "strava": "https://developers.strava.com/docs/getting-started/",
+    "withings": "https://developer.withings.com/api-reference/",
+    "withings_notifications": "https://developer.withings.com/developer-guide/v3/integration-guide/public-health-data-api/data-api/notifications/notification-overview/",
+    "withings_plans": "https://static.withings.com/content/api/plans/plans.html",
+    "withings_raw": "https://developer.withings.com/developer-guide/v3/integration-guide/public-health-data-api/data-api/raw-data/",
+    "withings_biomarkers": "https://developer.withings.com/developer-guide/v3/integration-guide/public-health-data-api/data-api/all-available-health-data/",
+    "oura": "https://cloud.ouraring.com/v2/docs",
+    "oura_auth": "https://cloud.ouraring.com/docs/authentication",
+    "polar": "https://www.polar.com/accesslink-api/",
+    "biostrap": "https://developers.sensorbio.com/",
+    "eight_sleep_terra": "https://tryterra.co/blog/eight-sleep-integration-terra-api",
+    "samsung_health": "https://developer.samsung.com/health/data/overview.html",
+    "suunto": "https://apizone.suunto.com/",
+    "wahoo": "https://cloud-api.wahooligan.com/",
+    "concept2": "https://log.concept2.com/developers/documentation/",
+    "intervals": "https://intervals.icu/api-docs.html",
+    "ridewithgps": "https://ridewithgps.com/api/v1/doc",
+    "trainingpeaks": "https://www.trainingpeaks.com/blog/an-update-on-trainingpeaks-partner-api/",
+    "trainingpeaks_oauth": "https://github.com/TrainingPeaks/tp-public-api-auth/blob/master/README.md",
+    "nightscout": "https://github.com/nightscout/cgm-remote-monitor",
+    "tidepool": "https://developer.tidepool.org/",
+    "terra": "https://docs.tryterra.co/",
+    "oura_schema": "https://cloud.ouraring.com/v2/static/json/openapi-1.42.json",
+    "oura_membership": "https://support.ouraring.com/hc/en-us/articles/4415266939155-Oura-API",
+    "whoop_schema": "https://api.prod.whoop.com/developer/doc/openapi.json",
+    "whoop_oauth": "https://developer.whoop.com/docs/developing/oauth/",
+    "whoop_webhooks": "https://developer.whoop.com/docs/developing/webhooks/",
+    "whoop_partner": "https://developer.whoop.com/docs/partner/overview/",
+    "biostrap_legacy": "https://staging.docs.api-beta.biostrap.com/",
+    "biostrap_sdk": "https://developers.sensorbio.com/sdk/",
+    "dexcom_auth": "https://developer.dexcom.com/docs/dexcom/authentication",
+    "dexcom_access": "https://developer.dexcom.com/docs/dexcom/scopes-access",
+    "cronometer_partner": "https://cronometer.com/blog/partner-with-us/",
+    "cronometer_pro": "https://cronometer.com/blog/cronometer-pro-faq/",
+    "cronometer_exports": "https://forums.cronometer.com/discussion/1734/biometrics-and-notes",
+    "cronometer_recipe": "https://support.cronometer.com/hc/en-us/articles/360018510311-Create-Custom-Recipe"
+  },
+  "mainstays_approval_decision": {
+    "date": "2026-10-22",
+    "providers": [
+      "Garmin Business sensor feeds",
+      "Cronometer partner cloud",
+      "Abbott/Libre",
+      "Eight Sleep"
+    ],
+    "status": "implementation requires approval;deferred by user",
+    "reason": "Owner has no approved developer materials and authorized exclusions or skeletons.",
+    "guide": "packages/health-codec/GATED-INTEGRATIONS.md"
+  },
+  "remaining_work_ref": "docs/health-codec-integration-backlog.json",
+  "huawei": {
+    "status": "implemented against current public contracts;live approval/account/device acceptance pending",
+    "guide": "packages/health-codec/HUAWEI.md",
+    "coverage": "packages/health-codec/huawei-coverage.json",
+    "readOperations": 23,
+    "dataTypes": 104,
+    "fields": 454,
+    "enterpriseNotifications": "explicit approved setup + signed-tuple-only reconciliation",
+    "liveValidated": false
+  }
+}

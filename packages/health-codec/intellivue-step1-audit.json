@@ -1,0 +1,261 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-11-01",
+  "priority": 9,
+  "target": "bedside-monitors",
+  "selectedProfile": "philips-intellivue",
+  "status": "in_progress",
+  "completedSteps": 1,
+  "totalSteps": 3,
+  "passiveCodecImplemented": true,
+  "liveTransportImplemented": false,
+  "commonDeviceImplemented": false,
+  "newPublicImports": 1,
+  "newIntegrationFolders": 1,
+  "newRuntimeDependencies": 0,
+  "implicitDownloads": 0,
+  "scope": "Priority9 bedside monitors remains in progress. Selected Philips IntelliVue step1/3 complete:primary manufacturer/source audit and independent bounded passive Data Export APDU/RO/command/single-extended poll/13selected AVA decoder. Exact owned raw views,native decimal special states,quality/unknown flags,context/handle/IDs and unaligned clocks retained.16focused tests,strict hints,3072independent decimal vectors/all256exponents,nested packet,actual browser module worker and isolated core package pass. No association/polling transport,common device,semantic alarm/demographic or all-model claim. Other bedside model families remain actionable audit candidates.",
+  "sources": [
+    {
+      "kind": "manufacturer-programming-guide",
+      "url": "https://www.documents.philips.com/doclib/enc/fetch/2000/4504/577242/577243/577247/582636/582882/X2%2C_MP%2C_MX_%26_FM_Series_Rel._L.0_Data_Export_Interface_Program._Guide_4535_645_88011_%28ENG%29.pdf",
+      "document": "453564588011",
+      "published": "2015-08",
+      "pages": 339,
+      "bytes": 1396486,
+      "sha256": "ab0cfc6aa0fc61740320242305672367762f0fbb426d8f9dd30487f6b9ec6605",
+      "relevantPagesRead": [
+        9,
+        29,
+        35,
+        36,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        47,
+        48,
+        49,
+        50,
+        51,
+        56,
+        57,
+        58,
+        61,
+        76,
+        77,
+        82,
+        83,
+        84,
+        86,
+        87,
+        88,
+        221,
+        222
+      ],
+      "visuallyInspectedPages": [
+        43,
+        76
+      ],
+      "redistributed": false,
+      "notes": "Selected2015guide generations;not all current Philips or Avalon models/firmware."
+    },
+    {
+      "kind": "original-openice-implementation",
+      "repository": "https://github.com/mdpnp/mdpnp",
+      "commit": "ea30b5d9ea91292353c36e87852dff84c32a3e23",
+      "license": "BSD-2-Clause;MD PnP Program",
+      "files": [
+        {
+          "path": "devices/philips/README.md",
+          "gitBlob": "6c03534af99dcd9899c9daf8cbf7557d979ce39a",
+          "bytes": 204
+        },
+        {
+          "path": "devices/philips/src/main/java/org/mdpnp/devices/philips/intellivue/data/AttributeId.java",
+          "gitBlob": "c329ed65ecb855befaf3b048ea1089938fcdefc7",
+          "bytes": 9769
+        },
+        {
+          "path": "devices/philips/src/main/java/org/mdpnp/devices/philips/intellivue/data/Float.java",
+          "gitBlob": "10a182e3628314e8ab38b51039696cdbff177eac",
+          "bytes": 8897
+        },
+        {
+          "path": "devices/philips/src/main/java/org/mdpnp/devices/philips/intellivue/data/MeasurementState.java",
+          "gitBlob": "535f7fbfe237a6aeb3810846391ff66ad372336f",
+          "bytes": 6746
+        },
+        {
+          "path": "devices/philips/src/main/java/org/mdpnp/devices/philips/intellivue/data/NumericObservedValue.java",
+          "gitBlob": "6bc95a490d25d45b103c81797a8c3617c975b34e",
+          "bytes": 3261
+        },
+        {
+          "path": "devices/philips/src/main/java/org/mdpnp/devices/philips/intellivue/data/SampleArrayObservedValue.java",
+          "gitBlob": "1db976a0732ac9cc0371ac750d4aef3607302ce9",
+          "bytes": 3359
+        },
+        {
+          "path": "devices/philips/src/main/java/org/mdpnp/devices/philips/intellivue/dataexport/impl/DataExportProtocolImpl.java",
+          "gitBlob": "8da47fd0b32a92c5ddbdbb05ce10dd318ba5eb08",
+          "bytes": 4550
+        },
+        {
+          "path": "devices/philips/src/main/java/org/mdpnp/devices/philips/intellivue/dataexport/impl/DataExportLinkedResultImpl.java",
+          "gitBlob": "70c030f033a6a6b9bc770ab689b80d2f1668c08e",
+          "bytes": 4881
+        },
+        {
+          "path": "devices/philips/src/main/java/org/mdpnp/devices/philips/intellivue/action/impl/SinglePollDataResultImpl.java",
+          "gitBlob": "d38fcdbb006e382400505546e0e1554b5c91ac95",
+          "bytes": 4650
+        },
+        {
+          "path": "devices/philips/src/main/java/org/mdpnp/devices/philips/intellivue/action/impl/ExtendedPollDataResultImpl.java",
+          "gitBlob": "1b27641cae48c3b6974d2e68ae2371355c09cb38",
+          "bytes": 5181
+        },
+        {
+          "path": "devices/philips/src/main/java/org/mdpnp/devices/philips/intellivue/action/impl/SingleContextPollImpl.java",
+          "gitBlob": "47a10d15121a8aa4d4c2d4eca75079298724996a",
+          "bytes": 2729
+        },
+        {
+          "path": "devices/philips/src/main/java/org/mdpnp/devices/philips/intellivue/action/impl/ObservationPollImpl.java",
+          "gitBlob": "6a711f3f3204e72a6f3c199be4e1e1acb9d81007",
+          "bytes": 2539
+        }
+      ],
+      "notes": "Independent protocol facts comparison only;Java not executed/copied/packaged. Do not adopt unbounded linked maps,unchecked nested lengths,NRes finite sentinel or exponent-128 lookup gap."
+    }
+  ],
+  "contract": {
+    "publicImport": "health-codec/clinical/intellivue",
+    "profile": "philips-data-export-2015-08",
+    "requiredNegotiatedContext": true,
+    "defaultMaxPacketBytes": 1380,
+    "hardMaxPacketBytes": 65507,
+    "maxInputBackingBytes": 1048576,
+    "defaultListItemBudget": 1024,
+    "maxListItemBudget": 16384,
+    "ownedPacketCopies": 1,
+    "sharedChildViews": true,
+    "fixedGrammarDepth": true,
+    "allNestedLengthsChecked": true,
+    "preserveDuplicateOrder": true,
+    "passiveOnly": true,
+    "linkedReassembly": false,
+    "decodedAttributeIds": [
+      2384,
+      2379,
+      2414,
+      2407,
+      2413,
+      2415,
+      2445,
+      2447,
+      2449,
+      2439,
+      2448,
+      2454,
+      2351
+    ],
+    "otherAttributes": "opaque raw AVAs;alarms/demographics not semantically interpreted yet",
+    "rawDecimalMantissaExponent": true,
+    "nresFiniteSentinel": false,
+    "measurementQualityFiltered": false,
+    "waveScaleOrMasksApplied": false,
+    "absoluteTimeUtcInferred": false,
+    "relativeClockAligned": false,
+    "sourceIdentityInferred": false,
+    "commandsIssued": false
+  },
+  "validation": {
+    "focusedTests": 16,
+    "strictCoreAndNodeHints": true,
+    "independentReference": {
+      "decimalVectors": 3072,
+      "all256Exponents": true,
+      "syntheticPacketBytes": 135,
+      "packetSha256": "753556fe6abce8e09cfc84b1c339b74d9ed54899765c6fb4a0c355d4b91e25e1",
+      "exactOwnedRawBytes": true,
+      "typedNestedValues": true,
+      "pythonStdlibIndependent": true,
+      "finiteValueRelativeTolerance": 1e-15,
+      "synthetic": true,
+      "vendorCodeExecuted": false,
+      "physicalHardware": false
+    },
+    "actualBrowserWorker": {
+      "actualModuleWorker": true,
+      "exactOwnedBytes": true,
+      "sharedChildViews": true,
+      "nativeQuality": true,
+      "nativeUnit": true,
+      "nativeRelativeClock": true,
+      "invalidAbsoluteClock": true,
+      "decimalValue": true,
+      "nresPreserved": true,
+      "minExponent": true,
+      "contextHandle": true,
+      "synthetic": true,
+      "physicalHardware": false,
+      "optionalBackendsInstalled": 0,
+      "browserVersion": "156.0.4314.58"
+    },
+    "isolatedCoreInstall": {
+      "offlineTarballInstall": "passed",
+      "installedPackages": [
+        "health-codec"
+      ],
+      "optionalBackendsInstalled": false,
+      "workspaceLinks": false,
+      "proof": {
+        "publicImport": true,
+        "typedRawError": true,
+        "ownedRawBytes": true,
+        "sharedChildViews": true,
+        "nresPreserved": true,
+        "minExponent": true,
+        "optionalBackendsInstalled": 0,
+        "physicalHardware": false
+      }
+    },
+    "physicalHardware": false,
+    "patientCapture": false,
+    "optionalBackendsInstalled": 0,
+    "vendorCodeExecuted": false
+  },
+  "remaining": [
+    "Selected IntelliVue step2:complete expected native observation/metadata/alert/demographic types,linked-transaction and familiar common handles;implement feasible explicit association/negotiation/ack/polling transport with bounded ownership and threading.",
+    "Selected IntelliVue step3:final source/model/resource/lifecycle and independent protocol/reference audit. Exact current model/firmware,LAN/serial options,source identity and data access configuration remain explicit.",
+    "GE,Dräger and Mindray bedside-model selection and usable original observational contracts remain queued within this group;existing serial/MEDIBUS/A5 source directories do not establish generic bedside compatibility.",
+    "Physical monitor/current firmware/platform/source/clinical acceptance remains priority1,last."
+  ],
+  "implementationRefs": [
+    "packages/health-codec/INTELLIVUE.md",
+    "packages/health-codec/intellivue-step1-audit.json",
+    "packages/health-codec/src/clinical/intellivue.ts",
+    "packages/health-codec/src/integrations/philips-intellivue/types.ts",
+    "packages/health-codec/src/integrations/philips-intellivue/codec.ts",
+    "packages/health-codec/src/integrations/philips-intellivue/integration.json",
+    "packages/health-codec/src/integrations/philips-intellivue/README.md",
+    "packages/health-codec/src/integrations/philips-intellivue/NOTICE.md",
+    "packages/health-codec/assets/icons/philips-intellivue.svg",
+    "packages/health-codec/tests/intellivue.test.mjs",
+    "packages/health-codec/tests/fixtures/intellivue.mjs",
+    "packages/health-codec/tests/consumer-intellivue.ts",
+    "packages/health-codec/scripts/reference-intellivue.py",
+    "packages/health-codec/scripts/check-intellivue-reference.mjs",
+    "packages/health-codec/scripts/check-intellivue-browser.mjs",
+    "packages/health-codec/scripts/check-intellivue-installed.mjs",
+    "packages/health-codec/scripts/check-intellivue-audit.mjs",
+    "packages/health-codec/tests/intellivue-installed-proof.mjs",
+    "docs/health-codec-bedside-monitors-source-audit.md"
+  ]
+}

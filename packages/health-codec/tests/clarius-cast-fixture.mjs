@@ -1,0 +1,71 @@
+export const tgc = () =>
+  Array.from({ length: 10 }, (_, i) => ({ depth: i * 2, gain: 30 + i }));
+export const position = (tm = -(1n << 63n)) => ({
+  tm,
+  gx: 1,
+  gy: 2,
+  gz: 3,
+  ax: 4,
+  ay: 5,
+  az: 6,
+  mx: 7,
+  my: 8,
+  mz: 9,
+  qw: 2,
+  qx: 3,
+  qy: 4,
+  qz: 5,
+});
+export const processed = () => ({
+  kind: "processed",
+  data: new Uint8Array([1, 2, 3, 4, 5, 6, 7, 8]),
+  positions: [position()],
+  info: {
+    width: 2,
+    height: 1,
+    bitsPerPixel: 32,
+    imageSize: 8,
+    micronsPerPixel: 123,
+    originX: -4,
+    originY: 5,
+    tm: (1n << 63n) - 1n,
+    angle: -2,
+    fps: 30,
+    overlay: 7,
+    format: 0,
+    tgc: tgc(),
+  },
+});
+export const raw = () => ({
+  kind: "raw",
+  data: new Uint8Array([0, 128, 255, 127]),
+  positions: [],
+  info: {
+    lines: 1,
+    samples: 2,
+    bitsPerSample: 16,
+    axialSize: 1,
+    lateralSize: 2,
+    samplingRate: 60,
+    vsound: 1540,
+    tm: 0n,
+    jpeg: 0,
+    rf: 1,
+    angle: 0,
+    fps: 20,
+    tgc: tgc(),
+  },
+});
+export const spectral = () => ({
+  kind: "spectral",
+  data: new Uint8Array([9, 8]),
+  info: {
+    lines: 1,
+    samples: 2,
+    bitsPerSample: 8,
+    period: 0.1,
+    micronsPerSample: 3,
+    velocityPerSample: 0.4,
+    pw: 1,
+  },
+});

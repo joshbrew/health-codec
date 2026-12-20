@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-11-01",
+  "priority": 7,
+  "target": "moxy",
+  "status": "in_progress",
+  "completedSteps": 1,
+  "totalSteps": 3,
+  "codecImplemented": true,
+  "adapterImplemented": false,
+  "source": {
+    "url": "https://my.moxymonitor.com/hubfs/documents/ANT%20Analog%20Manual.pdf",
+    "title": "ANT Analog Manual Rev A",
+    "bytes": 279868,
+    "sha256": "6bcf95be133c4460c4f4dc08cd1ead4f0921a013e65a8c42e7ba86e2859341fd",
+    "visualPages": [
+      3,
+      6
+    ],
+    "sourceExecuted": false,
+    "sourcePackaged": false
+  },
+  "contract": {
+    "frameBytes": 20,
+    "radioChannels": [
+      1,
+      15
+    ],
+    "pageBytes": 8,
+    "nibbleOrder": "low-first",
+    "baudRate": 115200,
+    "checksum": false,
+    "nativeTimestamp": false,
+    "nativeSensorId": false,
+    "profileProjection": 1,
+    "pageProjection": 1,
+    "thbBits": 12,
+    "thbScale": 0.01,
+    "thbUnit": null,
+    "smo2Bits": 10,
+    "smo2Scale": 0.1,
+    "smo2Unit": "%",
+    "validity": "not-defined-by-selected-manual",
+    "unknownPages": "preserved raw"
+  },
+  "resources": {
+    "partialBufferBytes": 20,
+    "maxAssignments": 15,
+    "defaultMaxChunkBytes": 65536,
+    "maximumMaxChunkBytes": 1048576,
+    "retainedOutputHistory": 0,
+    "backgroundReaders": 0,
+    "optionalRuntimeDependencies": 0
+  },
+  "checks": {
+    "focusedTests": 14,
+    "allNativeByteChannelPairs": 3840,
+    "thbCodes": 4096,
+    "smo2Codes": 1024,
+    "streamFrames": 100000,
+    "browserWorkerFrames": 10000,
+    "strictPublicTypes": true,
+    "isolatedCoreOnlyInstall": true,
+    "physicalHardware": false
+  },
+  "remaining": [
+    "Owned serial/common device workflow with source/clock/close and optional worker/server composition",
+    "Exact direct BLE/current generation and stored/export source contracts;no guessed UUID/offset/control acknowledgments",
+    "Final source/model/resource/access audit;physical acceptance priority1,last"
+  ],
+  "implementationRefs": [
+    "packages/health-codec/MOXY.md",
+    "packages/health-codec/src/local/moxy.ts",
+    "packages/health-codec/src/integrations/moxy/codec.ts",
+    "packages/health-codec/src/integrations/moxy/types.ts",
+    "packages/health-codec/tests/moxy.test.mjs",
+    "packages/health-codec/tests/consumer-moxy.ts",
+    "packages/health-codec/scripts/check-moxy-browser.mjs",
+    "packages/health-codec/scripts/check-moxy-installed.mjs"
+  ]
+}

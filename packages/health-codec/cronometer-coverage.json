@@ -1,0 +1,244 @@
+{
+  "template_version": 1,
+  "provider_id": "cronometer",
+  "reviewed_at": "2026-10-21",
+  "api_version": "No public versioned cloud contract established;independent user-export readers",
+  "counts": {
+    "csvFamilies": 8,
+    "recipeJsonReaders": 1,
+    "implementedRemoteOperations": 0,
+    "surfaces": 14,
+    "focusedTests": 32
+  },
+  "official_sources": {
+    "partner": "https://cronometer.com/blog/partner-with-us/",
+    "proFAQ": "https://cronometer.com/blog/cronometer-pro-faq/",
+    "exports": "https://forums.cronometer.com/discussion/1734/biometrics-and-notes",
+    "foodLogs": "https://forums.cronometer.com/discussion/777/i-wish-to-export-food-logs",
+    "powerUsers": "https://support.cronometer.com/hc/en-us/articles/360020618211-Crono-Hacks-for-Power-Users",
+    "recipe": "https://support.cronometer.com/hc/en-us/articles/360018510311-Create-Custom-Recipe",
+    "food": "https://support.cronometer.com/hc/en-us/articles/360018240312-Create-a-Custom-Food",
+    "pro": "https://support.cronometer.com/hc/en-us/articles/360021494291-Pro-Client-Profile",
+    "native": "https://cronometer.com/blog/apple-health/",
+    "historicalAPI": "https://forums.cronometer.com/discussion/comment/9028"
+  },
+  "access": {
+    "auth_kinds": [],
+    "personal_vs_organization_targets": "User-selected local file linked by host authorization;partner API gated for selected organizations",
+    "scopes_and_permissions": [
+      "Explicit file/subject association on host",
+      "Native-store consent separate",
+      "Pro accepted-client invitation is internal access,not our token"
+    ],
+    "approval_tiers_regions_models": "Current case-by-case organizational partner route;public self-service credentials,regional scopes and detailed tiers unverified",
+    "sandbox_vs_production": "No published sandbox contract established;synthetic fixtures only",
+    "credential_setup_refresh_revocation_reconnect": "No cloud credentials accepted. Native revocation/Pro invitation/Drive support permissions remain separate host/vendor decisions."
+  },
+  "surfaces": [
+    {
+      "name": "servings",
+      "source_url": "https://forums.cronometer.com/discussion/1734/biometrics-and-notes",
+      "status": "implemented-fixture-tested",
+      "route": "Explicit local CSV bytes/string or async UTF8 chunks; not an endpoint",
+      "implemented_method": "readCronometerCsv/readCronometerCsvStream; optional readCronometerCsvInWorker and host-authorized import client",
+      "data_kind": "Schema-neutral CSV category selected by host",
+      "fields_units_quality_status": "All positional header/cell strings,including duplicate/empty headers,unknown nutrient/custom-metric fields,blank/zero/native units,notes/source fields if present; no field schema asserted",
+      "time_clock_timezone_and_precision": "Original cells only; no invented timezone/UTC/time precision or numeric conversion",
+      "source_ids_revisions_and_provenance": "Host export ID/owner/target/receipt metadata plus zero-based local rowIndex and physical lineStart/lineEnd; no provider identity verification",
+      "pagination_incremental_edits_deletions": "Bounded lazy rows and async backpressure; snapshot re-imports are explicit,not a change feed or deletion proof",
+      "live_validation": "Not performed; no current consenting-user export sample or versioned vendor schema available",
+      "limitations": "Export UI/fields/entitlements and timestamps vary; actual current sample pending"
+    },
+    {
+      "name": "daily-nutrition",
+      "source_url": "https://forums.cronometer.com/discussion/1734/biometrics-and-notes",
+      "status": "implemented-fixture-tested",
+      "route": "Explicit local CSV bytes/string or async UTF8 chunks; not an endpoint",
+      "implemented_method": "readCronometerCsv/readCronometerCsvStream; optional readCronometerCsvInWorker and host-authorized import client",
+      "data_kind": "Schema-neutral CSV category selected by host",
+      "fields_units_quality_status": "All positional header/cell strings,including duplicate/empty headers,unknown nutrient/custom-metric fields,blank/zero/native units,notes/source fields if present; no field schema asserted",
+      "time_clock_timezone_and_precision": "Original cells only; no invented timezone/UTC/time precision or numeric conversion",
+      "source_ids_revisions_and_provenance": "Host export ID/owner/target/receipt metadata plus zero-based local rowIndex and physical lineStart/lineEnd; no provider identity verification",
+      "pagination_incremental_edits_deletions": "Bounded lazy rows and async backpressure; snapshot re-imports are explicit,not a change feed or deletion proof",
+      "live_validation": "Not performed; no current consenting-user export sample or versioned vendor schema available",
+      "limitations": "Structural category only; current account export availability/layout and entitlements unverified"
+    },
+    {
+      "name": "biometrics",
+      "source_url": "https://forums.cronometer.com/discussion/1734/biometrics-and-notes",
+      "status": "implemented-fixture-tested",
+      "route": "Explicit local CSV bytes/string or async UTF8 chunks; not an endpoint",
+      "implemented_method": "readCronometerCsv/readCronometerCsvStream; optional readCronometerCsvInWorker and host-authorized import client",
+      "data_kind": "Schema-neutral CSV category selected by host",
+      "fields_units_quality_status": "All positional header/cell strings,including duplicate/empty headers,unknown nutrient/custom-metric fields,blank/zero/native units,notes/source fields if present; no field schema asserted",
+      "time_clock_timezone_and_precision": "Original cells only; no invented timezone/UTC/time precision or numeric conversion",
+      "source_ids_revisions_and_provenance": "Host export ID/owner/target/receipt metadata plus zero-based local rowIndex and physical lineStart/lineEnd; no provider identity verification",
+      "pagination_incremental_edits_deletions": "Bounded lazy rows and async backpressure; snapshot re-imports are explicit,not a change feed or deletion proof",
+      "live_validation": "Not performed; no current consenting-user export sample or versioned vendor schema available",
+      "limitations": "Export UI/fields/entitlements and timestamps vary; actual current sample pending"
+    },
+    {
+      "name": "exercises",
+      "source_url": "https://forums.cronometer.com/discussion/1734/biometrics-and-notes",
+      "status": "implemented-fixture-tested",
+      "route": "Explicit local CSV bytes/string or async UTF8 chunks; not an endpoint",
+      "implemented_method": "readCronometerCsv/readCronometerCsvStream; optional readCronometerCsvInWorker and host-authorized import client",
+      "data_kind": "Schema-neutral CSV category selected by host",
+      "fields_units_quality_status": "All positional header/cell strings,including duplicate/empty headers,unknown nutrient/custom-metric fields,blank/zero/native units,notes/source fields if present; no field schema asserted",
+      "time_clock_timezone_and_precision": "Original cells only; no invented timezone/UTC/time precision or numeric conversion",
+      "source_ids_revisions_and_provenance": "Host export ID/owner/target/receipt metadata plus zero-based local rowIndex and physical lineStart/lineEnd; no provider identity verification",
+      "pagination_incremental_edits_deletions": "Bounded lazy rows and async backpressure; snapshot re-imports are explicit,not a change feed or deletion proof",
+      "live_validation": "Not performed; no current consenting-user export sample or versioned vendor schema available",
+      "limitations": "Export UI/fields/entitlements and timestamps vary; actual current sample pending"
+    },
+    {
+      "name": "notes",
+      "source_url": "https://forums.cronometer.com/discussion/1734/biometrics-and-notes",
+      "status": "implemented-fixture-tested",
+      "route": "Explicit local CSV bytes/string or async UTF8 chunks; not an endpoint",
+      "implemented_method": "readCronometerCsv/readCronometerCsvStream; optional readCronometerCsvInWorker and host-authorized import client",
+      "data_kind": "Schema-neutral CSV category selected by host",
+      "fields_units_quality_status": "All positional header/cell strings,including duplicate/empty headers,unknown nutrient/custom-metric fields,blank/zero/native units,notes/source fields if present; no field schema asserted",
+      "time_clock_timezone_and_precision": "Original cells only; no invented timezone/UTC/time precision or numeric conversion",
+      "source_ids_revisions_and_provenance": "Host export ID/owner/target/receipt metadata plus zero-based local rowIndex and physical lineStart/lineEnd; no provider identity verification",
+      "pagination_incremental_edits_deletions": "Bounded lazy rows and async backpressure; snapshot re-imports are explicit,not a change feed or deletion proof",
+      "live_validation": "Not performed; no current consenting-user export sample or versioned vendor schema available",
+      "limitations": "Export UI/fields/entitlements and timestamps vary; actual current sample pending"
+    },
+    {
+      "name": "food",
+      "source_url": "https://support.cronometer.com/hc/en-us/articles/360018240312-Create-a-Custom-Food",
+      "status": "implemented-fixture-tested",
+      "route": "Explicit local CSV bytes/string or async UTF8 chunks; not an endpoint",
+      "implemented_method": "readCronometerCsv/readCronometerCsvStream; optional readCronometerCsvInWorker and host-authorized import client",
+      "data_kind": "Schema-neutral CSV category selected by host",
+      "fields_units_quality_status": "All positional header/cell strings,including duplicate/empty headers,unknown nutrient/custom-metric fields,blank/zero/native units,notes/source fields if present; no field schema asserted",
+      "time_clock_timezone_and_precision": "Original cells only; no invented timezone/UTC/time precision or numeric conversion",
+      "source_ids_revisions_and_provenance": "Host export ID/owner/target/receipt metadata plus zero-based local rowIndex and physical lineStart/lineEnd; no provider identity verification",
+      "pagination_incremental_edits_deletions": "Bounded lazy rows and async backpressure; snapshot re-imports are explicit,not a change feed or deletion proof",
+      "live_validation": "Not performed; no current consenting-user export sample or versioned vendor schema available",
+      "limitations": "Actual layout unverified; explicit header:false/preserve-ragged supports unversioned multi-section CSV"
+    },
+    {
+      "name": "recipe",
+      "source_url": "https://support.cronometer.com/hc/en-us/articles/360018510311-Create-Custom-Recipe",
+      "status": "implemented-fixture-tested",
+      "route": "Explicit local CSV bytes/string or async UTF8 chunks; not an endpoint",
+      "implemented_method": "readCronometerCsv/readCronometerCsvStream; optional readCronometerCsvInWorker and host-authorized import client",
+      "data_kind": "Schema-neutral CSV category selected by host",
+      "fields_units_quality_status": "All positional header/cell strings,including duplicate/empty headers,unknown nutrient/custom-metric fields,blank/zero/native units,notes/source fields if present; no field schema asserted",
+      "time_clock_timezone_and_precision": "Original cells only; no invented timezone/UTC/time precision or numeric conversion",
+      "source_ids_revisions_and_provenance": "Host export ID/owner/target/receipt metadata plus zero-based local rowIndex and physical lineStart/lineEnd; no provider identity verification",
+      "pagination_incremental_edits_deletions": "Bounded lazy rows and async backpressure; snapshot re-imports are explicit,not a change feed or deletion proof",
+      "live_validation": "Not performed; no current consenting-user export sample or versioned vendor schema available",
+      "limitations": "Actual layout unverified; explicit header:false/preserve-ragged supports unversioned multi-section CSV"
+    },
+    {
+      "name": "chart",
+      "source_url": "https://forums.cronometer.com/discussion/1734/biometrics-and-notes",
+      "status": "implemented-fixture-tested",
+      "route": "Explicit local CSV bytes/string or async UTF8 chunks; not an endpoint",
+      "implemented_method": "readCronometerCsv/readCronometerCsvStream; optional readCronometerCsvInWorker and host-authorized import client",
+      "data_kind": "Schema-neutral CSV category selected by host",
+      "fields_units_quality_status": "All positional header/cell strings,including duplicate/empty headers,unknown nutrient/custom-metric fields,blank/zero/native units,notes/source fields if present; no field schema asserted",
+      "time_clock_timezone_and_precision": "Original cells only; no invented timezone/UTC/time precision or numeric conversion",
+      "source_ids_revisions_and_provenance": "Host export ID/owner/target/receipt metadata plus zero-based local rowIndex and physical lineStart/lineEnd; no provider identity verification",
+      "pagination_incremental_edits_deletions": "Bounded lazy rows and async backpressure; snapshot re-imports are explicit,not a change feed or deletion proof",
+      "live_validation": "Not performed; no current consenting-user export sample or versioned vendor schema available",
+      "limitations": "Export UI/fields/entitlements and timestamps vary; actual current sample pending"
+    },
+    {
+      "name": "recipe-json",
+      "source_url": "https://support.cronometer.com/hc/en-us/articles/360018510311-Create-Custom-Recipe",
+      "status": "implemented-fixture-tested",
+      "implemented_method": "readCronometerRecipeJson",
+      "fields_units_quality_status": "Arbitrary nested object/array with exact sourceText; unsafe integer tokens remain decimal strings; unknown fields/notes/ingredient units preserved if present",
+      "limitations": "No stable published JSON schema; raw has last-key-wins and normal decimal number precision,exact lexical distinctions retained in sourceText;actual export pending"
+    },
+    {
+      "name": "partner-api",
+      "source_url": "https://cronometer.com/blog/partner-with-us/",
+      "status": "approval-or-credential-gated",
+      "implemented_method": null,
+      "reason": "Current official page offers selected organizations case-by-case API consideration,not a public technical contract. No routes/auth/scopes/member binding/quotas/history/polling/webhook format inferred",
+      "needed": [
+        "Official permitted routes/origins and sandbox",
+        "Authentication/consent/token lifetime/rotation/revocation",
+        "Verified account/client identity and target authorization",
+        "All food/diary/nutrient/biometric/exercise/profile/device/log models and units",
+        "Clock precision/timezones/quality/source IDs",
+        "Pagination/history/backfill/edits/deletion/retention",
+        "Quotas/polling/webhook signatures and replay policy",
+        "Production licensing/restrictions"
+      ]
+    },
+    {
+      "name": "native-health-store",
+      "source_url": "https://cronometer.com/blog/apple-health/",
+      "status": "available-but-incomplete",
+      "reason": "Cronometer publishes a selected Apple Health export route. health-codec native-store bridge exists for other metrics but has no nutrition-record reader;full Cronometer diary/recipe/history fidelity cannot be inferred. Health Connect direction/data coverage needs separate current native audit."
+    },
+    {
+      "name": "professional-client-export",
+      "source_url": "https://support.cronometer.com/hc/en-us/articles/360021494291-Pro-Client-Profile",
+      "status": "approval-or-credential-gated",
+      "reason": "Accepted client invitation grants access within Cronometer Pro;manual exports can enter the same explicit file parser. No Pro directory API/client credentials or external ownership proof are assumed."
+    },
+    {
+      "name": "reports-pdf-and-attachments",
+      "source_url": "https://cronometer.com/blog/cronometer-pro-faq/",
+      "status": "available-but-incomplete",
+      "reason": "Documented reports and user-facing snapshots are not CSV/JSON data contracts. PDF/OCR/photo/attachment import not implemented here;no claim that all private client notes,fasts or app device logs are in exports."
+    },
+    {
+      "name": "raw-sensors-device-control-and-provider-logs",
+      "source_url": "https://cronometer.com/blog/partner-with-us/",
+      "status": "approval-or-credential-gated",
+      "reason": "No public contract found for raw sensor waveforms,device debug logs,notifications,health writes or account controls;partner documentation needed. No universal source coverage or unpublished endpoints inferred."
+    }
+  ],
+  "runtime_and_efficiency": {
+    "browser_node_or_native": "Zero third-party runtime dependencies;sync lazy generator,async UTF8 stream,optional dedicated browser/host Node worker",
+    "thread_ownership_and_bounds": "16MiB default64MiB maximum input;1M default2M maximum rows;512 default4096maximum columns;65536default1MiBmaximum UTF16cell chars;512KiBdefault4MiBmax source row chars;worker128default1024max events/one unacked batch;30s default120s maximum deadline;source chunk/row owned snapshots",
+    "shutdown_cancellation_restart": "Signal checked while decoding/before staging. Worker terminates on abort/error/deadline;host input I/O/callback cancellation remains host-owned. No daemon/poll/file watcher. Stage under exportId,publish only after complete;restart re-import explicit."
+  },
+  "data_contract": {
+    "csv": "Positional strings preserve duplicates/unknowns/zero/blanks/leading zeros/decimals/notes/native units;no timestamp conversion",
+    "json": "SourceText retains all original lexical text including repeated keys and decimals;raw uses bounded lossless-integer JSON parser;root must be object/array",
+    "identity": "host-asserted-export,not OAuth verified",
+    "edits_deletions": "No automatic merge/deduplication or absence-as-deletion;export range/fields/account proof unknown",
+    "byte_format": "Logical CSV cells only;original CSV quoting/BOM/record delimiter formatting must be retained from original file if needed"
+  },
+  "diagnostics": {
+    "available_logs_and_how_to_read": "Header/row events,line positions,worker completion/error codes and staged import summaries;source-provided log fields accessible only if actually exported",
+    "diagnostic_events_and_redaction": "Parser/worker errors contain code/line only. Host callbacks own their error content.",
+    "retention_and_export_limits": "No internal persistence/upload;host owns staged transaction,retention/encryption/purge/backups. Empty file invalid,header-only valid;no silent truncation."
+  },
+  "documentation": {
+    "setup_guide": "CRONOMETER.md",
+    "examples": [
+      "examples/cronometer.mjs"
+    ],
+    "known_limits": [
+      "No authenticated/public partner wire validation or current export samples",
+      "No field-name/count guarantee across subscription/language/export version",
+      "No automatic cloud collection,scraping,health writes or implicit sharing",
+      "Native nutrition/PDF/attachments/private professional logs remain incomplete"
+    ]
+  },
+  "validation": {
+    "focusedTests": 32,
+    "test_commands_and_results": [
+      "node --test --test-reporter=spec tests/cronometer.test.mjs",
+      "npm run build",
+      "node examples/cronometer.mjs",
+      "npm run check:package"
+    ],
+    "credentials_or_hardware_still_needed": [
+      "Approved partner contract for cloud adapter",
+      "Consenting-user current file export for actual schema/field compatibility",
+      "Real browser/native-store/device validation"
+    ],
+    "completion_review": "All discoverable current routes accounted for;local structural readers implemented,partner API explicitly gated,native/report surfaces incomplete;not a cloud-connectivity claim"
+  }
+}

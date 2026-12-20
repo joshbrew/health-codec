@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "id": "neurosky",
+  "name": "NeuroSky / ThinkGear",
+  "kind": "integration",
+  "guide": "../../../NEUROSKY.md",
+  "routes": [
+    {
+      "kind": "serial",
+      "status": "independent native packet/row decoder,firmware-specific controls and common handles implemented; physical models and serial/radio validation pending",
+      "sources": [
+        "models.ts",
+        "codec.ts",
+        "commands.ts",
+        "serial.ts",
+        "device.ts",
+        "signals.ts",
+        "port-session.ts",
+        "../../transports/serial/byte-port.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/neurosky"
+      ]
+    },
+    {
+      "kind": "native",
+      "status": "typed JSON ThinkGear Connector authorization,telemetry and explicit recording/history/user commands implemented; actual legacy service/OS compatibility pending",
+      "sources": [
+        "connector-contracts.ts",
+        "connector.ts",
+        "json.ts",
+        "../../../../health-codec-node/src/integrations/neurosky/connector.mjs"
+      ],
+      "entrypoints": [
+        "health-codec/local/neurosky",
+        "health-codec-node/neurosky"
+      ]
+    }
+  ],
+  "shared": [],
+  "commonHandles": [
+    {
+      "name": "neuroskyDevice",
+      "source": "device.ts",
+      "import": "health-codec/local/neurosky"
+    }
+  ]
+}

@@ -1,0 +1,970 @@
+[
+  {
+    "file": "nodedotjs.svg",
+    "source": "https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/nodedotjs.svg",
+    "collected": "2026-10-21",
+    "license": "CC0-1.0",
+    "modification": "Root fill color only",
+    "sha256": "6c7826737490eb559312b3fdc8853db70ef48a9e035d1bac019efd6e1a1e1371"
+  },
+  {
+    "file": "android.svg",
+    "source": "https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/android.svg",
+    "collected": "2026-10-21",
+    "license": "CC0-1.0",
+    "modification": "Root fill color only",
+    "sha256": "3f6f0f4f3eab7617a1319f93da38216463eaccb5bcc42b41b3d0f402f1f9204e"
+  },
+  {
+    "file": "sqlite.svg",
+    "source": "https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/sqlite.svg",
+    "collected": "2026-10-21",
+    "license": "CC0-1.0",
+    "modification": "Root fill color only",
+    "sha256": "633cca42ff9abc78e76bd5f7407cc209b49dfb248283ee8eb63db07c9b9badbb"
+  },
+  {
+    "file": "apple.svg",
+    "source": "https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/apple.svg",
+    "collected": "2026-10-21",
+    "license": "CC0-1.0",
+    "modification": "Root fill color only",
+    "sha256": "d19c1a4fd8b44b15db4f342154f1998e06bc38de9a24385f2930d6659870b435"
+  },
+  {
+    "file": "capacitor.svg",
+    "source": "https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/capacitor.svg",
+    "collected": "2026-10-21",
+    "license": "CC0-1.0",
+    "modification": "Root fill color only",
+    "sha256": "66f02af670ef89104f30f6f20b780b10331916ad6dcfed6c7756d4fd246d5d92"
+  },
+  {
+    "file": "typescript.svg",
+    "source": "https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/typescript.svg",
+    "collected": "2026-10-21",
+    "license": "CC0-1.0",
+    "modification": "Root fill color only",
+    "sha256": "662b9b049a06df067089cacc32c8a40e14b08e13b5874f397ccf3e70ef15872c"
+  },
+  {
+    "file": "bluetooth.svg",
+    "source": "https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/bluetooth.svg",
+    "collected": "2026-10-21",
+    "license": "CC0-1.0",
+    "modification": "Root fill color only",
+    "sha256": "87a58b008c4951f2f96d334e70c394983a797906fdf71bfd5bc1437b916fb0d3"
+  },
+  {
+    "file": "polar-cloud.svg",
+    "source": "Original representative acquisition glyph for this repository, not an official Polar logo",
+    "collected": "2026-10-21",
+    "license": "Repository original; public release license pending",
+    "modification": "None",
+    "sha256": "7826231a2a25a13c0cf6b915b51ff36c69240e53580d84f259377f84d8509214"
+  },
+  {
+    "file": "garmin-fit.svg",
+    "source": "Original representative FIT acquisition glyph for this repository, not an official Garmin logo",
+    "collected": "2026-10-21",
+    "license": "Repository original; public release license pending",
+    "modification": "None",
+    "sha256": "1daebea4d37fa74ed73ff902bbc9772148809d0280ed87c6bf8b41ba376032f1"
+  },
+  {
+    "file": "serial.svg",
+    "source": "Original representative acquisition/chart glyph for this repository, not an official project logo",
+    "collected": "2026-10-21",
+    "license": "Repository original; public release license pending",
+    "modification": "None",
+    "sha256": "510fbe2664f06de236a551ff344d9d05092b8ae402ea0aa2c502ba5546dfa221"
+  },
+  {
+    "file": "lsl.svg",
+    "source": "Original representative acquisition/chart glyph for this repository, not an official project logo",
+    "collected": "2026-10-21",
+    "license": "Repository original; public release license pending",
+    "modification": "None",
+    "sha256": "d2d34fefc5c78f91b2318935c5ae63732a89d19f9193f2537321adec85d2e629"
+  },
+  {
+    "file": "brainflow.svg",
+    "source": "Original representative acquisition/chart glyph for this repository, not an official project logo",
+    "collected": "2026-10-21",
+    "license": "Repository original; public release license pending",
+    "modification": "None",
+    "sha256": "22da73436513f61908508e4bc808b18dde02512d7ebff56159122d01e47bf11e"
+  },
+  {
+    "file": "withings.svg",
+    "source": "Original representative acquisition/chart glyph for this repository, not an official project logo",
+    "collected": "2026-10-21",
+    "license": "Repository original; public release license pending",
+    "modification": "None",
+    "sha256": "eaad95b6799564ca648342c104c5914b547752456ef58820d1b33748e68648b3"
+  },
+  {
+    "file": "oura.svg",
+    "source": "Original representative acquisition/chart glyph for this repository, not an official project logo",
+    "collected": "2026-10-21",
+    "license": "Repository original; public release license pending",
+    "modification": "None",
+    "sha256": "3f2ab17d231fec2abff83a111f722713082378c3ae3b6219b8d04e5ac00be578"
+  },
+  {
+    "file": "whoop.svg",
+    "source": "Original representative acquisition/chart glyph for this repository, not an official project logo",
+    "collected": "2026-10-21",
+    "license": "Repository original; public release license pending",
+    "modification": "None",
+    "sha256": "aad556b93c0a99d2868cf5f05b8c9c43fa0eb92bf38d857781a740f1c1a3b011"
+  },
+  {
+    "file": "gpu-chart.svg",
+    "source": "Original representative acquisition/chart glyph for this repository, not an official project logo",
+    "collected": "2026-10-21",
+    "license": "Repository original; public release license pending",
+    "modification": "None",
+    "sha256": "7a6d2c51c97a1b6946f4fa8f9bb3da7cc98bdeec17e1cbc1fa2792c7429368e7"
+  },
+  {
+    "file": "strava-direct.svg",
+    "source": "Original representative activity-series glyph for this repository; not a Strava logo",
+    "collected": "2026-10-21",
+    "license": "Repository original; public release license pending",
+    "modification": "None",
+    "sha256": "912af57bebc372c215647f70a45e49bc44dde2fff74ebc90418a90647c41be55"
+  },
+  {
+    "file": "wahoo-cloud.svg",
+    "source": "Original representative cycle-training glyph for this repository, not a Wahoo logo",
+    "collected": "2026-10-21",
+    "license": "Repository original; public release license pending",
+    "modification": "None",
+    "sha256": "685f7fcede364adcfcf5cd26dfbc4c6dc7c4a6a1070befa51e622e33cda3d83a"
+  },
+  {
+    "file": "concept2-cloud.svg",
+    "source": "Original representative rowing-training glyph for this repository, not a Concept2 logo",
+    "collected": "2026-10-21",
+    "license": "Repository original; public release license pending",
+    "modification": "None",
+    "sha256": "6353eb3398ef6ac289fdf4c4364592bfe765737f93cd0d8172d7616ad6ab77ef"
+  },
+  {
+    "file": "intervals-cloud.svg",
+    "source": "Original representative training/acquisition glyph drawn for this repository; not an official Intervals.icu logo",
+    "collected": "2026-10-21",
+    "license": "Original repository artwork",
+    "modification": "None",
+    "sha256": "d3a24f26d22f4d8dd3c83e68d31217a55b84bd6789ba26dc21ed456ff1e2bc8f"
+  },
+  {
+    "file": "ridewithgps-cloud.svg",
+    "source": "Original representative route/recorded ride acquisition glyph drawn for this repository; not an official Ride with GPS logo",
+    "collected": "2026-10-21",
+    "license": "Original repository artwork",
+    "modification": "None",
+    "sha256": "6642b9e5694459848c0c6d233b71db4b25ec02f4ab77384cf93c8a9d262ec43d"
+  },
+  {
+    "file": "nightscout-cloud.svg",
+    "source": "Original representative glucose cloud/status glyph drawn for this repository; not an official Nightscout logo",
+    "collected": "2026-10-21",
+    "license": "Original repository artwork",
+    "modification": "None",
+    "sha256": "229f277ccb9829879955e55b2b515f7a09035b2cc99bef4d36c1847b0c2a103e"
+  },
+  {
+    "file": "google-health-cloud.svg",
+    "source": "Original representative health-cloud/waveform glyph drawn for this repository; not a Google or Fitbit logo",
+    "collected": "2026-10-21",
+    "license": "Original repository artwork",
+    "modification": "None",
+    "sha256": "98d902cd358561ba71a108de53e660d14f148e1b634be7e5a1a1bc210ac70205"
+  },
+  {
+    "file": "suunto-cloud.svg",
+    "source": "Original representative outdoor/sensor-data glyph drawn for this repository; not an official Suunto logo",
+    "collected": "2026-10-21",
+    "license": "Original repository artwork",
+    "modification": "None",
+    "sha256": "91a48aab0dafdfe301ddc45665b8fecb9b258e1769215b18cfb65f27e710c7f8"
+  },
+  {
+    "file": "trainingpeaks-cloud.svg",
+    "source": "Original representative training-calendar/sensor-cloud glyph drawn for this repository; not an official TrainingPeaks logo",
+    "collected": "2026-10-21",
+    "license": "Original repository artwork",
+    "modification": "None",
+    "sha256": "2e22d033366b1e6a769672c6f0723d100aac44080a50d72bc7a58ea978acd225"
+  },
+  {
+    "file": "biostrap-cloud.svg",
+    "source": "Original representative wearable/sensor-cloud glyph drawn for this repository; not an official Biostrap or Sensor Bio logo",
+    "collected": "2026-10-21",
+    "license": "Original repository artwork",
+    "modification": "None",
+    "sha256": "85476de1eedb006f4c1c3d5c44fe440e6fa6a934ca88a04e11c313e8c4e8961d"
+  },
+  {
+    "file": "dexcom-cloud.svg",
+    "source": "Original representative glucose/sensor-cloud glyph drawn for this repository; not an official Dexcom logo",
+    "collected": "2026-10-21",
+    "license": "Original repository artwork",
+    "modification": "None",
+    "sha256": "121d989cea002eec4544102aaa0e42092d11d13c18a47ac937ecbf0730f30b55"
+  },
+  {
+    "file": "cronometer-export.svg",
+    "source": "Original representative nutrition/document glyph drawn for this repository; not an official Cronometer logo",
+    "collected": "2026-10-21",
+    "license": "Original repository artwork",
+    "modification": "None",
+    "sha256": "8a0595d3ae033dbdd5967d03d1ecd65d6cd170a80b38d63ba7bf13fc881232fd"
+  },
+  {
+    "file": "myfitnesspal-cloud.svg",
+    "source": "Original representative nutrition/cloud glyph drawn for this repository;not an official MyFitnessPal logo",
+    "collected": "2026-10-21",
+    "license": "Original repository artwork",
+    "modification": "None",
+    "sha256": "ac1a4a3c97048bb4043ce8463af7d1890eceb85f7d2c1c771dbf968fd391cfba"
+  },
+  {
+    "file": "recording-files.svg",
+    "source": "Original representative recording/document waveform glyph drawn for this repository;not an official format logo",
+    "collected": "2026-10-22",
+    "license": "Original repository artwork",
+    "modification": "None",
+    "sha256": "5c9177e4e4cf2f8c621963625c8574d5f94e2bfc2c3093f654a03032dec37923"
+  },
+  {
+    "file": "ultrahuman.svg",
+    "source": "Original representative Ultrahuman glyph drawn for this repository; not an official vendor logo",
+    "collected": "2026-10-22",
+    "license": "Original repository artwork",
+    "modification": "None",
+    "sha256": "a3a499f8eda500b181990b7b303a7aeb2450619494645825fcbb275e9c604af0"
+  },
+  {
+    "file": "coros.svg",
+    "source": "Original representative COROS glyph drawn for this repository; not an official vendor logo",
+    "collected": "2026-10-22",
+    "license": "Original repository artwork",
+    "modification": "None",
+    "sha256": "0f602fca7661906afc6436b169592cfaad3a186e6fc54dcbd5ff9d5a3b236f94"
+  },
+  {
+    "file": "zepp.svg",
+    "source": "Original representative Zepp / Amazfit glyph drawn for this repository; not an official vendor logo",
+    "collected": "2026-10-22",
+    "license": "Original repository artwork",
+    "modification": "None",
+    "sha256": "37744d4b6acc13f9e668f553a2e6e7d86b2c365dc91e2f77f9a22fa9cee92f18"
+  },
+  {
+    "file": "emotibit.svg",
+    "source": "Original representative EmotiBit glyph drawn for this repository; not an official vendor logo",
+    "collected": "2026-10-22",
+    "license": "Original repository artwork",
+    "modification": "None",
+    "sha256": "65d2f8fad4a80cc1d2aa0af03cd8fe6e5aed92878664e04cfd1759698f5cc66a"
+  },
+  {
+    "file": "brainbit.svg",
+    "source": "Original representative BrainBit glyph drawn for this repository; not an official vendor logo",
+    "collected": "2026-10-22",
+    "license": "Original repository artwork",
+    "modification": "None",
+    "sha256": "cfdb21ee013967ce52844a11687e0831843fce49f44349db0addf8df7f9b7186"
+  },
+  {
+    "file": "callibri.svg",
+    "source": "Original representative Callibri EEG / EMG / ECG glyph drawn for this repository; not an official vendor logo",
+    "collected": "2026-10-22",
+    "license": "Original repository artwork",
+    "modification": "None",
+    "sha256": "61ec999f1d0ca4a41051c7327fe03c1d87b9c266fa19fe5eede74e8dca19d5d7"
+  },
+  {
+    "file": "unicorn.svg",
+    "source": "Original representative g.tec Unicorn glyph drawn for this repository; not an official vendor logo",
+    "collected": "2026-10-22",
+    "license": "Original repository artwork",
+    "modification": "None",
+    "sha256": "a2c470a542edef187ee822e5c2d7a0558e0d80ca46a505f555537db34f8b0daa"
+  },
+  {
+    "file": "mentalab.svg",
+    "source": "Original representative Mentalab Explore glyph drawn for this repository; not an official vendor logo",
+    "collected": "2026-10-22",
+    "license": "Original repository artwork",
+    "modification": "None",
+    "sha256": "bdc9a6425c35a7a85b7570399bb0535b56d582e0587ee20bc80e118beef0ae86"
+  },
+  {
+    "file": "neurosity.svg",
+    "source": "Original representative Neurosity Crown / Notion glyph drawn for this repository; not an official vendor logo",
+    "collected": "2026-10-22",
+    "license": "Original repository artwork",
+    "modification": "None",
+    "sha256": "45f646f5ce057a8548b8d31abdd8525567ed67d185a9bae2060c87ff2a71b968"
+  },
+  {
+    "file": "bitalino.svg",
+    "source": "Original representative BITalino glyph drawn for this repository; not an official vendor logo",
+    "collected": "2026-10-22",
+    "license": "Original repository artwork",
+    "modification": "None",
+    "sha256": "356ae9c53e4d63948f3507b4d007a6bc64d4360162a3f190c159fef82128fcbf"
+  },
+  {
+    "file": "plux.svg",
+    "source": "Original representative PLUX / biosignalsplux / OpenSignals glyph drawn for this repository; not an official vendor logo",
+    "collected": "2026-10-22",
+    "license": "Original repository artwork",
+    "modification": "None",
+    "sha256": "829cfd568596f080705d5cc1bc3bff04ac0ef69867c4b8bda061f514597263df"
+  },
+  {
+    "file": "movesense.svg",
+    "source": "Original representative Movesense glyph drawn for this repository; not an official vendor logo",
+    "collected": "2026-10-22",
+    "license": "Original repository artwork",
+    "modification": "None",
+    "sha256": "ce0412ec6b158badabcd9ca1c4001c6c64a59b266a7275b5353daea6faa4df84"
+  },
+  {
+    "file": "emotiv.svg",
+    "source": "Original representative EMOTIV Cortex glyph drawn for this repository; not an official vendor logo",
+    "collected": "2026-10-22",
+    "license": "Original repository artwork",
+    "modification": "None",
+    "sha256": "356dc10b1b8e8e9d9be56ee0fbe3dd561fa08d9a0a5acc6948b2237e2ea37103"
+  },
+  {
+    "file": "neurosky.svg",
+    "source": "Original representative NeuroSky / ThinkGear glyph drawn for this repository; not an official vendor logo",
+    "collected": "2026-10-22",
+    "license": "Original repository artwork",
+    "modification": "None",
+    "sha256": "f8146ce65bd808bb5c4d32f89d6433933222b7ce9de3ea0cff26b4bb8d9b6241"
+  },
+  {
+    "file": "empatica.svg",
+    "source": "Original representative Empatica E4 / EmbracePlus glyph drawn for this repository; not an official vendor logo",
+    "collected": "2026-10-22",
+    "license": "Original repository artwork",
+    "modification": "None",
+    "sha256": "188a9357f0d5dc3fb8170dfda6b4ae60c402f1a277716de396d14f93c22bc0f9"
+  },
+  {
+    "file": "neon.svg",
+    "source": "Original representative Pupil Labs Neon glyph drawn for this repository; not an official vendor logo",
+    "collected": "2026-10-22",
+    "license": "Original repository artwork",
+    "modification": "None",
+    "sha256": "6375f5d286a296835cffcaef9ada89ec6f4221bd045096f7f189da38c9283aa7"
+  },
+  {
+    "file": "pupil-core.svg",
+    "source": "Original representative Pupil Labs Core glyph drawn for this repository; not an official vendor logo",
+    "collected": "2026-10-22",
+    "license": "Original repository artwork",
+    "modification": "None",
+    "sha256": "66eb725c903e0dabe0100cf937eddf46c32f908e71cfe9f8e5f217e99d49ab0d"
+  },
+  {
+    "file": "huawei.svg",
+    "source": "Original representative Huawei health-store/watch glyph drawn for this repository; not an official vendor logo",
+    "collected": "2026-10-23",
+    "license": "Original repository artwork",
+    "modification": "None",
+    "sha256": "fb4db5ad514eac8ec51607ad0fa919f9cd4cdd8791cd9490cf60969859e83c70"
+  },
+  {
+    "file": "nirs.svg",
+    "source": "Original representative near-infrared source/detector glyph drawn for this repository;not a vendor logo",
+    "collected": "2026-10-23",
+    "license": "Original repository artwork",
+    "modification": "None",
+    "sha256": "0aed79338918cd2e2ae9198c0ab98e8514e5ec9dbf8b535f651a9169ed3d7df5"
+  },
+  {
+    "file": "snirf.svg",
+    "source": "Original representative optical-recording glyph;not an official SNIRF or HDF5 logo",
+    "collected": "2026-10-23",
+    "license": "Original repository artwork",
+    "modification": "None",
+    "sha256": "572e081aa7a445b088d0b1868fcd826ce6fcd056fcd4e1fa160265e06fb2e072"
+  },
+  {
+    "file": "delsys.svg",
+    "source": "Original representative surface-signal/base-station glyph;not a Delsys vendor logo",
+    "collected": "2026-10-23",
+    "license": "Original repository artwork",
+    "modification": "None",
+    "sha256": "be7231832d520254d7dec5bd4093c2ed76cf27cbf25488d759a74e40d0048abc"
+  },
+  {
+    "file": "shimmer.svg",
+    "source": "Original representative wearable sensor-board glyph;not a Shimmer vendor logo",
+    "collected": "2026-10-23",
+    "license": "Original repository artwork",
+    "modification": "None",
+    "sha256": "bcc1ea9aa443aab9ef74376ad2eb559d2d4c18ae93291521ddd7d601574d1269"
+  },
+  {
+    "file": "muse.svg",
+    "source": "Original representative EEG/optical headband glyph;not the vendor logo",
+    "collected": "2026-10-23",
+    "license": "Original repository artwork",
+    "modification": "None",
+    "sha256": "11ccebd5f57ce6e66307702c010118c211688bd50b438e4e6d33bc0d7a3b7949"
+  },
+  {
+    "file": "galea.svg",
+    "source": "Original representative OpenBCI Galea sensor glyph;not a vendor logo",
+    "collected": "2026-10-23",
+    "license": "Original repository artwork",
+    "modification": "None",
+    "sha256": "19fbfe4e776751486368aa0735106989ea5283445efb774e6f0872a4d670d3b7"
+  },
+  {
+    "file": "ant-neuro.svg",
+    "source": "Original representative ANT Neuro EE-series sensor glyph;not a vendor logo",
+    "collected": "2026-10-23",
+    "license": "Original repository artwork",
+    "modification": "None",
+    "sha256": "e36fa5b690da59ff5b1830d760f200667ccbda48b1680897fb802fc4f769013b"
+  },
+  {
+    "file": "pieeg.svg",
+    "source": "Original representative PiEEG sensor glyph;not a vendor logo",
+    "collected": "2026-10-23",
+    "license": "Original repository artwork",
+    "modification": "None",
+    "sha256": "d149ac2f2d948def778bd6a57a1547fdbbf2c016c73fc3e62b648f5ff4df611c"
+  },
+  {
+    "file": "ads1299.svg",
+    "source": "Original representative raw ADC waveform glyph;not the TI vendor logo",
+    "collected": "2026-10-23",
+    "license": "Original repository artwork",
+    "modification": "None",
+    "sha256": "3e6e602c527a269ad8166e962aa4fb6e82c32c34608ae0fba58e44929539372c"
+  },
+  {
+    "file": "oymotion.svg",
+    "source": "Original representative OYMotion gForce armbands glyph; not a vendor logo",
+    "collected": "2026-10-23",
+    "license": "Original repository artwork",
+    "modification": "None",
+    "sha256": "f496daa52db7ae8d76afae05a9d93ddbde3f02127b39af2b63ef1a2edb300cff"
+  },
+  {
+    "file": "enophone.svg",
+    "source": "Original representative Enophone EEG headphones glyph; not a vendor logo",
+    "collected": "2026-10-23",
+    "license": "Original repository artwork",
+    "modification": "None",
+    "sha256": "163dc28ace1c20526c1edadf057744b5f08551881022911a2b6acfb836d99212"
+  },
+  {
+    "file": "synchroni.svg",
+    "source": "Original representative Synchroni EEG / ECG models glyph; not a vendor logo",
+    "collected": "2026-10-23",
+    "license": "Original repository artwork",
+    "modification": "None",
+    "sha256": "d097857e9d8707d9ab3df682fb8979174b2a7a7b26967c69f537a8d945fe5f41"
+  },
+  {
+    "file": "brainalive.svg",
+    "source": "Original representative BrainAlive BA_FLEX raw notifications glyph; not a vendor logo",
+    "collected": "2026-10-23",
+    "license": "Original repository artwork",
+    "modification": "None",
+    "sha256": "afbce538ce5338ec56f9e13721c64d21a8325396859b9330be1b8c05085f3841"
+  },
+  {
+    "file": "aavaa.svg",
+    "source": "Original representative AAVAA V3 raw notifications glyph; not a vendor logo",
+    "collected": "2026-10-23",
+    "license": "Original repository artwork",
+    "modification": "None",
+    "sha256": "2b0528462b55a034cfb1f7bcb621f3e213c66c9b808d8c12c80f95bbf3605412"
+  },
+  {
+    "file": "fhir.svg",
+    "source": "Original representative FHIR R4 / SMART clinical standards glyph; not a vendor or HL7 logo",
+    "collected": "2026-10-23",
+    "license": "Original repository artwork",
+    "modification": "None",
+    "sha256": "fd89993f6a2692b591416e37b026cc8b407c6b3e96af49fceb2063ce4797dc5f"
+  },
+  {
+    "file": "epic.svg",
+    "source": "Original representative Epic standards-facing FHIR R4 route glyph; not a vendor or HL7 logo",
+    "collected": "2026-10-23",
+    "license": "Original repository artwork",
+    "modification": "None",
+    "sha256": "2df328d34886e1f610b4bfdbd50d241a9981b7846a594aecab8787aadc626a6f"
+  },
+  {
+    "file": "hl7-v2.svg",
+    "source": "Original representative HL7 v2 / MLLP framing glyph; not a vendor or HL7 logo",
+    "collected": "2026-10-23",
+    "license": "Original repository artwork",
+    "modification": "None",
+    "sha256": "dbcf7f40a027693f8f02f2d18da38fe737f5637be282f4b04c864a205c31cb79"
+  },
+  {
+    "file": "fhir-bulk.svg",
+    "source": "Original representative clinical Bulk Data job/record glyph; not a vendor or HL7 logo",
+    "collected": "2026-10-23",
+    "license": "Original repository artwork",
+    "modification": "None",
+    "sha256": "36322d47c934989e37be5ae9f01613bbb7f6553fa29845763c5b70ed835e3ee8"
+  },
+  {
+    "file": "dicomweb.svg",
+    "source": "Original representative DICOMweb imaging/waveform glyph; not a vendor or DICOM logo",
+    "collected": "2026-10-23",
+    "license": "Original repository artwork",
+    "modification": "None",
+    "sha256": "9efd2967d2d69c0847e2839ed39672dce5b30977455472d1235e74724760ce50"
+  },
+  {
+    "file": "openigtlink.svg",
+    "source": "Original representative image/volume streaming glyph; not an OpenIGTLink or vendor logo",
+    "collected": "2026-10-23",
+    "license": "Original repository artwork",
+    "modification": "None",
+    "sha256": "6205d7604feb6e5fe5425879c24b3da9aa0476f9399850550241c313a63e1f6d"
+  },
+  {
+    "file": "nifti.svg",
+    "source": "Original representative multidimensional imaging file glyph;not a NIfTI or vendor logo",
+    "collected": "2026-10-23",
+    "license": "Original repository artwork",
+    "modification": "None",
+    "sha256": "08a43381af35e63224296b5707d0c807beda9928c595cc788f7f1fc40b5124bd"
+  },
+  {
+    "file": "ismrmrd.svg",
+    "source": "Original representative raw MRI grid/physiology glyph;not an ISMRMRD or vendor logo",
+    "collected": "2026-10-23",
+    "license": "Original repository artwork",
+    "modification": "None",
+    "sha256": "b0578b94ea8bb9f3668cc435b6cfce55174716d40400fe52ca9d576418baeac4"
+  },
+  {
+    "file": "hdf5.svg",
+    "source": "Original representative hierarchical file/record glyph;not an HDF5 or vendor logo",
+    "collected": "2026-10-23",
+    "license": "Original repository artwork",
+    "modification": "None",
+    "sha256": "9d031d956b84ef6570cbf0bcd47c346d334ae9c63f8d2099b168b9aa445de942"
+  },
+  {
+    "file": "bids.svg",
+    "source": "Original representative linked metadata/document glyph;not an official BIDS or vendor logo",
+    "collected": "2026-10-24",
+    "license": "Original repository artwork",
+    "modification": "None",
+    "sha256": "a5890a26910c4d19af72f822ca42d50b3abafb2bd3d6e397cee81fb50a1e827e"
+  },
+  {
+    "file": "openice.svg",
+    "source": "Original representative medical waveform gateway glyph;not an OpenICE or RTI logo",
+    "collected": "2026-10-24",
+    "license": "Original repository artwork",
+    "modification": "None",
+    "sha256": "b1b5847ca5bc2e0cf4dbbf9edce417c01183c5e6bf4cf114ce286ebf2ebe4c5a"
+  },
+  {
+    "file": "sdc.svg",
+    "source": "https://github.com/Draegerwerk/sdc11073",
+    "collected": "2026-10-24",
+    "license": "Original health-codec representative protocol artwork;not an official vendor/certification logo",
+    "modification": "Original source SVG,no downloaded trademark artwork",
+    "sha256": "f1f884b27abc87ca731358ea94f0748beb6a03e2e3a3255a8309510813e290ef"
+  },
+  {
+    "file": "ihe-pcd.svg",
+    "source": "https://profiles.ihe.net/DEV/index.html",
+    "collected": "2026-10-24",
+    "license": "Original repository artwork",
+    "modification": "Original representative device/feed icon;not an official IHE certification/trademark logo",
+    "sha256": "421e2c0d98249f48ecdf49e84bcc05482a055f51c1e59c236d14f58a3ecb6738"
+  },
+  {
+    "file": "arrus.svg",
+    "source": "https://github.com/us4useu/arrus",
+    "collected": "2026-10-24",
+    "license": "Original repository artwork",
+    "modification": "Original representative ultrasound bridge icon;not an official manufacturer/project/certification logo",
+    "sha256": "43c1f9fc7664c9790975d1b1871531ed6e18355ce1de87ac557c98d74ea173b9"
+  },
+  {
+    "file": "wfdb.svg",
+    "source": "https://wfdb.io/spec/",
+    "collected": "2026-10-24",
+    "license": "Original repository artwork",
+    "modification": "Original representative waveform recording icon;not an official PhysioNet/WFDB/certification logo",
+    "sha256": "e42ed00821a14f446989743f03b28a78dcac545ca96d66f1135b79c955f014f8"
+  },
+  {
+    "file": "nonin.svg",
+    "source": "Original representative pulse-oximetry glyph for this repository, not an official Nonin logo",
+    "collected": "2026-10-24",
+    "license": "Original repository artwork; distribution follows repository release terms",
+    "modification": "Original SVG",
+    "sha256": "94042ccd82543d5bc320f0cd4e17627a7e6d3f0af0ea0fcbad2e616184d54899"
+  },
+  {
+    "file": "astm.svg",
+    "source": "Original representative laboratory-data glyph for this repository,not an official ASTM/CLSI or Siemens logo",
+    "collected": "2026-10-25",
+    "license": "Original repository artwork;distribution follows repository release terms",
+    "modification": "Original SVG",
+    "sha256": "f57ed20f1e4ea049339ded05447baae5a2a5c863696ee1cb3dfd94dee36d471c"
+  },
+  {
+    "file": "gazepoint.svg",
+    "source": "Original representative gaze/TCP glyph for this repository;not an official Gazepoint logo",
+    "collected": "2026-10-25",
+    "license": "Original repository artwork;distribution follows repository release terms",
+    "modification": "Original SVG",
+    "sha256": "6ae8e3e67590acf85f0f3e364504e76894bbca5fc9d6ece2efde42814a50905b"
+  },
+  {
+    "file": "brainproducts.svg",
+    "source": "Original representative EEG/TCP waveform glyph; not an official Brain Products logo",
+    "collected": "2026-10-26",
+    "license": "Original repository artwork; distribution follows repository release terms",
+    "modification": "Original SVG",
+    "sha256": "8ef2cfe3ae79e615019b59d1a2999cb94f8bcefeb14f72d72236c7cbd12e9b6f"
+  },
+  {
+    "file": "dsi.svg",
+    "source": "Original representative EEG/LSL headset glyph;not an official Wearable Sensing logo",
+    "collected": "2026-10-26",
+    "license": "Original repository artwork;distribution follows repository release terms",
+    "modification": "Original SVG",
+    "sha256": "7baecaa301c81de98bf73435e6bd203ff9f46957de7b98a71bbda52d0651c190"
+  },
+  {
+    "file": "neuroelectrics.svg",
+    "source": "Original representative native EEG recording glyph;not an official Neuroelectrics logo",
+    "collected": "2026-10-26",
+    "license": "Original repository artwork;distribution follows repository release terms",
+    "modification": "Original SVG",
+    "sha256": "725398081ea80dedb30d59eb5e9955f5bf75c01afdefe4bb936f52ab6c93b916"
+  },
+  {
+    "file": "tmsi.svg",
+    "source": "Original representative multichannel electrical/LSL glyph;not an official TMSi logo",
+    "collected": "2026-10-26",
+    "license": "Original repository artwork;distribution follows repository release terms",
+    "modification": "Original SVG",
+    "sha256": "a7dbc483ab7e8244350902a0c5fb3f72dcbbe66657d8c6e519eadccec0b1567e"
+  },
+  {
+    "file": "brainaccess.svg",
+    "source": "Original representative EEG/contact headset glyph;not an official BrainAccess logo",
+    "collected": "2026-10-26",
+    "license": "Original repository artwork;distribution follows repository release terms",
+    "modification": "Original SVG",
+    "sha256": "a38a190e76aa791d1f4e315f651dbf8c03e8c80de5f4c393b64841cf4226877f"
+  },
+  {
+    "file": "biopac.svg",
+    "source": "Original representative physiological acquisition glyph;not an official BIOPAC logo",
+    "collected": "2026-10-26",
+    "license": "Original repository artwork;distribution follows repository release terms",
+    "modification": "Original SVG",
+    "sha256": "6dc392bf5152195b0ae90a7fe5102c679866092bf49737f4ba6c7f06fdd56613"
+  },
+  {
+    "file": "powerlab.svg",
+    "source": "Original representative acquisition/document waveform glyph;not an official ADInstruments/PowerLab logo",
+    "collected": "2026-10-26",
+    "license": "Original repository artwork;distribution follows repository release terms",
+    "modification": "Original SVG",
+    "sha256": "c1f57ce5e40da1dfd7dc376b90cb9412be1153f48ae3642ba1ef8791d7ee91f1"
+  },
+  {
+    "file": "noraxon.svg",
+    "source": "Original representative muscle/motion acquisition glyph;not an official Noraxon logo",
+    "collected": "2026-10-26",
+    "license": "Original repository artwork;distribution follows repository release terms",
+    "modification": "Original SVG",
+    "sha256": "f1cb5d8086f707d0200de5531cff82e82e6b4ec7ce0c7f2dfee89b3637d79a94"
+  },
+  {
+    "file": "nexus.svg",
+    "source": "Original representative multisignal recording glyph;not an official Mind Media/NeXus logo",
+    "collected": "2026-10-26",
+    "license": "Original repository artwork;distribution follows repository release terms",
+    "modification": "Original SVG",
+    "sha256": "846ce7e5f9495dd60ffe27e7af47603401d7b47ac0956a41d61dcf2be4944146"
+  },
+  {
+    "file": "movisens.svg",
+    "source": "Original wearable multisignal acquisition glyph for this repository;not an official Movisens logo",
+    "collected": "2026-10-26",
+    "license": "Repository original; public release license pending",
+    "modification": "None",
+    "sha256": "b7ac65c11c09d4a574cb0c4f4665cde642bdb8895d58d856c1e402b7db9574a3"
+  },
+  {
+    "file": "vernier.svg",
+    "source": "Original educational multisensor instrument glyph for this repository;not an official Vernier logo",
+    "collected": "2026-10-27",
+    "license": "Repository original; public release license pending",
+    "modification": "None",
+    "sha256": "380a89bcc620f37a10e56c054b06f4d87cca38dffe475c5d38026dac7aa134ff"
+  },
+  {
+    "file": "unisens.svg",
+    "source": "Original multisensor recording-file glyph for this repository;not an official Unisens or Movisens logo",
+    "collected": "2026-10-27",
+    "license": "Repository original; public release license pending",
+    "modification": "None",
+    "sha256": "dcc044b930cca871649c3de0ea2fff7cf34457dfdef3cb915581ff3d1fc20ef5"
+  },
+  {
+    "file": "ironbci.svg",
+    "source": "Original ironbci protocol/device-family glyph for this repository;not an official vendor logo",
+    "collected": "2026-10-27",
+    "license": "Repository original; public release license pending",
+    "modification": "None",
+    "sha256": "011cea76727240bde23b35bf975abc62eaec232a01932fc66c078f4c6f44afda"
+  },
+  {
+    "file": "neuropawn.svg",
+    "source": "Original neuropawn protocol/device-family glyph for this repository;not an official vendor logo",
+    "collected": "2026-10-27",
+    "license": "Repository original; public release license pending",
+    "modification": "None",
+    "sha256": "0fcd61aedfc74ac96eedc615de5d0b74cedb6ca6bd370abca2444bd78c114cd9"
+  },
+  {
+    "file": "biolistener.svg",
+    "source": "Original biolistener protocol/device-family glyph for this repository;not an official vendor logo",
+    "collected": "2026-10-27",
+    "license": "Repository original; public release license pending",
+    "modification": "None",
+    "sha256": "f34c4641fb3c6e1d9ea1541857be5f14fac7131d94696c4830ca9df97e104d5a"
+  },
+  {
+    "file": "tobii-glasses3.svg",
+    "source": "Original wearable-gaze glyph for this repository;not an official Tobii logo",
+    "collected": "2026-10-27",
+    "license": "Repository original; public release license pending",
+    "modification": "None",
+    "sha256": "33edc32d13fae4586d0674fb67cefe9e95f8a4f104348408fab64f503ee8c55b"
+  },
+  {
+    "file": "xsens.svg",
+    "source": "Original body-motion glyph for this repository;not an official vendor logo",
+    "collected": "2026-10-27",
+    "license": "Repository original; public release license pending",
+    "modification": "None",
+    "sha256": "0cb902a3fc073080b0d3dc8b1af53b2756e7c2bbff0b02a05fed2b89a77b1762"
+  },
+  {
+    "file": "vicon.svg",
+    "source": "Original optical-motion/device glyph for this repository;not an official vendor logo",
+    "collected": "2026-10-27",
+    "license": "Repository original; public release license pending",
+    "modification": "None",
+    "sha256": "ec61ce4654e01f2d2e7a6a05e4f93eb55bf99bacc101d55233a9a8f5b1f3885a"
+  },
+  {
+    "file": "optitrack.svg",
+    "source": "Original optical-pose/analog glyph for this repository;not an official vendor logo",
+    "collected": "2026-10-27",
+    "license": "Repository original; public release license pending",
+    "modification": "None",
+    "sha256": "499af4f149fb0c7dd02ece8eea106237dd46df11fbaa3f5394b4852bc984ca46"
+  },
+  {
+    "file": "metawear.svg",
+    "source": "Original sensor-board/motion glyph for this repository;not an official vendor logo",
+    "collected": "2026-10-27",
+    "license": "Repository original; public release license pending",
+    "modification": "None",
+    "sha256": "095329f1af0f115aea5457397c6bfef3b520c99726e2e7471363a2b0fb987fe5"
+  },
+  {
+    "file": "bertec.svg",
+    "source": "Original force-platform glyph for this repository;not an official vendor logo",
+    "collected": "2026-10-27",
+    "license": "Repository original; public release license pending",
+    "modification": "None",
+    "sha256": "a674f602f3316b290401eae5918138f6d0a6cdefd688536bbda905633c1766b5"
+  },
+  {
+    "file": "phidgets.svg",
+    "source": "Original bridge/analog-input glyph for this repository;not an official vendor logo",
+    "collected": "2026-10-27",
+    "license": "Repository original; public release license pending",
+    "modification": "None",
+    "sha256": "206beef5e2bd8db353760308919063cb0f9514658eb7c6d9cc8df20f79095b9d"
+  },
+  {
+    "file": "moticon.svg",
+    "source": "Original insole/pressure glyph for this repository;not an official vendor logo",
+    "collected": "2026-10-27",
+    "license": "Repository original; public release license pending",
+    "modification": "None",
+    "sha256": "56824edfd4969a98e257e622bb247a2dc166c493a1aed81d58de2232d4225ce0"
+  },
+  {
+    "file": "novel.svg",
+    "source": "Original insole/grid-readout glyph for this repository;not an official vendor logo",
+    "collected": "2026-10-27",
+    "license": "Repository original; public release license pending",
+    "modification": "None",
+    "sha256": "d682cb01d834ea9786040d1cbbd4f49836528d8c38def9d283e49fd592e0b215"
+  },
+  {
+    "file": "sensel.svg",
+    "source": "Original tactile-grid glyph for this repository;not an official vendor logo",
+    "collected": "2026-10-27",
+    "license": "Repository original; public release license pending",
+    "modification": "None",
+    "sha256": "4cee1b275d4234d6b8c7c6c6f252e6e0b87d2d12212f811abcf77ce4049c5934"
+  },
+  {
+    "file": "viatom.svg",
+    "source": "Original pulse-oximetry/ring glyph for this repository;not an official vendor logo",
+    "collected": "2026-10-27",
+    "license": "Repository original; public release license pending",
+    "modification": "None",
+    "sha256": "619fc67e3179b6a3a20573df9b27ce644eb4b04a3e977e7094b7f51d49241dd8"
+  },
+  {
+    "file": "omron.svg",
+    "source": "Original blood-pressure gauge glyph for this repository;not an official vendor logo",
+    "collected": "2026-10-28",
+    "license": "Repository original; public release license pending",
+    "modification": "None",
+    "sha256": "5d4654013b17502e9593e50f78c597e6af1934354d901d44ada539515084ccdb"
+  },
+  {
+    "file": "and-medical.svg",
+    "source": "Original medical display glyph for this repository;not an official vendor logo",
+    "collected": "2026-10-28",
+    "license": "Repository original; public release license pending",
+    "modification": "None",
+    "sha256": "d2fa8edfc59def536fa239f6ddc04feffcd30cd6d161a5b66819cc2200619edb"
+  },
+  {
+    "file": "ihealth.svg",
+    "source": "Original connected-health heart glyph for this repository;not an official vendor logo",
+    "collected": "2026-10-28",
+    "license": "Repository original; public release license pending",
+    "modification": "None",
+    "sha256": "1f8ba188c32e002c095c75021c8d8846bb18ff2eddd391db79fc66989d0c7651"
+  },
+  {
+    "file": "masimo.svg",
+    "source": "Original pulse-monitor glyph for this repository;not an official vendor logo",
+    "collected": "2026-10-28",
+    "license": "Repository original; public release license pending",
+    "modification": "None",
+    "sha256": "562e5aa874751f135cfbed1a6cb033bed1867a54f78498b83e3ef015473716d6"
+  },
+  {
+    "file": "alivecor.svg",
+    "source": "Original ECG contact glyph for this repository;not an official vendor logo",
+    "collected": "2026-10-28",
+    "license": "Repository original; public release license pending",
+    "modification": "None",
+    "sha256": "f06af65d5493d02651a3d510d6fa7d48452f2fe321ea1f16992e524d9c8dee30"
+  },
+  {
+    "file": "resmed.svg",
+    "source": "Original PAP airflow glyph for this repository;not an official vendor logo",
+    "collected": "2026-10-28",
+    "license": "Repository original; public release license pending",
+    "modification": "None",
+    "sha256": "ad0727836744ede46666d5b2c89f998557c04ed0119a3f9d1cbcc888140c95ca"
+  },
+  {
+    "file": "philips-pap.svg",
+    "source": "Original PAP chunk-file glyph for this repository;not an official vendor logo",
+    "collected": "2026-10-30",
+    "license": "Repository original; public release license pending",
+    "modification": "None",
+    "sha256": "cca2578e15b038b28e75adce8b75c03d486253dd1a8191e9c65fe601e53d2e03"
+  },
+  {
+    "file": "mqtt.svg",
+    "source": "https://github.com/simple-icons/simple-icons/blob/develop/icons/mqtt.svg",
+    "collected": "2026-11-02",
+    "license": "CC0-1.0",
+    "modification": "Root fill color only",
+    "sha256": "f0132fc29b28697eb0a934f189230dea5255540818a0969a60a4662d0943951d"
+  },
+  {
+    "file": "websocket.svg",
+    "source": "Original WebSocket message-exchange glyph for this repository;not an official Home Assistant logo",
+    "collected": "2026-11-02",
+    "license": "CC0-1.0",
+    "modification": "None",
+    "sha256": "ddb3f077abfd74b123f97cc2a0f06ff931b61306074e1e6c5c6e9d8f0fb1f3a4"
+  },
+  {
+    "file": "esphome.svg",
+    "source": "https://github.com/simple-icons/simple-icons/blob/develop/icons/esphome.svg",
+    "collected": "2026-11-02",
+    "license": "CC0-1.0",
+    "modification": "None",
+    "sha256": "f2e45da2ba79d21603c33f2ba0d7618636d9450bcca168ea0f8332ee33674ef4"
+  },
+  {
+    "file": "gamepad.svg",
+    "source": "Original gamepad haptics glyph for this repository;not an official vendor logo",
+    "collected": "2026-11-02",
+    "license": "CC0-1.0",
+    "modification": "None",
+    "sha256": "09674897bcca29463a3f3a0f94806c2879ee9a76128e4da7d4cbe07d23342f55"
+  },
+  {
+    "file": "webxr.svg",
+    "source": "Original borrowed WebXR headset glyph for this repository;not an official browser/headset logo",
+    "collected": "2026-11-02",
+    "license": "CC0-1.0",
+    "modification": "None",
+    "sha256": "8528a0303ee25ce7d6cbe3dc20637737e3e1d56c6d9e05ad85d994cb94333897"
+  },
+  {
+    "file": "web-vibration.svg",
+    "source": "Original browser vibration phone/waves glyph for this repository;not an official vendor logo",
+    "collected": "2026-11-02",
+    "license": "CC0-1.0",
+    "modification": "None",
+    "sha256": "92caaaa071fb57514ba23d3ebb475ae9da7b7700e7050a95d890293dbf83aa92"
+  },
+  {
+    "file": "capacitor-haptics.svg",
+    "source": "Original mobile haptics bridge glyph for this repository;not an official Ionic logo",
+    "collected": "2026-11-02",
+    "license": "CC0-1.0",
+    "modification": "None",
+    "sha256": "88e78e1b6c15d2559786e233d1e648b979118d455e936fcec63e89d5bf4f5ae9"
+  },
+  {
+    "file": "apple-haptics.svg",
+    "source": "Original phone/native-pattern glyph for this repository;not an official Apple logo",
+    "collected": "2026-11-02",
+    "license": "CC0-1.0",
+    "modification": "None",
+    "sha256": "1c8a314faea3ac5e266df34641824e9691ac3e65b3f2e9a1c0d9c141262230b2"
+  }
+]

@@ -1,0 +1,20 @@
+{
+  "schemaVersion":1,"reviewedAt":"2026-11-01","increment":"Zepp/Amazfit/Helio step1/3",
+  "routes":{
+    "zeppOsWatch":"Existing optional watch app/App Service with original heartRate/steps/sleep snapshots and separately enabled Google archive;model/API-level/physical acceptance remains distinct.",
+    "helioStrap":"Documented standard Bluetooth heart-rate push;dedicated common handle probes SIG Heart Rate Service/Measurement with host selection and explicit setup guidance.",
+    "helioRing":"Not assumed to run the watch app;no private radio/raw-data contract or exact current shared-store field map established in this increment.",
+    "strapPro":"Separately documented model;not automatically treated as the original strap's firmware/protocol acceptance.",
+    "phoneStores":"Generic authorized HealthKit/Health Connect tools exist;Zepp-specific publisher/metric/category/model observations are required before a dedicated sharing matrix can be claimed.",
+    "zeppCloud":"Public Open Platform describes enterprise/application/data permission approval,OAuth and data-type-specific push versus FIT ping-pull. No client or polling fabricated;existing Google bypass remains the requested path."
+  },
+  "sources":[
+    {"url":"https://support.amazfit.com/us/amazfit_helio_strap/docs/ZRrmdW46GoiwizxBLUacJ6XQn4d","role":"Official standard Bluetooth broadcast route and explicit model-compatibility testing limits."},
+    {"url":"https://support.amazfit.com/us/amazfit_helio_strap/docs/GyUIdtHLvoMqNUxOkuNcQB4hn4d","role":"Exact Heart Rate Push enablement path;real-time heart-rate output,not history/raw PPG."},
+    {"url":"https://support.amazfit.com/us/amazfit_helio_strap/files/user-manual.pdf.pdf","role":"Phone/Zepp pairing and workout/history are separate from third-party broadcast."},
+    {"url":"https://support.amazfit.com/en/amazfit_helio_strap_pro/docs/XAqjduUc8oe5NUx2HoMcv38RnJb","role":"Separate Pro model documentation;does not validate base-model decoder or unlimited receiver concurrency."},
+    {"url":"https://devopen.zepp.com/docs/getting-started/partner-onboarding","role":"Enterprise approval,registered app and per-data permission gates;health summaries push versus activity FIT ping-pull,not universal polling."},
+    {"url":"https://www.bluetooth.com/wp-content/uploads/Files/Specification/HTML/HRS_v1.0/out/en/index-en.html","role":"Canonical standard Heart Rate Measurement flags/units;no native measurement timestamp and no brand-specific field guarantees."}
+  ],
+  "googleBypassPreserved":true,"newZeppCloudClient":false,"privateBleDecoder":false,"rawPpgInferred":false,"modelIdentityVerified":false,"physicalValidation":false
+}

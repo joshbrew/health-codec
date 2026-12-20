@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "id": "coros",
+  "name": "COROS",
+  "kind": "integration",
+  "guide": "../../../COROS.md",
+  "routes": [
+    {
+      "kind": "cloud",
+      "status": "MCP read client implemented; live OAuth/account validation pending",
+      "sources": [
+        "cloud/client.ts",
+        "cloud/tools.ts",
+        "device.ts"
+      ],
+      "entrypoints": [
+        "health-codec/cloud/coros",
+        "health-codec/api/sources"
+      ]
+    }
+  ],
+  "shared": [],
+  "commonHandles": [
+    {
+      "name": "corosDevice",
+      "source": "device.ts",
+      "import": "health-codec/api/sources"
+    }
+  ]
+}

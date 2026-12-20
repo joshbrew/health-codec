@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "id": "biopac",
+  "name": "BIOPAC AcqKnowledge NDT",
+  "kind": "integration",
+  "guide": "../../../BIOPAC.md",
+  "routes": [
+    {
+      "kind": "codec",
+      "status": "All32 audited2009 XML-RPC methods plus independent mixed-rate TCP/UDP binary codecs and typed common snapshot/waveform getters;synthetic/browser/actual socket worker HTTP;licensed/current source and physical acceptance pending",
+      "sources": [
+        "types.ts",
+        "xmlrpc.ts",
+        "methods.ts",
+        "client.ts",
+        "device.ts",
+        "binary.ts",
+        "stream-device.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/biopac"
+      ]
+    },
+    {
+      "kind": "native",
+      "status": "Explicit IPv4 reverse TCP or pinned UDP,independent per-channel ports,continuous bounded worker queue and owned transferable output;no acquisition commands/reconnect/implicit backend;physical/current-version acceptance pending",
+      "sources": [
+        "../../../../health-codec-node/src/integrations/biopac/receiver.mjs",
+        "../../../../health-codec-node/src/integrations/biopac/worker.mjs",
+        "../../../../health-codec-node/src/biopac.d.ts"
+      ],
+      "entrypoints": [
+        "health-codec-node/biopac"
+      ]
+    }
+  ],
+  "shared": [
+    {
+      "path": "../../files/xml.ts",
+      "description": "Bounded no-entity/no-network canonical XML events"
+    },
+    {
+      "path": "../../api/pull.ts",
+      "description": "Existing common exclusive reader,abort,ownership and close lifecycle"
+    }
+  ],
+  "commonHandles": [
+    {
+      "name": "biopacSnapshotDevice",
+      "source": "device.ts",
+      "import": "health-codec/local/biopac"
+    },
+    {
+      "name": "biopacStreamDevice",
+      "source": "stream-device.ts",
+      "import": "health-codec/local/biopac"
+    },
+    {
+      "name": "biopacDevice",
+      "source": "../../../../health-codec-node/src/integrations/biopac/receiver.mjs",
+      "import": "health-codec-node/biopac"
+    }
+  ]
+}

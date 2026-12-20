@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "id": "nrf5x",
+  "name": "nrf5x",
+  "kind": "integration",
+  "guide": "../../../DEVICE-PROFILES.md",
+  "routes": [
+    {
+      "kind": "bluetooth",
+      "status": "implemented",
+      "sources": [
+        "profile.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/devices"
+      ]
+    },
+    {
+      "kind": "serial",
+      "status": "implemented",
+      "sources": [
+        "profile.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/devices/worker"
+      ]
+    },
+    {
+      "kind": "codec",
+      "status": "implemented",
+      "sources": [
+        "decoder.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/devices"
+      ]
+    }
+  ],
+  "shared": [],
+  "profile": {
+    "id": "nrf5x",
+    "bluetooth": {
+      "streams": {
+        "eeg": {
+          "service": "0000cafe-b0ba-8bad-f00d-deadbeef0000",
+          "characteristic": "0002cafe-b0ba-8bad-f00d-deadbeef0000",
+          "delivery": "packet"
+        },
+        "ppg": {
+          "service": "0000cafe-b0ba-8bad-f00d-deadbeef0000",
+          "characteristic": "0003cafe-b0ba-8bad-f00d-deadbeef0000",
+          "delivery": "packet"
+        },
+        "imu": {
+          "service": "0000cafe-b0ba-8bad-f00d-deadbeef0000",
+          "characteristic": "0004cafe-b0ba-8bad-f00d-deadbeef0000",
+          "delivery": "packet"
+        },
+        "eeg2": {
+          "service": "0000cafe-b0ba-8bad-f00d-deadbeef0000",
+          "characteristic": "0005cafe-b0ba-8bad-f00d-deadbeef0000",
+          "delivery": "packet"
+        },
+        "environment": {
+          "service": "0000cafe-b0ba-8bad-f00d-deadbeef0000",
+          "characteristic": "0006cafe-b0ba-8bad-f00d-deadbeef0000",
+          "delivery": "packet"
+        }
+      },
+      "write": {
+        "service": "0000cafe-b0ba-8bad-f00d-deadbeef0000",
+        "characteristic": "0001cafe-b0ba-8bad-f00d-deadbeef0000"
+      }
+    },
+    "serial": {
+      "baudRate": 115200,
+      "framing": "nrf5x"
+    },
+    "reads": null,
+    "startStopCommands": false
+  },
+  "commonHandles": [
+    {
+      "name": "profileBleDevice",
+      "source": "../../api/local-profile-ble.ts",
+      "import": "health-codec/api/local/profile-ble"
+    },
+    {
+      "name": "profileSerialDevice",
+      "source": "../../api/local-profile-serial.ts",
+      "import": "health-codec/api/local/profile-serial"
+    }
+  ]
+}

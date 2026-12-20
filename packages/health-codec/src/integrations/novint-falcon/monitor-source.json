@@ -1,0 +1,171 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-11-04",
+  "route": "ftd2xx-windows-x64",
+  "scope": "Independent selected native zero-command owner. No vendor implementation/header/library/firmware redistribution.",
+  "sources": [
+    {
+      "url": "https://github.com/libnifalcon/libnifalcon/tree/f7c727aa24403ea10dc1507d7d396eeb7d55564a",
+      "pin": "source.json",
+      "files": [
+        "src/comm/FalconCommFTD2XX.cpp",
+        "src/firmware/FalconFirmwareNovintSDK.cpp"
+      ],
+      "facts": [
+        "FALCON HAPTIC description",
+        "0403:cb48 device ID",
+        "1456312 normal baud",
+        "1ms latency",
+        "16-byte formatter",
+        "SDK close ignores native result;owner checks FT_Close independently"
+      ]
+    },
+    {
+      "url": "https://ftdichip.com/document/programming-guides/",
+      "document": "D2XX Programmer’s Guide1.6,2025-06-19"
+    },
+    {
+      "url": "https://ftdichip.com/Support/Knowledgebase/ftd2xx_h.htm",
+      "facts": [
+        "Windows WINAPI status-returning calls",
+        "DWORD32,USHORT16,UCHAR8,FT_HANDLE pointer",
+        "FT_OPEN_BY_SERIAL_NUMBER=1",
+        "serial buffer16,description buffer64",
+        "FT_GetDeviceInfo reserved NULL"
+      ]
+    },
+    {
+      "url": "https://ftdichip.com/Support/Knowledgebase/ft_getdeviceinfodetail.htm"
+    },
+    {
+      "url": "https://ftdichip.com/Support/Knowledgebase/ft_settimeouts.htm"
+    }
+  ],
+  "abi": {
+    "platform": "Windows x64",
+    "loader": "ctypes.WinDLL explicit absolute DLL,winmode0x1100",
+    "callingConvention": "WINAPI",
+    "status": "uint32",
+    "dwordBytes": 4,
+    "pointerBytes": 8,
+    "allReturns": "FT_STATUS",
+    "functions": {
+      "FT_CreateDeviceInfoList": [
+        "DWORD*"
+      ],
+      "FT_GetDeviceInfoDetail": [
+        "DWORD",
+        "DWORD*",
+        "DWORD*",
+        "DWORD*",
+        "DWORD*",
+        "void* serial[16]",
+        "void* description[64]",
+        "FT_HANDLE*"
+      ],
+      "FT_OpenEx": [
+        "void* serial",
+        "DWORD flags=1",
+        "FT_HANDLE*"
+      ],
+      "FT_GetDeviceInfo": [
+        "FT_HANDLE",
+        "DWORD*",
+        "DWORD*",
+        "void* serial[16]",
+        "void* description[64]",
+        "void* reserved=NULL"
+      ],
+      "FT_GetLibraryVersion": [
+        "DWORD*"
+      ],
+      "FT_GetDriverVersion": [
+        "FT_HANDLE",
+        "DWORD*"
+      ],
+      "FT_SetBaudRate": [
+        "FT_HANDLE",
+        "DWORD"
+      ],
+      "FT_SetLatencyTimer": [
+        "FT_HANDLE",
+        "UCHAR"
+      ],
+      "FT_SetDataCharacteristics": [
+        "FT_HANDLE",
+        "UCHAR",
+        "UCHAR",
+        "UCHAR"
+      ],
+      "FT_SetFlowControl": [
+        "FT_HANDLE",
+        "USHORT",
+        "UCHAR",
+        "UCHAR"
+      ],
+      "FT_SetTimeouts": [
+        "FT_HANDLE",
+        "DWORD",
+        "DWORD"
+      ],
+      "FT_Purge": [
+        "FT_HANDLE",
+        "DWORD"
+      ],
+      "FT_GetQueueStatus": [
+        "FT_HANDLE",
+        "DWORD*"
+      ],
+      "FT_GetModemStatus": [
+        "FT_HANDLE",
+        "DWORD*"
+      ],
+      "FT_Read": [
+        "FT_HANDLE",
+        "void*",
+        "DWORD",
+        "DWORD*"
+      ],
+      "FT_Write": [
+        "FT_HANDLE",
+        "void*",
+        "DWORD",
+        "DWORD*"
+      ],
+      "FT_Close": [
+        "FT_HANDLE"
+      ]
+    }
+  },
+  "policy": {
+    "firmware": "preloaded caller assertion,no upload or active SDK firmware probe",
+    "identity": {
+      "serial": "exact1..15 non-NUL bytes,unique enumeration and post-open match",
+      "id": 67357512,
+      "description": "FALCON HAPTIC",
+      "alreadyOpen": "reject",
+      "borrowedHandle": "reject"
+    },
+    "nativeThread": "all handle calls on isolated process main thread;reader/watchdog never call SDK",
+    "startup": "explicit counted purge followed by one retained liveness exchange",
+    "command": "<AAAAAAAAAAAAAA>",
+    "noIdlePolling": true,
+    "noPrefetch": true,
+    "limits": {
+      "enumeratedDevices": 128,
+      "responseBytes": 4096,
+      "readCalls": 256,
+      "ipcBytes": 262144,
+      "readTimeoutMs": 5,
+      "writeTimeoutMs": 50
+    },
+    "cleanup": "cooperative cancellation,independent fixed-zero write/FT_Close receipts,watchdog and actual-exit ownership;no physical stop acknowledgement",
+    "nativeApi": [
+      "FT_GetDeviceInfo",
+      "FT_GetModemStatus"
+    ]
+  },
+  "remaining": [
+    "vendor driver/firmware/physical acceptance priority1,last"
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "id": "zepp",
+  "name": "Zepp / Amazfit",
+  "kind": "integration",
+  "guide": "../../../ZEPP.md",
+  "routes": [
+    {
+      "kind": "native",
+      "status": "watch app and passive App Service implemented; physical GTR 4 validation pending",
+      "sources": [
+        "../../../../health-codec-zepp/app/lib/sensors.js",
+        "../../../../health-codec-zepp/app/app-service/collector.js",
+        "../../../../health-codec-zepp/README.md",
+        "workflow-source.json",
+        "../../../../health-codec-zepp/lib/device.mjs",
+        "../../../../health-codec-zepp/DEVICE.md",
+        "final-source.json",
+        "../../../../health-codec-zepp/app/page/privacy.js"
+      ],
+      "entrypoints": [
+        "health-codec-zepp/data",
+        "health-codec-zepp/device"
+      ]
+    },
+    {
+      "kind": "cloud",
+      "status": "Google Drive bypass implemented; live account validation pending",
+      "sources": [
+        "../../../../health-codec-zepp/lib/google-drive.mjs",
+        "../../../../health-codec-zepp/lib/queue.mjs",
+        "../../../../health-codec-zepp/server/google-host.mjs",
+        "../../../../health-codec-zepp/GOOGLE.md",
+        "final-source.json"
+      ],
+      "entrypoints": [
+        "health-codec-zepp/google-drive",
+        "health-codec-zepp/queue",
+        "health-codec-zepp/server"
+      ]
+    },
+    {
+      "kind": "cloud",
+      "status": "Zepp Cloud expected-model research only; client deferred in favor of Google",
+      "sources": [
+        "cloud/models.ts",
+        "source.json",
+        "final-source.json"
+      ],
+      "entrypoints": []
+    }
+  ],
+  "shared": [
+    {
+      "path": "../helio-strap",
+      "label": "Separate standard broadcast source;not the watch app"
+    }
+  ],
+  "commonHandles": [
+    {
+      "name": "zeppSnapshotDevice",
+      "import": "health-codec-zepp/device",
+      "source": "../../../../health-codec-zepp/lib/device.mjs"
+    }
+  ]
+}

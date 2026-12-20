@@ -1,0 +1,11 @@
+apply plugin: 'com.android.application'
+android {
+    namespace 'org.healthcodec.haptics.demo'
+    compileSdk {
+        version = release(37) { minorApiLevel = 2 }
+    }
+    defaultConfig { applicationId 'org.healthcodec.haptics.demo'; minSdkVersion 26; targetSdkVersion 37; versionCode 1; versionName '0.1' }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_1_8; targetCompatibility JavaVersion.VERSION_1_8 }
+    sourceSets { main.assets.srcDirs += [System.getenv('HEALTH_CODEC_DEMO_ASSETS') ?: '../../../../.temp/android-haptics-webview-demo/assets'] }
+}
+dependencies { implementation project(':health-codec-android-haptics') }

@@ -1,0 +1,6 @@
+Independent JavaScript implementation of published ESPHome web API protocol facts.
+Reviewed ESPHome2026.10.1 web_server and light JSON serializers/configuration.
+ESPHome contributors,copyright2019 ESPHome. C++/runtime source GPLv3;Python/other source MIT under the upstream split license:
+https://github.com/esphome/esphome/blob/2026.10.1/LICENSE
+No upstream C++/Python source,firmware,SDK,binary or recording is redistributed by this adapter.
+Only protocol field/shape/route facts inform the independent JavaScript implementation.

@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "id": "eyelink",
+  "name": "SR Research EyeLink snapshots and optional owned link",
+  "kind": "integration",
+  "guide": "../../../EYELINK.md",
+  "routes": [
+    {
+      "kind": "codec",
+      "status": "Selected typed PyLink2.2.596 getter snapshots/configuration/control outputs and common gaze/pupil/events/profile;browser-safe,no backend import",
+      "sources": [
+        "schema.ts",
+        "types.ts",
+        "codec.ts",
+        "device.ts",
+        "controls.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/eyelink"
+      ]
+    },
+    {
+      "kind": "native",
+      "status": "Selected public SDK2.2.596 baseline3/3:optional isolated primary owned automatic/manual recording,finite granted configuration/messages/custom-display calibration/drift/owned EDF,one SDK thread,bounded lifecycle and worker HTTP;50focused checks plus strict types/offline two-package proof;raw-CR direct contract and physical/platform/GUI acceptance remain explicit",
+      "sources": [
+        "../../../../health-codec-node/src/integrations/eyelink/client.mjs",
+        "../../../../health-codec-node/src/integrations/eyelink/bridge.py",
+        "../../../../health-codec-node/src/integrations/eyelink/control-client.mjs",
+        "../../../../health-codec-node/src/integrations/eyelink/controls.py"
+      ],
+      "entrypoints": [
+        "health-codec-node/eyelink"
+      ]
+    }
+  ],
+  "shared": [
+    {
+      "path": "../../api/pull.ts",
+      "purpose": "Canonical exclusive ordered demand reader,raw batch retention,idle backoff and cleanup"
+    },
+    {
+      "path": "../../rpc/wire.ts",
+      "purpose": "One canonical lossless native/HTTP data format"
+    },
+    {
+      "path": "../../../../health-codec-node/src/transports/process/wire-process.mjs",
+      "purpose": "Bounded owned helper lifecycle and process-exit lease"
+    },
+    {
+      "path": "../../../../health-codec-node/src/transports/process/python/health_wire.py",
+      "purpose": "Existing Python canonical wire/framing"
+    }
+  ],
+  "commonHandles": [
+    {
+      "name": "eyeLinkSourceDevice",
+      "source": "device.ts",
+      "import": "health-codec/local/eyelink"
+    },
+    {
+      "name": "eyeLinkDevice",
+      "source": "../../../../health-codec-node/src/integrations/eyelink/client.mjs",
+      "import": "health-codec-node/eyelink"
+    }
+  ]
+}

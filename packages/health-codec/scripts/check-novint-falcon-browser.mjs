@@ -1,0 +1,4 @@
+import assert from 'node:assert/strict';import {fileURLToPath} from 'node:url';import {writeFile} from 'node:fs/promises';
+import {runBrowserMediaProof} from './browser-media-proof.mjs';
+const result=await runBrowserMediaProof({title:'Novint Falcon SDK-free protocol tools',resources:{'/proof.mjs':fileURLToPath(new URL('../tests/novint-falcon-proof.mjs',import.meta.url))},proof:async function(){const {runNovintFalconProof}=await import('/proof.mjs');return {...await runNovintFalconProof('/core/local/novint-falcon.js'),moduleWorker:true};},validate:r=>{assert.equal(r.signed16BitCounts,true);assert.equal(r.opaqueByte14AndFullRaw,true);assert.equal(r.optionalBackendImported,false);assert.equal(r.outputDispatched,false);}});
+delete result.physicalNeon;if(process.env.HEALTH_CODEC_NOVINT_BROWSER_EVIDENCE)await writeFile(process.env.HEALTH_CODEC_NOVINT_BROWSER_EVIDENCE,JSON.stringify(result,null,2)+'\n');

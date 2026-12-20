@@ -1,0 +1,4 @@
+import {writeFile} from 'node:fs/promises';
+import {runInstalledPackageProof} from '../../health-codec-node/scripts/installed-package-proof.mjs';
+const result=await runInstalledPackageProof({name:'manus-contracts',packages:['health-codec'],typecheck:true,testRoot:new URL('../tests/',import.meta.url),files:[['manus-installed.mjs','proof.mjs'],['manus-proof.mjs','flow.mjs'],['manus-device-proof.mjs','device-flow.mjs'],['manus-commands-proof.mjs','command-flow.mjs'],['fixtures/manus.mjs','fixture.mjs'],['fixtures/manus.mjs','fixtures/manus.mjs'],['fixtures/manus-device.mjs','fixtures/manus-device.mjs'],['fixtures/manus-commands.mjs','fixtures/manus-commands.mjs'],['../../health-codec-node/tests/manus-types.ts','consumer.ts']]});
+if(process.env.HEALTH_CODEC_MANUS_INSTALLED_EVIDENCE)await writeFile(process.env.HEALTH_CODEC_MANUS_INSTALLED_EVIDENCE,JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify(result));

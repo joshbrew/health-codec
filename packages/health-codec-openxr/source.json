@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "selectedRoute": "XR_FB_haptic_pcm",
+  "sdkIncluded": false,
+  "runtimeIncluded": false,
+  "compiledBinariesIncluded": false,
+  "ownedSourceHashes": {
+    "CMakeLists.txt": "a00f159434816bad34235faeaec3d5740f80c1e2f123efde89bae0b57cb8eb71",
+    "README.md": "939d16481a10a75cb23ef4825780fac1e50daa4d6cd3666bdede2ea1d02a9195",
+    "package.json": "0ee8b5084a700185e46f246beb416147145f68f35b100609c79073f4d190edbc",
+    "include/health_codec_openxr/pcm_session.hpp": "5092f43bf262dfd1492c82cb10b55c3e4c9e7b28d0a6f62391605a6532913a20",
+    "src/pcm_session.cpp": "1a5db651a8dcb3f3f2ffdfa85d8b3f482fdfb772da04a19542f1f71a6251c073"
+  },
+  "upstream": {
+    "repository": "https://github.com/KhronosGroup/OpenXR-SDK",
+    "commit": "24a1f2b92d212501a2b1b8d30ffd53abf55fcfa8",
+    "extension": "XR_FB_haptic_pcm",
+    "extensionVersion": 1
+  },
+  "headerHashes": {
+    "openxr/openxr.h": "183fce845edd297790082fd23b49f78f023be6438eb529ae59e2af5fbc6d8ee4",
+    "openxr/openxr_platform_defines.h": "a458ba5777415f2de518fdcdcc87fcf8651ba0468c9f69a101378672aad80946"
+  }
+}

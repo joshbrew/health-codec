@@ -1,0 +1,1827 @@
+{
+  "vectors": [
+    {
+      "name": "acquisition-<-0",
+      "kind": "acquisition",
+      "id": 1008,
+      "little": true,
+      "wire": "8AMBAAAABAAAAACAeFY0EgkAAABnRSPxCwAAABYAAAAhAAAAAwAIAAIAAAAAAAAAAIABAAAAAAAAgAIAAAAAAACAAwAAAAAAAIAEAAAAAAAAgAUAAAAAAACABgAAAAAAAIAHAAAAAAAAgAgAAAAAAACACQAAAAAAAIAKAAAAAAAAgAsAAAAAAACADAAAAAAAAIANAAAAAAAAgA4AAAAAAACADwAAAAAAAIABAAAAAQACAAAAAAAgQAAAIEEAAKBBAADwQQAAgD8AAAAAAAAAAAAAAAAAAIA/AAAAAAAAAAAAAAAAAACAPwAAgEAAAKBAAADAQAAAAQACAAMABAAFAAYABwAIAAkACgALAAwADQAOAA8AEAAAAACA/////wAAAAABAAAAAgAAAAMAAAAEAAAA////fwAAAAAAAIA/AAAAQAAAQEAAAIBAAACgQAAAwEAAAOBAAABAwAAAAMAAAIC/AAAAAAAAgD8AAABAAABAQAAAgEAAAKBAAADAQAAA4EAAAABB",
+      "trajectory": [],
+      "values": [
+        -3.0,
+        -2.0,
+        -1.0,
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0,
+        8.0
+      ]
+    },
+    {
+      "name": "acquisition-<-1",
+      "kind": "acquisition",
+      "id": 1008,
+      "little": true,
+      "wire": "8AMBAAAABAAAAACAeFY0EgkAAABnRSPxCwAAABYAAAAhAAAAAwAIAAIAAAAAAAAAAIABAAAAAAAAgAIAAAAAAACAAwAAAAAAAIAEAAAAAAAAgAUAAAAAAACABgAAAAAAAIAHAAAAAAAAgAgAAAAAAACACQAAAAAAAIAKAAAAAAAAgAsAAAAAAACADAAAAAAAAIANAAAAAAAAgA4AAAAAAACADwAAAAAAAIABAAAAAQACAAIAAAAgQAAAIEEAAKBBAADwQQAAgD8AAAAAAAAAAAAAAAAAAIA/AAAAAAAAAAAAAAAAAACAPwAAgEAAAKBAAADAQAAAAQACAAMABAAFAAYABwAIAAkACgALAAwADQAOAA8AEAAAAACA/////wAAAAABAAAAAgAAAAMAAAAEAAAA////fwAAAAAAAIA/AAAAQAAAQEAAAIBAAACgQAAAwEAAAOBAAACAPgAAoD8AABBAAABQQAAAiEAAAKhAAABAwAAAAMAAAIC/AAAAAAAAgD8AAABAAABAQAAAgEAAAKBAAADAQAAA4EAAAABB",
+      "trajectory": [
+        0.25,
+        1.25,
+        2.25,
+        3.25,
+        4.25,
+        5.25
+      ],
+      "values": [
+        -3.0,
+        -2.0,
+        -1.0,
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0,
+        8.0
+      ]
+    },
+    {
+      "name": "acquisition-<-2",
+      "kind": "acquisition",
+      "id": 1008,
+      "little": true,
+      "wire": "8AMBAAAABAAAAACAeFY0EgkAAABnRSPxCwAAABYAAAAhAAAAAwAIAAIAAAAAAAAAAIABAAAAAAAAgAIAAAAAAACAAwAAAAAAAIAEAAAAAAAAgAUAAAAAAACABgAAAAAAAIAHAAAAAAAAgAgAAAAAAACACQAAAAAAAIAKAAAAAAAAgAsAAAAAAACADAAAAAAAAIANAAAAAAAAgA4AAAAAAACADwAAAAAAAIABAAAAAQACAAMAAAAgQAAAIEEAAKBBAADwQQAAgD8AAAAAAAAAAAAAAAAAAIA/AAAAAAAAAAAAAAAAAACAPwAAgEAAAKBAAADAQAAAAQACAAMABAAFAAYABwAIAAkACgALAAwADQAOAA8AEAAAAACA/////wAAAAABAAAAAgAAAAMAAAAEAAAA////fwAAAAAAAIA/AAAAQAAAQEAAAIBAAACgQAAAwEAAAOBAAACAPgAAoD8AABBAAABQQAAAiEAAAKhAAADIQAAA6EAAAARBAABAwAAAAMAAAIC/AAAAAAAAgD8AAABAAABAQAAAgEAAAKBAAADAQAAA4EAAAABB",
+      "trajectory": [
+        0.25,
+        1.25,
+        2.25,
+        3.25,
+        4.25,
+        5.25,
+        6.25,
+        7.25,
+        8.25
+      ],
+      "values": [
+        -3.0,
+        -2.0,
+        -1.0,
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0,
+        8.0
+      ]
+    },
+    {
+      "name": "image-<-3",
+      "kind": "image",
+      "id": 1022,
+      "little": true,
+      "wire": "/gMBAAEAAAAAAAAAAIA3AAAAAwABAAEAAADIQgAASEMAAJZDAgAAACBBAACgQQAA8EEAAIA/AAAAAAAAAAAAAAAAAACAPwAAAAAAAAAAAAAAAAAAgD8AAIBAAACgQAAAwEABAAIAAwAEAAUABgBlAAAACwAAABYAAAAhAAAABQAGAAcA/P////3////+/////////wAAAAABAAAAAgAAAAMAAAAAAAAAAACAPwAAAEAAAEBAAACAQAAAoEAAAMBAAADgQEkAAABJAAAAAAAAADxpc21ybXJkTWV0YT48bWV0YT48bmFtZT7OuzwvbmFtZT48dmFsdWU+cmF3PC92YWx1ZT48L21ldGE+PC9pc21ybXJkTWV0YT4AAAEAAgADAAQA//8=",
+      "datatype": 1,
+      "values": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        65535
+      ],
+      "attributes": "PGlzbXJtcmRNZXRhPjxtZXRhPjxuYW1lPs67PC9uYW1lPjx2YWx1ZT5yYXc8L3ZhbHVlPjwvbWV0YT48L2lzbXJtcmRNZXRhPg=="
+    },
+    {
+      "name": "ndarray-<-4",
+      "kind": "ndarray",
+      "id": 1030,
+      "little": true,
+      "wire": "BgQBAAAAAgACAAAAAwAAAAAAAQACAAMABAD//w==",
+      "datatype": 1,
+      "sizeTBytes": 4,
+      "version": 0,
+      "values": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        65535
+      ]
+    },
+    {
+      "name": "ndarray-<-5",
+      "kind": "ndarray",
+      "id": 1030,
+      "little": true,
+      "wire": "BgQBAAEAAgACAAAAAwAAAAAAAQACAAMABAD//w==",
+      "datatype": 1,
+      "sizeTBytes": 4,
+      "version": 1,
+      "values": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        65535
+      ]
+    },
+    {
+      "name": "ndarray-<-6",
+      "kind": "ndarray",
+      "id": 1030,
+      "little": true,
+      "wire": "BgQBAAAAAgACAAAAAAAAAAMAAAAAAAAAAAABAAIAAwAEAP//",
+      "datatype": 1,
+      "sizeTBytes": 8,
+      "version": 0,
+      "values": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        65535
+      ]
+    },
+    {
+      "name": "ndarray-<-7",
+      "kind": "ndarray",
+      "id": 1030,
+      "little": true,
+      "wire": "BgQBAAEAAgACAAAAAAAAAAMAAAAAAAAAAAABAAIAAwAEAP//",
+      "datatype": 1,
+      "sizeTBytes": 8,
+      "version": 1,
+      "values": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        65535
+      ]
+    },
+    {
+      "name": "image-<-8",
+      "kind": "image",
+      "id": 1022,
+      "little": true,
+      "wire": "/gMBAAIAAAAAAAAAAIA3AAAAAwABAAEAAADIQgAASEMAAJZDAgAAACBBAACgQQAA8EEAAIA/AAAAAAAAAAAAAAAAAACAPwAAAAAAAAAAAAAAAAAAgD8AAIBAAACgQAAAwEABAAIAAwAEAAUABgBlAAAACwAAABYAAAAhAAAABQAGAAcA/P////3////+/////////wAAAAABAAAAAgAAAAMAAAAAAAAAAACAPwAAAEAAAEBAAACAQAAAoEAAAMBAAADgQEkAAABJAAAAAAAAADxpc21ybXJkTWV0YT48bWV0YT48bmFtZT7OuzwvbmFtZT48dmFsdWU+cmF3PC92YWx1ZT48L21ldGE+PC9pc21ybXJkTWV0YT4AgP//AAABAAIA/38=",
+      "datatype": 2,
+      "values": [
+        -32768,
+        -1,
+        0,
+        1,
+        2,
+        32767
+      ],
+      "attributes": "PGlzbXJtcmRNZXRhPjxtZXRhPjxuYW1lPs67PC9uYW1lPjx2YWx1ZT5yYXc8L3ZhbHVlPjwvbWV0YT48L2lzbXJtcmRNZXRhPg=="
+    },
+    {
+      "name": "ndarray-<-9",
+      "kind": "ndarray",
+      "id": 1030,
+      "little": true,
+      "wire": "BgQCAAAAAgACAAAAAwAAAACA//8AAAEAAgD/fw==",
+      "datatype": 2,
+      "sizeTBytes": 4,
+      "version": 0,
+      "values": [
+        -32768,
+        -1,
+        0,
+        1,
+        2,
+        32767
+      ]
+    },
+    {
+      "name": "ndarray-<-10",
+      "kind": "ndarray",
+      "id": 1030,
+      "little": true,
+      "wire": "BgQCAAEAAgACAAAAAwAAAACA//8AAAEAAgD/fw==",
+      "datatype": 2,
+      "sizeTBytes": 4,
+      "version": 1,
+      "values": [
+        -32768,
+        -1,
+        0,
+        1,
+        2,
+        32767
+      ]
+    },
+    {
+      "name": "ndarray-<-11",
+      "kind": "ndarray",
+      "id": 1030,
+      "little": true,
+      "wire": "BgQCAAAAAgACAAAAAAAAAAMAAAAAAAAAAID//wAAAQACAP9/",
+      "datatype": 2,
+      "sizeTBytes": 8,
+      "version": 0,
+      "values": [
+        -32768,
+        -1,
+        0,
+        1,
+        2,
+        32767
+      ]
+    },
+    {
+      "name": "ndarray-<-12",
+      "kind": "ndarray",
+      "id": 1030,
+      "little": true,
+      "wire": "BgQCAAEAAgACAAAAAAAAAAMAAAAAAAAAAID//wAAAQACAP9/",
+      "datatype": 2,
+      "sizeTBytes": 8,
+      "version": 1,
+      "values": [
+        -32768,
+        -1,
+        0,
+        1,
+        2,
+        32767
+      ]
+    },
+    {
+      "name": "image-<-13",
+      "kind": "image",
+      "id": 1022,
+      "little": true,
+      "wire": "/gMBAAMAAAAAAAAAAIA3AAAAAwABAAEAAADIQgAASEMAAJZDAgAAACBBAACgQQAA8EEAAIA/AAAAAAAAAAAAAAAAAACAPwAAAAAAAAAAAAAAAAAAgD8AAIBAAACgQAAAwEABAAIAAwAEAAUABgBlAAAACwAAABYAAAAhAAAABQAGAAcA/P////3////+/////////wAAAAABAAAAAgAAAAMAAAAAAAAAAACAPwAAAEAAAEBAAACAQAAAoEAAAMBAAADgQEkAAABJAAAAAAAAADxpc21ybXJkTWV0YT48bWV0YT48bmFtZT7OuzwvbmFtZT48dmFsdWU+cmF3PC92YWx1ZT48L21ldGE+PC9pc21ybXJkTWV0YT4AAAAAAQAAAAIAAAADAAAABAAAAP////8=",
+      "datatype": 3,
+      "values": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        4294967295
+      ],
+      "attributes": "PGlzbXJtcmRNZXRhPjxtZXRhPjxuYW1lPs67PC9uYW1lPjx2YWx1ZT5yYXc8L3ZhbHVlPjwvbWV0YT48L2lzbXJtcmRNZXRhPg=="
+    },
+    {
+      "name": "ndarray-<-14",
+      "kind": "ndarray",
+      "id": 1030,
+      "little": true,
+      "wire": "BgQDAAAAAgACAAAAAwAAAAAAAAABAAAAAgAAAAMAAAAEAAAA/////w==",
+      "datatype": 3,
+      "sizeTBytes": 4,
+      "version": 0,
+      "values": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        4294967295
+      ]
+    },
+    {
+      "name": "ndarray-<-15",
+      "kind": "ndarray",
+      "id": 1030,
+      "little": true,
+      "wire": "BgQDAAEAAgACAAAAAwAAAAAAAAABAAAAAgAAAAMAAAAEAAAA/////w==",
+      "datatype": 3,
+      "sizeTBytes": 4,
+      "version": 1,
+      "values": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        4294967295
+      ]
+    },
+    {
+      "name": "ndarray-<-16",
+      "kind": "ndarray",
+      "id": 1030,
+      "little": true,
+      "wire": "BgQDAAAAAgACAAAAAAAAAAMAAAAAAAAAAAAAAAEAAAACAAAAAwAAAAQAAAD/////",
+      "datatype": 3,
+      "sizeTBytes": 8,
+      "version": 0,
+      "values": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        4294967295
+      ]
+    },
+    {
+      "name": "ndarray-<-17",
+      "kind": "ndarray",
+      "id": 1030,
+      "little": true,
+      "wire": "BgQDAAEAAgACAAAAAAAAAAMAAAAAAAAAAAAAAAEAAAACAAAAAwAAAAQAAAD/////",
+      "datatype": 3,
+      "sizeTBytes": 8,
+      "version": 1,
+      "values": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        4294967295
+      ]
+    },
+    {
+      "name": "image-<-18",
+      "kind": "image",
+      "id": 1022,
+      "little": true,
+      "wire": "/gMBAAQAAAAAAAAAAIA3AAAAAwABAAEAAADIQgAASEMAAJZDAgAAACBBAACgQQAA8EEAAIA/AAAAAAAAAAAAAAAAAACAPwAAAAAAAAAAAAAAAAAAgD8AAIBAAACgQAAAwEABAAIAAwAEAAUABgBlAAAACwAAABYAAAAhAAAABQAGAAcA/P////3////+/////////wAAAAABAAAAAgAAAAMAAAAAAAAAAACAPwAAAEAAAEBAAACAQAAAoEAAAMBAAADgQEkAAABJAAAAAAAAADxpc21ybXJkTWV0YT48bWV0YT48bmFtZT7OuzwvbmFtZT48dmFsdWU+cmF3PC92YWx1ZT48L21ldGE+PC9pc21ybXJkTWV0YT4AAACA/////wAAAAABAAAAAgAAAP///38=",
+      "datatype": 4,
+      "values": [
+        -2147483648,
+        -1,
+        0,
+        1,
+        2,
+        2147483647
+      ],
+      "attributes": "PGlzbXJtcmRNZXRhPjxtZXRhPjxuYW1lPs67PC9uYW1lPjx2YWx1ZT5yYXc8L3ZhbHVlPjwvbWV0YT48L2lzbXJtcmRNZXRhPg=="
+    },
+    {
+      "name": "ndarray-<-19",
+      "kind": "ndarray",
+      "id": 1030,
+      "little": true,
+      "wire": "BgQEAAAAAgACAAAAAwAAAAAAAID/////AAAAAAEAAAACAAAA////fw==",
+      "datatype": 4,
+      "sizeTBytes": 4,
+      "version": 0,
+      "values": [
+        -2147483648,
+        -1,
+        0,
+        1,
+        2,
+        2147483647
+      ]
+    },
+    {
+      "name": "ndarray-<-20",
+      "kind": "ndarray",
+      "id": 1030,
+      "little": true,
+      "wire": "BgQEAAEAAgACAAAAAwAAAAAAAID/////AAAAAAEAAAACAAAA////fw==",
+      "datatype": 4,
+      "sizeTBytes": 4,
+      "version": 1,
+      "values": [
+        -2147483648,
+        -1,
+        0,
+        1,
+        2,
+        2147483647
+      ]
+    },
+    {
+      "name": "ndarray-<-21",
+      "kind": "ndarray",
+      "id": 1030,
+      "little": true,
+      "wire": "BgQEAAAAAgACAAAAAAAAAAMAAAAAAAAAAAAAgP////8AAAAAAQAAAAIAAAD///9/",
+      "datatype": 4,
+      "sizeTBytes": 8,
+      "version": 0,
+      "values": [
+        -2147483648,
+        -1,
+        0,
+        1,
+        2,
+        2147483647
+      ]
+    },
+    {
+      "name": "ndarray-<-22",
+      "kind": "ndarray",
+      "id": 1030,
+      "little": true,
+      "wire": "BgQEAAEAAgACAAAAAAAAAAMAAAAAAAAAAAAAgP////8AAAAAAQAAAAIAAAD///9/",
+      "datatype": 4,
+      "sizeTBytes": 8,
+      "version": 1,
+      "values": [
+        -2147483648,
+        -1,
+        0,
+        1,
+        2,
+        2147483647
+      ]
+    },
+    {
+      "name": "image-<-23",
+      "kind": "image",
+      "id": 1022,
+      "little": true,
+      "wire": "/gMBAAUAAAAAAAAAAIA3AAAAAwABAAEAAADIQgAASEMAAJZDAgAAACBBAACgQQAA8EEAAIA/AAAAAAAAAAAAAAAAAACAPwAAAAAAAAAAAAAAAAAAgD8AAIBAAACgQAAAwEABAAIAAwAEAAUABgBlAAAACwAAABYAAAAhAAAABQAGAAcA/P////3////+/////////wAAAAABAAAAAgAAAAMAAAAAAAAAAACAPwAAAEAAAEBAAACAQAAAoEAAAMBAAADgQEkAAABJAAAAAAAAADxpc21ybXJkTWV0YT48bWV0YT48bmFtZT7OuzwvbmFtZT48dmFsdWU+cmF3PC92YWx1ZT48L21ldGE+PC9pc21ybXJkTWV0YT4AAMC/AAAAAAAAwD8AAABAAABAQAAAgEA=",
+      "datatype": 5,
+      "values": [
+        -1.5,
+        0,
+        1.5,
+        2,
+        3,
+        4
+      ],
+      "attributes": "PGlzbXJtcmRNZXRhPjxtZXRhPjxuYW1lPs67PC9uYW1lPjx2YWx1ZT5yYXc8L3ZhbHVlPjwvbWV0YT48L2lzbXJtcmRNZXRhPg=="
+    },
+    {
+      "name": "ndarray-<-24",
+      "kind": "ndarray",
+      "id": 1030,
+      "little": true,
+      "wire": "BgQFAAAAAgACAAAAAwAAAAAAwL8AAAAAAADAPwAAAEAAAEBAAACAQA==",
+      "datatype": 5,
+      "sizeTBytes": 4,
+      "version": 0,
+      "values": [
+        -1.5,
+        0,
+        1.5,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "name": "ndarray-<-25",
+      "kind": "ndarray",
+      "id": 1030,
+      "little": true,
+      "wire": "BgQFAAEAAgACAAAAAwAAAAAAwL8AAAAAAADAPwAAAEAAAEBAAACAQA==",
+      "datatype": 5,
+      "sizeTBytes": 4,
+      "version": 1,
+      "values": [
+        -1.5,
+        0,
+        1.5,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "name": "ndarray-<-26",
+      "kind": "ndarray",
+      "id": 1030,
+      "little": true,
+      "wire": "BgQFAAAAAgACAAAAAAAAAAMAAAAAAAAAAADAvwAAAAAAAMA/AAAAQAAAQEAAAIBA",
+      "datatype": 5,
+      "sizeTBytes": 8,
+      "version": 0,
+      "values": [
+        -1.5,
+        0,
+        1.5,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "name": "ndarray-<-27",
+      "kind": "ndarray",
+      "id": 1030,
+      "little": true,
+      "wire": "BgQFAAEAAgACAAAAAAAAAAMAAAAAAAAAAADAvwAAAAAAAMA/AAAAQAAAQEAAAIBA",
+      "datatype": 5,
+      "sizeTBytes": 8,
+      "version": 1,
+      "values": [
+        -1.5,
+        0,
+        1.5,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "name": "image-<-28",
+      "kind": "image",
+      "id": 1022,
+      "little": true,
+      "wire": "/gMBAAYAAAAAAAAAAIA3AAAAAwABAAEAAADIQgAASEMAAJZDAgAAACBBAACgQQAA8EEAAIA/AAAAAAAAAAAAAAAAAACAPwAAAAAAAAAAAAAAAAAAgD8AAIBAAACgQAAAwEABAAIAAwAEAAUABgBlAAAACwAAABYAAAAhAAAABQAGAAcA/P////3////+/////////wAAAAABAAAAAgAAAAMAAAAAAAAAAACAPwAAAEAAAEBAAACAQAAAoEAAAMBAAADgQEkAAABJAAAAAAAAADxpc21ybXJkTWV0YT48bWV0YT48bmFtZT7OuzwvbmFtZT48dmFsdWU+cmF3PC92YWx1ZT48L21ldGE+PC9pc21ybXJkTWV0YT4AAAAAAAD4vwAAAAAAAAAAAAAAAAAA+D8AAAAAAAAAQAAAAAAAAAhAAAAAAAAAEEA=",
+      "datatype": 6,
+      "values": [
+        -1.5,
+        0,
+        1.5,
+        2,
+        3,
+        4
+      ],
+      "attributes": "PGlzbXJtcmRNZXRhPjxtZXRhPjxuYW1lPs67PC9uYW1lPjx2YWx1ZT5yYXc8L3ZhbHVlPjwvbWV0YT48L2lzbXJtcmRNZXRhPg=="
+    },
+    {
+      "name": "ndarray-<-29",
+      "kind": "ndarray",
+      "id": 1030,
+      "little": true,
+      "wire": "BgQGAAAAAgACAAAAAwAAAAAAAAAAAPi/AAAAAAAAAAAAAAAAAAD4PwAAAAAAAABAAAAAAAAACEAAAAAAAAAQQA==",
+      "datatype": 6,
+      "sizeTBytes": 4,
+      "version": 0,
+      "values": [
+        -1.5,
+        0,
+        1.5,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "name": "ndarray-<-30",
+      "kind": "ndarray",
+      "id": 1030,
+      "little": true,
+      "wire": "BgQGAAEAAgACAAAAAwAAAAAAAAAAAPi/AAAAAAAAAAAAAAAAAAD4PwAAAAAAAABAAAAAAAAACEAAAAAAAAAQQA==",
+      "datatype": 6,
+      "sizeTBytes": 4,
+      "version": 1,
+      "values": [
+        -1.5,
+        0,
+        1.5,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "name": "ndarray-<-31",
+      "kind": "ndarray",
+      "id": 1030,
+      "little": true,
+      "wire": "BgQGAAAAAgACAAAAAAAAAAMAAAAAAAAAAAAAAAAA+L8AAAAAAAAAAAAAAAAAAPg/AAAAAAAAAEAAAAAAAAAIQAAAAAAAABBA",
+      "datatype": 6,
+      "sizeTBytes": 8,
+      "version": 0,
+      "values": [
+        -1.5,
+        0,
+        1.5,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "name": "ndarray-<-32",
+      "kind": "ndarray",
+      "id": 1030,
+      "little": true,
+      "wire": "BgQGAAEAAgACAAAAAAAAAAMAAAAAAAAAAAAAAAAA+L8AAAAAAAAAAAAAAAAAAPg/AAAAAAAAAEAAAAAAAAAIQAAAAAAAABBA",
+      "datatype": 6,
+      "sizeTBytes": 8,
+      "version": 1,
+      "values": [
+        -1.5,
+        0,
+        1.5,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "name": "image-<-33",
+      "kind": "image",
+      "id": 1022,
+      "little": true,
+      "wire": "/gMBAAcAAAAAAAAAAIA3AAAAAwABAAEAAADIQgAASEMAAJZDAgAAACBBAACgQQAA8EEAAIA/AAAAAAAAAAAAAAAAAACAPwAAAAAAAAAAAAAAAAAAgD8AAIBAAACgQAAAwEABAAIAAwAEAAUABgBlAAAACwAAABYAAAAhAAAABQAGAAcA/P////3////+/////////wAAAAABAAAAAgAAAAMAAAAAAAAAAACAPwAAAEAAAEBAAACAQAAAoEAAAMBAAADgQEkAAABJAAAAAAAAADxpc21ybXJkTWV0YT48bWV0YT48bmFtZT7OuzwvbmFtZT48dmFsdWU+cmF3PC92YWx1ZT48L21ldGE+PC9pc21ybXJkTWV0YT4AAAAAAACAPwAAAEAAAEBAAACAQAAAoEAAAMBAAADgQAAAAEEAABBBAAAgQQAAMEE=",
+      "datatype": 7,
+      "values": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "attributes": "PGlzbXJtcmRNZXRhPjxtZXRhPjxuYW1lPs67PC9uYW1lPjx2YWx1ZT5yYXc8L3ZhbHVlPjwvbWV0YT48L2lzbXJtcmRNZXRhPg=="
+    },
+    {
+      "name": "ndarray-<-34",
+      "kind": "ndarray",
+      "id": 1030,
+      "little": true,
+      "wire": "BgQHAAAAAgACAAAAAwAAAAAAAAAAAIA/AAAAQAAAQEAAAIBAAACgQAAAwEAAAOBAAAAAQQAAEEEAACBBAAAwQQ==",
+      "datatype": 7,
+      "sizeTBytes": 4,
+      "version": 0,
+      "values": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "name": "ndarray-<-35",
+      "kind": "ndarray",
+      "id": 1030,
+      "little": true,
+      "wire": "BgQHAAEAAgACAAAAAwAAAAAAAAAAAIA/AAAAQAAAQEAAAIBAAACgQAAAwEAAAOBAAAAAQQAAEEEAACBBAAAwQQ==",
+      "datatype": 7,
+      "sizeTBytes": 4,
+      "version": 1,
+      "values": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "name": "ndarray-<-36",
+      "kind": "ndarray",
+      "id": 1030,
+      "little": true,
+      "wire": "BgQHAAAAAgACAAAAAAAAAAMAAAAAAAAAAAAAAAAAgD8AAABAAABAQAAAgEAAAKBAAADAQAAA4EAAAABBAAAQQQAAIEEAADBB",
+      "datatype": 7,
+      "sizeTBytes": 8,
+      "version": 0,
+      "values": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "name": "ndarray-<-37",
+      "kind": "ndarray",
+      "id": 1030,
+      "little": true,
+      "wire": "BgQHAAEAAgACAAAAAAAAAAMAAAAAAAAAAAAAAAAAgD8AAABAAABAQAAAgEAAAKBAAADAQAAA4EAAAABBAAAQQQAAIEEAADBB",
+      "datatype": 7,
+      "sizeTBytes": 8,
+      "version": 1,
+      "values": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "name": "image-<-38",
+      "kind": "image",
+      "id": 1022,
+      "little": true,
+      "wire": "/gMBAAgAAAAAAAAAAIA3AAAAAwABAAEAAADIQgAASEMAAJZDAgAAACBBAACgQQAA8EEAAIA/AAAAAAAAAAAAAAAAAACAPwAAAAAAAAAAAAAAAAAAgD8AAIBAAACgQAAAwEABAAIAAwAEAAUABgBlAAAACwAAABYAAAAhAAAABQAGAAcA/P////3////+/////////wAAAAABAAAAAgAAAAMAAAAAAAAAAACAPwAAAEAAAEBAAACAQAAAoEAAAMBAAADgQEkAAABJAAAAAAAAADxpc21ybXJkTWV0YT48bWV0YT48bmFtZT7OuzwvbmFtZT48dmFsdWU+cmF3PC92YWx1ZT48L21ldGE+PC9pc21ybXJkTWV0YT4AAAAAAAAAAAAAAAAAAPA/AAAAAAAAAEAAAAAAAAAIQAAAAAAAABBAAAAAAAAAFEAAAAAAAAAYQAAAAAAAABxAAAAAAAAAIEAAAAAAAAAiQAAAAAAAACRAAAAAAAAAJkA=",
+      "datatype": 8,
+      "values": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "attributes": "PGlzbXJtcmRNZXRhPjxtZXRhPjxuYW1lPs67PC9uYW1lPjx2YWx1ZT5yYXc8L3ZhbHVlPjwvbWV0YT48L2lzbXJtcmRNZXRhPg=="
+    },
+    {
+      "name": "ndarray-<-39",
+      "kind": "ndarray",
+      "id": 1030,
+      "little": true,
+      "wire": "BgQIAAAAAgACAAAAAwAAAAAAAAAAAAAAAAAAAAAA8D8AAAAAAAAAQAAAAAAAAAhAAAAAAAAAEEAAAAAAAAAUQAAAAAAAABhAAAAAAAAAHEAAAAAAAAAgQAAAAAAAACJAAAAAAAAAJEAAAAAAAAAmQA==",
+      "datatype": 8,
+      "sizeTBytes": 4,
+      "version": 0,
+      "values": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "name": "ndarray-<-40",
+      "kind": "ndarray",
+      "id": 1030,
+      "little": true,
+      "wire": "BgQIAAEAAgACAAAAAwAAAAAAAAAAAAAAAAAAAAAA8D8AAAAAAAAAQAAAAAAAAAhAAAAAAAAAEEAAAAAAAAAUQAAAAAAAABhAAAAAAAAAHEAAAAAAAAAgQAAAAAAAACJAAAAAAAAAJEAAAAAAAAAmQA==",
+      "datatype": 8,
+      "sizeTBytes": 4,
+      "version": 1,
+      "values": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "name": "ndarray-<-41",
+      "kind": "ndarray",
+      "id": 1030,
+      "little": true,
+      "wire": "BgQIAAAAAgACAAAAAAAAAAMAAAAAAAAAAAAAAAAAAAAAAAAAAADwPwAAAAAAAABAAAAAAAAACEAAAAAAAAAQQAAAAAAAABRAAAAAAAAAGEAAAAAAAAAcQAAAAAAAACBAAAAAAAAAIkAAAAAAAAAkQAAAAAAAACZA",
+      "datatype": 8,
+      "sizeTBytes": 8,
+      "version": 0,
+      "values": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "name": "ndarray-<-42",
+      "kind": "ndarray",
+      "id": 1030,
+      "little": true,
+      "wire": "BgQIAAEAAgACAAAAAAAAAAMAAAAAAAAAAAAAAAAAAAAAAAAAAADwPwAAAAAAAABAAAAAAAAACEAAAAAAAAAQQAAAAAAAABRAAAAAAAAAGEAAAAAAAAAcQAAAAAAAACBAAAAAAAAAIkAAAAAAAAAkQAAAAAAAACZA",
+      "datatype": 8,
+      "sizeTBytes": 8,
+      "version": 1,
+      "values": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "name": "waveform-<-43",
+      "kind": "waveform",
+      "id": 1026,
+      "little": true,
+      "wire": "AgQBAKWlpaWlpQAAAAAAAACAYwAAAE0AAABnRSPxAwACAABAHEUBBKWlAAAAAAEAAAD/////BAAAAAUAAAAGAAAA",
+      "values": [
+        0,
+        1,
+        4294967295,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "name": "config-text-<-44",
+      "kind": "config-text",
+      "id": 2,
+      "little": true,
+      "wire": "AgAKAAAAPGNvbmZpZy8+AA==",
+      "text": "PGNvbmZpZy8+AA=="
+    },
+    {
+      "name": "header-<-45",
+      "kind": "header",
+      "id": 3,
+      "little": true,
+      "wire": "AwA1AAAAPGlzbXJtcmRIZWFkZXIgeG1sbnM9Imh0dHA6Ly93d3cuaXNtcm0ub3JnL0lTTVJNUkQiLz4=",
+      "text": "PGlzbXJtcmRIZWFkZXIgeG1sbnM9Imh0dHA6Ly93d3cuaXNtcm0ub3JnL0lTTVJNUkQiLz4="
+    },
+    {
+      "name": "text-<-46",
+      "kind": "text",
+      "id": 5,
+      "little": true,
+      "wire": "BQAAAAAA",
+      "text": ""
+    },
+    {
+      "name": "config-file-<-47",
+      "kind": "config-file",
+      "id": 1,
+      "little": true,
+      "wire": "AQAuLi9wbGVhc2UtZG8tbm90LW9wZW4ueG1sAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "text": "Li4vcGxlYXNlLWRvLW5vdC1vcGVuLnhtbA=="
+    },
+    {
+      "name": "close-<-48",
+      "kind": "close",
+      "id": 4,
+      "little": true,
+      "wire": "BAA="
+    },
+    {
+      "name": "acquisition->-49",
+      "kind": "acquisition",
+      "id": 1008,
+      "little": false,
+      "wire": "A/AAAYAAAAAABAAAEjRWeAAAAAnxI0VnAAAACwAAABYAAAAhAAMACAACgAAAAAAAAACAAAAAAAAAAYAAAAAAAAACgAAAAAAAAAOAAAAAAAAABIAAAAAAAAAFgAAAAAAAAAaAAAAAAAAAB4AAAAAAAAAIgAAAAAAAAAmAAAAAAAAACoAAAAAAAAALgAAAAAAAAAyAAAAAAAAADYAAAAAAAAAOgAAAAAAAAA8AAQAAAAEAAgAAQCAAAEEgAABBoAAAQfAAAD+AAAAAAAAAAAAAAAAAAAA/gAAAAAAAAAAAAAAAAAAAP4AAAECAAABAoAAAQMAAAAAAAAEAAgADAAQABQAGAAcACAAJAAoACwAMAA0ADgAPABCAAAAA/////wAAAAAAAAABAAAAAgAAAAMAAAAEf////wAAAAA/gAAAQAAAAEBAAABAgAAAQKAAAEDAAABA4AAAwEAAAMAAAAC/gAAAAAAAAD+AAABAAAAAQEAAAECAAABAoAAAQMAAAEDgAABBAAAA",
+      "trajectory": [],
+      "values": [
+        -3.0,
+        -2.0,
+        -1.0,
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0,
+        8.0
+      ]
+    },
+    {
+      "name": "acquisition->-50",
+      "kind": "acquisition",
+      "id": 1008,
+      "little": false,
+      "wire": "A/AAAYAAAAAABAAAEjRWeAAAAAnxI0VnAAAACwAAABYAAAAhAAMACAACgAAAAAAAAACAAAAAAAAAAYAAAAAAAAACgAAAAAAAAAOAAAAAAAAABIAAAAAAAAAFgAAAAAAAAAaAAAAAAAAAB4AAAAAAAAAIgAAAAAAAAAmAAAAAAAAACoAAAAAAAAALgAAAAAAAAAyAAAAAAAAADYAAAAAAAAAOgAAAAAAAAA8AAQAAAAEAAgACQCAAAEEgAABBoAAAQfAAAD+AAAAAAAAAAAAAAAAAAAA/gAAAAAAAAAAAAAAAAAAAP4AAAECAAABAoAAAQMAAAAAAAAEAAgADAAQABQAGAAcACAAJAAoACwAMAA0ADgAPABCAAAAA/////wAAAAAAAAABAAAAAgAAAAMAAAAEf////wAAAAA/gAAAQAAAAEBAAABAgAAAQKAAAEDAAABA4AAAPoAAAD+gAABAEAAAQFAAAECIAABAqAAAwEAAAMAAAAC/gAAAAAAAAD+AAABAAAAAQEAAAECAAABAoAAAQMAAAEDgAABBAAAA",
+      "trajectory": [
+        0.25,
+        1.25,
+        2.25,
+        3.25,
+        4.25,
+        5.25
+      ],
+      "values": [
+        -3.0,
+        -2.0,
+        -1.0,
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0,
+        8.0
+      ]
+    },
+    {
+      "name": "acquisition->-51",
+      "kind": "acquisition",
+      "id": 1008,
+      "little": false,
+      "wire": "A/AAAYAAAAAABAAAEjRWeAAAAAnxI0VnAAAACwAAABYAAAAhAAMACAACgAAAAAAAAACAAAAAAAAAAYAAAAAAAAACgAAAAAAAAAOAAAAAAAAABIAAAAAAAAAFgAAAAAAAAAaAAAAAAAAAB4AAAAAAAAAIgAAAAAAAAAmAAAAAAAAACoAAAAAAAAALgAAAAAAAAAyAAAAAAAAADYAAAAAAAAAOgAAAAAAAAA8AAQAAAAEAAgADQCAAAEEgAABBoAAAQfAAAD+AAAAAAAAAAAAAAAAAAAA/gAAAAAAAAAAAAAAAAAAAP4AAAECAAABAoAAAQMAAAAAAAAEAAgADAAQABQAGAAcACAAJAAoACwAMAA0ADgAPABCAAAAA/////wAAAAAAAAABAAAAAgAAAAMAAAAEf////wAAAAA/gAAAQAAAAEBAAABAgAAAQKAAAEDAAABA4AAAPoAAAD+gAABAEAAAQFAAAECIAABAqAAAQMgAAEDoAABBBAAAwEAAAMAAAAC/gAAAAAAAAD+AAABAAAAAQEAAAECAAABAoAAAQMAAAEDgAABBAAAA",
+      "trajectory": [
+        0.25,
+        1.25,
+        2.25,
+        3.25,
+        4.25,
+        5.25,
+        6.25,
+        7.25,
+        8.25
+      ],
+      "values": [
+        -3.0,
+        -2.0,
+        -1.0,
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0,
+        8.0
+      ]
+    },
+    {
+      "name": "image->-52",
+      "kind": "image",
+      "id": 1022,
+      "little": false,
+      "wire": "A/4AAQABgAAAAAAAAAAAAAA3AAMAAQABQsgAAENIAABDlgAAAAJBIAAAQaAAAEHwAAA/gAAAAAAAAAAAAAAAAAAAP4AAAAAAAAAAAAAAAAAAAD+AAABAgAAAQKAAAEDAAAAAAQACAAMABAAFAAYAAABlAAAACwAAABYAAAAhAAUABgAH/////P////3////+/////wAAAAAAAAABAAAAAgAAAAMAAAAAP4AAAEAAAABAQAAAQIAAAECgAABAwAAAQOAAAAAAAEkAAAAAAAAASTxpc21ybXJkTWV0YT48bWV0YT48bmFtZT7OuzwvbmFtZT48dmFsdWU+cmF3PC92YWx1ZT48L21ldGE+PC9pc21ybXJkTWV0YT4AAAABAAIAAwAE//8=",
+      "datatype": 1,
+      "values": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        65535
+      ],
+      "attributes": "PGlzbXJtcmRNZXRhPjxtZXRhPjxuYW1lPs67PC9uYW1lPjx2YWx1ZT5yYXc8L3ZhbHVlPjwvbWV0YT48L2lzbXJtcmRNZXRhPg=="
+    },
+    {
+      "name": "ndarray->-53",
+      "kind": "ndarray",
+      "id": 1030,
+      "little": false,
+      "wire": "BAYAAQAAAAIAAAACAAAAAwAAAAEAAgADAAT//w==",
+      "datatype": 1,
+      "sizeTBytes": 4,
+      "version": 0,
+      "values": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        65535
+      ]
+    },
+    {
+      "name": "ndarray->-54",
+      "kind": "ndarray",
+      "id": 1030,
+      "little": false,
+      "wire": "BAYAAQABAAIAAAACAAAAAwAAAAEAAgADAAT//w==",
+      "datatype": 1,
+      "sizeTBytes": 4,
+      "version": 1,
+      "values": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        65535
+      ]
+    },
+    {
+      "name": "ndarray->-55",
+      "kind": "ndarray",
+      "id": 1030,
+      "little": false,
+      "wire": "BAYAAQAAAAIAAAAAAAAAAgAAAAAAAAADAAAAAQACAAMABP//",
+      "datatype": 1,
+      "sizeTBytes": 8,
+      "version": 0,
+      "values": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        65535
+      ]
+    },
+    {
+      "name": "ndarray->-56",
+      "kind": "ndarray",
+      "id": 1030,
+      "little": false,
+      "wire": "BAYAAQABAAIAAAAAAAAAAgAAAAAAAAADAAAAAQACAAMABP//",
+      "datatype": 1,
+      "sizeTBytes": 8,
+      "version": 1,
+      "values": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        65535
+      ]
+    },
+    {
+      "name": "image->-57",
+      "kind": "image",
+      "id": 1022,
+      "little": false,
+      "wire": "A/4AAQACgAAAAAAAAAAAAAA3AAMAAQABQsgAAENIAABDlgAAAAJBIAAAQaAAAEHwAAA/gAAAAAAAAAAAAAAAAAAAP4AAAAAAAAAAAAAAAAAAAD+AAABAgAAAQKAAAEDAAAAAAQACAAMABAAFAAYAAABlAAAACwAAABYAAAAhAAUABgAH/////P////3////+/////wAAAAAAAAABAAAAAgAAAAMAAAAAP4AAAEAAAABAQAAAQIAAAECgAABAwAAAQOAAAAAAAEkAAAAAAAAASTxpc21ybXJkTWV0YT48bWV0YT48bmFtZT7OuzwvbmFtZT48dmFsdWU+cmF3PC92YWx1ZT48L21ldGE+PC9pc21ybXJkTWV0YT6AAP//AAAAAQACf/8=",
+      "datatype": 2,
+      "values": [
+        -32768,
+        -1,
+        0,
+        1,
+        2,
+        32767
+      ],
+      "attributes": "PGlzbXJtcmRNZXRhPjxtZXRhPjxuYW1lPs67PC9uYW1lPjx2YWx1ZT5yYXc8L3ZhbHVlPjwvbWV0YT48L2lzbXJtcmRNZXRhPg=="
+    },
+    {
+      "name": "ndarray->-58",
+      "kind": "ndarray",
+      "id": 1030,
+      "little": false,
+      "wire": "BAYAAgAAAAIAAAACAAAAA4AA//8AAAABAAJ//w==",
+      "datatype": 2,
+      "sizeTBytes": 4,
+      "version": 0,
+      "values": [
+        -32768,
+        -1,
+        0,
+        1,
+        2,
+        32767
+      ]
+    },
+    {
+      "name": "ndarray->-59",
+      "kind": "ndarray",
+      "id": 1030,
+      "little": false,
+      "wire": "BAYAAgABAAIAAAACAAAAA4AA//8AAAABAAJ//w==",
+      "datatype": 2,
+      "sizeTBytes": 4,
+      "version": 1,
+      "values": [
+        -32768,
+        -1,
+        0,
+        1,
+        2,
+        32767
+      ]
+    },
+    {
+      "name": "ndarray->-60",
+      "kind": "ndarray",
+      "id": 1030,
+      "little": false,
+      "wire": "BAYAAgAAAAIAAAAAAAAAAgAAAAAAAAADgAD//wAAAAEAAn//",
+      "datatype": 2,
+      "sizeTBytes": 8,
+      "version": 0,
+      "values": [
+        -32768,
+        -1,
+        0,
+        1,
+        2,
+        32767
+      ]
+    },
+    {
+      "name": "ndarray->-61",
+      "kind": "ndarray",
+      "id": 1030,
+      "little": false,
+      "wire": "BAYAAgABAAIAAAAAAAAAAgAAAAAAAAADgAD//wAAAAEAAn//",
+      "datatype": 2,
+      "sizeTBytes": 8,
+      "version": 1,
+      "values": [
+        -32768,
+        -1,
+        0,
+        1,
+        2,
+        32767
+      ]
+    },
+    {
+      "name": "image->-62",
+      "kind": "image",
+      "id": 1022,
+      "little": false,
+      "wire": "A/4AAQADgAAAAAAAAAAAAAA3AAMAAQABQsgAAENIAABDlgAAAAJBIAAAQaAAAEHwAAA/gAAAAAAAAAAAAAAAAAAAP4AAAAAAAAAAAAAAAAAAAD+AAABAgAAAQKAAAEDAAAAAAQACAAMABAAFAAYAAABlAAAACwAAABYAAAAhAAUABgAH/////P////3////+/////wAAAAAAAAABAAAAAgAAAAMAAAAAP4AAAEAAAABAQAAAQIAAAECgAABAwAAAQOAAAAAAAEkAAAAAAAAASTxpc21ybXJkTWV0YT48bWV0YT48bmFtZT7OuzwvbmFtZT48dmFsdWU+cmF3PC92YWx1ZT48L21ldGE+PC9pc21ybXJkTWV0YT4AAAAAAAAAAQAAAAIAAAADAAAABP////8=",
+      "datatype": 3,
+      "values": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        4294967295
+      ],
+      "attributes": "PGlzbXJtcmRNZXRhPjxtZXRhPjxuYW1lPs67PC9uYW1lPjx2YWx1ZT5yYXc8L3ZhbHVlPjwvbWV0YT48L2lzbXJtcmRNZXRhPg=="
+    },
+    {
+      "name": "ndarray->-63",
+      "kind": "ndarray",
+      "id": 1030,
+      "little": false,
+      "wire": "BAYAAwAAAAIAAAACAAAAAwAAAAAAAAABAAAAAgAAAAMAAAAE/////w==",
+      "datatype": 3,
+      "sizeTBytes": 4,
+      "version": 0,
+      "values": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        4294967295
+      ]
+    },
+    {
+      "name": "ndarray->-64",
+      "kind": "ndarray",
+      "id": 1030,
+      "little": false,
+      "wire": "BAYAAwABAAIAAAACAAAAAwAAAAAAAAABAAAAAgAAAAMAAAAE/////w==",
+      "datatype": 3,
+      "sizeTBytes": 4,
+      "version": 1,
+      "values": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        4294967295
+      ]
+    },
+    {
+      "name": "ndarray->-65",
+      "kind": "ndarray",
+      "id": 1030,
+      "little": false,
+      "wire": "BAYAAwAAAAIAAAAAAAAAAgAAAAAAAAADAAAAAAAAAAEAAAACAAAAAwAAAAT/////",
+      "datatype": 3,
+      "sizeTBytes": 8,
+      "version": 0,
+      "values": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        4294967295
+      ]
+    },
+    {
+      "name": "ndarray->-66",
+      "kind": "ndarray",
+      "id": 1030,
+      "little": false,
+      "wire": "BAYAAwABAAIAAAAAAAAAAgAAAAAAAAADAAAAAAAAAAEAAAACAAAAAwAAAAT/////",
+      "datatype": 3,
+      "sizeTBytes": 8,
+      "version": 1,
+      "values": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        4294967295
+      ]
+    },
+    {
+      "name": "image->-67",
+      "kind": "image",
+      "id": 1022,
+      "little": false,
+      "wire": "A/4AAQAEgAAAAAAAAAAAAAA3AAMAAQABQsgAAENIAABDlgAAAAJBIAAAQaAAAEHwAAA/gAAAAAAAAAAAAAAAAAAAP4AAAAAAAAAAAAAAAAAAAD+AAABAgAAAQKAAAEDAAAAAAQACAAMABAAFAAYAAABlAAAACwAAABYAAAAhAAUABgAH/////P////3////+/////wAAAAAAAAABAAAAAgAAAAMAAAAAP4AAAEAAAABAQAAAQIAAAECgAABAwAAAQOAAAAAAAEkAAAAAAAAASTxpc21ybXJkTWV0YT48bWV0YT48bmFtZT7OuzwvbmFtZT48dmFsdWU+cmF3PC92YWx1ZT48L21ldGE+PC9pc21ybXJkTWV0YT6AAAAA/////wAAAAAAAAABAAAAAn////8=",
+      "datatype": 4,
+      "values": [
+        -2147483648,
+        -1,
+        0,
+        1,
+        2,
+        2147483647
+      ],
+      "attributes": "PGlzbXJtcmRNZXRhPjxtZXRhPjxuYW1lPs67PC9uYW1lPjx2YWx1ZT5yYXc8L3ZhbHVlPjwvbWV0YT48L2lzbXJtcmRNZXRhPg=="
+    },
+    {
+      "name": "ndarray->-68",
+      "kind": "ndarray",
+      "id": 1030,
+      "little": false,
+      "wire": "BAYABAAAAAIAAAACAAAAA4AAAAD/////AAAAAAAAAAEAAAACf////w==",
+      "datatype": 4,
+      "sizeTBytes": 4,
+      "version": 0,
+      "values": [
+        -2147483648,
+        -1,
+        0,
+        1,
+        2,
+        2147483647
+      ]
+    },
+    {
+      "name": "ndarray->-69",
+      "kind": "ndarray",
+      "id": 1030,
+      "little": false,
+      "wire": "BAYABAABAAIAAAACAAAAA4AAAAD/////AAAAAAAAAAEAAAACf////w==",
+      "datatype": 4,
+      "sizeTBytes": 4,
+      "version": 1,
+      "values": [
+        -2147483648,
+        -1,
+        0,
+        1,
+        2,
+        2147483647
+      ]
+    },
+    {
+      "name": "ndarray->-70",
+      "kind": "ndarray",
+      "id": 1030,
+      "little": false,
+      "wire": "BAYABAAAAAIAAAAAAAAAAgAAAAAAAAADgAAAAP////8AAAAAAAAAAQAAAAJ/////",
+      "datatype": 4,
+      "sizeTBytes": 8,
+      "version": 0,
+      "values": [
+        -2147483648,
+        -1,
+        0,
+        1,
+        2,
+        2147483647
+      ]
+    },
+    {
+      "name": "ndarray->-71",
+      "kind": "ndarray",
+      "id": 1030,
+      "little": false,
+      "wire": "BAYABAABAAIAAAAAAAAAAgAAAAAAAAADgAAAAP////8AAAAAAAAAAQAAAAJ/////",
+      "datatype": 4,
+      "sizeTBytes": 8,
+      "version": 1,
+      "values": [
+        -2147483648,
+        -1,
+        0,
+        1,
+        2,
+        2147483647
+      ]
+    },
+    {
+      "name": "image->-72",
+      "kind": "image",
+      "id": 1022,
+      "little": false,
+      "wire": "A/4AAQAFgAAAAAAAAAAAAAA3AAMAAQABQsgAAENIAABDlgAAAAJBIAAAQaAAAEHwAAA/gAAAAAAAAAAAAAAAAAAAP4AAAAAAAAAAAAAAAAAAAD+AAABAgAAAQKAAAEDAAAAAAQACAAMABAAFAAYAAABlAAAACwAAABYAAAAhAAUABgAH/////P////3////+/////wAAAAAAAAABAAAAAgAAAAMAAAAAP4AAAEAAAABAQAAAQIAAAECgAABAwAAAQOAAAAAAAEkAAAAAAAAASTxpc21ybXJkTWV0YT48bWV0YT48bmFtZT7OuzwvbmFtZT48dmFsdWU+cmF3PC92YWx1ZT48L21ldGE+PC9pc21ybXJkTWV0YT6/wAAAAAAAAD/AAABAAAAAQEAAAECAAAA=",
+      "datatype": 5,
+      "values": [
+        -1.5,
+        0,
+        1.5,
+        2,
+        3,
+        4
+      ],
+      "attributes": "PGlzbXJtcmRNZXRhPjxtZXRhPjxuYW1lPs67PC9uYW1lPjx2YWx1ZT5yYXc8L3ZhbHVlPjwvbWV0YT48L2lzbXJtcmRNZXRhPg=="
+    },
+    {
+      "name": "ndarray->-73",
+      "kind": "ndarray",
+      "id": 1030,
+      "little": false,
+      "wire": "BAYABQAAAAIAAAACAAAAA7/AAAAAAAAAP8AAAEAAAABAQAAAQIAAAA==",
+      "datatype": 5,
+      "sizeTBytes": 4,
+      "version": 0,
+      "values": [
+        -1.5,
+        0,
+        1.5,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "name": "ndarray->-74",
+      "kind": "ndarray",
+      "id": 1030,
+      "little": false,
+      "wire": "BAYABQABAAIAAAACAAAAA7/AAAAAAAAAP8AAAEAAAABAQAAAQIAAAA==",
+      "datatype": 5,
+      "sizeTBytes": 4,
+      "version": 1,
+      "values": [
+        -1.5,
+        0,
+        1.5,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "name": "ndarray->-75",
+      "kind": "ndarray",
+      "id": 1030,
+      "little": false,
+      "wire": "BAYABQAAAAIAAAAAAAAAAgAAAAAAAAADv8AAAAAAAAA/wAAAQAAAAEBAAABAgAAA",
+      "datatype": 5,
+      "sizeTBytes": 8,
+      "version": 0,
+      "values": [
+        -1.5,
+        0,
+        1.5,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "name": "ndarray->-76",
+      "kind": "ndarray",
+      "id": 1030,
+      "little": false,
+      "wire": "BAYABQABAAIAAAAAAAAAAgAAAAAAAAADv8AAAAAAAAA/wAAAQAAAAEBAAABAgAAA",
+      "datatype": 5,
+      "sizeTBytes": 8,
+      "version": 1,
+      "values": [
+        -1.5,
+        0,
+        1.5,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "name": "image->-77",
+      "kind": "image",
+      "id": 1022,
+      "little": false,
+      "wire": "A/4AAQAGgAAAAAAAAAAAAAA3AAMAAQABQsgAAENIAABDlgAAAAJBIAAAQaAAAEHwAAA/gAAAAAAAAAAAAAAAAAAAP4AAAAAAAAAAAAAAAAAAAD+AAABAgAAAQKAAAEDAAAAAAQACAAMABAAFAAYAAABlAAAACwAAABYAAAAhAAUABgAH/////P////3////+/////wAAAAAAAAABAAAAAgAAAAMAAAAAP4AAAEAAAABAQAAAQIAAAECgAABAwAAAQOAAAAAAAEkAAAAAAAAASTxpc21ybXJkTWV0YT48bWV0YT48bmFtZT7OuzwvbmFtZT48dmFsdWU+cmF3PC92YWx1ZT48L21ldGE+PC9pc21ybXJkTWV0YT6/+AAAAAAAAAAAAAAAAAAAP/gAAAAAAABAAAAAAAAAAEAIAAAAAAAAQBAAAAAAAAA=",
+      "datatype": 6,
+      "values": [
+        -1.5,
+        0,
+        1.5,
+        2,
+        3,
+        4
+      ],
+      "attributes": "PGlzbXJtcmRNZXRhPjxtZXRhPjxuYW1lPs67PC9uYW1lPjx2YWx1ZT5yYXc8L3ZhbHVlPjwvbWV0YT48L2lzbXJtcmRNZXRhPg=="
+    },
+    {
+      "name": "ndarray->-78",
+      "kind": "ndarray",
+      "id": 1030,
+      "little": false,
+      "wire": "BAYABgAAAAIAAAACAAAAA7/4AAAAAAAAAAAAAAAAAAA/+AAAAAAAAEAAAAAAAAAAQAgAAAAAAABAEAAAAAAAAA==",
+      "datatype": 6,
+      "sizeTBytes": 4,
+      "version": 0,
+      "values": [
+        -1.5,
+        0,
+        1.5,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "name": "ndarray->-79",
+      "kind": "ndarray",
+      "id": 1030,
+      "little": false,
+      "wire": "BAYABgABAAIAAAACAAAAA7/4AAAAAAAAAAAAAAAAAAA/+AAAAAAAAEAAAAAAAAAAQAgAAAAAAABAEAAAAAAAAA==",
+      "datatype": 6,
+      "sizeTBytes": 4,
+      "version": 1,
+      "values": [
+        -1.5,
+        0,
+        1.5,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "name": "ndarray->-80",
+      "kind": "ndarray",
+      "id": 1030,
+      "little": false,
+      "wire": "BAYABgAAAAIAAAAAAAAAAgAAAAAAAAADv/gAAAAAAAAAAAAAAAAAAD/4AAAAAAAAQAAAAAAAAABACAAAAAAAAEAQAAAAAAAA",
+      "datatype": 6,
+      "sizeTBytes": 8,
+      "version": 0,
+      "values": [
+        -1.5,
+        0,
+        1.5,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "name": "ndarray->-81",
+      "kind": "ndarray",
+      "id": 1030,
+      "little": false,
+      "wire": "BAYABgABAAIAAAAAAAAAAgAAAAAAAAADv/gAAAAAAAAAAAAAAAAAAD/4AAAAAAAAQAAAAAAAAABACAAAAAAAAEAQAAAAAAAA",
+      "datatype": 6,
+      "sizeTBytes": 8,
+      "version": 1,
+      "values": [
+        -1.5,
+        0,
+        1.5,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "name": "image->-82",
+      "kind": "image",
+      "id": 1022,
+      "little": false,
+      "wire": "A/4AAQAHgAAAAAAAAAAAAAA3AAMAAQABQsgAAENIAABDlgAAAAJBIAAAQaAAAEHwAAA/gAAAAAAAAAAAAAAAAAAAP4AAAAAAAAAAAAAAAAAAAD+AAABAgAAAQKAAAEDAAAAAAQACAAMABAAFAAYAAABlAAAACwAAABYAAAAhAAUABgAH/////P////3////+/////wAAAAAAAAABAAAAAgAAAAMAAAAAP4AAAEAAAABAQAAAQIAAAECgAABAwAAAQOAAAAAAAEkAAAAAAAAASTxpc21ybXJkTWV0YT48bWV0YT48bmFtZT7OuzwvbmFtZT48dmFsdWU+cmF3PC92YWx1ZT48L21ldGE+PC9pc21ybXJkTWV0YT4AAAAAP4AAAEAAAABAQAAAQIAAAECgAABAwAAAQOAAAEEAAABBEAAAQSAAAEEwAAA=",
+      "datatype": 7,
+      "values": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "attributes": "PGlzbXJtcmRNZXRhPjxtZXRhPjxuYW1lPs67PC9uYW1lPjx2YWx1ZT5yYXc8L3ZhbHVlPjwvbWV0YT48L2lzbXJtcmRNZXRhPg=="
+    },
+    {
+      "name": "ndarray->-83",
+      "kind": "ndarray",
+      "id": 1030,
+      "little": false,
+      "wire": "BAYABwAAAAIAAAACAAAAAwAAAAA/gAAAQAAAAEBAAABAgAAAQKAAAEDAAABA4AAAQQAAAEEQAABBIAAAQTAAAA==",
+      "datatype": 7,
+      "sizeTBytes": 4,
+      "version": 0,
+      "values": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "name": "ndarray->-84",
+      "kind": "ndarray",
+      "id": 1030,
+      "little": false,
+      "wire": "BAYABwABAAIAAAACAAAAAwAAAAA/gAAAQAAAAEBAAABAgAAAQKAAAEDAAABA4AAAQQAAAEEQAABBIAAAQTAAAA==",
+      "datatype": 7,
+      "sizeTBytes": 4,
+      "version": 1,
+      "values": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "name": "ndarray->-85",
+      "kind": "ndarray",
+      "id": 1030,
+      "little": false,
+      "wire": "BAYABwAAAAIAAAAAAAAAAgAAAAAAAAADAAAAAD+AAABAAAAAQEAAAECAAABAoAAAQMAAAEDgAABBAAAAQRAAAEEgAABBMAAA",
+      "datatype": 7,
+      "sizeTBytes": 8,
+      "version": 0,
+      "values": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "name": "ndarray->-86",
+      "kind": "ndarray",
+      "id": 1030,
+      "little": false,
+      "wire": "BAYABwABAAIAAAAAAAAAAgAAAAAAAAADAAAAAD+AAABAAAAAQEAAAECAAABAoAAAQMAAAEDgAABBAAAAQRAAAEEgAABBMAAA",
+      "datatype": 7,
+      "sizeTBytes": 8,
+      "version": 1,
+      "values": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "name": "image->-87",
+      "kind": "image",
+      "id": 1022,
+      "little": false,
+      "wire": "A/4AAQAIgAAAAAAAAAAAAAA3AAMAAQABQsgAAENIAABDlgAAAAJBIAAAQaAAAEHwAAA/gAAAAAAAAAAAAAAAAAAAP4AAAAAAAAAAAAAAAAAAAD+AAABAgAAAQKAAAEDAAAAAAQACAAMABAAFAAYAAABlAAAACwAAABYAAAAhAAUABgAH/////P////3////+/////wAAAAAAAAABAAAAAgAAAAMAAAAAP4AAAEAAAABAQAAAQIAAAECgAABAwAAAQOAAAAAAAEkAAAAAAAAASTxpc21ybXJkTWV0YT48bWV0YT48bmFtZT7OuzwvbmFtZT48dmFsdWU+cmF3PC92YWx1ZT48L21ldGE+PC9pc21ybXJkTWV0YT4AAAAAAAAAAD/wAAAAAAAAQAAAAAAAAABACAAAAAAAAEAQAAAAAAAAQBQAAAAAAABAGAAAAAAAAEAcAAAAAAAAQCAAAAAAAABAIgAAAAAAAEAkAAAAAAAAQCYAAAAAAAA=",
+      "datatype": 8,
+      "values": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "attributes": "PGlzbXJtcmRNZXRhPjxtZXRhPjxuYW1lPs67PC9uYW1lPjx2YWx1ZT5yYXc8L3ZhbHVlPjwvbWV0YT48L2lzbXJtcmRNZXRhPg=="
+    },
+    {
+      "name": "ndarray->-88",
+      "kind": "ndarray",
+      "id": 1030,
+      "little": false,
+      "wire": "BAYACAAAAAIAAAACAAAAAwAAAAAAAAAAP/AAAAAAAABAAAAAAAAAAEAIAAAAAAAAQBAAAAAAAABAFAAAAAAAAEAYAAAAAAAAQBwAAAAAAABAIAAAAAAAAEAiAAAAAAAAQCQAAAAAAABAJgAAAAAAAA==",
+      "datatype": 8,
+      "sizeTBytes": 4,
+      "version": 0,
+      "values": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "name": "ndarray->-89",
+      "kind": "ndarray",
+      "id": 1030,
+      "little": false,
+      "wire": "BAYACAABAAIAAAACAAAAAwAAAAAAAAAAP/AAAAAAAABAAAAAAAAAAEAIAAAAAAAAQBAAAAAAAABAFAAAAAAAAEAYAAAAAAAAQBwAAAAAAABAIAAAAAAAAEAiAAAAAAAAQCQAAAAAAABAJgAAAAAAAA==",
+      "datatype": 8,
+      "sizeTBytes": 4,
+      "version": 1,
+      "values": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "name": "ndarray->-90",
+      "kind": "ndarray",
+      "id": 1030,
+      "little": false,
+      "wire": "BAYACAAAAAIAAAAAAAAAAgAAAAAAAAADAAAAAAAAAAA/8AAAAAAAAEAAAAAAAAAAQAgAAAAAAABAEAAAAAAAAEAUAAAAAAAAQBgAAAAAAABAHAAAAAAAAEAgAAAAAAAAQCIAAAAAAABAJAAAAAAAAEAmAAAAAAAA",
+      "datatype": 8,
+      "sizeTBytes": 8,
+      "version": 0,
+      "values": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "name": "ndarray->-91",
+      "kind": "ndarray",
+      "id": 1030,
+      "little": false,
+      "wire": "BAYACAABAAIAAAAAAAAAAgAAAAAAAAADAAAAAAAAAAA/8AAAAAAAAEAAAAAAAAAAQAgAAAAAAABAEAAAAAAAAEAUAAAAAAAAQBgAAAAAAABAHAAAAAAAAEAgAAAAAAAAQCIAAAAAAABAJAAAAAAAAEAmAAAAAAAA",
+      "datatype": 8,
+      "sizeTBytes": 8,
+      "version": 1,
+      "values": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "name": "waveform->-92",
+      "kind": "waveform",
+      "id": 1026,
+      "little": false,
+      "wire": "BAIAAaWlpaWlpYAAAAAAAAAAAAAAYwAAAE3xI0VnAAMAAkUcQAAEAaWlAAAAAAAAAAH/////AAAABAAAAAUAAAAG",
+      "values": [
+        0,
+        1,
+        4294967295,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "name": "config-text->-93",
+      "kind": "config-text",
+      "id": 2,
+      "little": false,
+      "wire": "AAIAAAAKPGNvbmZpZy8+AA==",
+      "text": "PGNvbmZpZy8+AA=="
+    },
+    {
+      "name": "header->-94",
+      "kind": "header",
+      "id": 3,
+      "little": false,
+      "wire": "AAMAAAA1PGlzbXJtcmRIZWFkZXIgeG1sbnM9Imh0dHA6Ly93d3cuaXNtcm0ub3JnL0lTTVJNUkQiLz4=",
+      "text": "PGlzbXJtcmRIZWFkZXIgeG1sbnM9Imh0dHA6Ly93d3cuaXNtcm0ub3JnL0lTTVJNUkQiLz4="
+    },
+    {
+      "name": "text->-95",
+      "kind": "text",
+      "id": 5,
+      "little": false,
+      "wire": "AAUAAAAA",
+      "text": ""
+    },
+    {
+      "name": "config-file->-96",
+      "kind": "config-file",
+      "id": 1,
+      "little": false,
+      "wire": "AAEuLi9wbGVhc2UtZG8tbm90LW9wZW4ueG1sAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "text": "Li4vcGxlYXNlLWRvLW5vdC1vcGVuLnhtbA=="
+    },
+    {
+      "name": "close->-97",
+      "kind": "close",
+      "id": 4,
+      "little": false,
+      "wire": "AAQ="
+    }
+  ],
+  "oracle": {
+    "waveformBytes": 40,
+    "flagsOffset": 8,
+    "idOffset": 36
+  }
+}

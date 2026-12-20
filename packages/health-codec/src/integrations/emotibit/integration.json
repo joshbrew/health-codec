@@ -1,0 +1,140 @@
+{
+  "schemaVersion": 1,
+  "id": "emotibit",
+  "name": "EmotiBit",
+  "kind": "integration",
+  "guide": "../../../EMOTIBIT.md",
+  "routes": [
+    {
+      "kind": "native",
+      "status": "BrainFlow preset reads implemented; device configuration/physical validation pending",
+      "sources": [
+        "../../../../health-codec-node/src/integrations/emotibit/brainflow.mjs",
+        "../../../../health-codec-node/src/integrations/brainflow/profiles.mjs",
+        "../../../../health-codec-node/src/integrations/brainflow/native.mjs"
+      ],
+      "entrypoints": [
+        "health-codec-node/profiles"
+      ]
+    },
+    {
+      "kind": "codec",
+      "status": "Independent native/OSC boundary,68 native tags/23 selected signal tags,20 default OSC patches,typed firmware info JSON/observed EM status;raw clocks/bytes preserved without inferred alignment",
+      "sources": [
+        "types.ts",
+        "tags.ts",
+        "codec.ts",
+        "control.ts",
+        "metadata.ts",
+        "osc.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/emotibit"
+      ]
+    },
+    {
+      "kind": "native",
+      "status": "Passive selected native datagram feed,owned bounded built-in UDP/common/worker HTTP;no active controls in this receiver",
+      "sources": [
+        "client.ts",
+        "device.ts",
+        "../../../../health-codec-node/src/integrations/emotibit/udp.mjs",
+        "datagrams.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/emotibit",
+        "health-codec-node/emotibit",
+        "health-codec-node/server"
+      ]
+    },
+    {
+      "kind": "native",
+      "status": "Independent selected Wi-Fi pairing/keepalive,RD clock/ACK service,explicit power/SD commands and common worker HTTP;physical/custom-firmware acceptance pending",
+      "sources": [
+        "../../../../health-codec-node/src/integrations/emotibit/wifi.mjs",
+        "../../../../health-codec-node/src/integrations/emotibit/wifi.d.ts",
+        "../../../../health-codec-node/examples/emotibit-wifi-devices.mjs"
+      ],
+      "entrypoints": [
+        "health-codec-node/emotibit",
+        "health-codec-node/server"
+      ]
+    },
+    {
+      "kind": "native",
+      "status": "Passive OSC relay with independent float32/bare+bundle codec,exact UInt64 time words,selected patches and built-in UDP/common worker HTTP;no sensor headers or event synthesis",
+      "sources": [
+        "osc.ts",
+        "datagrams.ts",
+        "../../../../health-codec-node/src/integrations/emotibit/osc.mjs",
+        "../../../../health-codec-node/src/integrations/emotibit/osc.d.ts",
+        "../../../../health-codec-node/examples/emotibit-osc-devices.mjs"
+      ],
+      "entrypoints": [
+        "health-codec/local/emotibit",
+        "health-codec-node/emotibit",
+        "health-codec-node/server"
+      ]
+    },
+    {
+      "kind": "file",
+      "status": "Firmware SD sidecar JSON:14 optional stream groups/22 tags,source units/rates/setup/calibration declarations,explicit host binding;no live discovery or automatic conversion",
+      "sources": [
+        "metadata.ts",
+        "../../files/json.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/emotibit"
+      ]
+    }
+  ],
+  "shared": [
+    {
+      "path": "../../api/pull.ts",
+      "purpose": "Single common reader and typed data/raw lifecycle"
+    },
+    {
+      "path": "../../api/types.ts",
+      "purpose": "Canonical event rows and native clocks"
+    },
+    {
+      "path": "../../local/datagrams.ts",
+      "purpose": "Canonical cross-source owned feed lifecycle shared with Xsens MVN"
+    },
+    {
+      "path": "../../../../health-codec-node/src/transports/network/udp.mjs",
+      "purpose": "Canonical selected-peer UDP ring shared with Xsens MVN"
+    },
+    {
+      "path": "../../local/osc.ts",
+      "purpose": "One canonical OSC framing/fast float-array decoder shared with Vicon"
+    }
+  ],
+  "commonHandles": [
+    {
+      "name": "brainFlowProfileDevice",
+      "source": "../../../../health-codec-node/src/integrations/brainflow/profiles.mjs",
+      "import": "health-codec-node/profiles"
+    },
+    {
+      "name": "emotiBitDevice",
+      "source": "device.ts",
+      "import": "health-codec/local/emotibit"
+    },
+    {
+      "name": "emotiBitWifiDevice",
+      "source": "../../../../health-codec-node/src/integrations/emotibit/wifi.mjs",
+      "import": "health-codec-node/emotibit"
+    },
+    {
+      "name": "emotiBitOscDevice",
+      "source": "osc.ts",
+      "import": "health-codec/local/emotibit"
+    },
+    {
+      "name": "emotiBitOscUdpDevice",
+      "source": "../../../../health-codec-node/src/integrations/emotibit/osc.mjs",
+      "import": "health-codec-node/emotibit"
+    }
+  ]
+}

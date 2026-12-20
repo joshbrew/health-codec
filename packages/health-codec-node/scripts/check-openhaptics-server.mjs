@@ -1,0 +1,9 @@
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+const root=new URL('../../../',import.meta.url),read=p=>JSON.parse(fs.readFileSync(new URL(p,root),'utf8'));
+const a=read('packages/health-codec/openhaptics-audit.json');assert.equal(a.status,'selected-monitoring-baseline-complete');assert.equal(a.completedSteps,4);assert.equal(a.deviceBaselineComplete,true);assert.equal(a.controlOutputImplemented,false);assert.equal(a.stage4.validation.focusedTests,61);assert.equal(a.stage4.validation.newServerTests,19);assert.equal(a.stage4.validation.sharedChecks,15);assert.equal(a.stage4.validation.affectedCommonChecks,27);assert.equal(a.stage4.validation.browser.moduleWorker,true);assert.equal(a.stage4.validation.installed.optionalBackendsInstalled,false);assert.equal(a.stage4.validation.installed.strictInstalledDeclarations,true);assert.equal(a.stage4.validation.installed.proof.nativeCleanupConfirmed,true);assert.equal(a.stage4.validation.installed.proof.vendorSdkLoaded,false);
+for(const [p,h] of Object.entries(a.runtimeContractHashes))assert.equal(createHash('sha256').update(fs.readFileSync(new URL(p,root))).digest('hex'),h,p);
+for(const name of ['health-codec-integration-backlog','device-coverage-inventory','device-api-progress','health-codec-typed-unified-progress'])assert.deepEqual(read('docs/'+name+'.json').force_feedback_work.openHaptics,a);
+assert.equal(read('docs/health-codec-integration-backlog.json').force_feedback_work.completedSelectedDeviceRoutes,4);assert.equal(read('docs/health-codec-integration-backlog.json').force_feedback_work.activeCandidate,null);
+console.log(JSON.stringify({priority:10,candidate:'openhaptics',selectedMonitoring:'4/4',focusedChecks:61,newServerChecks:19,mandatoryByteSerialReservation:true,uncertainCleanupQuarantined:true,browserWorker:true,offlineInstalledHttp:true,vendorSdkLoaded:false,physicalDevice:false,next:'novint-falcon'}));

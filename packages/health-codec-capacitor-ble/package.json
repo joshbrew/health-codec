@@ -1,0 +1,13 @@
+{
+  "name": "health-codec-capacitor-ble",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Optional native Capacitor BLE binding for independent health-codec device profiles.",
+  "sideEffects": false,
+  "exports": { ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" } },
+  "files": ["dist", "README.md"],
+  "scripts": { "build": "node scripts/build.mjs" },
+  "peerDependencies": { "@capacitor/core": ">=8 <9", "@capacitor-community/bluetooth-le": ">=8.3 <9", "health-codec": ">=0.1.0" },
+  "devDependencies": { "@capacitor/core": "8.5.3", "@capacitor-community/bluetooth-le": "8.3.0", "health-codec": "file:../health-codec", "esbuild": "^0.28.2", "typescript": "^7.0.2" }
+}

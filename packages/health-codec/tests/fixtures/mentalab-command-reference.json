@@ -1,0 +1,3130 @@
+{
+  "facts": {
+    "commit": "e0263d7af468c85e9661d337a82b03a2a1646835",
+    "commandFrames": 346,
+    "nativeControlKinds": 5,
+    "commandBytes": 14,
+    "commandHeaderTimestampBytes": 4,
+    "timestampPolicy": "Exact public int2bytearray first8hex digits,big-endian4bytes;not low32bits/device clock/UTC sync",
+    "sourceFile": {
+      "path": "src/explorepy/command.py",
+      "sha256": "146277fa246d7f2124c24c6664407f51b2b363a8123e9dcdf1d2c01b798f29e6",
+      "bytes": 9829
+    },
+    "excludedBinaryTime": {
+      "declaredPayloadBytes": 40,
+      "actualFrameBytes": 64,
+      "expectedFrameFromDeclaredLength": 44,
+      "parameterBytes": 51,
+      "reason": "Inconsistent public serializer;requires verified firmware length/grammar contract before a native setter."
+    },
+    "statusPolicy": "Public change_setting tests matching opcode but does not interpret status byte;health-codec returns unedited ACK/status and applied:not-established",
+    "channelMask": "Public Explore.set_channels updates SettingsManager virtual mask;no guessed nativeA2 setter",
+    "vendorImported": false,
+    "physicalHardware": false
+  },
+  "cases": [
+    {
+      "command": {
+        "kind": "samplingRate",
+        "sampleRateHz": 250
+      },
+      "unixNanoseconds": "0",
+      "stampHex": "00000000",
+      "hex": "a0000a0000000000a101afbeadde"
+    },
+    {
+      "command": {
+        "kind": "samplingRate",
+        "sampleRateHz": 500
+      },
+      "unixNanoseconds": "0",
+      "stampHex": "00000000",
+      "hex": "a0000a0000000000a102afbeadde"
+    },
+    {
+      "command": {
+        "kind": "samplingRate",
+        "sampleRateHz": 1000
+      },
+      "unixNanoseconds": "0",
+      "stampHex": "00000000",
+      "hex": "a0000a0000000000a103afbeadde"
+    },
+    {
+      "command": {
+        "kind": "samplingRate",
+        "sampleRateHz": 2000
+      },
+      "unixNanoseconds": "0",
+      "stampHex": "00000000",
+      "hex": "a0000a0000000000a104afbeadde"
+    },
+    {
+      "command": {
+        "kind": "samplingRate",
+        "sampleRateHz": 4000
+      },
+      "unixNanoseconds": "0",
+      "stampHex": "00000000",
+      "hex": "a0000a0000000000a105afbeadde"
+    },
+    {
+      "command": {
+        "kind": "samplingRate",
+        "sampleRateHz": 8000
+      },
+      "unixNanoseconds": "0",
+      "stampHex": "00000000",
+      "hex": "a0000a0000000000a106afbeadde"
+    },
+    {
+      "command": {
+        "kind": "samplingRate",
+        "sampleRateHz": 16000
+      },
+      "unixNanoseconds": "0",
+      "stampHex": "00000000",
+      "hex": "a0000a0000000000a107afbeadde"
+    },
+    {
+      "command": {
+        "kind": "impedance",
+        "enabled": false
+      },
+      "unixNanoseconds": "0",
+      "stampHex": "00000000",
+      "hex": "a0000a0000000000a600afbeadde"
+    },
+    {
+      "command": {
+        "kind": "impedance",
+        "enabled": true
+      },
+      "unixNanoseconds": "0",
+      "stampHex": "00000000",
+      "hex": "a0000a0000000000a700afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 0
+      },
+      "unixNanoseconds": "0",
+      "stampHex": "00000000",
+      "hex": "a0000a0000000000aa00afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 1
+      },
+      "unixNanoseconds": "0",
+      "stampHex": "00000000",
+      "hex": "a0000a0000000000aa01afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 127
+      },
+      "unixNanoseconds": "0",
+      "stampHex": "00000000",
+      "hex": "a0000a0000000000aa7fafbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 255
+      },
+      "unixNanoseconds": "0",
+      "stampHex": "00000000",
+      "hex": "a0000a0000000000aaffafbeadde"
+    },
+    {
+      "command": {
+        "kind": "formatMemory"
+      },
+      "unixNanoseconds": "0",
+      "stampHex": "00000000",
+      "hex": "a0000a0000000000a300afbeadde"
+    },
+    {
+      "command": {
+        "kind": "resetSettings"
+      },
+      "unixNanoseconds": "0",
+      "stampHex": "00000000",
+      "hex": "a0000a0000000000a800afbeadde"
+    },
+    {
+      "command": {
+        "kind": "samplingRate",
+        "sampleRateHz": 250
+      },
+      "unixNanoseconds": "1",
+      "stampHex": "00000001",
+      "hex": "a0000a0000000001a101afbeadde"
+    },
+    {
+      "command": {
+        "kind": "samplingRate",
+        "sampleRateHz": 500
+      },
+      "unixNanoseconds": "1",
+      "stampHex": "00000001",
+      "hex": "a0000a0000000001a102afbeadde"
+    },
+    {
+      "command": {
+        "kind": "samplingRate",
+        "sampleRateHz": 1000
+      },
+      "unixNanoseconds": "1",
+      "stampHex": "00000001",
+      "hex": "a0000a0000000001a103afbeadde"
+    },
+    {
+      "command": {
+        "kind": "samplingRate",
+        "sampleRateHz": 2000
+      },
+      "unixNanoseconds": "1",
+      "stampHex": "00000001",
+      "hex": "a0000a0000000001a104afbeadde"
+    },
+    {
+      "command": {
+        "kind": "samplingRate",
+        "sampleRateHz": 4000
+      },
+      "unixNanoseconds": "1",
+      "stampHex": "00000001",
+      "hex": "a0000a0000000001a105afbeadde"
+    },
+    {
+      "command": {
+        "kind": "samplingRate",
+        "sampleRateHz": 8000
+      },
+      "unixNanoseconds": "1",
+      "stampHex": "00000001",
+      "hex": "a0000a0000000001a106afbeadde"
+    },
+    {
+      "command": {
+        "kind": "samplingRate",
+        "sampleRateHz": 16000
+      },
+      "unixNanoseconds": "1",
+      "stampHex": "00000001",
+      "hex": "a0000a0000000001a107afbeadde"
+    },
+    {
+      "command": {
+        "kind": "impedance",
+        "enabled": false
+      },
+      "unixNanoseconds": "1",
+      "stampHex": "00000001",
+      "hex": "a0000a0000000001a600afbeadde"
+    },
+    {
+      "command": {
+        "kind": "impedance",
+        "enabled": true
+      },
+      "unixNanoseconds": "1",
+      "stampHex": "00000001",
+      "hex": "a0000a0000000001a700afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 0
+      },
+      "unixNanoseconds": "1",
+      "stampHex": "00000001",
+      "hex": "a0000a0000000001aa00afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 1
+      },
+      "unixNanoseconds": "1",
+      "stampHex": "00000001",
+      "hex": "a0000a0000000001aa01afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 127
+      },
+      "unixNanoseconds": "1",
+      "stampHex": "00000001",
+      "hex": "a0000a0000000001aa7fafbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 255
+      },
+      "unixNanoseconds": "1",
+      "stampHex": "00000001",
+      "hex": "a0000a0000000001aaffafbeadde"
+    },
+    {
+      "command": {
+        "kind": "formatMemory"
+      },
+      "unixNanoseconds": "1",
+      "stampHex": "00000001",
+      "hex": "a0000a0000000001a300afbeadde"
+    },
+    {
+      "command": {
+        "kind": "resetSettings"
+      },
+      "unixNanoseconds": "1",
+      "stampHex": "00000001",
+      "hex": "a0000a0000000001a800afbeadde"
+    },
+    {
+      "command": {
+        "kind": "samplingRate",
+        "sampleRateHz": 250
+      },
+      "unixNanoseconds": "4294967295",
+      "stampHex": "ffffffff",
+      "hex": "a0000a00ffffffffa101afbeadde"
+    },
+    {
+      "command": {
+        "kind": "samplingRate",
+        "sampleRateHz": 500
+      },
+      "unixNanoseconds": "4294967295",
+      "stampHex": "ffffffff",
+      "hex": "a0000a00ffffffffa102afbeadde"
+    },
+    {
+      "command": {
+        "kind": "samplingRate",
+        "sampleRateHz": 1000
+      },
+      "unixNanoseconds": "4294967295",
+      "stampHex": "ffffffff",
+      "hex": "a0000a00ffffffffa103afbeadde"
+    },
+    {
+      "command": {
+        "kind": "samplingRate",
+        "sampleRateHz": 2000
+      },
+      "unixNanoseconds": "4294967295",
+      "stampHex": "ffffffff",
+      "hex": "a0000a00ffffffffa104afbeadde"
+    },
+    {
+      "command": {
+        "kind": "samplingRate",
+        "sampleRateHz": 4000
+      },
+      "unixNanoseconds": "4294967295",
+      "stampHex": "ffffffff",
+      "hex": "a0000a00ffffffffa105afbeadde"
+    },
+    {
+      "command": {
+        "kind": "samplingRate",
+        "sampleRateHz": 8000
+      },
+      "unixNanoseconds": "4294967295",
+      "stampHex": "ffffffff",
+      "hex": "a0000a00ffffffffa106afbeadde"
+    },
+    {
+      "command": {
+        "kind": "samplingRate",
+        "sampleRateHz": 16000
+      },
+      "unixNanoseconds": "4294967295",
+      "stampHex": "ffffffff",
+      "hex": "a0000a00ffffffffa107afbeadde"
+    },
+    {
+      "command": {
+        "kind": "impedance",
+        "enabled": false
+      },
+      "unixNanoseconds": "4294967295",
+      "stampHex": "ffffffff",
+      "hex": "a0000a00ffffffffa600afbeadde"
+    },
+    {
+      "command": {
+        "kind": "impedance",
+        "enabled": true
+      },
+      "unixNanoseconds": "4294967295",
+      "stampHex": "ffffffff",
+      "hex": "a0000a00ffffffffa700afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 0
+      },
+      "unixNanoseconds": "4294967295",
+      "stampHex": "ffffffff",
+      "hex": "a0000a00ffffffffaa00afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 1
+      },
+      "unixNanoseconds": "4294967295",
+      "stampHex": "ffffffff",
+      "hex": "a0000a00ffffffffaa01afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 127
+      },
+      "unixNanoseconds": "4294967295",
+      "stampHex": "ffffffff",
+      "hex": "a0000a00ffffffffaa7fafbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 255
+      },
+      "unixNanoseconds": "4294967295",
+      "stampHex": "ffffffff",
+      "hex": "a0000a00ffffffffaaffafbeadde"
+    },
+    {
+      "command": {
+        "kind": "formatMemory"
+      },
+      "unixNanoseconds": "4294967295",
+      "stampHex": "ffffffff",
+      "hex": "a0000a00ffffffffa300afbeadde"
+    },
+    {
+      "command": {
+        "kind": "resetSettings"
+      },
+      "unixNanoseconds": "4294967295",
+      "stampHex": "ffffffff",
+      "hex": "a0000a00ffffffffa800afbeadde"
+    },
+    {
+      "command": {
+        "kind": "samplingRate",
+        "sampleRateHz": 250
+      },
+      "unixNanoseconds": "4294967296",
+      "stampHex": "10000000",
+      "hex": "a0000a0010000000a101afbeadde"
+    },
+    {
+      "command": {
+        "kind": "samplingRate",
+        "sampleRateHz": 500
+      },
+      "unixNanoseconds": "4294967296",
+      "stampHex": "10000000",
+      "hex": "a0000a0010000000a102afbeadde"
+    },
+    {
+      "command": {
+        "kind": "samplingRate",
+        "sampleRateHz": 1000
+      },
+      "unixNanoseconds": "4294967296",
+      "stampHex": "10000000",
+      "hex": "a0000a0010000000a103afbeadde"
+    },
+    {
+      "command": {
+        "kind": "samplingRate",
+        "sampleRateHz": 2000
+      },
+      "unixNanoseconds": "4294967296",
+      "stampHex": "10000000",
+      "hex": "a0000a0010000000a104afbeadde"
+    },
+    {
+      "command": {
+        "kind": "samplingRate",
+        "sampleRateHz": 4000
+      },
+      "unixNanoseconds": "4294967296",
+      "stampHex": "10000000",
+      "hex": "a0000a0010000000a105afbeadde"
+    },
+    {
+      "command": {
+        "kind": "samplingRate",
+        "sampleRateHz": 8000
+      },
+      "unixNanoseconds": "4294967296",
+      "stampHex": "10000000",
+      "hex": "a0000a0010000000a106afbeadde"
+    },
+    {
+      "command": {
+        "kind": "samplingRate",
+        "sampleRateHz": 16000
+      },
+      "unixNanoseconds": "4294967296",
+      "stampHex": "10000000",
+      "hex": "a0000a0010000000a107afbeadde"
+    },
+    {
+      "command": {
+        "kind": "impedance",
+        "enabled": false
+      },
+      "unixNanoseconds": "4294967296",
+      "stampHex": "10000000",
+      "hex": "a0000a0010000000a600afbeadde"
+    },
+    {
+      "command": {
+        "kind": "impedance",
+        "enabled": true
+      },
+      "unixNanoseconds": "4294967296",
+      "stampHex": "10000000",
+      "hex": "a0000a0010000000a700afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 0
+      },
+      "unixNanoseconds": "4294967296",
+      "stampHex": "10000000",
+      "hex": "a0000a0010000000aa00afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 1
+      },
+      "unixNanoseconds": "4294967296",
+      "stampHex": "10000000",
+      "hex": "a0000a0010000000aa01afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 127
+      },
+      "unixNanoseconds": "4294967296",
+      "stampHex": "10000000",
+      "hex": "a0000a0010000000aa7fafbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 255
+      },
+      "unixNanoseconds": "4294967296",
+      "stampHex": "10000000",
+      "hex": "a0000a0010000000aaffafbeadde"
+    },
+    {
+      "command": {
+        "kind": "formatMemory"
+      },
+      "unixNanoseconds": "4294967296",
+      "stampHex": "10000000",
+      "hex": "a0000a0010000000a300afbeadde"
+    },
+    {
+      "command": {
+        "kind": "resetSettings"
+      },
+      "unixNanoseconds": "4294967296",
+      "stampHex": "10000000",
+      "hex": "a0000a0010000000a800afbeadde"
+    },
+    {
+      "command": {
+        "kind": "samplingRate",
+        "sampleRateHz": 250
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfea101afbeadde"
+    },
+    {
+      "command": {
+        "kind": "samplingRate",
+        "sampleRateHz": 500
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfea102afbeadde"
+    },
+    {
+      "command": {
+        "kind": "samplingRate",
+        "sampleRateHz": 1000
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfea103afbeadde"
+    },
+    {
+      "command": {
+        "kind": "samplingRate",
+        "sampleRateHz": 2000
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfea104afbeadde"
+    },
+    {
+      "command": {
+        "kind": "samplingRate",
+        "sampleRateHz": 4000
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfea105afbeadde"
+    },
+    {
+      "command": {
+        "kind": "samplingRate",
+        "sampleRateHz": 8000
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfea106afbeadde"
+    },
+    {
+      "command": {
+        "kind": "samplingRate",
+        "sampleRateHz": 16000
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfea107afbeadde"
+    },
+    {
+      "command": {
+        "kind": "impedance",
+        "enabled": false
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfea600afbeadde"
+    },
+    {
+      "command": {
+        "kind": "impedance",
+        "enabled": true
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfea700afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 0
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa00afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 1
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa01afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 127
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa7fafbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 255
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaaffafbeadde"
+    },
+    {
+      "command": {
+        "kind": "formatMemory"
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfea300afbeadde"
+    },
+    {
+      "command": {
+        "kind": "resetSettings"
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfea800afbeadde"
+    },
+    {
+      "command": {
+        "kind": "samplingRate",
+        "sampleRateHz": 250
+      },
+      "unixNanoseconds": "18446744073709551615",
+      "stampHex": "ffffffff",
+      "hex": "a0000a00ffffffffa101afbeadde"
+    },
+    {
+      "command": {
+        "kind": "samplingRate",
+        "sampleRateHz": 500
+      },
+      "unixNanoseconds": "18446744073709551615",
+      "stampHex": "ffffffff",
+      "hex": "a0000a00ffffffffa102afbeadde"
+    },
+    {
+      "command": {
+        "kind": "samplingRate",
+        "sampleRateHz": 1000
+      },
+      "unixNanoseconds": "18446744073709551615",
+      "stampHex": "ffffffff",
+      "hex": "a0000a00ffffffffa103afbeadde"
+    },
+    {
+      "command": {
+        "kind": "samplingRate",
+        "sampleRateHz": 2000
+      },
+      "unixNanoseconds": "18446744073709551615",
+      "stampHex": "ffffffff",
+      "hex": "a0000a00ffffffffa104afbeadde"
+    },
+    {
+      "command": {
+        "kind": "samplingRate",
+        "sampleRateHz": 4000
+      },
+      "unixNanoseconds": "18446744073709551615",
+      "stampHex": "ffffffff",
+      "hex": "a0000a00ffffffffa105afbeadde"
+    },
+    {
+      "command": {
+        "kind": "samplingRate",
+        "sampleRateHz": 8000
+      },
+      "unixNanoseconds": "18446744073709551615",
+      "stampHex": "ffffffff",
+      "hex": "a0000a00ffffffffa106afbeadde"
+    },
+    {
+      "command": {
+        "kind": "samplingRate",
+        "sampleRateHz": 16000
+      },
+      "unixNanoseconds": "18446744073709551615",
+      "stampHex": "ffffffff",
+      "hex": "a0000a00ffffffffa107afbeadde"
+    },
+    {
+      "command": {
+        "kind": "impedance",
+        "enabled": false
+      },
+      "unixNanoseconds": "18446744073709551615",
+      "stampHex": "ffffffff",
+      "hex": "a0000a00ffffffffa600afbeadde"
+    },
+    {
+      "command": {
+        "kind": "impedance",
+        "enabled": true
+      },
+      "unixNanoseconds": "18446744073709551615",
+      "stampHex": "ffffffff",
+      "hex": "a0000a00ffffffffa700afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 0
+      },
+      "unixNanoseconds": "18446744073709551615",
+      "stampHex": "ffffffff",
+      "hex": "a0000a00ffffffffaa00afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 1
+      },
+      "unixNanoseconds": "18446744073709551615",
+      "stampHex": "ffffffff",
+      "hex": "a0000a00ffffffffaa01afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 127
+      },
+      "unixNanoseconds": "18446744073709551615",
+      "stampHex": "ffffffff",
+      "hex": "a0000a00ffffffffaa7fafbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 255
+      },
+      "unixNanoseconds": "18446744073709551615",
+      "stampHex": "ffffffff",
+      "hex": "a0000a00ffffffffaaffafbeadde"
+    },
+    {
+      "command": {
+        "kind": "formatMemory"
+      },
+      "unixNanoseconds": "18446744073709551615",
+      "stampHex": "ffffffff",
+      "hex": "a0000a00ffffffffa300afbeadde"
+    },
+    {
+      "command": {
+        "kind": "resetSettings"
+      },
+      "unixNanoseconds": "18446744073709551615",
+      "stampHex": "ffffffff",
+      "hex": "a0000a00ffffffffa800afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 0
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa00afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 1
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa01afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 2
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa02afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 3
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa03afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 4
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa04afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 5
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa05afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 6
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa06afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 7
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa07afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 8
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa08afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 9
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa09afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 10
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa0aafbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 11
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa0bafbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 12
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa0cafbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 13
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa0dafbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 14
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa0eafbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 15
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa0fafbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 16
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa10afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 17
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa11afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 18
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa12afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 19
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa13afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 20
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa14afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 21
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa15afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 22
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa16afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 23
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa17afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 24
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa18afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 25
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa19afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 26
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa1aafbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 27
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa1bafbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 28
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa1cafbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 29
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa1dafbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 30
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa1eafbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 31
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa1fafbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 32
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa20afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 33
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa21afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 34
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa22afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 35
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa23afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 36
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa24afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 37
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa25afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 38
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa26afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 39
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa27afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 40
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa28afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 41
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa29afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 42
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa2aafbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 43
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa2bafbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 44
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa2cafbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 45
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa2dafbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 46
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa2eafbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 47
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa2fafbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 48
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa30afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 49
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa31afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 50
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa32afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 51
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa33afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 52
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa34afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 53
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa35afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 54
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa36afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 55
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa37afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 56
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa38afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 57
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa39afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 58
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa3aafbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 59
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa3bafbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 60
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa3cafbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 61
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa3dafbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 62
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa3eafbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 63
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa3fafbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 64
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa40afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 65
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa41afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 66
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa42afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 67
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa43afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 68
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa44afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 69
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa45afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 70
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa46afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 71
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa47afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 72
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa48afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 73
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa49afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 74
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa4aafbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 75
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa4bafbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 76
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa4cafbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 77
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa4dafbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 78
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa4eafbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 79
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa4fafbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 80
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa50afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 81
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa51afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 82
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa52afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 83
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa53afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 84
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa54afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 85
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa55afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 86
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa56afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 87
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa57afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 88
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa58afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 89
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa59afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 90
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa5aafbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 91
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa5bafbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 92
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa5cafbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 93
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa5dafbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 94
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa5eafbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 95
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa5fafbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 96
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa60afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 97
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa61afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 98
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa62afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 99
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa63afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 100
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa64afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 101
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa65afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 102
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa66afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 103
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa67afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 104
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa68afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 105
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa69afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 106
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa6aafbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 107
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa6bafbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 108
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa6cafbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 109
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa6dafbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 110
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa6eafbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 111
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa6fafbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 112
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa70afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 113
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa71afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 114
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa72afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 115
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa73afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 116
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa74afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 117
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa75afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 118
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa76afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 119
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa77afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 120
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa78afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 121
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa79afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 122
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa7aafbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 123
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa7bafbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 124
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa7cafbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 125
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa7dafbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 126
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa7eafbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 127
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa7fafbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 128
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa80afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 129
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa81afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 130
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa82afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 131
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa83afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 132
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa84afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 133
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa85afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 134
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa86afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 135
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa87afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 136
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa88afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 137
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa89afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 138
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa8aafbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 139
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa8bafbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 140
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa8cafbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 141
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa8dafbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 142
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa8eafbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 143
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa8fafbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 144
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa90afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 145
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa91afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 146
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa92afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 147
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa93afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 148
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa94afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 149
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa95afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 150
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa96afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 151
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa97afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 152
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa98afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 153
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa99afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 154
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa9aafbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 155
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa9bafbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 156
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa9cafbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 157
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa9dafbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 158
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa9eafbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 159
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaa9fafbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 160
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaaa0afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 161
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaaa1afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 162
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaaa2afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 163
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaaa3afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 164
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaaa4afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 165
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaaa5afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 166
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaaa6afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 167
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaaa7afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 168
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaaa8afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 169
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaaa9afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 170
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaaaaafbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 171
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaaabafbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 172
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaaacafbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 173
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaaadafbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 174
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaaaeafbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 175
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaaafafbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 176
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaab0afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 177
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaab1afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 178
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaab2afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 179
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaab3afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 180
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaab4afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 181
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaab5afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 182
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaab6afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 183
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaab7afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 184
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaab8afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 185
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaab9afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 186
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaabaafbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 187
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaabbafbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 188
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaabcafbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 189
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaabdafbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 190
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaabeafbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 191
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaabfafbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 192
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaac0afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 193
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaac1afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 194
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaac2afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 195
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaac3afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 196
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaac4afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 197
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaac5afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 198
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaac6afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 199
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaac7afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 200
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaac8afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 201
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaac9afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 202
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaacaafbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 203
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaacbafbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 204
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaaccafbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 205
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaacdafbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 206
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaaceafbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 207
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaacfafbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 208
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaad0afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 209
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaad1afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 210
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaad2afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 211
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaad3afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 212
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaad4afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 213
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaad5afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 214
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaad6afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 215
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaad7afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 216
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaad8afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 217
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaad9afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 218
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaadaafbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 219
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaadbafbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 220
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaadcafbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 221
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaaddafbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 222
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaadeafbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 223
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaadfafbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 224
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaae0afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 225
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaae1afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 226
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaae2afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 227
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaae3afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 228
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaae4afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 229
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaae5afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 230
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaae6afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 231
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaae7afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 232
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaae8afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 233
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaae9afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 234
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaaeaafbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 235
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaaebafbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 236
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaaecafbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 237
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaaedafbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 238
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaaeeafbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 239
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaaefafbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 240
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaaf0afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 241
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaaf1afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 242
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaaf2afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 243
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaaf3afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 244
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaaf4afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 245
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaaf5afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 246
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaaf6afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 247
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaaf7afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 248
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaaf8afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 249
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaaf9afbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 250
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaafaafbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 251
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaafbafbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 252
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaafcafbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 253
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaafdafbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 254
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaafeafbeadde"
+    },
+    {
+      "command": {
+        "kind": "testSignal",
+        "channelMask": 255
+      },
+      "unixNanoseconds": "1700000000123456789",
+      "stampHex": "17979cfe",
+      "hex": "a0000a0017979cfeaaffafbeadde"
+    }
+  ]
+}

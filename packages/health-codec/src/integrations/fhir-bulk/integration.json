@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "id": "fhir-bulk",
+  "name": "Clinical FHIR Bulk Data / Epic Group Export",
+  "kind": "integration",
+  "guide": "../../../BULK-DATA.md",
+  "routes": [
+    {
+      "kind": "cloud",
+      "status": "Independent STU2 GET/Epic Group Bulk Data jobs and bounded streamed NDJSON implemented; actual site/group/scopes and live EHR acceptance pending",
+      "sources": [
+        "client.ts",
+        "http.ts",
+        "ndjson.ts"
+      ],
+      "entrypoints": [
+        "health-codec/clinical/bulk"
+      ]
+    }
+  ],
+  "shared": [
+    {
+      "path": "../../clinical/transfer.ts",
+      "description": "Canonical token/deadline/cancellation/concurrency response ownership shared with DICOMweb"
+    },
+    {
+      "path": "../fhir/http.ts",
+      "description": "Canonical clinical URL/input/abort/error helpers and request options"
+    },
+    {
+      "path": "../fhir/client.ts",
+      "description": "Canonical FHIR ID and structured search query encoding"
+    },
+    {
+      "path": "../fhir/r4.ts",
+      "description": "Pinned complete R4 resource types and schema JSDoc"
+    }
+  ],
+  "commonHandles": [],
+  "access": {
+    "kind": "protocol",
+    "description": "A bulk export is an asynchronous job and typed NDJSON stream; preserve job/cancellation/paging APIs instead of pretending it is a live sensor."
+  }
+}

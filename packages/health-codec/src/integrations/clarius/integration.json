@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "id": "clarius",
+  "name": "Clarius Research playback and Cast13.1 receive/native SDK host",
+  "kind": "integration",
+  "guide": "../../../CLARIUS-NATIVE.md",
+  "routes": [
+    {
+      "kind": "file",
+      "status": "Selected baseline3/3 complete:native decompressed raw and metadata/geometry/IMU/TGC playback,exact clocks/units,bounded common getters. Separate optional Cast13.1 SDK receive host is implemented;physical acceptance remains priority1.",
+      "sources": [
+        "types.ts",
+        "codec.ts",
+        "reader.ts",
+        "device.ts",
+        "source.json",
+        "NOTICE.md",
+        "sidecar-types.ts",
+        "yaml.ts",
+        "sidecar.ts",
+        "sidecar-reader.ts",
+        "sidecar-device.ts",
+        "sidecar-source.json"
+      ],
+      "entrypoints": ["health-codec/files/clarius"]
+    },
+    {
+      "kind": "native",
+      "status": "Selected3/3 receive/playback baseline complete:full pinned Cast13.1 supplied-host callback and demand-driven source contracts preserve native events/images/IMU,TGC and exact clocks. Optional SDK host is a separate Node entry;browser imports load no backend.",
+      "sources": [
+        "cast-types.ts",
+        "cast.ts",
+        "cast-device.ts",
+        "cast-source.ts"
+      ],
+      "entrypoints": ["health-codec/local/clarius"]
+    },
+    {
+      "kind": "native",
+      "status": "Optional hash-pinned Cast13.1 C SDK via isolated stdlib Python child;bounded native callbacks,on-demand reads,explicit probe/status tools,revision readiness,idle lease and forced cleanup. Compiled C++ peer and actual WindowsSDK init/destroy validated without endpoint;physical acceptance priority1. No SDK/vendor Python/FFI peer distributed.",
+      "sources": [
+        "../../../../health-codec-node/src/integrations/clarius/client.mjs",
+        "../../../../health-codec-node/src/integrations/clarius/cast_abi.py",
+        "../../../../health-codec-node/src/integrations/clarius/cast_runtime.py",
+        "../../../../health-codec-node/src/integrations/clarius/bridge.py",
+        "../../../../health-codec-node/src/clarius.d.ts"
+      ],
+      "entrypoints": ["health-codec-node/clarius"]
+    }
+  ],
+  "shared": [
+    {
+      "path": "../../files/binary.ts",
+      "description": "Canonical Blob/Uint8Array/range source and strict owned byte contracts;no filesystem paths."
+    },
+    {
+      "path": "../../files/owned-input.ts",
+      "description": "Canonical owned input deadlines,abort,late-open cleanup and forced-close receipts."
+    },
+    {
+      "path": "../../api/pull.ts",
+      "description": "Familiar getter/finite stream lifecycle with one reader and complete native raw output."
+    }
+  ],
+  "commonHandles": [
+    {
+      "name": "clariusRawDevice",
+      "source": "device.ts",
+      "import": "health-codec/files/clarius"
+    },
+    {
+      "name": "clariusSidecarDevice",
+      "source": "sidecar-device.ts",
+      "import": "health-codec/files/clarius"
+    },
+    {
+      "name": "clariusCastDevice",
+      "source": "cast-device.ts",
+      "import": "health-codec/local/clarius"
+    },
+    {
+      "name": "clariusCastSourceDevice",
+      "source": "cast-source.ts",
+      "import": "health-codec/local/clarius"
+    },
+    {
+      "name": "clariusCastNativeDevice",
+      "source": "../../../../health-codec-node/src/integrations/clarius/client.mjs",
+      "import": "health-codec-node/clarius"
+    }
+  ]
+}

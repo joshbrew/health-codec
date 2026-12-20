@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "id": "mrd",
+  "name": "MRD2.2.1 Yardl MRI streams",
+  "kind": "integration",
+  "guide": "../../../MRD.md",
+  "routes": [
+    {
+      "kind": "codec",
+      "status": "Independent pinned Yardl binary1/NDJSON1 readers,all83 reachable schema definitions/22 stream variants,separate noise covariance protocol,exact bigint/numeric arrays/raw bytes and common mixed imaging handle;no legacy fallback,reconstruction or scanner control",
+      "sources": [
+        "types.ts",
+        "model.ts",
+        "schema.ts",
+        "shared.ts",
+        "binary.ts",
+        "ndjson.ts",
+        "stream.ts",
+        "device.ts",
+        "schema/mrd.json",
+        "schema/noise.json",
+        "schema/field-docs.json",
+        "schema/LICENSE",
+        "../../clinical/mrd.ts"
+      ],
+      "entrypoints": [
+        "health-codec/clinical/mrd"
+      ]
+    },
+    {
+      "kind": "native",
+      "status": "Optional owned read-only file/TCP workers,finite demand-driven record transfer and bounded initialization/record deadlines using built-ins;no runtime downloader;physical producer/platform acceptance pending",
+      "sources": [
+        "../../../../health-codec-node/src/mrd.mjs",
+        "../../../../health-codec-node/src/mrd.d.ts",
+        "../../../../health-codec-node/src/integrations/mrd/client.mjs",
+        "../../../../health-codec-node/src/integrations/mrd/worker.mjs",
+        "../../../../health-codec-node/src/integrations/mrd/device.mjs"
+      ],
+      "entrypoints": [
+        "health-codec-node/mrd"
+      ]
+    }
+  ],
+  "shared": [
+    {
+      "path": "../../api/index.ts",
+      "description": "Common lifecycle,native mixed imaging results and finite streams"
+    },
+    {
+      "path": "../../../../health-codec-node/src/transports/network/tcp-port.mjs",
+      "description": "Shared bounded read-only TCP byte source"
+    }
+  ],
+  "commonHandles": [
+    {
+      "name": "mrdDevice",
+      "source": "device.ts",
+      "import": "health-codec/clinical/mrd"
+    },
+    {
+      "name": "mrdFileDevice",
+      "source": "../../../../health-codec-node/src/integrations/mrd/device.mjs",
+      "import": "health-codec-node/mrd"
+    },
+    {
+      "name": "mrdTcpDevice",
+      "source": "../../../../health-codec-node/src/integrations/mrd/device.mjs",
+      "import": "health-codec-node/mrd"
+    }
+  ]
+}

@@ -1,0 +1,202 @@
+{
+  "source": "Independent Python struct encoder driven by official schema property order,including optional fields for audited layout",
+  "commit": "87254d2a34b9e3569817e9218fb1a059c9c7b3e2",
+  "vectors": [
+    {
+      "name": "ecgInfo",
+      "file": "meas/ecg.yaml",
+      "definition": "ECGInfo",
+      "hex": "030002060009000900020c000f00020000b0400000d040",
+      "expected": {
+        "CurrentSampleRate": 3,
+        "AvailableSampleRates": [
+          6,
+          9
+        ],
+        "ArraySize": 9,
+        "LowPass": [
+          12,
+          15
+        ],
+        "HighPass": [
+          5.5,
+          6.5
+        ]
+      }
+    },
+    {
+      "name": "accelerometerInfo",
+      "file": "meas/acc.yaml",
+      "definition": "AccInfo",
+      "hex": "0203000600020609",
+      "expected": {
+        "SampleRates": [
+          3,
+          6
+        ],
+        "Ranges": [
+          6,
+          9
+        ]
+      }
+    },
+    {
+      "name": "accelerometerConfig",
+      "file": "meas/acc.yaml",
+      "definition": "AccConfig",
+      "hex": "03",
+      "expected": {
+        "GRange": 3
+      }
+    },
+    {
+      "name": "gyroscopeInfo",
+      "file": "meas/gyro.yaml",
+      "definition": "GyroInfo",
+      "hex": "02030006000206000900",
+      "expected": {
+        "SampleRates": [
+          3,
+          6
+        ],
+        "Ranges": [
+          6,
+          9
+        ]
+      }
+    },
+    {
+      "name": "gyroscopeConfig",
+      "file": "meas/gyro.yaml",
+      "definition": "GyroConfig",
+      "hex": "03000000",
+      "expected": {
+        "DPSRange": 3
+      }
+    },
+    {
+      "name": "magnetometerInfo",
+      "file": "meas/magn.yaml",
+      "definition": "MagnInfo",
+      "hex": "02030006000206000900",
+      "expected": {
+        "SampleRates": [
+          3,
+          6
+        ],
+        "Scale": [
+          6,
+          9
+        ]
+      }
+    },
+    {
+      "name": "magnetometerConfig",
+      "file": "meas/magn.yaml",
+      "definition": "MagnConfig",
+      "hex": "0300",
+      "expected": {
+        "Scale": 3
+      }
+    },
+    {
+      "name": "imuInfo",
+      "file": "meas/imu.yaml",
+      "definition": "IMUInfo",
+      "hex": "02030006000206090209000c00020c000f00",
+      "expected": {
+        "SampleRates": [
+          3,
+          6
+        ],
+        "AccRanges": [
+          6,
+          9
+        ],
+        "GyroRanges": [
+          9,
+          12
+        ],
+        "MagnRanges": [
+          12,
+          15
+        ]
+      }
+    },
+    {
+      "name": "imuConfig",
+      "file": "meas/imu.yaml",
+      "definition": "IMUConfig",
+      "hex": "0306000900",
+      "expected": {
+        "AccRange": 3,
+        "GyroRange": 6,
+        "MagnRange": 9
+      }
+    },
+    {
+      "name": "heartRateInfo",
+      "file": "meas/hr.yaml",
+      "definition": "HRInfo",
+      "hex": "0300060000006040",
+      "expected": {
+        "Min": 3,
+        "Max": 6,
+        "Accuracy": 3.5
+      }
+    },
+    {
+      "name": "temperatureInfo",
+      "file": "meas/temp.yaml",
+      "definition": "TempInfo",
+      "hex": "030000000600000000006040",
+      "expected": {
+        "Min": 3,
+        "Max": 6,
+        "Accuracy": 3.5
+      }
+    },
+    {
+      "name": "detailedTime",
+      "file": "time.yaml",
+      "definition": "DetailedTime",
+      "hex": "010000000000001006000000090000000c000000",
+      "expected": {
+        "utcTime": "1152921504606846977n",
+        "relativeTime": 6,
+        "tickRate": 9,
+        "accuracy": 12
+      }
+    },
+    {
+      "name": "logEntries",
+      "file": "mem/logbook.yaml",
+      "definition": "LogEntries",
+      "hex": "020300000006000000030000000000001006000000090000000400000000000010",
+      "expected": {
+        "elements": [
+          {
+            "Id": 3,
+            "ModificationTimestamp": 6,
+            "Size": "1152921504606846979n"
+          },
+          {
+            "Id": 6,
+            "ModificationTimestamp": 9,
+            "Size": "1152921504606846980n"
+          }
+        ]
+      }
+    },
+    {
+      "name": "loggerState",
+      "hex": "03",
+      "expected": 3
+    },
+    {
+      "name": "utcTime",
+      "hex": "79b494a2ab23d4ff",
+      "expected": "-12345678901234567n"
+    }
+  ]
+}

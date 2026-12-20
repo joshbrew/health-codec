@@ -1,0 +1,600 @@
+{
+  "name": "health-codec-node",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Optional native LSL/BrainFlow acquisition, verified Cortex transport and local browser gateways for health-codec.",
+  "exports": {
+    "./senso/device": {
+      "types": "./src/senso-device.d.ts",
+      "import": "./src/senso-device.mjs"
+    },
+    "./senso": {
+      "types": "./src/senso.d.ts",
+      "import": "./src/senso.mjs"
+    },
+    "./openigtlink": {
+      "types": "./src/openigtlink.d.ts",
+      "import": "./src/openigtlink.mjs"
+    },
+    "./hl7-v2": {
+      "types": "./src/hl7-v2.d.ts",
+      "import": "./src/hl7-v2.mjs"
+    },
+    "./profiles": {
+      "types": "./src/profiles.d.ts",
+      "import": "./src/profiles.mjs"
+    },
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.mjs"
+    },
+    "./gateway": {
+      "types": "./src/gateway.d.ts",
+      "import": "./src/gateway.mjs"
+    },
+    "./api": {
+      "types": "./src/api.d.ts",
+      "import": "./src/api.mjs"
+    },
+    "./ports": {
+      "types": "./src/ports.d.ts",
+      "import": "./src/ports.mjs"
+    },
+    "./server": {
+      "types": "./src/server.d.ts",
+      "import": "./src/server.mjs"
+    },
+    "./emotiv": {
+      "types": "./src/emotiv.d.ts",
+      "import": "./src/emotiv.mjs"
+    },
+    "./neurosky": {
+      "types": "./src/neurosky.d.ts",
+      "import": "./src/neurosky.mjs"
+    },
+    "./neon": {
+      "types": "./src/neon.d.ts",
+      "import": "./src/neon.mjs"
+    },
+    "./pupil-core": {
+      "types": "./src/pupil-core.d.ts",
+      "import": "./src/pupil-core.mjs"
+    },
+    "./nirs": {
+      "types": "./src/nirs.d.ts",
+      "import": "./src/nirs.mjs"
+    },
+    "./snirf": {
+      "types": "./src/snirf.d.ts",
+      "import": "./src/snirf.mjs"
+    },
+    "./trigno": {
+      "types": "./src/trigno.d.ts",
+      "import": "./src/trigno.mjs"
+    },
+    "./backends": {
+      "types": "./src/backends.d.ts",
+      "import": "./src/backend-info.mjs"
+    },
+    "./nifti": {
+      "types": "./src/nifti.d.ts",
+      "import": "./src/nifti.mjs"
+    },
+    "./ismrmrd": {
+      "types": "./src/ismrmrd.d.ts",
+      "import": "./src/ismrmrd.mjs"
+    },
+    "./ismrmrd/hdf5": {
+      "types": "./src/ismrmrd-hdf5.d.ts",
+      "import": "./src/ismrmrd-hdf5.mjs"
+    },
+    "./mrd": {
+      "types": "./src/mrd.d.ts",
+      "import": "./src/mrd.mjs"
+    },
+    "./openice": {
+      "types": "./src/openice.d.ts",
+      "import": "./src/openice.mjs"
+    },
+    "./sdc": {
+      "types": "./src/sdc.d.ts",
+      "import": "./src/sdc.mjs"
+    },
+    "./ihe-pcd": {
+      "types": "./src/ihe-pcd.d.ts",
+      "import": "./src/ihe-pcd.mjs"
+    },
+    "./arrus": {
+      "types": "./src/arrus.d.ts",
+      "import": "./src/arrus.mjs"
+    },
+    "./wfdb": {
+      "types": "./src/wfdb.d.ts",
+      "import": "./src/wfdb.mjs"
+    },
+    "./emotibit": {
+      "types": "./src/emotibit.d.ts",
+      "import": "./src/emotibit.mjs"
+    },
+    "./plux": {
+      "types": "./src/plux.d.ts",
+      "import": "./src/plux.mjs"
+    },
+    "./dsi": {
+      "types": "./src/dsi.d.ts",
+      "import": "./src/dsi.mjs"
+    },
+    "./tmsi": {
+      "types": "./src/tmsi.d.ts",
+      "import": "./src/tmsi.mjs"
+    },
+    "./brainaccess": {
+      "types": "./src/brainaccess.d.ts",
+      "import": "./src/brainaccess.mjs"
+    },
+    "./biopac": {
+      "types": "./src/biopac.d.ts",
+      "import": "./src/biopac.mjs"
+    },
+    "./powerlab": {
+      "types": "./src/powerlab.d.ts",
+      "import": "./src/powerlab.mjs"
+    },
+    "./nexus": {
+      "types": "./src/nexus.d.ts",
+      "import": "./src/nexus.mjs"
+    },
+    "./unisens": {
+      "types": "./src/unisens.d.ts",
+      "import": "./src/unisens.mjs"
+    },
+    "./mentalab": {
+      "types": "./src/mentalab.d.ts",
+      "import": "./src/mentalab.mjs"
+    },
+    "./xsens": {
+      "types": "./src/xsens.d.ts",
+      "import": "./src/xsens.mjs"
+    },
+    "./vicon": {
+      "types": "./src/vicon.d.ts",
+      "import": "./src/vicon.mjs"
+    },
+    "./optitrack": {
+      "types": "./src/optitrack.d.ts",
+      "import": "./src/optitrack.mjs"
+    },
+    "./bertec": {
+      "types": "./src/bertec.d.ts",
+      "import": "./src/bertec.mjs"
+    },
+    "./moticon": {
+      "types": "./src/moticon.d.ts",
+      "import": "./src/moticon.mjs"
+    },
+    "./viatom": {
+      "types": "./src/viatom.d.ts",
+      "import": "./src/viatom.mjs"
+    },
+    "./tobii-pro": {
+      "types": "./src/tobii-pro.d.ts",
+      "import": "./src/tobii-pro.mjs"
+    },
+    "./eyelink": {
+      "types": "./src/eyelink.d.ts",
+      "import": "./src/eyelink.mjs"
+    },
+    "./realsense": {
+      "types": "./src/realsense.d.ts",
+      "import": "./src/realsense.mjs"
+    },
+    "./orbbec": {
+      "types": "./src/orbbec.d.ts",
+      "import": "./src/orbbec.mjs"
+    },
+    "./brainaccess/sdk": {
+      "types": "./src/brainaccess-sdk.d.ts",
+      "import": "./src/brainaccess-sdk.mjs"
+    },
+    "./tmsi/saga": {
+      "types": "./src/tmsi-saga.d.ts",
+      "import": "./src/tmsi-saga.mjs"
+    },
+    "./tmsi/apex": {
+      "types": "./src/tmsi-apex.d.ts",
+      "import": "./src/tmsi-apex.mjs"
+    },
+    "./dsi/sdk": {
+      "types": "./src/dsi-sdk.d.ts",
+      "import": "./src/dsi-sdk.mjs"
+    },
+    "./neuroelectrics/tcp": {
+      "types": "./src/neuroelectrics-tcp.d.ts",
+      "import": "./src/neuroelectrics-tcp.mjs"
+    },
+    "./neuroelectrics/lsl": {
+      "types": "./src/neuroelectrics-lsl.d.ts",
+      "import": "./src/neuroelectrics-lsl.mjs"
+    },
+    "./neuroelectrics/nedf": {
+      "types": "./src/neuroelectrics-nedf.d.ts",
+      "import": "./src/neuroelectrics-nedf.mjs"
+    },
+    "./smarting": {
+      "types": "./src/smarting.d.ts",
+      "import": "./src/smarting.mjs"
+    },
+    "./procomp/biograph": {
+      "types": "./src/procomp-biograph.d.ts",
+      "import": "./src/procomp-biograph.mjs"
+    },
+    "./heartmath/emdb": {
+      "types": "./src/heartmath-emdb.d.ts",
+      "import": "./src/heartmath-emdb.mjs"
+    },
+    "./obelab": {
+      "types": "./src/obelab.d.ts",
+      "import": "./src/obelab.mjs"
+    },
+    "./obelab/snirf": {
+      "types": "./src/obelab-snirf.d.ts",
+      "import": "./src/obelab-snirf.mjs"
+    },
+    "./artinis": {
+      "types": "./src/artinis.d.ts",
+      "import": "./src/artinis.mjs"
+    },
+    "./artinis/snirf": {
+      "types": "./src/artinis-snirf.d.ts",
+      "import": "./src/artinis-snirf.mjs"
+    },
+    "./nirx": {
+      "types": "./src/nirx.d.ts",
+      "import": "./src/nirx.mjs"
+    },
+    "./nirx/snirf": {
+      "types": "./src/nirx-snirf.d.ts",
+      "import": "./src/nirx-snirf.mjs"
+    },
+    "./tekscan": {
+      "types": "./src/tekscan.d.ts",
+      "import": "./src/tekscan.mjs"
+    },
+    "./amti": {
+      "types": "./src/amti.d.ts",
+      "import": "./src/amti.mjs"
+    },
+    "./kistler": {
+      "types": "./src/kistler.d.ts",
+      "import": "./src/kistler.mjs"
+    },
+    "./moticon/endpoint": {
+      "types": "./src/moticon-endpoint.d.ts",
+      "import": "./src/moticon-endpoint.mjs"
+    },
+    "./lsl": {
+      "types": "./src/integrations/lsl/public.d.ts",
+      "import": "./src/integrations/lsl/public.mjs"
+    },
+    "./brainflow": {
+      "types": "./src/integrations/brainflow/public.d.ts",
+      "import": "./src/integrations/brainflow/public.mjs"
+    },
+    "./intellivue": {
+      "types": "./src/intellivue.d.ts",
+      "import": "./src/intellivue.mjs"
+    },
+    "./mindray-a-series": {
+      "types": "./src/mindray-a-series.d.ts",
+      "import": "./src/mindray-a-series.mjs"
+    },
+    "./clarius": {
+      "types": "./src/clarius.d.ts",
+      "import": "./src/clarius.mjs"
+    },
+    "./telemed-inspect": {
+      "types": "./src/telemed-inspect.d.ts",
+      "import": "./src/telemed-inspect.mjs"
+    },
+    "./interson": {
+      "types": "./src/interson.d.ts",
+      "import": "./src/interson.mjs"
+    },
+    "./esphome": {
+      "types": "./src/esphome.d.ts",
+      "import": "./src/esphome.mjs"
+    },
+    "./esphome/session": {
+      "import": "./src/esphome-session.mjs",
+      "types": "./src/esphome-session.d.ts"
+    },
+    "./esphome/device": {
+      "import": "./src/esphome-device.mjs",
+      "types": "./src/esphome-device.d.ts"
+    },
+    "./weart": {
+      "types": "./src/weart.d.ts",
+      "import": "./src/weart.mjs"
+    },
+    "./weart/session": {
+      "types": "./src/weart-session.d.ts",
+      "import": "./src/weart-session.mjs"
+    },
+    "./weart/device": {
+      "types": "./src/weart-device.d.ts",
+      "import": "./src/weart-device.mjs"
+    },
+    "./haptx": {
+      "types": "./src/haptx.d.ts",
+      "import": "./src/haptx.mjs"
+    },
+    "./haptx/server": {
+      "types": "./src/integrations/haptx/server.d.ts",
+      "import": "./src/integrations/haptx/server.mjs"
+    },
+    "./manus": {
+      "types": "./src/manus.d.ts",
+      "import": "./src/manus.mjs"
+    },
+    "./actronika/server": {
+      "types": "./src/integrations/actronika/server.d.ts",
+      "import": "./src/integrations/actronika/server.mjs"
+    },
+    "./teslasuit/sdk": {
+      "types": "./src/integrations/teslasuit/sdk.d.ts",
+      "import": "./src/integrations/teslasuit/sdk.mjs"
+    },
+    "./teslasuit/streams": {
+      "types": "./src/integrations/teslasuit/streams.d.ts",
+      "import": "./src/integrations/teslasuit/streams.mjs"
+    },
+    "./teslasuit/host": {
+      "types": "./src/integrations/teslasuit/host.d.ts",
+      "import": "./src/integrations/teslasuit/host.mjs"
+    },
+    "./teslasuit/output": {
+      "types": "./src/integrations/teslasuit/output.d.ts",
+      "import": "./src/integrations/teslasuit/output.mjs"
+    },
+    "./teslasuit/process": {
+      "types": "./src/integrations/teslasuit/process.d.ts",
+      "import": "./src/integrations/teslasuit/process.mjs"
+    },
+    "./teslasuit/server": {
+      "types": "./src/integrations/teslasuit/server.d.ts",
+      "import": "./src/integrations/teslasuit/server.mjs"
+    },
+    "./senso/server": {
+      "types": "./src/integrations/senso/server.d.ts",
+      "import": "./src/integrations/senso/server.mjs"
+    },
+    "./haply/server": {
+      "types": "./src/integrations/haply/server.d.ts",
+      "import": "./src/integrations/haply/server.mjs"
+    },
+    "./force-dimension": {
+      "types": "./src/force-dimension.d.ts",
+      "import": "./src/force-dimension.mjs"
+    },
+    "./force-dimension/device": {
+      "types": "./src/force-dimension-device.d.ts",
+      "import": "./src/force-dimension-device.mjs"
+    },
+    "./force-dimension/server": {
+      "types": "./src/integrations/force-dimension/server.d.ts",
+      "import": "./src/integrations/force-dimension/server.mjs"
+    },
+    "./openhaptics": {
+      "types": "./src/openhaptics.d.ts",
+      "import": "./src/openhaptics.mjs"
+    },
+    "./openhaptics/device": {
+      "types": "./src/openhaptics-device.d.ts",
+      "import": "./src/openhaptics-device.mjs"
+    },
+    "./openhaptics/server": {
+      "types": "./src/integrations/openhaptics/server.d.ts",
+      "import": "./src/integrations/openhaptics/server.mjs"
+    },
+    "./novint-falcon": {
+      "types": "./src/novint-falcon.d.ts",
+      "import": "./src/novint-falcon.mjs"
+    },
+    "./novint-falcon/device": {
+      "types": "./src/novint-falcon-device.d.ts",
+      "import": "./src/novint-falcon-device.mjs"
+    },
+    "./novint-falcon/server": {
+      "types": "./src/integrations/novint-falcon/server.d.ts",
+      "import": "./src/integrations/novint-falcon/server.mjs"
+    },
+    "./ultraleap-haptics": {
+      "types": "./src/ultraleap-haptics.d.ts",
+      "import": "./src/ultraleap-haptics.mjs"
+    },
+    "./ultraleap-haptics/device": {
+      "types": "./src/ultraleap-haptics-device.d.ts",
+      "import": "./src/ultraleap-haptics-device.mjs"
+    },
+    "./ultraleap-haptics/server": {
+      "types": "./src/integrations/ultraleap-haptics/server.d.ts",
+      "import": "./src/integrations/ultraleap-haptics/server.mjs"
+    }
+  },
+  "files": [
+    "src",
+    "examples",
+    "README.md",
+    "!src/**/__pycache__/**",
+    "!src/**/*.pyc",
+    "scripts/build-openhaptics.mjs",
+    "OPENHAPTICS.md",
+    "NOVINT-FALCON.md",
+    "ULTRALEAP-HAPTICS.md"
+  ],
+  "scripts": {
+    "test": "node --test --test-reporter=spec tests/*.test.mjs",
+    "test:native": "node --test --test-reporter=spec tests/native.integration.mjs tests/api.integration.mjs tests/browser-api.integration.mjs tests/server.native.integration.mjs tests/profiles.native.integration.mjs tests/nirs.native.integration.mjs tests/brainflow-current.native.integration.mjs tests/muse-athena.native.integration.mjs tests/medical-profiles.native.integration.mjs tests/extended-medical.native.integration.mjs",
+    "test:boundaries": "node --test tests/backends.test.mjs",
+    "test:package-boundaries": "node scripts/check-package-boundaries.mjs",
+    "test:mentalab": "node --test tests/mentalab.test.mjs",
+    "test:mentalab:native": "node --test tests/mentalab.native.integration.mjs",
+    "test:eeg-expansion": "node --test tests/eeg-expansion.test.mjs tests/eeg-expansion-http.test.mjs",
+    "test:eeg-expansion:native": "node --test tests/eeg-expansion.native.integration.mjs",
+    "test:xsens": "node --test tests/xsens.test.mjs",
+    "test:vicon": "node --test tests/vicon.test.mjs",
+    "test:optitrack": "node --test tests/optitrack.test.mjs",
+    "test:procomp": "node --test tests/procomp-biograph.test.mjs",
+    "check:procomp:package": "node scripts/check-procomp-biograph.mjs",
+    "test:heartmath": "node --test tests/heartmath-emdb.test.mjs",
+    "check:heartmath:package": "node scripts/check-heartmath-emdb.mjs",
+    "check:heartmath:resources": "node scripts/check-heartmath-resources.mjs",
+    "test:obelab:recording": "node --test tests/obelab-snirf.test.mjs",
+    "check:obelab:recording:package": "node scripts/check-obelab-snirf.mjs",
+    "test:bertec": "node --test tests/bertec.test.mjs tests/bertec-controls.test.mjs tests/bertec-final.test.mjs",
+    "check:bertec:package": "node scripts/check-bertec-controls-installed.mjs",
+    "test:amti": "node --test tests/amti.test.mjs tests/amti-final.test.mjs",
+    "test:kistler": "node --test tests/kistler.test.mjs tests/kistler-final.test.mjs",
+    "test:novel-embd": "node --test tests/novel-embd.test.mjs",
+    "test:moticon-endpoint": "node --test tests/moticon-endpoint.test.mjs tests/moticon-endpoint-http.test.mjs tests/moticon-endpoint-final.test.mjs",
+    "check:moticon-endpoint:package": "node scripts/check-moticon-endpoint.mjs",
+    "test:intellivue": "node --test tests/intellivue-http.test.mjs tests/intellivue-active.test.mjs tests/intellivue-active-http.test.mjs tests/emotibit-udp.test.mjs tests/backends.test.mjs tests/intellivue-final.test.mjs tests/server-cleanup.test.mjs tests/server.test.mjs",
+    "check:intellivue:package": "node scripts/check-intellivue.mjs",
+    "test:device-access": "node --test tests/device-access.test.mjs tests/backends.test.mjs",
+    "check:device-access:package": "node scripts/check-device-access.mjs",
+    "check:intellivue:active:package": "node scripts/check-intellivue-active.mjs",
+    "check:intellivue:final:package": "node scripts/check-intellivue-final.mjs",
+    "test:datex": "node --test tests/datex-http.test.mjs tests/backends.test.mjs tests/datex-active-http.test.mjs tests/datex-final.test.mjs",
+    "check:datex:package": "node scripts/check-datex.mjs",
+    "check:datex:active:package": "node scripts/check-datex-active.mjs",
+    "check:datex:active:browser": "node scripts/check-datex-active-browser.mjs",
+    "check:datex:final:package": "node scripts/check-datex-final.mjs",
+    "test:hl7": "node --test tests/hl7-v2.test.mjs tests/hl7-latin1.test.mjs tests/ihe-pcd.test.mjs",
+    "check:hl7:latin1:package": "node scripts/check-hl7-latin1.mjs",
+    "test:clarius": "node --test tests/clarius.test.mjs",
+    "test:esphome": "node --test tests/esphome.test.mjs",
+    "test:esphome:device": "node --test tests/esphome-device.test.mjs",
+    "test:esphome:final": "node --test tests/esphome-final.test.mjs",
+    "test:weart": "node --test tests/weart-tcp.test.mjs",
+    "check:weart:package": "node scripts/check-weart-installed.mjs",
+    "check:weart": "node scripts/check-weart-tcp.mjs",
+    "test:weart:device": "node --test tests/weart-device.test.mjs",
+    "check:weart:device": "node scripts/check-weart-device.mjs",
+    "check:weart:device:package": "node scripts/check-weart-device-installed.mjs",
+    "test:weart:controls": "node --test tests/weart-controls.test.mjs",
+    "check:weart:controls": "node scripts/check-weart-controls.mjs",
+    "check:weart:controls:package": "node scripts/check-weart-controls-installed.mjs",
+    "test:haptx:ros": "node --test tests/haptx-ros.test.mjs",
+    "test:haptx:final": "node --test tests/haptx-ros.test.mjs tests/haptx-ros-final.test.mjs tests/backends.test.mjs",
+    "check:haptx:ros:browser": "node scripts/check-haptx-ros-browser.mjs",
+    "check:haptx:ros": "node scripts/check-haptx-ros.mjs",
+    "check:haptx:ros:installed": "node scripts/check-haptx-ros-installed.mjs",
+    "test:manus:gateway": "node --test tests/manus-gateway.test.mjs",
+    "check:manus:gateway": "node scripts/check-manus-gateway.mjs",
+    "check:manus:gateway:installed": "node scripts/check-manus-gateway-installed.mjs",
+    "test:actronika:final": "node --test tests/actronika-final.test.mjs",
+    "check:actronika:final": "node scripts/check-actronika-final.mjs",
+    "check:actronika:final:browser": "node scripts/check-actronika-final-browser.mjs",
+    "check:actronika:final:installed": "node scripts/check-actronika-final-installed.mjs",
+    "test:teslasuit:sdk": "node --test tests/teslasuit-sdk.test.mjs",
+    "check:teslasuit:sdk": "node scripts/check-teslasuit-sdk.mjs",
+    "check:teslasuit:sdk:installed": "node scripts/check-teslasuit-sdk-installed.mjs",
+    "test:teslasuit:streams": "node --test tests/teslasuit-streams.test.mjs",
+    "check:teslasuit:streams": "node scripts/check-teslasuit-streams.mjs",
+    "test:teslasuit:host": "node --test tests/teslasuit-host.test.mjs",
+    "check:teslasuit:host": "node scripts/check-teslasuit-host.mjs",
+    "test:teslasuit:output": "node --test tests/teslasuit-output.test.mjs",
+    "check:teslasuit:output": "node scripts/check-teslasuit-output.mjs",
+    "test:teslasuit:process": "node --test --test-timeout=25000 tests/teslasuit-process.test.mjs",
+    "check:teslasuit:process": "node scripts/check-teslasuit-process.mjs",
+    "test:senso:connection": "node --test --test-timeout=12000 tests/senso-connection.test.mjs tests/senso-connection-fault.test.mjs",
+    "check:senso:connection": "node scripts/check-senso-connection.mjs",
+    "check:senso:connection:installed": "node scripts/check-senso-connection-installed.mjs",
+    "test:senso:device": "node --test --test-timeout=12000 tests/senso-device.test.mjs",
+    "check:senso:device": "node scripts/check-senso-device.mjs",
+    "check:senso:device:installed": "node scripts/check-senso-device-installed.mjs",
+    "test:senso:output": "node --test --test-timeout=12000 tests/senso-output.test.mjs",
+    "check:senso:output": "node scripts/check-senso-output.mjs",
+    "test:senso:server": "node --test --test-timeout=16000 tests/senso-server.test.mjs",
+    "check:senso:final": "node scripts/check-senso-final.mjs",
+    "check:senso:server:installed": "node scripts/check-senso-server-installed.mjs",
+    "check:haply:server": "node scripts/check-haply-server.mjs",
+    "check:haply:server:browser": "node scripts/check-haply-server-browser.mjs",
+    "check:haply:server:installed": "node scripts/check-haply-server-installed.mjs",
+    "test:force-dimension": "node --test tests/force-dimension.test.mjs",
+    "check:force-dimension": "node scripts/check-force-dimension.mjs",
+    "check:force-dimension:installed": "node scripts/check-force-dimension-installed.mjs",
+    "test:force-dimension:device": "node --test tests/force-dimension-device.test.mjs",
+    "check:force-dimension:device": "node scripts/check-force-dimension-device.mjs",
+    "check:force-dimension:device:installed": "node scripts/check-force-dimension-device-installed.mjs",
+    "test:force-dimension:server": "node --test tests/force-dimension-server.test.mjs",
+    "check:force-dimension:server": "node scripts/check-force-dimension-server.mjs",
+    "check:force-dimension:server:browser": "node scripts/check-force-dimension-server-browser.mjs",
+    "check:force-dimension:server:installed": "node scripts/check-force-dimension-server-installed.mjs",
+    "build:openhaptics": "node scripts/build-openhaptics.mjs",
+    "test:openhaptics": "node --test tests/openhaptics.test.mjs",
+    "check:openhaptics": "node scripts/check-openhaptics.mjs",
+    "check:openhaptics:native": "node scripts/check-openhaptics-native.mjs",
+    "check:openhaptics:installed": "node scripts/check-openhaptics-installed.mjs",
+    "test:openhaptics:device": "node --test tests/openhaptics-device.test.mjs",
+    "check:openhaptics:device": "node scripts/check-openhaptics-device.mjs",
+    "check:openhaptics:device:installed": "node scripts/check-openhaptics-device-installed.mjs",
+    "test:openhaptics:server": "node --test tests/openhaptics-server.test.mjs",
+    "check:openhaptics:server": "node scripts/check-openhaptics-server.mjs",
+    "check:openhaptics:server:installed": "node scripts/check-openhaptics-server-installed.mjs",
+    "check:openhaptics:server:browser": "node scripts/check-openhaptics-server-browser.mjs",
+    "test:novint-falcon": "node --test tests/novint-falcon.test.mjs tests/novint-falcon-libusb.test.mjs",
+    "check:novint-falcon": "node scripts/check-novint-falcon.mjs",
+    "check:novint-falcon:installed": "node scripts/check-novint-falcon-installed.mjs",
+    "check:novint-falcon:native": "node scripts/check-novint-falcon-native.mjs",
+    "check:novint-falcon:libusb:abi": "node scripts/check-novint-falcon-libusb-abi.mjs",
+    "test:novint-falcon:device": "node --test tests/novint-falcon-device.test.mjs",
+    "check:novint-falcon:device": "node scripts/check-novint-falcon-device.mjs",
+    "check:novint-falcon:device:installed": "node scripts/check-novint-falcon-device-installed.mjs",
+    "test:novint-falcon:server": "node --test tests/novint-falcon-server.test.mjs tests/server-resources.test.mjs tests/server-cleanup.test.mjs tests/server-admission.test.mjs",
+    "check:novint-falcon:server": "node scripts/check-novint-falcon-server.mjs",
+    "check:novint-falcon:server:installed": "node scripts/check-novint-falcon-server-installed.mjs",
+    "check:novint-falcon:server:browser": "node scripts/check-novint-falcon-server-browser.mjs",
+    "test:ultraleap-haptics": "node --test tests/ultraleap-haptics.test.mjs",
+    "check:ultraleap-haptics": "node scripts/check-ultraleap-haptics.mjs",
+    "check:ultraleap-haptics:installed": "node scripts/check-ultraleap-haptics-installed.mjs",
+    "check:ultraleap-haptics:native": "node scripts/check-ultraleap-haptics-native.mjs",
+    "test:ultraleap-haptics:device": "node --test tests/ultraleap-haptics-device.test.mjs",
+    "check:ultraleap-haptics:device": "node scripts/check-ultraleap-haptics-device.mjs",
+    "check:ultraleap-haptics:device:installed": "node scripts/check-ultraleap-haptics-device-installed.mjs",
+    "test:ultraleap-haptics:server": "node --test tests/ultraleap-haptics-server.test.mjs",
+    "check:ultraleap-haptics:server:installed": "node scripts/check-ultraleap-haptics-server-installed.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "peerDependencies": {
+    "health-codec": ">=0.1.0",
+    "zeromq": "^6.8.0",
+    "h5wasm": "^0.10.3",
+    "koffi": "3.3.3",
+    "ws": "8.22.0",
+    "rclnodejs": "2.2.0"
+  },
+  "devDependencies": {
+    "health-codec": "file:../health-codec"
+  },
+  "peerDependenciesMeta": {
+    "zeromq": {
+      "optional": true
+    },
+    "h5wasm": {
+      "optional": true
+    },
+    "koffi": {
+      "optional": true
+    },
+    "rclnodejs": {
+      "optional": true
+    },
+    "ws": {
+      "optional": true
+    }
+  }
+}

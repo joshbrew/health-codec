@@ -1,0 +1,241 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-11-01",
+  "priority": 9,
+  "target": "bedside-monitors",
+  "selectedProfile": "mindray",
+  "status": "partial_gated",
+  "completedSteps": 1,
+  "totalSteps": 3,
+  "currentStep": 2,
+  "sourceAuditImplemented": true,
+  "sharedEncodingImplemented": true,
+  "commonDeviceImplemented": false,
+  "liveVendorTransportImplemented": false,
+  "selectedBaselineComplete": false,
+  "scope": "Mindray bedside source/interface audit1/3 complete;five vendor-specific routes remain access-gated on exact deployed schemas/protocols. Four public manufacturer PDFs retrieved and hashed;version/view-specific CMS representations distinguished. Shared exact ISO-8859-1 HL7/ACK/Node/IHE support implemented without vendor assumptions;12new core+1TCP and124related checks pass(137,no skips),strict hints,browser worker and isolated packages. No Mindray device factory,physical/site validation or optional backend added. Bedside target reviewed partial/gated;priority9 advances to ventilator/anesthesia observations using the available public A-Series guide.",
+  "guide": "packages/health-codec/MINDRAY.md",
+  "audit": "packages/health-codec/mindray-source-audit.json",
+  "increments": [
+    {
+      "id": "Exact model/interface and public/approved source contract",
+      "status": "implemented"
+    },
+    {
+      "id": "Independent typed native/common observational workflow",
+      "status": "access_gated"
+    },
+    {
+      "id": "Final model/resource/lifecycle audit",
+      "status": "queued"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "direct-bedside-hl7",
+      "needs": [
+        "Exact deployed model/software and full message/profile contract",
+        "Codes/units/status,patient/device/source association,waveform packing,charset and ACK behavior"
+      ],
+      "status": "access_gated"
+    },
+    {
+      "id": "gateway-hl7",
+      "needs": [
+        "Matching eGateway/DMS/CMS version/options and configured site profile",
+        "Authorized transport/security,profile subset/identity,clocks and replay/ACK rules"
+      ],
+      "status": "access_gated"
+    },
+    {
+      "id": "native-monitor-cms",
+      "needs": [
+        "Approved current native protocol/security/session specification",
+        "Numeric/wave/alarm/clock layouts and authorized fixtures;discovery/operator settings are insufficient"
+      ],
+      "status": "access_gated"
+    },
+    {
+      "id": "cms-file-export",
+      "needs": [
+        "Exact XML/export release and view schema/encoding/sample packing",
+        "Authorized file fixture,scale/time/snapshot/completeness/rotation contract"
+      ],
+      "status": "access_gated"
+    },
+    {
+      "id": "benelink-ingress",
+      "needs": [
+        "Approved external device/protocol and correct ingress direction",
+        "Actual downstream authorized host export and its complete schema"
+      ],
+      "status": "access_gated"
+    }
+  ],
+  "sourceReview": {
+    "primaryManufacturerManuals": [
+      {
+        "file": "a-series-interface.pdf",
+        "url": "https://www.mindray.com/content/dam/xpace/en_us/service-and-support/training-and-education/resource--library/technical--documents/operators-manuals-2/A-Series-Com-Protocol-Interface-Guide-%28SW-V03.01.00-and-above%29.pdf",
+        "status": 200,
+        "bytes": 721726,
+        "sha256": "8b62be1e9707df50c950212a05898e053fe9eb9e5142212879a0c68bebb64990",
+        "redistributed": false,
+        "fullRead": false,
+        "reviewScope": "Retrieved for next ventilator/anesthesia review;indexed introduction/framing only"
+      },
+      {
+        "file": "n-series-r12.pdf",
+        "url": "https://www.mindray.com/content/dam/xpace/en_gb/resources/downloads/education/education-nseries/operators-manual/BeneVision-N-Series-Operators-Manual.pdf",
+        "status": 200,
+        "bytes": 6937177,
+        "sha256": "d1d1ad3aa37b6147c1ab61a0b385a04ed4f94869985d6ac6dbce010d721c4a04",
+        "redistributed": false,
+        "fullRead": false,
+        "reviewScope": "Selected operator-manual HL7/ADT/security configuration sections39.17.9–10"
+      },
+      {
+        "file": "cms-us.pdf",
+        "url": "https://www.mindray.com/content/dam/xpace/en_us/service-and-support/training-and-education/resource--library/technical--documents/operators-manuals-1/H-046-007960-00-BeneVision-CMS-Ops-ManualFDA-4.0.pdf",
+        "status": 200,
+        "bytes": 8576786,
+        "sha256": "494b526ea8cc0b0401047bad55c7e9026e17e0f3611e29d7f9e068d2daf4ab21",
+        "redistributed": false,
+        "fullRead": false,
+        "reviewScope": "Indexed data-export appendix characteristics;no full XML schema"
+      },
+      {
+        "file": "cms-uk.pdf",
+        "url": "https://www.mindray.com/content/dam/xpace/en_gb/resources/downloads/education/education-cms/BeneVision%20CMS%20Operators%20Manual.pdf",
+        "status": 200,
+        "bytes": 1909772,
+        "sha256": "a8b2d40a40d75e1005be42dc53bf16bcf16a256e263f5f52c970d5f2b1d441ea",
+        "redistributed": false,
+        "fullRead": false,
+        "reviewScope": "Indexed data-export appendix characteristics;no full XML schema"
+      }
+    ],
+    "legacyPds": {
+      "url": "https://manuals.plus/m/dac1fb9f73088a4bc7eebf9ca460c92cf0302f5283fbb671cbcda6e3f27fb96f.pdf",
+      "revision": "10.0 July2013",
+      "publisher": "Mindray",
+      "host": "third-party mirror",
+      "reviewScope": "Historical protocol candidate only;not an approved current deployed model/schema contract",
+      "currentDeviceCompatibilityClaimed": false
+    },
+    "benelink": {
+      "url": "https://www.mindray.com/content/xpace/en_us/products/patient-monitoring/interoperability-and-cybersecurity/benelink.html",
+      "reviewScope": "Manufacturer ingress/downstream gateway topology only"
+    },
+    "unicode": {
+      "url": "https://www.unicode.org/Public/MAPPINGS/ISO8859/8859-1.TXT",
+      "reviewScope": "Primary ISO8859-1 byte-to-codepoint mapping;no mapping table bundled"
+    }
+  },
+  "encodingContract": {
+    "canonicalEncoding": "iso-8859-1",
+    "acceptedNativeDeclarations": [
+      "",
+      "8859/1",
+      "ISO8859_1"
+    ],
+    "nativeDeclarationRewritten": false,
+    "windows1252Substitution": false,
+    "autoDetectOrRetry": false,
+    "maxTextChunkBytes": 8192,
+    "defaultParserEncoding": "ascii",
+    "supportedGeneralAckVersions": [
+      "2.5.1",
+      "2.6"
+    ],
+    "legacy231AckImplemented": false,
+    "unrepresentableAckCharacters": "unsupported",
+    "existingEr7ControlValidationUnchanged": true
+  },
+  "newPublicImports": 0,
+  "newIntegrationFolders": 1,
+  "newRuntimeDependencies": 0,
+  "validation": {
+    "newCoreTests": 12,
+    "newNodeTests": 1,
+    "relatedTests": 124,
+    "coreTests": 105,
+    "nodeTests": 32,
+    "totalFocusedTests": 137,
+    "skippedTests": 0,
+    "strictPublicCoreAndNodeHints": true,
+    "realTcpMllp": true,
+    "mutualTlsWithFreshTestFixture": true,
+    "exactHighOctets": 128,
+    "noAutomaticAck": true,
+    "sameEncodingAck": true,
+    "sourcePdfsRetrieved": 4,
+    "sourcePdfsFullyRead": 0,
+    "vendorBindingsImplemented": false,
+    "publicDeviceFactoryImplemented": false,
+    "physicalHardware": false,
+    "optionalBackendsInstalled": 0,
+    "actualBrowserWorker": {
+      "highOctets": 128,
+      "c1Preserved": true,
+      "oneByteFraming": true,
+      "sameEncodingAck": true,
+      "nativeCharsetRetained": true,
+      "vendorProfileCompatibility": false,
+      "physicalHardware": false,
+      "optionalBackendsInstalled": 0,
+      "actualModuleWorker": true,
+      "browserVersion": "156.0.4314.58"
+    },
+    "isolatedCoreNodeInstall": {
+      "offlineTarballInstall": "passed",
+      "installedPackages": [
+        "health-codec",
+        "health-codec-node"
+      ],
+      "optionalBackendsInstalled": false,
+      "workspaceLinks": false,
+      "proof": {
+        "realTcpMllp": true,
+        "explicitLatin1": true,
+        "rawNativeBytes": true,
+        "c1Preserved": true,
+        "sameEncodingAck": true,
+        "noAutomaticAck": true,
+        "conflictingCharsetRejected": true,
+        "cleanClose": true,
+        "vendorProfileCompatibility": false,
+        "physicalHardware": false,
+        "optionalBackendsInstalled": 0
+      }
+    }
+  },
+  "remaining": [
+    "direct-bedside-hl7: Exact deployed model/software and full message/profile contract; Codes/units/status,patient/device/source association,waveform packing,charset and ACK behavior",
+    "gateway-hl7: Matching eGateway/DMS/CMS version/options and configured site profile; Authorized transport/security,profile subset/identity,clocks and replay/ACK rules",
+    "native-monitor-cms: Approved current native protocol/security/session specification; Numeric/wave/alarm/clock layouts and authorized fixtures;discovery/operator settings are insufficient",
+    "cms-file-export: Exact XML/export release and view schema/encoding/sample packing; Authorized file fixture,scale/time/snapshot/completeness/rotation contract",
+    "benelink-ingress: Approved external device/protocol and correct ingress direction; Actual downstream authorized host export and its complete schema"
+  ],
+  "next": "Priority9 ventilators: review the retrieved public Mindray A-Series communication guide for a pinned observational export baseline,then implement typed native/common access and resource validation. Bedside Dräger/Mindray vendor contracts remain access-gated;physical/site acceptance stays priority1,last.",
+  "implementationRefs": [
+    "packages/health-codec/MINDRAY.md",
+    "packages/health-codec/mindray-source-audit.json",
+    "packages/health-codec/src/integrations/mindray/integration.json",
+    "packages/health-codec/src/integrations/mindray/README.md",
+    "packages/health-codec/assets/icons/mindray.svg",
+    "packages/health-codec/src/integrations/hl7-v2/codec.ts",
+    "packages/health-codec/src/integrations/hl7-v2/ack.ts",
+    "packages/health-codec/src/integrations/ihe-pcd/config.ts",
+    "packages/health-codec/tests/hl7-latin1.test.mjs",
+    "packages/health-codec/tests/fixtures/hl7-latin1.mjs",
+    "packages/health-codec/tests/consumer-hl7-v2.ts",
+    "packages/health-codec/tests/hl7-latin1-proof.mjs",
+    "packages/health-codec/scripts/check-hl7-latin1-browser.mjs",
+    "packages/health-codec/scripts/check-mindray-audit.mjs",
+    "packages/health-codec-node/src/integrations/hl7-v2/link.mjs",
+    "packages/health-codec-node/tests/hl7-latin1.test.mjs",
+    "packages/health-codec-node/tests/hl7-latin1-proof.mjs",
+    "packages/health-codec-node/scripts/check-hl7-latin1.mjs"
+  ]
+}

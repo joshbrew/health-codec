@@ -1,0 +1,5 @@
+Independent health-codec TypeScript types and protocol tools derived from factual
+Haply Inverse 3.5.0 public interface definitions. No vendor runtime,SDK source,
+binary,full specification or documentation prose is redistributed. Haply and
+device names identify the applicable interfaces;no endorsement is implied.
+Source URLs,hashes,scope and conflicts are recorded in source.json.

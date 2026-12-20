@@ -1,0 +1,378 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-11-01",
+  "priority": 9,
+  "target": "ultrasound-exporters",
+  "candidate": "interson",
+  "status": "in_progress",
+  "completedSteps": 2,
+  "totalSteps": 3,
+  "currentStep": 3,
+  "selectedBaselineComplete": false,
+  "rfCodecImplemented": true,
+  "commonSourceImplemented": true,
+  "directAccessImplemented": false,
+  "nativeSdkImplemented": false,
+  "scope": "Priority9 / ultrasound / Interson:step2/3 complete. Familiar typed start/getImaging/getEvents/getProfile/finite streams wrap explicit SDK1/Array RF sources with full concrete native tools and no prefetch/history. One canonical structural input owner is shared with file-specific error policies for deadlines,abort,one-reader leases,late-open cleanup and acknowledged/forced receipts;upstream unconfirmed cleanup survives sanitized setup failure. Bounded native DTO snapshots preserve bigint/NaN/undefined/native fields and aliased full backing buffers without acquisition-clock guesses. Optional Node receive-only OpenIGTLink source/common factory pins IP/port/IMAGE-name/format,requires full single-component INT16 RF and normalizes big-endian pixels while preserving original wire/endian/metadata/clocks;other messages remain events. No SDK/PLUS install,discovery,reconnect or controls.16 new core-source+8 actual TCP checks and96 affected file/pull/RF/protocol regressions pass,alongside strict hints,browser worker,authenticated acquisition-worker HTTP with actual TCP and isolated offline core-only/core+Node installs. Selected common source bundle28826bytes;decoder-only remains2083bytes,without other profiles/backends. Direct USB/.NET vendor acquisition and current model/firmware/physical gates remain explicit;step3 is final resource/clock/package/gateway audit,priority1 stays last.",
+  "increments": [
+    {
+      "id": "source-and-access-audit",
+      "name": "Manufacturer/PLUS/Kitware source/access audit and exact passive native RF callback decode",
+      "status": "implemented"
+    },
+    {
+      "id": "selected-data-access",
+      "name": "Feasible exact native/export/gateway data route and expected I/O",
+      "status": "implemented"
+    },
+    {
+      "id": "final-audit",
+      "name": "Resource/type/package audit and explicit remaining access gates",
+      "status": "in_progress"
+    }
+  ],
+  "source": {
+    "manifestSha256": "156d941eeafc7e10cc0624bec5785b3bc6f898b5225b7b7b4ed9d3b8659e0a67",
+    "repositories": [
+      {
+        "folder": "plus",
+        "repo": "PlusToolkit/PlusLib",
+        "commit": "c97543721993d35b8afbe4c5edc5efa7c09d1080",
+        "license": "Plus Contribution and Software License Agreement1.0"
+      },
+      {
+        "folder": "IntersonSDKCxx",
+        "repo": "KitwareMedical/IntersonSDKCxx",
+        "commit": "208c6463c9128740aedfee36de85d226134ed4ba",
+        "license": "Apache-2.0"
+      },
+      {
+        "folder": "IntersonArraySDKCxx",
+        "repo": "KitwareMedical/IntersonArraySDKCxx",
+        "commit": "9440a508b07212b06eae0f6de0b7468bd0418b2b",
+        "license": "Apache-2.0"
+      }
+    ],
+    "normalizedPrimaryFiles": 38,
+    "upstreamCodeExecuted": false,
+    "upstreamCodeBundled": false,
+    "vendorBinariesBundled": false
+  },
+  "contract": {
+    "publicEntry": "health-codec/local/interson",
+    "function": "decodeIntersonRf",
+    "formats": [
+      "seemore-sdk1-rf",
+      "simpli-array-sdk2-rf"
+    ],
+    "shapes": [
+      [
+        241,
+        2048
+      ],
+      [
+        127,
+        2048
+      ]
+    ],
+    "exactBytes": [
+      987136,
+      520192
+    ],
+    "sampleStorage": "signed16",
+    "byteOrder": "little-endian",
+    "order": "line-sample",
+    "unit": "native-digital-counts",
+    "explicitSourceSelection": true,
+    "arrayUpperBytesPreserved": true,
+    "rawSnapshot": true,
+    "singleBufferOnLittleEndianHost": true,
+    "defaultRetainedBytes": 2097152,
+    "maxRetainedBytes": 4194304,
+    "sharedInputRejected": true,
+    "frameTimestampInvented": false,
+    "calibration": false,
+    "nativeConnection": false
+  },
+  "validation": {
+    "focusedTests": 8,
+    "skipped": 0,
+    "strictBuildAndHints": true,
+    "allSigned16Patterns": 65536,
+    "reference": {
+      "independentStdlibFixture": true,
+      "sourceHashesChecked": true,
+      "frames": 2,
+      "values": 753664,
+      "allSamplesCompared": true,
+      "rawHashesMatched": true,
+      "upstreamCodeExecuted": false,
+      "vendorSdk": false,
+      "physicalHardware": false
+    },
+    "browserWorker": {
+      "signed16": true,
+      "fullWords": true,
+      "sourceOwnership": true,
+      "shape": true,
+      "noInventedClock": true,
+      "nativeConnection": false,
+      "vendorSdk": false,
+      "physicalHardware": false,
+      "actualModuleWorker": true,
+      "browserVersion": "156.0.4314.58",
+      "physicalNeon": false
+    },
+    "isolatedInstall": {
+      "offlineTarballInstall": "passed",
+      "installedPackages": [
+        "health-codec"
+      ],
+      "optionalBackendsInstalled": false,
+      "workspaceLinks": false,
+      "proof": {
+        "signed16": true,
+        "fullWords": true,
+        "sourceOwnership": true,
+        "shape": true,
+        "noInventedClock": true,
+        "nativeConnection": false,
+        "vendorSdk": false,
+        "physicalHardware": false
+      }
+    },
+    "selectedBundle": {
+      "bytes": 2083,
+      "modules": [
+        "dist/local/interson.js"
+      ],
+      "otherProfiles": false,
+      "optionalBackends": false,
+      "vendorSdk": false
+    },
+    "newRuntimeDependencies": 0,
+    "physicalHardware": false
+  },
+  "implementationRefs": [
+    "packages/health-codec/INTERSON.md",
+    "packages/health-codec/interson-step1-audit.json",
+    "packages/health-codec/src/local/interson.ts",
+    "packages/health-codec/src/integrations/interson/types.ts",
+    "packages/health-codec/src/integrations/interson/rf.ts",
+    "packages/health-codec/src/integrations/interson/integration.json",
+    "packages/health-codec/src/integrations/interson/README.md",
+    "packages/health-codec/src/integrations/interson/NOTICE.md",
+    "packages/health-codec/src/integrations/interson/source.json",
+    "packages/health-codec/tests/interson-rf.test.mjs",
+    "packages/health-codec/tests/consumer-interson.ts",
+    "packages/health-codec/tests/interson-rf-proof.mjs",
+    "packages/health-codec/tests/interson-rf-installed.mjs",
+    "packages/health-codec/scripts/reference-interson-rf.py",
+    "packages/health-codec/scripts/check-interson-rf-reference.mjs",
+    "packages/health-codec/scripts/check-interson-browser.mjs",
+    "packages/health-codec/scripts/check-interson-installed.mjs",
+    "packages/health-codec/scripts/check-interson-bundle.mjs",
+    "packages/health-codec/scripts/check-interson.mjs",
+    "packages/health-codec/INTERSON-SOURCE.md",
+    "packages/health-codec/interson-step2-audit.json",
+    "packages/health-codec/src/integrations/interson/source-types.ts",
+    "packages/health-codec/src/integrations/interson/source-value.ts",
+    "packages/health-codec/src/integrations/interson/source.ts",
+    "packages/health-codec/src/integrations/interson/device.ts",
+    "packages/health-codec/src/api/owned-input.ts",
+    "packages/health-codec/src/files/owned-input.ts",
+    "packages/health-codec/src/api/pull.ts",
+    "packages/health-codec/src/api/index.ts",
+    "packages/health-codec/src/integrations/openigtlink/codec.ts",
+    "packages/health-codec/tests/interson-source-fixture.mjs",
+    "packages/health-codec/tests/interson-source.test.mjs",
+    "packages/health-codec/tests/consumer-interson-source.ts",
+    "packages/health-codec/tests/interson-source-proof.mjs",
+    "packages/health-codec/tests/interson-source-installed.mjs",
+    "packages/health-codec/scripts/check-interson-source-browser.mjs",
+    "packages/health-codec/scripts/check-interson-source-installed.mjs",
+    "packages/health-codec/scripts/check-interson-source-http.mjs",
+    "packages/health-codec/scripts/check-interson-source-bundle.mjs",
+    "packages/health-codec/scripts/check-interson-source.mjs",
+    "packages/health-codec-node/src/interson.mjs",
+    "packages/health-codec-node/src/interson.d.ts",
+    "packages/health-codec-node/src/integrations/interson/client.mjs",
+    "packages/health-codec-node/src/integrations/interson/README.md",
+    "packages/health-codec-node/src/integrations/openigtlink/client.mjs",
+    "packages/health-codec-node/examples/interson-openigtlink.mjs",
+    "packages/health-codec-node/tests/interson.test.mjs",
+    "packages/health-codec-node/tests/interson-types.ts",
+    "packages/health-codec-node/tests/interson-wire-fixture.mjs",
+    "packages/health-codec-node/tests/interson-server-fixture.mjs",
+    "packages/health-codec-node/tests/interson-gateway-installed.mjs",
+    "packages/health-codec-node/scripts/check-interson-installed.mjs",
+    "packages/health-codec-node/examples/interson-devices.mjs",
+    "packages/health-codec-node/examples/interson-server.mjs"
+  ],
+  "remaining": [
+    "Step3:final source/resource/clock/ownership/package/gateway audit with exact implemented scope,limits and native/model follow-ups.",
+    "Direct USB/.NET/vendor SDK/driver/model/firmware/runtime acceptance remains separate. Existing gateway receive and supplied sources do not implement or launch an SDK;older SeeMore and ambiguous Array B-mode routes remain explicit.",
+    "Native TCP/generic HTTP budgets are independent from local RF/native DTO budgets;wire may serialize overlapping typed views separately. Physical/live-account/platform/calibration acceptance stays priority1,last."
+  ],
+  "next": "Stay on priority9 / ultrasound / Interson:step3 final resource/clock/ownership/package/gateway audit with direct SDK/model/physical gates explicit.",
+  "gatewayReceiveImplemented": true,
+  "sourceAudit": "packages/health-codec/interson-step1-audit.json",
+  "commonContract": {
+    "publicEntry": "health-codec/local/interson",
+    "factory": "intersonRfDevice",
+    "nativeOpen": "openIntersonRfSource",
+    "metrics": [
+      "imaging",
+      "events",
+      "profile"
+    ],
+    "canonicalNativeProperty": ".api",
+    "concreteSourceTools": true,
+    "setupInert": true,
+    "profileConsumesFrame": false,
+    "explicitFiniteEnd": true,
+    "temporaryNullIsEmpty": true,
+    "nativeDtoSnapshot": true,
+    "aliasedBackingCopiedOnce": true,
+    "fullBackingBudgeted": true,
+    "sourceClockConverted": false,
+    "defaultNativeBytes": 65536,
+    "gatewayDefaultNativeBytes": 2097152,
+    "maxNativeBytes": 16777216,
+    "defaultNativeNodes": 1024,
+    "maxNativeNodes": 16384,
+    "defaultNativeDepth": 8,
+    "maxNativeDepth": 16,
+    "defaultOperationMs": 15000,
+    "maxOperationMs": 300000,
+    "defaultCleanupMs": 2000,
+    "maxCleanupMs": 30000,
+    "sharedOwnedInputLifecycle": true,
+    "fileErrorPolicyPreserved": true,
+    "upstreamUnconfirmedCleanupPreserved": true,
+    "cachedFrames": 0,
+    "prefetch": false,
+    "defaultEmptyPollMs": 10,
+    "maxEmptyPollMs": 5000,
+    "defaultMaxSkippedReadings": 64,
+    "maxSkippedReadings": 4096,
+    "sameDefinitionReopenBlockedUntilCleanupConfirmed": true,
+    "lateCleanupConfirmation": true
+  },
+  "gatewayContract": {
+    "publicEntry": "health-codec-node/interson",
+    "factory": "intersonOpenIgtLinkDevice",
+    "nativeOpen": "connectIntersonOpenIgtLink",
+    "protocol": "OpenIGTLink receive-only TCP",
+    "hostPinnedFields": [
+      "host",
+      "port",
+      "deviceName",
+      "format"
+    ],
+    "setupRetargetAllowed": false,
+    "selectedScalar": "int16",
+    "components": 1,
+    "fullFrameOnly": true,
+    "explicitSourceShape": true,
+    "bigEndianPixelsNormalized": true,
+    "originalWireAndEndianPreserved": true,
+    "unselectedMessagesAreEvents": true,
+    "metadataAndNativeClockPreserved": true,
+    "controlWrites": 0,
+    "autoReconnect": false,
+    "sdkLoaded": false,
+    "provenanceInferredFromName": false
+  },
+  "sourceValidation": {
+    "newCoreTests": 16,
+    "newTcpTests": 8,
+    "newFocusedTests": 24,
+    "affectedCoreRegressions": 84,
+    "affectedTcpRegressions": 12,
+    "affectedRegressions": 96,
+    "totalFocusedAndAffected": 120,
+    "skipped": 0,
+    "strictBuildAndHints": true,
+    "streamWindow": {
+      "rfFrames": 129,
+      "cachedFrames": 0
+    },
+    "browserWorker": {
+      "commonImagingProfileEvents": true,
+      "finiteDemandStream": true,
+      "concreteSourceTools": true,
+      "ownedNativeDto": true,
+      "unsignedClockPreserved": true,
+      "noInventedClock": true,
+      "cachedFrames": 0,
+      "cleanClose": true,
+      "vendorSdk": false,
+      "physicalHardware": false,
+      "actualModuleWorker": true,
+      "browserVersion": "156.0.4314.58",
+      "physicalNeon": false
+    },
+    "authenticatedGateway": {
+      "authenticatedWorkerHttp": true,
+      "actualLoopbackTcp": true,
+      "signed16": true,
+      "nativeWireAndClock": true,
+      "sourceAndNormalizedEndianPreserved": true,
+      "commonProfileImaging": true,
+      "hostPinnedEndpoint": true,
+      "cleanClose": true,
+      "vendorSdk": false,
+      "physicalHardware": false
+    },
+    "isolatedCoreInstall": {
+      "offlineTarballInstall": "passed",
+      "installedPackages": [
+        "health-codec"
+      ],
+      "optionalBackendsInstalled": false,
+      "workspaceLinks": false,
+      "proof": {
+        "commonImagingProfileEvents": true,
+        "finiteDemandStream": true,
+        "concreteSourceTools": true,
+        "ownedNativeDto": true,
+        "unsignedClockPreserved": true,
+        "noInventedClock": true,
+        "cachedFrames": 0,
+        "cleanClose": true,
+        "vendorSdk": false,
+        "physicalHardware": false
+      }
+    },
+    "isolatedGatewayInstall": {
+      "offlineTarballInstall": "passed",
+      "installedPackages": [
+        "health-codec",
+        "health-codec-node"
+      ],
+      "optionalBackendsInstalled": false,
+      "workspaceLinks": false,
+      "proof": {
+        "actualLoopbackTcp": true,
+        "commonImaging": true,
+        "originalWireAndClock": true,
+        "cleanClose": true,
+        "optionalBackendsInstalled": false,
+        "vendorSdk": false
+      }
+    },
+    "selectedBundle": {
+      "bytes": 28826,
+      "modules": [
+        "dist/local/interson.js"
+      ],
+      "decoderOnlyBytes": 2083,
+      "otherProfiles": false,
+      "optionalBackends": false,
+      "vendorSdk": false
+    },
+    "newRuntimeDependencies": 0,
+    "physicalHardware": false
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "id": "gamepad",
+  "name": "Browser Gamepad haptics",
+  "kind": "integration",
+  "guide": "../../../GAMEPAD.md",
+  "routes": [
+    {
+      "kind": "native",
+      "status": "Implemented selected ordinary browser Gamepad output:explicit dual/trigger rumble where reported,typed native receipts,raw input/actuator access and bounded stop/ownership. Browser Window only;no XR/mobile/native SDK fallback. Physical acceptance priority1,last.",
+      "sources": [
+        "types.ts",
+        "client.ts",
+        "device.ts",
+        "source.json",
+        "NOTICE"
+      ],
+      "entrypoints": [
+        "health-codec/local/gamepad"
+      ]
+    }
+  ],
+  "shared": [
+    {
+      "path": "../../api/index.ts",
+      "description": "Canonical common setup/profile/command/disconnect and authorization/lifecycle vocabulary;no separate coordinator or wire format."
+    },
+    {
+      "path": "../../local/haptics-owner.ts",
+      "description": "One private actuator lease pool and bounded ownership shared with WebXR;independently selected runtime."
+    },
+    {
+      "path": "../../local/haptics-request.ts",
+      "description": "Canonical own-data Gamepad effect request validation."
+    }
+  ],
+  "commonHandles": [
+    {
+      "name": "gamepadHapticsDevice",
+      "source": "device.ts",
+      "import": "health-codec/local/gamepad"
+    }
+  ]
+}

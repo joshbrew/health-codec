@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "id": "manus",
+  "name": "MANUS glove SDK,common data and optional native owner",
+  "kind": "integration",
+  "guide": "../../../MANUS.md",
+  "routes": [
+    {
+      "kind": "codec",
+      "status": "Source stages1–4 complete:all103 SDK3.2.1 contracts and11 canonical native callback envelopes,exact clocks and raw fields;separately selected declaration catalog,zero backend imports.",
+      "sources": [
+        "types.ts",
+        "constants.ts",
+        "schema.ts",
+        "reader.ts",
+        "catalog.ts",
+        "source.json",
+        "NOTICE",
+        "native-types.ts",
+        "native-reader.ts",
+        "native-haptics.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/manus",
+        "health-codec/local/manus/catalog"
+      ]
+    },
+    {
+      "kind": "native",
+      "status": "Source stages1–4 complete:optional native owner/stock process gateway,common data/finite commands,validated cleanup ownership,host-pinned server and bounded reserved local/remote admission. Vendor runtime/hardware acceptance remains priority1,last.",
+      "sources": [
+        "source.json",
+        "../../../MANUS-NATIVE.md",
+        "../../../../health-codec-manus/README.md",
+        "../../../../health-codec-manus/source.json",
+        "../../../../health-codec-manus/src/sdk_backend.cpp",
+        "../../../../health-codec-manus/src/service.cpp",
+        "../../../../health-codec-manus/src/wire.cpp",
+        "device.ts",
+        "device-types.ts",
+        "../../../MANUS-DEVICE.md",
+        "../../../MANUS-HAPTICS.md",
+        "../../../../health-codec-manus/include/health_codec_manus/haptics.hpp",
+        "commands.ts",
+        "device-input.ts",
+        "../../../MANUS-COMMANDS.md",
+        "../../../MANUS-GATEWAY.md",
+        "../../../../health-codec-manus/src/gateway.cpp",
+        "../../../../health-codec-manus/src/wire_reader.cpp",
+        "../../../../health-codec-manus/src/sdk_gateway.cpp",
+        "../../../../health-codec-manus/src/main.cpp",
+        "../../../../health-codec-node/src/manus.mjs",
+        "../../../../health-codec-node/src/manus.d.ts",
+        "../../../../health-codec-node/src/transports/process/multiplex-wire-process.mjs",
+        "../../../../health-codec-node/examples/manus-server-devices.mjs",
+        "../../../../health-codec-node/examples/manus-server-devices.d.mts"
+      ],
+      "entrypoints": [
+        "health-codec/local/manus",
+        "health-codec-node/manus"
+      ]
+    }
+  ],
+  "shared": [
+    {
+      "path": "../../files/json.ts",
+      "description": "Bounded lossless JSON with duplicate-key rejection."
+    },
+    {
+      "path": "../../local/haptics-request.ts",
+      "description": "Own-data option validation;no haptic executor imported."
+    }
+  ],
+  "access": {
+    "kind": "device",
+    "description": "Canonical manusDevice over an app-owned host or explicitly selected createManusProcessHost;optional source-only gateway,typed host-pinned server and reviewed local/remote ownership. Core loads no SDK/backend. Vendor runtime/hardware acceptance remains separate."
+  },
+  "commonHandles": [
+    {
+      "name": "manusDevice",
+      "import": "health-codec/local/manus",
+      "source": "device.ts"
+    }
+  ]
+}

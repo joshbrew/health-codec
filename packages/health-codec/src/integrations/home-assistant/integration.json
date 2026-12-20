@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "id": "home-assistant",
+  "name": "Home Assistant",
+  "kind": "integration",
+  "guide": "../../../HOME-ASSISTANT.md",
+  "routes": [
+    {
+      "kind": "native",
+      "status": "Selected read baseline3/3 implemented:filtered owned native WebSocket,current cache/common streams,optional principal pin and pre-credit callback filters. Final permissions/source/deployment matrix documented;actual HA/accounts/devices priority1,last.",
+      "sources": [
+        "types.ts",
+        "codec.ts",
+        "client.ts",
+        "device.ts",
+        "source.json",
+        "NOTICE",
+        "final-source.json"
+      ],
+      "entrypoints": [
+        "health-codec/local/home-assistant"
+      ]
+    },
+    {
+      "kind": "native-history",
+      "status": "Selected read baseline3/3 implemented:independent optional native HTTP current/Recorder history/logbook,explicit auth grants,owned bounded jobs/single response buffer and typed native/common getters. No WebSocket/poller/backend forced;actual HA/accounts/devices priority1,last.",
+      "sources": [
+        "rest-types.ts",
+        "rest-validation.ts",
+        "rest-http.ts",
+        "rest-client.ts",
+        "rest-auth.ts",
+        "rest-device.ts",
+        "rest-source.json"
+      ],
+      "entrypoints": [
+        "health-codec/local/home-assistant/rest"
+      ]
+    }
+  ],
+  "shared": [
+    {
+      "path": "../../api/callback.ts",
+      "description": "Canonical bounded callback/iterator buffers,awaited consumers,reader cancellation and cleanup;no copied runtime."
+    },
+    {
+      "path": "../../api/index.ts",
+      "description": "Canonical setup,getters,stream result and native .api vocabulary."
+    }
+  ],
+  "commonHandles": [
+    {
+      "name": "homeAssistantDevice",
+      "source": "device.ts",
+      "import": "health-codec/local/home-assistant"
+    },
+    {
+      "name": "homeAssistantRestDevice",
+      "source": "rest-device.ts",
+      "import": "health-codec/local/home-assistant/rest"
+    }
+  ]
+}

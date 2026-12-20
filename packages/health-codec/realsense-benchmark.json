@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "kind": "synthetic-realSense-padded-frame-path",
+  "nodeVersion": "v22.18.0",
+  "platform": "win32",
+  "arch": "x64",
+  "includes": "Original simulated SDK uses one reused native frame and one callback producer thread;production Py_buffer copy,health-wire IPC,validation and optional common projection",
+  "notMeasured": "Actual camera,USB/DDS,SDK decoding,recorder,HTTP,sustained timing;parent RSS samples are not a heap bound and exclude helper/native SDK memory",
+  "measurements": [
+    {
+      "mode": "native",
+      "frames": 12,
+      "frameBytes": 4216320,
+      "elapsedMs": 520.59,
+      "framesPerSecond": 23.05,
+      "payloadMiBPerSecond": 92.69,
+      "parentRssBefore": 67493888,
+      "parentRssAfter": 92573696,
+      "parentArrayBuffersAfter": 22564325,
+      "payloadSha256": "b3cc8ff9be9303f9a935d516d6ee7917bf3b0c1109bf875f3442905ee102bcfd",
+      "commonByteCopy": false
+    },
+    {
+      "mode": "common",
+      "frames": 12,
+      "frameBytes": 4216320,
+      "elapsedMs": 520.4,
+      "framesPerSecond": 23.06,
+      "payloadMiBPerSecond": 92.72,
+      "parentRssBefore": 96960512,
+      "parentRssAfter": 92991488,
+      "parentArrayBuffersAfter": 22564325,
+      "payloadSha256": "b3cc8ff9be9303f9a935d516d6ee7917bf3b0c1109bf875f3442905ee102bcfd",
+      "commonByteCopy": false
+    }
+  ],
+  "baseline": {
+    "algorithm": "Uint8Array.from(decodedString,character=>character.charCodeAt(0))",
+    "sameHostAndFrameGeometry": true,
+    "measurements": [
+      {
+        "mode": "native",
+        "frames": 12,
+        "frameBytes": 4216320,
+        "elapsedMs": 3573.73,
+        "framesPerSecond": 3.36,
+        "payloadMiBPerSecond": 13.5
+      },
+      {
+        "mode": "common",
+        "frames": 12,
+        "frameBytes": 4216320,
+        "elapsedMs": 3899.83,
+        "framesPerSecond": 3.08,
+        "payloadMiBPerSecond": 12.37
+      }
+    ],
+    "note": "One observed pre-change synthetic run,not a stable performance threshold or camera measurement."
+  }
+}

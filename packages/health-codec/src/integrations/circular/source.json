@@ -1,0 +1,11 @@
+{
+  "schemaVersion":1,"reviewedAt":"2026-11-01","vendor":"Circular smart rings;not Circular blockchain,Circle wallets or resale services",
+  "sources":[
+    {"url":"https://www.circular-ring.com/professionals","role":"Current business dashboard and CSV offer;API/SDK project-scoped via business contact. Supersedes old unreleased-dashboard wording."},
+    {"url":"https://circular.crisp.help/en/article/do-you-have-any-api-sdk-web-dashboard-integration-riqxgu/","role":"2025-11-24 support article:API/SDK selected projects and Apple/Android syncing. Its dashboard roadmap is historical,not current availability."},
+    {"url":"https://www.circular-ring.com/release-notes","role":"27.61.5 sports-session export;28.44.0 intraday temperature/SpO2/respiration sharing;29.14.2 HRV sync fixes and Women's Health sharing. These do not publish native temperature IDs or an ECG/PPG export contract."},
+    {"url":"https://www.circular-ring.com/user-guide","role":"Current official setup guide;physical model/runtime acceptance remains separate."}
+  ],
+  "routes":{"phoneStores":["healthkit","health-connect"],"businessApi":"approved-project-contract-needed","csv":"exact-production-schema-needed","directBle":"no-verified-open-wire-contract"},
+  "nativeTemperatureTypeInferred":false,"hrvStatisticConverted":false,"rawEcgInferred":false,"physicalValidation":false
+}

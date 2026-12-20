@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-11-03",
+  "repository": "https://github.com/bhaptics/tact-js",
+  "commit": "d68c687cade7a5072cc4be703f7555982fcb9f29",
+  "sdkPackageVersion": "2.1.0",
+  "paths": [
+    "sdk/src/bhaptics_web.d.ts",
+    "sdk/src/bhaptics_web.js",
+    "sdk/src/index.ts",
+    "sdk/src/internal/position.ts",
+    "sdk/package.json",
+    "LICENSE"
+  ],
+  "documentation": [
+    "https://docs.bhaptics.com/sdk/js/references/",
+    "https://docs.bhaptics.com/sdk/js/guide/"
+  ],
+  "license": "bHaptics SDK License Agreement; app obtains and supplies licensed assets. No vendor implementation or assets redistributed.",
+  "route": "Injected initialized raw wasm-bindgen namespace plus external Player; not the lossy default Tact facade and not an independent Player wire decoder.",
+  "nativeExports": 33,
+  "commonPlayback": [
+    "dot",
+    "path",
+    "glove",
+    "event",
+    "loop"
+  ],
+  "nativeOnly": [
+    "DK3 frequency",
+    "Player discovery/launch",
+    "retry",
+    "pause/resume",
+    "global/event stop",
+    "ping",
+    "VSM",
+    "position swap",
+    "other raw playback overloads"
+  ],
+  "limits": {
+    "modelLayouts": "caller-verified assertions; inventory does not establish motorCount or MAC/index mapping",
+    "glove": "position-only output; no SDK index argument",
+    "dk3": "frequency units/range/model contract not established by audited public JS reference",
+    "ownership": "one canonical SDK namespace in one realm; other processes/SDK copies/external clients require app resource coordination",
+    "workerNode": "adapter fixture compatibility only; actual vendor runtime environment not validated",
+    "physicalOutput": false
+  },
+  "validationRefs": [
+    "../../../bhaptics-audit.json",
+    "../../../tests/bhaptics.test.mjs",
+    "../../../../health-codec-node/tests/bhaptics-types.ts"
+  ]
+}

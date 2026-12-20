@@ -1,0 +1,4 @@
+Independent AHAP JSON inspection implementation from Apple's public documentation.
+No Apple SDK, sample source, binary, vendor logo or native runtime is bundled.
+Apple, Core Haptics, UIKit, WatchKit, AppKit and GameController are Apple names.
+Public reference URLs and reviewed snapshot hashes are recorded in source.json.

@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "id": "bids",
+  "name": "BIDS dataset metadata and provenance",
+  "kind": "integration",
+  "guide": "../../../BIDS.md",
+  "routes": [
+    {
+      "kind": "file",
+      "status": "Read-only explicit dataset inventory,451 schema definitions/441 fields/35 entities,strict bounded JSON,inheritance/origins,nearest simple sidecars and inert BIDS URI descriptors;full validator/producer acceptance pending",
+      "sources": [
+        "types.ts",
+        "model.ts",
+        "runtime.ts",
+        "schema.ts",
+        "schema.json",
+        "path.ts",
+        "json.ts",
+        "dataset.ts",
+        "device.ts",
+        "../../files/bids.ts"
+      ],
+      "entrypoints": [
+        "health-codec/files/bids"
+      ]
+    }
+  ],
+  "shared": [
+    {
+      "path": "../../files/binary.ts",
+      "description": "Caller-owned range sources,strict UTF-8 and browser Blob slicing"
+    },
+    {
+      "path": "../../api/index.ts",
+      "description": "Common lifecycle,grouped metadata readings and finite streams"
+    }
+  ],
+  "commonHandles": [
+    {
+      "name": "bidsDevice",
+      "source": "device.ts",
+      "import": "health-codec/files/bids"
+    }
+  ]
+}

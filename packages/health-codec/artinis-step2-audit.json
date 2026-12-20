@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-11-01",
+  "priority": 7,
+  "target": "artinis-depth",
+  "status": "in_progress",
+  "completedSteps": 2,
+  "totalSteps": 3,
+  "adapterImplemented": true,
+  "scope": "Selected Artinis depth2/3:typed observed profile plus host-pinned optional native liblsl and browser gateway setup,subject/tag-scoped canonical standard SNIRF core/readonly HDF5/file HTTP. Full raw/native precision,clocks,probe,measurements,aux/stim/extensions preserved. Shared scoped implementations reused by OBELAB. No proprietary oxy3/oxy4,direct radio,vendor controls,physical/current-model or vendor recording acceptance claim.",
+  "sources": [
+    {
+      "url": "https://artinis.com/oxysoft",
+      "boundary": "Manufacturer live LSL and separate standard recording/export route,not universal channel/metadata/radio contract."
+    },
+    {
+      "url": "https://artinis.com/brite-connect",
+      "boundary": "Manufacturer Brite-family LSL/event/recording route,not all-model direct radio/SDK contract."
+    },
+    {
+      "url": "https://artinis.com/blogpost-all/2021/fnirs-analysis-toolbox-oxysoft",
+      "boundary": "Version-specific acquisition manual accompanies installed/shipped software;processing provenance must be established for actual setup."
+    },
+    {
+      "url": "https://github.com/lpollonini/phoebe/blob/f3baf397486c0cb6d5f89bc8f14420c5f5cc4868/subfunctions/parse_fnirs_channels_oxysoft.m",
+      "commit": "f3baf397486c0cb6d5f89bc8f14420c5f5cc4868",
+      "gitBlob": "074d361b2fe81635c82db33682949c9d9f8c4025",
+      "boundary": "Original-author historical label-assumption consumer inspected only;not copied/executed/packaged or treated as universal vendor contract."
+    },
+    {
+      "url": "https://github.com/fNIRS/snirf/blob/811c16ee730275d196b0ad910157ee632460bd57/snirf_specification.md",
+      "commit": "811c16ee730275d196b0ad910157ee632460bd57",
+      "gitBlob": "bb0e6b559707379905876da42a2d0730557f74ef",
+      "boundary": "Canonical standard SNIRF1.1 shared reader contract;not proprietary Artinis file or current vendor acceptance."
+    }
+  ],
+  "publicEntries": [
+    "health-codec/local/artinis",
+    "health-codec/files/artinis",
+    "health-codec-node/artinis",
+    "health-codec-node/artinis/snirf"
+  ],
+  "native": {
+    "emptySetup": true,
+    "hostPinned": [
+      "libraryPath",
+      "source",
+      "uid",
+      "includeXml",
+      "native limits"
+    ],
+    "oneExistingNativeChild": true,
+    "publisherPinsPreserved": true,
+    "nativeTools": [
+      "read",
+      "readFrame",
+      "clockCorrection",
+      "close"
+    ],
+    "backendLoadedOnImport": false
+  },
+  "gateway": {
+    "emptySetup": true,
+    "hostPinned": [
+      "url",
+      "token",
+      "streamId",
+      "workerUrl"
+    ],
+    "oneExistingBrowserWorker": true,
+    "publisherPinsPreserved": true,
+    "inletHintsOnly": true,
+    "actualBrowserUdpClaim": false,
+    "shutdownAcknowledgment": "browser worker terminates;native/gateway host owns source cleanup and idle lease"
+  },
+  "recording": {
+    "standardVersions": [
+      "1.0",
+      "1.1"
+    ],
+    "expectedSubjectIdRequired": true,
+    "exactTagsOptional": true,
+    "nativeApiSubjectScoped": true,
+    "hostPathAndLimitsFixed": true,
+    "emptyNodeSetup": true,
+    "readonlyWorker": true,
+    "optionalHdf5Lazy": true,
+    "finiteNoPrefetch": true,
+    "rawTimeUnitsAndProcessedTypesPreserved": true,
+    "arbitraryNativeOtherSubjectAccess": false,
+    "proprietaryFormatClaim": false
+  },
+  "shared": {
+    "coreScopedFactory": "packages/health-codec/src/integrations/snirf/scoped-device.ts",
+    "nodePinnedFileFactory": "packages/health-codec-node/src/integrations/snirf/scoped-device.mjs",
+    "families": [
+      "Artinis",
+      "OBELAB"
+    ],
+    "canonicalSnirfErrorIdentity": true
+  },
+  "validation": {
+    "newCoreRouteTests": 8,
+    "sharedCoreRecordingRegressions": 12,
+    "newNodeNativeGatewayTests": 3,
+    "newNodeRecordingHttpTests": 4,
+    "sharedNodeRecordingRegressions": 7,
+    "totalFocusedTests": 34,
+    "strictCoreAndNodeHints": true,
+    "actualInstalledLiblsl": "1.17.7",
+    "syntheticNativeOutlet": true,
+    "gatewayBrowserCodeInOwnedNodeWorker": true,
+    "actualReadonlyHdf5Worker": true,
+    "authenticatedWorkerHttp": true,
+    "fileHashUnchanged": true,
+    "offlineCoreNodeInstall": true,
+    "workspaceLinks": false,
+    "optionalBackendsInstalledByProof": 0,
+    "physicalHardware": false,
+    "vendorRecording": false
+  },
+  "remaining": [
+    "Final source/model/resource/access audit of selected observed LSL and standard recording routes",
+    "Exact proprietary/direct radio/vendor-control/current-model and actual vendor recording contracts remain separate;no label/geometry/processing inference",
+    "Physical/current vendor acceptance remains priority1,last"
+  ],
+  "implementationRefs": [
+    "packages/health-codec/src/integrations/artinis/gateway.ts",
+    "packages/health-codec/src/integrations/artinis/snirf.ts",
+    "packages/health-codec/src/files/artinis.ts",
+    "packages/health-codec/src/integrations/snirf/scoped-device.ts",
+    "packages/health-codec/src/integrations/obelab/snirf.ts",
+    "packages/health-codec/tests/artinis-routes.test.mjs",
+    "packages/health-codec-node/src/artinis.mjs",
+    "packages/health-codec-node/src/artinis.d.ts",
+    "packages/health-codec-node/src/artinis-snirf.mjs",
+    "packages/health-codec-node/src/artinis-snirf.d.ts",
+    "packages/health-codec-node/src/integrations/artinis/device.mjs",
+    "packages/health-codec-node/src/integrations/artinis/snirf.mjs",
+    "packages/health-codec-node/src/integrations/snirf/scoped-device.mjs",
+    "packages/health-codec-node/src/integrations/obelab/snirf.mjs",
+    "packages/health-codec-node/tests/artinis-native.test.mjs",
+    "packages/health-codec-node/tests/artinis-snirf.test.mjs",
+    "packages/health-codec-node/tests/artinis-snirf-http-proof.mjs",
+    "packages/health-codec-node/tests/artinis-snirf-server-fixture.mjs",
+    "packages/health-codec-node/tests/artinis-types.ts",
+    "packages/health-codec-node/tests/artinis-installed-proof.mjs",
+    "packages/health-codec-node/scripts/check-artinis-installed.mjs",
+    "packages/health-codec/scripts/check-artinis-routes-audit.mjs",
+    "packages/health-codec/artinis-step2-audit.json"
+  ]
+}

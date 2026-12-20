@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "id": "wahoo",
+  "name": "wahoo",
+  "kind": "integration",
+  "guide": "../../../WAHOO.md",
+  "routes": [
+    {
+      "kind": "cloud",
+      "status": "implemented",
+      "sources": [
+        "cloud/expected-wahoo.ts",
+        "cloud/wahoo.ts",
+        "device.ts"
+      ],
+      "entrypoints": [
+        "health-codec/cloud/wahoo"
+      ]
+    }
+  ],
+  "shared": [],
+  "commonHandles": [
+    {
+      "name": "wahooDevice",
+      "source": "device.ts",
+      "import": "health-codec/api/sources"
+    }
+  ]
+}

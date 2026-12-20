@@ -1,0 +1,12 @@
+Ultraleap Haptics SDK and hardware names belong to Ultraleap Limited.
+The separately obtained SDK4.1.1 declares Copyright (C) 2023 Ultraleap Limited.
+Its headers/examples and the STRATOS research example have vendor-specific terms.
+The download page and EULA govern vendor software use;commercial/public deployment
+and redistribution rights are not granted by health-codec.
+
+This package contains independently written packed-data readers and factual
+declaration/enum/layout/source manifests. It redistributes no vendor header,
+implementation,library,firmware,installer,example body or license document.
+The optional compile-only/reference probe requires the user's separately supplied
+pinned headers and executes only our own layout/vector program,without linking or
+executing a vendor library or opening any hardware.

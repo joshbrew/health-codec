@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-11-03",
+  "scope": "Android/Wear selected source baseline complete:6/6 stages. One canonical UI/direct/manager WebView transport with protocol-bound tokens/IDs/credits,large actuator messages on the existing native worker,main-thread delivery,exact-origin/top-frame handoff,focus/detach/lifecycle scopes and one binding per session. SDK/Binder calls no longer hold the admission/lifecycle lock. Typed minimal common/native APIs,all effect/query families,raw IEEE754/long/null/order/Duration fidelity,explicit native opt-in demo.23 new/188 Android JS checks plus13 JSON-consumer regressions,91 host-JVM vectors (83 pure and8 actual worker scheduling using isolated test-only ABI substitutes),strict319factory consumers,SDK37.2/D8,desktop browser/worker/iframe and core-only offline install checks. No SDK/backend installed or shipped;no Gradle/Android runtime/physical output claim. Platform6/8;next Windows,then Meta/OpenXR and parent final review.",
+  "sdkCompiled": true,
+  "dexCompiled": true,
+  "androidRuntimeExecuted": false,
+  "physicalAndroid": false,
+  "gradleLibraryBuild": false,
+  "workItems": [
+    {
+      "id": "view-feedback",
+      "status": "implemented",
+      "scope": "21 public UI cues,SDK gates,raw native flags/boolean,host policy,receiver expiry/native clocks,shared bounded owner and optional Java host. SDK37.0/DEX26 compilation passes;runtime/device acceptance unverified."
+    },
+    {
+      "id": "native-frame-transport",
+      "status": "implemented",
+      "scope": "Stock exact-origin main-frame token/ready port handoff,bounded strict JSON/IDs/credits,SDK lifecycle/late setup fences,typed concrete ports,desktop browser/worker checks and SDK/D8-checked native app example. Android runtime/output acceptance remains priority1,last."
+    },
+    {
+      "id": "vibrator-effects",
+      "status": "implemented",
+      "scope": "One-shot/waveform/all4 predefined/all8 primitive/repeating effects;SDK gates;raw ordered support/durations and Android30 reliability;audio/vibration namespaces;native worker/process lease/lifecycle/expiry/cancel cleanup;typed common/native handles. Injected or explicit protocol-bound stock actuator WebView transport. SDK/D8 source compiled,Android runtime/output unverified."
+    },
+    {
+      "id": "multi-vibrator",
+      "status": "implemented",
+      "scope": "SDK31 manager discovery/default and per-ID capabilities/support queries,native all/parallel effects,manager-specific attributes,shared direct/manager worker and process lease,exact topology/generation/expiry/cancel gates,typed common/native handles.31 new/128 focused JS and10 real shared-lease JVM checks;SDK37/D8 source compiled. Injected or stock actuator WebView transport;Android runtime/output unverified."
+    },
+    {
+      "id": "envelopes-timeline",
+      "status": "implemented",
+      "scope": "SDK36 Basic/Waveform envelopes,native frequency/envelope limits/interpolation/ranges;SDK37.2 Builder copy/addPreset/addEnvelope/addEvents/getEvents/setRepeatingEffect and native preset support/Duration fields. Private SDK_INT_FULL gates,depth/aggregate budgets,NaN/Infinity/64-bit precision retained in canonical transport.37 new/165 focused JS checks,12 new real JVM number vectors,actual stable SDK37.2/D8/API metadata checked;runtime/output unverified."
+    },
+    {
+      "id": "android-final-review",
+      "status": "implemented",
+      "scope": "Android/Wear selected source baseline complete:6/6 stages. One canonical UI/direct/manager WebView transport with protocol-bound tokens/IDs/credits,large actuator messages on the existing native worker,main-thread delivery,exact-origin/top-frame handoff,focus/detach/lifecycle scopes and one binding per session. SDK/Binder calls no longer hold the admission/lifecycle lock. Typed minimal common/native APIs,all effect/query families,raw IEEE754/long/null/order/Duration fidelity,explicit native opt-in demo.23 new/188 Android JS checks plus13 JSON-consumer regressions,91 host-JVM vectors (83 pure and8 actual worker scheduling using isolated test-only ABI substitutes),strict319factory consumers,SDK37.2/D8,desktop browser/worker/iframe and core-only offline install checks. No SDK/backend installed or shipped;no Gradle/Android runtime/physical output claim. Platform6/8;next Windows,then Meta/OpenXR and parent final review."
+    }
+  ],
+  "ownedSourceHashes": {
+    "ACTUATOR-WEBVIEW.md": "89994b1acc5f6a3fd9cf8c111fe95dd0717662186bb5f6fba64ec17f906f6a96",
+    "build.gradle": "7099aefaacd5cd195945ea4591c067b9db835c423a8d395ca153ed6cefea6dfa",
+    "ENVELOPES.md": "65b96a009b562c17cb68f933c0c40e0e6035b603f64c8ce564eec332cd332fed",
+    "example/app/build.gradle": "ab19d53ff986ef94499e541a8d2fe26a9d0419132c6a4c5cd630481e3be64211",
+    "example/app/src/main/AndroidManifest.xml": "2defe3483d2eab7d6d644970badae9dc7cfaa08739050ba4ea878d5d22e0d7ef",
+    "example/app/src/main/java/org/healthcodec/haptics/demo/ActuatorDemoActivity.java": "bbd05eac26c3f321628eb9c8155a0b477690198bf75190485b5fecbead13ca82",
+    "example/app/src/main/java/org/healthcodec/haptics/demo/HapticsDemoActivity.java": "a6160cdb798ddd0ac81b967b16bf7b548704ffdfd579208210763abc358382a7",
+    "example/vibrator/AndroidManifest.xml": "ee35eff79b2f3fb85eefe997c98f35ef483559d43a3639e5c0800b4d6965f384",
+    "example/web/actuator.html": "f466373aec8448d2dd2c7cdf822f75f4629e62e7ec6f002b0b3f444a96dda4ca",
+    "example/web/actuator.ts": "4bf79c1645c199aace9272d4747680f41572c023184a5289ecbca900e286dc38",
+    "example/web/demo.ts": "69c12ab70265ca4255b38cb6391ec61ee98191061d38f3ca65ceef0fa1070f92",
+    "example/web/index.html": "11a5096039482f45af430d64bd30641692b8ba697c38d7e98b454d65271e9375",
+    "example/web/tsconfig.json": "dde731c03549cf46530680859902f81b49643ba96a91e813b4ad6302ecdfdaae",
+    "MANAGER.md": "48c4aae560de6723523900bec02207baf7a6d9a500f1251f7bf6054e8be0b578",
+    "NOTICE": "402b7d7419ce6afcc6b2732f9568b4be7e596673e47922a09b0d5b3110762835",
+    "package.json": "3404074be28112b1defbff06112237f2304b65e592a893d4ee356db2c6344ee4",
+    "README.md": "fd67fec10975537fbb8752a1a88755f43e2a93f1bdc3e1a251749272d36a31e3",
+    "scripts/build-demo.mjs": "e5e2bada9592f4a4d4d922dfda89e0f3115eae8836d283c5c478e402feb9805d",
+    "scripts/check-package.mjs": "73cff3384d5c1aa6034bc39bd3073716d5cf697f5142fcdc657fefc1c3140af3",
+    "scripts/check-sdk.mjs": "79a1c782af7849360547957f35ae89b65e6a9b5cba019a0fb85ebe2cced91802",
+    "src/main/AndroidManifest.xml": "343d5be1ac17cdd45d1a2f2ddc616c509290e655869125a9422a96d88aa66066",
+    "src/main/java/org/healthcodec/haptics/ActuatorLease.java": "eab049acfb71f08d52f9d5a240a8429b53fe72db97810e5e1cefb8b97b278ced",
+    "src/main/java/org/healthcodec/haptics/AndroidActuatorSession.java": "7dd4800d3c5af954e3b35f64dcb0769944a3879776e50b1a82feacb161d9181b",
+    "src/main/java/org/healthcodec/haptics/AndroidActuatorWebView.java": "55c2c807678dcbc1000db9aed7bd23d28a835692e8c8281074c9b47e0d42d978",
+    "src/main/java/org/healthcodec/haptics/AndroidVibratorManagerSession.java": "cd4aac67bd81773a8ad90e67db5dc966323e4d9497d2fe6cce6a322a9aa1c3d6",
+    "src/main/java/org/healthcodec/haptics/AndroidVibratorSession.java": "a608cb0c7f781560940b1484e0eb9d1333a57f9dcebb193cb7024bf349073ff0",
+    "src/main/java/org/healthcodec/haptics/AndroidViewFeedbackSession.java": "92e59fbc72be56ad50ecc538a00e0c64ca97152e4b3c0bc7dcd059712f7eee86",
+    "src/main/java/org/healthcodec/haptics/AndroidViewFeedbackWebView.java": "14319db547546d7e96ec7d507580be78b0d13240401a7dfa6bc2d1833a77e048",
+    "src/main/java/org/healthcodec/haptics/HapticsNativeNumbers.java": "3ab56d78c3507ad70ce119e6997b42c7f48e7f8505f9fb1c32d849f13e41ee86",
+    "src/main/java/org/healthcodec/haptics/HapticsPortJson.java": "72548ba788d962bff545359786dd10606463ad6ab9064e3fa566944e79f8b2aa",
+    "src/main/java/org/healthcodec/haptics/HapticsWebViewChannel.java": "9573827ae7f411478b76217878548b7b6dc7c107d77272397962f003ef296f86",
+    "src/main/java/org/healthcodec/haptics/HapticsWireHeader.java": "3673ffe2eb36aa668f4f5202a82b4c143e00f54974eda9560af7b8493ef5a376",
+    "src/main/java/org/healthcodec/haptics/VibratorCapabilities.java": "de8de73790f520ec31b7307ee3a54673998834cc48676fb487041d535d2b7da0",
+    "src/main/java/org/healthcodec/haptics/VibratorEffectSpec.java": "11725179e9e87876993ead86bfab96cd9e229cb0a3a5d9453fe30df18c550989",
+    "src/main/java/org/healthcodec/haptics/VibratorEnvelopeSpec.java": "b4e4687b1a1957d0ff5174f7fb483e63d5b01bfc0f81985025a618836808621e",
+    "src/main/java/org/healthcodec/haptics/VibratorFrequencyQueries.java": "b0ac08a1069b2f604ba07af682cdfe93ede717ce0d937a11f31ec1b49dccf0af",
+    "src/main/java/org/healthcodec/haptics/ViewFeedbackCatalog.java": "a2ec19bea42eb6b18355ac3de7dc5ba9f85737ebe89d99aeb88e5ede24549b0f",
+    "tests/jvm-shims/android/content/Context.java": "4469635ea08d1c6115e66232840100ed4454aa6cdcf6fc3e94178b80d7c3b250",
+    "tests/jvm-shims/android/os/Build.java": "8c8996eb3440f11796cb0fd6ab18b5bd8dfabcba9da53de8cb782ecc610e4bf5",
+    "tests/jvm-shims/android/os/SystemClock.java": "ba816683f22485134d7411737f4a1bee57d4c56c465c1f33943c71dd554ba103",
+    "tests/jvm-shims/org/json/JSONObject.java": "5895009ef4c8667c892337c9f2a585f6efc4472731c619b51d868cc1d8287b13",
+    "tests/jvm-shims/README.md": "a1338c02b4146de2ed81aa2303fc9f71130378de3949b47919f2442a97db5b8d",
+    "tests/org/healthcodec/haptics/ActuatorLeaseChecks.java": "7e85e7ef37e6c375f0de89ff1a6cc811b270aec0a3752dfc04a9643b84366a94",
+    "tests/org/healthcodec/haptics/ActuatorWorkerChecks.java": "0520ff0b757441c46e014a2c08ee701b59143c137c5298b8f04ecc7970d7d1bc",
+    "tests/org/healthcodec/haptics/NativeNumberChecks.java": "aa607342f8cdc4e589d18c0ca44ee095d85bf4792838330d7f61000a85ce5419",
+    "tests/org/healthcodec/haptics/PortJsonChecks.java": "dd7e82e35d69f554bf45e955ba943c883c3b4182e39c8a4202c0055e4efa9bb8",
+    "tests/org/healthcodec/haptics/WireChecks.java": "8c31df9449a441651ab8e16cf63ed7d142f7f1fda7a56321e58a8114daab9c8d",
+    "VIBRATOR.md": "247d63528bd7276db3aa726c21c1ea0d0e4c65dfe4e4dca27467de053ac29c78",
+    "WEBVIEW.md": "d53bf33f513a935b89bcc82331615d71921b5b136cd269436a1ccce93f2dfe90"
+  },
+  "frameTransportSourceImplemented": true,
+  "directVibratorSourceImplemented": true,
+  "managerSourceImplemented": true,
+  "envelopeSourceImplemented": true,
+  "selectedBaselineComplete": true,
+  "finalReviewSourceImplemented": true,
+  "actuatorTransportSourceImplemented": true
+}

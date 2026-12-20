@@ -1,0 +1,4 @@
+Independent implementation using Android's public UI feedback and actuator APIs.
+No Android SDK,AndroidX,Google Play services,Capacitor,vendor source,logo or compiled binary is bundled.
+Android and Wear OS are Google names. Installed SDK signatures/constants are used only for local checks.
+Java/DEX compilation is not Android runtime,device or physical-output acceptance.

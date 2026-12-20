@@ -1,0 +1,138 @@
+# Huawei Health Service Kit
+
+<!-- generated overview -->
+
+[Driver directory](../README.md#watches-and-rings) · [Guide](../../../HUAWEI.md) · [Manifest](integration.json) · [Backend setup](../../../BACKENDS.md)
+
+**Health Service Kit REST, OAuth and subscriptions**
+
+Public-spec read/poll implementation. Vendor approval, scopes, region and live-account acceptance pending.
+
+~~~js
+import { huaweiDevice } from "health-codec/api/sources"
+~~~
+
+<!-- end overview -->
+
+See [HUAWEI.md](../../../HUAWEI.md) for public cloud reads, expected native schemas, scoped OAuth/polling, enterprise subscription controls and validation gates. [integration.json](integration.json) gives canonical source/protocol pointers.
+
+Cloud implementation lives in `cloud/`; the common handle is [device.ts](device.ts). There is no direct native HarmonyOS, proprietary watch BLE or live raw-PPG adapter in this folder. Access approval, region, account and model validation remain explicit.
+
+<!-- generated driver guide -->
+
+## Huawei Health Service Kit
+
+`health-codec/cloud/huawei` is an independent implementation of the public **v2 cloud** contracts reviewed on 2026-10-23. It supplies 23 typed reads, confidential OAuth, owner-bound polling snapshots, enterprise subscription lifecycle helpers, and notification verification. No Huawei SDK, older health-codec package, vendor credential, or automatic timer is bundled.
+
+The [coverage inventory](../../../huawei-coverage.json) records the reviewed endpoints, schema evidence, known ambiguities, bounds and acceptance gates. This is an implemented public-spec adapter, **not live approval or physical Watch/Band certification**. Native HarmonyOS/Android sensor APIs, direct Huawei BLE and raw watch PPG streaming are separate unimplemented routes. HONOR devices are not assumed to use Huawei's API.
+
+## A familiar handle
+
+```js
+import { createHuaweiClient } from 'health-codec/cloud/huawei';
+import { huaweiDevice } from 'health-codec/api/sources';
+import { createHealthApi } from 'health-codec/api';
+
+// Run on your authenticated backend. The host owns the token and bounded transport.
+const client = createHuaweiClient({
+  request: boundedHostRequest, accessToken, clientId, appVersion: 'and_wear_1.0.0'
+});
+const watch = await createHealthApi({ watch: huaweiDevice(client) }).start('watch');
+try {
+  const sleep = await watch.getSleep({ fromMs, toMs });
+  await saveForAuthorizedParticipant(sleep.raw.data.healthRecords);
+  // Native methods and all provider fields remain available:
+  const latest = await watch.api.samples.latest(['com.huawei.heart_rate_variability']);
+  await saveNativeEnvelope(latest);
+} finally { await watch.disconnect(); }
+```
+
+Application functions, credentials, identities and time ranges above are supplied by the host. `boundedHostRequest` implements the [CloudContext request contract](../../../src/cloud/types.ts): fixed approved origins, deadlines, response-byte limits, redirects/cookies disabled, lower-case response headers, quota accounting, cancellation, and `lossless-integers` JSON parsing. The existing cloud engine supplies this transport within provider operations. Never proxy arbitrary URLs or put the client secret in browser code. The [offline example](../../../examples/huawei.mjs) runs without an account.
+
+Common getters are `getSleep`, `getHeartRate`, `getHrv`, `getSteps`, `getGlucose`, `getWeight`, `getBloodPressure`, `getOxygenSaturation`, `getTemperature`, `getEcg`, `getRespiration`, `getActivity`, `getProfile` and `getDevices`. They retain the **native body and response headers** in `data`/`raw`. Setup activates an already configured client; it does not silently sign in or grant scopes. `getDevices` returns data collectors, which can represent a phone, app or derived source rather than one physical sensor. `getSleep` requests the sleep record and related sleep-state detail. Other sample getters use Huawei's native convergence query; they do not claim untouched hardware samples.
+
+## Native read tree
+
+All paths below are relative to `https://health-api.cloud.huawei.com/healthkit/v2`. GET is used except where indicated. Returned keys, zeroes, unknown extensions, original metadata JSON strings, units, source collectors and deletion lists remain unchanged.
+
+| Method | Native path | Result / query notes |
+| --- | --- | --- |
+| `collectors.list` | `/dataCollectors` | `dataCollector[]`, optional native cursor and data-type selector |
+| `collectors.get` | `/dataCollectors/{id}` | `DataCollector` with app/device/type metadata |
+| `samples.get` | `/dataCollectors/{id}/sampleSets/{startNs}-{endNs}` | Collector sample page; up to 2000 points, native cursor |
+| `samples.history` | `/dataCollectors/{id}/sampleSets/history` | Inserted/deleted native points; up to 1000, terminal cursor retained |
+| `samples.details` | POST `/sampleSet:polymerize` | `group[]`; at most 20 selectors and a 30-day window |
+| `samples.statistics` | POST `/sampleSet:polymerize` | Native statistics; 31-day window, interval or calendar grouping |
+| `samples.daily` | POST `/sampleSet:dailyPolymerize` | Explicit `yyyyMMdd`, fixed-offset timezone and selected types |
+| `samples.latest` | `/sampleSets/latestSamplePoint` | Type-keyed point map; missing types remain absent |
+| `samples.dailyActivity` | POST `/sampleSet:dailyActivitySummary` | Native daily activity; Huawei Health >=14.0.8.300 |
+| `activities.list` | `/activityRecords` | Workouts, deletions, `hasMoreData`, cursor; source/detail/type filters |
+| `healthRecords.list` | `/healthRecords` | Type-specific records with optional related sample sets |
+| `healthRecords.forCollector` | `/dataCollectors/{id}/healthRecords` | Nanosecond window, limit and native cursor |
+| `profile.privacy` | `/profile/privacyRecords` | Native opinion 1/2/3; distinguishes Health-app authorization |
+| `profile.scopes` | `/consents/{clientId}` | Native localized scope description/authorization envelope |
+| `profile.basic` | `/user/basicInfos` | Gender and optional age; requires its separate personal scope |
+| `goals` | `/sampleConfigs?type=9002&id=...` | Step, calorie, duration or active-hour goal |
+| `subscriptions.list` | `/subscriptions` | Existing subscription records; retains both documented envelope forms |
+| `subscriptions.achievements` | `/subscriptions/{id}/achievedRecord` | Scenario-goal results; requires an existing scenario subscription |
+| `sync.latest` | `/cloudSyncMessages/receipts?dataType=all` | Native sync receipt; wait at least 5 minutes between calls |
+| `performance.latest` | `/athleticPerformance/latest` | Running ability/condition/fitness/fatigue and predicted times; special access |
+| `performance.history` | `/athleticPerformance` | Day-keyed performance values; explicit timezone, up to 31 days |
+| `trends.get` | `/healthTrends` | Native trend reports; special access, documented language `zh-CN` |
+| `reports.get` | `/sportReports` | Personal/cumulative sport scores; special access |
+
+The native latest-point reference lists heart rate, BP, SpO2, glucose, weight, height, stress, VO2max, temperature and ECG details; newer type guides also describe latest HRV. This discrepancy is retained as an acceptance gate. Passing a catalog type does not establish its availability on every endpoint/device. No medical interpretation is added to native scores, ECG fields, glucose or trends.
+
+### Time, field and schema hints
+
+Activity and convergence-query windows use **milliseconds**. Collector sample sets and health-record windows use **19-digit nanoseconds**. `huaweiNanoseconds(ms)` performs exact BigInt conversion, and native nanosecond inputs accept string/BigInt only. Do not multiply milliseconds as a floating-point Number. The transport preserves unsafe JSON integers as decimal strings; already rounded numbers in native long fields are rejected. No epoch, time-zone, physiological-unit or sampling-rate inference occurs.
+
+The adapter declares 50 shared native models and 104 public data types with 454 named fields. [Runtime metadata](../../../src/integrations/huawei/cloud/data-types.ts) contains native field types, units, guide links and documented read-scope candidates. These metadata scopes are **not** an inferred AND grant rule. `HuaweiFieldName<Type>` narrows field names, and `samples.latest([...])` plus `healthRecords.list({dataType: ...})` narrow known native value names while preserving numeric slots and custom-type access. Other record/summary/deletion shapes retain their concrete declared fields and unknown extensions.
+
+Examples include RMSSD HRV, finger-prick/continuous glucose, BP, SpO2, ECG details/records, body versus skin temperature, sleep breathing, menstrual/reproductive records, exercise kinetics and source metadata. Availability is conditional on approved scopes, user grants, app/version, region and exact model. The catalog contains no model certification or permission entitlement.
+
+Public-reference ambiguities are explicit: subscription tables use a wrapper but examples use an array; the sample-set table requires `timeZone` while duration examples omit it; health-record endpoint tables link a plural wrapper but examples contain direct records; `ScopeLangItem.appName` is declared Long; `MessageResp` is referenced but absent from the common-model page. The code preserves wire data and avoids inventing undocumented receipt fields. Types describe audited expected output; they are not a full schema validator for every proprietary extension.
+
+## Login, refresh and scheduled history
+
+Huawei application approval and selected read scopes are required before real access. Individual and enterprise application routes are documented; subscription notifications additionally require an **enterprise** developer account and registered/tested callback. The library performs no developer registration or consent on the user's behalf.
+
+```js
+import { createHuaweiProvider } from 'health-codec/cloud/huawei';
+import { createCloudEngine } from 'health-codec/cloud';
+
+const sleepScope = 'https://www.huawei.com/healthkit/sleep.read';
+const provider = createHuaweiProvider({
+  clientId, clientSecret, redirectUri, appVersion: 'and_wear_1.0.0',
+  scopes: [sleepScope], historyStartMs,
+  feeds: [{ metric: 'sleep', kind: 'health-records',
+    dataType: 'com.huawei.health.record.sleep', scopes: [sleepScope] }]
+});
+const cloud = createCloudEngine({ providers: [provider], store, authorize });
+const login = await cloud.beginAuthorization({ principalId, target });
+// Send login.authorizationUrl to the user; complete the one-use authenticated callback.
+```
+
+Use the existing [cloud engine workflow](../../../CLOUD.md) to finish authorization, schedule selected metrics, read records and stop the engine/store. Store and authorization policy are host-owned. Engine HTTP/storage can use the existing workers and server routes; no worker/timer is created per participant or per API call.
+
+`createHuaweiOAuth` supplies the same confidential exchange/refresh flow for custom hosts. Authorization requests include `openid` and `access_type=offline`. Token forms use the official login endpoint. Token-info requests authenticate the app ID and app-scoped OpenID, rather than trusting an arbitrary target user or decoding an unverified ID token. Granted scopes cannot exceed the requested ceiling. A rotating refresh result reaches durable engine storage **before** the next token-info request, after which identity and scope are reverified. The public confidential reference does not document S256, so the provider declares that limitation explicitly rather than retrying an undocumented browser flow. This adapter does not implement carrier-specific server discovery or login-free native SDK authorization.
+
+Polling feeds support `samples` (converged detail), `health-records`, and `activities`, with explicit required scopes and native type/filter settings. Other native reads remain available on `.api` for the host's specific workflows. Defaults are one-day windows, seven-day overlap, 15-minute minimum cycles, 10,000 native requests per cycle, two concurrent jobs, and conservative app/account request budgets. These budgets are host safeguards, not published Huawei quotas. Pass a stable history floor; changing it or feed predicates requires explicit reconciliation. Historical access may be narrower than the requested range according to the account/app's actual history entitlement.
+
+Each query window produces native response parts and a completion manifest. `assembleHuaweiWindows(records)` exposes a window only when every part matches its manifest's reconciliation cycle. Capacity responses trigger bounded window bisection down to one second, and activity cursors cannot repeat. Hidden nested sample cursors fail rather than claiming complete history. Body size, page count and cursor count/length remain bounded; no record-ID cache or fabricated native IDs are needed. Native delete lists are retained inside snapshots. They are not converted to guessed sample tombstones or deduplicated across overlapping native windows. This is a bounded observation archive, not a promise of a complete deletion-aware mirror: use explicit collector `samples.history` for its native change log and reconcile older history when needed.
+
+## Enterprise notifications
+
+`createHuaweiSubscriptions({request, accessToken, clientId, appVersion})` separates explicit `register({subscriberId,eventTypes})` and `remove(subscriptionId)` from the read client. It requires the host's approved enterprise subscriber and authorized user token. No health-data write/delete API is exposed by this helper. Its scenario-goal configuration uses the shared native goal models; live scenario registration remains unvalidated.
+
+Huawei's published HMAC signs the concatenated **OpenID, event type and event time**, using a Base64-decoded subscriber secret. It does not sign the complete JSON. `createHuaweiNotificationVerifier` returns only that verified tuple, enforces configured event types, exact Base64, bounded bytes and freshness, and excludes unsigned metadata/subscription/object/deletion fields. The provider's optional `notifications.events` map translates approved signed event types to existing feed metrics. The encrypted engine deduplicates the tuple and rechecks current account ownership/grants before enqueueing history reconciliation. An attacker changing unsigned metadata cannot inject measurements or targeted deletes. HTTP controllers should acknowledge according to Huawei's documented callback contract after verification/enqueue succeeds.
+
+Scenario-array goal notifications use a different body and are not accepted by this tuple verifier. Query `subscriptions.achievements` under an authenticated account instead. Remote cancellation/user-deletion callbacks are not treated as signed clinical records or automatically converted to local destructive actions.
+
+## Validation and remaining acceptance
+
+32 focused Huawei checks pass, including all 23 native read branches, exact integer clocks, generic/native handles, malformed queries, OAuth app/subject/scope binding, refresh ordering, bounded snapshots, signed-tuple tampering/freshness and subscription lifecycle shapes. Three checks use the actual encrypted Node worker store and CloudEngine to verify participant access, rotated-token persistence order, callback deduplication and withdrawn host authorization. Synthetic requests contact no vendor, account, callback or physical device.
+
+Live Huawei developer approval, scope/history/region entitlements, Watch/Band sync, real token refresh, proprietary score access, enterprise callbacks, scenario-goal registration and native platform/radio behavior remain unvalidated. No claim is made that every named sensor is physically present or readable on every watch. No full-repository test run, credentials or automatic account polling is installed by this increment.
+
+Primary references: [current REST index](https://developer.huawei.com/consumer/en/doc/HMSCore-References/api_server-0000001050116803), [common models](https://developer.huawei.com/consumer/en/doc/HMSCore-References/data-model-0000001054556973), [authentication](https://developer.huawei.com/consumer/en/doc/HMSCore-Guides/auth-example-0000001054581058), [token exchange](https://developer.huawei.com/consumer/en/doc/HMSCore-References/account-obtain-token_hms_reference-0000001050048618), [token identity](https://developer.huawei.com/consumer/en/doc/HMSCore-References/account-gettokeninfo-0000001050050585), [subscription setup](https://developer.huawei.com/consumer/en/doc/HMSCore-Guides/subscription-0000001078496860), [signature contract](https://developer.huawei.com/consumer/en/doc/HMSCore-References/subscriber-event-0000001076878214), and the per-type links in `huaweiDataTypes`.

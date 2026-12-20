@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "id": "arrus",
+  "name": "ARRUS ultrasound RF/IQ host-output bridge",
+  "kind": "integration",
+  "guide": "../../../ARRUS.md",
+  "routes": [
+    {
+      "kind": "codec",
+      "status": "Independent browser/worker RF/IQ envelope,6 dtypes,explicit shapes/axes,typed native metadata and demand-driven reader;not an ARRUS-native protocol or scanner control",
+      "sources": [
+        "types.ts",
+        "metadata.ts",
+        "codec.ts",
+        "stream.ts",
+        "device.ts",
+        "../../clinical/arrus.ts"
+      ],
+      "entrypoints": [
+        "health-codec/clinical/arrus"
+      ]
+    },
+    {
+      "kind": "native",
+      "status": "Built-in paused TCP/verified TLS,accepted socket and optional explicit Python CPU exporter with bounded writer thread and release policy;synthetic NumPy/worker only,actual ARRUS/hardware/GPU acceptance pending",
+      "sources": [
+        "../../../../health-codec-node/src/arrus.mjs",
+        "../../../../health-codec-node/src/arrus.d.ts",
+        "../../../../health-codec-node/src/integrations/arrus/client.mjs",
+        "../../../../health-codec-node/src/integrations/arrus/health_codec_arrus.py"
+      ],
+      "entrypoints": [
+        "health-codec-node/arrus"
+      ]
+    }
+  ],
+  "shared": [
+    {
+      "path": "../../api/index.ts",
+      "description": "Familiar getImaging/stream lifecycle,canonical native api and exact data/raw payloads"
+    },
+    {
+      "path": "../../../../health-codec-node/src/server.mjs",
+      "description": "Existing explicitly configured authenticated owner/device worker HTTP service"
+    }
+  ],
+  "commonHandles": [
+    {
+      "name": "arrusDevice",
+      "source": "device.ts",
+      "import": "health-codec/clinical/arrus"
+    },
+    {
+      "name": "arrusDevice",
+      "source": "../../../../health-codec-node/src/integrations/arrus/client.mjs",
+      "import": "health-codec-node/arrus"
+    }
+  ]
+}

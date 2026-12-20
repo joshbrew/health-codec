@@ -1,0 +1,4 @@
+import{writeFile}from'node:fs/promises';import{runInstalledPackageProof}from'../../health-codec-node/scripts/installed-package-proof.mjs';
+import{fileURLToPath}from'node:url';
+process.env.HEALTH_CODEC_TYPESCRIPT_PATH=fileURLToPath(new URL('../node_modules/typescript/bin/tsc',import.meta.url));
+const r=await runInstalledPackageProof({name:'aranet',packages:['health-codec'],testRoot:new URL('../tests/',import.meta.url),files:[['aranet-installed.mjs','proof.mjs'],['aranet-final-proof.mjs','aranet-final-proof.mjs'],['aranet-control-fixture.mjs','aranet-control-fixture.mjs'],['aranet-history-proof.mjs','aranet-history-proof.mjs'],['aranet-history-fixture.mjs','aranet-history-fixture.mjs'],['aranet-proof.mjs','aranet-proof.mjs'],['aranet-fixture.mjs','aranet-fixture.mjs'],['consumer-aranet.ts','consumer.ts']]});if(process.argv[2])await writeFile(process.argv[2],JSON.stringify(r,null,2)+'\n');console.log(JSON.stringify(r));

@@ -1,0 +1,27 @@
+{
+  "schemaVersion":1,"reviewedAt":"2026-11-02","integration":"esphome","contractVersion":"2026.10.1",
+  "scope":"Step2/4:independent selected read-only fetch/SSE state/configuration-ping/sorting and opt-in raw logs;23 current native entity schemas shared with owned web codec. No TCP/Noise,firmware control or physical acceptance inferred.",
+  "sources":[
+    {"role":"Official web API events and current entity identifiers","url":"https://esphome.io/web-api/"},
+    {"role":"Pinned initial full configuration,state-detail-to-state rewrite,periodic uptime pings,sorting groups and raw logger message serialization","url":"https://github.com/esphome/esphome/blob/2026.10.1/esphome/components/web_server/web_server.cpp","ref":"2026.10.1"},
+    {"role":"Pinned IDF SSE event/data/id/retry framing and logger wire behavior","url":"https://github.com/esphome/esphome/blob/2026.10.1/esphome/components/web_server_idf/web_server_idf.cpp","ref":"2026.10.1"},
+    {"role":"Enablement,authentication,expose_log,CORS/private-network configuration","url":"https://esphome.io/components/web_server/"},
+    {"role":"UTF8/BOM,CR/LF,field parsing,data joining,id inheritance and EOF semantics","url":"https://html.spec.whatwg.org/multipage/server-sent-events.html#parsing-an-event-stream"}
+  ],
+  "contractNotes":[
+    "One GET /events fetch;no EventSource,automatic reconnect,Last-Event-ID,retry scheduler or replay archive",
+    "Initial ping carries title/comment/ota/log/lang/uptime;later ping carries native uptime seconds. Ready is configuration receipt,not completion of selected initial states",
+    "Firmware state_detail_all is rewritten to state on the wire;no separate detail event or initial-state-complete marker is invented",
+    "Current state IDs use exact domain/name or domain/device/name;23 native domain schemas and selectors remain shared,not copied",
+    "Native IDs may be repeated millis counters;retry is only a hint. No unique event cursor,UTC or resume support is inferred",
+    "Detail metadata is retained separately from latest state;no unit/name fields merged into state-only raw payloads",
+    "sorting_group carries name and numeric sorting_weight;log is raw text including ANSI/multiline content,with no separate native level/tag field",
+    "Client selection and includeLogs filter cache/delivery only;firmware still sends its exposed stream. They are not server-side permissions or network redaction",
+    "Logs default off,no log archive. Unknown events ignored unless opted in. No invented waveform rate or medical semantics from scalar values",
+    "Strict UTF8 decoding rejects invalid native bytes rather than replacement;owned raw complete frame retains BOM/comments/line endings/unknown fields",
+    "One bounded grown frame buffer,owned bounded reader chunks,bounded expanded selected cache and asynchronous callback credits;periodic task yields preserve timers",
+    "One pinned host authorization challenge,credential/config startup deadline,idle deadline and bounded idempotent close;late host results cannot reopen acquisition"
+  ],
+  "distribution":{"independentImplementation":true,"upstreamSourceBundled":false,"firmwareBundled":false,"requiredThirdPartyRuntime":false,"nativeTcpNoiseForced":false,"webGetClientForced":false},
+  "remaining":["Step3 independently optional native TCP/Noise/protobuf data/API access","Step4 final source/model/permission/setup/backend review","Physical ESPHome/configured sensors/firmware/auth/TLS/CORS/private-network/sustained-throughput acceptance priority1,last"]
+}

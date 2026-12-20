@@ -1,0 +1,1181 @@
+{
+  "provider": "WHOOP",
+  "reviewed": "2026-10-21",
+  "version": "Current V2 consumer and separate healthcare-partner schema; v1 activity-ID mapping utility retained",
+  "source": "https://api.prod.whoop.com/developer/doc/openapi.json",
+  "sha256": "d9c6147d9a91c59bf9578f4f0bf54aac851aac05137664bf0c8aed36bba2c17b",
+  "sources": [
+    "https://developer.whoop.com/docs/developing/oauth/",
+    "https://developer.whoop.com/docs/developing/webhooks/",
+    "https://developer.whoop.com/docs/developing/rate-limiting/",
+    "https://developer.whoop.com/docs/developing/app-approval/",
+    "https://developer.whoop.com/docs/partner/overview/",
+    "https://developer.whoop.com/docs/partner/authentication/",
+    "https://developer.whoop.com/docs/partner/tutorials/handle-webhooks/",
+    "https://api.prod.whoop.com/oauth/.well-known/openid-configuration"
+  ],
+  "totals": {
+    "schemaOperations": 22,
+    "implementedOperations": 18,
+    "consumerOperations": 13,
+    "partnerTokenAndReads": 5,
+    "excludedPartnerWrites": 4,
+    "engineDataBranches": 6,
+    "consumerEventLogBranches": 3
+  },
+  "access": {
+    "consumer": "Verified profile requires read:profile; explicit server token scopes, offline rotation, S256 PKCE acceptance still needs live app validation.",
+    "memberTiers": {
+      "Sandbox": 10,
+      "Build": 100,
+      "Growth": 1000,
+      "Scale": 5000,
+      "Production": "unlimited"
+    },
+    "sandbox": "App tier uses real member OAuth; no public generated consumer sandbox specified.",
+    "partner": "Approved healthcare partners only; separate client credentials/signing secret/resource-patient authorization. Not consumer scopes.",
+    "rate": "Shared app 100/minute and 10000/day; default spacing600ms, documented X-RateLimit-Reset relative seconds/Retry-After gates."
+  },
+  "recordSemantics": {
+    "fields": "All original returned record fields and unknown/null/quality/status retained. No implicit unit conversion.",
+    "ids": "Int64 IDs exact decimal strings. V2 activity UUIDs canonical lowercase; recovery record key is sleep_id with cycle_id retained.",
+    "clocks": "Original ISO instants/timezone_offset, observed start epoch ms only when qualified, native updated_at revisions; sleep/zone durations native milliseconds.",
+    "pagination": "25 records/page, opaque next_token -> nextToken, fixed30day windows with exclusive end/intersection semantics; default7day reconciliation.",
+    "recoveryEvents": "V2 event ID is sleep UUID. Targeted mode requires read:sleep + read:recovery and follows sleep -> cycle -> recovery. Explicit reconcile-only mode permits narrower grants with old-update limits.",
+    "deletions": "Signed WHOOP time is delivery, not causal event time. Targeted deletes confirm upstream404, current existing data retained; no list-absence or update-only404 deletion. Reconcile-only recovery without sleep grant trusts signed delete delivery ordering.",
+    "logs": "Authenticated complete consumer event JSON + delivery time in scope/host-authorized events-* branches. Partner raw events returned only after independent HMAC; host must durably dedupe/map/authorize.",
+    "state": "Latest-record store with encrypted durable target jobs/watermarks and generation/lease/version fences, not immutable full-revision history."
+  },
+  "partner": {
+    "reads": [
+      "client-credentials token",
+      "requisition",
+      "service-request",
+      "document metadata",
+      "document content via optional host bounded binary bridge"
+    ],
+    "binary": "Default8MiB/cap32MiB; host enforces streaming quota/deadline/origin/HTTP controls before buffering; SDK validates returned size/owned bytes. Synthetic hook only.",
+    "webhook": "WHOOP-Signed lowercasehexHMAC over raw body, separate secret. No signed timestamp/eventID; host durable dedupe/authorization required. Not routed into consumer-engine subjects.",
+    "clinicalReportReview": "Event documented, but no read endpoint in public schema; retained/verified event without an invented URL.",
+    "polling": "No automatic partner polling/storage/patient mapper. Host authorized service owns durable workflow."
+  },
+  "notExposedByPublicSchema": [
+    "raw PPG/ECG/accelerometer streams",
+    "continuous/beat HR or raw RR",
+    "journal/nutrition diary",
+    "healthspan/hormonal-health data endpoints",
+    "clinical-report-review read URL"
+  ],
+  "validation": {
+    "tests": "317 tests passed: 22 WHOOP, 23 Oura, 19 Withings, 44 cloud foundation and 209 existing local/core. Strict ESM/zero-runtime-dependency build, public consumer declarations and standalone WHOOP synthetic example passed. Actual SQLite workers exercise full fields/int64 identities, scopes, rotating OAuth, pagination, exact sleep/cycle recovery routing, signed raw events, deletion/history races, 404/relative-reset429/backoff and host-policy checks. Partner token/metadata/binary/signature helpers use synthetic host bridges; real OAuth/PKCE acceptance, grants, callbacks, remote revocation, partner contracts/downloads and hardware remain unverified. Public OAuth discovery confirms client_secret_post but does not advertise challenge methods.",
+    "liveOAuth": false,
+    "livePartner": false,
+    "physicalDevices": false
+  },
+  "models": {
+    "ActivityIdMappingResponse": {
+      "fields": [
+        "v2_activity_id"
+      ],
+      "required": [
+        "v2_activity_id"
+      ]
+    },
+    "Cycle": {
+      "fields": [
+        "id",
+        "user_id",
+        "created_at",
+        "updated_at",
+        "start",
+        "end",
+        "timezone_offset",
+        "score_state",
+        "score",
+        "step_count"
+      ],
+      "required": [
+        "created_at",
+        "id",
+        "score_state",
+        "start",
+        "timezone_offset",
+        "updated_at",
+        "user_id"
+      ]
+    },
+    "CycleScore": {
+      "fields": [
+        "strain",
+        "kilojoule",
+        "average_heart_rate",
+        "max_heart_rate"
+      ],
+      "required": [
+        "average_heart_rate",
+        "kilojoule",
+        "max_heart_rate",
+        "strain"
+      ]
+    },
+    "PaginatedCycleResponse": {
+      "fields": [
+        "records",
+        "next_token"
+      ],
+      "required": []
+    },
+    "Sleep": {
+      "fields": [
+        "id",
+        "cycle_id",
+        "v1_id",
+        "user_id",
+        "created_at",
+        "updated_at",
+        "start",
+        "end",
+        "timezone_offset",
+        "nap",
+        "score_state",
+        "score"
+      ],
+      "required": [
+        "created_at",
+        "cycle_id",
+        "end",
+        "id",
+        "nap",
+        "score_state",
+        "start",
+        "timezone_offset",
+        "updated_at",
+        "user_id"
+      ]
+    },
+    "SleepNeeded": {
+      "fields": [
+        "baseline_milli",
+        "need_from_sleep_debt_milli",
+        "need_from_recent_strain_milli",
+        "need_from_recent_nap_milli"
+      ],
+      "required": [
+        "baseline_milli",
+        "need_from_recent_nap_milli",
+        "need_from_recent_strain_milli",
+        "need_from_sleep_debt_milli"
+      ]
+    },
+    "SleepScore": {
+      "fields": [
+        "stage_summary",
+        "sleep_needed",
+        "respiratory_rate",
+        "sleep_performance_percentage",
+        "sleep_consistency_percentage",
+        "sleep_efficiency_percentage"
+      ],
+      "required": [
+        "sleep_needed",
+        "stage_summary"
+      ]
+    },
+    "SleepStageSummary": {
+      "fields": [
+        "total_in_bed_time_milli",
+        "total_awake_time_milli",
+        "total_no_data_time_milli",
+        "total_light_sleep_time_milli",
+        "total_slow_wave_sleep_time_milli",
+        "total_rem_sleep_time_milli",
+        "sleep_cycle_count",
+        "disturbance_count"
+      ],
+      "required": [
+        "disturbance_count",
+        "sleep_cycle_count",
+        "total_awake_time_milli",
+        "total_in_bed_time_milli",
+        "total_light_sleep_time_milli",
+        "total_no_data_time_milli",
+        "total_rem_sleep_time_milli",
+        "total_slow_wave_sleep_time_milli"
+      ]
+    },
+    "TestDataCreateResponse": {
+      "fields": [
+        "requisition_id"
+      ],
+      "required": [
+        "requisition_id"
+      ]
+    },
+    "PartnerDocument": {
+      "fields": [
+        "id",
+        "document_type",
+        "url",
+        "created_at",
+        "updated_at",
+        "bundle_id"
+      ],
+      "required": [
+        "created_at",
+        "document_type",
+        "id",
+        "updated_at"
+      ]
+    },
+    "Appointment": {
+      "fields": [
+        "service_request_ids",
+        "start_time",
+        "type"
+      ],
+      "required": [
+        "service_request_ids",
+        "start_time",
+        "type"
+      ]
+    },
+    "BasicAppointment": {
+      "fields": [],
+      "required": [
+        "service_request_ids",
+        "start_time"
+      ]
+    },
+    "LabRequisition": {
+      "fields": [
+        "id",
+        "created_at",
+        "updated_at",
+        "service_requests",
+        "patient",
+        "appointments"
+      ],
+      "required": [
+        "appointments",
+        "created_at",
+        "id",
+        "patient",
+        "service_requests",
+        "updated_at"
+      ]
+    },
+    "Patient": {
+      "fields": [
+        "id"
+      ],
+      "required": [
+        "id"
+      ]
+    },
+    "PatientCore": {
+      "fields": [
+        "id"
+      ],
+      "required": [
+        "id"
+      ]
+    },
+    "ServiceRequest": {
+      "fields": [
+        "id",
+        "status",
+        "intent",
+        "code",
+        "task_business_status",
+        "task_description",
+        "based_on"
+      ],
+      "required": [
+        "based_on",
+        "code",
+        "id",
+        "intent",
+        "status"
+      ]
+    },
+    "ServiceRequestReference": {
+      "fields": [
+        "type",
+        "id"
+      ],
+      "required": [
+        "id",
+        "type"
+      ]
+    },
+    "UnilabsAppointment": {
+      "fields": [],
+      "required": [
+        "service_request_ids",
+        "start_time"
+      ]
+    },
+    "UnilabsCollectionAddress": {
+      "fields": [
+        "building",
+        "area",
+        "emirate",
+        "landmark",
+        "flat_no"
+      ],
+      "required": [
+        "area",
+        "building",
+        "emirate"
+      ]
+    },
+    "UnilabsPatient": {
+      "fields": [
+        "first_name",
+        "last_name",
+        "birth_date",
+        "gender",
+        "email",
+        "phone",
+        "nationality",
+        "id",
+        "emirates_id",
+        "passport_no"
+      ],
+      "required": [
+        "birth_date",
+        "first_name",
+        "id",
+        "last_name"
+      ]
+    },
+    "PartnerTokenResponse": {
+      "fields": [
+        "access_token",
+        "expires_in",
+        "token_type"
+      ],
+      "required": []
+    },
+    "PartnerTokenRequest": {
+      "fields": [
+        "client_id",
+        "client_secret",
+        "scope",
+        "grant_type"
+      ],
+      "required": [
+        "client_id",
+        "client_secret"
+      ]
+    },
+    "ServiceRequestStatusRequest": {
+      "fields": [
+        "task_business_status",
+        "reason"
+      ],
+      "required": []
+    },
+    "CreateObservationRequest": {
+      "fields": [
+        "value_numeric",
+        "value_text",
+        "unit",
+        "status",
+        "code",
+        "bundle_id"
+      ],
+      "required": []
+    },
+    "DiagnosticReportCreateRequest": {
+      "fields": [
+        "status",
+        "observations"
+      ],
+      "required": []
+    },
+    "Recovery": {
+      "fields": [
+        "cycle_id",
+        "sleep_id",
+        "user_id",
+        "created_at",
+        "updated_at",
+        "score_state",
+        "score"
+      ],
+      "required": [
+        "created_at",
+        "cycle_id",
+        "score_state",
+        "sleep_id",
+        "updated_at",
+        "user_id"
+      ]
+    },
+    "RecoveryCollection": {
+      "fields": [
+        "records",
+        "next_token"
+      ],
+      "required": []
+    },
+    "RecoveryScore": {
+      "fields": [
+        "user_calibrating",
+        "recovery_score",
+        "resting_heart_rate",
+        "hrv_rmssd_milli",
+        "spo2_percentage",
+        "skin_temp_celsius"
+      ],
+      "required": [
+        "hrv_rmssd_milli",
+        "recovery_score",
+        "resting_heart_rate",
+        "user_calibrating"
+      ]
+    },
+    "PaginatedSleepResponse": {
+      "fields": [
+        "records",
+        "next_token"
+      ],
+      "required": []
+    },
+    "UserBodyMeasurement": {
+      "fields": [
+        "height_meter",
+        "weight_kilogram",
+        "max_heart_rate"
+      ],
+      "required": [
+        "height_meter",
+        "max_heart_rate",
+        "weight_kilogram"
+      ]
+    },
+    "UserBasicProfile": {
+      "fields": [
+        "user_id",
+        "email",
+        "first_name",
+        "last_name"
+      ],
+      "required": [
+        "email",
+        "first_name",
+        "last_name",
+        "user_id"
+      ]
+    },
+    "WorkoutScore": {
+      "fields": [
+        "strain",
+        "average_heart_rate",
+        "max_heart_rate",
+        "kilojoule",
+        "percent_recorded",
+        "distance_meter",
+        "altitude_gain_meter",
+        "altitude_change_meter",
+        "zone_durations"
+      ],
+      "required": [
+        "average_heart_rate",
+        "kilojoule",
+        "max_heart_rate",
+        "percent_recorded",
+        "strain",
+        "zone_durations"
+      ]
+    },
+    "WorkoutV2": {
+      "fields": [
+        "id",
+        "v1_id",
+        "user_id",
+        "created_at",
+        "updated_at",
+        "start",
+        "end",
+        "timezone_offset",
+        "sport_name",
+        "score_state",
+        "score",
+        "sport_id"
+      ],
+      "required": [
+        "created_at",
+        "end",
+        "id",
+        "score_state",
+        "sport_name",
+        "start",
+        "timezone_offset",
+        "updated_at",
+        "user_id"
+      ]
+    },
+    "ZoneDurations": {
+      "fields": [
+        "zone_zero_milli",
+        "zone_one_milli",
+        "zone_two_milli",
+        "zone_three_milli",
+        "zone_four_milli",
+        "zone_five_milli"
+      ],
+      "required": [
+        "zone_five_milli",
+        "zone_four_milli",
+        "zone_one_milli",
+        "zone_three_milli",
+        "zone_two_milli",
+        "zone_zero_milli"
+      ]
+    },
+    "WorkoutCollection": {
+      "fields": [
+        "records",
+        "next_token"
+      ],
+      "required": []
+    }
+  },
+  "operations": [
+    {
+      "method": "GET",
+      "path": "/v1/activity-mapping/{activityV1Id}",
+      "operationId": "getActivityMapping",
+      "status": "implemented-fixture-tested",
+      "reason": "Consumer provider/explicit data or remote-revocation helper; no real OAuth validation.",
+      "security": null,
+      "securityCaveat": "Missing per-operation security in schema is not treated as permission to bypass host/provider authorization.",
+      "parameters": [
+        {
+          "name": "activityV1Id",
+          "in": "path",
+          "required": true
+        }
+      ],
+      "successResponses": [
+        {
+          "status": "200",
+          "contentTypes": [
+            "application/json"
+          ]
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/v2/cycle/{cycleId}",
+      "operationId": "getCycleById",
+      "status": "implemented-fixture-tested",
+      "reason": "Consumer provider/explicit data or remote-revocation helper; no real OAuth validation.",
+      "security": [
+        {
+          "OAuth": [
+            "read:cycles"
+          ]
+        }
+      ],
+      "parameters": [
+        {
+          "name": "cycleId",
+          "in": "path",
+          "required": true
+        }
+      ],
+      "successResponses": [
+        {
+          "status": "200",
+          "contentTypes": [
+            "application/json"
+          ]
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/v2/cycle",
+      "operationId": "getCycleCollection",
+      "status": "implemented-fixture-tested",
+      "reason": "Consumer provider/explicit data or remote-revocation helper; no real OAuth validation.",
+      "security": [
+        {
+          "OAuth": [
+            "read:cycles"
+          ]
+        }
+      ],
+      "parameters": [
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false
+        },
+        {
+          "name": "start",
+          "in": "query",
+          "required": false
+        },
+        {
+          "name": "end",
+          "in": "query",
+          "required": false
+        },
+        {
+          "name": "nextToken",
+          "in": "query",
+          "required": false
+        }
+      ],
+      "successResponses": [
+        {
+          "status": "200",
+          "contentTypes": [
+            "application/json"
+          ]
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/v2/cycle/{cycleId}/sleep",
+      "operationId": "getSleepForCycle",
+      "status": "implemented-fixture-tested",
+      "reason": "Consumer provider/explicit data or remote-revocation helper; no real OAuth validation.",
+      "security": null,
+      "securityCaveat": "Missing per-operation security in schema is not treated as permission to bypass host/provider authorization.",
+      "parameters": [
+        {
+          "name": "cycleId",
+          "in": "path",
+          "required": true
+        }
+      ],
+      "successResponses": [
+        {
+          "status": "200",
+          "contentTypes": [
+            "application/json"
+          ]
+        }
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/v2/partner/development/add-test-data",
+      "operationId": "addTestData",
+      "status": "excluded-workflow-write",
+      "reason": "Excluded workflow mutation: creates real partner scheduling bookings; not a public fake-data sandbox and unavailable in production.",
+      "security": [
+        {
+          "Trusted Partner": []
+        }
+      ],
+      "parameters": [
+        {
+          "name": "appointmentType",
+          "in": "query",
+          "required": false
+        }
+      ],
+      "successResponses": [
+        {
+          "status": "200",
+          "contentTypes": [
+            "application/json"
+          ]
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/v2/partner/document/{id}/content",
+      "operationId": "downloadDocument",
+      "status": "implemented-fixture-tested",
+      "reason": "Separate approved-partner client; no real contract/service validation. Binary content requires host controlled requestBytes bridge.",
+      "security": [
+        {
+          "Trusted Partner": []
+        }
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true
+        }
+      ],
+      "successResponses": [
+        {
+          "status": "200",
+          "contentTypes": []
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/v2/partner/document/{id}",
+      "operationId": "getDocumentById",
+      "status": "implemented-fixture-tested",
+      "reason": "Separate approved-partner client; no real contract/service validation. Binary content requires host controlled requestBytes bridge.",
+      "security": [
+        {
+          "Trusted Partner": []
+        }
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true
+        }
+      ],
+      "successResponses": [
+        {
+          "status": "200",
+          "contentTypes": [
+            "application/json"
+          ]
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/v2/partner/requisition/{id}",
+      "operationId": "getLabRequisitionById",
+      "status": "implemented-fixture-tested",
+      "reason": "Separate approved-partner client; no real contract/service validation. Binary content requires host controlled requestBytes bridge.",
+      "security": [
+        {
+          "Trusted Partner": []
+        }
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true
+        }
+      ],
+      "successResponses": [
+        {
+          "status": "200",
+          "contentTypes": [
+            "application/json"
+          ]
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/v2/partner/service-request/{id}",
+      "operationId": "getServiceRequestById",
+      "status": "implemented-fixture-tested",
+      "reason": "Separate approved-partner client; no real contract/service validation. Binary content requires host controlled requestBytes bridge.",
+      "security": [
+        {
+          "Trusted Partner": []
+        }
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true
+        }
+      ],
+      "successResponses": [
+        {
+          "status": "200",
+          "contentTypes": [
+            "application/json"
+          ]
+        }
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/v2/partner/token",
+      "operationId": "requestToken",
+      "status": "implemented-fixture-tested",
+      "reason": "Separate approved-partner client; no real contract/service validation. Binary content requires host controlled requestBytes bridge.",
+      "security": null,
+      "securityCaveat": "Missing per-operation security in schema is not treated as permission to bypass host/provider authorization.",
+      "parameters": [],
+      "successResponses": [
+        {
+          "status": "200",
+          "contentTypes": [
+            "application/json"
+          ]
+        }
+      ]
+    },
+    {
+      "method": "PATCH",
+      "path": "/v2/partner/requisition/{id}/status",
+      "operationId": "updateLabRequisitionStatus",
+      "status": "excluded-workflow-write",
+      "reason": "Excluded clinical workflow write; data acquisition is read-focused.",
+      "security": [
+        {
+          "Trusted Partner": []
+        }
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true
+        }
+      ],
+      "successResponses": [
+        {
+          "status": "204",
+          "contentTypes": []
+        }
+      ]
+    },
+    {
+      "method": "PATCH",
+      "path": "/v2/partner/service-request/{id}/status",
+      "operationId": "updateServiceRequestStatus",
+      "status": "excluded-workflow-write",
+      "reason": "Excluded clinical workflow write; data acquisition is read-focused.",
+      "security": [
+        {
+          "Trusted Partner": []
+        }
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true
+        }
+      ],
+      "successResponses": [
+        {
+          "status": "200",
+          "contentTypes": [
+            "application/json"
+          ]
+        }
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/v2/partner/service-request/{id}/results",
+      "operationId": "uploadDiagnosticReportResults",
+      "status": "excluded-workflow-write",
+      "reason": "Excluded clinical-result upload; not a data-ingestion/read operation.",
+      "security": [
+        {
+          "Trusted Partner": []
+        }
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true
+        }
+      ],
+      "successResponses": [
+        {
+          "status": "201",
+          "contentTypes": []
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/v2/recovery",
+      "operationId": "getRecoveryCollection",
+      "status": "implemented-fixture-tested",
+      "reason": "Consumer provider/explicit data or remote-revocation helper; no real OAuth validation.",
+      "security": [
+        {
+          "OAuth": [
+            "read:recovery"
+          ]
+        }
+      ],
+      "parameters": [
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false
+        },
+        {
+          "name": "start",
+          "in": "query",
+          "required": false
+        },
+        {
+          "name": "end",
+          "in": "query",
+          "required": false
+        },
+        {
+          "name": "nextToken",
+          "in": "query",
+          "required": false
+        }
+      ],
+      "successResponses": [
+        {
+          "status": "200",
+          "contentTypes": [
+            "application/json"
+          ]
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/v2/cycle/{cycleId}/recovery",
+      "operationId": "getRecoveryForCycle",
+      "status": "implemented-fixture-tested",
+      "reason": "Consumer provider/explicit data or remote-revocation helper; no real OAuth validation.",
+      "security": [
+        {
+          "OAuth": [
+            "read:recovery"
+          ]
+        }
+      ],
+      "parameters": [
+        {
+          "name": "cycleId",
+          "in": "path",
+          "required": true
+        }
+      ],
+      "successResponses": [
+        {
+          "status": "200",
+          "contentTypes": [
+            "application/json"
+          ]
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/v2/activity/sleep/{sleepId}",
+      "operationId": "getSleepById",
+      "status": "implemented-fixture-tested",
+      "reason": "Consumer provider/explicit data or remote-revocation helper; no real OAuth validation.",
+      "security": [
+        {
+          "OAuth": [
+            "read:sleep"
+          ]
+        }
+      ],
+      "parameters": [
+        {
+          "name": "sleepId",
+          "in": "path",
+          "required": true
+        }
+      ],
+      "successResponses": [
+        {
+          "status": "200",
+          "contentTypes": [
+            "application/json"
+          ]
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/v2/activity/sleep",
+      "operationId": "getSleepCollection",
+      "status": "implemented-fixture-tested",
+      "reason": "Consumer provider/explicit data or remote-revocation helper; no real OAuth validation.",
+      "security": [
+        {
+          "OAuth": [
+            "read:sleep"
+          ]
+        }
+      ],
+      "parameters": [
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false
+        },
+        {
+          "name": "start",
+          "in": "query",
+          "required": false
+        },
+        {
+          "name": "end",
+          "in": "query",
+          "required": false
+        },
+        {
+          "name": "nextToken",
+          "in": "query",
+          "required": false
+        }
+      ],
+      "successResponses": [
+        {
+          "status": "200",
+          "contentTypes": [
+            "application/json"
+          ]
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/v2/user/measurement/body",
+      "operationId": "getBodyMeasurement",
+      "status": "implemented-fixture-tested",
+      "reason": "Consumer provider/explicit data or remote-revocation helper; no real OAuth validation.",
+      "security": [
+        {
+          "OAuth": [
+            "read:body_measurement"
+          ]
+        }
+      ],
+      "parameters": [],
+      "successResponses": [
+        {
+          "status": "200",
+          "contentTypes": [
+            "application/json"
+          ]
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/v2/user/profile/basic",
+      "operationId": "getProfileBasic",
+      "status": "implemented-fixture-tested",
+      "reason": "Consumer provider/explicit data or remote-revocation helper; no real OAuth validation.",
+      "security": [
+        {
+          "OAuth": [
+            "read:profile"
+          ]
+        }
+      ],
+      "parameters": [],
+      "successResponses": [
+        {
+          "status": "200",
+          "contentTypes": [
+            "application/json"
+          ]
+        }
+      ]
+    },
+    {
+      "method": "DELETE",
+      "path": "/v2/user/access",
+      "operationId": "revokeUserOAuthAccess",
+      "status": "implemented-fixture-tested",
+      "reason": "Consumer provider/explicit data or remote-revocation helper; no real OAuth validation.",
+      "security": [
+        {
+          "OAuth": []
+        }
+      ],
+      "parameters": [],
+      "successResponses": [
+        {
+          "status": "204",
+          "contentTypes": []
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/v2/activity/workout/{workoutId}",
+      "operationId": "getWorkoutById",
+      "status": "implemented-fixture-tested",
+      "reason": "Consumer provider/explicit data or remote-revocation helper; no real OAuth validation.",
+      "security": [
+        {
+          "OAuth": [
+            "read:workout"
+          ]
+        }
+      ],
+      "parameters": [
+        {
+          "name": "workoutId",
+          "in": "path",
+          "required": true
+        }
+      ],
+      "successResponses": [
+        {
+          "status": "200",
+          "contentTypes": [
+            "application/json"
+          ]
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/v2/activity/workout",
+      "operationId": "getWorkoutCollection",
+      "status": "implemented-fixture-tested",
+      "reason": "Consumer provider/explicit data or remote-revocation helper; no real OAuth validation.",
+      "security": [
+        {
+          "OAuth": [
+            "read:workout"
+          ]
+        }
+      ],
+      "parameters": [
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false
+        },
+        {
+          "name": "start",
+          "in": "query",
+          "required": false
+        },
+        {
+          "name": "end",
+          "in": "query",
+          "required": false
+        },
+        {
+          "name": "nextToken",
+          "in": "query",
+          "required": false
+        }
+      ],
+      "successResponses": [
+        {
+          "status": "200",
+          "contentTypes": [
+            "application/json"
+          ]
+        }
+      ]
+    }
+  ]
+}

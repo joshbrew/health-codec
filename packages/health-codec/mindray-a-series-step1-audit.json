@@ -1,0 +1,179 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-11-01",
+  "priority": 9,
+  "target": "ventilators",
+  "selectedProfile": "mindray-a-series",
+  "status": "in_progress",
+  "completedSteps": 1,
+  "totalSteps": 3,
+  "currentStep": 2,
+  "sourceAuditImplemented": true,
+  "passiveCodecImplemented": true,
+  "commonDeviceImplemented": false,
+  "liveTransportImplemented": false,
+  "selectedBaselineComplete": false,
+  "scope": "Priority9 ventilator/anesthesia observations: selected Mindray A-Series DSP03.03.00 source/serial framing baseline step1/3 complete. Retrieved guide body pin and actual Appendix A zero-seeded uncomplemented reflected1021 CRC verified visually;filename range does not imply firmware compatibility. Independent pure CRC,owned exact serial encoder/direct and canonical bounded incremental MLLP+CRC decoder with typed errors/options/views and inert default UART preset. Ethernet uses ordinary MLLP,serial payload stays opaque;no device/common getter or I/O implementation claimed.16new+105core/32Node related=153focused checks,65536independentCRC inputs/256wire vectors,strict hints,browser worker and core-only offline install pass. Next:complete message semantics and authorized typed common/native feed;final audit follows. Physical/site acceptance remains priority1,last.",
+  "increments": [
+    {
+      "id": "Pinned public model/source contracts and bounded serial-CRC framing",
+      "status": "implemented"
+    },
+    {
+      "id": "Typed message semantics and authorized native/common observational workflow",
+      "status": "in_progress"
+    },
+    {
+      "id": "Final model/resource/lifecycle audit",
+      "status": "queued"
+    }
+  ],
+  "sourceReview": {
+    "manufacturerGuide": {
+      "file": "a-series-interface.pdf",
+      "url": "https://www.mindray.com/content/dam/xpace/en_us/service-and-support/training-and-education/resource--library/technical--documents/operators-manuals-2/A-Series-Com-Protocol-Interface-Guide-%28SW-V03.01.00-and-above%29.pdf",
+      "status": 200,
+      "bytes": 721726,
+      "sha256": "8b62be1e9707df50c950212a05898e053fe9eb9e5142212879a0c68bebb64990",
+      "redistributed": false,
+      "title": "Communication Protocol Interface Guide(DSP)",
+      "document": "046-012418-00(3.0)",
+      "bodySoftware": "03.03.00",
+      "downloadFilenameRange": "SW V03.01.00 and above",
+      "fullRead": false,
+      "relevantSectionsRead": [
+        "1model/profiles/use cases",
+        "2serial/Ethernet framing",
+        "3operator setup",
+        "4message boundaries",
+        "5observation/alert overview",
+        "Appendix A CRC",
+        "Appendix B nomenclature/containment overview"
+      ],
+      "visualPages1Based": [
+        11,
+        23,
+        49,
+        50
+      ],
+      "manufacturerCodeOrTableCopied": false,
+      "manufacturerManualRedistributed": false
+    }
+  },
+  "contract": {
+    "profile": "a-series-dsp-03.03.00",
+    "serialStart": 11,
+    "serialEnd": [
+      28,
+      13
+    ],
+    "crcTextCharacters": 4,
+    "crcPolynomial": 4129,
+    "crcReflectedPolynomial": 33800,
+    "crcInitial": 0,
+    "crcFinalXor": 0,
+    "crcCheck123456789": 8585,
+    "payloadOnlyCrc": true,
+    "encoderHexCase": "uppercase",
+    "decoderHexCase": "preserved-upper-or-lower",
+    "framingOverheadBytes": 7,
+    "defaultPayloadBytes": 1048576,
+    "maxPayloadBytes": 16777212,
+    "defaultChunkBytes": 65536,
+    "maxChunkBytes": 1048576,
+    "defaultFramesPerChunk": 64,
+    "maxFramesPerChunk": 4096,
+    "serialPayloadInterpretation": "opaque",
+    "ethernetSerialCrcSuffix": false,
+    "automaticIoOrAck": false,
+    "serialDefaults": {
+      "baudRate": 115200,
+      "dataBits": 8,
+      "stopBits": 1,
+      "parity": "none",
+      "flowControl": "none"
+    },
+    "profileDetectsModel": false
+  },
+  "newPublicImports": 1,
+  "newIntegrationFolders": 1,
+  "newRuntimeDependencies": 0,
+  "validation": {
+    "newCoreTests": 16,
+    "relatedCoreTests": 105,
+    "relatedNodeTests": 32,
+    "coreTests": 121,
+    "nodeTests": 32,
+    "totalFocusedTests": 153,
+    "strictPublicCoreAndNodeHints": true,
+    "sourceDiagramAndAppendixVisuallyReviewed": true,
+    "independentEncoding": {
+      "twoByteInputs": 65536,
+      "wireVectors": 256,
+      "wireBytes": 11410,
+      "crcSha256": "ed3a0b02921489641595bdf49a777194ea719aefcdef504f7fed3b1061386101",
+      "independentAlgorithm": "Python crc_hqx plus bit reversal",
+      "vendorRuntimeExecuted": false,
+      "physicalHardware": false,
+      "optionalBackends": 0
+    },
+    "physicalHardware": false,
+    "optionalBackendsInstalled": 0,
+    "actualBrowserWorker": {
+      "explicitProfile": true,
+      "zeroSeededCrc": true,
+      "serialCrcSuffix": true,
+      "oneByteChunks": true,
+      "ownedNativeViews": true,
+      "corruptionRejected": true,
+      "deviceOpened": false,
+      "physicalHardware": false,
+      "optionalBackendsInstalled": 0,
+      "actualModuleWorker": true,
+      "browserVersion": "156.0.4314.58"
+    },
+    "isolatedCoreInstall": {
+      "offlineTarballInstall": "passed",
+      "installedPackages": [
+        "health-codec"
+      ],
+      "optionalBackendsInstalled": false,
+      "workspaceLinks": false,
+      "proof": {
+        "explicitProfile": true,
+        "zeroSeededCrc": true,
+        "serialCrcSuffix": true,
+        "oneByteChunks": true,
+        "ownedNativeViews": true,
+        "corruptionRejected": true,
+        "deviceOpened": false,
+        "physicalHardware": false,
+        "optionalBackendsInstalled": 0
+      }
+    }
+  },
+  "remaining": [
+    "A-Series step2: review complete pinned03.03.00 observation/settings/modes/invalid-state,alert and waveform contracts;implement typed native/common getters over explicitly authorized source-owned feeds. Preserve raw/private codes,containment,clocks and response bytes;keep serial optimization and Ethernet ACK policy explicit. Final model/resource audit is step3.",
+    "Serial optimized payload fields are not normalized or synthetically completed. Generic HL7/PCD parser is not an optimized serial semantic decoder.",
+    "Ethernet message/ACK,PCD alert/wave semantics and exact private/MDC code/state/unit catalogs need full selected-profile review before common getters. Other firmware/model export formats remain unverified.",
+    "Authorized port/socket acquisition,one source-owned cursor,callbacks/read backpressure,confirmed cleanup and worker/server supervision remain implementation work;physical/current firmware/site acceptance remains priority1,last."
+  ],
+  "next": "A-Series step2: review complete pinned03.03.00 observation/settings/modes/invalid-state,alert and waveform contracts;implement typed native/common getters over explicitly authorized source-owned feeds. Preserve raw/private codes,containment,clocks and response bytes;keep serial optimization and Ethernet ACK policy explicit. Final model/resource audit is step3.",
+  "implementationRefs": [
+    "packages/health-codec/MINDRAY-A-SERIES.md",
+    "packages/health-codec/mindray-a-series-step1-audit.json",
+    "packages/health-codec/src/integrations/mindray-a-series/integration.json",
+    "packages/health-codec/src/integrations/mindray-a-series/README.md",
+    "packages/health-codec/src/integrations/mindray-a-series/types.ts",
+    "packages/health-codec/src/integrations/mindray-a-series/serial.ts",
+    "packages/health-codec/src/clinical/mindray-a-series.ts",
+    "packages/health-codec/tests/mindray-a-series.test.mjs",
+    "packages/health-codec/tests/consumer-mindray-a-series.ts",
+    "packages/health-codec/tests/mindray-a-series-proof.mjs",
+    "packages/health-codec/scripts/reference-mindray-a-series.py",
+    "packages/health-codec/scripts/check-mindray-a-series-reference.mjs",
+    "packages/health-codec/scripts/check-mindray-a-series-browser.mjs",
+    "packages/health-codec/scripts/check-mindray-a-series-package.mjs",
+    "packages/health-codec/scripts/check-a-series-audit.mjs"
+  ]
+}

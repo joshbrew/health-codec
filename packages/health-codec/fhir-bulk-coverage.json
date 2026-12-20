@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-10-23",
+  "entrypoint": "health-codec/clinical/bulk",
+  "profiles": [
+    "fhir-stu2",
+    "epic-group"
+  ],
+  "versionBoundary": "Pinned R4 Bulk Data STU2 GET subset plus current public Epic Group tutorial; no complete STU3/paginated manifest claim",
+  "clientMethods": [
+    "start",
+    "resume",
+    "close"
+  ],
+  "jobMethods": [
+    "status",
+    "wait",
+    "read",
+    "delete",
+    "close"
+  ],
+  "utilities": [
+    "readFhirNdjson"
+  ],
+  "kickoffParameters": {
+    "standards": [
+      "target",
+      "types",
+      "since",
+      "elements",
+      "typeFilters",
+      "includeAssociatedData",
+      "NDJSON output format"
+    ],
+    "epic": [
+      "Group target",
+      "types",
+      "typeFilters",
+      "includeAssociatedData"
+    ]
+  },
+  "nativeTypes": [
+    "FhirBulkManifest",
+    "FhirBulkManifestFile",
+    "FhirBulkFile",
+    "FhirBulkComplete",
+    "FhirBulkPending",
+    "FhirBulkAcknowledgement",
+    "FhirNdjsonRow",
+    "EpicBulkStart"
+  ],
+  "validation": {
+    "newChecks": 34,
+    "selectedChecks": 100,
+    "regressions": 66,
+    "tests": [
+      "tests/fhir-bulk.test.mjs"
+    ],
+    "strictConsumer": "tests/consumer-fhir-bulk.ts",
+    "strictConfig": "tests/tsconfig.clinical.json",
+    "skipLibCheck": false,
+    "workerFixture": "tests/fixtures/fhir-bulk-worker.mjs",
+    "actualLoopbackHttp": true,
+    "actualNodeWorker": true,
+    "allUtf8CrlfSplitPositions": true,
+    "realPatientData": false,
+    "liveEhr": false,
+    "epicTenant": false
+  },
+  "bounds": {
+    "activeHttpDefault": 4,
+    "activeHttpMaximum": 32,
+    "httpTimeoutDefaultMs": 15000,
+    "managementBytesDefault": 1048576,
+    "manifestFilesDefault": 10000,
+    "waitMinimumDefaultMs": 60000,
+    "epicWaitMinimumDefaultMs": 600000,
+    "waitRequestsDefault": 100,
+    "waitTotalDefaultMs": 86400000,
+    "fileBytesDefault": 268435456,
+    "recordBytesDefault": 1048576,
+    "recordsDefault": 1000000,
+    "inputChunkDefault": 1048576,
+    "jsonNodesMaximum": 100000,
+    "jsonDepthMaximum": 64,
+    "consecutiveEmptyChunksMaximum": 1024
+  },
+  "authorization": [
+    "Full status/download/token-recipient path prefixes remain separate and host-approved",
+    "requiresAccessToken=false always omits EHR bearer, even same-origin",
+    "External authenticated files require both download and token-recipient approval",
+    "Only privately issued same-job file handles accepted; native object mutations never retarget authorization",
+    "No redirects, cookies, referrers, token fallback or automatic kickoff retry"
+  ],
+  "preserved": [
+    "Native manifest extensions/request/time/file metadata",
+    "Native kickoff/pending/cleanup outcomes and original bounded body text",
+    "Output/deleted/error separation; successful manifest can contain errors",
+    "Typed complete R4 resources, original decimal lexemes and UTF-8 LF/CRLF record bytes",
+    "Previously yielded records when a later record fails"
+  ],
+  "sourceFiles": [
+    {
+      "path": "src/integrations/fhir-bulk/client.ts",
+      "sha256": "634e69cb9d3948eb0102b46b4c6882ddcf81db64effcb89f0f66deed4346c52e"
+    },
+    {
+      "path": "src/integrations/fhir-bulk/http.ts",
+      "sha256": "23edbeeb2a7687c92a574940a2428a88fbdb2e50f2f9c8cbf8f0c6667b608cea"
+    },
+    {
+      "path": "src/integrations/fhir-bulk/ndjson.ts",
+      "sha256": "be24f6e2864a9493ada79f7c51aa73d47c82cfdf46b34a464270ad7be72246c0"
+    },
+    {
+      "path": "src/clinical/bulk.ts",
+      "sha256": "46ca32ee4b4d8af8bd7c6464372c4a447cdd9b001558999e93d3e195294f580f"
+    },
+    {
+      "path": "src/clinical/transfer.ts",
+      "sha256": "7824e6789585ba532ddeb732fbc62c344b15ce10604a9c322924f10f1ca32925"
+    }
+  ],
+  "sources": [
+    "https://hl7.org/fhir/uv/bulkdata/STU2/export.html",
+    "https://hl7.org/fhir/R4/async.html",
+    "https://github.com/ndjson/ndjson-spec",
+    "https://fhir.epic.com/Documentation?docId=fhir_bulk_data&section=Using_the_Bulk_Data_APIs"
+  ],
+  "remaining": [
+    "Actual EHR/Epic site/group/resource/scope and CORS acceptance",
+    "POST/patient-subset kickoff, _until and newer version paginated manifests",
+    "Attachments, encryption extensions and alternate output formats",
+    "Persistent distributed job scheduling, import staging/commits and deduplication/reconciliation",
+    "Byte-range/file replay recovery and deployment conformance"
+  ],
+  "sharedTransport": "src/clinical/transfer.ts"
+}

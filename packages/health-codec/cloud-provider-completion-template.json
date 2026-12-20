@@ -1,0 +1,42 @@
+{
+  "template_version": 1,
+  "purpose": "Copy for each integration. Every documented relevant read surface must be accounted for before advancing. Empty lists/strings are unreviewed, not a claim of no data or complete support.",
+  "provider_id": "",
+  "reviewed_at": "",
+  "api_version": "",
+  "official_sources": [],
+  "access": {
+    "auth_kinds": [],
+    "personal_vs_organization_targets": "",
+    "scopes_and_permissions": [],
+    "approval_tiers_regions_models": "",
+    "sandbox_vs_production": "",
+    "credential_setup_refresh_revocation_reconnect": ""
+  },
+  "surface_categories_to_audit": ["raw samples and downloads", "intraday and historical series", "daily summaries and vendor-derived scores", "sessions and workouts", "diary/nutrition entries", "annotations and markers", "device/status/event logs", "profile/device inventory needed to interpret sensor data", "edits and deletions", "exports and attachments"],
+  "surfaces": [{
+    "name": "",
+    "official_endpoint_or_sdk_method": "",
+    "source_url": "",
+    "status": "unreviewed",
+    "implemented_metric_or_method": "",
+    "data_kind": "",
+    "fields_units_quality_status": [],
+    "time_clock_timezone_and_precision": "",
+    "source_ids_revisions_and_provenance": "",
+    "required_scopes_target_authorization": [],
+    "resolution_history_backfill_and_latency": "",
+    "pagination_incremental_edits_deletions": "",
+    "webhooks_or_polling_and_quotas": "",
+    "models_regions_firmware_or_access_tier": "",
+    "binary_or_lossless_numeric_handling": "",
+    "available_but_unimplemented_reason": "",
+    "fixtures_and_tests": [],
+    "live_validation": "not performed"
+  }],
+  "permitted_surface_statuses": ["unreviewed", "implemented-fixture-tested", "implemented-live-tested", "unavailable-by-provider", "approval-or-credential-gated", "deprecated", "available-but-incomplete"],
+  "runtime_and_efficiency": { "browser_node_or_native": "", "thread_ownership_and_bounds": "", "shutdown_cancellation_restart": "" },
+  "diagnostics": { "available_logs_and_how_to_read": "", "diagnostic_events_and_redaction": "", "retention_and_export_limits": "" },
+  "documentation": { "setup_guide": "", "examples": [], "data_reference": "", "known_limits": [] },
+  "validation": { "test_commands_and_results": [], "credentials_or_hardware_still_needed": [], "unverified_platforms": [], "remaining_available_surfaces": [], "completion_review": "pending" }
+}

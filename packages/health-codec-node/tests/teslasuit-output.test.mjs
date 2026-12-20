@@ -1,0 +1,11 @@
+import test from'node:test';import assert from'node:assert/strict';import{fork}from'node:child_process';import{createTeslasuitOutput}from'health-codec-node/teslasuit/output';
+const native=process.platform==='win32'&&process.arch==='x64'&&Boolean(process.env.HEALTH_CODEC_TESLASUIT_FIXTURE&&process.env.HEALTH_CODEC_TESLASUIT_FIXTURE_HASH);
+const options={libraryPath:process.env.HEALTH_CODEC_TESLASUIT_FIXTURE,librarySha256:process.env.HEALTH_CODEC_TESLASUIT_FIXTURE_HASH,abiProfile:'estimated-windows-x64'};
+function child(scenario){return new Promise((resolve,reject)=>{
+ const p=fork(new URL('./teslasuit-output-child.mjs',import.meta.url),[JSON.stringify(options),scenario],{stdio:['ignore','pipe','pipe','ipc'],execArgv:[],windowsHide:true});let result,stderr='',stdout='';
+ const timer=setTimeout(()=>{p.kill();reject(Error('Synthetic output timeout: '+scenario));},15000);
+ p.on('message',v=>{if(v.ready){assert.equal(scenario,'parentLoss');p.disconnect();}else result=v;});p.stdout.on('data',v=>{stdout=(stdout+v).slice(-5000);});p.stderr.on('data',v=>{stderr=(stderr+v).slice(-5000);});p.on('error',e=>{clearTimeout(timer);reject(e);});
+ p.on('exit',(code,signal)=>{clearTimeout(timer);try{if(scenario==='parentLoss')result=JSON.parse(stdout.trim());assert.equal(code,0,JSON.stringify({result,stderr,stdout,signal}));assert.equal(result?.ok,true,JSON.stringify(result));if(scenario==='parentLoss')assert.equal(result.parentDisconnected,true);resolve();}catch(error){reject(error);}});
+});}
+test('optional output entry is inert and rejects a forged owner',()=>{assert.throws(()=>createTeslasuitOutput({},{}),{code:'owner'});});
+for(const scenario of ['touch','asset','force','policy','forcePolicy','input','observerFailure','mutation','busy','cached','idle','zeroId','lateCreate','startDeadline','createFailure','unknownOutput','missingPlayable','looped','oversize','zeroDuration','assetTooLong','latePlay','lateEnable','playFailure','forceFailure','stopFailure','removeFailure','disableFailure','cancelBefore','cancelActive','abort','close','identity','identityBefore','callbackJoin','forceJoin','stopJoin','forceStopJoin','common','forceClose','parentLoss'])test('synthetic finite native output: '+scenario,{skip:!native},async()=>{await child(scenario);});

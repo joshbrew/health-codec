@@ -1,0 +1,6 @@
+import { type ViatomEcgMapping } from "../ecg/device-core.js";
+import type { ViatomEcgModel, ViatomEcgModelFamily, ViatomEcgModelDeviceOptions, ViatomEcgModelMetadata, ViatomEcgModelConnection } from "./types.js";
+/** Familiar selected getters with concrete model/profile/native hints. One shared ECG projection and exclusive demand cursor;getProfile never polls. */
+export declare function viatomEcgModelDevice<const M extends ViatomEcgMapping<ViatomEcgModelFamily<N>>, const N extends ViatomEcgModel>(mapping: M & Record<Exclude<keyof M, keyof ViatomEcgMapping<ViatomEcgModelFamily<N>>>, never>, input: ViatomEcgModelDeviceOptions<N> & {
+    readonly model: N;
+}): import("../../../api/pull.js").PullDeviceDefinition<Record<string, never>, ViatomEcgModelConnection<N>, import("../ecg/types.js").ViatomEcgProfileReading<ViatomEcgModelFamily<N>, ViatomEcgModelMetadata<N>> | import("../ecg/types.js").ViatomEcgReading<ViatomEcgModelFamily<N>> | (ViatomEcgModelFamily<N> extends infer T ? T extends ViatomEcgModelFamily<N> ? T extends "er1" ? import("../ecg/axis.js").ViatomEr1AxisReading : never : never : never), import("../ecg/device-core.js").ViatomEcgRoutes<M, ViatomEcgModelFamily<N>, ViatomEcgModelConnection<N>, ViatomEcgModelMetadata<N>>>;

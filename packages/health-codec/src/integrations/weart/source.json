@@ -1,0 +1,146 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-11-03",
+  "stage": "selected-source-baseline",
+  "status": "source-implemented",
+  "deviceBaselineComplete": true,
+  "models": [
+    "g1",
+    "pro"
+  ],
+  "wireFamilies": 28,
+  "csvFamilies": 15,
+  "jsonFamilies": 13,
+  "outgoingCommandIds": 17,
+  "telemetryFamilies": 11,
+  "python": {
+    "repository": "https://github.com/WEARTHaptics/WEART-SDK-Python",
+    "commit": "d8ba11006eb9531a882e9f572c3382b00b29f652",
+    "sdkVersion": "2.0.3",
+    "files": {
+      "weartsdk/WeArtClient.py": "a931944c11ebadc414d87733a58510f2cf30418e",
+      "weartsdk/WeArtMessages.py": "c4d39361caffd256b03f5721219eaf548f3224e2",
+      "weartsdk/WeArtMessageSerializer.py": "8e2192dd5d540199c38ee68992cb2bef7f301f87",
+      "weartsdk/WeArtCommon.py": "6c04aa04603f2e2b744cf3b7489fa78f5d74c48e",
+      "weartsdk/WeArtHapticObject.py": "c9111fe071ccd033efd8d42690233702238cb906",
+      "weartsdk/WeArtTemperature.py": "ba27c658164270b54856ac26db9a589599a777b5",
+      "weartsdk/WeArtForce.py": "644740c8379b964e5118506e39c30fccd92d56c1",
+      "weartsdk/WeArtTexture.py": "dbcf8f6f45382737ccbf76f20dd6a564c53f3cb9",
+      "weartsdk/WeArtTrackingRawData.py": "851c093a761d647e0c54e4bc228b6bbc12fd4edd",
+      "weartsdk/WeArtAnalogSensorData.py": "d91696a44cbfe33c5cbaf9b8b27d2a76545d466b",
+      "README.md": "6b709cd84fdacd02354b0ba6ca7f905793f16f0c",
+      "LICENSE.md": "1a7ff638f3a5a16957bf00c289f89fc1fe2adf9b"
+    }
+  },
+  "cpp": {
+    "repository": "https://github.com/WEARTHaptics/WEART-SDK-Cpp",
+    "commit": "504be299f382b06145dce0260c0b2817e49253b4",
+    "sdkVersion": "2.0.2",
+    "files": {
+      "WeArtMessages.cpp": "8f3e1e1a380981d4d105ba2d003fd42e8a254625",
+      "WeArtMessages.h": "b14396215ff3146d3d4968d0eb571f12bd59d394",
+      "WeArtClient.cpp": "28c9ec1ef14f40bd8cc9067c24182fd98497a7ce",
+      "WeArtCommon.h": "ae6081d09bb71c49e1f667a5c3b222fc6cab52fb",
+      "WeArtHapticObject.cpp": "633b27427e73520eaa6fc52aa4654435e8a10407",
+      "WeArtForce.h": "9af76f4b77073b0af1f54b9dff8a07616f1e48da",
+      "WeArtTemperature.h": "97aae98c9234baf0cb8fd7fef6a422735b037f9e",
+      "README.md": "d83a464a5e0b8abe0d43b179406cda273fdf07d8",
+      "LICENSE.md": "1a7ff638f3a5a16957bf00c289f89fc1fe2adf9b"
+    }
+  },
+  "pythonReferenceHashes": {
+    "weartsdk/WeArtCommon.py": "ed82c2ca6af309f92b1799675dc8b3f5487f2be79b15faad22d3629f7c88a087",
+    "weartsdk/WeArtMessages.py": "2bf3ad75e542494ad1a5edf8cb7c66491ffb4664b63cffd96d68731a87fbafe6"
+  },
+  "license": "Upstream SDK repositories MIT; functional protocol reconstruction. No vendor implementation redistributed.",
+  "differences": [
+    "Default Tracking serializer includes an empty marker but SDK setter expects eight unmarked fields; codec accepts bare and empty-marker forms in one typed representation.",
+    "Texture serializer emits seven fields but SDK setter asserts six; codec validates actual seven-field records.",
+    "Unknown hand is rejected,not defaulted to LEFT;missing sensors/abduction/status fields are not fabricated.",
+    "Extra JSON/wrist/master fields retained across C++ and Python schema differences."
+  ],
+  "remaining": [
+    "Physical middleware/G1/Pro/firmware/OS acceptance stays priority1,last;no physical stop/actuation confirmation or hardware TTL inferred",
+    "Host-owned persistent/distributed resource and alias policy remains application responsibility;SDK effect helpers are caller-composed native commands"
+  ],
+  "references": [
+    "https://weart.it/developer-guide-td-g1/",
+    "https://weart.it/developer-guide-td-pro/"
+  ],
+  "completedSteps": 4,
+  "totalSteps": 4,
+  "transport": {
+    "package": "health-codec-node",
+    "import": "health-codec-node/weart",
+    "factory": "connectWeartTcp",
+    "status": "implemented-passive-endpoint",
+    "worker": true,
+    "builtinsOnly": true,
+    "queryIds": [
+      "MW_GET_STATUS",
+      "WA_GET_STATUS",
+      "DEVICES_GET_STATUS"
+    ],
+    "outputControls": false,
+    "runtimeTest": "local-simulator",
+    "physicalAcceptance": false
+  },
+  "activeStep": null,
+  "commonReadsComplete": true,
+  "controlsImplemented": true,
+  "commonReads": {
+    "package": "health-codec-node",
+    "factory": "weartDevice",
+    "import": "health-codec-node/weart/device",
+    "selectedImport": "health-codec-node/weart/session",
+    "expectedInventory": "exact model/MAC/hand list;one or two unique-hand devices",
+    "rawScope": "explicit endpoint",
+    "modelMetrics": {
+      "g1": [
+        "activity",
+        "accelerometer",
+        "gyroscope",
+        "temperature",
+        "force",
+        "events",
+        "profile",
+        "devices"
+      ],
+      "pro": [
+        "activity",
+        "accelerometer",
+        "gyroscope",
+        "events",
+        "profile",
+        "devices"
+      ]
+    },
+    "callbackCredit": true,
+    "independentWorkerIdentityGuard": true,
+    "modelAcceptance": "local simulator only"
+  },
+  "controls": {
+    "status": "implemented-source-simulator-validated",
+    "defaultPermission": "none",
+    "role": "exclusive expected endpoint host attestation",
+    "nativeWrites": "finite selected-hand output and explicit global allowlist",
+    "softwareGuards": [
+      "full fresh reported inventory",
+      "connected point",
+      "RUNNING/enabled for output",
+      "host component/material/thermal budgets",
+      "worker monotonic finite hold",
+      "priority channel stop",
+      "parent keepalive and status freshness deadlines",
+      "shared atomic cancellation and reject-only request expiry",
+      "bounded three-write/16KiB queue",
+      "paired owned global cleanup",
+      "incident-specific external-reset assertion after uncertainty"
+    ],
+    "acknowledgement": "local-tcp-write-only",
+    "physicalConfirmation": "not-reported",
+    "quarantineScope": "canonical IP/port in one loaded module realm;not durable/distributed",
+    "sdkOrPhysicalDeviceExecuted": false
+  },
+  "finalReview": "final-source.json"
+}

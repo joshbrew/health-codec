@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "id": "espruino",
+  "name": "espruino",
+  "kind": "integration",
+  "guide": "../../../DEVICE-PROFILES.md",
+  "routes": [
+    {
+      "kind": "bluetooth",
+      "status": "implemented",
+      "sources": [
+        "profile.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/devices"
+      ]
+    }
+  ],
+  "shared": [
+    {
+      "label": "Shared delimited text/log parser",
+      "path": "../../local/devices/text.ts"
+    }
+  ],
+  "profile": {
+    "id": "espruino",
+    "bluetooth": {
+      "streams": {
+        "data": {
+          "service": "6e400001-b5a3-f393-e0a9-e50e24dcca9e",
+          "characteristic": "6e400003-b5a3-f393-e0a9-e50e24dcca9e",
+          "delivery": "packet"
+        }
+      },
+      "write": {
+        "service": "6e400001-b5a3-f393-e0a9-e50e24dcca9e",
+        "characteristic": "6e400002-b5a3-f393-e0a9-e50e24dcca9e",
+        "chunkBytes": 20
+      }
+    },
+    "serial": null,
+    "reads": null,
+    "startStopCommands": false
+  },
+  "commonHandles": [
+    {
+      "name": "profileBleDevice",
+      "source": "../../api/local-profile-ble.ts",
+      "import": "health-codec/api/local/profile-ble"
+    }
+  ]
+}

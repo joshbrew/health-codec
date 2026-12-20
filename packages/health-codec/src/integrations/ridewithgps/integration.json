@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "id": "ridewithgps",
+  "name": "ridewithgps",
+  "kind": "integration",
+  "guide": "../../../RIDEWITHGPS.md",
+  "routes": [
+    {
+      "kind": "cloud",
+      "status": "implemented",
+      "sources": [
+        "cloud/expected-ridewithgps.ts",
+        "cloud/ridewithgps-routes.ts",
+        "cloud/ridewithgps.ts",
+        "device.ts"
+      ],
+      "entrypoints": [
+        "health-codec/cloud/ridewithgps"
+      ]
+    }
+  ],
+  "shared": [],
+  "commonHandles": [
+    {
+      "name": "rideWithGpsDevice",
+      "source": "device.ts",
+      "import": "health-codec/api/sources"
+    }
+  ]
+}

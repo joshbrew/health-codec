@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "id": "openice",
+  "name": "OpenICE / read-only DDS device gateways",
+  "kind": "integration",
+  "guide": "../../../OPENICE.md",
+  "routes": [
+    {
+      "kind": "codec",
+      "status": "39 pinned IDL definitions,13 read-only topic types,strict native snapshot decoder and explicit IDL/published-XML timestamp profiles;native DDS/CDR/runtime and clinical acceptance remain separate",
+      "sources": [
+        "model.ts",
+        "types.ts",
+        "config.ts",
+        "xml.ts",
+        "codec.ts",
+        "device.ts",
+        "schema/ice.idl",
+        "schema/types.json",
+        "schema/published-types.xml",
+        "../../clinical/openice.ts"
+      ],
+      "entrypoints": [
+        "health-codec/clinical/openice"
+      ]
+    },
+    {
+      "kind": "native",
+      "status": "Selected Python>=3.11/RTI Connector1.2.4 compatibility process,per-reader DDS filters/cache,QoS/peers/partitions,binary waveforms and exact SampleInfo;both profiles and worker HTTP synthetically verified,physical/site/platform acceptance pending",
+      "sources": [
+        "../../../../health-codec-node/src/integrations/openice/client.mjs",
+        "../../../../health-codec-node/src/integrations/openice/bridge.py",
+        "../../../../health-codec-node/src/openice.mjs",
+        "../../../../health-codec-node/src/openice.d.ts",
+        "../../../../health-codec-node/src/integrations/openice/device.mjs"
+      ],
+      "entrypoints": [
+        "health-codec-node/openice"
+      ]
+    }
+  ],
+  "shared": [
+    {
+      "path": "../../api/index.ts",
+      "description": "Common typed lifecycle,getters,finite-demand reads and streaming"
+    },
+    {
+      "path": "../../rpc/wire.ts",
+      "description": "Existing authenticated HTTP/worker/socket pipeline with typed arrays,bigints and NaN preservation"
+    }
+  ],
+  "commonHandles": [
+    {
+      "name": "openIceDevice",
+      "source": "device.ts",
+      "import": "health-codec/clinical/openice"
+    },
+    {
+      "name": "openIceDevice",
+      "source": "../../../../health-codec-node/src/integrations/openice/device.mjs",
+      "import": "health-codec-node/openice"
+    }
+  ]
+}

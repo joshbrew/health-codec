@@ -1,0 +1,236 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-11-01",
+  "repository": "https://github.com/OpenwaterHealth/openlifu-python",
+  "commit": "b344092119936e8daa2f14e37f52ea02477637bd",
+  "license": "Apache-2.0",
+  "files": {
+    "src/openlifu/plan/run.py": {
+      "localSha256": "a90a0f5802aa560c305c34abf29248c0a86fc98f0ae04102818194cb2f29d0c9",
+      "bytes": 2654
+    },
+    "src/openlifu/db/session.py": {
+      "localSha256": "9813a96d223f4f05865d54b2fafe20dad79d75ebf4bf426090dab05e6ac40f4b",
+      "bytes": 11296
+    },
+    "src/openlifu/plan/protocol.py": {
+      "localSha256": "7471a5ea98d98928dcf98063303dde5ab45ccc5b92a2465a1e2656f911307b99",
+      "bytes": 21421
+    },
+    "src/openlifu/plan/solution.py": {
+      "localSha256": "02fc0237031e7bd47a77f17a3fed63d23cd91200191cd1957994ec53d741f8ad",
+      "bytes": 31478
+    },
+    "src/openlifu/db/subject.py": {
+      "localSha256": "f385678df8ba34ea1d8d620105a0be302376917502bd1ad9a0b1cbf1370205b8",
+      "bytes": 1603
+    },
+    "src/openlifu/db/user.py": {
+      "localSha256": "92bb34ac452512798345e86a1cfae0251065a7e9d8e57e8cb02abcb19d2520d2",
+      "bytes": 2433
+    },
+    "src/openlifu/nav/photoscan.py": {
+      "localSha256": "bf2ed965075dc8bb768cc5aaec3556c22226db7d33f1d28a2d5a8ec867a2de8d",
+      "bytes": 36939
+    },
+    "src/openlifu/xdc/transducer.py": {
+      "localSha256": "ea12aea903124889e9f46b78b9db280c0a0c5581b78f9c43da8afa602fd03e5d",
+      "bytes": 25313
+    },
+    "src/openlifu/xdc/element.py": {
+      "localSha256": "68aadae5ed480ea9cf0f1e0aa61756a6bf84b56369e8fd446c27620b8b2e5e13",
+      "bytes": 10511
+    },
+    "src/openlifu/geo/point.py": {
+      "localSha256": "1b3fcb357a519be42e312e8bbeaa5370ab58cdbdb5af4d24c8d12e96317959be",
+      "bytes": 6044
+    },
+    "src/openlifu/geo/transforms.py": {
+      "localSha256": "015c5a38970a051773f6199cfd3a3a87e675337dd8bc1bf884745fa7b228a20b",
+      "bytes": 6143
+    },
+    "src/openlifu/bf/pulse.py": {
+      "localSha256": "9d774badb59d387c8b771f320c3efc42f0dd9da278383e6382a3ef7c0ad3da34",
+      "bytes": 2211
+    },
+    "src/openlifu/bf/sequence.py": {
+      "localSha256": "3be0fc6fafdaa20f83016e2eb963f5ad99bac910e4e9cd8c13245000eac163f0",
+      "bytes": 2991
+    },
+    "src/openlifu/plan/param_constraint.py": {
+      "localSha256": "183833fe7a9c60236aea786d9c0447014514fca6cd512bebdb8696513d0ec241",
+      "bytes": 4562
+    },
+    "src/openlifu/plan/target_constraints.py": {
+      "localSha256": "9cfa57c9b89395699fb5f296a9c38463214598940c813d97f01e7a1011e43c81",
+      "bytes": 3054
+    },
+    "src/openlifu/sim/sim_setup.py": {
+      "localSha256": "64dd83d8469528c8159581e8e70dcc9ea1b2da64ea6dd9a5d35a7445685cc58f",
+      "bytes": 11360
+    },
+    "src/openlifu/plan/solution_analysis.py": {
+      "localSha256": "087af4e2f9fb919595bd61fbd1bb1ab009201f740d3fb724812012f053f5ba88",
+      "bytes": 35375
+    },
+    "src/openlifu/seg/virtual_fit.py": {
+      "localSha256": "e5b9a007251eaffd36cae4169c3d5a507a0edaa864c56c9de412b459b05ad212",
+      "bytes": 26167
+    },
+    "src/openlifu/db/database.py": {
+      "localSha256": "fc2fa6a21788dbdc84ad1864eb395c71609c3a82d2940e25014d587f9bc49121",
+      "bytes": 59919
+    },
+    "src/openlifu/util/json.py": {
+      "localSha256": "884aba5a3654438667f04d627447c14476b9cad6371f257acfc0ac6a5bd12999",
+      "bytes": 1510
+    },
+    "src/openlifu/util/dict_conversion.py": {
+      "localSha256": "12eef8f1b8aebc59d3e98f2171546f7cdcdfe268b96a26ff2f7dd448ca787207",
+      "bytes": 1335
+    },
+    "src/openlifu/bf/focal_patterns/focal_pattern.py": {
+      "localSha256": "8dfd782ee6f16b19c2fad6bc9b909e31f07b04a27c15a5861ff9db70aa365c54",
+      "bytes": 2427
+    },
+    "LICENSE": {
+      "localSha256": "c95bae1d1ce0235ecccd3560b772ec1efb97f348a79f0fbe0a634f0c2ccefe2c",
+      "bytes": 11358
+    },
+    "pyproject.toml": {
+      "localSha256": "5dfa015e29abac7546a0fac36703493efb3d66bd5d853089678f75af09449f4e",
+      "bytes": 8798
+    }
+  },
+  "models": [
+    {
+      "type": "OpenLifuRun",
+      "source": "src/openlifu/plan/run.py",
+      "class": "Run"
+    },
+    {
+      "type": "OpenLifuSession",
+      "source": "src/openlifu/db/session.py",
+      "class": "Session"
+    },
+    {
+      "type": "OpenLifuProtocol",
+      "source": "src/openlifu/plan/protocol.py",
+      "class": "Protocol"
+    },
+    {
+      "type": "OpenLifuSolution",
+      "source": "src/openlifu/plan/solution.py",
+      "class": "Solution"
+    },
+    {
+      "type": "OpenLifuSubject",
+      "source": "src/openlifu/db/subject.py",
+      "class": "Subject"
+    },
+    {
+      "type": "OpenLifuUser",
+      "source": "src/openlifu/db/user.py",
+      "class": "User"
+    },
+    {
+      "type": "OpenLifuPhotoscan",
+      "source": "src/openlifu/nav/photoscan.py",
+      "class": "Photoscan"
+    },
+    {
+      "type": "OpenLifuTransducer",
+      "source": "src/openlifu/xdc/transducer.py",
+      "class": "Transducer"
+    },
+    {
+      "type": "OpenLifuElement",
+      "source": "src/openlifu/xdc/element.py",
+      "class": "Element"
+    },
+    {
+      "type": "OpenLifuPoint",
+      "source": "src/openlifu/geo/point.py",
+      "class": "Point"
+    },
+    {
+      "type": "OpenLifuTransform",
+      "source": "src/openlifu/geo/transforms.py",
+      "class": "ArrayTransform"
+    },
+    {
+      "type": "OpenLifuPulse",
+      "source": "src/openlifu/bf/pulse.py",
+      "class": "Pulse"
+    },
+    {
+      "type": "OpenLifuSequence",
+      "source": "src/openlifu/bf/sequence.py",
+      "class": "Sequence"
+    },
+    {
+      "type": "OpenLifuParameterConstraint",
+      "source": "src/openlifu/plan/param_constraint.py",
+      "class": "ParameterConstraint"
+    },
+    {
+      "type": "OpenLifuTargetConstraint",
+      "source": "src/openlifu/plan/target_constraints.py",
+      "class": "TargetConstraints"
+    },
+    {
+      "type": "OpenLifuSimSetup",
+      "source": "src/openlifu/sim/sim_setup.py",
+      "class": "SimSetup"
+    },
+    {
+      "type": "OpenLifuAnalysisOptions",
+      "source": "src/openlifu/plan/solution_analysis.py",
+      "class": "SolutionAnalysisOptions"
+    },
+    {
+      "type": "OpenLifuVirtualFitOptions",
+      "source": "src/openlifu/seg/virtual_fit.py",
+      "class": "VirtualFitOptions"
+    },
+    {
+      "type": "OpenLifuTrackingResult",
+      "source": "src/openlifu/db/session.py",
+      "class": "TransducerTrackingResult"
+    }
+  ],
+  "sourceHashConvention": "SHA256 of LF-normalized local primary-source reference;immutable commit URLs identify original blobs",
+  "jsonKinds": [
+    "run",
+    "session",
+    "protocol",
+    "solution",
+    "subject",
+    "user",
+    "volume",
+    "photoscan",
+    "transducer",
+    "index"
+  ],
+  "indexKeys": [
+    "protocol_ids",
+    "user_ids",
+    "subject_ids",
+    "transducer_ids",
+    "session_ids",
+    "run_ids",
+    "volume_ids",
+    "solution_ids",
+    "photoscan_ids",
+    "reference_numbers"
+  ],
+  "volumeMetadataFields": [
+    "id",
+    "name",
+    "data_filename"
+  ],
+  "format": "Canonical Python to_json/to_dict output with explicit native NaN/Infinity and lossless integer tokens;no from_dict migrations/default injection",
+  "binaryBoundary": "References only:volume/mesh/texture/material filenames and embedded or conventional NetCDF simulation data. No file/network access or automatic binary decoding",
+  "planningRuntimeImported": false,
+  "upstreamSourceBundled": false
+}

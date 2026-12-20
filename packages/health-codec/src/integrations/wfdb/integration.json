@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "id": "wfdb",
+  "name": "WFDB waveform files / native annotations",
+  "kind": "integration",
+  "guide": "../../../WFDB.md",
+  "routes": [
+    {
+      "kind": "file",
+      "status": "Independent header,10 uncompressed encodings plus nulls,explicit FLAC508/516/524 decoder seam,compact and explicit AHA clocks,native counts/calibration/multirate/segment parts;no implicit deskew/remap/dataset fetch;structured compact/AHA writers and validated byte-exact annotation copy,owned bounded chunks and native clocks;one canonical HealthEventBatch reader across source encodings,complete native records under raw,existing health wire persistence",
+      "sources": [
+        "types.ts",
+        "header.ts",
+        "samples.ts",
+        "reader.ts",
+        "annotations.ts",
+        "device.ts",
+        "../../files/wfdb.ts",
+        "flac.ts",
+        "aha.ts",
+        "export.ts",
+        "events.ts"
+      ],
+      "entrypoints": [
+        "health-codec/files/wfdb"
+      ]
+    },
+    {
+      "kind": "native",
+      "status": "Optional owned file worker,explicit maps,16-handle LRU,transferred counts,independent annotations and checksums;FLAC uses an explicitly selected persistent SoundFile process with binary replies,metadata caps and owned cleanup;synthetic/reference only;asynchronous staged annotation export,atomic no-replace publication,deadlines and cooperative source cancellation;shared canonical annotation coordinator with explicit source-clock scope",
+      "sources": [
+        "../../../../health-codec-node/src/wfdb.mjs",
+        "../../../../health-codec-node/src/wfdb.d.ts",
+        "../../../../health-codec-node/src/integrations/wfdb/client.mjs",
+        "../../../../health-codec-node/src/integrations/wfdb/worker.mjs",
+        "../../../../health-codec-node/src/integrations/wfdb/flac-process.mjs",
+        "../../../../health-codec-node/src/integrations/wfdb/flac_bridge.py",
+        "../../../../health-codec-node/src/integrations/wfdb/export.mjs"
+      ],
+      "entrypoints": [
+        "health-codec-node/wfdb"
+      ]
+    }
+  ],
+  "shared": [
+    {
+      "path": "../../files/binary.ts",
+      "description": "Caller-owned range/Blob sources and explicit byte snapshot"
+    },
+    {
+      "path": "../../api/index.ts",
+      "description": "Familiar lifecycle/events ranges and finite streams,canonical api tools"
+    },
+    {
+      "path": "../../../../health-codec-node/src/server.mjs",
+      "description": "Existing authenticated owner/device worker service"
+    },
+    {
+      "path": "../../api/types.ts",
+      "description": "Authoritative data/raw envelope,shared events and exact source clocks"
+    }
+  ],
+  "commonHandles": [
+    {
+      "name": "wfdbDevice",
+      "source": "device.ts",
+      "import": "health-codec/files/wfdb"
+    },
+    {
+      "name": "wfdbDevice",
+      "source": "../../../../health-codec-node/src/integrations/wfdb/client.mjs",
+      "import": "health-codec-node/wfdb"
+    }
+  ]
+}

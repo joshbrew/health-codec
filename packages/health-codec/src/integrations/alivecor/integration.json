@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "id": "alivecor",
+  "name": "AliveCor / Kardia access inventory",
+  "kind": "integration",
+  "guide": "../../../ALIVECOR.md",
+  "routes": [
+    {
+      "kind": "cloud",
+      "status": "access-gated;public capabilities only,no request/response/auth/webhook contract or adapter",
+      "sources": [
+        "../../../ALIVECOR.md",
+        "../../../alivecor-coverage.json"
+      ],
+      "entrypoints": []
+    },
+    {
+      "kind": "native",
+      "status": "SDK and file contracts required;no proprietary recording/radio/native adapter implemented",
+      "sources": [
+        "../../../ALIVECOR.md",
+        "../../../alivecor-coverage.json"
+      ],
+      "entrypoints": []
+    }
+  ],
+  "shared": [],
+  "commonHandles": [],
+  "access": {
+    "kind": "access-gated",
+    "description": "Obtain the selected cloud/SDK/recording contract before implementing a device handle."
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "id": "atellica",
+  "name": "Siemens Atellica Rev12 ASTM laboratory reports",
+  "kind": "integration",
+  "guide": "../../../ATELLICA.md",
+  "routes": [
+    {
+      "kind": "codec",
+      "status": "Source-audited13 record kinds/73 typed fields,exact native results/QC/calibration/comments/queries/diagnostics;no automatic orders or clinical interpretation",
+      "sources": [
+        "fields.json",
+        "models.ts",
+        "field-map.ts",
+        "parser.ts"
+      ],
+      "entrypoints": [
+        "health-codec/clinical/atellica"
+      ]
+    },
+    {
+      "kind": "native",
+      "status": "Owned passive mirror or explicitly accepted receive-only ASTM feed,complete H/L cursor and existing built-in TCP/module-worker/HTTP;synthetic only;physical/site acceptance pending",
+      "sources": [
+        "client.ts",
+        "device.ts",
+        "../../../../health-codec-node/examples/atellica-devices.mjs"
+      ],
+      "entrypoints": [
+        "health-codec/clinical/atellica",
+        "health-codec-node/ports",
+        "health-codec-node/server"
+      ]
+    }
+  ],
+  "shared": [
+    {
+      "path": "../astm/codec.ts",
+      "purpose": "Canonical external ASTM frame/receiver runtime"
+    },
+    {
+      "path": "../astm/application.ts",
+      "purpose": "Canonical H/L application message assembler"
+    },
+    {
+      "path": "../astm/client.ts",
+      "purpose": "Owned byte transport and explicit acceptance policy"
+    },
+    {
+      "path": "../astm/message-client.ts",
+      "purpose": "Canonical bounded whole-message acquisition and native-frame ownership"
+    }
+  ],
+  "commonHandles": [
+    {
+      "name": "atellicaDevice",
+      "source": "device.ts",
+      "import": "health-codec/clinical/atellica"
+    }
+  ]
+}

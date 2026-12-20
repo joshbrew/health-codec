@@ -1,0 +1,682 @@
+{
+  "source": "Sysmex CS-2500 ASTM Host Interface Specifications for US, Revision 3.01, March 14 2020",
+  "url": "https://doclib.siemens-healthineers.com/rest/v1/view?document-id=1178774",
+  "sha256": "e6f4e61eceadec1bbe7c1f98217e19df7be6f411dbc92e8f1a3146e871dd9fa6",
+  "mapping": "Original factual one-based table inventory; manufacturer PDF/prose not redistributed. Analyzer-to-host E1394-97, CR-terminated records, ISO-8859-1 configured text only.",
+  "records": {
+    "header": {
+      "pages": [20],
+      "fields": [
+        {
+          "name": "recordType",
+          "position": 1,
+          "doc": "Native source field; retained verbatim."
+        },
+        {
+          "name": "delimiters",
+          "position": 2,
+          "doc": "Fixed | followed by ASCII 0x5C,^,&. The PDF renders 0x5C as yen; do not encode U+00A5."
+        },
+        {
+          "name": "messageControlId",
+          "position": 3,
+          "doc": "Marked unused for outgoing analyzer data in the selected source table; retained without interpretation."
+        },
+        {
+          "name": "accessPassword",
+          "position": 4,
+          "doc": "Marked unused for outgoing analyzer data in the selected source table; retained without interpretation."
+        },
+        {
+          "name": "sender",
+          "position": 5,
+          "doc": "CS-2500 ^ software version ^ analyzer serial ^ unused interface ^ unused logical ID ^ nickname ^ PS code BV981798. Exact lexical components; identity is not authenticated."
+        },
+        {
+          "name": "senderAddress",
+          "position": 6,
+          "doc": "Marked unused for outgoing analyzer data in the selected source table; retained without interpretation."
+        },
+        {
+          "name": "reserved",
+          "position": 7,
+          "doc": "Marked unused for outgoing analyzer data in the selected source table; retained without interpretation."
+        },
+        {
+          "name": "senderTelephone",
+          "position": 8,
+          "doc": "Marked unused for outgoing analyzer data in the selected source table; retained without interpretation."
+        },
+        {
+          "name": "senderCharacteristics",
+          "position": 9,
+          "doc": "Marked unused for outgoing analyzer data in the selected source table; retained without interpretation."
+        },
+        {
+          "name": "receiverId",
+          "position": 10,
+          "doc": "Marked unused for outgoing analyzer data in the selected source table; retained without interpretation."
+        },
+        {
+          "name": "comment",
+          "position": 11,
+          "doc": "Marked unused for outgoing analyzer data in the selected source table; retained without interpretation."
+        },
+        {
+          "name": "processingId",
+          "position": 12,
+          "doc": "Marked unused for outgoing analyzer data in the selected source table; retained without interpretation."
+        },
+        {
+          "name": "version",
+          "position": 13,
+          "doc": "E1394-97 for the selected profile. Legacy value 1/E1394-95 is outside this implementation."
+        },
+        {
+          "name": "messageTime",
+          "position": 14,
+          "doc": "Marked unused for outgoing analyzer data in the selected source table; retained without interpretation."
+        }
+      ]
+    },
+    "patient": {
+      "pages": [21, 22],
+      "fields": [
+        {
+          "name": "recordType",
+          "position": 1,
+          "doc": "Native source field; retained verbatim."
+        },
+        {
+          "name": "sequence",
+          "position": 2,
+          "doc": "Native record sequence, resets under a new higher-level record; not a global identifier."
+        },
+        {
+          "name": "practicePatientId",
+          "position": 3,
+          "doc": "Marked unused for outgoing analyzer data in the selected source table; retained without interpretation."
+        },
+        {
+          "name": "laboratoryPatientId",
+          "position": 4,
+          "doc": "Marked unused for outgoing analyzer data in the selected source table; retained without interpretation."
+        },
+        {
+          "name": "patientId",
+          "position": 5,
+          "doc": "Table 10 marks outgoing P5 unused; the following narrative describes an ID. Retained without using it to bind a patient."
+        },
+        {
+          "name": "patientName",
+          "position": 6,
+          "doc": "Unused component ^ first name ^ last name. Native ISO-8859-1 byte text in the selected route; no trimming or account ownership inference."
+        },
+        {
+          "name": "motherMaidenName",
+          "position": 7,
+          "doc": "Marked unused for outgoing analyzer data in the selected source table; retained without interpretation."
+        },
+        {
+          "name": "birthDate",
+          "position": 8,
+          "doc": "Marked unused for outgoing analyzer data in the selected source table; retained without interpretation."
+        },
+        {
+          "name": "sex",
+          "position": 9,
+          "doc": "Marked unused for outgoing analyzer data in the selected source table; retained without interpretation."
+        },
+        {
+          "name": "race",
+          "position": 10,
+          "doc": "Marked unused for outgoing analyzer data in the selected source table; retained without interpretation."
+        },
+        {
+          "name": "address",
+          "position": 11,
+          "doc": "Marked unused for outgoing analyzer data in the selected source table; retained without interpretation."
+        },
+        {
+          "name": "reserved",
+          "position": 12,
+          "doc": "Marked unused for outgoing analyzer data in the selected source table; retained without interpretation."
+        },
+        {
+          "name": "telephone",
+          "position": 13,
+          "doc": "Marked unused for outgoing analyzer data in the selected source table; retained without interpretation."
+        },
+        {
+          "name": "physician",
+          "position": 14,
+          "doc": "Marked unused for outgoing analyzer data in the selected source table; retained without interpretation."
+        },
+        {
+          "name": "special1",
+          "position": 15,
+          "doc": "Marked unused for outgoing analyzer data in the selected source table; retained without interpretation."
+        },
+        {
+          "name": "special2",
+          "position": 16,
+          "doc": "Marked unused for outgoing analyzer data in the selected source table; retained without interpretation."
+        },
+        {
+          "name": "height",
+          "position": 17,
+          "doc": "Marked unused for outgoing analyzer data in the selected source table; retained without interpretation."
+        },
+        {
+          "name": "weight",
+          "position": 18,
+          "doc": "Marked unused for outgoing analyzer data in the selected source table; retained without interpretation."
+        },
+        {
+          "name": "diagnosis",
+          "position": 19,
+          "doc": "Marked unused for outgoing analyzer data in the selected source table; retained without interpretation."
+        },
+        {
+          "name": "medications",
+          "position": 20,
+          "doc": "Marked unused for outgoing analyzer data in the selected source table; retained without interpretation."
+        },
+        {
+          "name": "diet",
+          "position": 21,
+          "doc": "Marked unused for outgoing analyzer data in the selected source table; retained without interpretation."
+        },
+        {
+          "name": "practice1",
+          "position": 22,
+          "doc": "Marked unused for outgoing analyzer data in the selected source table; retained without interpretation."
+        },
+        {
+          "name": "practice2",
+          "position": 23,
+          "doc": "Marked unused for outgoing analyzer data in the selected source table; retained without interpretation."
+        },
+        {
+          "name": "admissionDischarge",
+          "position": 24,
+          "doc": "Marked unused for outgoing analyzer data in the selected source table; retained without interpretation."
+        },
+        {
+          "name": "admissionStatus",
+          "position": 25,
+          "doc": "Marked unused for outgoing analyzer data in the selected source table; retained without interpretation."
+        },
+        {
+          "name": "location",
+          "position": 26,
+          "doc": "Marked unused for outgoing analyzer data in the selected source table; retained without interpretation."
+        },
+        {
+          "name": "drg1",
+          "position": 27,
+          "doc": "Marked unused for outgoing analyzer data in the selected source table; retained without interpretation."
+        },
+        {
+          "name": "drg2",
+          "position": 28,
+          "doc": "Marked unused for outgoing analyzer data in the selected source table; retained without interpretation."
+        },
+        {
+          "name": "religion",
+          "position": 29,
+          "doc": "Marked unused for outgoing analyzer data in the selected source table; retained without interpretation."
+        },
+        {
+          "name": "maritalStatus",
+          "position": 30,
+          "doc": "Marked unused for outgoing analyzer data in the selected source table; retained without interpretation."
+        },
+        {
+          "name": "isolation",
+          "position": 31,
+          "doc": "Marked unused for outgoing analyzer data in the selected source table; retained without interpretation."
+        },
+        {
+          "name": "language",
+          "position": 32,
+          "doc": "Marked unused for outgoing analyzer data in the selected source table; retained without interpretation."
+        },
+        {
+          "name": "hospitalService",
+          "position": 33,
+          "doc": "Marked unused for outgoing analyzer data in the selected source table; retained without interpretation."
+        },
+        {
+          "name": "hospitalInstitution",
+          "position": 34,
+          "doc": "Marked unused for outgoing analyzer data in the selected source table; retained without interpretation."
+        },
+        {
+          "name": "dosageCategory",
+          "position": 35,
+          "doc": "Marked unused for outgoing analyzer data in the selected source table; retained without interpretation."
+        }
+      ]
+    },
+    "query": {
+      "pages": [23, 24, 25],
+      "fields": [
+        {
+          "name": "recordType",
+          "position": 1,
+          "doc": "Native source field; retained verbatim."
+        },
+        {
+          "name": "sequence",
+          "position": 2,
+          "doc": "Native record sequence, resets under a new higher-level record; not a global identifier."
+        },
+        {
+          "name": "startingRange",
+          "position": 3,
+          "doc": "Rack ^ tube ^ space-padded sample ID ^ M/A/B entry attribute. Do not trim leading spaces/zeroes or infer patient identity."
+        },
+        {
+          "name": "endingRange",
+          "position": 4,
+          "doc": "Marked unused for outgoing analyzer data in the selected source table; retained without interpretation."
+        },
+        {
+          "name": "testId",
+          "position": 5,
+          "doc": "Repeated ^^^ group test code ^ name. Configured Host ID, not a global assay registry."
+        },
+        {
+          "name": "requestNature",
+          "position": 6,
+          "doc": "Native 0 denotes request date. No date range inference."
+        },
+        {
+          "name": "requestTime",
+          "position": 7,
+          "doc": "Native YYYYMMDDHHMMSS civil time; no timezone or UTC inference."
+        },
+        {
+          "name": "endingRequestTime",
+          "position": 8,
+          "doc": "Marked unused for outgoing analyzer data in the selected source table; retained without interpretation."
+        },
+        {
+          "name": "requestingPhysician",
+          "position": 9,
+          "doc": "Marked unused for outgoing analyzer data in the selected source table; retained without interpretation."
+        },
+        {
+          "name": "requestingTelephone",
+          "position": 10,
+          "doc": "Marked unused for outgoing analyzer data in the selected source table; retained without interpretation."
+        },
+        {
+          "name": "user1",
+          "position": 11,
+          "doc": "Marked unused for outgoing analyzer data in the selected source table; retained without interpretation."
+        },
+        {
+          "name": "user2",
+          "position": 12,
+          "doc": "Marked unused for outgoing analyzer data in the selected source table; retained without interpretation."
+        },
+        {
+          "name": "inquiryType",
+          "position": 13,
+          "doc": "Optional N first-analysis / C re-analysis inquiry, enabled by instrument setting. Observed only; no order is sent."
+        }
+      ]
+    },
+    "order": {
+      "pages": [26, 27, 28, 29, 30],
+      "fields": [
+        {
+          "name": "recordType",
+          "position": 1,
+          "doc": "Native source field; retained verbatim."
+        },
+        {
+          "name": "sequence",
+          "position": 2,
+          "doc": "Native record sequence, resets under a new higher-level record; not a global identifier."
+        },
+        {
+          "name": "specimenId",
+          "position": 3,
+          "doc": "Outgoing O3 is unused. Incoming host orders use O3 and have different field meanings; rejected by this receive-only profile."
+        },
+        {
+          "name": "instrumentSpecimenId",
+          "position": 4,
+          "doc": "Rack ^ tube ^ padded sample ID ^ M/A/B attribute ^ extended-order E ^ optional N/M measurement mode. QC IDs have source-defined padding; not an account ID."
+        },
+        {
+          "name": "testId",
+          "position": 5,
+          "doc": "Outgoing O5 is unused. Incoming host order parameters are outside this receive-only profile."
+        },
+        {
+          "name": "priority",
+          "position": 6,
+          "doc": "S STAT / R routine; unknown values remain lexical."
+        },
+        {
+          "name": "orderTime",
+          "position": 7,
+          "doc": "Marked unused for outgoing analyzer data in the selected source table; retained without interpretation."
+        },
+        {
+          "name": "collectionTime",
+          "position": 8,
+          "doc": "Marked unused for outgoing analyzer data in the selected source table; retained without interpretation."
+        },
+        {
+          "name": "collectionEnd",
+          "position": 9,
+          "doc": "Marked unused for outgoing analyzer data in the selected source table; retained without interpretation."
+        },
+        {
+          "name": "volume",
+          "position": 10,
+          "doc": "Marked unused for outgoing analyzer data in the selected source table; retained without interpretation."
+        },
+        {
+          "name": "collector",
+          "position": 11,
+          "doc": "Marked unused for outgoing analyzer data in the selected source table; retained without interpretation."
+        },
+        {
+          "name": "actionCode",
+          "position": 12,
+          "doc": "Outgoing N sample / Q quality-control. No calibration or cancellation meaning is borrowed from other analyzers."
+        },
+        {
+          "name": "danger",
+          "position": 13,
+          "doc": "Marked unused for outgoing analyzer data in the selected source table; retained without interpretation."
+        },
+        {
+          "name": "clinicalInformation",
+          "position": 14,
+          "doc": "Marked unused for outgoing analyzer data in the selected source table; retained without interpretation."
+        },
+        {
+          "name": "receivedTime",
+          "position": 15,
+          "doc": "Marked unused for outgoing analyzer data in the selected source table; retained without interpretation."
+        },
+        {
+          "name": "specimenDescriptor",
+          "position": 16,
+          "doc": "Marked unused for outgoing analyzer data in the selected source table; retained without interpretation."
+        },
+        {
+          "name": "orderingPhysician",
+          "position": 17,
+          "doc": "Marked unused for outgoing analyzer data in the selected source table; retained without interpretation."
+        },
+        {
+          "name": "physicianTelephone",
+          "position": 18,
+          "doc": "Marked unused for outgoing analyzer data in the selected source table; retained without interpretation."
+        },
+        {
+          "name": "user1",
+          "position": 19,
+          "doc": "Marked unused for outgoing analyzer data in the selected source table; retained without interpretation."
+        },
+        {
+          "name": "user2",
+          "position": 20,
+          "doc": "Marked unused for outgoing analyzer data in the selected source table; retained without interpretation."
+        },
+        {
+          "name": "laboratory1",
+          "position": 21,
+          "doc": "Marked unused for outgoing analyzer data in the selected source table; retained without interpretation."
+        },
+        {
+          "name": "laboratory2",
+          "position": 22,
+          "doc": "Marked unused for outgoing analyzer data in the selected source table; retained without interpretation."
+        },
+        {
+          "name": "reportedTime",
+          "position": 23,
+          "doc": "Marked unused for outgoing analyzer data in the selected source table; retained without interpretation."
+        },
+        {
+          "name": "charge",
+          "position": 24,
+          "doc": "Marked unused for outgoing analyzer data in the selected source table; retained without interpretation."
+        },
+        {
+          "name": "section",
+          "position": 25,
+          "doc": "Marked unused for outgoing analyzer data in the selected source table; retained without interpretation."
+        },
+        {
+          "name": "reportType",
+          "position": 26,
+          "doc": "Marked unused for outgoing analyzer data in the selected source table; retained without interpretation."
+        },
+        {
+          "name": "reserved",
+          "position": 27,
+          "doc": "Marked unused for outgoing analyzer data in the selected source table; retained without interpretation."
+        },
+        {
+          "name": "location",
+          "position": 28,
+          "doc": "Marked unused for outgoing analyzer data in the selected source table; retained without interpretation."
+        },
+        {
+          "name": "infection",
+          "position": 29,
+          "doc": "Marked unused for outgoing analyzer data in the selected source table; retained without interpretation."
+        },
+        {
+          "name": "specimenService",
+          "position": 30,
+          "doc": "Marked unused for outgoing analyzer data in the selected source table; retained without interpretation."
+        },
+        {
+          "name": "institution",
+          "position": 31,
+          "doc": "Marked unused for outgoing analyzer data in the selected source table; retained without interpretation."
+        }
+      ]
+    },
+    "result": {
+      "pages": [31, 32, 33, 34, 35, 36, 37, 38],
+      "fields": [
+        {
+          "name": "recordType",
+          "position": 1,
+          "doc": "Native source field; retained verbatim."
+        },
+        {
+          "name": "sequence",
+          "position": 2,
+          "doc": "Native record sequence, resets under a new higher-level record; not a global identifier."
+        },
+        {
+          "name": "testId",
+          "position": 3,
+          "doc": "^^^ code ^ parameter ^ dilution percent ^ result type ^ extended request ^ extended result ^ reflex request ^ optional replication. Image/sample-information records reuse this layout; preserve empty/unknown components."
+        },
+        {
+          "name": "value",
+          "position": 4,
+          "doc": "Exact padded value, mask (* / + - X), HIL level, or escaped PNG/CSV reference. No numeric coercion, mask interpretation, file access or automatic download."
+        },
+        {
+          "name": "units",
+          "position": 5,
+          "doc": "Exact configured IPU units. Ratio/INR may be empty; no unit inference or conversion."
+        },
+        {
+          "name": "referenceRange",
+          "position": 6,
+          "doc": "Marked unused for outgoing analyzer data in the selected source table; retained without interpretation."
+        },
+        {
+          "name": "abnormalFlags",
+          "position": 7,
+          "doc": "Flag ^ bracketed evaluation information ^ bracketed instrument error information. Preserve commas, unknown codes and native encoding. Optional error details depend on settings."
+        },
+        {
+          "name": "abnormalityNature",
+          "position": 8,
+          "doc": "Marked unused for outgoing analyzer data in the selected source table; retained without interpretation."
+        },
+        {
+          "name": "status",
+          "position": 9,
+          "doc": "Optional S partial assay-group / F all-sample results when enabled. Not a cross-report merge or clinical finality guarantee."
+        },
+        {
+          "name": "normativeChangeTime",
+          "position": 10,
+          "doc": "Marked unused for outgoing analyzer data in the selected source table; retained without interpretation."
+        },
+        {
+          "name": "operator",
+          "position": 11,
+          "doc": "Marked unused for outgoing analyzer data in the selected source table; retained without interpretation."
+        },
+        {
+          "name": "startedTime",
+          "position": 12,
+          "doc": "Marked unused for outgoing analyzer data in the selected source table; retained without interpretation."
+        },
+        {
+          "name": "completedTime",
+          "position": 13,
+          "doc": "Native YYYYMMDDHHMMSS for completed sample. Can be blank on S partial reports; no replacement with host time."
+        },
+        {
+          "name": "instrument",
+          "position": 14,
+          "doc": "Marked unused for outgoing analyzer data in the selected source table; retained without interpretation."
+        }
+      ]
+    },
+    "termination": {
+      "pages": [42],
+      "fields": [
+        {
+          "name": "recordType",
+          "position": 1,
+          "doc": "Native source field; retained verbatim."
+        },
+        {
+          "name": "sequence",
+          "position": 2,
+          "doc": "Native record sequence, resets under a new higher-level record; not a global identifier."
+        },
+        {
+          "name": "code",
+          "position": 3,
+          "doc": "Native N normal message termination; not device acquisition stop or clinical acceptance."
+        }
+      ]
+    },
+    "calibration-comment": {
+      "pages": [39, 40, 41, 53, 62],
+      "fields": [
+        {
+          "name": "recordType",
+          "position": 1,
+          "doc": "Native source field; retained verbatim."
+        },
+        {
+          "name": "sequence",
+          "position": 2,
+          "doc": "Native record sequence, resets under a new higher-level record; not a global identifier."
+        },
+        {
+          "name": "source",
+          "position": 3,
+          "doc": "Native I instrument source, required to classify known CAL/LOT comments."
+        },
+        {
+          "name": "text",
+          "position": 4,
+          "doc": "CAL ^ assay code ^ unused analyzed date ^ calibration ID ^ unused calibrator lot; or LOT ^ group code ^ reagent name ^ lot, then repeated name ^ lot pairs. Extra repetitions/components retained."
+        },
+        {
+          "name": "format",
+          "position": 5,
+          "doc": "Native I instrument format, required to classify known CAL/LOT comments."
+        }
+      ]
+    },
+    "reagent-lot-comment": {
+      "pages": [39, 40, 41, 53, 62],
+      "fields": [
+        {
+          "name": "recordType",
+          "position": 1,
+          "doc": "Native source field; retained verbatim."
+        },
+        {
+          "name": "sequence",
+          "position": 2,
+          "doc": "Native record sequence, resets under a new higher-level record; not a global identifier."
+        },
+        {
+          "name": "source",
+          "position": 3,
+          "doc": "Native I instrument source, required to classify known CAL/LOT comments."
+        },
+        {
+          "name": "text",
+          "position": 4,
+          "doc": "CAL ^ assay code ^ unused analyzed date ^ calibration ID ^ unused calibrator lot; or LOT ^ group code ^ reagent name ^ lot, then repeated name ^ lot pairs. Extra repetitions/components retained."
+        },
+        {
+          "name": "format",
+          "position": 5,
+          "doc": "Native I instrument format, required to classify known CAL/LOT comments."
+        }
+      ]
+    },
+    "comment-unknown": {
+      "pages": [39, 40, 41, 53, 62],
+      "fields": [
+        {
+          "name": "recordType",
+          "position": 1,
+          "doc": "Native source field; retained verbatim."
+        },
+        {
+          "name": "sequence",
+          "position": 2,
+          "doc": "Native record sequence, resets under a new higher-level record; not a global identifier."
+        },
+        {
+          "name": "source",
+          "position": 3,
+          "doc": "Native I instrument source, required to classify known CAL/LOT comments."
+        },
+        {
+          "name": "text",
+          "position": 4,
+          "doc": "CAL ^ assay code ^ unused analyzed date ^ calibration ID ^ unused calibrator lot; or LOT ^ group code ^ reagent name ^ lot, then repeated name ^ lot pairs. Extra repetitions/components retained."
+        },
+        {
+          "name": "format",
+          "position": 5,
+          "doc": "Native I instrument format, required to classify known CAL/LOT comments."
+        }
+      ]
+    },
+    "unknown": {
+      "pages": [],
+      "fields": []
+    }
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "id": "force-dimension",
+  "name": "Force Dimension SDK3.17.7 selected monitoring4/4",
+  "kind": "integration",
+  "guide": "../../../FORCE-DIMENSION-SERVER.md",
+  "routes": [
+    {
+      "kind": "native",
+      "status": "Pure stage1 contract toolbox:233 native ABI descriptors and23 selected typed read receipts. This core import never opens an SDK device or loads a backend.",
+      "sources": [
+        "native-catalog.ts",
+        "reads.ts",
+        "source.json",
+        "NOTICE"
+      ],
+      "entrypoints": [
+        "health-codec/local/force-dimension"
+      ]
+    },
+    {
+      "kind": "native",
+      "status": "Selected monitoring software baseline4/4 complete:optional DHD21-reader host,typed common getters/streams/callbacks and authenticated HTTP/socket registry. Exact audience/serial/BRAKE policy,pinned setup,status-only commands,mandatory serial ownership and retained uncertain cleanup are reviewed. No SDK/runtime/physical/managed-output acceptance claimed.",
+      "sources": [
+        "monitor-source.json",
+        "../../../../health-codec-node/src/integrations/force-dimension/client.mjs",
+        "../../../../health-codec-node/src/integrations/force-dimension/options.mjs",
+        "../../../../health-codec-node/src/integrations/force-dimension/bridge.py",
+        "../../../../health-codec-node/src/integrations/force-dimension/README.md",
+        "../../../../health-codec-node/src/force-dimension.mjs",
+        "../../../../health-codec-node/src/force-dimension.d.ts",
+        "device-source.json",
+        "../../../../health-codec-node/src/integrations/force-dimension/device.mjs",
+        "../../../../health-codec-node/src/force-dimension-device.mjs",
+        "../../../../health-codec-node/src/force-dimension-device.d.ts",
+        "server-source.json",
+        "../../../../health-codec-node/src/integrations/force-dimension/server.mjs",
+        "../../../../health-codec-node/src/integrations/force-dimension/server.d.ts"
+      ],
+      "entrypoints": [
+        "health-codec-node/force-dimension",
+        "health-codec-node/force-dimension/device",
+        "health-codec-node/force-dimension/server"
+      ]
+    }
+  ],
+  "shared": [
+    {
+      "path": "../../local/native-record.ts",
+      "reason": "Bounded owned-data snapshot without executing accessors"
+    },
+    {
+      "path": "../../../../health-codec-node/src/transports/process/wire-process.mjs",
+      "reason": "Existing bounded canonical-wire native-process transport"
+    },
+    {
+      "path": "../../../../health-codec-node/src/transports/process/native-validation.mjs",
+      "reason": "Strict host option snapshots"
+    },
+    {
+      "path": "../../../../health-codec-node/src/transports/process/python/health_wire.py",
+      "reason": "Existing canonical health-wire Python codec"
+    },
+    {
+      "path": "../../../../health-codec-node/src/native/lifecycle.mjs",
+      "reason": "Worker-owned initialization/cleanup registry"
+    },
+    {
+      "path": "../../api/pull.ts",
+      "reason": "Canonical demand-driven getter/stream and common reader ownership"
+    },
+    {
+      "path": "../../api/index.ts",
+      "reason": "Common coordinator and canonical health payloads"
+    },
+    {
+      "path": "../../../../health-codec-node/src/server.mjs",
+      "reason": "Existing authenticated service-local resource supervision"
+    },
+    {
+      "path": "../../../../health-codec-node/src/server/device-worker.mjs",
+      "reason": "Existing worker registry/RPC;filtered-source lifecycle release acknowledges no setup without releasing active sibling aliases"
+    }
+  ],
+  "commonHandles": [
+    {
+      "name": "forceDimensionDevice",
+      "source": "../../../../health-codec-node/src/integrations/force-dimension/device.mjs",
+      "import": "health-codec-node/force-dimension/device"
+    }
+  ]
+}

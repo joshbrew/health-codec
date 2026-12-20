@@ -1,0 +1,10 @@
+import { runHaptxRosProof } from './haptx-ros-proof.mjs';
+import { binding } from './haptx-ros-proof.mjs';
+import { createHaptxRosHost } from 'health-codec-node/haptx';
+import { nodeBackendStatus } from 'health-codec-node/backends';
+import assert from 'node:assert/strict';
+import { runHaptxRosServerProof } from './haptx-ros-server-proof.mjs';
+assert.equal(nodeBackendStatus('ros2').installed, false);
+const host = createHaptxRosHost({ startupTimeoutMs: 3000 });
+await assert.rejects(host.open({ sourceId: 'missing-peer', bindings: [binding] }, { push: async () => {}, fail() {} }, new AbortController().signal), error => error.code === 'backend-missing' && error.closeResult.forced === false);
+console.log(JSON.stringify({ ...await runHaptxRosProof(), ...await runHaptxRosServerProof(), missingOptionalPeerActionable: true }));

@@ -1,0 +1,1360 @@
+{
+  "profile": "dsi-public-1.13.1-runtime-probe",
+  "headerVersion": "1.13.1",
+  "source": {
+    "repository": "https://github.com/BciPy/dsi2lsl",
+    "file": "DSI.h",
+    "gitBlob": "f3a3dac00f4c106f4a3418f6df4eb2867b862a21",
+    "lfSha256": "0984905994f25e85c0e4cc43fae153fdb82d027be96f5b8767fad52acaea2a95",
+    "headerNormalization": "UTF8 LF for reproducible text reconciliation;Git blob pins original bytes",
+    "currentOfficialReference": "https://support.wearablesensing.com/api/quick_reference.html",
+    "headerRedistributed": false
+  },
+  "structures": {},
+  "functions": {
+    "DSI_GetAPIVersion": {
+      "returns": "handle",
+      "arguments": []
+    },
+    "DSI_Error": {
+      "returns": "handle",
+      "arguments": []
+    }
+  },
+  "declaredExports": {
+    "DSI_Error": {
+      "returns": "const char *",
+      "parameters": []
+    },
+    "DSI_ClearError": {
+      "returns": "const char *",
+      "parameters": []
+    },
+    "DSI_SetErrorCallback": {
+      "returns": "void",
+      "parameters": [
+        "DSI_MessageCallback func"
+      ]
+    },
+    "DSI_SanityCheck": {
+      "returns": "void",
+      "parameters": []
+    },
+    "DSI_Console": {
+      "returns": "int",
+      "parameters": [
+        "const char * msg",
+        "int debugLevel"
+      ]
+    },
+    "DSI_Sleep": {
+      "returns": "void",
+      "parameters": [
+        "double seconds"
+      ]
+    },
+    "DSI_PythonString": {
+      "returns": "const char *",
+      "parameters": [
+        "const void * raw",
+        "size_t nBytes",
+        "bool_t allhex"
+      ]
+    },
+    "DSI_GetAPIVersion": {
+      "returns": "const char *",
+      "parameters": []
+    },
+    "DSI_GetDefaultPort": {
+      "returns": "const char *",
+      "parameters": []
+    },
+    "DSI_Headset_New": {
+      "returns": "DSI_Headset",
+      "parameters": [
+        "const char * port"
+      ]
+    },
+    "DSI_Headset_Delete": {
+      "returns": "void",
+      "parameters": [
+        "DSI_Headset h"
+      ]
+    },
+    "DSI_Headset_SetVerbosity": {
+      "returns": "void",
+      "parameters": [
+        "DSI_Headset h",
+        "int level"
+      ]
+    },
+    "DSI_Headset_SetMessageCallback": {
+      "returns": "void",
+      "parameters": [
+        "DSI_Headset h",
+        "DSI_MessageCallback func"
+      ]
+    },
+    "DSI_Headset_SetSampleCallback": {
+      "returns": "void",
+      "parameters": [
+        "DSI_Headset h",
+        "DSI_SampleCallback func",
+        "void * userData"
+      ]
+    },
+    "DSI_Headset_Connect": {
+      "returns": "void",
+      "parameters": [
+        "DSI_Headset h",
+        "const char * port"
+      ]
+    },
+    "DSI_Headset_IsConnected": {
+      "returns": "bool_t",
+      "parameters": [
+        "DSI_Headset h"
+      ]
+    },
+    "DSI_Headset_SecondsSinceConnection": {
+      "returns": "double",
+      "parameters": [
+        "DSI_Headset h"
+      ]
+    },
+    "DSI_Headset_GetPort": {
+      "returns": "const char *",
+      "parameters": [
+        "DSI_Headset h"
+      ]
+    },
+    "DSI_Headset_Disconnect": {
+      "returns": "void",
+      "parameters": [
+        "DSI_Headset h"
+      ]
+    },
+    "DSI_Headset_ChooseChannels": {
+      "returns": "void",
+      "parameters": [
+        "DSI_Headset h",
+        "const char * spec",
+        "const char * ref",
+        "bool_t autoswap"
+      ]
+    },
+    "DSI_Headset_AddChannelToMontage_FromSource": {
+      "returns": "void",
+      "parameters": [
+        "DSI_Headset h",
+        "DSI_Source s"
+      ]
+    },
+    "DSI_Headset_AddChannelToMontage_FromString": {
+      "returns": "void",
+      "parameters": [
+        "DSI_Headset h",
+        "const char * spec",
+        "bool_t autoswap"
+      ]
+    },
+    "DSI_Headset_SetTraditionalReference": {
+      "returns": "const char *",
+      "parameters": [
+        "DSI_Headset h",
+        "bool_t autoswap"
+      ]
+    },
+    "DSI_Headset_SetDefaultReference": {
+      "returns": "void",
+      "parameters": [
+        "DSI_Headset h",
+        "const char * spec",
+        "bool_t autoswap"
+      ]
+    },
+    "DSI_Headset_GetFactoryReferenceString": {
+      "returns": "const char *",
+      "parameters": [
+        "DSI_Headset h"
+      ]
+    },
+    "DSI_Headset_GetReferenceString": {
+      "returns": "const char *",
+      "parameters": [
+        "DSI_Headset h"
+      ]
+    },
+    "DSI_Headset_ForgetMontage": {
+      "returns": "void",
+      "parameters": [
+        "DSI_Headset h"
+      ]
+    },
+    "DSI_Headset_UseNamingScheme": {
+      "returns": "void",
+      "parameters": [
+        "DSI_Headset h",
+        "const char * scheme"
+      ]
+    },
+    "DSI_Headset_RenameSource": {
+      "returns": "bool_t",
+      "parameters": [
+        "DSI_Headset h",
+        "const char * from",
+        "const char * to"
+      ]
+    },
+    "DSI_Headset_AddSourceAliases": {
+      "returns": "bool_t",
+      "parameters": [
+        "DSI_Headset h",
+        "const char * aliases"
+      ]
+    },
+    "DSI_Headset_GetNumberOfChannels": {
+      "returns": "int",
+      "parameters": [
+        "DSI_Headset h"
+      ]
+    },
+    "DSI_Headset_GetNumberOfSources": {
+      "returns": "int",
+      "parameters": [
+        "DSI_Headset h"
+      ]
+    },
+    "DSI_Headset_GetChannelByIndex": {
+      "returns": "DSI_Channel",
+      "parameters": [
+        "DSI_Headset h",
+        "unsigned int index"
+      ]
+    },
+    "DSI_Headset_GetChannelByName": {
+      "returns": "DSI_Channel",
+      "parameters": [
+        "DSI_Headset h",
+        "const char * name"
+      ]
+    },
+    "DSI_Headset_GetSourceByIndex": {
+      "returns": "DSI_Source",
+      "parameters": [
+        "DSI_Headset h",
+        "unsigned int index"
+      ]
+    },
+    "DSI_Headset_GetSourceByName": {
+      "returns": "DSI_Source",
+      "parameters": [
+        "DSI_Headset h",
+        "const char * name"
+      ]
+    },
+    "DSI_Headset_IsBlueToothInitialized": {
+      "returns": "bool_t",
+      "parameters": [
+        "DSI_Headset h"
+      ]
+    },
+    "DSI_Headset_ReallocateBuffers": {
+      "returns": "void",
+      "parameters": [
+        "DSI_Headset h",
+        "double secondsForSignal",
+        "double secondsForImpedance"
+      ]
+    },
+    "DSI_Headset_FlushBuffers": {
+      "returns": "void",
+      "parameters": [
+        "DSI_Headset h"
+      ]
+    },
+    "DSI_Headset_GetNumberOfBufferedSamples": {
+      "returns": "size_t",
+      "parameters": [
+        "DSI_Headset h"
+      ]
+    },
+    "DSI_Headset_GetNumberOfOverflowedSamples": {
+      "returns": "size_t",
+      "parameters": [
+        "DSI_Headset h"
+      ]
+    },
+    "DSI_Headset_ConfigureBufferingController": {
+      "returns": "void",
+      "parameters": [
+        "DSI_Headset h",
+        "double secondsBetweenUpdates",
+        "double smoothing",
+        "double P",
+        "double I",
+        "double D"
+      ]
+    },
+    "DSI_Headset_ConfigureBatch": {
+      "returns": "void",
+      "parameters": [
+        "DSI_Headset h",
+        "unsigned int nSamples",
+        "double targetDelaySeconds"
+      ]
+    },
+    "DSI_Headset_StartBackgroundAcquisition": {
+      "returns": "int",
+      "parameters": [
+        "DSI_Headset h"
+      ]
+    },
+    "DSI_Headset_StopBackgroundAcquisition": {
+      "returns": "void",
+      "parameters": [
+        "DSI_Headset h"
+      ]
+    },
+    "DSI_Headset_WaitForBatch": {
+      "returns": "void",
+      "parameters": [
+        "DSI_Headset h"
+      ]
+    },
+    "DSI_Headset_Idle": {
+      "returns": "void",
+      "parameters": [
+        "DSI_Headset h",
+        "double seconds"
+      ]
+    },
+    "DSI_Headset_Receive": {
+      "returns": "void",
+      "parameters": [
+        "DSI_Headset h",
+        "double seconds",
+        "double idleAfter"
+      ]
+    },
+    "DSI_Headset_KillDataStream": {
+      "returns": "void",
+      "parameters": [
+        "DSI_Headset h",
+        "bool_t expectReply"
+      ]
+    },
+    "DSI_Headset_GetAlarm": {
+      "returns": "int",
+      "parameters": [
+        "DSI_Headset h",
+        "bool_t remove"
+      ]
+    },
+    "DSI_Headset_GetNumberOfAlarms": {
+      "returns": "size_t",
+      "parameters": [
+        "DSI_Headset h"
+      ]
+    },
+    "DSI_Headset_ClearAlarms": {
+      "returns": "void",
+      "parameters": [
+        "DSI_Headset h"
+      ]
+    },
+    "DSI_Headset_SendBatteryQuery": {
+      "returns": "void",
+      "parameters": [
+        "DSI_Headset h"
+      ]
+    },
+    "DSI_Headset_GetBatteryLevel": {
+      "returns": "double",
+      "parameters": [
+        "DSI_Headset h",
+        "int whichBattery"
+      ]
+    },
+    "DSI_Headset_GetBatteryLevelString": {
+      "returns": "const char *",
+      "parameters": [
+        "DSI_Headset h"
+      ]
+    },
+    "DSI_Headset_GetFirmwareRevision": {
+      "returns": "const char *",
+      "parameters": [
+        "DSI_Headset h"
+      ]
+    },
+    "DSI_Headset_GetMontageString": {
+      "returns": "const char *",
+      "parameters": [
+        "DSI_Headset h"
+      ]
+    },
+    "DSI_Headset_GetSourceNames": {
+      "returns": "const char *",
+      "parameters": [
+        "DSI_Headset h",
+        "DSI_SourceSelection selection"
+      ]
+    },
+    "DSI_Headset_GetInfoString": {
+      "returns": "const char *",
+      "parameters": [
+        "DSI_Headset h"
+      ]
+    },
+    "DSI_Headset_GetSensorCount": {
+      "returns": "unsigned int",
+      "parameters": [
+        "DSI_Headset h"
+      ]
+    },
+    "DSI_Headset_GetSerialNumber": {
+      "returns": "unsigned int",
+      "parameters": [
+        "DSI_Headset h"
+      ]
+    },
+    "DSI_Headset_GetSamplingRate": {
+      "returns": "double",
+      "parameters": [
+        "DSI_Headset h"
+      ]
+    },
+    "DSI_Headset_GetFilterMode": {
+      "returns": "int",
+      "parameters": [
+        "DSI_Headset h"
+      ]
+    },
+    "DSI_Headset_GetDataAcquisitionMode": {
+      "returns": "int",
+      "parameters": [
+        "DSI_Headset h"
+      ]
+    },
+    "DSI_Headset_GetImpedanceDriverMode": {
+      "returns": "int",
+      "parameters": [
+        "DSI_Headset h"
+      ]
+    },
+    "DSI_Headset_GetAnalogResetMode": {
+      "returns": "int",
+      "parameters": [
+        "DSI_Headset h"
+      ]
+    },
+    "DSI_Headset_GetImpedanceCMF": {
+      "returns": "double",
+      "parameters": [
+        "DSI_Headset h"
+      ]
+    },
+    "DSI_Headset_StartDataAcquisition": {
+      "returns": "void",
+      "parameters": [
+        "DSI_Headset h"
+      ]
+    },
+    "DSI_Headset_StopDataAcquisition": {
+      "returns": "void",
+      "parameters": [
+        "DSI_Headset h"
+      ]
+    },
+    "DSI_Headset_StartImpedanceDriver": {
+      "returns": "void",
+      "parameters": [
+        "DSI_Headset h"
+      ]
+    },
+    "DSI_Headset_StopImpedanceDriver": {
+      "returns": "void",
+      "parameters": [
+        "DSI_Headset h"
+      ]
+    },
+    "DSI_Headset_StartAnalogReset": {
+      "returns": "void",
+      "parameters": [
+        "DSI_Headset h"
+      ]
+    },
+    "DSI_Headset_LockAnalogReset": {
+      "returns": "void",
+      "parameters": [
+        "DSI_Headset h"
+      ]
+    },
+    "DSI_Headset_ReleaseAnalogReset": {
+      "returns": "void",
+      "parameters": [
+        "DSI_Headset h"
+      ]
+    },
+    "DSI_Headset_Shutdown": {
+      "returns": "void",
+      "parameters": [
+        "DSI_Headset h"
+      ]
+    },
+    "DSI_Headset_AddProcessingStage": {
+      "returns": "DSI_ProcessingStage",
+      "parameters": [
+        "DSI_Headset h",
+        "const char * name",
+        "DSI_SampleCallback func",
+        "void * paramData",
+        "DSI_ProcessingStage input"
+      ]
+    },
+    "DSI_Headset_ReallocateStageBuffers": {
+      "returns": "void",
+      "parameters": [
+        "DSI_Headset h",
+        "DSI_ProcessingStage stage",
+        "double seconds"
+      ]
+    },
+    "DSI_Headset_GetNumberOfProcessingStages": {
+      "returns": "unsigned int",
+      "parameters": [
+        "DSI_Headset h"
+      ]
+    },
+    "DSI_Headset_GetProcessingStageByIndex": {
+      "returns": "DSI_ProcessingStage",
+      "parameters": [
+        "DSI_Headset h",
+        "unsigned int index"
+      ]
+    },
+    "DSI_Headset_GetProcessingStageByName": {
+      "returns": "DSI_ProcessingStage",
+      "parameters": [
+        "DSI_Headset h",
+        "const char * name"
+      ]
+    },
+    "DSI_ProcessingStage_GetChannelByIndex": {
+      "returns": "DSI_Channel",
+      "parameters": [
+        "DSI_ProcessingStage p",
+        "unsigned int index"
+      ]
+    },
+    "DSI_ProcessingStage_GetChannelByName": {
+      "returns": "DSI_Channel",
+      "parameters": [
+        "DSI_ProcessingStage p",
+        "const char * name"
+      ]
+    },
+    "DSI_ProcessingStage_ClearChannels": {
+      "returns": "void",
+      "parameters": [
+        "DSI_ProcessingStage p"
+      ]
+    },
+    "DSI_ProcessingStage_AddChannel": {
+      "returns": "DSI_Channel",
+      "parameters": [
+        "DSI_ProcessingStage p",
+        "const char * name",
+        "size_t bufferSamples"
+      ]
+    },
+    "DSI_ProcessingStage_GetInput": {
+      "returns": "DSI_ProcessingStage",
+      "parameters": [
+        "DSI_ProcessingStage p"
+      ]
+    },
+    "DSI_ProcessingStage_GetName": {
+      "returns": "const char *",
+      "parameters": [
+        "DSI_ProcessingStage p"
+      ]
+    },
+    "DSI_ProcessingStage_ParamData": {
+      "returns": "void *",
+      "parameters": [
+        "DSI_ProcessingStage p"
+      ]
+    },
+    "DSI_ProcessingStage_GetNumberOfChannels": {
+      "returns": "unsigned int",
+      "parameters": [
+        "DSI_ProcessingStage p"
+      ]
+    },
+    "DSI_ProcessingStage_Read": {
+      "returns": "double",
+      "parameters": [
+        "DSI_ProcessingStage p",
+        "unsigned int channel",
+        "size_t lookbackSteps"
+      ]
+    },
+    "DSI_ProcessingStage_Write": {
+      "returns": "void",
+      "parameters": [
+        "DSI_ProcessingStage p",
+        "unsigned int channel",
+        "double value"
+      ]
+    },
+    "DSI_Channel_LookBack": {
+      "returns": "double",
+      "parameters": [
+        "DSI_Channel c",
+        "size_t nSteps"
+      ]
+    },
+    "DSI_Channel_ReadBuffered": {
+      "returns": "double",
+      "parameters": [
+        "DSI_Channel c"
+      ]
+    },
+    "DSI_Channel_GetNumberOfBufferedSamples": {
+      "returns": "size_t",
+      "parameters": [
+        "DSI_Channel c"
+      ]
+    },
+    "DSI_Channel_GetNumberOfOverflowedSamples": {
+      "returns": "size_t",
+      "parameters": [
+        "DSI_Channel c"
+      ]
+    },
+    "DSI_Channel_GetBufferCapacity": {
+      "returns": "size_t",
+      "parameters": [
+        "DSI_Channel c"
+      ]
+    },
+    "DSI_Channel_FlushOutputBuffer": {
+      "returns": "void",
+      "parameters": [
+        "DSI_Channel c"
+      ]
+    },
+    "DSI_Channel_SetName": {
+      "returns": "void",
+      "parameters": [
+        "DSI_Channel c",
+        "const char * name"
+      ]
+    },
+    "DSI_Channel_GetName": {
+      "returns": "const char *",
+      "parameters": [
+        "DSI_Channel c"
+      ]
+    },
+    "DSI_Channel_GetString": {
+      "returns": "const char *",
+      "parameters": [
+        "DSI_Channel c"
+      ]
+    },
+    "DSI_Channel_GetSignal": {
+      "returns": "double",
+      "parameters": [
+        "DSI_Channel c"
+      ]
+    },
+    "DSI_Channel_CalculateRawSignal": {
+      "returns": "double",
+      "parameters": [
+        "DSI_Channel c"
+      ]
+    },
+    "DSI_Channel_IsReferentialEEG": {
+      "returns": "bool_t",
+      "parameters": [
+        "DSI_Channel c"
+      ]
+    },
+    "DSI_Channel_IsTrigger": {
+      "returns": "bool_t",
+      "parameters": [
+        "DSI_Channel c"
+      ]
+    },
+    "DSI_Source_IsTrigger": {
+      "returns": "bool_t",
+      "parameters": [
+        "DSI_Source s"
+      ]
+    },
+    "DSI_Source_IsSensor": {
+      "returns": "bool_t",
+      "parameters": [
+        "DSI_Source s"
+      ]
+    },
+    "DSI_Source_IsReferentialEEG": {
+      "returns": "bool_t",
+      "parameters": [
+        "DSI_Source s"
+      ]
+    },
+    "DSI_Source_IsFactoryReference": {
+      "returns": "bool_t",
+      "parameters": [
+        "DSI_Source s"
+      ]
+    },
+    "DSI_Source_IsCommonModeSignal": {
+      "returns": "bool_t",
+      "parameters": [
+        "DSI_Source s"
+      ]
+    },
+    "DSI_Source_SetName": {
+      "returns": "void",
+      "parameters": [
+        "DSI_Source s",
+        "const char * name"
+      ]
+    },
+    "DSI_Source_GetName": {
+      "returns": "const char *",
+      "parameters": [
+        "DSI_Source s"
+      ]
+    },
+    "DSI_Source_GetSignal": {
+      "returns": "double",
+      "parameters": [
+        "DSI_Source s"
+      ]
+    },
+    "DSI_Source_GetGain": {
+      "returns": "double",
+      "parameters": [
+        "DSI_Source s"
+      ]
+    },
+    "DSI_Source_GetImpedanceEEG": {
+      "returns": "double",
+      "parameters": [
+        "DSI_Source s"
+      ]
+    },
+    "DSI_Source_GetImpedanceCMF": {
+      "returns": "double",
+      "parameters": [
+        "DSI_Source s"
+      ]
+    },
+    "DSI_Source_GetDCOffset": {
+      "returns": "double",
+      "parameters": [
+        "DSI_Source s"
+      ]
+    }
+  },
+  "acquisitionFunctions": {
+    "DSI_ClearError": {
+      "returns": "handle",
+      "arguments": []
+    },
+    "DSI_Headset_New": {
+      "returns": "handle",
+      "arguments": [
+        "cstring"
+      ]
+    },
+    "DSI_Headset_Delete": {
+      "returns": "void",
+      "arguments": [
+        "handle"
+      ]
+    },
+    "DSI_Headset_Connect": {
+      "returns": "void",
+      "arguments": [
+        "handle",
+        "cstring"
+      ]
+    },
+    "DSI_Headset_Disconnect": {
+      "returns": "void",
+      "arguments": [
+        "handle"
+      ]
+    },
+    "DSI_Headset_IsConnected": {
+      "returns": "i32",
+      "arguments": [
+        "handle"
+      ]
+    },
+    "DSI_Headset_SecondsSinceConnection": {
+      "returns": "f64",
+      "arguments": [
+        "handle"
+      ]
+    },
+    "DSI_Headset_GetPort": {
+      "returns": "handle",
+      "arguments": [
+        "handle"
+      ]
+    },
+    "DSI_Headset_ChooseChannels": {
+      "returns": "void",
+      "arguments": [
+        "handle",
+        "cstring",
+        "cstring",
+        "i32"
+      ]
+    },
+    "DSI_Headset_GetNumberOfChannels": {
+      "returns": "i32",
+      "arguments": [
+        "handle"
+      ]
+    },
+    "DSI_Headset_GetNumberOfSources": {
+      "returns": "i32",
+      "arguments": [
+        "handle"
+      ]
+    },
+    "DSI_Headset_GetChannelByIndex": {
+      "returns": "handle",
+      "arguments": [
+        "handle",
+        "u32"
+      ]
+    },
+    "DSI_Headset_GetSourceByIndex": {
+      "returns": "handle",
+      "arguments": [
+        "handle",
+        "u32"
+      ]
+    },
+    "DSI_Headset_GetSerialNumber": {
+      "returns": "u32",
+      "arguments": [
+        "handle"
+      ]
+    },
+    "DSI_Headset_GetSensorCount": {
+      "returns": "u32",
+      "arguments": [
+        "handle"
+      ]
+    },
+    "DSI_Headset_GetSamplingRate": {
+      "returns": "f64",
+      "arguments": [
+        "handle"
+      ]
+    },
+    "DSI_Headset_GetFilterMode": {
+      "returns": "i32",
+      "arguments": [
+        "handle"
+      ]
+    },
+    "DSI_Headset_GetDataAcquisitionMode": {
+      "returns": "i32",
+      "arguments": [
+        "handle"
+      ]
+    },
+    "DSI_Headset_GetImpedanceDriverMode": {
+      "returns": "i32",
+      "arguments": [
+        "handle"
+      ]
+    },
+    "DSI_Headset_GetAnalogResetMode": {
+      "returns": "i32",
+      "arguments": [
+        "handle"
+      ]
+    },
+    "DSI_Headset_GetFirmwareRevision": {
+      "returns": "handle",
+      "arguments": [
+        "handle"
+      ]
+    },
+    "DSI_Headset_GetInfoString": {
+      "returns": "handle",
+      "arguments": [
+        "handle"
+      ]
+    },
+    "DSI_Headset_GetMontageString": {
+      "returns": "handle",
+      "arguments": [
+        "handle"
+      ]
+    },
+    "DSI_Headset_GetReferenceString": {
+      "returns": "handle",
+      "arguments": [
+        "handle"
+      ]
+    },
+    "DSI_Headset_GetFactoryReferenceString": {
+      "returns": "handle",
+      "arguments": [
+        "handle"
+      ]
+    },
+    "DSI_Headset_ReallocateBuffers": {
+      "returns": "void",
+      "arguments": [
+        "handle",
+        "f64",
+        "f64"
+      ]
+    },
+    "DSI_Headset_FlushBuffers": {
+      "returns": "void",
+      "arguments": [
+        "handle"
+      ]
+    },
+    "DSI_Headset_SetSampleCallback": {
+      "returns": "void",
+      "arguments": [
+        "handle",
+        "sampleCallback",
+        "handle"
+      ]
+    },
+    "DSI_Headset_StartDataAcquisition": {
+      "returns": "void",
+      "arguments": [
+        "handle"
+      ]
+    },
+    "DSI_Headset_StopDataAcquisition": {
+      "returns": "void",
+      "arguments": [
+        "handle"
+      ]
+    },
+    "DSI_Headset_Idle": {
+      "returns": "void",
+      "arguments": [
+        "handle",
+        "f64"
+      ]
+    },
+    "DSI_Channel_GetName": {
+      "returns": "handle",
+      "arguments": [
+        "handle"
+      ]
+    },
+    "DSI_Channel_GetString": {
+      "returns": "handle",
+      "arguments": [
+        "handle"
+      ]
+    },
+    "DSI_Channel_IsReferentialEEG": {
+      "returns": "i32",
+      "arguments": [
+        "handle"
+      ]
+    },
+    "DSI_Channel_IsTrigger": {
+      "returns": "i32",
+      "arguments": [
+        "handle"
+      ]
+    },
+    "DSI_Channel_GetSignal": {
+      "returns": "f64",
+      "arguments": [
+        "handle"
+      ]
+    },
+    "DSI_Source_GetName": {
+      "returns": "handle",
+      "arguments": [
+        "handle"
+      ]
+    },
+    "DSI_Source_GetGain": {
+      "returns": "f64",
+      "arguments": [
+        "handle"
+      ]
+    },
+    "DSI_Source_GetDCOffset": {
+      "returns": "f64",
+      "arguments": [
+        "handle"
+      ]
+    },
+    "DSI_Source_GetSignal": {
+      "returns": "f64",
+      "arguments": [
+        "handle"
+      ]
+    },
+    "DSI_Source_IsTrigger": {
+      "returns": "i32",
+      "arguments": [
+        "handle"
+      ]
+    },
+    "DSI_Source_IsSensor": {
+      "returns": "i32",
+      "arguments": [
+        "handle"
+      ]
+    },
+    "DSI_Source_IsReferentialEEG": {
+      "returns": "i32",
+      "arguments": [
+        "handle"
+      ]
+    },
+    "DSI_Source_IsFactoryReference": {
+      "returns": "i32",
+      "arguments": [
+        "handle"
+      ]
+    },
+    "DSI_Source_IsCommonModeSignal": {
+      "returns": "i32",
+      "arguments": [
+        "handle"
+      ]
+    },
+    "DSI_Headset_GetNumberOfBufferedSamples": {
+      "returns": "size_t",
+      "arguments": [
+        "handle"
+      ]
+    },
+    "DSI_Headset_GetNumberOfOverflowedSamples": {
+      "returns": "size_t",
+      "arguments": [
+        "handle"
+      ]
+    },
+    "DSI_Channel_GetBufferCapacity": {
+      "returns": "size_t",
+      "arguments": [
+        "handle"
+      ]
+    },
+    "DSI_Channel_GetNumberOfBufferedSamples": {
+      "returns": "size_t",
+      "arguments": [
+        "handle"
+      ]
+    },
+    "DSI_Channel_GetNumberOfOverflowedSamples": {
+      "returns": "size_t",
+      "arguments": [
+        "handle"
+      ]
+    }
+  },
+  "managementFunctions": {
+    "DSI_Headset_SetVerbosity": {
+      "returns": "void",
+      "arguments": [
+        "handle",
+        "i32"
+      ]
+    },
+    "DSI_Headset_SetMessageCallback": {
+      "returns": "void",
+      "arguments": [
+        "handle",
+        "messageCallback"
+      ]
+    },
+    "DSI_Headset_AddChannelToMontage_FromSource": {
+      "returns": "void",
+      "arguments": [
+        "handle",
+        "handle"
+      ]
+    },
+    "DSI_Headset_AddChannelToMontage_FromString": {
+      "returns": "void",
+      "arguments": [
+        "handle",
+        "cstring",
+        "i32"
+      ]
+    },
+    "DSI_Headset_SetTraditionalReference": {
+      "returns": "handle",
+      "arguments": [
+        "handle",
+        "i32"
+      ]
+    },
+    "DSI_Headset_SetDefaultReference": {
+      "returns": "void",
+      "arguments": [
+        "handle",
+        "cstring",
+        "i32"
+      ]
+    },
+    "DSI_Headset_ForgetMontage": {
+      "returns": "void",
+      "arguments": [
+        "handle"
+      ]
+    },
+    "DSI_Headset_UseNamingScheme": {
+      "returns": "void",
+      "arguments": [
+        "handle",
+        "cstring"
+      ]
+    },
+    "DSI_Headset_RenameSource": {
+      "returns": "i32",
+      "arguments": [
+        "handle",
+        "cstring",
+        "cstring"
+      ]
+    },
+    "DSI_Headset_AddSourceAliases": {
+      "returns": "i32",
+      "arguments": [
+        "handle",
+        "cstring"
+      ]
+    },
+    "DSI_Headset_IsBlueToothInitialized": {
+      "returns": "i32",
+      "arguments": [
+        "handle"
+      ]
+    },
+    "DSI_Headset_ConfigureBufferingController": {
+      "returns": "void",
+      "arguments": [
+        "handle",
+        "f64",
+        "f64",
+        "f64",
+        "f64",
+        "f64"
+      ]
+    },
+    "DSI_Headset_ConfigureBatch": {
+      "returns": "void",
+      "arguments": [
+        "handle",
+        "u32",
+        "f64"
+      ]
+    },
+    "DSI_Headset_GetAlarm": {
+      "returns": "i32",
+      "arguments": [
+        "handle",
+        "i32"
+      ]
+    },
+    "DSI_Headset_GetNumberOfAlarms": {
+      "returns": "size_t",
+      "arguments": [
+        "handle"
+      ]
+    },
+    "DSI_Headset_ClearAlarms": {
+      "returns": "void",
+      "arguments": [
+        "handle"
+      ]
+    },
+    "DSI_Headset_SendBatteryQuery": {
+      "returns": "void",
+      "arguments": [
+        "handle"
+      ]
+    },
+    "DSI_Headset_GetBatteryLevel": {
+      "returns": "f64",
+      "arguments": [
+        "handle",
+        "i32"
+      ]
+    },
+    "DSI_Headset_GetBatteryLevelString": {
+      "returns": "handle",
+      "arguments": [
+        "handle"
+      ]
+    },
+    "DSI_Headset_GetSourceNames": {
+      "returns": "handle",
+      "arguments": [
+        "handle",
+        "i32"
+      ]
+    },
+    "DSI_Headset_GetImpedanceCMF": {
+      "returns": "f64",
+      "arguments": [
+        "handle"
+      ]
+    },
+    "DSI_Headset_StartImpedanceDriver": {
+      "returns": "void",
+      "arguments": [
+        "handle"
+      ]
+    },
+    "DSI_Headset_StopImpedanceDriver": {
+      "returns": "void",
+      "arguments": [
+        "handle"
+      ]
+    },
+    "DSI_Headset_StartAnalogReset": {
+      "returns": "void",
+      "arguments": [
+        "handle"
+      ]
+    },
+    "DSI_Headset_LockAnalogReset": {
+      "returns": "void",
+      "arguments": [
+        "handle"
+      ]
+    },
+    "DSI_Headset_ReleaseAnalogReset": {
+      "returns": "void",
+      "arguments": [
+        "handle"
+      ]
+    },
+    "DSI_Headset_Shutdown": {
+      "returns": "void",
+      "arguments": [
+        "handle"
+      ]
+    },
+    "DSI_Channel_ReadBuffered": {
+      "returns": "f64",
+      "arguments": [
+        "handle"
+      ]
+    },
+    "DSI_Channel_FlushOutputBuffer": {
+      "returns": "void",
+      "arguments": [
+        "handle"
+      ]
+    },
+    "DSI_Channel_SetName": {
+      "returns": "void",
+      "arguments": [
+        "handle",
+        "cstring"
+      ]
+    },
+    "DSI_Channel_CalculateRawSignal": {
+      "returns": "f64",
+      "arguments": [
+        "handle"
+      ]
+    },
+    "DSI_Source_SetName": {
+      "returns": "void",
+      "arguments": [
+        "handle",
+        "cstring"
+      ]
+    },
+    "DSI_Source_GetImpedanceEEG": {
+      "returns": "f64",
+      "arguments": [
+        "handle"
+      ]
+    },
+    "DSI_Headset_GetNumberOfProcessingStages": {
+      "returns": "u32",
+      "arguments": [
+        "handle"
+      ]
+    },
+    "DSI_Headset_GetProcessingStageByIndex": {
+      "returns": "handle",
+      "arguments": [
+        "handle",
+        "u32"
+      ]
+    },
+    "DSI_ProcessingStage_GetName": {
+      "returns": "handle",
+      "arguments": [
+        "handle"
+      ]
+    },
+    "DSI_ProcessingStage_GetNumberOfChannels": {
+      "returns": "u32",
+      "arguments": [
+        "handle"
+      ]
+    },
+    "DSI_ProcessingStage_GetChannelByIndex": {
+      "returns": "handle",
+      "arguments": [
+        "handle",
+        "u32"
+      ]
+    }
+  },
+  "excludedExports": {
+    "DSI_SetErrorCallback": "Global callback replacement is excluded;per-headset bounded message capture and original error-slot bytes provide the selected observability surface",
+    "DSI_SanityCheck": "Global debug/console/sleep/sanity helper is outside the selected device operations;explicit foreground pump,host deadlines and bounded per-headset logs are implemented",
+    "DSI_Console": "Global debug/console/sleep/sanity helper is outside the selected device operations;explicit foreground pump,host deadlines and bounded per-headset logs are implemented",
+    "DSI_Sleep": "Global debug/console/sleep/sanity helper is outside the selected device operations;explicit foreground pump,host deadlines and bounded per-headset logs are implemented",
+    "DSI_PythonString": "Arbitrary native-memory formatting helper is outside the device data API;owned typed data and raw strings are retained without exporting addresses",
+    "DSI_GetDefaultPort": "Implicit/default port lookup is excluded;host registration requires an explicit port and expected serial",
+    "DSI_Headset_GetChannelByName": "Alternate native pointer lookup;current descriptors and indexed owned handles provide the canonical locator without exposing raw pointers",
+    "DSI_Headset_GetSourceByName": "Alternate native pointer lookup;current descriptors and indexed owned handles provide the canonical locator without exposing raw pointers",
+    "DSI_Headset_StartBackgroundAcquisition": "Alternate acquisition/thread/receive policy,mutually exclusive with the selected foreground cached-callback FIFO;WaitForBatch has a current-guide/header return-type conflict",
+    "DSI_Headset_StopBackgroundAcquisition": "Alternate acquisition/thread/receive policy,mutually exclusive with the selected foreground cached-callback FIFO;WaitForBatch has a current-guide/header return-type conflict",
+    "DSI_Headset_WaitForBatch": "Alternate acquisition/thread/receive policy,mutually exclusive with the selected foreground cached-callback FIFO;WaitForBatch has a current-guide/header return-type conflict",
+    "DSI_Headset_Receive": "Alternate acquisition/thread/receive policy,mutually exclusive with the selected foreground cached-callback FIFO;WaitForBatch has a current-guide/header return-type conflict",
+    "DSI_Headset_KillDataStream": "Alternate acquisition/thread/receive policy,mutually exclusive with the selected foreground cached-callback FIFO;WaitForBatch has a current-guide/header return-type conflict",
+    "DSI_Headset_AddProcessingStage": "Custom native processing graph/callback/memory ownership extension;stage metadata is implemented,but unbounded pointer data or unaudited stage buffer reads/writes do not cross the JSON coordinator",
+    "DSI_Headset_ReallocateStageBuffers": "Custom native processing graph/callback/memory ownership extension;stage metadata is implemented,but unbounded pointer data or unaudited stage buffer reads/writes do not cross the JSON coordinator",
+    "DSI_Headset_GetProcessingStageByName": "Alternate native pointer lookup;current descriptors and indexed owned handles provide the canonical locator without exposing raw pointers",
+    "DSI_ProcessingStage_GetChannelByName": "Custom native processing graph/callback/memory ownership extension;stage metadata is implemented,but unbounded pointer data or unaudited stage buffer reads/writes do not cross the JSON coordinator",
+    "DSI_ProcessingStage_ClearChannels": "Custom native processing graph/callback/memory ownership extension;stage metadata is implemented,but unbounded pointer data or unaudited stage buffer reads/writes do not cross the JSON coordinator",
+    "DSI_ProcessingStage_AddChannel": "Custom native processing graph/callback/memory ownership extension;stage metadata is implemented,but unbounded pointer data or unaudited stage buffer reads/writes do not cross the JSON coordinator",
+    "DSI_ProcessingStage_GetInput": "Custom native processing graph/callback/memory ownership extension;stage metadata is implemented,but unbounded pointer data or unaudited stage buffer reads/writes do not cross the JSON coordinator",
+    "DSI_ProcessingStage_ParamData": "Custom native processing graph/callback/memory ownership extension;stage metadata is implemented,but unbounded pointer data or unaudited stage buffer reads/writes do not cross the JSON coordinator",
+    "DSI_ProcessingStage_Read": "Custom native processing graph/callback/memory ownership extension;stage metadata is implemented,but unbounded pointer data or unaudited stage buffer reads/writes do not cross the JSON coordinator",
+    "DSI_ProcessingStage_Write": "Custom native processing graph/callback/memory ownership extension;stage metadata is implemented,but unbounded pointer data or unaudited stage buffer reads/writes do not cross the JSON coordinator",
+    "DSI_Channel_LookBack": "Native lookback index/capacity semantics require a separate exact contract;bounded explicit ReadBuffered history is implemented without timestamp reconstruction",
+    "DSI_Source_GetImpedanceCMF": "Header-deprecated source alias;the canonical headset common-mode fault getter is implemented instead"
+  }
+}

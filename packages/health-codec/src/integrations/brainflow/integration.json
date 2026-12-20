@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "brainflow",
+  "name": "BrainFlow",
+  "kind": "integration",
+  "guide": "../../../BRIDGES.md",
+  "routes": [
+    {
+      "kind": "native",
+      "status": "implemented",
+      "sources": [
+        "../../../../health-codec-node/src/integrations/brainflow/native.mjs",
+        "../../../../health-codec-node/src/integrations/brainflow/device.mjs",
+        "../../../../health-codec-node/src/integrations/brainflow/public.mjs"
+      ],
+      "entrypoints": [
+        "health-codec-node",
+        "health-codec-node/api",
+        "health-codec-node/brainflow"
+      ]
+    }
+  ],
+  "shared": [],
+  "commonHandles": [
+    {
+      "name": "brainFlowDevice",
+      "source": "../../../../health-codec-node/src/integrations/brainflow/device.mjs",
+      "import": "health-codec-node/brainflow"
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+import { runInstalledPackageProof } from '../../health-codec-node/scripts/installed-package-proof.mjs';
+import { writeFile } from 'node:fs/promises';
+const result=await runInstalledPackageProof({name:'actronika',packages:['health-codec'],typecheck:true,testRoot:new URL('../tests/',import.meta.url),files:[['actronika-installed.mjs','proof.mjs'],['actronika-proof.mjs','actronika-proof.mjs'],['fixtures/actronika.mjs','fixtures/actronika.mjs'],['actronika-device-proof.mjs','actronika-device-proof.mjs'],['fixtures/actronika-device.mjs','fixtures/actronika-device.mjs'],['actronika-effects-proof.mjs','actronika-effects-proof.mjs'],['fixtures/actronika-effects.mjs','fixtures/actronika-effects.mjs'],['../../health-codec-node/tests/actronika-types.ts','consumer.ts'],['../../health-codec-node/tests/actronika-device-types.ts','actronika-device-types.ts']]});
+if(process.env.HEALTH_CODEC_ACTRONIKA_INSTALLED_EVIDENCE)await writeFile(process.env.HEALTH_CODEC_ACTRONIKA_INSTALLED_EVIDENCE,JSON.stringify(result,null,2)+'\n');
+console.log(JSON.stringify(result));

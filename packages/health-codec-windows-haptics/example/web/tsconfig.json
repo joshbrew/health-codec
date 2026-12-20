@@ -1,0 +1,1 @@
+{"compilerOptions":{"target":"ES2022","module":"NodeNext","moduleResolution":"NodeNext","strict":true,"noEmit":true,"lib":["ES2022","DOM"],"paths":{"health-codec/api":["../../../health-codec/dist/api/index.d.ts"],"health-codec/local/windows-input-haptics":["../../../health-codec/dist/local/windows-input-haptics.d.ts"]}},"files":["demo.ts"]}

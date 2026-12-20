@@ -1,0 +1,4 @@
+Independent implementation of public Windows input haptics APIs.
+No Microsoft SDK,WinRT projection,WebView runtime,vendor source,compiled binary or driver is bundled.
+Windows and .NET are Microsoft names. Installed SDK metadata is used only for explicit local source checks.
+Source compilation and injected-backend tests are not Windows SDK runtime or physical-output acceptance.

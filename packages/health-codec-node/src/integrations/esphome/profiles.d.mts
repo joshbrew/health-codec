@@ -1,0 +1,30 @@
+// Generated from profiles.mjs by scripts/update-esphome-profile-types.mjs;do not edit.
+export declare const esphomeEntityProfiles:{
+readonly binary_sensor:{readonly info:"ListEntitiesBinarySensorResponse";readonly state:"BinarySensorStateResponse";readonly kind:"state"};
+readonly cover:{readonly info:"ListEntitiesCoverResponse";readonly state:"CoverStateResponse";readonly kind:"state"};
+readonly fan:{readonly info:"ListEntitiesFanResponse";readonly state:"FanStateResponse";readonly kind:"state"};
+readonly light:{readonly info:"ListEntitiesLightResponse";readonly state:"LightStateResponse";readonly kind:"state"};
+readonly sensor:{readonly info:"ListEntitiesSensorResponse";readonly state:"SensorStateResponse";readonly kind:"state"};
+readonly switch:{readonly info:"ListEntitiesSwitchResponse";readonly state:"SwitchStateResponse";readonly kind:"state"};
+readonly text_sensor:{readonly info:"ListEntitiesTextSensorResponse";readonly state:"TextSensorStateResponse";readonly kind:"state"};
+readonly service:{readonly info:"ListEntitiesServicesResponse";readonly state:null;readonly kind:"metadata"};
+readonly camera:{readonly info:"ListEntitiesCameraResponse";readonly state:"CameraImageResponse";readonly kind:"camera-chunk"};
+readonly climate:{readonly info:"ListEntitiesClimateResponse";readonly state:"ClimateStateResponse";readonly kind:"state"};
+readonly water_heater:{readonly info:"ListEntitiesWaterHeaterResponse";readonly state:"WaterHeaterStateResponse";readonly kind:"state"};
+readonly number:{readonly info:"ListEntitiesNumberResponse";readonly state:"NumberStateResponse";readonly kind:"state"};
+readonly select:{readonly info:"ListEntitiesSelectResponse";readonly state:"SelectStateResponse";readonly kind:"state"};
+readonly siren:{readonly info:"ListEntitiesSirenResponse";readonly state:"SirenStateResponse";readonly kind:"state"};
+readonly lock:{readonly info:"ListEntitiesLockResponse";readonly state:"LockStateResponse";readonly kind:"state"};
+readonly button:{readonly info:"ListEntitiesButtonResponse";readonly state:null;readonly kind:"metadata"};
+readonly media_player:{readonly info:"ListEntitiesMediaPlayerResponse";readonly state:"MediaPlayerStateResponse";readonly kind:"state"};
+readonly alarm_control_panel:{readonly info:"ListEntitiesAlarmControlPanelResponse";readonly state:"AlarmControlPanelStateResponse";readonly kind:"state"};
+readonly text:{readonly info:"ListEntitiesTextResponse";readonly state:"TextStateResponse";readonly kind:"state"};
+readonly date:{readonly info:"ListEntitiesDateResponse";readonly state:"DateStateResponse";readonly kind:"state"};
+readonly time:{readonly info:"ListEntitiesTimeResponse";readonly state:"TimeStateResponse";readonly kind:"state"};
+readonly event:{readonly info:"ListEntitiesEventResponse";readonly state:"EventResponse";readonly kind:"event"};
+readonly valve:{readonly info:"ListEntitiesValveResponse";readonly state:"ValveStateResponse";readonly kind:"state"};
+readonly datetime:{readonly info:"ListEntitiesDateTimeResponse";readonly state:"DateTimeStateResponse";readonly kind:"state"};
+readonly update:{readonly info:"ListEntitiesUpdateResponse";readonly state:"UpdateStateResponse";readonly kind:"state"};
+readonly infrared:{readonly info:"ListEntitiesInfraredResponse";readonly state:"InfraredRFReceiveEvent";readonly kind:"signal-event"};
+readonly radio_frequency:{readonly info:"ListEntitiesRadioFrequencyResponse";readonly state:"InfraredRFReceiveEvent";readonly kind:"signal-event"};
+};

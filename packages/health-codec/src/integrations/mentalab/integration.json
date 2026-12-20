@@ -1,0 +1,150 @@
+{
+  "schemaVersion": 1,
+  "id": "mentalab",
+  "name": "Mentalab Explore",
+  "kind": "integration",
+  "guide": "../../../MENTALAB.md",
+  "routes": [
+    {
+      "kind": "native",
+      "status": "BrainFlow preset reads implemented; device configuration/physical validation pending",
+      "sources": [
+        "../../../../health-codec-node/src/integrations/mentalab/brainflow.mjs",
+        "../../../../health-codec-node/src/integrations/brainflow/profiles.mjs",
+        "../../../../health-codec-node/src/integrations/brainflow/native.mjs"
+      ],
+      "entrypoints": [
+        "health-codec-node/profiles"
+      ]
+    },
+    {
+      "kind": "native",
+      "status": "Checked explorepy ExG/motion/string-marker LSL profile implemented with shared isolated inlet;physical/current publisher acceptance pending;selected independent native wire route is listed separately",
+      "sources": [
+        "types.ts",
+        "metadata.ts",
+        "device.ts",
+        "../../../../health-codec-node/src/integrations/mentalab/device.mjs"
+      ],
+      "entrypoints": [
+        "health-codec/local/mentalab",
+        "health-codec-node/mentalab"
+      ]
+    },
+    {
+      "kind": "codec",
+      "status": "Selected independent29-ID packet/file/passive-host baseline complete3/3 with owned BLE/USB and typed explicit control receipts. Final six-source-hash/model/runtime/resource/control audit,strict types,source vectors,actual worker/browser/HTTP/offline proofs passed. Raw counts/status/ticks preserved;no SDK/backend dependency. Model/firmware/physical acceptance and undeclared reduced-channel/time/marker/memory contracts remain explicit;see mentalab-native-audit.json.",
+      "sources": [
+        "wire/types.ts",
+        "wire/codec.ts",
+        "wire/client.ts",
+        "wire/recording.ts",
+        "wire/device.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/mentalab/wire"
+      ]
+    },
+    {
+      "kind": "file",
+      "status": "Finite caller-selected raw binary recording cursor,explicit timestamp width,bounded copied input/index,strict framing/trailer preflight and demand semantic decode/checked EOF;no model autodetection,filesystem or physical acceptance. Uses the same canonical packet decoder as host feeds.",
+      "sources": [
+        "wire/recording.ts",
+        "wire/device.ts",
+        "wire/codec.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/mentalab/wire"
+      ]
+    },
+    {
+      "kind": "bluetooth",
+      "status": "Selected fixed-service GATT/host BLE baseline complete3/3. First INFO and optional ongoing pins,bounded fair O(1)raw FIFO,five literal control grants,isolated original ACK/status snapshots and shared read/write ownership. Command applied state remains not-established,no startup settings/retry/MTU fallback. Source/runtime/resource audit passed;model/platform/physical acceptance priority1,last.",
+      "sources": [
+        "wire/native-types.ts",
+        "wire/native-config.ts",
+        "wire/native-port.ts",
+        "wire/native.ts",
+        "wire/native-device.ts",
+        "wire/commands.ts",
+        "wire/device.ts",
+        "wire/codec.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/mentalab/wire"
+      ]
+    },
+    {
+      "kind": "serial",
+      "status": "Selected authorized0483:5740 Web Serial115200/8N1 or explicit host USB baseline audited complete3/3. One owner/parser,E5/drain1000ms+100msquiet/E4 startup,bounded fair packet FIFO and explicit controls. No overlapping USB cleanup with pending host write;forced/quarantined unknown outcomes,transport receipts only. Physical/driver/current firmware and unspecified RTC/marker/clock/memory-transfer contracts remain separate.",
+      "sources": [
+        "wire/native-port.ts",
+        "wire/native.ts",
+        "wire/native-types.ts",
+        "wire/native-device.ts",
+        "wire/commands.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/mentalab/wire"
+      ]
+    }
+  ],
+  "shared": [
+    {
+      "path": "../../bridges/lsl-profile.ts",
+      "purpose": "Canonical bounded XML/source/batch snapshot and single-use ownership shared with DSI,TMSi,BrainAccess"
+    },
+    {
+      "path": "../../api/pull.ts",
+      "purpose": "One demand-driven exclusive cursor and common lifecycle"
+    },
+    {
+      "path": "../../../../health-codec-node/src/integrations/lsl/native.mjs",
+      "purpose": "Existing opt-in isolated native liblsl backend"
+    },
+    {
+      "path": "../../local/byte-session.ts",
+      "purpose": "Canonical shared byte owner/deadlines/backpressure and cross-integration leases;no second transport backend"
+    },
+    {
+      "path": "../../transports/bluetooth/command-gatt.ts",
+      "purpose": "Existing selected GATT physical owner/notifications/write lifetimes,no independent BLE stack"
+    },
+    {
+      "path": "../../transports/serial/byte-port.ts",
+      "purpose": "Existing authorized Web Serial physical owner at explicit115200/8N1,no backend install"
+    }
+  ],
+  "commonHandles": [
+    {
+      "name": "brainFlowProfileDevice",
+      "source": "../../../../health-codec-node/src/integrations/brainflow/profiles.mjs",
+      "import": "health-codec-node/profiles"
+    },
+    {
+      "name": "mentalabLslDevice",
+      "source": "device.ts",
+      "import": "health-codec/local/mentalab"
+    },
+    {
+      "name": "mentalabDevice",
+      "source": "../../../../health-codec-node/src/integrations/mentalab/device.mjs",
+      "import": "health-codec-node/mentalab"
+    },
+    {
+      "name": "mentalabWireDevice",
+      "source": "wire/device.ts",
+      "import": "health-codec/local/mentalab/wire"
+    },
+    {
+      "name": "mentalabRecordingDevice",
+      "source": "wire/device.ts",
+      "import": "health-codec/local/mentalab/wire"
+    },
+    {
+      "name": "mentalabNativeDevice",
+      "source": "wire/native-device.ts",
+      "import": "health-codec/local/mentalab/wire"
+    }
+  ]
+}

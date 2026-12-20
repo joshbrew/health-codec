@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "id": "empatica",
+  "name": "Empatica E4 / EmbracePlus",
+  "kind": "integration",
+  "guide": "../../../EMPATICA.md",
+  "routes": [
+    {
+      "kind": "file",
+      "status": "Independent E4 CSV, EmbracePlus Avro, 30 biomarker schemas and nine report families plus metadata/demographics implemented; vendor recordings unvalidated",
+      "sources": [
+        "models.ts",
+        "files.ts",
+        "raw.ts",
+        "device.ts",
+        "../../files/avro.ts",
+        "../../files/recording-worker.ts",
+        "reports.ts"
+      ],
+      "entrypoints": [
+        "health-codec/files/empatica",
+        "health-codec/files/avro",
+        "health-codec/files/recording-worker"
+      ]
+    },
+    {
+      "kind": "cloud",
+      "status": "Read-only scoped host S3/range driver, AWS SDK host example and checkpoint polling implemented; approved study access pending; vendor REST administration not implemented",
+      "sources": [
+        "store.ts",
+        "../../../examples/empatica-s3-driver.mjs"
+      ],
+      "entrypoints": [
+        "health-codec/cloud/empatica"
+      ]
+    },
+    {
+      "kind": "native",
+      "status": "E4 realtime app/server/SDK retired by vendor on 2025-02-14; no operational direct BLE/SDK route claimed",
+      "sources": [
+        "README.md"
+      ],
+      "entrypoints": []
+    }
+  ],
+  "shared": [],
+  "commonHandles": [
+    {
+      "name": "empaticaE4Device",
+      "source": "device.ts",
+      "import": "health-codec/files/empatica"
+    },
+    {
+      "name": "empaticaBiomarkerDevice",
+      "source": "device.ts",
+      "import": "health-codec/files/empatica"
+    },
+    {
+      "name": "empaticaRawDevice",
+      "source": "device.ts",
+      "import": "health-codec/files/empatica"
+    }
+  ]
+}

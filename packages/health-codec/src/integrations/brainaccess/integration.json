@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "id": "brainaccess",
+  "name": "BrainAccess SDK callback data and Mobile / Kotlin LSL profile",
+  "kind": "integration",
+  "guide": "../../../BRAINACCESS.md",
+  "routes": [
+    {
+      "kind": "codec",
+      "status": "Independent documented Mobile1.0/Kotlin2.2 EEG/contact/motion profile with normal/test-signal pins and native clocks/gap-provenance limits;browser/synthetic validation;physical/current vendor publisher pending",
+      "sources": [
+        "types.ts",
+        "metadata.ts",
+        "device.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/brainaccess"
+      ]
+    },
+    {
+      "kind": "native",
+      "status": "Pinned existing isolated LSL inlet;actual implicit-push-time liblsl and acquisition-worker HTTP verified;host runtimes and physical/current mobile acceptance remain separate",
+      "sources": [
+        "../../../../health-codec-node/src/integrations/brainaccess/device.mjs",
+        "../../../../health-codec-node/src/integrations/lsl/native.mjs"
+      ],
+      "entrypoints": [
+        "health-codec-node/brainaccess"
+      ]
+    },
+    {
+      "kind": "codec",
+      "status": "Independent public3.6.1 callback/source contract complete;selected isolated C native acquisition/configuration/granted controls baseline3/3 separately. Four exact row types,observed ID/index map,immutable source/features/mode,all raw counter/contact/digital/streaming/unknown rows and typed common/native getters. Existing canonical wire/ownership/shape/sequence/budget guards;C headers reconcile wrapper errors. No default backend dependency.",
+      "sources": [
+        "sdk/types.ts",
+        "sdk/snapshot.ts",
+        "sdk/device.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/brainaccess/sdk"
+      ]
+    },
+    {
+      "kind": "native",
+      "status": "Selected independent C3.6.1 acquisition/configuration/control baseline3/3 complete. Explicit host Python/C library;no vendor Python/NumPy or SDK download. Typed fixed enable/gain/bias/impedance/rate/core plan;grant-specific annotate/clear/charging/pause/resume with native acceptance/readback and full resume-map barriers. C-header ABI reconciliation,38symbol version-only inspection,five lifetime callbacks,bounded FIFO/requests,quarantined cleanup,HTTP/offline/resource proofs. Direct BLE/OTA/computed/full-battery contracts and physical acceptance separate.",
+      "sources": [
+        "../../../../health-codec-node/src/integrations/brainaccess/sdk-client.mjs",
+        "../../../../health-codec-node/src/integrations/brainaccess/abi.py",
+        "../../../../health-codec-node/src/integrations/brainaccess/runtime.py",
+        "../../../../health-codec-node/src/integrations/brainaccess/bridge.py",
+        "sdk/types.ts",
+        "sdk/snapshot.ts",
+        "sdk/device.ts"
+      ],
+      "entrypoints": [
+        "health-codec-node/brainaccess/sdk",
+        "health-codec/local/brainaccess/sdk"
+      ]
+    }
+  ],
+  "shared": [
+    {
+      "path": "../../bridges/lsl-profile.ts",
+      "description": "Canonical XML/envelope/float32/ownership checks across BrainAccess,DSI,TMSi"
+    },
+    {
+      "path": "../../api/pull.ts",
+      "description": "Existing exclusive demand-driven source/cancel/close lifecycle"
+    },
+    {
+      "path": "../../files/xml.ts",
+      "description": "No-entity/no-network bounded XML events"
+    }
+  ],
+  "commonHandles": [
+    {
+      "name": "brainAccessLslDevice",
+      "source": "device.ts",
+      "import": "health-codec/local/brainaccess"
+    },
+    {
+      "name": "brainAccessDevice",
+      "source": "../../../../health-codec-node/src/integrations/brainaccess/device.mjs",
+      "import": "health-codec-node/brainaccess"
+    },
+    {
+      "name": "brainAccessSdkSourceDevice",
+      "source": "sdk/device.ts",
+      "import": "health-codec/local/brainaccess/sdk"
+    },
+    {
+      "name": "brainAccessSdkDevice",
+      "source": "../../../../health-codec-node/src/integrations/brainaccess/sdk-client.mjs",
+      "import": "health-codec-node/brainaccess/sdk"
+    }
+  ]
+}

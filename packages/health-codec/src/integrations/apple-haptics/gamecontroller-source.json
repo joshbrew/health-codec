@@ -1,0 +1,420 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-11-02",
+  "integration": "apple-haptics",
+  "route": "gamecontroller-locality-haptics",
+  "status": "source-implemented",
+  "nativeCompiled": false,
+  "physicalGameController": false,
+  "scope": "Exact connected controller and reported raw locality selection,passive inventory and common/Core advanced player operations. Reuses canonical engine/codec/owner;no host-device capabilities or fallback. Optional iOS/macOS native hub/WebKit source,not compiled or paired/output verified.",
+  "sources": [
+    {
+      "title": "Playing Haptics on Game Controllers",
+      "url": "https://developer.apple.com/documentation/CoreHaptics/playing-haptics-on-game-controllers",
+      "sha256": "5c464ef723e0f93aaf47d86eb74cf61a3165438f720fe1f371e2835ac1755cc6",
+      "platforms": [
+        {
+          "introducedAt": "14.0",
+          "name": "iOS"
+        },
+        {
+          "introducedAt": "14.0",
+          "name": "iPadOS"
+        },
+        {
+          "introducedAt": "14.0",
+          "name": "Mac Catalyst"
+        },
+        {
+          "introducedAt": "12.0",
+          "name": "Xcode"
+        }
+      ]
+    },
+    {
+      "title": "GCControllerDidConnect",
+      "url": "https://developer.apple.com/documentation/Foundation/NSNotification/Name-swift.struct/GCControllerDidConnect",
+      "sha256": "6b0d0892496071e5d6c4fd92161934fc5100f0d44cda5db746e2a81a8bb3ed8f",
+      "platforms": [
+        {
+          "introducedAt": "7.0",
+          "name": "iOS"
+        },
+        {
+          "introducedAt": "7.0",
+          "name": "iPadOS"
+        },
+        {
+          "introducedAt": "13.1",
+          "name": "Mac Catalyst"
+        },
+        {
+          "introducedAt": "10.9",
+          "name": "macOS"
+        },
+        {
+          "introducedAt": "9.0",
+          "name": "tvOS"
+        },
+        {
+          "introducedAt": "1.0",
+          "name": "visionOS"
+        }
+      ]
+    },
+    {
+      "title": "GCControllerDidDisconnect",
+      "url": "https://developer.apple.com/documentation/Foundation/NSNotification/Name-swift.struct/GCControllerDidDisconnect",
+      "sha256": "ab4e1dce26811ffb330bd358f7611e9d86819a0fb8db4fe0cd099b3e89333507",
+      "platforms": [
+        {
+          "introducedAt": "7.0",
+          "name": "iOS"
+        },
+        {
+          "introducedAt": "7.0",
+          "name": "iPadOS"
+        },
+        {
+          "introducedAt": "13.1",
+          "name": "Mac Catalyst"
+        },
+        {
+          "introducedAt": "10.9",
+          "name": "macOS"
+        },
+        {
+          "introducedAt": "9.0",
+          "name": "tvOS"
+        },
+        {
+          "introducedAt": "1.0",
+          "name": "visionOS"
+        }
+      ]
+    },
+    {
+      "title": "controllers()",
+      "url": "https://developer.apple.com/documentation/GameController/GCController/controllers()",
+      "sha256": "994e174a1234a786de5b1d957dc7bc66879fc2969d9b99af6f68eb2bde8f3319",
+      "platforms": [
+        {
+          "introducedAt": "7.0",
+          "name": "iOS"
+        },
+        {
+          "introducedAt": "7.0",
+          "name": "iPadOS"
+        },
+        {
+          "introducedAt": "13.1",
+          "name": "Mac Catalyst"
+        },
+        {
+          "introducedAt": "10.9",
+          "name": "macOS"
+        },
+        {
+          "introducedAt": "9.0",
+          "name": "tvOS"
+        },
+        {
+          "introducedAt": "1.0",
+          "name": "visionOS"
+        }
+      ]
+    },
+    {
+      "title": "haptics",
+      "url": "https://developer.apple.com/documentation/GameController/GCController/haptics",
+      "sha256": "576ce790ae1aee1c31b8b38d3babc43ef97cdb0c2cf36561fbced0167b3bac94",
+      "platforms": [
+        {
+          "introducedAt": "14.0",
+          "name": "iOS"
+        },
+        {
+          "introducedAt": "14.0",
+          "name": "iPadOS"
+        },
+        {
+          "introducedAt": "14.0",
+          "name": "Mac Catalyst"
+        },
+        {
+          "introducedAt": "11.0",
+          "name": "macOS"
+        },
+        {
+          "introducedAt": "14.0",
+          "name": "tvOS"
+        },
+        {
+          "introducedAt": "1.0",
+          "name": "visionOS"
+        }
+      ]
+    },
+    {
+      "title": "isSnapshot",
+      "url": "https://developer.apple.com/documentation/GameController/GCController/isSnapshot",
+      "sha256": "fef5006b38dd14bac3ea629194335ba95a676ff82028e4e6c672294217cd778a",
+      "platforms": [
+        {
+          "introducedAt": "13.0",
+          "name": "iOS"
+        },
+        {
+          "introducedAt": "13.0",
+          "name": "iPadOS"
+        },
+        {
+          "introducedAt": "13.1",
+          "name": "Mac Catalyst"
+        },
+        {
+          "introducedAt": "10.15",
+          "name": "macOS"
+        },
+        {
+          "introducedAt": "13.0",
+          "name": "tvOS"
+        },
+        {
+          "introducedAt": "1.0",
+          "name": "visionOS"
+        }
+      ]
+    },
+    {
+      "title": "productCategory",
+      "url": "https://developer.apple.com/documentation/GameController/GCDevice/productCategory",
+      "sha256": "b3a9aa5f9010d6614317619532c3ba835b4e64f0b54f8aced537ed07ccec79a8",
+      "platforms": [
+        {
+          "introducedAt": "13.0",
+          "name": "iOS"
+        },
+        {
+          "introducedAt": "13.0",
+          "name": "iPadOS"
+        },
+        {
+          "introducedAt": "13.1",
+          "name": "Mac Catalyst"
+        },
+        {
+          "introducedAt": "10.15",
+          "name": "macOS"
+        },
+        {
+          "introducedAt": "13.0",
+          "name": "tvOS"
+        },
+        {
+          "introducedAt": "1.0",
+          "name": "visionOS"
+        }
+      ]
+    },
+    {
+      "title": "vendorName",
+      "url": "https://developer.apple.com/documentation/GameController/GCDevice/vendorName",
+      "sha256": "b4fbbb1587a459fe9c9ebc28cd9be5c7e9bb9f83eb50e7e695ca6d683cb538b0",
+      "platforms": [
+        {
+          "introducedAt": "7.0",
+          "name": "iOS"
+        },
+        {
+          "introducedAt": "7.0",
+          "name": "iPadOS"
+        },
+        {
+          "introducedAt": "13.1",
+          "name": "Mac Catalyst"
+        },
+        {
+          "introducedAt": "10.9",
+          "name": "macOS"
+        },
+        {
+          "introducedAt": "9.0",
+          "name": "tvOS"
+        },
+        {
+          "introducedAt": "1.0",
+          "name": "visionOS"
+        }
+      ]
+    },
+    {
+      "title": "GCDeviceHaptics",
+      "url": "https://developer.apple.com/documentation/GameController/GCDeviceHaptics",
+      "sha256": "b2e9715f3937eb146f42c81a8ea715cbc7c509bc75867bb0a247cc70493b7154",
+      "platforms": [
+        {
+          "introducedAt": "14.0",
+          "name": "iOS"
+        },
+        {
+          "introducedAt": "14.0",
+          "name": "iPadOS"
+        },
+        {
+          "introducedAt": "14.0",
+          "name": "Mac Catalyst"
+        },
+        {
+          "introducedAt": "11.0",
+          "name": "macOS"
+        },
+        {
+          "introducedAt": "14.0",
+          "name": "tvOS"
+        },
+        {
+          "introducedAt": "1.0",
+          "name": "visionOS"
+        }
+      ]
+    },
+    {
+      "title": "createEngine(withLocality:)",
+      "url": "https://developer.apple.com/documentation/GameController/GCDeviceHaptics/createEngine(withLocality:)",
+      "sha256": "7b1e2325a55f2c6e74456ce7fd3f17576349ab951d86df747f4351b3d0762708",
+      "platforms": [
+        {
+          "introducedAt": "14.0",
+          "name": "iOS"
+        },
+        {
+          "introducedAt": "14.0",
+          "name": "iPadOS"
+        },
+        {
+          "introducedAt": "14.0",
+          "name": "Mac Catalyst"
+        },
+        {
+          "introducedAt": "11.0",
+          "name": "macOS"
+        },
+        {
+          "introducedAt": "14.0",
+          "name": "tvOS"
+        },
+        {
+          "introducedAt": "1.0",
+          "name": "visionOS"
+        }
+      ]
+    },
+    {
+      "title": "supportedLocalities",
+      "url": "https://developer.apple.com/documentation/GameController/GCDeviceHaptics/supportedLocalities",
+      "sha256": "fc4d1255eac69ff2af335e3d1e320ae2c732e81e0f69a1dd683329df74d75432",
+      "platforms": [
+        {
+          "introducedAt": "14.0",
+          "name": "iOS"
+        },
+        {
+          "introducedAt": "14.0",
+          "name": "iPadOS"
+        },
+        {
+          "introducedAt": "14.0",
+          "name": "Mac Catalyst"
+        },
+        {
+          "introducedAt": "11.0",
+          "name": "macOS"
+        },
+        {
+          "introducedAt": "14.0",
+          "name": "tvOS"
+        },
+        {
+          "introducedAt": "1.0",
+          "name": "visionOS"
+        }
+      ]
+    },
+    {
+      "title": "GCHapticsLocality",
+      "url": "https://developer.apple.com/documentation/GameController/GCHapticsLocality",
+      "sha256": "1f55b596f2ac9a21d29b730ca2be3d6a795f16a031d049459e4286f3ad629b76",
+      "platforms": [
+        {
+          "introducedAt": "14.0",
+          "name": "iOS"
+        },
+        {
+          "introducedAt": "14.0",
+          "name": "iPadOS"
+        },
+        {
+          "introducedAt": "14.0",
+          "name": "Mac Catalyst"
+        },
+        {
+          "introducedAt": "11.0",
+          "name": "macOS"
+        },
+        {
+          "introducedAt": "14.0",
+          "name": "tvOS"
+        },
+        {
+          "introducedAt": "1.0",
+          "name": "visionOS"
+        }
+      ]
+    }
+  ],
+  "contract": {
+    "discovery": "passive OS inventory and notifications",
+    "target": [
+      "controllerId",
+      "localityId"
+    ],
+    "connectionIdentity": "ephemeral native connection UUID",
+    "rawLocalityIds": true,
+    "knownLocalityNames": [
+      "default",
+      "all",
+      "handles",
+      "leftHandle",
+      "rightHandle",
+      "triggers",
+      "leftTrigger",
+      "rightTrigger"
+    ],
+    "hostHardwareCapabilities": false,
+    "supportsAudio": "unknown",
+    "physicalOutput": "unknown",
+    "parameterAttributes": "unavailable-for-controller",
+    "engineFallback": false,
+    "automaticPairing": false,
+    "automaticReplay": false,
+    "exactNativeLocalityLease": true,
+    "distinctLocalitiesMayOverlap": true,
+    "fullNativeControllerAccess": true,
+    "fullNativePlayerAccess": true,
+    "sharedCoreOwner": true,
+    "maximumRequests": 16,
+    "defaultMaximumSessions": 16,
+    "maximumSessionLimit": 64,
+    "maximumInventory": 64,
+    "maximumClosedReceipts": 64,
+    "maximumQueuedEvents": 32,
+    "maximumGlobalLocalityLeases": 64,
+    "pendingSetupDisconnectFence": true,
+    "singleShutdownPath": true
+  },
+  "remaining": [
+    "Actual Apple SDK builds,controller pairing/locality/disconnect/reset/app-state/resources/output/latency acceptance:priority1,last"
+  ],
+  "crossRouteSourceReviewComplete": true
+}

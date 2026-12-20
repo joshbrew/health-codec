@@ -1,0 +1,7 @@
+import {readFileSync,mkdirSync,writeFileSync} from 'node:fs';import {createHash} from 'node:crypto';import {spawnSync} from 'node:child_process';import {isAbsolute,resolve,dirname} from 'node:path';import {fileURLToPath} from 'node:url';
+const [compiler,header,output]=process.argv.slice(2),expected='8c77e192d53960966c42d5f6ef204e3be88c9ff3ca431acdd5c6039689b3fe0b';
+if(process.platform!=='win32'||process.arch!=='x64'||![compiler,header,output].every(p=>p&&isAbsolute(p)))throw Error('Supply absolute compiler,libusb-1.0.29.h and object output paths in an initialized MSVC environment');
+if(createHash('sha256').update(readFileSync(header)).digest('hex')!==expected)throw Error('Public libusb1.0.29 header hash mismatch');mkdirSync(dirname(output),{recursive:true});
+const source=fileURLToPath(new URL('../tests/novint-falcon-libusb-abi.cpp',import.meta.url)),r=spawnSync(compiler,['/nologo','/c','/std:c++17',source,'/I'+dirname(header),'/Fo:'+resolve(output)],{encoding:'utf8',windowsHide:true,shell:false});if(r.status!==0)throw Error(r.stdout+r.stderr);
+const proof={publicHeaderVersion:'1.0.29',publicHeaderSha256:expected,compiledSignatureChecks:18,compiledStructureLayoutChecks:12,platform:'Windows x64',vendorLibraryLinked:false,nativeLibraryExecuted:false,deviceOpened:false};
+if(process.env.HEALTH_CODEC_NOVINT_LIBUSB_ABI_EVIDENCE)writeFileSync(process.env.HEALTH_CODEC_NOVINT_LIBUSB_ABI_EVIDENCE,JSON.stringify(proof,null,2)+'\n');console.log(JSON.stringify(proof));

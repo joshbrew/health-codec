@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "id": "health-connect",
+  "name": "Android Health Connect",
+  "kind": "integration",
+  "guide": "../../../HEALTH-HISTORY.md",
+  "routes": [
+    {
+      "kind": "native",
+      "status": "implemented",
+      "sources": [
+        "../../local/health/client.ts",
+        "../../../../health-codec-native/android/src/main/java/org/healthcodec/nativebridge/HealthConnectRecords.kt",
+        "../../local/health/origins.ts",
+        "../../../../health-codec-native/android/src/main/java/org/healthcodec/nativebridge/HealthOriginScope.kt"
+      ],
+      "entrypoints": [
+        "health-codec/local/health"
+      ]
+    }
+  ],
+  "shared": [],
+  "commonHandles": [
+    {
+      "name": "nativeHealthDevice",
+      "source": "../../api/native-health.ts",
+      "import": "health-codec/api/sources"
+    }
+  ]
+}

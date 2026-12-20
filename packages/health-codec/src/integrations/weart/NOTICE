@@ -1,0 +1,3 @@
+Original health-codec protocol implementation based on published functional wire/API contracts.
+Reference Python SDK d8ba11006eb9531a882e9f572c3382b00b29f652 and C++ SDK 504be299f382b06145dce0260c0b2817e49253b4, WEARTHaptics repositories, reviewed 2026-11-03. Upstream license MIT, Copyright (c) 2026 Weart S.r.l.
+No vendor SDK code, Python/C++ implementation, middleware binary, recording, credential or logo is redistributed. Reference SDK source is development-only and is never downloaded by the package or its check scripts.

@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "omron",
+  "name": "Omron US Partner API",
+  "kind": "integration",
+  "guide": "../../../OMRON.md",
+  "routes": [{
+    "kind": "cloud",
+    "status": "implemented",
+    "sources": ["cloud/client.ts", "cloud/types.ts", "device.ts"],
+    "entrypoints": ["health-codec/cloud/omron"]
+  }],
+  "shared": [],
+  "commonHandles": [{"name": "omronUsDevice", "source": "device.ts", "import": "health-codec/api/sources"}]
+}

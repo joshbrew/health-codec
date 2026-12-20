@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-11-02",
+  "integration": "gamepad",
+  "scope": "Ordinary browser Gamepad selected output only;first implemented route in priority10 browser/mobile/platform haptics. Remaining seven platform routes not implemented by this entry.",
+  "sources": [
+    {
+      "role": "Pinned Gamepad Window/discovery/permission,effect lists,dual/trigger parameter fields and complete/preempted/reset semantics",
+      "url": "https://github.com/w3c/gamepad/blob/81ad0752c4dd06011722b158314eef68cbc2460d/index.html",
+      "ref": "81ad0752c4dd06011722b158314eef68cbc2460d"
+    },
+    {
+      "role": "Pinned actual Chromium native IDL:effects/type,dual/trigger and complete/preempted/invalid-parameter/not-supported results",
+      "url": "https://github.com/chromium/chromium/blob/2fc12fc2d747493d3a98f25de740ea0a6b8f1f64/third_party/blink/renderer/modules/gamepad/gamepad_haptic_actuator.idl",
+      "ref": "2fc12fc2d747493d3a98f25de740ea0a6b8f1f64"
+    }
+  ],
+  "coverage": {
+    "effects": [
+      "dual-rumble",
+      "trigger-rumble"
+    ],
+    "standardResults": [
+      "complete",
+      "preempted"
+    ],
+    "chromiumAdditionalResults": [
+      "invalid-parameter",
+      "not-supported"
+    ],
+    "nativeParameters": [
+      "duration",
+      "startDelay",
+      "strongMagnitude",
+      "weakMagnitude",
+      "leftTrigger",
+      "rightTrigger"
+    ],
+    "windowOnly": true,
+    "missingEffectsAssumedSupported": false,
+    "legacyPulseFallback": false,
+    "webxrImplemented": false,
+    "physicalGamepad": false
+  },
+  "contractNotes": [
+    "Inert registration;explicit sparse discovery and exact index/optional ID,no first-controller fallback",
+    "Native capability strings,parameters,results,raw original Gamepad/actuator and browser input clocks retained",
+    "One slot/actuator owner;disconnect/visibility/pagehide and identity changes fence reuse",
+    "Explicit commands only;no output on setup,no application queue,polling,replay or automatic reconnect",
+    "Bounded duration/delay,magnitude,pending promises,operation timers and reset/close;late native work keeps reservation until settled",
+    "Complete/preempted/invalid-parameter/not-supported remain distinct;receipt fulfillment never establishes measured physical output",
+    "Full native .api escape remains available outside owned limits and host command authorization",
+    "Private actuator lease/operation/reset owner and own-data effect validation are shared with WebXR;one cross-route lease pool,no XR driver imported by ordinary Gamepad."
+  ],
+  "distribution": {
+    "upstreamRuntimeBundled": false,
+    "runtimeDependencies": [],
+    "optionalDependencies": [],
+    "nativeSdkRequired": false
+  },
+  "remaining": [
+    "Priority1: real controller,OS/browser/firmware,input exposure,actual effect/stop/preemption/visibility and sustained latency acceptance",
+    "Parent target: Apple,Android/Wear,Windows,Meta/OpenXR plus final cross-platform ownership/server review"
+  ]
+}

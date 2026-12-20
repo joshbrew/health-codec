@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "id": "ismrmrd",
+  "name": "ISMRMRD raw MRI and physiology streams",
+  "kind": "integration",
+  "guide": "../../../ISMRMRD.md",
+  "routes": [
+    {
+      "kind": "codec",
+      "status": "Independent established fixed-layout acquisition/image/waveform/NDArray/text/config protocol,exact native flags/clocks/raw bytes and common mixed imaging handle;HDF5 route separately implemented;typed XML profile separately implemented;newer Yardl MRD separately implemented",
+      "sources": [
+        "types.ts",
+        "constants.ts",
+        "codec.ts",
+        "stream.ts",
+        "device.ts",
+        "../../clinical/ismrmrd.ts"
+      ],
+      "entrypoints": [
+        "health-codec/clinical/ismrmrd"
+      ]
+    },
+    {
+      "kind": "native",
+      "status": "Owned demand-driven binary-file/read-only TCP workers using only Node built-ins;no scanner commands,reconstruction SDK or implicit backend installation;actual source/site acceptance pending",
+      "sources": [
+        "../../../../health-codec-node/src/integrations/ismrmrd/client.mjs",
+        "../../../../health-codec-node/src/integrations/ismrmrd/worker.mjs",
+        "../../../../health-codec-node/src/integrations/ismrmrd/device.mjs",
+        "../../../../health-codec-node/src/ismrmrd.mjs",
+        "../../../../health-codec-node/src/ismrmrd.d.ts"
+      ],
+      "entrypoints": [
+        "health-codec-node/ismrmrd"
+      ]
+    },
+    {
+      "kind": "file",
+      "status": "Established HDF5 acquisition/trajectory/image/waveform/array/text and header-only access,typed finite common handles and optional isolated Python/HDF5 process implemented;native VLEN allocation callbacks enforce payload budgets;Windows synthetic files validated,typed XML separately implemented;newer Yardl separately implemented;producer/platform acceptance pending",
+      "sources": [
+        "hdf5-types.ts",
+        "hdf5-model.ts",
+        "hdf5-device.ts",
+        "../../files/ismrmrd-hdf5.ts",
+        "../../../../health-codec-node/src/ismrmrd-hdf5.mjs",
+        "../../../../health-codec-node/src/ismrmrd-hdf5.d.ts",
+        "../../../../health-codec-node/src/integrations/ismrmrd/hdf5-client.mjs",
+        "../../../../health-codec-node/src/integrations/ismrmrd/hdf5-device.mjs",
+        "../../../../health-codec-node/src/integrations/ismrmrd/hdf5_bridge.py"
+      ],
+      "entrypoints": [
+        "health-codec/files/ismrmrd-hdf5",
+        "health-codec-node/ismrmrd/hdf5"
+      ]
+    },
+    {
+      "kind": "codec",
+      "status": "Independent typed pinned experiment XML profile and ordered image MetaAttributes,exact raw bytes plus namespace tree,explicit numeric projection and bounded entity-free parsing;not a general XSD validator or scanner reconstruction",
+      "sources": [
+        "xml.ts",
+        "xml-types.ts",
+        "xml-header-types.ts",
+        "xml-schema.ts",
+        "schema/ismrmrd.xsd",
+        "schema/LICENSE",
+        "../../clinical/ismrmrd-xml.ts"
+      ],
+      "entrypoints": [
+        "health-codec/clinical/ismrmrd/xml"
+      ]
+    }
+  ],
+  "shared": [
+    {
+      "path": "../../api/index.ts",
+      "description": "Common lifecycle,grouped native imaging results and finite streams"
+    },
+    {
+      "path": "../../../../health-codec-node/src/transports/network/tcp-port.mjs",
+      "description": "Existing bounded read-only use of the owned native TCP port"
+    }
+  ],
+  "commonHandles": [
+    {
+      "name": "ismrmrdDevice",
+      "source": "device.ts",
+      "import": "health-codec/clinical/ismrmrd"
+    },
+    {
+      "name": "ismrmrdFileDevice",
+      "source": "../../../../health-codec-node/src/integrations/ismrmrd/device.mjs",
+      "import": "health-codec-node/ismrmrd"
+    },
+    {
+      "name": "ismrmrdTcpDevice",
+      "source": "../../../../health-codec-node/src/integrations/ismrmrd/device.mjs",
+      "import": "health-codec-node/ismrmrd"
+    },
+    {
+      "name": "ismrmrdHdf5Device",
+      "source": "hdf5-device.ts",
+      "import": "health-codec/files/ismrmrd-hdf5"
+    }
+  ]
+}

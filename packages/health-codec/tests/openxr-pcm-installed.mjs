@@ -1,0 +1,1 @@
+import*as X from'health-codec/local/openxr-pcm';import*as M from'health-codec/local/meta-haptics';import*as A from'health-codec/api';import{MessageChannel}from'node:worker_threads';import{proveOpenXrPcm}from'./openxr-pcm-proof.mjs';console.log(JSON.stringify(await proveOpenXrPcm(X,M,A,MessageChannel)));

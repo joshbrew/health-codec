@@ -1,0 +1,2 @@
+import{helioStrapDevice}from'health-codec/local/helio-strap';import{helioStrapFixture}from'../../health-codec/tests/helio-strap-fixture.mjs';
+export function createDevices(){const f=helioStrapFixture(),start=f.characteristic.startNotifications.bind(f.characteristic);f.characteristic.startNotifications=async()=>{await start();f.characteristic.emit([0x16,72,0,4]);return f.characteristic;};return {strap:{device:helioStrapDevice(),setup:{...f.options,targetUserId:'synthetic-owner'}}};}

@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "id": "novel",
+  "name": "Novel recorded exports and embd analog application composition",
+  "kind": "integration",
+  "guide": "../../../NOVEL.md",
+  "routes": [
+    {
+      "kind": "file",
+      "status": "Independent incremental full99+99 pedar kPa ASC and host-declared loadsol iOS ASCII with separate native timelines;physical/current formats remain",
+      "sources": [
+        "types.ts",
+        "codec.ts",
+        "client.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/novel"
+      ]
+    },
+    {
+      "kind": "codec",
+      "status": "Native numeric/header/raw/mask preservation and selected pressure/force/motion/activity/profile handles;recorded data only",
+      "sources": [
+        "types.ts",
+        "codec.ts",
+        "device.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/novel"
+      ]
+    },
+    {
+      "kind": "native",
+      "status": "Application composition only:host-confirmed embd volts-to-force through existing Phidget VoltageInput/server. Synthetic SDK/browser/package checks;no direct Novel digital protocol or physical acceptance.",
+      "sources": [
+        "../../../../health-codec-node/examples/loadsol-embd-devices.mjs"
+      ],
+      "entrypoints": [
+        "health-codec/local/phidgets"
+      ]
+    }
+  ],
+  "shared": [
+    {
+      "path": "../../api/pull.ts",
+      "purpose": "One canonical demand cursor,typed getters/raw and finite completion"
+    },
+    {
+      "path": "../../files/text-lines.ts",
+      "purpose": "Shared with Moticon:bounded UTF8 range/line parsing,decoder reuse,abort/deadline and host-owned source semantics"
+    },
+    {
+      "path": "../../files/binary.ts",
+      "purpose": "Snapshot bytes or bounded Blob/random-access input"
+    },
+    {
+      "path": "../phidgets/device.ts",
+      "purpose": "Canonical existing voltage-input/common calibration factory;no parallel Novel native implementation."
+    },
+    {
+      "path": "../phidgets/client.ts",
+      "purpose": "Existing lazy SDK selection,constant-time bounded ring,configuration/readback and owned channel/transport cleanup."
+    }
+  ],
+  "commonHandles": [
+    {
+      "name": "novelAsciiDevice",
+      "source": "device.ts",
+      "import": "health-codec/local/novel"
+    }
+  ]
+}

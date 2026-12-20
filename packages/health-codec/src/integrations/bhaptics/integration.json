@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "id": "bhaptics",
+  "name": "bHaptics Player",
+  "kind": "integration",
+  "guide": "../../../BHAPTICS.md",
+  "routes": [
+    {
+      "kind": "native",
+      "status": "Selected source baseline: app-owned initialized raw JS/WASM namespace, typed inventory/mappings and scoped dot/path/glove/event/loop output. No SDK/backend bundled, no model layout inferred; DK3 frequency is native-only. Physical/runtime acceptance deferred.",
+      "sources": [
+        "types.ts",
+        "input.ts",
+        "client.ts",
+        "device.ts",
+        "source.json",
+        "NOTICE"
+      ],
+      "entrypoints": [
+        "health-codec/local/bhaptics"
+      ]
+    }
+  ],
+  "shared": [
+    {
+      "path": "../../api/index.ts",
+      "description": "Canonical common setup/getters/commands/disconnect."
+    },
+    {
+      "path": "../../local/haptics-cue-session.ts",
+      "description": "Bounded exclusive SDK namespace lease and late-result cleanup."
+    },
+    {
+      "path": "../../local/haptics-request.ts",
+      "description": "Canonical own-data and signal validation."
+    },
+    {
+      "path": "../../files/json.ts",
+      "description": "Bounded lossless native JSON parsing with unsafe-integer rejection."
+    }
+  ],
+  "commonHandles": [
+    {
+      "name": "bhapticsDevice",
+      "source": "device.ts",
+      "import": "health-codec/local/bhaptics"
+    }
+  ]
+}

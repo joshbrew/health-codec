@@ -1,0 +1,158 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-11-01",
+  "manufacturer": "TELEMED",
+  "pages": [
+    {
+      "url": "https://pcultrasound.com/research/research_tools/",
+      "scope": "Public research source/readers/recordings/wrapper downloads"
+    },
+    {
+      "url": "https://pcultrasound.com/support/sdk/",
+      "scope": "Windows Usgfw2 and Android UsgfwA full SDK packages require vendor NDA/password;public runtime alone is not a complete SDK contract"
+    },
+    {
+      "url": "https://pcultrasound.com/research/research_scanners/research_rfdata_ch/",
+      "scope": "ArtUs channel RF and B-mode/Cine acquisition distinction"
+    },
+    {
+      "url": "https://www.telemedultrasound.com/en/sdk-dlls-research-tools/",
+      "scope": "Separate Windows COM,Android,real-time DLL,Echo Wave automation and B-to-Lines products"
+    }
+  ],
+  "archives": {
+    "Channel_Data_Viewer_MATLAB_1.0.1.zip": {
+      "sha256": "6ce13d1e335c13b27bed41d3118ca9ba9b87d84ee3af47eb1c6af40a1c5ce000",
+      "bytes": 77506355
+    },
+    "Python_Scripts_ver5.zip": {
+      "sha256": "cc0f1ff3fd9db7b5f311b2e21e7d8e1de592d7eea929a5437f0a7df46c038cd8",
+      "bytes": 26987256
+    },
+    "Artus_RF_Data_Control_2.2.6.zip": {
+      "sha256": "ec70d75cb25c1bf96135c8e62c8d58205388b1e63d37fcea8d4f64cdc02c527c",
+      "bytes": 4969736
+    },
+    "ArtUs_RFDataControl_for-MATLAB_Python_LabVIEW.zip": {
+      "sha256": "b51ccd26d04cbed91ad6d7c6b92628413e6c45ba9303fb56a39c939ee90a792a",
+      "bytes": 16366431
+    }
+  },
+  "files": {
+    "Channel_Data_Viewer_MATLAB_1.0.1/Source codes/importCH_RFData2MATLAB.m": {
+      "sha256": "bcff6e2aaac126ef4c2b634f1d9e62fc0dbb86eab562981497214a016228f655",
+      "bytes": 6702
+    },
+    "control2-source/artus_rf_data_control/sample/sampleDlg.cpp": {
+      "sha256": "531a828396f98473ee535551838ccf89f4ea901534bfa0600bfb4894691a6653",
+      "bytes": 200571
+    },
+    "Artus_RF_Data_Control_2.2.6/import_RFdata2MATLAB.m": {
+      "sha256": "cbb6aeea24149d5a35b0483728416835ceea316b8cb5e6628ad51bfde9e8545c",
+      "bytes": 8677
+    },
+    "Artus_RF_Data_Control_2.2.6/readme.txt": {
+      "sha256": "d6a553d67264dd3ea0a15ffe19e00e01093646ac1264175dfb16d33ccac4c613",
+      "bytes": 10092
+    },
+    "python-reader/Python_Scripts_ver5/Python_Scripts/interface.py": {
+      "sha256": "62f5549992d4ffb247a3459ec316ffe66b89dce928793cc8db8b4e215b1652fc",
+      "bytes": 12170
+    },
+    "python-reader/Python_Scripts_ver5/Python_Scripts/import_RF_data.py": {
+      "sha256": "96b859fd662f7a2a02640facd68c3bf81c77397a0b167755f0c8acfeb788deb1",
+      "bytes": 11759
+    },
+    "ArtUs_RFDataControl_for-MATLAB_Python_LabVIEW/usgfw2wrapper_C++_sources/usgfw2wrapper/usgfw2wrapper.h": {
+      "sha256": "f59ad63b16816645039f1773b89fceb44642d91645e7635487aaf99affff2e6f",
+      "bytes": 5965
+    },
+    "ArtUs_RFDataControl_for-MATLAB_Python_LabVIEW/usgfw2wrapper_C++_sources/usgfw2wrapper/usgfw2wrapper.cpp": {
+      "sha256": "97b83aca215a1bed67798da877b0fcdef47401aaf50850cff72a9bf6a72e6c7f",
+      "bytes": 62629
+    },
+    "ArtUs_RFDataControl_for-MATLAB_Python_LabVIEW/usgfw2wrapper_C++_sources/usgfw2wrapper/usgdatarf.h": {
+      "sha256": "2b00f9c846d8ef81615679f5dbf7316dbcc065e807e4b819a18ea14d67d396a3",
+      "bytes": 5568
+    }
+  },
+  "recordings": {
+    "Channel_Data_Viewer_MATLAB_1.0.1/Sample files/11.12.41_14-06-2024_L15-7H40-A5.bin": {
+      "sha256": "c09de0869e34d37c5fe504d6bfcc7e72cd79e71a89eeccee2e6f051e56b4bbb3",
+      "bytes": 40001914
+    },
+    "Channel_Data_Viewer_MATLAB_1.0.1/Sample files/11.15.52_14-06-2024_L15-7H40-A5.bin": {
+      "sha256": "33e83a41d6819e957d00cd91d1d9628c6f689ceffe430464845565f2741e0b3e",
+      "bytes": 40001914
+    },
+    "Channel_Data_Viewer_MATLAB_1.0.1/Sample files/11.50.16_14-06-2024_C6-1H50-A5.bin": {
+      "sha256": "b6fe050a9d089981980636a7428144ca0a5cb36a4981fac049bdc102ae477340",
+      "bytes": 114998586
+    }
+  },
+  "hashConvention": "Exact fetched/extracted bytes;archive/source hashes are snapshots,not publisher signatures",
+  "selectedContract": {
+    "magic": "CH0001",
+    "prefixBytes": 54,
+    "scalarWords": 12,
+    "wordBytes": 4,
+    "byteOrder": "little-endian",
+    "samples": "signed16",
+    "sampleFast": true,
+    "pulsePairWords": 2,
+    "sourceFrameTimestamp": false,
+    "independentReadiness": "exact native header/count/frame product and whole-file size checked before frame reads"
+  },
+  "routes": {
+    "channelFile": {
+      "implemented": true,
+      "readerVersion": "Channel Data Viewer1.0.1",
+      "writerVersion": "RF Data Control II2.2.6"
+    },
+    "beamformedFile": {
+      "implemented": false,
+      "formats": [
+        "RF0001",
+        "RF0002",
+        "RF0003",
+        "RF0004",
+        "untagged native RF"
+      ],
+      "reason": "Separate per-frame headers/geometry/IQ/timestamp contract is next"
+    },
+    "wrapper": {
+      "implemented": false,
+      "publicSource": true,
+      "packageVersion": "1.0.1",
+      "reason": "Requires exact native lifecycle/COM/message-loop/data-layout audit;not equivalent to COM or Android SDK"
+    },
+    "windowsSdk": {
+      "implemented": false,
+      "versionAdvertised": "4.4.0",
+      "fullSdkAccess": "manufacturer NDA/password"
+    },
+    "androidSdk": {
+      "implemented": false,
+      "versionAdvertised": "5.0.2",
+      "models": [
+        "MicrUs",
+        "MicrUs Pro"
+      ],
+      "fullSdkAccess": "manufacturer NDA/password"
+    },
+    "echoWaveAutomation": {
+      "implemented": false,
+      "reason": "Separate installed application/.NET automation contract"
+    },
+    "bToLines": {
+      "implemented": false,
+      "reason": "Separate postprocessed scanline export contract"
+    }
+  },
+  "notes": [
+    "Public Python import_RF_data.py has a compare_toRF003/compare_toRF004 naming error;the GUI module also initializes Tk at import. Neither is executed by runtime/reference checks.",
+    "Public MATLAB RF loader has a source_ID conditional precedence ambiguity for RF0002. Exact writer/recording checks are required before implementing those formats.",
+    "Channel pulse pairs retain raw LowPart/HighPart words;MATLAB calls them start/end indices. No timestamp/int64 combination or unstated unit conversion is inferred.",
+    "No full protected SDK archive was downloaded. No DLL/executable/GUI/scanner was launched."
+  ]
+}

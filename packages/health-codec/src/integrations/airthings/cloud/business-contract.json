@@ -1,0 +1,4276 @@
+{
+  "source": "https://ext-api.airthings.com/v1/api-docs/business",
+  "sha256": "97a1fe8f24f7cf6c5c760f30bbd1aa43607ca8bf40f4998270a677a90813757e",
+  "version": "3.1.0",
+  "routes": {
+    "accounts": {
+      "path": "/v1/accounts",
+      "params": [],
+      "response": {
+        "$ref": "#/components/schemas/GetAccountsResponse"
+      }
+    },
+    "devices": {
+      "path": "/v1/devices",
+      "params": [
+        {
+          "name": "segmentStartedAfter",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        {
+          "name": "showInactive",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "boolean"
+          }
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "number",
+            "format": "int32"
+          }
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "number",
+            "format": "int32"
+          }
+        }
+      ],
+      "response": {
+        "$ref": "#/components/schemas/GetDevicesResponse-enriched"
+      }
+    },
+    "device": {
+      "path": "/v1/devices/{serialNumber}",
+      "params": [
+        {
+          "name": "serialNumber",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "response": {
+        "$ref": "#/components/schemas/GetDeviceDetailedResponse-enriched"
+      }
+    },
+    "battery": {
+      "path": "/v1/devices/{serialNumber}/battery",
+      "params": [
+        {
+          "name": "serialNumber",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "start",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        {
+          "name": "end",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        {
+          "name": "pageSize",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "number",
+            "format": "int32",
+            "maximum": 5000,
+            "minimum": 1
+          }
+        },
+        {
+          "name": "cursor",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "response": {
+        "$ref": "#/components/schemas/BatteryResponse"
+      }
+    },
+    "latestBattery": {
+      "path": "/v1/devices/{serialNumber}/latest-battery",
+      "params": [
+        {
+          "name": "serialNumber",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "response": {
+        "$ref": "#/components/schemas/SingleBatteryResponse"
+      }
+    },
+    "latestSamples": {
+      "path": "/v1/devices/{serialNumber}/latest-samples",
+      "params": [
+        {
+          "name": "serialNumber",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "measurementSystem",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "enum": [
+              "US",
+              "METRIC"
+            ],
+            "description": "Measurement unit preference. Defaults to `METRIC`"
+          }
+        },
+        {
+          "name": "radonUnit",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "enum": [
+              "pci",
+              "bq"
+            ]
+          }
+        },
+        {
+          "name": "tempUnit",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "enum": [
+              "c",
+              "f"
+            ]
+          }
+        },
+        {
+          "name": "pressureUnit",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "enum": [
+              "hpa",
+              "inhg"
+            ]
+          }
+        },
+        {
+          "name": "vocUnit",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "enum": [
+              "ppb",
+              "mgpc"
+            ]
+          }
+        }
+      ],
+      "response": {
+        "$ref": "#/components/schemas/LatestSampleResponse-enriched"
+      }
+    },
+    "samples": {
+      "path": "/v1/devices/{serialNumber}/samples",
+      "params": [
+        {
+          "name": "serialNumber",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "start",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        {
+          "name": "end",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        {
+          "name": "resolution",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "enum": [
+              "HOUR",
+              "FOUR_HOURS",
+              "DAY",
+              "THREE_DAYS",
+              "WEEK"
+            ],
+            "description": "Set the averaging timespan of samples"
+          }
+        },
+        {
+          "name": "pageSize",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "number",
+            "format": "int32",
+            "maximum": 5000,
+            "minimum": 1
+          }
+        },
+        {
+          "name": "cursor",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "response": {
+        "$ref": "#/components/schemas/SamplesResponse"
+      }
+    },
+    "hourlyRadon": {
+      "path": "/v1/devices/{serialNumber}/hourly-radon-samples",
+      "params": [
+        {
+          "name": "serialNumber",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "start",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        {
+          "name": "end",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        {
+          "name": "resolution",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "enum": [
+              "HOUR",
+              "FOUR_HOURS",
+              "DAY",
+              "THREE_DAYS",
+              "WEEK"
+            ],
+            "description": "Set the averaging timespan of samples"
+          }
+        },
+        {
+          "name": "pageSize",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "number",
+            "format": "int32",
+            "maximum": 5000,
+            "minimum": 1
+          }
+        },
+        {
+          "name": "cursor",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "response": {
+        "$ref": "#/components/schemas/HourlyRadonResponse"
+      }
+    },
+    "mold": {
+      "path": "/v1/devices/{serialNumber}/mold-samples",
+      "params": [
+        {
+          "name": "serialNumber",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "start",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        {
+          "name": "end",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        {
+          "name": "resolution",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "enum": [
+              "HOUR",
+              "FOUR_HOURS",
+              "DAY",
+              "THREE_DAYS",
+              "WEEK"
+            ],
+            "description": "Set the averaging timespan of samples"
+          }
+        },
+        {
+          "name": "pageSize",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "number",
+            "format": "int32",
+            "maximum": 5000,
+            "minimum": 1
+          }
+        },
+        {
+          "name": "cursor",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "response": {
+        "$ref": "#/components/schemas/MoldResponse"
+      }
+    },
+    "virusRisk": {
+      "path": "/v1/devices/{serialNumber}/virus-risk-samples",
+      "params": [
+        {
+          "name": "serialNumber",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "start",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        {
+          "name": "end",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        {
+          "name": "resolution",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "enum": [
+              "HOUR",
+              "FOUR_HOURS",
+              "DAY",
+              "THREE_DAYS",
+              "WEEK"
+            ],
+            "description": "Set the averaging timespan of samples"
+          }
+        },
+        {
+          "name": "pageSize",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "number",
+            "format": "int32",
+            "maximum": 5000,
+            "minimum": 1
+          }
+        },
+        {
+          "name": "cursor",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "response": {
+        "$ref": "#/components/schemas/VirusRiskResponse"
+      }
+    },
+    "occupancy": {
+      "path": "/v1/devices/{serialNumber}/occupancy-samples",
+      "params": [
+        {
+          "name": "serialNumber",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "start",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        {
+          "name": "end",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        {
+          "name": "resolution",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "enum": [
+              "HOUR",
+              "FOUR_HOURS",
+              "DAY",
+              "THREE_DAYS",
+              "WEEK"
+            ],
+            "description": "Set the averaging timespan of samples"
+          }
+        },
+        {
+          "name": "pageSize",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "number",
+            "format": "int32",
+            "maximum": 5000,
+            "minimum": 1
+          }
+        },
+        {
+          "name": "cursor",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "response": {
+        "$ref": "#/components/schemas/OccupancyResponse"
+      }
+    },
+    "ventilation": {
+      "path": "/v1/devices/{serialNumber}/ventilation-samples",
+      "params": [
+        {
+          "name": "serialNumber",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "start",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        {
+          "name": "end",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        {
+          "name": "resolution",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "enum": [
+              "HOUR",
+              "FOUR_HOURS",
+              "DAY",
+              "THREE_DAYS",
+              "WEEK"
+            ],
+            "description": "Set the averaging timespan of samples"
+          }
+        },
+        {
+          "name": "pageSize",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "number",
+            "format": "int32",
+            "maximum": 5000,
+            "minimum": 1
+          }
+        },
+        {
+          "name": "cursor",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "lengthUnit",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "enum": [
+              "m",
+              "ft"
+            ],
+            "description": "Measurement unit preference. Defaults to `m`"
+          }
+        }
+      ],
+      "response": {
+        "$ref": "#/components/schemas/VentilationResponse-enriched"
+      }
+    },
+    "thresholdBreaches": {
+      "path": "/v1/devices/{serialNumber}/threshold-breaches",
+      "params": [
+        {
+          "name": "serialNumber",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "response": {
+        "$ref": "#/components/schemas/GetThresholdBreachesResponse"
+      }
+    },
+    "segments": {
+      "path": "/v1/segments",
+      "params": [
+        {
+          "name": "showInactive",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "boolean"
+          }
+        },
+        {
+          "name": "segmentStartedAfter",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        {
+          "name": "segmentEndedAfter",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      ],
+      "response": {
+        "$ref": "#/components/schemas/SegmentsResponse-enriched"
+      }
+    },
+    "segment": {
+      "path": "/v1/segments/{segmentId}",
+      "params": [
+        {
+          "name": "segmentId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "response": {
+        "$ref": "#/components/schemas/SegmentResponse-enriched"
+      }
+    },
+    "segmentSamples": {
+      "path": "/v1/segments/{segmentId}/samples",
+      "params": [
+        {
+          "name": "segmentId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        {
+          "name": "start",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        {
+          "name": "end",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        {
+          "name": "resolution",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "enum": [
+              "HOUR",
+              "FOUR_HOURS",
+              "DAY",
+              "THREE_DAYS",
+              "WEEK"
+            ],
+            "description": "Set the averaging timespan of samples"
+          }
+        },
+        {
+          "name": "pageSize",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "number",
+            "format": "int32",
+            "maximum": 5000,
+            "minimum": 1
+          }
+        },
+        {
+          "name": "cursor",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "measurementSystem",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "enum": [
+              "US",
+              "METRIC"
+            ],
+            "description": "Measurement unit preference. Defaults to `METRIC`"
+          }
+        },
+        {
+          "name": "radonUnit",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "enum": [
+              "pci",
+              "bq"
+            ]
+          }
+        },
+        {
+          "name": "tempUnit",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "enum": [
+              "c",
+              "f"
+            ]
+          }
+        },
+        {
+          "name": "pressureUnit",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "enum": [
+              "hpa",
+              "inhg"
+            ]
+          }
+        },
+        {
+          "name": "vocUnit",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "enum": [
+              "ppb",
+              "mgpc"
+            ]
+          }
+        }
+      ],
+      "response": {
+        "$ref": "#/components/schemas/SamplesResponse"
+      }
+    },
+    "segmentMold": {
+      "path": "/v1/segments/{segmentId}/mold-samples",
+      "params": [
+        {
+          "name": "segmentId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        {
+          "name": "start",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        {
+          "name": "end",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        {
+          "name": "resolution",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "enum": [
+              "HOUR",
+              "FOUR_HOURS",
+              "DAY",
+              "THREE_DAYS",
+              "WEEK"
+            ],
+            "description": "Set the averaging timespan of samples"
+          }
+        },
+        {
+          "name": "pageSize",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "number",
+            "format": "int32",
+            "maximum": 5000,
+            "minimum": 1
+          }
+        },
+        {
+          "name": "cursor",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "measurementSystem",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "enum": [
+              "US",
+              "METRIC"
+            ],
+            "description": "Measurement unit preference. Defaults to `METRIC`"
+          }
+        },
+        {
+          "name": "radonUnit",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "enum": [
+              "pci",
+              "bq"
+            ]
+          }
+        },
+        {
+          "name": "tempUnit",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "enum": [
+              "c",
+              "f"
+            ]
+          }
+        },
+        {
+          "name": "pressureUnit",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "enum": [
+              "hpa",
+              "inhg"
+            ]
+          }
+        },
+        {
+          "name": "vocUnit",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "enum": [
+              "ppb",
+              "mgpc"
+            ]
+          }
+        }
+      ],
+      "response": {
+        "$ref": "#/components/schemas/MoldResponse"
+      }
+    },
+    "segmentVirusRisk": {
+      "path": "/v1/segments/{segmentId}/virus-risk-samples",
+      "params": [
+        {
+          "name": "segmentId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        {
+          "name": "start",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        {
+          "name": "end",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        {
+          "name": "resolution",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "enum": [
+              "HOUR",
+              "FOUR_HOURS",
+              "DAY",
+              "THREE_DAYS",
+              "WEEK"
+            ],
+            "description": "Set the averaging timespan of samples"
+          }
+        },
+        {
+          "name": "pageSize",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "number",
+            "format": "int32",
+            "maximum": 5000,
+            "minimum": 1
+          }
+        },
+        {
+          "name": "cursor",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "measurementSystem",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "enum": [
+              "US",
+              "METRIC"
+            ],
+            "description": "Measurement unit preference. Defaults to `METRIC`"
+          }
+        },
+        {
+          "name": "radonUnit",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "enum": [
+              "pci",
+              "bq"
+            ]
+          }
+        },
+        {
+          "name": "tempUnit",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "enum": [
+              "c",
+              "f"
+            ]
+          }
+        },
+        {
+          "name": "pressureUnit",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "enum": [
+              "hpa",
+              "inhg"
+            ]
+          }
+        },
+        {
+          "name": "vocUnit",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "enum": [
+              "ppb",
+              "mgpc"
+            ]
+          }
+        }
+      ],
+      "response": {
+        "$ref": "#/components/schemas/VirusRiskResponse"
+      }
+    },
+    "segmentOccupancy": {
+      "path": "/v1/segments/{segmentId}/occupancy-samples",
+      "params": [
+        {
+          "name": "segmentId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        {
+          "name": "start",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        {
+          "name": "end",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        {
+          "name": "resolution",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "enum": [
+              "HOUR",
+              "FOUR_HOURS",
+              "DAY",
+              "THREE_DAYS",
+              "WEEK"
+            ],
+            "description": "Set the averaging timespan of samples"
+          }
+        },
+        {
+          "name": "pageSize",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "number",
+            "format": "int32",
+            "maximum": 5000,
+            "minimum": 1
+          }
+        },
+        {
+          "name": "cursor",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "response": {
+        "$ref": "#/components/schemas/OccupancyResponse"
+      }
+    },
+    "segmentVentilation": {
+      "path": "/v1/segments/{segmentId}/ventilation-samples",
+      "params": [
+        {
+          "name": "segmentId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        {
+          "name": "start",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        {
+          "name": "end",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        {
+          "name": "resolution",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "enum": [
+              "HOUR",
+              "FOUR_HOURS",
+              "DAY",
+              "THREE_DAYS",
+              "WEEK"
+            ],
+            "description": "Set the averaging timespan of samples"
+          }
+        },
+        {
+          "name": "pageSize",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "number",
+            "format": "int32",
+            "maximum": 5000,
+            "minimum": 1
+          }
+        },
+        {
+          "name": "cursor",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "lengthUnit",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "enum": [
+              "m",
+              "ft"
+            ],
+            "description": "Measurement unit preference. Defaults to `m`"
+          }
+        }
+      ],
+      "response": {
+        "$ref": "#/components/schemas/VentilationResponse-enriched"
+      }
+    },
+    "segmentHourlyRadon": {
+      "path": "/v1/segments/{segmentId}/hourly-radon-samples",
+      "params": [
+        {
+          "name": "segmentId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        {
+          "name": "start",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        {
+          "name": "end",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        {
+          "name": "resolution",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "enum": [
+              "HOUR",
+              "FOUR_HOURS",
+              "DAY",
+              "THREE_DAYS",
+              "WEEK"
+            ],
+            "description": "Set the averaging timespan of samples"
+          }
+        },
+        {
+          "name": "pageSize",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "number",
+            "format": "int32",
+            "maximum": 5000,
+            "minimum": 1
+          }
+        },
+        {
+          "name": "cursor",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "measurementSystem",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "enum": [
+              "US",
+              "METRIC"
+            ],
+            "description": "Measurement unit preference. Defaults to `METRIC`"
+          }
+        },
+        {
+          "name": "radonUnit",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "enum": [
+              "pci",
+              "bq"
+            ]
+          }
+        },
+        {
+          "name": "tempUnit",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "enum": [
+              "c",
+              "f"
+            ]
+          }
+        },
+        {
+          "name": "pressureUnit",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "enum": [
+              "hpa",
+              "inhg"
+            ]
+          }
+        },
+        {
+          "name": "vocUnit",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "enum": [
+              "ppb",
+              "mgpc"
+            ]
+          }
+        }
+      ],
+      "response": {
+        "$ref": "#/components/schemas/HourlyRadonResponse"
+      }
+    },
+    "locations": {
+      "path": "/v1/locations",
+      "params": [],
+      "response": {
+        "$ref": "#/components/schemas/GetLocationsResponse"
+      }
+    },
+    "location": {
+      "path": "/v1/locations/{locationId}",
+      "params": [
+        {
+          "name": "locationId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "response": {
+        "$ref": "#/components/schemas/GetLocationResponse-enriched"
+      }
+    },
+    "locationLatestSamples": {
+      "path": "/v1/locations/{locationId}/latest-samples",
+      "params": [
+        {
+          "name": "locationId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        {
+          "name": "measurementSystem",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "enum": [
+              "US",
+              "METRIC"
+            ],
+            "description": "Measurement unit preference. Defaults to `METRIC`"
+          }
+        },
+        {
+          "name": "radonUnit",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "enum": [
+              "pci",
+              "bq"
+            ]
+          }
+        },
+        {
+          "name": "tempUnit",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "enum": [
+              "c",
+              "f"
+            ]
+          }
+        },
+        {
+          "name": "pressureUnit",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "enum": [
+              "hpa",
+              "inhg"
+            ]
+          }
+        },
+        {
+          "name": "vocUnit",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "enum": [
+              "ppb",
+              "mgpc"
+            ]
+          }
+        }
+      ],
+      "response": {
+        "$ref": "#/components/schemas/GetLocationSamplesResponse-enriched"
+      }
+    },
+    "webhooks": {
+      "path": "/v1/webhooks",
+      "params": [],
+      "response": {
+        "$ref": "#/components/schemas/GetWebhooksResponse-enriched"
+      }
+    },
+    "organizations": {
+      "path": "/v1/organizations",
+      "params": [],
+      "response": {
+        "$ref": "#/components/schemas/GetOrganizationsResponse"
+      }
+    }
+  },
+  "schemas": {
+    "BatteryResponse": {
+      "type": "object",
+      "properties": {
+        "data": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/components/schemas/BatteryResponseData"
+            }
+          ]
+        },
+        "id": {
+          "type": "string",
+          "maxLength": 10,
+          "minLength": 10
+        }
+      },
+      "required": [
+        "id"
+      ]
+    },
+    "BatteryResponseData": {
+      "type": "object",
+      "properties": {
+        "batteryChanged": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string",
+              "format": "date-time"
+            }
+          ]
+        },
+        "batteryLevel": {
+          "items": {
+            "type": "number",
+            "format": "int32"
+          },
+          "type": "array"
+        },
+        "batteryType": {
+          "$ref": "#/components/schemas/BatteryType"
+        },
+        "time": {
+          "items": {
+            "type": "number",
+            "format": "int64"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "batteryLevel",
+        "batteryType",
+        "time"
+      ]
+    },
+    "BatteryType": {
+      "type": "string",
+      "enum": [
+        "ALKALINE",
+        "LITHIUM",
+        "UNKNOWN"
+      ]
+    },
+    "BuildingType": {
+      "type": "string",
+      "enum": [
+        "SCHOOL",
+        "RESIDENTIAL",
+        "APARTMENT",
+        "KINDERGARTEN",
+        "HEALTHCENTER",
+        "OFFICE",
+        "OTHER"
+      ]
+    },
+    "DeviceSampleResponse-enriched": {
+      "type": "object",
+      "properties": {
+        "data": {
+          "$ref": "#/components/schemas/LatestSampleData-enriched",
+          "description": "latest sample data for the device"
+        },
+        "id": {
+          "type": "string",
+          "maxLength": 10,
+          "minLength": 10
+        },
+        "segment": {
+          "$ref": "#/components/schemas/SegmentSimpleResponse-enriched",
+          "description": "segment of the device with samples"
+        }
+      },
+      "required": [
+        "data",
+        "id",
+        "segment"
+      ]
+    },
+    "DeviceSimpleResponse-enriched": {
+      "type": "object",
+      "properties": {
+        "deviceType": {
+          "$ref": "#/components/schemas/DeviceType"
+        },
+        "id": {
+          "type": "string",
+          "maxLength": 10,
+          "minLength": 10
+        },
+        "productName": {
+          "type": "string"
+        },
+        "segment": {
+          "$ref": "#/components/schemas/SegmentSimpleResponse-enriched",
+          "description": "segment of the device"
+        }
+      },
+      "required": [
+        "deviceType",
+        "id",
+        "productName",
+        "segment"
+      ]
+    },
+    "DeviceType": {
+      "type": "string",
+      "enum": [
+        "WAVE",
+        "WAVE_GEN2",
+        "WAVE_MINI",
+        "WAVE_PLUS",
+        "WAVE_CO2",
+        "VIEW_PLUS",
+        "VIEW_PLUS_BUSINESS",
+        "VIEW_POLLUTION",
+        "VIEW_RADON",
+        "VIEW_CO2",
+        "SPACE_CO2_MINI",
+        "SPACE_RADON",
+        "WAVE_NANO",
+        "WAVE_ENHANCE",
+        "HUB",
+        "HOME",
+        "HOME_COLIBRI",
+        "PRO",
+        "BREEZOMETER_WEATHER",
+        "BACNET",
+        "AP_1",
+        "RAVEN_RADON",
+        "UNKNOWN"
+      ]
+    },
+    "GetAccountResponse": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "name": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "required": [
+        "id"
+      ]
+    },
+    "GetAccountsResponse": {
+      "type": "object",
+      "properties": {
+        "accounts": {
+          "items": {
+            "$ref": "#/components/schemas/GetAccountResponse"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "accounts"
+      ]
+    },
+    "GetDeviceDetailedResponse": {
+      "type": "object",
+      "properties": {
+        "deviceType": {
+          "$ref": "#/components/schemas/DeviceType"
+        },
+        "id": {
+          "type": "string",
+          "maxLength": 10,
+          "minLength": 10
+        },
+        "location": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/components/schemas/LocationSimpleResponse"
+            }
+          ]
+        },
+        "productName": {
+          "type": "string"
+        },
+        "segment": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/components/schemas/SegmentSimpleResponse"
+            }
+          ]
+        },
+        "sensors": {
+          "items": {
+            "type": "string",
+            "enum": [
+              "radonShortTermAvg",
+              "radonLongTermAvg",
+              "hctsbk",
+              "hctsrn222l",
+              "hctsrn222h",
+              "hctssa",
+              "hctspo21xl",
+              "hctspo21xh",
+              "hctscomparator",
+              "hctsprocessed",
+              "temp",
+              "outdoorTemp",
+              "humidity",
+              "outdoorHumidity",
+              "co2",
+              "voc",
+              "pressure",
+              "outdoorPressure",
+              "pressureDifference",
+              "light",
+              "lux",
+              "batteryPercentage",
+              "batteryVoltage",
+              "orientation",
+              "pm1",
+              "pm25",
+              "pm10",
+              "mold",
+              "staleAir",
+              "transmissionEfficiency",
+              "virusSurvivalRate",
+              "virusRisk",
+              "windSpeed",
+              "windDirection",
+              "windGust",
+              "dewPoint",
+              "cloudCover",
+              "visibility",
+              "precipitation_probability",
+              "total_precipitation",
+              "outdoorWeather",
+              "hourlyRadonStandardDeviation",
+              "hourlyRadon",
+              "historicVentilationConfidence",
+              "daytimeBaseline",
+              "daytimePeak",
+              "nightBaseline",
+              "historicVentilation",
+              "ventilationRunningConfidence",
+              "occupantsUpper",
+              "occupantsLower",
+              "presence",
+              "occupants",
+              "relativeOccupants",
+              "ventilationAmount",
+              "historicVentilationRunning",
+              "ventilationRunning",
+              "ventilationAmountRelative",
+              "airExchangeRateUpper",
+              "airExchangeRateLower",
+              "airExchangeRate",
+              "sla",
+              "bacnet"
+            ]
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "deviceType",
+        "id",
+        "productName",
+        "sensors"
+      ]
+    },
+    "GetDeviceDetailedResponse-enriched": {
+      "type": "object",
+      "properties": {
+        "deviceType": {
+          "$ref": "#/components/schemas/DeviceType"
+        },
+        "id": {
+          "type": "string",
+          "description": "serial number of the device"
+        },
+        "location": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/components/schemas/LocationSimpleResponse"
+            }
+          ]
+        },
+        "productName": {
+          "type": "string"
+        },
+        "segment": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/components/schemas/SegmentSimpleResponse-enriched",
+              "description": "segment the device is in"
+            }
+          ]
+        },
+        "sensors": {
+          "items": {
+            "type": "string",
+            "enum": [
+              "radonShortTermAvg",
+              "radonLongTermAvg",
+              "hctsbk",
+              "hctsrn222l",
+              "hctsrn222h",
+              "hctssa",
+              "hctspo21xl",
+              "hctspo21xh",
+              "hctscomparator",
+              "hctsprocessed",
+              "temp",
+              "outdoorTemp",
+              "humidity",
+              "outdoorHumidity",
+              "co2",
+              "voc",
+              "pressure",
+              "outdoorPressure",
+              "pressureDifference",
+              "light",
+              "lux",
+              "batteryPercentage",
+              "batteryVoltage",
+              "orientation",
+              "pm1",
+              "pm25",
+              "pm10",
+              "mold",
+              "staleAir",
+              "transmissionEfficiency",
+              "virusSurvivalRate",
+              "virusRisk",
+              "windSpeed",
+              "windDirection",
+              "windGust",
+              "dewPoint",
+              "cloudCover",
+              "visibility",
+              "precipitation_probability",
+              "total_precipitation",
+              "outdoorWeather",
+              "hourlyRadonStandardDeviation",
+              "hourlyRadon",
+              "historicVentilationConfidence",
+              "daytimeBaseline",
+              "daytimePeak",
+              "nightBaseline",
+              "historicVentilation",
+              "ventilationRunningConfidence",
+              "occupantsUpper",
+              "occupantsLower",
+              "presence",
+              "occupants",
+              "relativeOccupants",
+              "ventilationAmount",
+              "historicVentilationRunning",
+              "ventilationRunning",
+              "ventilationAmountRelative",
+              "airExchangeRateUpper",
+              "airExchangeRateLower",
+              "airExchangeRate",
+              "sla",
+              "bacnet"
+            ]
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "deviceType",
+        "id",
+        "productName",
+        "sensors"
+      ]
+    },
+    "GetDevicesResponse-enriched": {
+      "type": "object",
+      "properties": {
+        "devices": {
+          "items": {
+            "$ref": "#/components/schemas/GetDeviceDetailedResponse-enriched"
+          },
+          "description": "list of devices",
+          "type": "array"
+        },
+        "limit": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "number",
+              "format": "int32"
+            }
+          ]
+        },
+        "offset": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "number",
+              "format": "int32"
+            }
+          ]
+        },
+        "total": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "number",
+              "format": "int32"
+            }
+          ]
+        }
+      },
+      "required": [
+        "devices"
+      ]
+    },
+    "GetLocationResponse-enriched": {
+      "type": "object",
+      "properties": {
+        "address": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string"
+            }
+          ]
+        },
+        "buildingHeight": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "number",
+              "format": "float"
+            }
+          ]
+        },
+        "buildingSize": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "number",
+              "format": "float"
+            }
+          ]
+        },
+        "buildingType": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/components/schemas/BuildingType"
+            }
+          ]
+        },
+        "buildingVolume": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "number",
+              "format": "float"
+            }
+          ]
+        },
+        "buildingYear": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "number",
+              "format": "int32"
+            }
+          ]
+        },
+        "countryCode": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string"
+            }
+          ]
+        },
+        "devices": {
+          "items": {
+            "$ref": "#/components/schemas/DeviceSimpleResponse-enriched"
+          },
+          "description": "list of devices in the location",
+          "type": "array"
+        },
+        "floors": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "number",
+              "format": "int32"
+            }
+          ]
+        },
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "labels": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object"
+        },
+        "lat": {
+          "type": "number",
+          "format": "float"
+        },
+        "lng": {
+          "type": "number",
+          "format": "float"
+        },
+        "name": {
+          "type": "string"
+        },
+        "timezone": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string"
+            }
+          ]
+        },
+        "usageHours": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/components/schemas/Map-Day-LocationUsage"
+            }
+          ]
+        },
+        "ventilationType": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/components/schemas/VentilationType"
+            }
+          ]
+        }
+      },
+      "required": [
+        "devices",
+        "id",
+        "labels",
+        "lat",
+        "lng",
+        "name"
+      ]
+    },
+    "GetLocationSamplesResponse-enriched": {
+      "type": "object",
+      "properties": {
+        "devices": {
+          "items": {
+            "$ref": "#/components/schemas/DeviceSampleResponse-enriched"
+          },
+          "description": "list of devices in the location",
+          "type": "array"
+        },
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "devices",
+        "id",
+        "name"
+      ]
+    },
+    "GetLocationsResponse": {
+      "type": "object",
+      "properties": {
+        "locations": {
+          "items": {
+            "$ref": "#/components/schemas/LocationResponse"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "locations"
+      ]
+    },
+    "GetOrganizationResponse": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "name": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string"
+            }
+          ]
+        },
+        "userGroupId": {
+          "type": "string",
+          "format": "uuid"
+        }
+      },
+      "required": [
+        "id",
+        "userGroupId"
+      ]
+    },
+    "GetOrganizationsResponse": {
+      "type": "object",
+      "properties": {
+        "organizations": {
+          "items": {
+            "$ref": "#/components/schemas/GetOrganizationResponse"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "organizations"
+      ]
+    },
+    "GetThresholdBreachesResponse": {
+      "type": "object",
+      "properties": {
+        "breaches": {
+          "items": {
+            "$ref": "#/components/schemas/ThresholdBreach"
+          },
+          "type": "array"
+        },
+        "deviceId": {
+          "type": "string",
+          "maxLength": 10,
+          "minLength": 10
+        }
+      },
+      "required": [
+        "breaches",
+        "deviceId"
+      ]
+    },
+    "GetWebhooksResponse-enriched": {
+      "type": "object",
+      "properties": {
+        "webhooks": {
+          "items": {
+            "$ref": "#/components/schemas/HookResponse-enriched"
+          },
+          "description": "List of webhooks",
+          "type": "array"
+        }
+      },
+      "required": [
+        "webhooks"
+      ]
+    },
+    "HookEvent": {
+      "type": "object",
+      "properties": {
+        "completedAt": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string",
+              "format": "date-time"
+            }
+          ]
+        },
+        "correlationId": {
+          "type": "string"
+        },
+        "createdAt": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string",
+              "format": "date-time"
+            }
+          ]
+        },
+        "hookId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "statusCode": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "number",
+              "format": "int32"
+            }
+          ]
+        },
+        "updatedAt": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string",
+              "format": "date-time"
+            }
+          ]
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "correlationId",
+        "hookId",
+        "url"
+      ]
+    },
+    "HookResponse-enriched": {
+      "type": "object",
+      "properties": {
+        "active": {
+          "type": "boolean"
+        },
+        "devices": {
+          "items": {
+            "$ref": "#/components/schemas/GetDeviceDetailedResponse"
+          },
+          "deprecated": true,
+          "description": "List of devices the webhook is subscribed to (deprecated, use locations instead)",
+          "type": "array"
+        },
+        "eventTypes": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "headers": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object"
+        },
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "labels": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object"
+        },
+        "locations": {
+          "items": {
+            "$ref": "#/components/schemas/LocationResponse"
+          },
+          "description": "List of locations the webhook is subscribed to",
+          "type": "array"
+        },
+        "mostRecentEvent": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/components/schemas/HookEvent"
+            }
+          ]
+        },
+        "name": {
+          "type": "string"
+        },
+        "sensorUnits": {
+          "$ref": "#/components/schemas/HookSensorUnits"
+        },
+        "subscribedToAll": {
+          "type": "boolean",
+          "description": "Webhook subscribes to all devices in all locations, including devices and locations that are added in the future"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "active",
+        "devices",
+        "eventTypes",
+        "headers",
+        "id",
+        "labels",
+        "locations",
+        "name",
+        "sensorUnits",
+        "subscribedToAll",
+        "url"
+      ]
+    },
+    "HookSensorUnits": {
+      "type": "object",
+      "format": "string",
+      "properties": {
+        "radonUnit": {
+          "type": "string",
+          "enum": [
+            "pci",
+            "bq"
+          ]
+        },
+        "tempUnit": {
+          "type": "string",
+          "enum": [
+            "c",
+            "f"
+          ]
+        },
+        "pressureUnit": {
+          "type": "string",
+          "enum": [
+            "hpa",
+            "inhg"
+          ]
+        },
+        "vocUnit": {
+          "type": "string",
+          "enum": [
+            "ppb",
+            "mgpc"
+          ]
+        }
+      }
+    },
+    "HourlyRadonResponse": {
+      "type": "object",
+      "properties": {
+        "cursor": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string"
+            }
+          ]
+        },
+        "data": {
+          "$ref": "#/components/schemas/HourlyRadonResponseData"
+        },
+        "end": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "measurementSystem": {
+          "$ref": "#/components/schemas/MeasurementSystem"
+        },
+        "start": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "data",
+        "end",
+        "measurementSystem",
+        "start"
+      ]
+    },
+    "HourlyRadonResponseData": {
+      "type": "object",
+      "properties": {
+        "hourlyRadon": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "items": {
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "type": "number",
+                    "format": "double"
+                  }
+                ]
+              },
+              "type": "array"
+            }
+          ]
+        },
+        "time": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "time"
+      ]
+    },
+    "LatestSampleData-enriched": {
+      "type": "object",
+      "properties": {
+        "airExchangeRate": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "number",
+              "format": "double"
+            }
+          ],
+          "description": "air changes per hour (ACH)"
+        },
+        "airflow": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "number",
+              "format": "double"
+            }
+          ],
+          "description": "cubic meters per hour (m³/h) by default and gets converted to cubic feet per minute (CFM) if the user has set the unit preference to imperial"
+        },
+        "battery": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "number",
+              "format": "int32"
+            }
+          ]
+        },
+        "co2": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "number",
+              "format": "double"
+            }
+          ]
+        },
+        "controlSignal": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "number",
+              "format": "double"
+            }
+          ]
+        },
+        "hourlyRadon": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "number",
+              "format": "double"
+            }
+          ]
+        },
+        "humidity": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "number",
+              "format": "double"
+            }
+          ]
+        },
+        "light": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "number",
+              "format": "int32"
+            }
+          ]
+        },
+        "lux": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "number",
+              "format": "float"
+            }
+          ]
+        },
+        "mold": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "number",
+              "format": "double"
+            }
+          ]
+        },
+        "occupants": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "number",
+              "format": "int32"
+            }
+          ]
+        },
+        "occupantsLower": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "number",
+              "format": "int32"
+            }
+          ]
+        },
+        "occupantsUpper": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "number",
+              "format": "int32"
+            }
+          ]
+        },
+        "pm1": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "number",
+              "format": "double"
+            }
+          ]
+        },
+        "pm10": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "number",
+              "format": "double"
+            }
+          ]
+        },
+        "pm25": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "number",
+              "format": "double"
+            }
+          ]
+        },
+        "pressure": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "number",
+              "format": "double"
+            }
+          ]
+        },
+        "radonShortTermAvg": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "number",
+              "format": "double"
+            }
+          ]
+        },
+        "relayDeviceType": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string"
+            }
+          ]
+        },
+        "rssi": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "number",
+              "format": "int32"
+            }
+          ]
+        },
+        "sla": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "number",
+              "format": "double"
+            }
+          ]
+        },
+        "temp": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "number",
+              "format": "double"
+            }
+          ]
+        },
+        "time": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "number",
+              "format": "int32"
+            }
+          ],
+          "description": "timestamp of samples sent by the device"
+        },
+        "virusRisk": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "number",
+              "format": "double"
+            }
+          ]
+        },
+        "voc": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "number",
+              "format": "double"
+            }
+          ]
+        }
+      },
+      "required": []
+    },
+    "LatestSampleResponse-enriched": {
+      "type": "object",
+      "properties": {
+        "data": {
+          "$ref": "#/components/schemas/LatestSampleData-enriched",
+          "description": "object with single sample values"
+        }
+      },
+      "required": [
+        "data"
+      ]
+    },
+    "LocationResponse": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "labels": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "labels",
+        "name"
+      ]
+    },
+    "LocationSimpleResponse": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "name"
+      ]
+    },
+    "Map-Day-LocationUsage": {
+      "type": "object",
+      "format": "UsageHours",
+      "properties": {
+        "monday": {
+          "type": "object",
+          "format": "LocationUsage",
+          "properties": {
+            "from": {
+              "oneOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "type": "string",
+                  "format": "time"
+                }
+              ]
+            },
+            "to": {
+              "oneOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "type": "string",
+                  "format": "time"
+                }
+              ]
+            },
+            "closed": {
+              "type": "boolean"
+            }
+          }
+        },
+        "tuesday": {
+          "type": "object",
+          "format": "LocationUsage",
+          "properties": {
+            "from": {
+              "oneOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "type": "string",
+                  "format": "time"
+                }
+              ]
+            },
+            "to": {
+              "oneOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "type": "string",
+                  "format": "time"
+                }
+              ]
+            },
+            "closed": {
+              "type": "boolean"
+            }
+          }
+        },
+        "wednesday": {
+          "type": "object",
+          "format": "LocationUsage",
+          "properties": {
+            "from": {
+              "oneOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "type": "string",
+                  "format": "time"
+                }
+              ]
+            },
+            "to": {
+              "oneOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "type": "string",
+                  "format": "time"
+                }
+              ]
+            },
+            "closed": {
+              "type": "boolean"
+            }
+          }
+        },
+        "thursday": {
+          "type": "object",
+          "format": "LocationUsage",
+          "properties": {
+            "from": {
+              "oneOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "type": "string",
+                  "format": "time"
+                }
+              ]
+            },
+            "to": {
+              "oneOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "type": "string",
+                  "format": "time"
+                }
+              ]
+            },
+            "closed": {
+              "type": "boolean"
+            }
+          }
+        },
+        "friday": {
+          "type": "object",
+          "format": "LocationUsage",
+          "properties": {
+            "from": {
+              "oneOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "type": "string",
+                  "format": "time"
+                }
+              ]
+            },
+            "to": {
+              "oneOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "type": "string",
+                  "format": "time"
+                }
+              ]
+            },
+            "closed": {
+              "type": "boolean"
+            }
+          }
+        },
+        "saturday": {
+          "type": "object",
+          "format": "LocationUsage",
+          "properties": {
+            "from": {
+              "oneOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "type": "string",
+                  "format": "time"
+                }
+              ]
+            },
+            "to": {
+              "oneOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "type": "string",
+                  "format": "time"
+                }
+              ]
+            },
+            "closed": {
+              "type": "boolean"
+            }
+          }
+        },
+        "sunday": {
+          "type": "object",
+          "format": "LocationUsage",
+          "properties": {
+            "from": {
+              "oneOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "type": "string",
+                  "format": "time"
+                }
+              ]
+            },
+            "to": {
+              "oneOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "type": "string",
+                  "format": "time"
+                }
+              ]
+            },
+            "closed": {
+              "type": "boolean"
+            }
+          }
+        }
+      }
+    },
+    "MeasurementSystem": {
+      "type": "string",
+      "enum": [
+        "US",
+        "METRIC"
+      ]
+    },
+    "MoldResponse": {
+      "type": "object",
+      "properties": {
+        "cursor": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string"
+            }
+          ]
+        },
+        "data": {
+          "$ref": "#/components/schemas/MoldResponseData"
+        },
+        "end": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "measurementSystem": {
+          "$ref": "#/components/schemas/MeasurementSystem"
+        },
+        "start": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "data",
+        "end",
+        "measurementSystem",
+        "start"
+      ]
+    },
+    "MoldResponseData": {
+      "type": "object",
+      "properties": {
+        "mold": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "items": {
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "type": "number",
+                    "format": "double"
+                  }
+                ]
+              },
+              "type": "array"
+            }
+          ]
+        },
+        "time": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "time"
+      ]
+    },
+    "OccupancyData": {
+      "type": "object",
+      "properties": {
+        "occupants": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "items": {
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "type": "number",
+                    "format": "int32"
+                  }
+                ]
+              },
+              "type": "array"
+            }
+          ]
+        },
+        "occupantsLower": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "items": {
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "type": "number",
+                    "format": "int32"
+                  }
+                ]
+              },
+              "type": "array"
+            }
+          ]
+        },
+        "occupantsUpper": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "items": {
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "type": "number",
+                    "format": "int32"
+                  }
+                ]
+              },
+              "type": "array"
+            }
+          ]
+        },
+        "time": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "time"
+      ]
+    },
+    "OccupancyResponse": {
+      "type": "object",
+      "properties": {
+        "cursor": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string"
+            }
+          ]
+        },
+        "data": {
+          "$ref": "#/components/schemas/OccupancyData"
+        },
+        "end": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "measurementSystem": {
+          "$ref": "#/components/schemas/MeasurementSystem"
+        },
+        "start": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "data",
+        "end",
+        "measurementSystem",
+        "start"
+      ]
+    },
+    "SampleData": {
+      "type": "object",
+      "properties": {
+        "airExchangeRate": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "items": {
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "type": "number",
+                    "format": "double"
+                  }
+                ]
+              },
+              "type": "array"
+            }
+          ]
+        },
+        "airflow": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "items": {
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "type": "number",
+                    "format": "double"
+                  }
+                ]
+              },
+              "type": "array"
+            }
+          ]
+        },
+        "co2": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "items": {
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "type": "number",
+                    "format": "double"
+                  }
+                ]
+              },
+              "type": "array"
+            }
+          ]
+        },
+        "controlSignal": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "items": {
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "type": "number",
+                    "format": "double"
+                  }
+                ]
+              },
+              "type": "array"
+            }
+          ]
+        },
+        "hourlyRadon": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "items": {
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "type": "number",
+                    "format": "double"
+                  }
+                ]
+              },
+              "type": "array"
+            }
+          ]
+        },
+        "humidity": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "items": {
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "type": "number",
+                    "format": "double"
+                  }
+                ]
+              },
+              "type": "array"
+            }
+          ]
+        },
+        "light": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "items": {
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "type": "number",
+                    "format": "int32"
+                  }
+                ]
+              },
+              "type": "array"
+            }
+          ]
+        },
+        "lux": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "items": {
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "type": "number",
+                    "format": "float"
+                  }
+                ]
+              },
+              "type": "array"
+            }
+          ]
+        },
+        "mold": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "items": {
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "type": "number",
+                    "format": "double"
+                  }
+                ]
+              },
+              "type": "array"
+            }
+          ]
+        },
+        "occupants": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "items": {
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "type": "number",
+                    "format": "int32"
+                  }
+                ]
+              },
+              "type": "array"
+            }
+          ]
+        },
+        "occupantsLower": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "items": {
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "type": "number",
+                    "format": "int32"
+                  }
+                ]
+              },
+              "type": "array"
+            }
+          ]
+        },
+        "occupantsUpper": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "items": {
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "type": "number",
+                    "format": "int32"
+                  }
+                ]
+              },
+              "type": "array"
+            }
+          ]
+        },
+        "pm1": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "items": {
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "type": "number",
+                    "format": "double"
+                  }
+                ]
+              },
+              "type": "array"
+            }
+          ]
+        },
+        "pm10": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "items": {
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "type": "number",
+                    "format": "double"
+                  }
+                ]
+              },
+              "type": "array"
+            }
+          ]
+        },
+        "pm25": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "items": {
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "type": "number",
+                    "format": "double"
+                  }
+                ]
+              },
+              "type": "array"
+            }
+          ]
+        },
+        "pressure": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "items": {
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "type": "number",
+                    "format": "double"
+                  }
+                ]
+              },
+              "type": "array"
+            }
+          ]
+        },
+        "radonShortTermAvg": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "items": {
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "type": "number",
+                    "format": "double"
+                  }
+                ]
+              },
+              "type": "array"
+            }
+          ]
+        },
+        "sla": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "items": {
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "type": "number",
+                    "format": "double"
+                  }
+                ]
+              },
+              "type": "array"
+            }
+          ]
+        },
+        "temp": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "items": {
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "type": "number",
+                    "format": "double"
+                  }
+                ]
+              },
+              "type": "array"
+            }
+          ]
+        },
+        "time": {
+          "items": {
+            "type": "number",
+            "format": "int32"
+          },
+          "type": "array"
+        },
+        "virusRisk": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "items": {
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "type": "number",
+                    "format": "double"
+                  }
+                ]
+              },
+              "type": "array"
+            }
+          ]
+        },
+        "voc": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "items": {
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "type": "number",
+                    "format": "double"
+                  }
+                ]
+              },
+              "type": "array"
+            }
+          ]
+        }
+      },
+      "required": [
+        "time"
+      ]
+    },
+    "SamplesResponse": {
+      "type": "object",
+      "properties": {
+        "cursor": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string"
+            }
+          ]
+        },
+        "data": {
+          "$ref": "#/components/schemas/SampleData"
+        },
+        "end": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "measurementSystem": {
+          "$ref": "#/components/schemas/MeasurementSystem"
+        },
+        "start": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "data",
+        "end",
+        "measurementSystem",
+        "start"
+      ]
+    },
+    "SegmentResponse-enriched": {
+      "type": "object",
+      "properties": {
+        "deviceId": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string",
+              "maxLength": 10,
+              "minLength": 10
+            }
+          ]
+        },
+        "ended": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string",
+              "format": "date-time"
+            }
+          ]
+        },
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "labels": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object"
+        },
+        "location": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/components/schemas/LocationSimpleResponse"
+            }
+          ]
+        },
+        "name": {
+          "type": "string"
+        },
+        "spaceId": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string",
+              "format": "uuid",
+              "description": "Space ID where the device segment is/was located. It is null for old ended non-space segments"
+            }
+          ]
+        },
+        "started": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "labels",
+        "name",
+        "started"
+      ]
+    },
+    "SegmentSimpleResponse": {
+      "type": "object",
+      "properties": {
+        "active": {
+          "type": "boolean"
+        },
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "name": {
+          "type": "string"
+        },
+        "spaceId": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string",
+              "format": "uuid"
+            }
+          ]
+        },
+        "started": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "active",
+        "id",
+        "name",
+        "started"
+      ]
+    },
+    "SegmentSimpleResponse-enriched": {
+      "type": "object",
+      "properties": {
+        "active": {
+          "type": "boolean"
+        },
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "name": {
+          "type": "string"
+        },
+        "spaceId": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string",
+              "format": "uuid",
+              "description": "Space ID where the device segment is/was located. It is null for old ended non-space segments"
+            }
+          ]
+        },
+        "started": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "active",
+        "id",
+        "name",
+        "started"
+      ]
+    },
+    "SegmentsResponse-enriched": {
+      "type": "object",
+      "properties": {
+        "segments": {
+          "items": {
+            "$ref": "#/components/schemas/SegmentResponse-enriched"
+          },
+          "description": "List of segments",
+          "type": "array"
+        }
+      },
+      "required": [
+        "segments"
+      ]
+    },
+    "SensorType": {
+      "type": "string",
+      "enum": [
+        "radonShortTermAvg",
+        "radonLongTermAvg",
+        "hctsbk",
+        "hctsrn222l",
+        "hctsrn222h",
+        "hctssa",
+        "hctspo21xl",
+        "hctspo21xh",
+        "hctscomparator",
+        "hctsprocessed",
+        "temp",
+        "outdoorTemp",
+        "humidity",
+        "outdoorHumidity",
+        "co2",
+        "voc",
+        "pressure",
+        "outdoorPressure",
+        "pressureDifference",
+        "light",
+        "lux",
+        "batteryPercentage",
+        "batteryVoltage",
+        "orientation",
+        "pm1",
+        "pm25",
+        "pm10",
+        "mold",
+        "staleAir",
+        "transmissionEfficiency",
+        "virusSurvivalRate",
+        "virusRisk",
+        "windSpeed",
+        "windDirection",
+        "windGust",
+        "dewPoint",
+        "cloudCover",
+        "visibility",
+        "precipitation_probability",
+        "total_precipitation",
+        "outdoorWeather",
+        "hourlyRadonStandardDeviation",
+        "hourlyRadon",
+        "historicVentilationConfidence",
+        "daytimeBaseline",
+        "daytimePeak",
+        "nightBaseline",
+        "historicVentilation",
+        "ventilationRunningConfidence",
+        "occupantsUpper",
+        "occupantsLower",
+        "presence",
+        "occupants",
+        "relativeOccupants",
+        "ventilationAmount",
+        "historicVentilationRunning",
+        "ventilationRunning",
+        "ventilationAmountRelative",
+        "airExchangeRateUpper",
+        "airExchangeRateLower",
+        "airExchangeRate",
+        "sla",
+        "bacnet"
+      ]
+    },
+    "SensorUnit": {
+      "type": "string",
+      "enum": [
+        "COUNT",
+        "CELSIUS",
+        "FAHRENHEIT",
+        "MILLIBAR",
+        "PASCAL",
+        "HECTOPASCAL",
+        "INCHES_OF_MERCURY",
+        "BECQUEREL",
+        "PICOCURIE",
+        "PERCENT",
+        "VOLT",
+        "MILLIVOLT",
+        "PARTS_PER_MILLION",
+        "PARTS_PER_BILLION",
+        "ANGLE",
+        "MICRO_GRAM_PER_CUBIC",
+        "METERS",
+        "KILOMETERS",
+        "KILOMETERS_PER_HOUR",
+        "KILOWATTS",
+        "MILES_PER_HOUR",
+        "RISK_INDEX",
+        "SOUND_PRESSURE",
+        "WEATHER_CODE",
+        "CUBIC_METER_PER_HOUR",
+        "CONFIDENCE",
+        "VENTILATION_STATE",
+        "SECONDS",
+        "MINUTES",
+        "INFO",
+        "MILLIMETERS",
+        "DECIBEL_MILLIWATTS",
+        "OCCUPANTS",
+        "AIR_CHANGES_PER_HOUR",
+        "LUX",
+        "CUBIC_FEET_PER_MINUTE",
+        "FEET"
+      ]
+    },
+    "SingleBatteryResponse": {
+      "type": "object",
+      "properties": {
+        "data": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/components/schemas/SingleBatteryResponseData"
+            }
+          ]
+        },
+        "id": {
+          "type": "string",
+          "maxLength": 10,
+          "minLength": 10
+        }
+      },
+      "required": [
+        "id"
+      ]
+    },
+    "SingleBatteryResponseData": {
+      "type": "object",
+      "properties": {
+        "batteryChanged": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string",
+              "format": "date-time"
+            }
+          ]
+        },
+        "batteryLevel": {
+          "type": "number",
+          "format": "int32"
+        },
+        "batteryType": {
+          "$ref": "#/components/schemas/BatteryType"
+        },
+        "time": {
+          "type": "number",
+          "format": "int64"
+        }
+      },
+      "required": [
+        "batteryLevel",
+        "batteryType",
+        "time"
+      ]
+    },
+    "ThresholdBreach": {
+      "type": "object",
+      "properties": {
+        "recorded": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "sensorType": {
+          "$ref": "#/components/schemas/SensorType"
+        },
+        "sensorUnit": {
+          "$ref": "#/components/schemas/SensorUnit"
+        },
+        "sensorValue": {
+          "type": "number",
+          "format": "double"
+        },
+        "thresholdLevel": {
+          "$ref": "#/components/schemas/ThresholdLevel"
+        }
+      },
+      "required": [
+        "recorded",
+        "sensorType",
+        "sensorUnit",
+        "sensorValue",
+        "thresholdLevel"
+      ]
+    },
+    "ThresholdLevel": {
+      "type": "string",
+      "enum": [
+        "high",
+        "low",
+        "normal",
+        "lowWarn",
+        "highWarn",
+        "unknown"
+      ]
+    },
+    "VentilationData-enriched": {
+      "type": "object",
+      "properties": {
+        "airExchangeRate": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "items": {
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "type": "number",
+                    "format": "double"
+                  }
+                ]
+              },
+              "type": "array"
+            }
+          ],
+          "description": "values in air changes per hour (ACH)"
+        },
+        "airflow": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "items": {
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "type": "number",
+                    "format": "double"
+                  }
+                ]
+              },
+              "type": "array"
+            }
+          ],
+          "description": "values in cubic meters per hour (m³/h)"
+        },
+        "time": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "time"
+      ]
+    },
+    "VentilationResponse-enriched": {
+      "type": "object",
+      "properties": {
+        "cursor": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string"
+            }
+          ]
+        },
+        "data": {
+          "$ref": "#/components/schemas/VentilationData-enriched"
+        },
+        "end": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "measurementSystem": {
+          "$ref": "#/components/schemas/MeasurementSystem"
+        },
+        "start": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "data",
+        "end",
+        "measurementSystem",
+        "start"
+      ]
+    },
+    "VentilationType": {
+      "type": "string",
+      "enum": [
+        "NATURAL",
+        "MECHANICAL",
+        "BALANCED"
+      ]
+    },
+    "VirusRiskResponse": {
+      "type": "object",
+      "properties": {
+        "cursor": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string"
+            }
+          ]
+        },
+        "data": {
+          "$ref": "#/components/schemas/VirusRiskResponseData"
+        },
+        "end": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "measurementSystem": {
+          "$ref": "#/components/schemas/MeasurementSystem"
+        },
+        "start": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "data",
+        "end",
+        "measurementSystem",
+        "start"
+      ]
+    },
+    "VirusRiskResponseData": {
+      "type": "object",
+      "properties": {
+        "time": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "virusRisk": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "items": {
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "type": "number",
+                    "format": "double"
+                  }
+                ]
+              },
+              "type": "array"
+            }
+          ]
+        }
+      },
+      "required": [
+        "time"
+      ]
+    }
+  },
+  "excluded": [
+    {
+      "path": "//v1/thresholds",
+      "reason": "Published double-slash path is not silently rewritten;requires manufacturer clarification."
+    }
+  ],
+  "readOnly": true
+}

@@ -1,0 +1,225 @@
+{
+  "schemaVersion": 1,
+  "integration": "neuroelectrics",
+  "reviewedAt": "2026-10-31",
+  "status": "implemented-selected-native-recording-baseline",
+  "completedSteps": 2,
+  "totalSteps": 3,
+  "sources": [
+    {
+      "repository": "Neuroelectrics/NEPy",
+      "commit": "e0353f9102404a0cf1eef652a887bc0126c10521",
+      "treeFiles": 35,
+      "candidates": [
+        "LICENSE",
+        "nepy/frida/frida.py",
+        "nepy/readers/nedfReader.py",
+        "nepy/tests/test_frida.py",
+        "nepy/tests/test_nedfReader.py"
+      ],
+      "downloaded": [
+        {
+          "file": "LICENSE",
+          "local": "Neuroelectrics__NEPy__LICENSE",
+          "sha256": "d9b9bdb8569b419dd891bfd269253fb946c08f6fa1b5ce96250992ffae6a0f4d",
+          "redistributed": false
+        },
+        {
+          "file": "nepy/frida/frida.py",
+          "local": "Neuroelectrics__NEPy__nepy__frida__frida.py",
+          "sha256": "942a9aa8ff6ba5d5b4b83f25777dcd0f668aa994839b4757e3406ddd795606df",
+          "redistributed": false
+        },
+        {
+          "file": "nepy/readers/nedfReader.py",
+          "local": "Neuroelectrics__NEPy__nepy__readers__nedfReader.py",
+          "sha256": "c76b48bf4e6da94a0cd475dbbfe79420256fc052f974d709487f9348ac2d632a",
+          "redistributed": false
+        },
+        {
+          "file": "nepy/tests/test_frida.py",
+          "local": "Neuroelectrics__NEPy__nepy__tests__test_frida.py",
+          "sha256": "1b9ab322afba7b20241f761753679dafa42948ff027e5ad8f3e777402fb262d1",
+          "redistributed": false
+        },
+        {
+          "file": "nepy/tests/test_nedfReader.py",
+          "local": "Neuroelectrics__NEPy__nepy__tests__test_nedfReader.py",
+          "sha256": "1eb08b804b77f6172d8199268059f98ea396bb05c371aa5a98915ac100a66f5e",
+          "redistributed": false
+        }
+      ]
+    },
+    {
+      "repository": "Neuroelectrics-Barcelona-SLU/ne-mcp-eeg",
+      "commit": "2247448fad44ce5b7723b178cd786834d8c41696",
+      "treeFiles": 51,
+      "candidates": [
+        "LICENSE",
+        "src/ne_eeg_server/readers/nedf.py"
+      ],
+      "downloaded": [
+        {
+          "file": "LICENSE",
+          "local": "Neuroelectrics-Barcelona-SLU__ne-mcp-eeg__LICENSE",
+          "sha256": "c769a171f8bb0912c005b35fb6d3975ee26f2b70a807b6c6bb1e56cf1149b76e",
+          "redistributed": false
+        },
+        {
+          "file": "src/ne_eeg_server/readers/nedf.py",
+          "local": "Neuroelectrics-Barcelona-SLU__ne-mcp-eeg__src__ne_eeg_server__readers__nedf.py",
+          "sha256": "e587b1ab651b74df201819410a6b77b47717ec6264da7fb9f8b58053b373976b",
+          "redistributed": false
+        }
+      ]
+    }
+  ],
+  "contract": {
+    "coreEntry": "health-codec/files/neuroelectrics-nedf",
+    "nativeEntry": "health-codec-node/neuroelectrics/nedf",
+    "reader": "openNeuroelectricsNedf / readNeuroelectricsNedfHeader",
+    "common": "neuroelectricsNedfDevice / neuroelectricsNedfFileDevice",
+    "supported": "NEDF1.2 flat EEG and1.4 EEGSettings/StepDetails,500Hz EEG with1.4 optional signed16motion triplet every5EEG and2signed24stimulation records perEEG;unsigned32marker word perEEG",
+    "nativeWords": "Owned complete original payload blocks,signed24ADC/stimulation in Int32,signed16motion in Int16,unsigned32marker bits in Uint32,all extrema and held/unknown codes preserved,no float32 conversion",
+    "header": "10240original padded bytes through on-demand owned headerBytes copy;strict UTF8/XML prefix,version/count/montage/flags,typed device/filter/loss/unit/duration/trigger declarations plus every ordered decoded leaf and original XML/unknown attributes",
+    "clock": "EEG-counted sample positions with host-owned source-scoped clock,targetUserId/connectionId/deviceId. Header start bigint/null retained without UTC expansion. Motion uses EEG first/stride5;stimulation indices count1000Hzrecords separately. No measured clock/loss inferred",
+    "physical": "Original ADC counts always retained. Optional host calibration adds Float64 physical channels under physical with explicit unit/scale/offset;extra storage charged and nonfinite results rejected,no assumed reference/gain or current calibration",
+    "fileValidation": "Exact declared file size checked at readiness;required ranges,backing budgets,source size and final iterator exhaustion checked before done;trailing/truncated/short/changing data fails,empty recordings have no fabricated samples",
+    "ownership": "Canonical owned-file deadline/abort/late-open/close-once owner,single finite shared cursor,no prefetch/history. Borrowed mutable sources/owned handles rejected without closing original;fresh immutable-memory openers can replay. Ignored late I/O cannot publish;unconfirmed close stays forced,without duplicate retries",
+    "resources": {
+      "fileDefault": 268435456,
+      "fileMax": 8589934592,
+      "samplesDefault": 1000000,
+      "samplesMax": 1000000000,
+      "memoryBackingDefault": 67108864,
+      "memoryBackingMax": 268435456,
+      "blockDefault": 8388608,
+      "blockMax": 67108864,
+      "blockBudget": "raw+all decoded native arrays together;physical arrays charged additionally to same cap,source backing buffers charged separately",
+      "batchDefault": 1000,
+      "batchMax": 65535,
+      "batchAlignment": 5,
+      "sourceChannelsMax": 256,
+      "eventsDefault": 4096,
+      "eventsMax": 65535,
+      "xmlHeaderBytes": 10240,
+      "xmlDepthMax": 16,
+      "xmlEventsMax": 4096,
+      "xmlAttributesMax": 16,
+      "requestDeadlineDefaultMs": 5000,
+      "requestDeadlineMaxMs": 300000,
+      "closeWaitDefaultMs": 2000,
+      "closeWaitMaxMs": 30000,
+      "cpuYieldIntervalSamples": 4096,
+      "callerHistorySourceCallbacksAndOsCachesBounded": false
+    },
+    "nodeFile": "Shared protocol-neutral openOwnedBinaryFile extracted from Nexus without behavior duplication;one pinned regular-file handle,identity/size/mtime checked before/after bounded async read,no paths in diagnostics,no construction IO",
+    "server": "Existing acquisition worker/authenticated HTTP/socket,host-fixed path/parser/calibration/source identity,empty trusted setup,no commands granted,unchanged canonical health wire v1",
+    "backend": "Pure core Blob/range/memory reader and optional Node built-in filesystem only;no SDK/NumPy/vendor source/binary/install/download",
+    "unsupported": "NEDF1.3,STIM-only,additional-channel/rate/encoding variants and implicit compression;SDEEG exact schema required,SDK/NIC/control/final audit next"
+  },
+  "validation": {
+    "coreNedfChecks": 18,
+    "nodeNedfFileWorkerHttpChecks": 4,
+    "nodeNexusSharedFileRegressions": 3,
+    "independentPythonOracle": 1,
+    "browserModuleWorker": 1,
+    "offlineTwoPackageInstall": 1,
+    "totalFocusedChecks": 28,
+    "strictCoreAndNodeConsumerHints": "passed",
+    "packagePointers": "passed",
+    "credentialArtifactBoundary": "passed",
+    "vendorCodeExecuted": false,
+    "vendorSdkLoaded": false,
+    "optionalBackendsBundled": false,
+    "physicalHardware": false,
+    "fullSuiteRerun": false,
+    "corePackageFiles": 1995,
+    "nodePackageFiles": 367,
+    "integrationFolders": 145,
+    "inertCoreImports": 202,
+    "hardwareSelectors": 23,
+    "nativeBoardProfiles": 42
+  },
+  "independentPython": {
+    "independentPythonStdlib": true,
+    "fixtures": 5,
+    "comparedWords": 2115,
+    "allWordsMatch": true,
+    "allFiveVersionTrackLayouts": true,
+    "vendorCodeExecuted": false,
+    "physicalHardware": false
+  },
+  "browserProof": {
+    "actualModuleWorker": true,
+    "samples": 12,
+    "words": [
+      -8388608,
+      8388607,
+      -1,
+      0,
+      1,
+      -1234567,
+      456789,
+      -8388608,
+      8388607,
+      -1,
+      0,
+      1
+    ],
+    "expected": [
+      -8388608,
+      8388607,
+      -1,
+      0,
+      1,
+      -1234567,
+      456789,
+      -8388608,
+      8388607,
+      -1,
+      0,
+      1
+    ],
+    "int32": true,
+    "int16": true,
+    "uint32": true,
+    "start": "1724760000000",
+    "headerBytes": 10240,
+    "optionalBackendsInstalled": 0,
+    "physicalHardware": false,
+    "browserVersion": "156.0.4314.50"
+  },
+  "remaining": [
+    "native-sdk:Authorized exact header/library version/architecture,callback/ownership/error/cleanup documentation and permitted runtime for explicit optional isolated binding.",
+    "matnic-wire:Versioned usable wire specification and fixtures or authorized exact MATLAB toolkit sources;separate data/control port,explicit capabilities and honest observed-state/acknowledgement contracts before admission.",
+    "sdk-logs-and-management:Exact named methods/output schemas and error/cleanup semantics from authorized SDK or versioned public control contract.",
+    "nedf-stimulation-only:Review independent non-EEG capability/group clock contract and add exact original word/layout/mode fixtures before extending reader.",
+    "nedf-other-variants:Exact variant byte contract and fixtures followed by typed parser/lifecycle/reference validation.",
+    "sdeeg:Versioned SDEEG byte schema and fixtures or authorized exact decoder/SDK.",
+    "native-writers-and-conversion:Exact writer/export/control contracts and accepted fixtures;no new application wire or renamed native format.",
+    "model-and-runtime-acceptance:Exact authorized product/runtime/layout/OS/firmware and physical sustained-device/calibration/clock checks in priority1,last."
+  ],
+  "installedPackageProof": {
+    "offlineTarballInstall": "passed",
+    "installedPackages": [
+      "health-codec",
+      "health-codec-node"
+    ],
+    "optionalBackendsInstalled": false,
+    "workspaceLinks": false,
+    "proof": {
+      "actualNodeFile": true,
+      "authenticatedWorkerHttp": true,
+      "exactNativeWords": true,
+      "fullRawTracks": true,
+      "headerBigintAndXml": true,
+      "countedClockOnly": true,
+      "finiteEof": true,
+      "canonicalWireOnly": true,
+      "optionalBackendsInstalled": 0,
+      "physicalHardware": false
+    }
+  },
+  "finalScopeAudit": "neuroelectrics-final-audit.json"
+}

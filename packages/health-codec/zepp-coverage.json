@@ -1,0 +1,76 @@
+{
+  "reviewedAt": "2026-11-01",
+  "status": "Selected public software3/3 complete;overall partial/gated",
+  "package": "../health-codec-zepp",
+  "nativeMetrics": [
+    "heartRate",
+    "steps",
+    "sleep"
+  ],
+  "dataTypes": [
+    "ZeppSnapshot",
+    "ZeppSleepInfo",
+    "ZeppSleepStage",
+    "DriveManifest",
+    "DriveBatch",
+    "DriveRecord",
+    "DrivePermission"
+  ],
+  "nativeBackground": {
+    "minimumApiLevel": "3.0",
+    "intervalMinutes": 5,
+    "defaultEnabled": false,
+    "acquisition": "passive; one in-flight BLE message; phone/host queues; no durable watch queue",
+    "physicalValidation": false
+  },
+  "google": {
+    "scopes": [
+      "openid",
+      "email",
+      "https://www.googleapis.com/auth/drive.file"
+    ],
+    "defaultSharing": "private user-owned My Drive folder",
+    "acl": [
+      "reader",
+      "writer",
+      "explicit anyone-reader"
+    ],
+    "persistedGoogleCredentialsOnWatch": false,
+    "validation": "fixtures and real loopback host only"
+  },
+  "zeppCloud": {
+    "status": "models only, no runnable client",
+    "reason": "User selected Google delivery bypass"
+  },
+  "checks": {
+    "focusedTests": 52,
+    "strictPublicTypes": "passed",
+    "officialWatchBuild": "passed",
+    "simulatorRun": false,
+    "physicalWatch": false,
+    "liveGoogle": false
+  },
+  "sources": [
+    "https://docs.zepp.com/docs/guides/framework/device/app-service/",
+    "https://docs.zepp.com/docs/reference/related-resources/device-list/",
+    "https://developers.google.com/workspace/drive/api/guides/manage-sharing",
+    "https://developers.google.com/identity/protocols/oauth2/web-server"
+  ],
+  "commonWorkflow": {
+    "audit": "zepp-depth-step2-audit.json",
+    "entry": "health-codec-zepp/device",
+    "factory": "zeppSnapshotDevice",
+    "guide": "../health-codec-zepp/DEVICE.md",
+    "focusedTests": 40,
+    "physicalValidation": false
+  },
+  "finalReview": {
+    "audit": "zepp-final-audit.json",
+    "guide": "ZEPP-MODELS.md",
+    "completedSteps": 3,
+    "totalSteps": 3,
+    "selectedBaselineComplete": true,
+    "status": "partial_gated",
+    "physicalValidation": false
+  }
+}

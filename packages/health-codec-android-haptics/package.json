@@ -1,0 +1,26 @@
+{
+  "name": "health-codec-android-haptics",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Optional Android/Wear haptics source:View,direct/manager,envelopes/frequency and SDK37.2 timelines. No SDK/backend installed by core.",
+  "files": [
+    "src",
+    "build.gradle",
+    "README.md",
+    "NOTICE",
+    "source.json",
+    "scripts",
+    "WEBVIEW.md",
+    "example",
+    "tests",
+    "VIBRATOR.md",
+    "MANAGER.md",
+    "ENVELOPES.md",
+    "ACTUATOR-WEBVIEW.md"
+  ],
+  "scripts": {
+    "check:sdk": "node scripts/check-sdk.mjs",
+    "build:demo": "node scripts/build-demo.mjs"
+  }
+}

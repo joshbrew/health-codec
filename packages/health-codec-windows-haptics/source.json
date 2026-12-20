@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-11-03",
+  "scope": "Windows selected source baseline complete:2/2 stages. Optional exact-origin top-level WebView2 binding,GUID arm/ready handshake,canonical strict frames,private monotonic IDs/credits,15 ordinary+reserved close,1Mi UTF16/131072 values/depth16 and small eager cleanup. One neutral JS port engine shared with Android;no private duplicate/alias. Bounded native parse/reply worker,real input-thread SDK/delivery,scope/expiry/policy/navigation/focus/late-open fences,stale token/replay/additional-object rejection,same-document routing,failed-stop quarantine and awaited native CloseAsync shutdown. Typed persistent/one-shot/worker ports preserve concrete .api WebView/port extensions and raw ticks/booleans/nulls. Native WinForms demo and minimal common-device web assets prepared explicitly,not launched.20new/50Windows+45affectedAndroid=95focused JS checks,103 actual portable native owner/header/parser/frame checks,strict320factory/native hints,desktop browser/worker/iframe and offline core-only install,real Windows/WebView2 SDK source/demo compilation pass. Framework facade warning retained;no native WebView2/WinRT/runtime compatibility or physical acceptance claim. SDK/runtime binaries are development-only and excluded from source/core archives. Platform7/8;next Meta/OpenXR then parent source review.",
+  "sdkCompiled": true,
+  "windowsSdkRuntimeExecuted": false,
+  "physicalOutput": false,
+  "selectedBaselineComplete": true,
+  "workItems": [
+    {
+      "id": "input-manager",
+      "status": "implemented",
+      "scope": "Windows input haptics stage1/2 selected source implemented:all4 InputHapticsManager waveform/intensity/duration/count overloads,stop/current controller/native thread queries,19 gated native waveform properties and full typed native manager extensions. Exact signed64-bit TimeSpan ticks,UInt16 vendor/default/fallback semantics,raw false/null/future enum/HRESULT and independent private snapshots. Shared common/direct JS owner plus bounded input-thread C# dispatch,one native thread lease,generation/policy/receiver expiry fences,reserved cleanup,16-operation UI yields and ambiguous cancellation quarantine.30 focused JS checks,36 real portable native owner/number checks,strict320factory/native hints,browser-worker fixtures,offline core-only install and installed Windows SDK28000 source/signature compilation. Compiler facade warning retained;no WinRT runtime,packaged app or physical output acceptance. No SDK/backend/binary forced or shipped. Next stock app/frame transport and Windows final source review;platform remains6/8."
+    },
+    {
+      "id": "frame-transport-final",
+      "status": "implemented",
+      "scope": "Windows selected source baseline complete:2/2 stages. Optional exact-origin top-level WebView2 binding,GUID arm/ready handshake,canonical strict frames,private monotonic IDs/credits,15 ordinary+reserved close,1Mi UTF16/131072 values/depth16 and small eager cleanup. One neutral JS port engine shared with Android;no private duplicate/alias. Bounded native parse/reply worker,real input-thread SDK/delivery,scope/expiry/policy/navigation/focus/late-open fences,stale token/replay/additional-object rejection,same-document routing,failed-stop quarantine and awaited native CloseAsync shutdown. Typed persistent/one-shot/worker ports preserve concrete .api WebView/port extensions and raw ticks/booleans/nulls. Native WinForms demo and minimal common-device web assets prepared explicitly,not launched.20new/50Windows+45affectedAndroid=95focused JS checks,103 actual portable native owner/header/parser/frame checks,strict320factory/native hints,desktop browser/worker/iframe and offline core-only install,real Windows/WebView2 SDK source/demo compilation pass. Framework facade warning retained;no native WebView2/WinRT/runtime compatibility or physical acceptance claim. SDK/runtime binaries are development-only and excluded from source/core archives. Platform7/8;next Meta/OpenXR then parent source review."
+    }
+  ],
+  "ownedSourceHashes": {
+    "example/Demo.cs": "cd63561f36930fb4b43b45a3f69eeba791bcf16ec25956a50b874722cb4882ce",
+    "example/web/demo.ts": "bd0ad1b9eb153c9c4568c9d61c253c62391fbc089050b2425e67dd036db6155e",
+    "example/web/index.html": "0557763f3f3cbc3d39254ab28f1340195f6e37e2519e9c7033fd72368ae06d6b",
+    "example/web/tsconfig.json": "200fe88f8f7552b7bbfae764475fe292feb44b68533dfcf167685f586aab392f",
+    "NOTICE": "f6c09e07b0300cfa251026e25db164e5915b3e7c92e2055cfd9175006cc51307",
+    "package.json": "d717a901aabeccf3d424f587bfaa1756ff5baeaaefdad2165307ee03324866d4",
+    "README.md": "cd884cc119d02494337096d10295a20c7c6b1ff9b588d3a7278d2cb2cb7af77d",
+    "scripts/build-demo.mjs": "18541f56235d9d59687ae2e873545b73bfafcd64abbe0ddd602f39d1295931cd",
+    "scripts/check-package.mjs": "11382f0765bfb921d02f680b9319168d60e780abf2cca0443339c44b6b6c7526",
+    "scripts/check-sdk.mjs": "6749b119570857b0ee6c98eb8604e565b3e2935a2783f4aad6ead5c50ed87e5e",
+    "src/Contracts.cs": "8b724a6cbfb381b59389291701d9f4651e362758a427c8d3256e631b2c5ff180",
+    "src/InputFrameChannel.cs": "05c7e716ed7c6fb0feca4f6a5d4c229fd600884008c56d24972fea5383501af5",
+    "src/InputSession.cs": "57d2a98f2976d1565c142edf6c720e709432ba05147f8490fd0622ce01d0128d",
+    "src/InputWebViewBinding.cs": "b3d4f1547bb8e55acc98e00d8c0d97d70b4bd44785844f2754845d18f9ece9e6",
+    "src/NativeNumbers.cs": "af8a1bf2c54a3237ce5aae70931936773e6ae7e4ab1c734d67867c9804fa0250",
+    "src/WinRtInputBackend.cs": "3dd475aef594c72bf195a4384464fbdd4a97f9b89c83719b8bc5b7171f3c98b6",
+    "src/WireJson.cs": "78c1d24f2fb8ca9fcec2285c465c5928bcd07793fab50b2a7950bb0abd306908",
+    "tests/FrameChecks.cs": "ab14807c9aac15f5d772a47592b62a33ddc66f55a0e730791452e244151605ed",
+    "tests/OwnerChecks.cs": "bc24cd5631fea5c7915aefa528872711554255431d13d2c6bd710e05bf086a30",
+    "tests/SdkSignatures.cs": "c11e0b9bc5130f04734f7335ec2b8d03746fc672e7efd21ab41f4e4a92fd21fe",
+    "tests/WireChecks.cs": "3d2017e9cce7158c40665fc81e30fc44cee4c55c9c2a8b5769c25269c250b7f1"
+  }
+}

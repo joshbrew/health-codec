@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "id": "ultraleap-haptics",
+  "name": "Ultraleap HDK-REC192 haptics",
+  "kind": "integration",
+  "guide": "../../../ULTRALEAP-HAPTICS.md",
+  "routes": [
+    {
+      "kind": "codec",
+      "status": "Stage1/4:SDK4.1.1 Windows-x64 HDK-REC192 declaration catalog and independent packed control-point/firmware decoders. No native library,device access or emitter. STRATOS SDK2 artifact remains access-gated.",
+      "sources": [
+        "codec.ts",
+        "contract.ts",
+        "source.json",
+        "NOTICE"
+      ],
+      "entrypoints": [
+        "health-codec/local/ultraleap-haptics"
+      ]
+    },
+    {
+      "kind": "native",
+      "status": "Stage2/4:optional explicitly selected SDK4.1.1 Windows-x64 HDK-REC192 nonemitting monitor.27 C bindings,20 typed context-owned queries/history methods. Synthetic software evidence only;STRATOS SDK2 stays access-gated.",
+      "sources": [
+        "native-source.json",
+        "../../../../health-codec-node/src/ultraleap-haptics.mjs",
+        "../../../../health-codec-node/src/ultraleap-haptics.d.ts",
+        "../../../../health-codec-node/src/integrations/ultraleap-haptics/client.mjs",
+        "../../../../health-codec-node/src/integrations/ultraleap-haptics/options.mjs",
+        "../../../../health-codec-node/src/integrations/ultraleap-haptics/bridge.py"
+      ],
+      "entrypoints": [
+        "health-codec-node/ultraleap-haptics"
+      ]
+    },
+    {
+      "kind": "native",
+      "status": "Stage3/4:inert typed common activity/profile,peek/consume streams,awaited observers,status-only commands and full selected native .api.34 focused common checks,two actual Node workers and strict offline packages use synthetic SDK only. Server ownership next.",
+      "sources": [
+        "device-source.json",
+        "../../../../health-codec-node/src/integrations/ultraleap-haptics/device.mjs",
+        "../../../../health-codec-node/src/ultraleap-haptics-device.mjs",
+        "../../../../health-codec-node/src/ultraleap-haptics-device.d.ts",
+        "../../../ULTRALEAP-HAPTICS-DEVICE.md"
+      ],
+      "entrypoints": [
+        "health-codec-node/ultraleap-haptics/device"
+      ]
+    },
+    {
+      "kind": "native",
+      "status": "Stage 4/4 selected SDK4 monitoring. Authenticated HTTP and sockets, peek-only history, exact audience and retained uncertain-cleanup quarantine. Synthetic SDK verification.",
+      "sources": [
+        "server-source.json",
+        "../../../../health-codec-node/src/integrations/ultraleap-haptics/server.mjs",
+        "../../../../health-codec-node/src/integrations/ultraleap-haptics/server.d.ts",
+        "../../../ULTRALEAP-HAPTICS-SERVER.md"
+      ],
+      "entrypoints": [
+        "health-codec-node/ultraleap-haptics/server"
+      ]
+    }
+  ],
+  "shared": [
+    {
+      "path": "../../api/pull.ts",
+      "reason": "Canonical demand-driven common reader credit,setup,cancellation and native cleanup"
+    },
+    {
+      "path": "../../api/index.ts",
+      "reason": "Typed coordinator,receipt envelopes and awaited stream consumers"
+    },
+    {
+      "path": "../../../../health-codec-node/src/transports/process/native-validation.mjs",
+      "reason": "Host-pinned plain data configuration without invoking accessors"
+    },
+    {
+      "path": "../../../../health-codec-node/src/server/resource-policy.mjs",
+      "reason": "Mandatory service-local physical resource aliases"
+    }
+  ],
+  "access": {
+    "kind": "device",
+    "description": "Canonical optional common SDK4 HDK-REC192 monitoring handle with activity/profile,awaited batch observers and preserved native .api. No automatic backend install or emission;STRATOS SDK2 separate."
+  },
+  "commonHandles": [
+    {
+      "name": "ultraleapHapticsDevice",
+      "source": "../../../../health-codec-node/src/integrations/ultraleap-haptics/device.mjs",
+      "import": "health-codec-node/ultraleap-haptics/device"
+    }
+  ]
+}

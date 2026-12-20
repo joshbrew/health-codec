@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "id": "tobii-glasses3",
+  "name": "Tobii Pro Glasses3 network API",
+  "kind": "integration",
+  "guide": "../../../TOBII-GLASSES3.md",
+  "routes": [
+    {
+      "kind": "native",
+      "status": "Independent browser/Node g3api client,283 typed native paths and common gaze/pupil/motion/events implemented;physical,media and current-firmware acceptance pending",
+      "sources": [
+        "types.ts",
+        "api-types.ts",
+        "protocol.ts",
+        "wire.ts",
+        "client.ts",
+        "device.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/tobii-glasses3"
+      ]
+    }
+  ],
+  "shared": [
+    {
+      "path": "../../api/callback.ts",
+      "purpose": "Canonical bounded callback/consumer ownership and lifecycle"
+    },
+    {
+      "path": "../../files/json.ts",
+      "purpose": "Canonical bounded JSON;explicit lossless firmware metadata integer mode"
+    }
+  ],
+  "commonHandles": [
+    {
+      "name": "glasses3Device",
+      "source": "device.ts",
+      "import": "health-codec/local/tobii-glasses3"
+    }
+  ]
+}

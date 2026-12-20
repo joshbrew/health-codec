@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-11-01",
+  "upstream": {
+    "repository": "https://github.com/IFL-CAMP/supra",
+    "commit": "d960f9d344a60430ef2c24e62f67ac7331e092e1",
+    "license": "LGPL-2.1",
+    "files": {
+      "cmake/supraIncludeCephasonics.cmake": {
+        "sha256": "c1e7e2cbeeb2b30ed8209ba5e6d5d8db5ef9d46345f8aaa9880000aab93941dc",
+        "bytes": 4115
+      },
+      "LICENSE": {
+        "sha256": "79955e420004c261308211060632993c4ef16a735dd48b66dfbb04438851bdc1",
+        "bytes": 24311
+      },
+      "README.md": {
+        "sha256": "39214781f52c9ffe22d74bd5fa6fcd28c21f250d8cb0a424633fb057c9a01259",
+        "bytes": 9346
+      },
+      "src/SupraLib/Beamformer/RxBeamformerParameters.cpp": {
+        "sha256": "e8deaa20499c660587a539662ef62abf754f096088bc52d3e84f8aeb6f846a09",
+        "bytes": 14981
+      },
+      "src/SupraLib/Beamformer/USRawData.h": {
+        "sha256": "883c15b233373f15932d3f1047dd095ff14bcc97df5e6c6399f2b30fcb4f5a19",
+        "bytes": 3078
+      },
+      "src/SupraLib/InputOutput/UltrasoundInterfaceRawDataMock.cpp": {
+        "sha256": "787d43e51258ce67309f56efa6ece1ecfe3391be233b967fadb87f70475b624c",
+        "bytes": 6645
+      },
+      "src/SupraLib/InputOutput/UsIntCephasonicsBmodeProc.cpp": {
+        "sha256": "6fb4b0f5255076d515f0b6f59b35c71b76947c6739d5907153e3ac4b5ef9ac14",
+        "bytes": 1243
+      },
+      "src/SupraLib/InputOutput/UsIntCephasonicsCc.cu": {
+        "sha256": "72aca470658c310ec238059d0dde1da6240c922cab3c6ec2da77cb732cfe33b7",
+        "bytes": 77813
+      },
+      "src/SupraLib/InputOutput/UsIntCephasonicsCcProc.cpp": {
+        "sha256": "f73241140880cf5b54a8dcbe3bf1197153d96a1d1a379e9685d816f009a96b58",
+        "bytes": 2298
+      },
+      "tools/convertAsciiMocktoJson.py": {
+        "sha256": "f44d28302ffa3c013a3022899c60a5859974c24eb321a7a70a8b080da1ea5d52",
+        "bytes": 5943
+      }
+    },
+    "hashConvention": "Fetched UTF-8 source with LF and exactly one trailing newline"
+  },
+  "manufacturer": [
+    {
+      "url": "https://www.cephasonics.com/software.html",
+      "scope": "CuSDK acquisition stages,third-party SUPRA link;no current SDK declaration package supplied in reviewed page"
+    },
+    {
+      "url": "https://www.cephasonics.com/dataserver.html",
+      "scope": "US-Server architecture;no reviewed versioned transport/authentication/record schema"
+    },
+    {
+      "url": "https://www.cephasonics.com/remote.html",
+      "scope": "External scheduling/triggers and optional up-to-eight encoder readings are distinct contracts"
+    }
+  ],
+  "selectedFormat": {
+    "channels": 64,
+    "bitsPerValue": 12,
+    "signed": true,
+    "bytesPerBeamSample": 96,
+    "groupBytes": 6,
+    "valuesPerGroup": 4,
+    "physicalBlocks": [
+      0,
+      32,
+      16,
+      48
+    ],
+    "outputAxes": [
+      "beam",
+      "physicalChannel",
+      "sample"
+    ],
+    "sampleFast": true,
+    "platformsPerDecode": 1,
+    "sourceTimestamps": false,
+    "calibration": false,
+    "automaticFirmwareDetection": false
+  },
+  "directAccess": {
+    "cusdk": "exact vendor C++ declarations/libraries/version and callback data ownership needed",
+    "usServer": "exact versioned transport/framing/authentication/schema and response samples needed",
+    "implemented": false
+  },
+  "runtimeUpstreamCode": false,
+  "referenceSourceBundled": false
+}

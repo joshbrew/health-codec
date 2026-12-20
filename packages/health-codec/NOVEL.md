@@ -1,0 +1,103 @@
+[Current live-access review and embd analog composition](NOVEL-LIVE.md). Direct Novel digital interfaces remain contract-gated;the recorded-file implementation below is unchanged.
+
+# Novel pedar and loadsol recorded exports
+
+Import `health-codec/local/novel`. This independent browser/Node implementation reads two explicitly selected export profiles and exposes the existing common device API. It adds no vendor runtime, native backend or download. [Coverage](novel-coverage.json) and the [owned folder](src/integrations/novel/README.md) record the implemented boundaries.
+
+| Profile | Checked input | Common getters |
+| --- | --- | --- |
+| `pedar-asc-99` | Full left/right99 pressure ASC, kPa, mask lists and numeric column IDs | pressure, activity, profile |
+| `loadsol-ios-ascii` | Four-header-line ASCII layout documented in iOS1.4.72; host declares the exact numeric column order | force, accelerometer when present, activity, profile |
+
+These are recorded-file routes. Native Bluetooth/Wi-Fi, Studio/plidar binary files, calibration/control and private vendor SDKs are separate work. A new file extension alone does not establish compatibility with either profile. Current Studio pressure exports do not automatically qualify as the checked pedar ASC profile.
+
+## pedar in a few lines
+
+```ts
+import {createHealthApi} from 'health-codec/api';
+import {novelAsciiDevice} from 'health-codec/local/novel';
+
+const board = createHealthApi({
+  insoles: novelAsciiDevice('pedar-asc-99',
+    {pressure: true, activity: true, profile: true},
+    {source: {targetUserId: 'owner', connectionId: 'recording',
+              deviceId: 'selected-export', transport: 'novel-file'},
+     open: () => selectedFile}), // granted File/Blob, Uint8Array or BinaryFileSource
+}).device('insoles');
+
+await board.start({});
+try {
+  const metadata = await board.getProfile(); // no cursor advancement
+  for await (const result of board.stream('pressure')) {
+    if (result.status === 'ok') {
+      consume(result.data.pressure); //198 individually typed channel descriptions
+      saveNative(result.raw.batch); // original header, rows and all numeric columns
+    }
+  }
+} finally { await board.disconnect(); }
+```
+
+The checked pedar header contains file/date text, sensor description, native duration/frame interval/rate text, a kPa declaration, mask definition, all left IDs1..99, all right IDs1..99 and a `time[secs]` column followed by those198 IDs. Side and sensor ID are preserved in each `NovelColumn`; repeated numeric IDs across feet are not collapsed. Whitespace and trailing export delimiters remain in raw rows. Sensor pressure values are not removed when zero, negative, NaN or infinite; `finite` marks usable finite values without deciding physiological validity.
+
+Each pressure channel references native time column0. Recorded time values are used directly, including gaps/repeated/decreasing values; header scanning rate does not reconstruct time. Header dates, sensor strings and timing fields remain strings. No subject/device authentication, UTC/timezone conversion, geometry lookup, pressure-to-force calculation, area integration, COP computation or gait interpretation occurs. Physical sensor geometry/area is absent from this ASC contract and explicitly reported as `geometry:'not-present'`.
+
+This full99+99 profile rejects partial/reordered masks, other units, wrong channel IDs/counts and ragged/nonnumeric rows. Other valid Novel exports require separately verified profiles. Do not rename them to make this reader accept them.
+
+## loadsol: keep each native timeline
+
+The public iOS1.4.72 documentation describes a filename line, comment line, device/zone names line, units line and whitespace-separated numeric rows. Multiple sensors and phone acceleration can have separate time columns. The text headers contain spaces within names and units, so this implementation does not guess their column boundaries. Declare the exact ordered layout from the actual export; all numeric columns, including every time column, must be present.
+
+```ts
+const loadsol = createHealthApi({
+  force: novelAsciiDevice('loadsol-ios-ascii',
+    {force: true, accelerometer: true, activity: true, profile: true},
+    {source: {targetUserId: 'owner', connectionId: 'loadsol-recording',
+              deviceId: 'selected-export', transport: 'novel-file'},
+     open: () => selectedLoadsolFile,
+     columns: [ // illustrative single-force+phone export; match the real file
+       {label: 'force time', kind: 'time', unit: 's'},
+       {label: 'selected force', kind: 'force', unit: 'N', clockColumn: 0},
+       {label: 'phone time', kind: 'time', unit: 's'},
+       {label: 'phone x', kind: 'accelerometer', unit: 'native-unspecified',
+        clockColumn: 2, axis: 'x'},
+       {label: 'phone y', kind: 'accelerometer', unit: 'native-unspecified',
+        clockColumn: 2, axis: 'y'},
+       {label: 'phone z', kind: 'accelerometer', unit: 'native-unspecified',
+        clockColumn: 2, axis: 'z'},
+     ],
+    }),
+}).device('force');
+await loadsol.start({});
+try { const reading = await loadsol.getForce(); consume(reading); }
+finally { await loadsol.disconnect(); }
+```
+
+Force columns require declared Newtons; time columns require seconds. Motion units are host-declared from the actual export; `native-unspecified` avoids inventing a unit when the header/manual does not establish it. Optional `side` and `axis` describe the selected channel. Every non-time column must reference a valid time column using `clockColumn`. Additional numeric columns use `kind:'other'` and remain in activity/raw. Labels must be unique host labels; original vendor headers stay unchanged in `header.rawLines` and `header.native`. Profile explicitly reports `layoutProvenance:'host-declared'`.
+
+Every signal channel has its **own** `times:Float64Array` and clock ID based on the referenced native time-column index. Separate clocks are not merged because their samples happen to occupy one exported row. Native component and total-force columns remain distinct; no automatic summing, sensor averaging, reordering, resampling or phone-to-insole clock alignment occurs. Declaring a schema is a host assertion: equal-width reordered columns, wrong units or incorrect sensor labels cannot be detected from numeric data alone. Recheck the actual export whenever acquisition/export settings change.
+
+Period decimals and correctly grouped comma thousands are supported for this profile, as documented. Comma decimals, malformed thousands groups, hexadecimal numbers and overflowing decimal literals fail. Explicit sensor NaN/infinities and signed zero are retained. All time values must be finite. Numeric rows must have exactly the declared width; this route does not invent missing numeric positions from whitespace. The first four native lines and profile markers are checked; current loadsol-s/loadapp/Android/Studio exports need their own actual-file acceptance before claiming this profile matches them.
+
+## Native outputs, lifecycle and bounds
+
+`openNovelAscii(profile,input,options)` provides direct `metadata()`, `read()`, `closed` and `close()`. Common handles expose that same connection through `.api.connection()`, demand counters through `.api.stats()` and the close receipt through `.api.lastCloseResult`. There is one canonical native-tools property and no compatibility alias.
+
+`NovelBatch` contains `header`, `rowStart`, `rows`, `columns`, `rawRows` and `done`. Each numeric column includes its descriptor, `Float64Array` values and a `Uint8Array finite` mask. `NovelSignal` selects the metric's columns and attaches their referenced native time arrays and `{kind:'device',unit:'s',clockId}`. Raw arrays and original text remain alongside the projection. `getActivity()` returns the complete batch. No events are inferred from force transitions or sensor samples.
+
+Getter names and raw/profile types infer from the selected profile/mapping. A pedar handle does not offer `getForce()`. Loadsol setup requires a declared layout and fails if a requested metric is absent. All sensor getters share one exclusive advancing cursor; use activity/raw once and fan out a batch when several metrics are needed together. Profile reads do not consume a row. A finite stream stops at `done`; normal completion leaves the session available until explicit disconnect.
+
+Both Novel and Moticon reuse one internal `src/files/text-lines.ts` reader. Defaults:256MiB maximum file size,64KiB line/header/chunk,128 rows/batch; Novel headers additionally permit at most256 lines. Hard configuration maxima:8GiB file,1MiB line/header/chunk,1024 rows/batch and512 declared loadsol columns. The pedar column count is fixed199 including time. Memory follows one chunk/header/lookahead row and bounded batch. There is no whole-recording index, prefetch queue or idle timer. UTF-8,optional initial BOM,LF/CRLF and no-final-newline files are supported; no encoding/locale autodetection occurs.
+
+Uint8Array inputs are snapshotted once; Blob/File and custom random-access `BinaryFileSource` inputs read bounded ranges. Per-range deadlines default15s,max300s; abort/close stop waiting and pass cancellation to the host source. Errors contain only codes/positions, excluding native header/row content. A custom source must honor cancellation. Its external file handle remains host-owned; the close receipt explicitly says `hostSourceClosed:false`. Raw metadata may contain participant information and is returned only as requested data, never logged automatically.
+
+Browser module workers can parse granted Blob/File inputs directly. Node can register the same device definitions in the existing acquisition-worker HTTP/socket server, with fixed host-owned setup. Remote setup cannot replace the host file,source identity or declared layout. The existing health wire preserves typed arrays,NaN,infinities and signed zero. No separate Novel server runtime or backend installation is needed.
+
+## Evidence and remaining access
+
+25 new focused checks cover both profiles, clock separation, numeric grammar, schema snapshots, masks/units/counts, byte/chunk/BOM/CRLF boundaries, cancellation/deadlines, stream completion and authenticated worker HTTP.27 Moticon regressions and45 common API regressions pass after sharing the reader. Browser Edge module-worker checks pass.
+
+An unmodified public `pressuRe` pedar sample at commit `e8511653c7eb1492ffc17f3ae05edfaef9b471c8`,Git blob `8eb660d1b2b129e4f2fb3899b85893ebf14b877b`,matched all299,495 numeric cells across1,505 rows and199 columns against a separate Python standard-library parser. The198 pressure channels remain in original order. This is a research-export compatibility check,not device authentication or physical acceptance. No R package,vendor code,manual or recording is distributed with health-codec. Loadsol validation uses independently generated fixtures against the documented layout; no real loadsol recording has been validated yet.
+
+Remaining: physical/current export acceptance, newer Studio/plidar/other vendor file profiles, partial masks,geometry/calibration files,FGT/COP/report formats, native Bluetooth/Wi-Fi/USB and licensed vendor SDK/control integration. Current vendor client-only SDK/manual routes remain approval-dependent. No cloud account,license or hardware is contacted by these parsers.
+
+Primary references: [public pedar manual](https://www.novelusa.com/assets/pdf/manual_old/old/pedarX_v22_final.pdf) (export definitions,pp115–116;filenamev22,footer2011/version20), [public loadsol1.4.72 manual](https://www.novelusa.com/assets/pdf/manual_old/old/loadsol%20manual%20v1.4.72_v2.pdf) (ASCII,pp51–52,December2017), [pinned research sample and reader](https://github.com/cran/pressuRe/tree/e8511653c7eb1492ffc17f3ae05edfaef9b471c8), [current pedar support](https://novel.de/support/pedar-support/), [loadsol/loadpad support](https://novel.de/support/loadsol-loadpad-support/), [Studio support](https://novel.de/support/studio-support/), [current client access conditions](https://novelusa.com/support).

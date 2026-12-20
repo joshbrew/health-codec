@@ -1,0 +1,2068 @@
+{
+  "provider": "MyFitnessPal",
+  "reviewedAt": "2026-10-21",
+  "counts": {
+    "indexedPages": 77,
+    "operations": 19,
+    "logicalOperations": 20,
+    "jsonReads": 9,
+    "pollingBranches": 5,
+    "models": 13,
+    "modelProperties": 80,
+    "csvFamilies": 3
+  },
+  "sources": {
+    "portal": "https://myfitnesspalapi.com/",
+    "index": "https://myfitnesspalapi.com/docs/",
+    "exports": "https://support.myfitnesspal.com/hc/en-us/articles/360032273352-Export-your-nutrition-progress-and-exercise-data"
+  },
+  "access": "Existing approved partner clients only;official developer landing page says new API-access requests not accepted. No self-serve credentials,sandbox contract or approval inferred. HTTPS production only.",
+  "operations": [
+    {
+      "method": "GET",
+      "path": "/v2/users/:userId",
+      "disposition": "user"
+    },
+    {
+      "method": "PATCH",
+      "path": "/v2/users/:userId",
+      "disposition": "excluded health/profile write"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/measurements",
+      "disposition": "measurements"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/measurements/:measurementId",
+      "disposition": "measurement"
+    },
+    {
+      "method": "POST",
+      "path": "/v2/measurements",
+      "disposition": "excluded health write"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/diary",
+      "disposition": "diary"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/diary/:entryId",
+      "disposition": "entry"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/diary/water",
+      "disposition": "water"
+    },
+    {
+      "method": "POST",
+      "path": "/v2/diary",
+      "disposition": "excluded health write"
+    },
+    {
+      "method": "PATCH",
+      "path": "/v2/diary/:entryId",
+      "disposition": "excluded health write"
+    },
+    {
+      "method": "DELETE",
+      "path": "/v2/diary/:entryId",
+      "disposition": "excluded health write"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/exercises/:exerciseId",
+      "disposition": "exercise"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/subscriptions",
+      "disposition": "subscriptions"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/subscriptions/:subscriptionId",
+      "disposition": "subscription"
+    },
+    {
+      "method": "POST",
+      "path": "/v2/subscriptions",
+      "disposition": "explicit createSubscriptions"
+    },
+    {
+      "method": "DELETE",
+      "path": "/v2/subscriptions/:subscriptionId",
+      "disposition": "explicit deleteSubscription"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/oauth2/auth",
+      "disposition": "state-bound authorization URL"
+    },
+    {
+      "method": "POST",
+      "path": "/v2/oauth2/token",
+      "disposition": "authorization-code and refresh grants"
+    },
+    {
+      "method": "POST",
+      "path": "/v2/oauth2/revoke",
+      "disposition": "explicit revokeToken"
+    }
+  ],
+  "models": [
+    {
+      "name": "account",
+      "fields": [
+        {
+          "name": "created_at",
+          "type": "Timestamp"
+        },
+        {
+          "name": "updated_at",
+          "type": "Timestamp"
+        }
+      ]
+    },
+    {
+      "name": "diary-preferences",
+      "fields": [
+        {
+          "name": "meal_names",
+          "type": "List (String)"
+        }
+      ]
+    },
+    {
+      "name": "diary",
+      "fields": [
+        {
+          "name": "type",
+          "type": "String"
+        },
+        {
+          "name": "id",
+          "type": "String"
+        },
+        {
+          "name": "date",
+          "type": "Date"
+        },
+        {
+          "name": "device_id",
+          "type": "String"
+        },
+        {
+          "name": "parent_id",
+          "type": "String"
+        },
+        {
+          "name": "tags",
+          "type": "List(String)"
+        },
+        {
+          "name": "nutritional_contents",
+          "type": "Nutritional Contents"
+        },
+        {
+          "name": "start_time",
+          "type": "Timestamp"
+        },
+        {
+          "name": "duration",
+          "type": "Integer"
+        },
+        {
+          "name": "energy",
+          "type": "Measured Value"
+        },
+        {
+          "name": "diary_meal",
+          "type": "String"
+        },
+        {
+          "name": "exercise",
+          "type": "Exercise"
+        },
+        {
+          "name": "steps",
+          "type": "Integer"
+        },
+        {
+          "name": "quantity [deprecated]",
+          "type": "Integer"
+        },
+        {
+          "name": "sets",
+          "type": "Integer"
+        },
+        {
+          "name": "reps_per_set",
+          "type": "Integer"
+        },
+        {
+          "name": "weight_per_set",
+          "type": "Measured Value"
+        },
+        {
+          "name": "distance",
+          "type": "Measured Value"
+        },
+        {
+          "name": "max_speed",
+          "type": "Measured Value"
+        },
+        {
+          "name": "avg_heart_rate",
+          "type": "Integer"
+        },
+        {
+          "name": "max_heart_rate",
+          "type": "Integer"
+        },
+        {
+          "name": "elevation_change",
+          "type": "Measured Value"
+        },
+        {
+          "name": "primary",
+          "type": "Boolean"
+        }
+      ]
+    },
+    {
+      "name": "exercise",
+      "fields": [
+        {
+          "name": "id",
+          "type": "String"
+        },
+        {
+          "name": "version",
+          "type": "String"
+        },
+        {
+          "name": "type",
+          "type": "String"
+        },
+        {
+          "name": "description",
+          "type": "String"
+        },
+        {
+          "name": "mets",
+          "type": "Float"
+        },
+        {
+          "name": "public",
+          "type": "Boolean"
+        }
+      ]
+    },
+    {
+      "name": "goal-preferences",
+      "fields": [
+        {
+          "name": "daily_step_goal",
+          "type": "Integer"
+        },
+        {
+          "name": "daily_energy_goal",
+          "type": "Measured Value"
+        }
+      ]
+    },
+    {
+      "name": "location-preferences",
+      "fields": [
+        {
+          "name": "time_zone",
+          "type": "String"
+        }
+      ]
+    },
+    {
+      "name": "measured-value",
+      "fields": [
+        {
+          "name": "value",
+          "type": "Float"
+        },
+        {
+          "name": "unit",
+          "type": "String"
+        }
+      ]
+    },
+    {
+      "name": "measurement",
+      "fields": [
+        {
+          "name": "id",
+          "type": "String"
+        },
+        {
+          "name": "type",
+          "type": "String"
+        },
+        {
+          "name": "value",
+          "type": "Float"
+        },
+        {
+          "name": "unit",
+          "type": "String"
+        },
+        {
+          "name": "date",
+          "type": "Date"
+        },
+        {
+          "name": "updated_at",
+          "type": "Timestamp"
+        }
+      ]
+    },
+    {
+      "name": "nutritional-contents",
+      "fields": [
+        {
+          "name": "energy",
+          "type": "Measured Value"
+        },
+        {
+          "name": "fat",
+          "type": "Float"
+        },
+        {
+          "name": "saturated_fat",
+          "type": "Float"
+        },
+        {
+          "name": "polyunsaturated_fat",
+          "type": "Float"
+        },
+        {
+          "name": "monounsaturated_fat",
+          "type": "Float"
+        },
+        {
+          "name": "tran_fat",
+          "type": "Float"
+        },
+        {
+          "name": "cholesterol",
+          "type": "Float"
+        },
+        {
+          "name": "sodium",
+          "type": "Float"
+        },
+        {
+          "name": "potassium",
+          "type": "Float"
+        },
+        {
+          "name": "carbohydrates",
+          "type": "Float"
+        },
+        {
+          "name": "fiber",
+          "type": "Float"
+        },
+        {
+          "name": "sugar",
+          "type": "Float"
+        },
+        {
+          "name": "protein",
+          "type": "Float"
+        },
+        {
+          "name": "vitamin_a",
+          "type": "Float"
+        },
+        {
+          "name": "vitamin_c",
+          "type": "Float"
+        },
+        {
+          "name": "calcium",
+          "type": "Float"
+        },
+        {
+          "name": "iron",
+          "type": "Float"
+        }
+      ]
+    },
+    {
+      "name": "privacy-preferences",
+      "fields": [
+        {
+          "name": "diary_visibility",
+          "type": "String"
+        }
+      ]
+    },
+    {
+      "name": "subscription",
+      "fields": [
+        {
+          "name": "id",
+          "type": "String"
+        },
+        {
+          "name": "client_id",
+          "type": "String"
+        },
+        {
+          "name": "content_type",
+          "type": "String"
+        },
+        {
+          "name": "user_id",
+          "type": "String"
+        },
+        {
+          "name": "created_at",
+          "type": "Timestamp"
+        }
+      ]
+    },
+    {
+      "name": "user-profile",
+      "fields": [
+        {
+          "name": "type",
+          "type": "String"
+        },
+        {
+          "name": "birthdate",
+          "type": "Date"
+        },
+        {
+          "name": "sex",
+          "type": "String"
+        },
+        {
+          "name": "activity_factor",
+          "type": "String"
+        },
+        {
+          "name": "height",
+          "type": "Measured Value"
+        },
+        {
+          "name": "headline",
+          "type": "String"
+        }
+      ]
+    },
+    {
+      "name": "user",
+      "fields": [
+        {
+          "name": "id",
+          "type": "String"
+        },
+        {
+          "name": "username",
+          "type": "String"
+        },
+        {
+          "name": "profiles",
+          "type": "List ( User Profile )"
+        },
+        {
+          "name": "account",
+          "type": "Account"
+        },
+        {
+          "name": "privacy_preferences",
+          "type": "Privacy Preferences"
+        },
+        {
+          "name": "goal_preferences",
+          "type": "Goal Preferences"
+        },
+        {
+          "name": "location_preferences",
+          "type": "Location Preferences"
+        },
+        {
+          "name": "diary_preferences",
+          "type": "Diary Preferences"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://myfitnesspalapi.com/docs/about/",
+      "fieldTables": []
+    },
+    {
+      "url": "https://myfitnesspalapi.com/docs/access-token-errors/",
+      "fieldTables": [
+        {
+          "columns": [
+            "Names",
+            "Description"
+          ],
+          "rows": [
+            {
+              "name": "error",
+              "type": "Identifier or name of the error"
+            },
+            {
+              "name": "error_description",
+              "type": "A longer description of the error, with information on how to address it"
+            },
+            {
+              "name": "error_uri",
+              "type": "The URL of a web page with more information about the error"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "url": "https://myfitnesspalapi.com/docs/access-tokens/",
+      "fieldTables": [
+        {
+          "columns": [
+            "Name",
+            "Description",
+            "Type",
+            "Required",
+            "Default Value"
+          ],
+          "rows": [
+            {
+              "name": "mfp-client-id",
+              "type": "String"
+            },
+            {
+              "name": "mfp-user-id",
+              "type": "String"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "url": "https://myfitnesspalapi.com/docs/appendix-data-structures-account/",
+      "fieldTables": [
+        {
+          "columns": [
+            "Name",
+            "Description",
+            "Type",
+            "Sample Values"
+          ],
+          "rows": [
+            {
+              "name": "created_at",
+              "type": "Timestamp"
+            },
+            {
+              "name": "updated_at",
+              "type": "Timestamp"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "url": "https://myfitnesspalapi.com/docs/appendix-data-structures-diary-preferences/",
+      "fieldTables": [
+        {
+          "columns": [
+            "Name",
+            "Description",
+            "Type",
+            "Sample Values"
+          ],
+          "rows": [
+            {
+              "name": "meal_names",
+              "type": "List (String)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "url": "https://myfitnesspalapi.com/docs/appendix-data-structures-diary/",
+      "fieldTables": [
+        {
+          "columns": [
+            "Name",
+            "Type",
+            "Description",
+            "DM",
+            "E",
+            "S",
+            "SA"
+          ],
+          "rows": [
+            {
+              "name": "type",
+              "type": "type of the entry"
+            },
+            {
+              "name": "id",
+              "type": "unique identifier"
+            },
+            {
+              "name": "date",
+              "type": "The date of this entry, in ISO 8601 format (YYYYMMDD)"
+            },
+            {
+              "name": "device_id",
+              "type": "The identifier of the device used to create this entry"
+            },
+            {
+              "name": "parent_id",
+              "type": "unique identifier of the parent of this entry, if one exists"
+            },
+            {
+              "name": "tags",
+              "type": "A set of string tags associated with this entry"
+            },
+            {
+              "name": "nutritional_contents",
+              "type": "Calculated nutritional contents of this entry"
+            },
+            {
+              "name": "start_time",
+              "type": "The start date/time of the entry"
+            },
+            {
+              "name": "duration",
+              "type": "The duration of the entry, in seconds"
+            },
+            {
+              "name": "energy",
+              "type": "Energy expended in this entry"
+            },
+            {
+              "name": "diary_meal",
+              "type": "The name of the diary meal logged in this entry"
+            },
+            {
+              "name": "exercise",
+              "type": "-"
+            },
+            {
+              "name": "steps",
+              "type": "The number of steps logged in this entry"
+            },
+            {
+              "name": "quantity [deprecated]",
+              "type": "The number of times this exercise was performed, such as with pushups."
+            },
+            {
+              "name": "sets",
+              "type": "The number of sets performed"
+            },
+            {
+              "name": "reps_per_set",
+              "type": "The number of repetitions per set"
+            },
+            {
+              "name": "weight_per_set",
+              "type": "The amount of weight used on each set"
+            },
+            {
+              "name": "distance",
+              "type": "The distance covered by the exercise"
+            },
+            {
+              "name": "max_speed",
+              "type": "The maximum speed achieved in the exercise"
+            },
+            {
+              "name": "avg_heart_rate",
+              "type": "The average heart rate measured during the exercise, in beats per minute"
+            },
+            {
+              "name": "max_heart_rate",
+              "type": "The maximum heart rate measured during the exercise, in beats per minute"
+            },
+            {
+              "name": "elevation_change",
+              "type": "The elevation change experienced in the exercise. May be negative."
+            },
+            {
+              "name": "primary",
+              "type": "Whether this aggregate is from the user’s primary step source"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "url": "https://myfitnesspalapi.com/docs/appendix-data-structures-exercise/",
+      "fieldTables": [
+        {
+          "columns": [
+            "Name",
+            "Description",
+            "Type",
+            "Sample Values"
+          ],
+          "rows": [
+            {
+              "name": "id",
+              "type": "String"
+            },
+            {
+              "name": "version",
+              "type": "String"
+            },
+            {
+              "name": "type",
+              "type": "String"
+            },
+            {
+              "name": "description",
+              "type": "String"
+            },
+            {
+              "name": "mets",
+              "type": "Float"
+            },
+            {
+              "name": "public",
+              "type": "Boolean"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "url": "https://myfitnesspalapi.com/docs/appendix-data-structures-goal-preferences/",
+      "fieldTables": [
+        {
+          "columns": [
+            "Name",
+            "Description",
+            "Type",
+            "Sample Values"
+          ],
+          "rows": [
+            {
+              "name": "daily_step_goal",
+              "type": "Integer"
+            },
+            {
+              "name": "daily_energy_goal",
+              "type": "Measured Value"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "url": "https://myfitnesspalapi.com/docs/appendix-data-structures-location-preferences/",
+      "fieldTables": [
+        {
+          "columns": [
+            "Name",
+            "Description",
+            "Type",
+            "Sample Values"
+          ],
+          "rows": [
+            {
+              "name": "time_zone",
+              "type": "String"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "url": "https://myfitnesspalapi.com/docs/appendix-data-structures-measured-value/",
+      "fieldTables": [
+        {
+          "columns": [
+            "Name",
+            "Description",
+            "Type",
+            "Sample Values"
+          ],
+          "rows": [
+            {
+              "name": "value",
+              "type": "Float"
+            },
+            {
+              "name": "unit",
+              "type": "String"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "url": "https://myfitnesspalapi.com/docs/appendix-data-structures-measurement/",
+      "fieldTables": [
+        {
+          "columns": [
+            "Name",
+            "Description",
+            "Type",
+            "Sample Values"
+          ],
+          "rows": [
+            {
+              "name": "id",
+              "type": "String"
+            },
+            {
+              "name": "type",
+              "type": "String"
+            },
+            {
+              "name": "value",
+              "type": "Float"
+            },
+            {
+              "name": "unit",
+              "type": "String"
+            },
+            {
+              "name": "date",
+              "type": "Date"
+            },
+            {
+              "name": "updated_at",
+              "type": "Timestamp"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "url": "https://myfitnesspalapi.com/docs/appendix-data-structures-nutritional-contents/",
+      "fieldTables": [
+        {
+          "columns": [
+            "Name",
+            "Description",
+            "Type",
+            "Sample Values"
+          ],
+          "rows": [
+            {
+              "name": "energy",
+              "type": "Measured Value"
+            },
+            {
+              "name": "fat",
+              "type": "Float"
+            },
+            {
+              "name": "saturated_fat",
+              "type": "Float"
+            },
+            {
+              "name": "polyunsaturated_fat",
+              "type": "Float"
+            },
+            {
+              "name": "monounsaturated_fat",
+              "type": "Float"
+            },
+            {
+              "name": "tran_fat",
+              "type": "Float"
+            },
+            {
+              "name": "cholesterol",
+              "type": "Float"
+            },
+            {
+              "name": "sodium",
+              "type": "Float"
+            },
+            {
+              "name": "potassium",
+              "type": "Float"
+            },
+            {
+              "name": "carbohydrates",
+              "type": "Float"
+            },
+            {
+              "name": "fiber",
+              "type": "Float"
+            },
+            {
+              "name": "sugar",
+              "type": "Float"
+            },
+            {
+              "name": "protein",
+              "type": "Float"
+            },
+            {
+              "name": "vitamin_a",
+              "type": "Float"
+            },
+            {
+              "name": "vitamin_c",
+              "type": "Float"
+            },
+            {
+              "name": "calcium",
+              "type": "Float"
+            },
+            {
+              "name": "iron",
+              "type": "Float"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "url": "https://myfitnesspalapi.com/docs/appendix-data-structures-privacy-preferences/",
+      "fieldTables": [
+        {
+          "columns": [
+            "Name",
+            "Description",
+            "Type",
+            "Sample Values"
+          ],
+          "rows": [
+            {
+              "name": "diary_visibility",
+              "type": "String"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "url": "https://myfitnesspalapi.com/docs/appendix-data-structures-subscription/",
+      "fieldTables": [
+        {
+          "columns": [
+            "Name",
+            "Description",
+            "Type",
+            "Sample Values"
+          ],
+          "rows": [
+            {
+              "name": "id",
+              "type": "Unique identifier of the subscription"
+            },
+            {
+              "name": "client_id",
+              "type": "Identifier of the client who owns the subscription"
+            },
+            {
+              "name": "content_type",
+              "type": "The type of content described by this subscription"
+            },
+            {
+              "name": "user_id",
+              "type": "Identifier of the user whose activity is subscribed to"
+            },
+            {
+              "name": "created_at",
+              "type": "The time at which this subscription was created"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "url": "https://myfitnesspalapi.com/docs/appendix-data-structures-user-profile/",
+      "fieldTables": [
+        {
+          "columns": [
+            "Name",
+            "Description",
+            "Type",
+            "Sample Values"
+          ],
+          "rows": [
+            {
+              "name": "type",
+              "type": "String"
+            },
+            {
+              "name": "birthdate",
+              "type": "Date"
+            },
+            {
+              "name": "sex",
+              "type": "String"
+            },
+            {
+              "name": "activity_factor",
+              "type": "String"
+            },
+            {
+              "name": "height",
+              "type": "Measured Value"
+            },
+            {
+              "name": "headline",
+              "type": "String"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "url": "https://myfitnesspalapi.com/docs/appendix-data-structures-user/",
+      "fieldTables": [
+        {
+          "columns": [
+            "Name",
+            "Description",
+            "Type",
+            "Sample Values"
+          ],
+          "rows": [
+            {
+              "name": "id",
+              "type": "String"
+            },
+            {
+              "name": "username",
+              "type": "String"
+            },
+            {
+              "name": "profiles",
+              "type": "List ( User Profile )"
+            },
+            {
+              "name": "account",
+              "type": "Account"
+            },
+            {
+              "name": "privacy_preferences",
+              "type": "Privacy Preferences"
+            },
+            {
+              "name": "goal_preferences",
+              "type": "Goal Preferences"
+            },
+            {
+              "name": "location_preferences",
+              "type": "Location Preferences"
+            },
+            {
+              "name": "diary_preferences",
+              "type": "Diary Preferences"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "url": "https://myfitnesspalapi.com/docs/appendix-error-codes/",
+      "fieldTables": [
+        {
+          "columns": [
+            "Name",
+            "Description"
+          ],
+          "rows": [
+            {
+              "name": "duplicate-id",
+              "type": "The client attempted to assign to a new object a unique identifier that is already used."
+            },
+            {
+              "name": "failed-validation",
+              "type": "Validation error on the request."
+            },
+            {
+              "name": "internal",
+              "type": "Internal server error."
+            },
+            {
+              "name": "invalid-id",
+              "type": "The client attempted to assign to a new object a unique identifier that the server has deemed unacceptable."
+            },
+            {
+              "name": "malformed-body",
+              "type": "Failed to parse request body."
+            },
+            {
+              "name": "malformed-header",
+              "type": "Failed to interpret the value of a required HTTP header."
+            },
+            {
+              "name": "measurement/101",
+              "type": "Failed to retrieve measurement because the measurement type is not supported."
+            },
+            {
+              "name": "method-not-allowed",
+              "type": "HTTP method is not allowed."
+            },
+            {
+              "name": "missing-body",
+              "type": "Request body expected."
+            },
+            {
+              "name": "missing-header",
+              "type": "Missing a required HTTP header."
+            },
+            {
+              "name": "not-found",
+              "type": "The requested resource couldn’t be found in the server."
+            },
+            {
+              "name": "uniqueness-violation",
+              "type": "Error returned when trying to create a resource and uniqueness constraint is violated."
+            },
+            {
+              "name": "unsupported-content-type",
+              "type": "Unsupported content type."
+            },
+            {
+              "name": "unsupported-diary-type",
+              "type": "The requested diary entry type is unsupported."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "url": "https://myfitnesspalapi.com/docs/appendix-full-request-examples/",
+      "fieldTables": []
+    },
+    {
+      "url": "https://myfitnesspalapi.com/docs/appendix-mfp-exercises-identifiers/",
+      "fieldTables": []
+    },
+    {
+      "url": "https://myfitnesspalapi.com/docs/appendix-migrate-fetch_user_info/",
+      "fieldTables": []
+    },
+    {
+      "url": "https://myfitnesspalapi.com/docs/appendix-migrate-get_cardio_exercises/",
+      "fieldTables": []
+    },
+    {
+      "url": "https://myfitnesspalapi.com/docs/appendix-migrate-get_food_summary/",
+      "fieldTables": []
+    },
+    {
+      "url": "https://myfitnesspalapi.com/docs/appendix-migrate-get_weight/",
+      "fieldTables": []
+    },
+    {
+      "url": "https://myfitnesspalapi.com/docs/appendix-migrate-log_cardio_exercise/",
+      "fieldTables": []
+    },
+    {
+      "url": "https://myfitnesspalapi.com/docs/appendix-migrate-log_expended_energy/",
+      "fieldTables": []
+    },
+    {
+      "url": "https://myfitnesspalapi.com/docs/appendix-migrate-log_weight/",
+      "fieldTables": []
+    },
+    {
+      "url": "https://myfitnesspalapi.com/docs/appendix-migrate-remove_cardio_exercise/",
+      "fieldTables": []
+    },
+    {
+      "url": "https://myfitnesspalapi.com/docs/appendix-migrate-subscribe_to_user_updates/",
+      "fieldTables": []
+    },
+    {
+      "url": "https://myfitnesspalapi.com/docs/appendix-migrate-unsubscribe_from_user_updates/",
+      "fieldTables": []
+    },
+    {
+      "url": "https://myfitnesspalapi.com/docs/appendix-tracking-all-day-steps/",
+      "fieldTables": []
+    },
+    {
+      "url": "https://myfitnesspalapi.com/docs/appendix-tracking-calorie-adjustments/",
+      "fieldTables": []
+    },
+    {
+      "url": "https://myfitnesspalapi.com/docs/appendix-tracking-determining-daily-totals/",
+      "fieldTables": []
+    },
+    {
+      "url": "https://myfitnesspalapi.com/docs/appendix-tracking-recommended-approach/",
+      "fieldTables": []
+    },
+    {
+      "url": "https://myfitnesspalapi.com/docs/auth-errors/",
+      "fieldTables": [
+        {
+          "columns": [
+            "Names",
+            "Description"
+          ],
+          "rows": [
+            {
+              "name": "error",
+              "type": "Identifier or name of the error"
+            },
+            {
+              "name": "error_description",
+              "type": "A longer description of the error, with information on how to address it"
+            },
+            {
+              "name": "error_uri",
+              "type": "The URL of a web page with more information about the error"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "url": "https://myfitnesspalapi.com/docs/auth-example-1/",
+      "fieldTables": []
+    },
+    {
+      "url": "https://myfitnesspalapi.com/docs/auth-example-2/",
+      "fieldTables": []
+    },
+    {
+      "url": "https://myfitnesspalapi.com/docs/auth-response/",
+      "fieldTables": [
+        {
+          "columns": [
+            "Names",
+            "Description"
+          ],
+          "rows": [
+            {
+              "name": "code",
+              "type": "The authorization code. Clients may expect this code to be approximately forty (40) characters long."
+            },
+            {
+              "name": "state",
+              "type": "If the request included a  state  parameter, this will contain that same value. (If no  state  value was included, this parameter will not be appended to the redirect.)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "url": "https://myfitnesspalapi.com/docs/collection-requests/",
+      "fieldTables": [
+        {
+          "columns": [
+            "Name",
+            "Description",
+            "Type",
+            "Sample Value",
+            "Default Value"
+          ],
+          "rows": [
+            {
+              "name": "max_items",
+              "type": "Integer"
+            },
+            {
+              "name": "page_token",
+              "type": "String"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "url": "https://myfitnesspalapi.com/docs/content-type/",
+      "fieldTables": []
+    },
+    {
+      "url": "https://myfitnesspalapi.com/docs/data-types/",
+      "fieldTables": []
+    },
+    {
+      "url": "https://myfitnesspalapi.com/docs/diary-delete/",
+      "fieldTables": []
+    },
+    {
+      "url": "https://myfitnesspalapi.com/docs/diary-get/",
+      "fieldTables": []
+    },
+    {
+      "url": "https://myfitnesspalapi.com/docs/diary-patch/",
+      "fieldTables": []
+    },
+    {
+      "url": "https://myfitnesspalapi.com/docs/diary-post/",
+      "fieldTables": [
+        {
+          "columns": [
+            "Name",
+            "Type",
+            "Required"
+          ],
+          "rows": [
+            {
+              "name": "type",
+              "type": "Y"
+            },
+            {
+              "name": "date",
+              "type": "Y"
+            },
+            {
+              "name": "id*",
+              "type": "N"
+            }
+          ]
+        },
+        {
+          "columns": [
+            "Name",
+            "Type",
+            "Required for Cardio Exercises",
+            "Required for Strength Exercises"
+          ],
+          "rows": [
+            {
+              "name": "exercise",
+              "type": "Y"
+            },
+            {
+              "name": "duration",
+              "type": "Y"
+            },
+            {
+              "name": "energy",
+              "type": "Y"
+            },
+            {
+              "name": "start_time",
+              "type": "N"
+            },
+            {
+              "name": "tags",
+              "type": "N"
+            },
+            {
+              "name": "quantity[deprecated]",
+              "type": "N"
+            },
+            {
+              "name": "sets",
+              "type": "N"
+            },
+            {
+              "name": "reps_per_set",
+              "type": "N"
+            },
+            {
+              "name": "weight_per_set",
+              "type": "N"
+            },
+            {
+              "name": "distance",
+              "type": "N"
+            },
+            {
+              "name": "max_speed",
+              "type": "N"
+            },
+            {
+              "name": "avg_heart_rate",
+              "type": "N"
+            },
+            {
+              "name": "max_heart_rate",
+              "type": "N"
+            },
+            {
+              "name": "elevation_change",
+              "type": "N"
+            }
+          ]
+        },
+        {
+          "columns": [
+            "Name",
+            "Type",
+            "Required",
+            "Default Value"
+          ],
+          "rows": [
+            {
+              "name": "steps",
+              "type": "Y"
+            },
+            {
+              "name": "start_time",
+              "type": "Y"
+            },
+            {
+              "name": "duration",
+              "type": "Y"
+            },
+            {
+              "name": "energy",
+              "type": "Y"
+            }
+          ]
+        },
+        {
+          "columns": [
+            "Name",
+            "Type",
+            "Required",
+            "Default Value"
+          ],
+          "rows": [
+            {
+              "name": "date",
+              "type": "Y"
+            },
+            {
+              "name": "units",
+              "type": "Y"
+            },
+            {
+              "name": "value",
+              "type": "Y"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "url": "https://myfitnesspalapi.com/docs/domains/",
+      "fieldTables": []
+    },
+    {
+      "url": "https://myfitnesspalapi.com/docs/error-responses/",
+      "fieldTables": [
+        {
+          "columns": [
+            "Name",
+            "Description",
+            "Type",
+            "Required",
+            "Default Value"
+          ],
+          "rows": [
+            {
+              "name": "error",
+              "type": "string"
+            },
+            {
+              "name": "error_description",
+              "type": "string"
+            },
+            {
+              "name": "error_uri",
+              "type": "uri"
+            },
+            {
+              "name": "error_details",
+              "type": "map"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "url": "https://myfitnesspalapi.com/docs/example-response-no-fields-parameter/",
+      "fieldTables": []
+    },
+    {
+      "url": "https://myfitnesspalapi.com/docs/example-response-with-fields-parameter/",
+      "fieldTables": []
+    },
+    {
+      "url": "https://myfitnesspalapi.com/docs/example-urls/",
+      "fieldTables": []
+    },
+    {
+      "url": "https://myfitnesspalapi.com/docs/exercises-diary-get/",
+      "fieldTables": [
+        {
+          "columns": [
+            "Name",
+            "Description",
+            "Type",
+            "Required",
+            "Default Values"
+          ],
+          "rows": [
+            {
+              "name": "version",
+              "type": "String"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "url": "https://myfitnesspalapi.com/docs/get-request-query-param/",
+      "fieldTables": [
+        {
+          "columns": [
+            "Name",
+            "Description",
+            "Type",
+            "Required",
+            "Sample Value",
+            "Default Value"
+          ],
+          "rows": [
+            {
+              "name": "fields*",
+              "type": "Array(String)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "url": "https://myfitnesspalapi.com/docs/identifiers/",
+      "fieldTables": []
+    },
+    {
+      "url": "https://myfitnesspalapi.com/docs/localization/",
+      "fieldTables": []
+    },
+    {
+      "url": "https://myfitnesspalapi.com/docs/making-requests/",
+      "fieldTables": [
+        {
+          "columns": [
+            "Name",
+            "Value"
+          ],
+          "rows": [
+            {
+              "name": "Authorization",
+              "type": "Bearer [access token]"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "url": "https://myfitnesspalapi.com/docs/measurements-get/",
+      "fieldTables": [
+        {
+          "columns": [
+            "Name",
+            "Description",
+            "Type",
+            "Required",
+            "Sample Values"
+          ],
+          "rows": [
+            {
+              "name": "entry_date",
+              "type": "Date"
+            },
+            {
+              "name": "types",
+              "type": "String"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "url": "https://myfitnesspalapi.com/docs/measurements-post/",
+      "fieldTables": [
+        {
+          "columns": [
+            "Name",
+            "Type",
+            "Required",
+            "Default Values"
+          ],
+          "rows": [
+            {
+              "name": "type",
+              "type": "Y"
+            },
+            {
+              "name": "value",
+              "type": "Y"
+            },
+            {
+              "name": "unit",
+              "type": "Y"
+            },
+            {
+              "name": "date",
+              "type": "Y"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "url": "https://myfitnesspalapi.com/docs/partner-authentication/",
+      "fieldTables": []
+    },
+    {
+      "url": "https://myfitnesspalapi.com/docs/patch-request-example/",
+      "fieldTables": []
+    },
+    {
+      "url": "https://myfitnesspalapi.com/docs/post-response/",
+      "fieldTables": [
+        {
+          "columns": [
+            "Name",
+            "Description"
+          ],
+          "rows": [
+            {
+              "name": "access_token",
+              "type": "The access token the client may include on future requests in order to be considered authenticated"
+            },
+            {
+              "name": "token_type",
+              "type": "The type of token returned. Will have the value  Bearer ."
+            },
+            {
+              "name": "expires_in",
+              "type": "In seconds, indicates how far in the future the token will expire. This is calculated when the request is processed, so it should be considered an approximate value."
+            },
+            {
+              "name": "refresh_token",
+              "type": "A refresh token, if the flow and client configuration allow issuing refresh tokens."
+            },
+            {
+              "name": "user_id",
+              "type": "The unique identifier of the user associated with the access token."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "url": "https://myfitnesspalapi.com/docs/refresh-post-response/",
+      "fieldTables": [
+        {
+          "columns": [
+            "Name",
+            "Description"
+          ],
+          "rows": [
+            {
+              "name": "access_token",
+              "type": "The access token the client may include on future requests in order to be considered authenticated."
+            },
+            {
+              "name": "token_type",
+              "type": "The type of token returned. Will have the value  Bearer ."
+            },
+            {
+              "name": "expires_in",
+              "type": "In seconds, indicates how far in the future the token will expire. This is calculated when the request is processed, so it should be considered an approximate value."
+            },
+            {
+              "name": "refresh_token",
+              "type": "A refresh token, if the flow and client configuration allow issuing refresh tokens."
+            },
+            {
+              "name": "user_id",
+              "type": "The unique identifier of the user associated with the access token."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "url": "https://myfitnesspalapi.com/docs/refresh-request-body-form-parameters/",
+      "fieldTables": [
+        {
+          "columns": [
+            "Name",
+            "Description",
+            "Required"
+          ],
+          "rows": [
+            {
+              "name": "grant_type",
+              "type": "Y"
+            },
+            {
+              "name": "refresh_token",
+              "type": "Y"
+            },
+            {
+              "name": "client_id",
+              "type": "Y"
+            },
+            {
+              "name": "client_secret",
+              "type": "Y"
+            },
+            {
+              "name": "user_id",
+              "type": "Y"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "url": "https://myfitnesspalapi.com/docs/refresh-token-errors/",
+      "fieldTables": [
+        {
+          "columns": [
+            "Name",
+            "Description"
+          ],
+          "rows": [
+            {
+              "name": "error",
+              "type": "Identifier or name of the error"
+            },
+            {
+              "name": "error_description",
+              "type": "A longer description of the error, with information on how to address it"
+            },
+            {
+              "name": "error_uri",
+              "type": "The URL of a web page with more information about the error"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "url": "https://myfitnesspalapi.com/docs/request-body-form-parameters/",
+      "fieldTables": [
+        {
+          "columns": [
+            "Name",
+            "Description",
+            "Required"
+          ],
+          "rows": [
+            {
+              "name": "grant_type",
+              "type": "Y"
+            },
+            {
+              "name": "code",
+              "type": "Y"
+            },
+            {
+              "name": "redirect_uri",
+              "type": "Y"
+            },
+            {
+              "name": "client_id",
+              "type": "Y"
+            },
+            {
+              "name": "client_secret",
+              "type": "Y"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "url": "https://myfitnesspalapi.com/docs/request-query-parameters/",
+      "fieldTables": [
+        {
+          "columns": [
+            "Name",
+            "Description",
+            "Required"
+          ],
+          "rows": [
+            {
+              "name": "response_type",
+              "type": "Y"
+            },
+            {
+              "name": "client_id",
+              "type": "Y"
+            },
+            {
+              "name": "redirect_uri",
+              "type": "Y"
+            },
+            {
+              "name": "scope",
+              "type": "Y"
+            },
+            {
+              "name": "state",
+              "type": "N"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "url": "https://myfitnesspalapi.com/docs/response-body/",
+      "fieldTables": []
+    },
+    {
+      "url": "https://myfitnesspalapi.com/docs/response-codes/",
+      "fieldTables": [
+        {
+          "columns": [
+            "Success Codes",
+            "Description"
+          ],
+          "rows": [
+            {
+              "name": "200 OK",
+              "type": "Typically in response to GET requests, indicates a successful request."
+            },
+            {
+              "name": "201 Created",
+              "type": "Typically in response to POST requests, indicates the successful creation of a new resource. The response includes the URI of the newly-created resource in a  Location  header, and may include a representation of the resource in the body. The resource may be requested via GET at the URI included in the  Location  header, though if the response body includes a representation of the resource, such a retrieval should be unnecessary."
+            },
+            {
+              "name": "202 Accepted",
+              "type": "The request succeeded, but processing has not been completed. Provided when a client does not require information about any resources created by the request, such as the submission of analytics data. Responses with this status will not contain a  Location  header for any created resources."
+            },
+            {
+              "name": "204 No Content",
+              "type": "Typically in response to PATCH and DELETE requests, indicates that the request completed, but the response body need not contain any information about the resource. This is because the client’s and server’s views of the resource are identical after the request completes, or because (in the case of DELETE) the resource no longer exists."
+            }
+          ]
+        },
+        {
+          "columns": [
+            "Redirection",
+            "Description"
+          ],
+          "rows": [
+            {
+              "name": "302 Found",
+              "type": "The requested resource temporarily lives under a different URL or URI. A response with this code includes a  Location  header, which indicates where the desired resource may be found."
+            }
+          ]
+        },
+        {
+          "columns": [
+            "Client Error Codes",
+            "Description"
+          ],
+          "rows": [
+            {
+              "name": "400 Bad Request",
+              "type": "The request has malformed syntax. The client should not repeat the request without changing something."
+            },
+            {
+              "name": "401 Unauthorized",
+              "type": "The request requires user authentication. Response will include a  WWW-Authenticate  header; if the request already included an  Authorization  header, then this response code indicates a refusal, and the client should not repeat the request without changing something. This will happen if the access token in the header is invalid, mismatched, or expired."
+            },
+            {
+              "name": "404 Not Found",
+              "type": "The requested resource was not found."
+            },
+            {
+              "name": "405 Method Not Allowed",
+              "type": "The HTTP method used in the request is not permitted on the resource. Responses must include an  Allow  header containing a list of HTTP methods allowed on the resource."
+            },
+            {
+              "name": "422 Unprocessable Entity",
+              "type": "Occurs when the content of a POST, PATCH, or PUT request fails validation."
+            },
+            {
+              "name": "429 Too Many Requests",
+              "type": "The client has sent too many requests in a given amount of time. The response will include a  Retry-After  header indicating how long the client should wait before making a new request, the value of which is a number of seconds. Example: Retry-After: 120"
+            }
+          ]
+        },
+        {
+          "columns": [
+            "Client Error Codes",
+            "Description"
+          ],
+          "rows": [
+            {
+              "name": "500 Internal Server Error",
+              "type": "The server encountered an unexpected error."
+            },
+            {
+              "name": "503 Service Unavailable",
+              "type": "The server is temporarily unavailable. When a response contains this status code, clients should wait for some time (at least two minutes) before attempting the request again."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "url": "https://myfitnesspalapi.com/docs/revoke-request-body-form-parameters/",
+      "fieldTables": [
+        {
+          "columns": [
+            "Name",
+            "Description",
+            "Required"
+          ],
+          "rows": [
+            {
+              "name": "token",
+              "type": "Y"
+            },
+            {
+              "name": "token_type_hint",
+              "type": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "url": "https://myfitnesspalapi.com/docs/revoke-response/",
+      "fieldTables": []
+    },
+    {
+      "url": "https://myfitnesspalapi.com/docs/standard-responses/",
+      "fieldTables": []
+    },
+    {
+      "url": "https://myfitnesspalapi.com/docs/subscription-delete/",
+      "fieldTables": []
+    },
+    {
+      "url": "https://myfitnesspalapi.com/docs/subscription-design/",
+      "fieldTables": []
+    },
+    {
+      "url": "https://myfitnesspalapi.com/docs/subscription-get/",
+      "fieldTables": []
+    },
+    {
+      "url": "https://myfitnesspalapi.com/docs/subscription-post/",
+      "fieldTables": [
+        {
+          "columns": [
+            "Name",
+            "Description"
+          ],
+          "rows": [
+            {
+              "name": "diary_meal",
+              "type": "Receive a notification when the user creates a food diary entry"
+            },
+            {
+              "name": "diary_exercise",
+              "type": "Receive a notification when the user creates an exercise diary entry"
+            },
+            {
+              "name": "measurements",
+              "type": "Receive a notification when the user creates a supported measurement, e.g., weight"
+            },
+            {
+              "name": "user_info",
+              "type": "Receive a notification when the user updates relevant profile or account information"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "url": "https://myfitnesspalapi.com/docs/subscription-request-body/",
+      "fieldTables": []
+    },
+    {
+      "url": "https://myfitnesspalapi.com/docs/supported-data-formats/",
+      "fieldTables": []
+    },
+    {
+      "url": "https://myfitnesspalapi.com/docs/user-authentication/",
+      "fieldTables": []
+    },
+    {
+      "url": "https://myfitnesspalapi.com/docs/versioning/",
+      "fieldTables": []
+    }
+  ],
+  "typing": {
+    "status": "All13 published expected models declared,re-exported and attached to client return types;OAuth/errors/water/notification and sparse nullable unknown fields included. Types describe the contract;not full runtime validation of every provider field.",
+    "declarations": "src/cloud/myfitnesspal-models.ts",
+    "properties": "Includes native tran_fat spelling and percent-USRDA vitamin/mineral semantics;unsafe integer numeric tokens may be exact decimal strings;source clocks/units remain raw"
+  },
+  "polling": {
+    "identity": "OAuth token response user_id is authority;fresh profile proves expected ID;client/user/scopes/config sealed privately,HMAC checked before reads. No generic manual token linking.",
+    "refresh": "Returned/retained refresh token with required user_id form field. Rotation saved before verification;new token subject mismatch fails after saved credentials. Access-only grant reconnects on expiry.",
+    "calendar": "Host explicit IANA time zone;per-day entry_date,recent7day overlap,periodic30day full scan,persisted7day default floor,default6h interval. No server modification watermark published.",
+    "pagination": "HTTP Link next tokens rebuilt on exact origin/path;max100 items;64pages/window;10000pages/cycle default;repeated tokens/foreign controls fail. Complete day manifests select active parts;duplicate unnamed meals remain separate.",
+    "capacity": "512KiB raw stored part;generic HTTP1MiB default;dense/day cap fails visibly,no arbitrary time splitting for day-only API.",
+    "quota": "No numeric quota in reviewed reference;default60/min and250ms spacing is conservative local policy,override per approved contract;429/Retry-After preserved.",
+    "deletions": "No inferred deletion from bare404 or callback;only full-window replacement and native uploaded results;no immutable snapshot/gap-free guarantee."
+  },
+  "exports": {
+    "route": "Premium/Premium+ user-triggered email ZIP containing three CSV files:nutrition/progress/exercise. Explicit local decompression first;no ZIP/email automation or account scraping.",
+    "implemented": "Generic shared bounded CSV decoder plus branded reader/stream/worker/staged ownership API. Actual file columns/time precision and subscription layout unverified.",
+    "notes": "Meal-level nutrition contains summaries and food notes;not assumed individual ingredient/macronutrient schema. Progress/exercise files preserve arbitrary native columns."
+  },
+  "callbacks": {
+    "status": "Unverified typed hints only;no published signing/replay contract. Exact approved URLs and bounded selected fields parsed;host must resolve authorized target and durably re-query,nothing enters engine.verifyWebhook automatically."
+  },
+  "conflicts": [
+    {
+      "item": "HTTPS",
+      "detail": "Old authorization examples use HTTP;all implemented origins/requests HTTPS."
+    },
+    {
+      "item": "diary collection parameters",
+      "detail": "Main diary GET page emphasizes exact-ID route;appendix uses collection entry_date/types,other examples use date/type.Implementation follows concrete v2 appendix example;live acceptance pending."
+    },
+    {
+      "item": "water envelope",
+      "detail": "Water GET example is bare date/cups/milliliters despite general item/items rule;implemented separately."
+    },
+    {
+      "item": "exercise type",
+      "detail": "List says exercise_entry,examples/models use exercise;preserve native type and request documented example exercise."
+    },
+    {
+      "item": "subscription path",
+      "detail": "Nav singular subscription but operation pages plural subscriptions;implemented plural."
+    },
+    {
+      "item": "form content type",
+      "detail": "Prose says x-www-form-urlencoded;implemented standard application/x-www-form-urlencoded."
+    },
+    {
+      "item": "model table headings",
+      "detail": "Diary/subscription type columns differ from generic tables;manual expected model declarations account for source table layout."
+    },
+    {
+      "item": "callback meal example",
+      "detail": "Published example malformed entry_date&date;not accepted as verified route;host must receive/resolve actual contract."
+    }
+  ],
+  "exclusions": [
+    "Health/profile/measurement/diary writes",
+    "Public food database/search/individual food/recipe/fasting/session routes absent from reviewed contract",
+    "Private login endpoints/session scraping",
+    "Native-store full nutrition adapter,PDF/OCR/attachments",
+    "Unverified callback mutations or arbitrary authenticated URLs",
+    "Live approved API/auth/current export/hardware validation"
+  ],
+  "validation": {
+    "focusedTests": 27,
+    "changedSharedTests": "Cronometer32 rerun after extracting sharedCSV;no full suite rerun",
+    "live": "No credentials/authenticated API/current export/actual callback tested",
+    "completion": "Public contract audited;independent expected types/client/provider/admin/local exports implemented;authenticated compatibility remains pending"
+  }
+}

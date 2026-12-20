@@ -1,0 +1,14 @@
+Independent health-codec implementation of selected packet facts reviewed against
+libnifalcon revision f7c727aa24403ea10dc1507d7d396eeb7d55564a.
+
+Reference project: https://github.com/libnifalcon/libnifalcon
+libnifalcon credits: Copyright (c) 2007-2016 The libnifalcon Project;
+protocol/firmware formatter contributors include Kyle Machulis/Nonpolynomial Labs.
+Upstream library license: license/LICENSE_LIBNIF_BSD.txt at the pinned revision.
+
+Only original code,extracted facts and source hashes are distributed here.
+No upstream implementation,firmware image,embedded firmware header,FTDI/libusb
+driver/library or third-party kinematic implementation is redistributed.
+Firmware/SDK and native dependencies have separate upstream license materials;
+obtain/configure applicable assets separately. Source facts do not authenticate
+an installed firmware,establish physical calibration,or approve motor output.

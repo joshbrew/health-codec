@@ -1,0 +1,37 @@
+{
+  "sessionId": "test-session",
+  "stream": "samsung.ecg",
+  "sequence": 0,
+  "sampleSequence": 0,
+  "droppedSamples": 0,
+  "clock": "samsung-sdk-ms",
+  "timestamps": [
+    "9223372036854775800"
+  ],
+  "extras": [
+    {
+      "LEAD_OFF": 0,
+      "SEQUENCE": 255,
+      "IBI_LIST": [
+        803,
+        817
+      ]
+    }
+  ],
+  "channels": [
+    {
+      "key": "ecg",
+      "unit": "mV",
+      "values": [
+        0.125
+      ]
+    },
+    {
+      "key": "green",
+      "unit": "count",
+      "values": [
+        null
+      ]
+    }
+  ]
+}

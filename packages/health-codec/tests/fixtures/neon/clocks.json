@@ -1,0 +1,1154 @@
+[
+  {
+    "era": 0,
+    "ntpSeconds": 1511168161,
+    "ntpFraction": 1475191316,
+    "rate": 1000000000,
+    "base": 1660249968,
+    "packet": 1660540893,
+    "expectedNs": "-697820638656239332"
+  },
+  {
+    "era": 1,
+    "ntpSeconds": 440044526,
+    "ntpFraction": 2348006123,
+    "rate": 44100,
+    "base": 2437686898,
+    "packet": 2437169341,
+    "expectedNs": "2526023010810701382"
+  },
+  {
+    "era": 0,
+    "ntpSeconds": 2207410191,
+    "ntpFraction": 1039591800,
+    "rate": 1000000000,
+    "base": 2953225343,
+    "packet": 2953485680,
+    "expectedNs": "-1578608757690836"
+  },
+  {
+    "era": 1,
+    "ntpSeconds": 841741944,
+    "ntpFraction": 4018086476,
+    "rate": 200,
+    "base": 1434210114,
+    "packet": 1433971041,
+    "expectedNs": "2927719245570533660"
+  },
+  {
+    "era": 0,
+    "ntpSeconds": 2484003162,
+    "ntpFraction": 3491747480,
+    "rate": 90000,
+    "base": 3784345903,
+    "packet": 3785289992,
+    "expectedNs": "275014373302863591"
+  },
+  {
+    "era": 1,
+    "ntpSeconds": 1438208187,
+    "ntpFraction": 3746719484,
+    "rate": 200,
+    "base": 3959994163,
+    "packet": 3959742727,
+    "expectedNs": "3524185426692351109"
+  },
+  {
+    "era": 0,
+    "ntpSeconds": 172270288,
+    "ntpFraction": 3348632789,
+    "rate": 44100,
+    "base": 3613925365,
+    "packet": 3613722004,
+    "expectedNs": "-2036718515831696217"
+  },
+  {
+    "era": 1,
+    "ntpSeconds": 2084771948,
+    "ntpFraction": 2396776660,
+    "rate": 48000,
+    "base": 3270489159,
+    "packet": 3269645616,
+    "expectedNs": "4170750426984230552"
+  },
+  {
+    "era": 0,
+    "ntpSeconds": 2348765329,
+    "ntpFraction": 1870943262,
+    "rate": 90000,
+    "base": 2610440505,
+    "packet": 2611326250,
+    "expectedNs": "139776539277224035"
+  },
+  {
+    "era": 1,
+    "ntpSeconds": 1043761029,
+    "ntpFraction": 1485905588,
+    "rate": 200,
+    "base": 758823778,
+    "packet": 759755181,
+    "expectedNs": "3129744182360964354"
+  },
+  {
+    "era": 0,
+    "ntpSeconds": 853308887,
+    "ntpFraction": 422700905,
+    "rate": 1000000000,
+    "base": 1685176129,
+    "packet": 1684735785,
+    "expectedNs": "-1355679912902022621"
+  },
+  {
+    "era": 1,
+    "ntpSeconds": 1906624755,
+    "ntpFraction": 2803004634,
+    "rate": 48000,
+    "base": 288469429,
+    "packet": 287512885,
+    "expectedNs": "3992603231724625373"
+  },
+  {
+    "era": 0,
+    "ntpSeconds": 1134935596,
+    "ntpFraction": 603178428,
+    "rate": 1000000000,
+    "base": 3588753508,
+    "packet": 3588175346,
+    "expectedNs": "-1074053203860139741"
+  },
+  {
+    "era": 1,
+    "ntpSeconds": 3486179747,
+    "ntpFraction": 2268923353,
+    "rate": 1000000000,
+    "base": 2436693848,
+    "packet": 2437151442,
+    "expectedNs": "5572158243528732478"
+  },
+  {
+    "era": 0,
+    "ntpSeconds": 317163642,
+    "ntpFraction": 3589617386,
+    "rate": 1000000000,
+    "base": 3724121875,
+    "packet": 3724962209,
+    "expectedNs": "-1891825157163386740"
+  },
+  {
+    "era": 1,
+    "ntpSeconds": 2671677003,
+    "ntpFraction": 3059060206,
+    "rate": 48000,
+    "base": 528916607,
+    "packet": 528102391,
+    "expectedNs": "4757655482749409623"
+  },
+  {
+    "era": 0,
+    "ntpSeconds": 1300208178,
+    "ntpFraction": 1321413367,
+    "rate": 1000000000,
+    "base": 2297323582,
+    "packet": 2297476865,
+    "expectedNs": "-908780621692181193"
+  },
+  {
+    "era": 1,
+    "ntpSeconds": 2451716391,
+    "ntpFraction": 2417890828,
+    "rate": 44100,
+    "base": 2390242686,
+    "packet": 2391241767,
+    "expectedNs": "4537694910217857036"
+  },
+  {
+    "era": 0,
+    "ntpSeconds": 492182829,
+    "ntpFraction": 1793775065,
+    "rate": 44100,
+    "base": 3262993690,
+    "packet": 3263247075,
+    "expectedNs": "-1716805964836662588"
+  },
+  {
+    "era": 1,
+    "ntpSeconds": 599801112,
+    "ntpFraction": 3379525721,
+    "rate": 90000,
+    "base": 3389694906,
+    "packet": 3390338538,
+    "expectedNs": "2685779615938323815"
+  },
+  {
+    "era": 0,
+    "ntpSeconds": 3026905867,
+    "ntpFraction": 2157768051,
+    "rate": 200,
+    "base": 1422105126,
+    "packet": 1422075186,
+    "expectedNs": "817916917802394524"
+  },
+  {
+    "era": 1,
+    "ntpSeconds": 3945853242,
+    "ntpFraction": 2918859136,
+    "rate": 90000,
+    "base": 3314875308,
+    "packet": 3315012494,
+    "expectedNs": "6031831740203888740"
+  },
+  {
+    "era": 0,
+    "ntpSeconds": 2073107849,
+    "ntpFraction": 3375828326,
+    "rate": 1000000000,
+    "base": 2572329404,
+    "packet": 2572455903,
+    "expectedNs": "-135880950213877219"
+  },
+  {
+    "era": 1,
+    "ntpSeconds": 1338728498,
+    "ntpFraction": 2716643185,
+    "rate": 90000,
+    "base": 1309953612,
+    "packet": 1310952798,
+    "expectedNs": "3424707005734584448"
+  },
+  {
+    "era": 0,
+    "ntpSeconds": 3591633967,
+    "ntpFraction": 3655417670,
+    "rate": 90000,
+    "base": 3195348664,
+    "packet": 3195104748,
+    "expectedNs": "1382645165140915471"
+  },
+  {
+    "era": 1,
+    "ntpSeconds": 215800586,
+    "ntpFraction": 3466478351,
+    "rate": 44100,
+    "base": 904566712,
+    "packet": 904005451,
+    "expectedNs": "2301779070080095582"
+  },
+  {
+    "era": 0,
+    "ntpSeconds": 1286402574,
+    "ntpFraction": 1891726748,
+    "rate": 90000,
+    "base": 2060295352,
+    "packet": 2059353073,
+    "expectedNs": "-922586236029314711"
+  },
+  {
+    "era": 1,
+    "ntpSeconds": 1106908031,
+    "ntpFraction": 440265580,
+    "rate": 90000,
+    "base": 4008912006,
+    "packet": 4008799285,
+    "expectedNs": "3192886525850051762"
+  },
+  {
+    "era": 0,
+    "ntpSeconds": 1445927722,
+    "ntpFraction": 1130011384,
+    "rate": 1000000000,
+    "base": 3751220469,
+    "packet": 3752015282,
+    "expectedNs": "-763061077736103910"
+  },
+  {
+    "era": 1,
+    "ntpSeconds": 3940598244,
+    "ntpFraction": 3014631561,
+    "rate": 90000,
+    "base": 3990497769,
+    "packet": 3990806142,
+    "expectedNs": "6026576744128265273"
+  },
+  {
+    "era": 0,
+    "ntpSeconds": 334718070,
+    "ntpFraction": 1765314531,
+    "rate": 200,
+    "base": 1983085133,
+    "packet": 1984036827,
+    "expectedNs": "-1874265971118980682"
+  },
+  {
+    "era": 1,
+    "ntpSeconds": 2568124807,
+    "ntpFraction": 1671227102,
+    "rate": 48000,
+    "base": 1720060055,
+    "packet": 1719240487,
+    "expectedNs": "4654103286314779548"
+  },
+  {
+    "era": 0,
+    "ntpSeconds": 3390872209,
+    "ntpFraction": 2651229201,
+    "rate": 48000,
+    "base": 2043547395,
+    "packet": 2043797993,
+    "expectedNs": "1181883414838079068"
+  },
+  {
+    "era": 1,
+    "ntpSeconds": 3559035617,
+    "ntpFraction": 2171697011,
+    "rate": 48000,
+    "base": 844576579,
+    "packet": 844409393,
+    "expectedNs": "5645014110022595946"
+  },
+  {
+    "era": 0,
+    "ntpSeconds": 3641099541,
+    "ntpFraction": 2094311409,
+    "rate": 90000,
+    "base": 1084462447,
+    "packet": 1085121304,
+    "expectedNs": "1432110748808253206"
+  },
+  {
+    "era": 1,
+    "ntpSeconds": 4185371483,
+    "ntpFraction": 127702674,
+    "rate": 1000000000,
+    "base": 4278250720,
+    "packet": 4278512265,
+    "expectedNs": "6271349979029994640"
+  },
+  {
+    "era": 0,
+    "ntpSeconds": 2766253456,
+    "ntpFraction": 2180974541,
+    "rate": 44100,
+    "base": 2414439607,
+    "packet": 2414041287,
+    "expectedNs": "557264647475598159"
+  },
+  {
+    "era": 1,
+    "ntpSeconds": 3090809199,
+    "ntpFraction": 1036425125,
+    "rate": 1000000000,
+    "base": 2036088828,
+    "packet": 2036324276,
+    "expectedNs": "5176787695241546976"
+  },
+  {
+    "era": 0,
+    "ntpSeconds": 3748977920,
+    "ntpFraction": 2615864678,
+    "rate": 1000000000,
+    "base": 3382194728,
+    "packet": 3381903250,
+    "expectedNs": "1539989120608761978"
+  },
+  {
+    "era": 1,
+    "ntpSeconds": 276132858,
+    "ntpFraction": 2533518223,
+    "rate": 200,
+    "base": 786955937,
+    "packet": 786253134,
+    "expectedNs": "2362107840574880678"
+  },
+  {
+    "era": 0,
+    "ntpSeconds": 2211818923,
+    "ntpFraction": 3087144805,
+    "rate": 90000,
+    "base": 398097787,
+    "packet": 398333241,
+    "expectedNs": "2830126334937467"
+  },
+  {
+    "era": 1,
+    "ntpSeconds": 1495990781,
+    "ntpFraction": 4130793918,
+    "rate": 44100,
+    "base": 3942007021,
+    "packet": 3942618960,
+    "expectedNs": "3581969291837943207"
+  },
+  {
+    "era": 0,
+    "ntpSeconds": 1349285998,
+    "ntpFraction": 153700843,
+    "rate": 1000000000,
+    "base": 4175859927,
+    "packet": 4176608356,
+    "expectedNs": "-859702801963465305"
+  },
+  {
+    "era": 1,
+    "ntpSeconds": 3934259138,
+    "ntpFraction": 3868502970,
+    "rate": 1000000000,
+    "base": 2231151705,
+    "packet": 2231489376,
+    "expectedNs": "6020237634901043707"
+  },
+  {
+    "era": 0,
+    "ntpSeconds": 1886014563,
+    "ntpFraction": 2904223848,
+    "rate": 48000,
+    "base": 97389444,
+    "packet": 97074026,
+    "expectedNs": "-322974242895016026"
+  },
+  {
+    "era": 1,
+    "ntpSeconds": 4030266995,
+    "ntpFraction": 3870809479,
+    "rate": 48000,
+    "base": 532716181,
+    "packet": 533491661,
+    "expectedNs": "6116245508057076395"
+  },
+  {
+    "era": 0,
+    "ntpSeconds": 1437375278,
+    "ntpFraction": 253456038,
+    "rate": 200,
+    "base": 2872823803,
+    "packet": 2872806955,
+    "expectedNs": "-771613606180987668"
+  },
+  {
+    "era": 1,
+    "ntpSeconds": 2218000952,
+    "ntpFraction": 985434944,
+    "rate": 90000,
+    "base": 2318943461,
+    "packet": 2318625481,
+    "expectedNs": "4303979444696328341"
+  },
+  {
+    "era": 0,
+    "ntpSeconds": 3952092014,
+    "ntpFraction": 2900790797,
+    "rate": 44100,
+    "base": 311775786,
+    "packet": 312341482,
+    "expectedNs": "1743103227502966684"
+  },
+  {
+    "era": 1,
+    "ntpSeconds": 2596872795,
+    "ntpFraction": 2874728734,
+    "rate": 44100,
+    "base": 923670932,
+    "packet": 924562699,
+    "expectedNs": "4682851311890798864"
+  },
+  {
+    "era": 0,
+    "ntpSeconds": 1592078892,
+    "ntpFraction": 4251065786,
+    "rate": 1000000000,
+    "base": 2875576778,
+    "packet": 2875461306,
+    "expectedNs": "-616909907010337089"
+  },
+  {
+    "era": 1,
+    "ntpSeconds": 475863717,
+    "ntpFraction": 3623170976,
+    "rate": 44100,
+    "base": 3250372871,
+    "packet": 3249911469,
+    "expectedNs": "2561842203380954844"
+  },
+  {
+    "era": 0,
+    "ntpSeconds": 2107943633,
+    "ntpFraction": 1162101126,
+    "rate": 90000,
+    "base": 3748129325,
+    "packet": 3747953747,
+    "expectedNs": "-101045168680293914"
+  },
+  {
+    "era": 1,
+    "ntpSeconds": 1792312856,
+    "ntpFraction": 2234248834,
+    "rate": 44100,
+    "base": 1456006488,
+    "packet": 1456822587,
+    "expectedNs": "3878291371025847852"
+  },
+  {
+    "era": 0,
+    "ntpSeconds": 3592238056,
+    "ntpFraction": 2032222347,
+    "rate": 90000,
+    "base": 4268831535,
+    "packet": 4268260877,
+    "expectedNs": "1383249250132519192"
+  },
+  {
+    "era": 1,
+    "ntpSeconds": 1812898707,
+    "ntpFraction": 3407274161,
+    "rate": 44100,
+    "base": 25507263,
+    "packet": 25775019,
+    "expectedNs": "3898877209864882461"
+  },
+  {
+    "era": 0,
+    "ntpSeconds": 50952394,
+    "ntpFraction": 2290944044,
+    "rate": 1000000000,
+    "base": 1600605750,
+    "packet": 1601527699,
+    "expectedNs": "-2158036405465676075"
+  },
+  {
+    "era": 1,
+    "ntpSeconds": 4136897159,
+    "ntpFraction": 1427747666,
+    "rate": 90000,
+    "base": 2518892916,
+    "packet": 2518575434,
+    "expectedNs": "6222875651804845630"
+  },
+  {
+    "era": 0,
+    "ntpSeconds": 32134090,
+    "ntpFraction": 88290928,
+    "rate": 90000,
+    "base": 2615519626,
+    "packet": 2616245456,
+    "expectedNs": "-2176854701914665389"
+  },
+  {
+    "era": 1,
+    "ntpSeconds": 2628148635,
+    "ntpFraction": 211560378,
+    "rate": 48000,
+    "base": 820206654,
+    "packet": 819788101,
+    "expectedNs": "4714127122329403572"
+  },
+  {
+    "era": 0,
+    "ntpSeconds": 3810287750,
+    "ntpFraction": 2191355728,
+    "rate": 90000,
+    "base": 3808198625,
+    "packet": 3807836247,
+    "expectedNs": "1601298946483792542"
+  },
+  {
+    "era": 1,
+    "ntpSeconds": 1336545990,
+    "ntpFraction": 1897296966,
+    "rate": 48000,
+    "base": 386253728,
+    "packet": 387042466,
+    "expectedNs": "3422524502873790540"
+  },
+  {
+    "era": 0,
+    "ntpSeconds": 1805700976,
+    "ntpFraction": 4029914538,
+    "rate": 48000,
+    "base": 1621225638,
+    "packet": 1620845749,
+    "expectedNs": "-403287830976066571"
+  },
+  {
+    "era": 1,
+    "ntpSeconds": 127958513,
+    "ntpFraction": 4190615605,
+    "rate": 200,
+    "base": 2410151463,
+    "packet": 2409332454,
+    "expectedNs": "2213932914930703728"
+  },
+  {
+    "era": 0,
+    "ntpSeconds": 32711815,
+    "ntpFraction": 1836672899,
+    "rate": 48000,
+    "base": 547953963,
+    "packet": 548575388,
+    "expectedNs": "-2176276971626012101"
+  },
+  {
+    "era": 1,
+    "ntpSeconds": 3659842039,
+    "ntpFraction": 1976025263,
+    "rate": 200,
+    "base": 322479051,
+    "packet": 322716062,
+    "expectedNs": "5745821720515079233"
+  },
+  {
+    "era": 0,
+    "ntpSeconds": 550903416,
+    "ntpFraction": 3898619292,
+    "rate": 200,
+    "base": 3349481139,
+    "packet": 3349764895,
+    "expectedNs": "-1658083964312281961"
+  },
+  {
+    "era": 1,
+    "ntpSeconds": 4059308421,
+    "ntpFraction": 3781414134,
+    "rate": 1000000000,
+    "base": 3739231596,
+    "packet": 3738582669,
+    "expectedNs": "6145286917879780159"
+  },
+  {
+    "era": 0,
+    "ntpSeconds": 503727537,
+    "ntpFraction": 2104757794,
+    "rate": 1000000000,
+    "base": 1328065760,
+    "packet": 1328646674,
+    "expectedNs": "-1705261262509366975"
+  },
+  {
+    "era": 1,
+    "ntpSeconds": 788047505,
+    "ntpFraction": 3746060015,
+    "rate": 48000,
+    "base": 3144115935,
+    "packet": 3143836270,
+    "expectedNs": "2874025996045843397"
+  },
+  {
+    "era": 0,
+    "ntpSeconds": 3854052155,
+    "ntpFraction": 3555221732,
+    "rate": 90000,
+    "base": 2260638394,
+    "packet": 2259935440,
+    "expectedNs": "1645063348017164564"
+  },
+  {
+    "era": 1,
+    "ntpSeconds": 2007325964,
+    "ntpFraction": 2832566157,
+    "rate": 1000000000,
+    "base": 145801974,
+    "packet": 146768809,
+    "expectedNs": "4093304460660475036"
+  },
+  {
+    "era": 0,
+    "ntpSeconds": 3826363720,
+    "ntpFraction": 633475780,
+    "rate": 44100,
+    "base": 1508573983,
+    "packet": 1508875885,
+    "expectedNs": "1617374926993342913"
+  },
+  {
+    "era": 1,
+    "ntpSeconds": 3690425810,
+    "ntpFraction": 1770891939,
+    "rate": 44100,
+    "base": 633585412,
+    "packet": 634563189,
+    "expectedNs": "5776404328584131968"
+  },
+  {
+    "era": 0,
+    "ntpSeconds": 1100177516,
+    "ntpFraction": 479048571,
+    "rate": 200,
+    "base": 4275365649,
+    "packet": 4275331722,
+    "expectedNs": "-1108811453523462813"
+  },
+  {
+    "era": 1,
+    "ntpSeconds": 2266713116,
+    "ntpFraction": 3968405017,
+    "rate": 1000000000,
+    "base": 1550258938,
+    "packet": 1551139516,
+    "expectedNs": "4352691612924846872"
+  },
+  {
+    "era": 0,
+    "ntpSeconds": 3973303350,
+    "ntpFraction": 3332382445,
+    "rate": 1000000000,
+    "base": 2735349506,
+    "packet": 2736338477,
+    "expectedNs": "1764314550776869720"
+  },
+  {
+    "era": 1,
+    "ntpSeconds": 175238726,
+    "ntpFraction": 4027778428,
+    "rate": 200,
+    "base": 3750549060,
+    "packet": 3750393440,
+    "expectedNs": "2261216444837790243"
+  },
+  {
+    "era": 0,
+    "ntpSeconds": 2875761040,
+    "ntpFraction": 2013949324,
+    "rate": 1000000000,
+    "base": 320615195,
+    "packet": 319814922,
+    "expectedNs": "666772240468108844"
+  },
+  {
+    "era": 1,
+    "ntpSeconds": 894454129,
+    "ntpFraction": 2565264097,
+    "rate": 90000,
+    "base": 1536326541,
+    "packet": 1536114740,
+    "expectedNs": "2980432623243927646"
+  },
+  {
+    "era": 0,
+    "ntpSeconds": 2289441714,
+    "ntpFraction": 1249569344,
+    "rate": 1000000000,
+    "base": 2794326154,
+    "packet": 2794520839,
+    "expectedNs": "80452914291132719"
+  },
+  {
+    "era": 1,
+    "ntpSeconds": 891024322,
+    "ntpFraction": 490564103,
+    "rate": 1000000000,
+    "base": 1118550262,
+    "packet": 1118124860,
+    "expectedNs": "2977002818113792953"
+  },
+  {
+    "era": 0,
+    "ntpSeconds": 406616854,
+    "ntpFraction": 893358536,
+    "rate": 44100,
+    "base": 2794458314,
+    "packet": 2793874294,
+    "expectedNs": "-1802371959035082658"
+  },
+  {
+    "era": 1,
+    "ntpSeconds": 2933269714,
+    "ntpFraction": 2126875059,
+    "rate": 48000,
+    "base": 2787624492,
+    "packet": 2787996869,
+    "expectedNs": "5019248218253055855"
+  },
+  {
+    "era": 0,
+    "ntpSeconds": 2546177659,
+    "ntpFraction": 1800951242,
+    "rate": 200,
+    "base": 3663326619,
+    "packet": 3663901796,
+    "expectedNs": "337191735304316636"
+  },
+  {
+    "era": 1,
+    "ntpSeconds": 815144405,
+    "ntpFraction": 2854031257,
+    "rate": 1000000000,
+    "base": 4262192654,
+    "packet": 4261840784,
+    "expectedNs": "2901122901664154064"
+  },
+  {
+    "era": 0,
+    "ntpSeconds": 1354475536,
+    "ntpFraction": 3916286991,
+    "rate": 90000,
+    "base": 2972654263,
+    "packet": 2972607639,
+    "expectedNs": "-854513263606212824"
+  },
+  {
+    "era": 1,
+    "ntpSeconds": 2853214988,
+    "ntpFraction": 254969676,
+    "rate": 44100,
+    "base": 3395454645,
+    "packet": 3395010029,
+    "expectedNs": "4939193473977369288"
+  },
+  {
+    "era": 0,
+    "ntpSeconds": 254970774,
+    "ntpFraction": 1099769852,
+    "rate": 1000000000,
+    "base": 2194994629,
+    "packet": 2194588946,
+    "expectedNs": "-1954018025744345561"
+  },
+  {
+    "era": 1,
+    "ntpSeconds": 1368005969,
+    "ntpFraction": 3776624058,
+    "rate": 1000000000,
+    "base": 2723155713,
+    "packet": 2723981861,
+    "expectedNs": "3453984465880139958"
+  },
+  {
+    "era": 0,
+    "ntpSeconds": 762222613,
+    "ntpFraction": 178274192,
+    "rate": 1000000000,
+    "base": 2615902508,
+    "packet": 2616783445,
+    "expectedNs": "-1446766186957611369"
+  },
+  {
+    "era": 1,
+    "ntpSeconds": 2401785555,
+    "ntpFraction": 2166220623,
+    "rate": 44100,
+    "base": 1600737448,
+    "packet": 1600067108,
+    "expectedNs": "4487764036303909027"
+  },
+  {
+    "era": 0,
+    "ntpSeconds": 2119271741,
+    "ntpFraction": 151130011,
+    "rate": 48000,
+    "base": 1932976813,
+    "packet": 1933280392,
+    "expectedNs": "-89717052640249803"
+  },
+  {
+    "era": 1,
+    "ntpSeconds": 4156686737,
+    "ntpFraction": 1433593740,
+    "rate": 200,
+    "base": 1836036144,
+    "packet": 1835571821,
+    "expectedNs": "6242662911718784553"
+  },
+  {
+    "era": 0,
+    "ntpSeconds": 2628090841,
+    "ntpFraction": 1389686379,
+    "rate": 44100,
+    "base": 691805749,
+    "packet": 691188239,
+    "expectedNs": "419102027321067243"
+  },
+  {
+    "era": 1,
+    "ntpSeconds": 1557649323,
+    "ntpFraction": 3966746848,
+    "rate": 90000,
+    "base": 2468073026,
+    "packet": 2467124729,
+    "expectedNs": "3643627809386946888"
+  },
+  {
+    "era": 0,
+    "ntpSeconds": 1527085586,
+    "ntpFraction": 2707328345,
+    "rate": 44100,
+    "base": 2374640360,
+    "packet": 2375229272,
+    "expectedNs": "-681903200015637394"
+  },
+  {
+    "era": 1,
+    "ntpSeconds": 1013905843,
+    "ntpFraction": 1951000664,
+    "rate": 90000,
+    "base": 3096786677,
+    "packet": 3097326063,
+    "expectedNs": "3099884345447430518"
+  },
+  {
+    "era": 0,
+    "ntpSeconds": 4274695852,
+    "ntpFraction": 1903699727,
+    "rate": 200,
+    "base": 197167745,
+    "packet": 197578503,
+    "expectedNs": "2065709106233239632"
+  },
+  {
+    "era": 1,
+    "ntpSeconds": 2250007864,
+    "ntpFraction": 2396115392,
+    "rate": 1000000000,
+    "base": 2529422385,
+    "packet": 2528754849,
+    "expectedNs": "4335986360557221552"
+  },
+  {
+    "era": 0,
+    "ntpSeconds": 1023844058,
+    "ntpFraction": 2883941436,
+    "rate": 200,
+    "base": 1180000954,
+    "packet": 1179536529,
+    "expectedNs": "-1185147063453530060"
+  },
+  {
+    "era": 1,
+    "ntpSeconds": 4182604861,
+    "ntpFraction": 970637124,
+    "rate": 200,
+    "base": 4016499810,
+    "packet": 4017043038,
+    "expectedNs": "6268586073365994066"
+  },
+  {
+    "era": 0,
+    "ntpSeconds": 3338334062,
+    "ntpFraction": 2691951323,
+    "rate": 44100,
+    "base": 2227022275,
+    "packet": 2226605261,
+    "expectedNs": "1129345253170668985"
+  },
+  {
+    "era": 1,
+    "ntpSeconds": 707070557,
+    "ntpFraction": 3744240674,
+    "rate": 90000,
+    "base": 2186781589,
+    "packet": 2187047973,
+    "expectedNs": "2793049056831596188"
+  },
+  {
+    "era": 0,
+    "ntpSeconds": 2636446971,
+    "ntpFraction": 1228772217,
+    "rate": 44100,
+    "base": 796590148,
+    "packet": 796533105,
+    "expectedNs": "427458169992603762"
+  },
+  {
+    "era": 1,
+    "ntpSeconds": 1184530319,
+    "ntpFraction": 1281809169,
+    "rate": 1000000000,
+    "base": 585226110,
+    "packet": 585718666,
+    "expectedNs": "3270508815298937009"
+  },
+  {
+    "era": 0,
+    "ntpSeconds": 1342102521,
+    "ntpFraction": 112917720,
+    "rate": 200,
+    "base": 109238195,
+    "packet": 108603686,
+    "expectedNs": "-866889451518709295"
+  },
+  {
+    "era": 1,
+    "ntpSeconds": 3002630915,
+    "ntpFraction": 810442206,
+    "rate": 90000,
+    "base": 1062406038,
+    "packet": 1062469820,
+    "expectedNs": "5088609411897384669"
+  },
+  {
+    "era": 0,
+    "ntpSeconds": 757526682,
+    "ntpFraction": 2589925797,
+    "rate": 200,
+    "base": 398727950,
+    "packet": 398210455,
+    "expectedNs": "-1451464704871985910"
+  },
+  {
+    "era": 1,
+    "ntpSeconds": 4223918467,
+    "ntpFraction": 2407997776,
+    "rate": 44100,
+    "base": 1013358382,
+    "packet": 1014105827,
+    "expectedNs": "6309896980509521885"
+  },
+  {
+    "era": 0,
+    "ntpSeconds": 1960556952,
+    "ntpFraction": 1976340918,
+    "rate": 44100,
+    "base": 3718904554,
+    "packet": 3719184938,
+    "expectedNs": "-248431841181933440"
+  },
+  {
+    "era": 1,
+    "ntpSeconds": 2574132032,
+    "ntpFraction": 1825303454,
+    "rate": 48000,
+    "base": 2331464687,
+    "packet": 2331576327,
+    "expectedNs": "4660110530750819911"
+  },
+  {
+    "era": 0,
+    "ntpSeconds": 2406193285,
+    "ntpFraction": 2970960624,
+    "rate": 1000000000,
+    "base": 783406726,
+    "packet": 783246899,
+    "expectedNs": "197204485691570847"
+  },
+  {
+    "era": 1,
+    "ntpSeconds": 535331009,
+    "ntpFraction": 1870066971,
+    "rate": 90000,
+    "base": 3155134480,
+    "packet": 3154657968,
+    "expectedNs": "2621309500140831118"
+  },
+  {
+    "era": 0,
+    "ntpSeconds": 1012235679,
+    "ntpFraction": 3512976761,
+    "rate": 44100,
+    "base": 2282456949,
+    "packet": 2282952157,
+    "expectedNs": "-1196753108952865011"
+  },
+  {
+    "era": 1,
+    "ntpSeconds": 850468948,
+    "ntpFraction": 4220726177,
+    "rate": 90000,
+    "base": 1043269191,
+    "packet": 1043549269,
+    "expectedNs": "2936447448094692170"
+  },
+  {
+    "era": 0,
+    "ntpSeconds": 1514336675,
+    "ntpFraction": 2143973154,
+    "rate": 44100,
+    "base": 1580579742,
+    "packet": 1581285678,
+    "expectedNs": "-694652108493198303"
+  },
+  {
+    "era": 1,
+    "ntpSeconds": 3541231713,
+    "ntpFraction": 2092700209,
+    "rate": 90000,
+    "base": 1312811137,
+    "packet": 1312643259,
+    "expectedNs": "5627210207621933625"
+  },
+  {
+    "era": 0,
+    "ntpSeconds": 3061554210,
+    "ntpFraction": 2267949047,
+    "rate": 200,
+    "base": 693409053,
+    "packet": 692730408,
+    "expectedNs": "852562017303048036"
+  },
+  {
+    "era": 1,
+    "ntpSeconds": 1194980152,
+    "ntpFraction": 423967412,
+    "rate": 44100,
+    "base": 648575493,
+    "packet": 648989934,
+    "expectedNs": "3280958657496467707"
+  },
+  {
+    "era": 0,
+    "ntpSeconds": 942085340,
+    "ntpFraction": 3392547556,
+    "rate": 90000,
+    "base": 3950640301,
+    "packet": 3950724173,
+    "expectedNs": "-1266903458278199858"
+  },
+  {
+    "era": 1,
+    "ntpSeconds": 3504969741,
+    "ntpFraction": 3339569593,
+    "rate": 90000,
+    "base": 4057533304,
+    "packet": 4058394447,
+    "expectedNs": "5590948247345809693"
+  },
+  {
+    "era": 0,
+    "ntpSeconds": 4133436620,
+    "ntpFraction": 890467798,
+    "rate": 200,
+    "base": 2144880760,
+    "packet": 2144515003,
+    "expectedNs": "1924445991422328190"
+  },
+  {
+    "era": 1,
+    "ntpSeconds": 3077794125,
+    "ntpFraction": 1440610433,
+    "rate": 48000,
+    "base": 415291270,
+    "packet": 414982466,
+    "expectedNs": "5163772614902001587"
+  },
+  {
+    "era": 0,
+    "ntpSeconds": 3983432081,
+    "ntpFraction": 3584858793,
+    "rate": 1000000000,
+    "base": 4232326576,
+    "packet": 4232738869,
+    "expectedNs": "1774443281835077273"
+  },
+  {
+    "era": 1,
+    "ntpSeconds": 720313144,
+    "ntpFraction": 3738054375,
+    "rate": 200,
+    "base": 2946648225,
+    "packet": 2947418596,
+    "expectedNs": "2806295492725333606"
+  },
+  {
+    "era": 0,
+    "ntpSeconds": 983854964,
+    "ntpFraction": 2098674085,
+    "rate": 200,
+    "base": 4281699682,
+    "packet": 4281090667,
+    "expectedNs": "-1225136880586364362"
+  },
+  {
+    "era": 1,
+    "ntpSeconds": 955494957,
+    "ntpFraction": 3305162928,
+    "rate": 48000,
+    "base": 4002669260,
+    "packet": 4002557476,
+    "expectedNs": "3041473451440709878"
+  }
+]

@@ -1,0 +1,8 @@
+{
+  "generator": "Python gzip.GzipFile,binascii.crc32;synthetic independently tested EDF with explicit native relabeling",
+  "decodedBytes": 788,
+  "compressedBytes": 186,
+  "crc32": 1966023239,
+  "gzipHexFor123456789": "1f8b080000000000020a33343236313533b7b004002639f4cb09000000",
+  "knownCrc32": 3421780262
+}

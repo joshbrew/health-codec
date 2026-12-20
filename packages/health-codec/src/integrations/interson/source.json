@@ -1,0 +1,276 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-11-01",
+  "repositories": [
+    {
+      "folder": "plus",
+      "repo": "PlusToolkit/PlusLib",
+      "commit": "c97543721993d35b8afbe4c5edc5efa7c09d1080",
+      "license": "Plus Contribution and Software License Agreement1.0"
+    },
+    {
+      "folder": "IntersonSDKCxx",
+      "repo": "KitwareMedical/IntersonSDKCxx",
+      "commit": "208c6463c9128740aedfee36de85d226134ed4ba",
+      "license": "Apache-2.0"
+    },
+    {
+      "folder": "IntersonArraySDKCxx",
+      "repo": "KitwareMedical/IntersonArraySDKCxx",
+      "commit": "9440a508b07212b06eae0f6de0b7468bd0418b2b",
+      "license": "Apache-2.0"
+    }
+  ],
+  "hashConvention": "UTF-8 text snapshots normalized to LF and exactly one final newline;not original Git blob hashes or publisher signatures",
+  "files": {
+    "plus/CMakeLists.txt": {
+      "sha256": "01d02386d611f67e7d260ebd113e3002a9c94adf26c72fb6b972cffb9169ece2",
+      "bytes": 11625,
+      "url": "https://github.com/PlusToolkit/PlusLib/blob/c97543721993d35b8afbe4c5edc5efa7c09d1080/CMakeLists.txt"
+    },
+    "plus/docs/devices/DeviceInterson.md": {
+      "sha256": "a644747c28980741b888a520356400f9b075cdd4c247095b5eadade45c9b23f7",
+      "bytes": 4243,
+      "url": "https://github.com/PlusToolkit/PlusLib/blob/c97543721993d35b8afbe4c5edc5efa7c09d1080/docs/devices/DeviceInterson.md"
+    },
+    "plus/docs/devices/DeviceIntersonSDKCxx.md": {
+      "sha256": "39f6a3c819e5736a2e4cce14367d924e3b4d913b561a366a6befd9c4c376dbe9",
+      "bytes": 6651,
+      "url": "https://github.com/PlusToolkit/PlusLib/blob/c97543721993d35b8afbe4c5edc5efa7c09d1080/docs/devices/DeviceIntersonSDKCxx.md"
+    },
+    "plus/License.txt": {
+      "sha256": "445558ce06f06e1fe3200116b7b94e844074079d74e156fc2cc9bcfffe6f0f15",
+      "bytes": 10977,
+      "url": "https://github.com/PlusToolkit/PlusLib/blob/c97543721993d35b8afbe4c5edc5efa7c09d1080/License.txt"
+    },
+    "plus/src/PlusDataCollection/CMakeLists.txt": {
+      "sha256": "f67c65a11dce8caa96290896d7e5a0f0ee033a363ae5d7aee765eeae11435c0a",
+      "bytes": 101101,
+      "url": "https://github.com/PlusToolkit/PlusLib/blob/c97543721993d35b8afbe4c5edc5efa7c09d1080/src/PlusDataCollection/CMakeLists.txt"
+    },
+    "plus/src/PlusDataCollection/Interson/vtkPlusIntersonVideoSource.cxx": {
+      "sha256": "ae9325795baf81dbd9ece687986e5764f88c381f6543c2427b4615d4c3e2af81",
+      "bytes": 49795,
+      "url": "https://github.com/PlusToolkit/PlusLib/blob/c97543721993d35b8afbe4c5edc5efa7c09d1080/src/PlusDataCollection/Interson/vtkPlusIntersonVideoSource.cxx"
+    },
+    "plus/src/PlusDataCollection/Interson/vtkPlusIntersonVideoSource.h": {
+      "sha256": "aee559325ce979a4fafaa97c67d1ba076755e8480004ed344edea104a235567e",
+      "bytes": 4915,
+      "url": "https://github.com/PlusToolkit/PlusLib/blob/c97543721993d35b8afbe4c5edc5efa7c09d1080/src/PlusDataCollection/Interson/vtkPlusIntersonVideoSource.h"
+    },
+    "plus/src/PlusDataCollection/IntersonArraySDKCxx/vtkPlusIntersonArraySDKCxxVideoSource.cxx": {
+      "sha256": "43852e94de7be6c53b155ef8724af0a3bb58cc23170b0b889225108232a84094",
+      "bytes": 28323,
+      "url": "https://github.com/PlusToolkit/PlusLib/blob/c97543721993d35b8afbe4c5edc5efa7c09d1080/src/PlusDataCollection/IntersonArraySDKCxx/vtkPlusIntersonArraySDKCxxVideoSource.cxx"
+    },
+    "plus/src/PlusDataCollection/IntersonArraySDKCxx/vtkPlusIntersonArraySDKCxxVideoSource.h": {
+      "sha256": "c41617647f9b3b9ac7f22246033df564586ae37c7cd291135f0dea2fd0ad9bdf",
+      "bytes": 3991,
+      "url": "https://github.com/PlusToolkit/PlusLib/blob/c97543721993d35b8afbe4c5edc5efa7c09d1080/src/PlusDataCollection/IntersonArraySDKCxx/vtkPlusIntersonArraySDKCxxVideoSource.h"
+    },
+    "plus/src/PlusDataCollection/IntersonSDKCxx/vtkPlusIntersonSDKCxxVideoSource.cxx": {
+      "sha256": "34b340c1b79ded034c0a32d56ca8a5753a9436c38a3232ef57da938480682e7c",
+      "bytes": 28913,
+      "url": "https://github.com/PlusToolkit/PlusLib/blob/c97543721993d35b8afbe4c5edc5efa7c09d1080/src/PlusDataCollection/IntersonSDKCxx/vtkPlusIntersonSDKCxxVideoSource.cxx"
+    },
+    "plus/src/PlusDataCollection/IntersonSDKCxx/vtkPlusIntersonSDKCxxVideoSource.h": {
+      "sha256": "464b615e6ae3e200fdcf0850ebc107b39066b8be03f0962e4999bda2ddecbc82",
+      "bytes": 4127,
+      "url": "https://github.com/PlusToolkit/PlusLib/blob/c97543721993d35b8afbe4c5edc5efa7c09d1080/src/PlusDataCollection/IntersonSDKCxx/vtkPlusIntersonSDKCxxVideoSource.h"
+    },
+    "plus/src/PlusDataCollection/vtkPlusDeviceFactory.cxx": {
+      "sha256": "e25e075c01c01eb91850b625064b4684070cc7cf355dccf8ec5e4513a0989d5e",
+      "bytes": 21142,
+      "url": "https://github.com/PlusToolkit/PlusLib/blob/c97543721993d35b8afbe4c5edc5efa7c09d1080/src/PlusDataCollection/vtkPlusDeviceFactory.cxx"
+    },
+    "IntersonSDKCxx/CMakeLists.txt": {
+      "sha256": "583f7fc7da861aa70bbeca4ca18cc72237ea6013afcff65c36cab652b78f65e5",
+      "bytes": 2277,
+      "url": "https://github.com/KitwareMedical/IntersonSDKCxx/blob/208c6463c9128740aedfee36de85d226134ed4ba/CMakeLists.txt"
+    },
+    "IntersonSDKCxx/include/IntersonCxxControlsHWControls.h": {
+      "sha256": "cca9d06a30b9f716e8364e1da39d3320150519444d18af314792e1fe3dea3be6",
+      "bytes": 4525,
+      "url": "https://github.com/KitwareMedical/IntersonSDKCxx/blob/208c6463c9128740aedfee36de85d226134ed4ba/include/IntersonCxxControlsHWControls.h"
+    },
+    "IntersonSDKCxx/include/IntersonCxxImagingScan2DClass.h": {
+      "sha256": "014ba95c6ccfe5602701071fe328868acaee70024d34e7031e397e0317de180d",
+      "bytes": 1856,
+      "url": "https://github.com/KitwareMedical/IntersonSDKCxx/blob/208c6463c9128740aedfee36de85d226134ed4ba/include/IntersonCxxImagingScan2DClass.h"
+    },
+    "IntersonSDKCxx/include/IntersonCxxImagingScanConverter.h": {
+      "sha256": "ae74873e18ce94dcf6d2d8ee7552559695efdc0c710c0dc8468eca5e59154b7c",
+      "bytes": 1670,
+      "url": "https://github.com/KitwareMedical/IntersonSDKCxx/blob/208c6463c9128740aedfee36de85d226134ed4ba/include/IntersonCxxImagingScanConverter.h"
+    },
+    "IntersonSDKCxx/include/IntersonCxxIntersonClass.h": {
+      "sha256": "5743220a78ee4b394de096b6cdf9f1d98769d9b5b36cf944de86be21e407ee17",
+      "bytes": 1157,
+      "url": "https://github.com/KitwareMedical/IntersonSDKCxx/blob/208c6463c9128740aedfee36de85d226134ed4ba/include/IntersonCxxIntersonClass.h"
+    },
+    "IntersonSDKCxx/LICENSE": {
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "bytes": 11358,
+      "url": "https://github.com/KitwareMedical/IntersonSDKCxx/blob/208c6463c9128740aedfee36de85d226134ed4ba/LICENSE"
+    },
+    "IntersonSDKCxx/README.rst": {
+      "sha256": "440c63de8ea20fb7fff4468376ca5ffcf23f00d24fc0218ed95ad5307dbd1fd5",
+      "bytes": 214,
+      "url": "https://github.com/KitwareMedical/IntersonSDKCxx/blob/208c6463c9128740aedfee36de85d226134ed4ba/README.rst"
+    },
+    "IntersonSDKCxx/src/CMakeLists.txt": {
+      "sha256": "e588b88774c922f4be7f8ff26c1367c684e380e3f55cbbedf6013edd2f5c587a",
+      "bytes": 1207,
+      "url": "https://github.com/KitwareMedical/IntersonSDKCxx/blob/208c6463c9128740aedfee36de85d226134ed4ba/src/CMakeLists.txt"
+    },
+    "IntersonSDKCxx/src/IntersonCxxControlsHWControls.cxx": {
+      "sha256": "43b237efa8c6b487bbf39ee03fd87f63be20bab99a82498dbc1d84f5e6e68305",
+      "bytes": 6213,
+      "url": "https://github.com/KitwareMedical/IntersonSDKCxx/blob/208c6463c9128740aedfee36de85d226134ed4ba/src/IntersonCxxControlsHWControls.cxx"
+    },
+    "IntersonSDKCxx/src/IntersonCxxImagingScan2DClass.cxx": {
+      "sha256": "bb579c98fc0bbc2deb88ce147946fd2de7066f15e2de9eabb3f02ebe57189a9b",
+      "bytes": 10387,
+      "url": "https://github.com/KitwareMedical/IntersonSDKCxx/blob/208c6463c9128740aedfee36de85d226134ed4ba/src/IntersonCxxImagingScan2DClass.cxx"
+    },
+    "IntersonSDKCxx/src/IntersonCxxImagingScanConverter.cxx": {
+      "sha256": "3a809351fd82675faea8449b023ef35649ebca3dcbeecdbeee3da7a2e7caf58d",
+      "bytes": 2961,
+      "url": "https://github.com/KitwareMedical/IntersonSDKCxx/blob/208c6463c9128740aedfee36de85d226134ed4ba/src/IntersonCxxImagingScanConverter.cxx"
+    },
+    "IntersonSDKCxx/src/IntersonCxxIntersonClass.cxx": {
+      "sha256": "3dd87420b684025fd265861bdeb737472064a36060cf9350729cecb8b9a2c71b",
+      "bytes": 908,
+      "url": "https://github.com/KitwareMedical/IntersonSDKCxx/blob/208c6463c9128740aedfee36de85d226134ed4ba/src/IntersonCxxIntersonClass.cxx"
+    },
+    "IntersonArraySDKCxx/CMakeLists.txt": {
+      "sha256": "bdfd160633538f2ab8f2873aebdbd30b31aa37dfe7eef845176b28f985eee2e2",
+      "bytes": 3949,
+      "url": "https://github.com/KitwareMedical/IntersonArraySDKCxx/blob/9440a508b07212b06eae0f6de0b7468bd0418b2b/CMakeLists.txt"
+    },
+    "IntersonArraySDKCxx/include/IntersonArrayCxxControlsHWControls.h": {
+      "sha256": "3ae22d0b39e936115c0416b8690bb4e8bafe62a90a3267f425c1c432735ff2c8",
+      "bytes": 5782,
+      "url": "https://github.com/KitwareMedical/IntersonArraySDKCxx/blob/9440a508b07212b06eae0f6de0b7468bd0418b2b/include/IntersonArrayCxxControlsHWControls.h"
+    },
+    "IntersonArraySDKCxx/include/IntersonArrayCxxImagingContainer.h": {
+      "sha256": "5dc46422a86bc3ae7489ce8ad0ee334c031ef3520fcc240e8635ffb2f7fe2e93",
+      "bytes": 3310,
+      "url": "https://github.com/KitwareMedical/IntersonArraySDKCxx/blob/9440a508b07212b06eae0f6de0b7468bd0418b2b/include/IntersonArrayCxxImagingContainer.h"
+    },
+    "IntersonArraySDKCxx/include/IntersonArrayCxxIntersonClass.h": {
+      "sha256": "df33ef23de67069b4f1868ca5dd7cc412ea71efc009b76ede05a5c755bd0ad67",
+      "bytes": 2019,
+      "url": "https://github.com/KitwareMedical/IntersonArraySDKCxx/blob/9440a508b07212b06eae0f6de0b7468bd0418b2b/include/IntersonArrayCxxIntersonClass.h"
+    },
+    "IntersonArraySDKCxx/LICENSE": {
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "bytes": 11358,
+      "url": "https://github.com/KitwareMedical/IntersonArraySDKCxx/blob/9440a508b07212b06eae0f6de0b7468bd0418b2b/LICENSE"
+    },
+    "IntersonArraySDKCxx/openigtlink/IntersonArrayServerBMode.cxx": {
+      "sha256": "94b9f257037cc99b0c4059d82349f470accaf12d98652ff477c4b39d8d8e15d1",
+      "bytes": 10317,
+      "url": "https://github.com/KitwareMedical/IntersonArraySDKCxx/blob/9440a508b07212b06eae0f6de0b7468bd0418b2b/openigtlink/IntersonArrayServerBMode.cxx"
+    },
+    "IntersonArraySDKCxx/openigtlink/IntersonArrayServerBMode.xml": {
+      "sha256": "7f1fc679ecf51c7d9f03ef2cc1cef3bccd4127da16465f06dcc4690c63707785",
+      "bytes": 2193,
+      "url": "https://github.com/KitwareMedical/IntersonArraySDKCxx/blob/9440a508b07212b06eae0f6de0b7468bd0418b2b/openigtlink/IntersonArrayServerBMode.xml"
+    },
+    "IntersonArraySDKCxx/openigtlink/IntersonArrayServerRF.cxx": {
+      "sha256": "21fd6bc839f54095d3646e4de975b136927d1f17baa12b5e0c5c556aad8f18bc",
+      "bytes": 8476,
+      "url": "https://github.com/KitwareMedical/IntersonArraySDKCxx/blob/9440a508b07212b06eae0f6de0b7468bd0418b2b/openigtlink/IntersonArrayServerRF.cxx"
+    },
+    "IntersonArraySDKCxx/openigtlink/IntersonArrayServerRF.xml": {
+      "sha256": "92dbf5227e3f8e4815c880e5ca5006dc3ee52f83e76efd32b3c2799258f82c0e",
+      "bytes": 1867,
+      "url": "https://github.com/KitwareMedical/IntersonArraySDKCxx/blob/9440a508b07212b06eae0f6de0b7468bd0418b2b/openigtlink/IntersonArrayServerRF.xml"
+    },
+    "IntersonArraySDKCxx/README.rst": {
+      "sha256": "c513d8276d9aa5d2843deeeba2d0cdf68cf1ee54ef6b5bdc14f89cfd3a1d7c52",
+      "bytes": 262,
+      "url": "https://github.com/KitwareMedical/IntersonArraySDKCxx/blob/9440a508b07212b06eae0f6de0b7468bd0418b2b/README.rst"
+    },
+    "IntersonArraySDKCxx/src/CMakeLists.txt": {
+      "sha256": "f30db6eb16b36c1d3edf945c44ba653a94fa56d01b2b97ca2c6f3275078813c7",
+      "bytes": 4746,
+      "url": "https://github.com/KitwareMedical/IntersonArraySDKCxx/blob/9440a508b07212b06eae0f6de0b7468bd0418b2b/src/CMakeLists.txt"
+    },
+    "IntersonArraySDKCxx/src/IntersonArrayCxxControlsHWControls.cxx": {
+      "sha256": "05ad01838fdf2162e07149f2f457df18043e26639e525330fb556251b7cd338f",
+      "bytes": 12237,
+      "url": "https://github.com/KitwareMedical/IntersonArraySDKCxx/blob/9440a508b07212b06eae0f6de0b7468bd0418b2b/src/IntersonArrayCxxControlsHWControls.cxx"
+    },
+    "IntersonArraySDKCxx/src/IntersonArrayCxxImagingContainer.cxx": {
+      "sha256": "f9bfc93e9bc7076cf18dfc74d6753e58693c33a42444c31a59b2b8da91b803f8",
+      "bytes": 12033,
+      "url": "https://github.com/KitwareMedical/IntersonArraySDKCxx/blob/9440a508b07212b06eae0f6de0b7468bd0418b2b/src/IntersonArrayCxxImagingContainer.cxx"
+    },
+    "IntersonArraySDKCxx/src/IntersonArrayCxxIntersonClass.cxx": {
+      "sha256": "7f4c77dfc4b64bc6ff40ff6cace314dadde520821380b97c8a7e83927bc16dc7",
+      "bytes": 1752,
+      "url": "https://github.com/KitwareMedical/IntersonArraySDKCxx/blob/9440a508b07212b06eae0f6de0b7468bd0418b2b/src/IntersonArrayCxxIntersonClass.cxx"
+    }
+  },
+  "pages": [
+    {
+      "url": "https://interson.com/oem-products/",
+      "scope": "Simpli GP-C01/SP-L01,Windows32/64-bit SDK offering;not a supplied versioned SDK/driver contract"
+    },
+    {
+      "url": "https://interson.com/support/",
+      "scope": "Separate Simpli/ViewBladder software generations and serial-dependent compatibility"
+    },
+    {
+      "url": "https://interson.com/wp-content/uploads/2017/09/99-5910.pdf",
+      "scope": "Historical single-page SeeMore vascular probe/SDK brochure;not current SDK ABI"
+    },
+    {
+      "url": "https://pluslib.readthedocs.io/en/latest/devices/DeviceInterson.html",
+      "scope": "Old SDK route;cross-check pinned current source"
+    },
+    {
+      "url": "https://pluslib.readthedocs.io/en/latest/devices/DeviceIntersonSDKCxx.html",
+      "scope": "SDK1 route;prose naming/one-source/platform statements differ from current source"
+    }
+  ],
+  "contracts": {
+    "seemore-sdk1-rf": {
+      "sdk": "Interson SDK >=1.15 / Interson.dll >=1.0.38.0 in pinned wrapper README",
+      "wrapper": "IntersonSDKCxx",
+      "nativeCallback": "Scan2DClass::NewRFImageCallbackType",
+      "lines": 241,
+      "samplesPerLine": 2048,
+      "sampleStorage": "signed16",
+      "byteOrder": "little-endian",
+      "bytes": 987136
+    },
+    "simpli-array-sdk2-rf": {
+      "sdk": "Interson Array SDK2.X route in pinned PLUS header;exact vendor release not supplied",
+      "wrapper": "IntersonArraySDKCxx",
+      "nativeCallback": "Container::NewRFImageCallbackType",
+      "lines": 127,
+      "samplesPerLine": 2048,
+      "sampleStorage": "signed16",
+      "byteOrder": "little-endian",
+      "bytes": 520192
+    }
+  },
+  "findings": [
+    "Three separate PLUS factory names:IntersonVideo,IntersonSDKCxxVideo,IntersonArraySDKCxxVideo;not interchangeable SDK/model generations.",
+    "Kitware public wrappers are C++/CLI class interfaces compiled with /clr and vendor managed assemblies;not a generic C DLL ABI or browser WebUSB protocol.",
+    "Array wrapper RFImagePixelType is signed short and callback copies127x2048 words;reviewed PLUS Array RF import uses VTK_UNSIGNED_CHAR. Preserve full callback words,not this display/projection.",
+    "Array B-mode wrapper byte layout and PLUS unsigned-short import/uint8 cast differ;do not label it a verified display/pixel format.",
+    "PLUS callbacks assign host frame numbers and AddItem without explicit source acquisition timestamps. Kitware server generates host timestamp in callback.",
+    "Kitware sample RF server declares INT16/header2/IntersonRF with geometry/example clocks;not calibrated device metadata. Sending on callback and example setup transmit controls are not automatically run by this decoder."
+  ],
+  "implementedScope": "Passive complete RF callback snapshots only;exact explicit source selection,not USB/framing/SDK connection",
+  "directUsbImplemented": false,
+  "managedSdkLoaded": false,
+  "upstreamCodeExecuted": false,
+  "upstreamCodeBundled": false,
+  "vendorBinariesBundled": false,
+  "physicalAcceptance": false
+}

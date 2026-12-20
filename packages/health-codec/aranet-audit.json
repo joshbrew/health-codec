@@ -1,0 +1,624 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-11-02",
+  "priority": 10,
+  "candidate": "aranet",
+  "status": "partial_gated",
+  "selectedBaselineComplete": true,
+  "completedSteps": 3,
+  "totalSteps": 3,
+  "scope": "Priority10 / Aranet selected public software/source review3/3 complete,overall partial/gated. Five current/passive layouts and eight exact v2 history parameters retain native bytes,zeros,relative clocks,invalid words and exact uint64s. V2 now resets native cursor per demand as corroborated by second primary source. Adds explicit opt-in Aranet4/2 v1 command-before-subscribe windows:real4-byte frames,metadata separate,bounded unpausable queue,contiguous indices/observable rollover checks and unsubscribe before yield. No prefetch/listener/deadline timer while consumer pauses;overflow/error/abort closes/quarantines. Native settings/log metadata validate state tags;only reviewed radio/integration and Aranet4/2 intervals expose original command/previous/observed/readback verification. Mismatch is verified:false without retry/rollback;radon/radiation do not inherit interval or wider-v1 controls.79 focused checks (22 new+57 affected),strict concrete/installed/downstream declarations,core build,actual module-worker,explicit Capacitor notifications/readback,offline core-only and authenticated bounded v1/v2 HTTP proofs pass;remote settings stay denied.55293bytes/four selected modules,no optional backend/cloud/other device forced. Physical/firmware/subzero/header-version/wider-v1 acceptance and separate public Cloud/PRO/CSV contracts remain explicit follow-ups. Advance to Airthings;physical/accounts priority1,last.",
+  "increments": [
+    {
+      "id": "aranet-current",
+      "name": "Five explicit current GATT layouts and owned browser/Capacitor common/native workflow",
+      "status": "implemented"
+    },
+    {
+      "id": "aranet-history-advertisements",
+      "name": "Bounded history acquisition and explicit passive advertisement decoders",
+      "status": "implemented"
+    },
+    {
+      "id": "aranet-final",
+      "name": "Model/firmware/settings/source and final package/server closeout",
+      "status": "implemented"
+    }
+  ],
+  "source": {
+    "schemaVersion": 1,
+    "reviewedAt": "2026-11-02",
+    "integration": "aranet",
+    "scope": "Selected Aranet Home software/source review3/3 complete,overall partial/gated:five current/passive layouts,eight v2 parameters,explicit Aranet4/2 native notification windows,reviewed state/readback tools and unchanged generic ownership/server/Capacitor boundaries. Physical/firmware/subzero/wider-v1/cloud/base/export follow-ups remain.",
+    "sources": [
+      {
+        "role": "Manufacturer recommends third-party DIY BLE implementations;linked Python code is wire evidence,not an official stable GATT specification",
+        "url": "https://forum.aranet.com/aranet-home-devices-aranet4-aranet2-aranet-radiation-aranet-radon/is-there-any-kind-of-developer-specification-available-which-explains-how-to-interact-with-the-aranet4-via-bluetooth/"
+      },
+      {
+        "role": "Manufacturer integration setup,Smart Home Integration,selected five Home models;Home Assistant route does not establish PRO/cloud support",
+        "url": "https://help.aranet.com/aranet-home-app/aranet-home-app/integrations.md"
+      },
+      {
+        "role": "Vendor-linked MIT reference:exact current GATT field order,UUIDs,model tags,invalid masks,radon averages and uint64 radiation fields",
+        "url": "https://github.com/Anrijs/Aranet4-Python/blob/414079ccb3abc6baf95ce32a919a6be3226d6c39/aranet4/client.py",
+        "commit": "414079ccb3abc6baf95ce32a919a6be3226d6c39"
+      },
+      {
+        "role": "Attribution/license for wire-reference implementation;no Python/Bleak runtime dependency",
+        "url": "https://github.com/Anrijs/Aranet4-Python/blob/414079ccb3abc6baf95ce32a919a6be3226d6c39/LICENSE"
+      },
+      {
+        "role": "Manufacturer Aranet4 firmware1.2.0 service/advertisement change and version-specific history updates",
+        "url": "https://forum.aranet.com/aranet-home-devices-aranet4-aranet2-aranet-radiation-aranet-radon/aranet4-firmware-change-log/"
+      },
+      {
+        "role": "Independent primary implementation has signed-temperature tests that conflict with the vendor-linked unsigned/invalid-flag contract;used to identify a boundary,not infer universal subzero support",
+        "url": "https://github.com/cameronrye/aranet/blob/e6410de96e2189dbda436c917f25863ff55d8e8d/crates/aranet-core/src/readings.rs",
+        "commit": "e6410de96e2189dbda436c917f25863ff55d8e8d"
+      },
+      {
+        "role": "Second primary MIT implementation corroborates advertisement offsets,counter and smaller radiation field widths;firmware major-width interpretations differ,so raw firmware bytes retained",
+        "url": "https://github.com/Anrijs/Aranet4-ESP32/blob/3cf3386dd297f0e9e6d0736bb7e5b51cbafe6600/src/Aranet4.h",
+        "commit": "3cf3386dd297f0e9e6d0736bb7e5b51cbafe6600"
+      },
+      {
+        "role": "Pinned second primary source resets v2 cursor per chunk and documents native v1 command-before-subscribe and bounded requested indices",
+        "url": "https://github.com/Anrijs/Aranet4-ESP32/blob/3cf3386dd297f0e9e6d0736bb7e5b51cbafe6600/src/Aranet4.cpp",
+        "commit": "3cf3386dd297f0e9e6d0736bb7e5b51cbafe6600"
+      },
+      {
+        "role": "Manufacturer Aranet4 default controls context;community wire settings are not an official stable GATT SDK guarantee",
+        "url": "https://help.aranet.com/aranet4/aranet4-home/usage-and-measurements/default-settings.md"
+      },
+      {
+        "role": "Separate public Cloud API uses workspace-scoped API keys/JSON/UTC;not implemented here and not falsely labeled approval-only",
+        "url": "https://help.aranet.com/aranet-cloud-page/aranet-cloud-landing-page/integrations-and-extensions/cloud-api.md"
+      },
+      {
+        "role": "Separate PRO/base MQTT broker/topic/format/permission setup,not implied by Home BLE",
+        "url": "https://help.aranet.com/base-stations/base-stations/integrations-and-3rd-party-systems/mqtt/general-mqtt-structure.md"
+      }
+    ],
+    "layouts": [
+      {
+        "model": "aranet4",
+        "bytes": 13,
+        "basicBytes": 9,
+        "tag": null,
+        "common": [
+          "profile",
+          "temperature",
+          "pressure"
+        ]
+      },
+      {
+        "model": "aranet2",
+        "bytes": 12,
+        "tag": 2,
+        "common": [
+          "profile",
+          "temperature"
+        ]
+      },
+      {
+        "model": "radiation",
+        "bytes": 28,
+        "tag": 4,
+        "common": [
+          "profile"
+        ]
+      },
+      {
+        "model": "radon-plus",
+        "bytes": 47,
+        "tag": 3,
+        "common": [
+          "profile",
+          "temperature",
+          "pressure"
+        ]
+      },
+      {
+        "model": "radon-one",
+        "bytes": 47,
+        "tag": 3,
+        "common": [
+          "profile",
+          "pressure"
+        ]
+      }
+    ],
+    "decisions": [
+      "Model/service/Aranet4 basic versus extended are explicit;no name inference,private service discovery or silent fallback.",
+      "Current radiation uint64 total/duration retained as bigint;current dose-rate is uint32 nSv/h and is not the history encoding.",
+      "Invalid flags retain the raw integer with value:null;zero radon/Plus temperature/humidity are not discarded. One omits unsupported Plus channels.",
+      "Radon native average time/progress fields are not Unix clocks or normalized percentages;unknown tail bytes retained in raw.",
+      "Temperature wire resolution1/20 degree and pressure/humidity2 resolution1/10 retained without reference-client display rounding.",
+      "Only host receipt time is Unix milliseconds;interval/age are relative seconds,not guaranteed sensor acquisition timestamps.",
+      "Common temperature/pressure getters are ambient;CO2/humidity/radon/radiation remain on the complete native current API without fake physiological metrics.",
+      "Shared command-GATT ownership/pull machinery reused unchanged;no backend/notification subscription/setting write/polling until consumer demand.",
+      "High-bit temperature words remain raw/null pending exact firmware/model signed-temperature vectors;never guessed as subzero or enormous positive quantities.",
+      "History v2 cursor write is explicit;one read per demand,lease across yields,strict record/page/byte/empty/elapsed budgets and session-close cancellation. No native v1 fallback.",
+      "History rate words use10nSv/h with stride padding;history integral is exact bigint with its native high-bit invalid marker. Advertised radiation uses smaller numeric counters and a direct rate.",
+      "History raw frame remains complete;page values select requested indices. All declared/trailing bytes survive;no full-log default-filled array or fabricated UTC snapshot.",
+      "Manufacturer payload codecs require company0x0702 and explicit model;disabled integration gives metadata only,no implicit scanner or guessed firmware string.",
+      "Humidity u8 has no established invalid bit/sentinel here;unusual byte255 is preserved rather than silently replaced. Wire validity is not physiological/calibration validity.",
+      "V2 cursor is explicitly reset at each next index;the second primary source does not assume automatic read advancement.",
+      "V1 is an opt-in Aranet4/2 native method with real4-byte frames and separate metadata. Each bounded requested burst unsubscribes before yielding;unknown wider formats are not inferred.",
+      "Only reviewed state/range/integration commands and selected Aranet4/2 interval control are exposed. Receipts preserve previous/observed/command;readback mismatch is not acknowledgement,no retry/rollback.",
+      "Selected public review3/3 closes overall partial/gated. Public Cloud/PRO/CSV are independent future contracts,not falsely implemented or approval-only;physical accounts remain last."
+    ],
+    "claims": {
+      "physicalAranet": false,
+      "officialStableGattSpec": false,
+      "allFirmwareAccepted": false,
+      "historyImplemented": true,
+      "advertisementsImplemented": true,
+      "settingsImplemented": true,
+      "cloudImplemented": false,
+      "proBaseStationImplemented": false,
+      "clinicalMeasurement": false,
+      "newBackend": false,
+      "historyV1Implemented": true
+    },
+    "historyParameters": {
+      "aranet4": [
+        "temperature",
+        "humidity",
+        "pressure",
+        "co2"
+      ],
+      "aranet2": [
+        "temperature",
+        "humidity2"
+      ],
+      "radiation": [
+        "doseRate",
+        "doseTotal"
+      ],
+      "radon-plus": [
+        "temperature",
+        "humidity2",
+        "pressure",
+        "radon"
+      ],
+      "radon-one": [
+        "pressure",
+        "radon"
+      ]
+    },
+    "history": {
+      "protocol": "v2",
+      "command": 97,
+      "characteristic": "f0cd2005-95da-4f4b-9ac8-aa55d312af0c",
+      "headerBytes": 10,
+      "maximumFrameBytes": 512,
+      "oneBasedIndices": true,
+      "relativeClocks": true,
+      "rawTrailingBytes": true,
+      "exactUint64": true,
+      "noPrefetch": true,
+      "noTimerWhileYielded": true,
+      "observableSnapshotFence": true,
+      "atomicSnapshotGuarantee": false,
+      "defaults": {
+        "maxRecords": 4096,
+        "maxPages": 256,
+        "maxBytes": 1048576,
+        "maxEmptyPages": 20,
+        "idlePollMs": 100,
+        "timeoutMs": 15000
+      },
+      "cursorResetEachDemand": true,
+      "notificationFallback": false
+    },
+    "advertisements": {
+      "manufacturerId": 1794,
+      "companyBytesExcluded": true,
+      "explicitModel": true,
+      "enabledPayloadLengths": {
+        "aranet4": 22,
+        "aranet2": 24,
+        "radiation": 24,
+        "radon-plus": 24,
+        "radon-one": 24
+      },
+      "disabledMetadataOnly": true,
+      "rawFirmwareBytes": true,
+      "scannerImplemented": false,
+      "radiationWidths": {
+        "doseTotal": 32,
+        "duration": 32,
+        "doseRate": 16
+      },
+      "radonWidth": 16
+    },
+    "notificationHistory": {
+      "protocol": "v1",
+      "models": [
+        "aranet4",
+        "aranet2"
+      ],
+      "optIn": "notificationHistory:true",
+      "command": 130,
+      "characteristic": "f0cd2003-95da-4f4b-9ac8-aa55d312af0c",
+      "headerBytes": 4,
+      "metadataSeparate": true,
+      "commandBeforeSubscribe": true,
+      "unsubscribeBeforeYield": true,
+      "overflowFailsClosed": true,
+      "noPrefetch": true,
+      "noTimerWhileYielded": true,
+      "defaults": {
+        "windowRecords": 16,
+        "maxBufferedPackets": 32,
+        "maxBufferedBytes": 8192,
+        "maxPackets": 4096,
+        "maxRecords": 4096,
+        "maxBytes": 1048576,
+        "timeoutMs": 15000
+      },
+      "widerRadiationRadon": false
+    },
+    "settings": {
+      "stateTagByModel": {
+        "aranet4": 241,
+        "aranet2": 242,
+        "radiation": 244,
+        "radon-plus": 243,
+        "radon-one": 243
+      },
+      "commands": {
+        "measurementInterval": 144,
+        "smartHomeEnabled": 145,
+        "bluetoothRange": 146
+      },
+      "intervalModels": [
+        "aranet4",
+        "aranet2"
+      ],
+      "intervalMinutes": [
+        1,
+        2,
+        5,
+        10
+      ],
+      "stateBeforeWrite": true,
+      "previousAndObserved": true,
+      "readbackVerified": true,
+      "mismatchNotAcknowledged": true,
+      "noImplicitMutation": true,
+      "noRetryOrRollback": true,
+      "noArbitraryRegister": true,
+      "noCalibrationResetOrDfu": true
+    }
+  },
+  "modelGroups": [
+    {
+      "id": "aranet4",
+      "name": "aranet4",
+      "status": "partial_gated",
+      "scope": "Current basic/extended,explicit old/current service,v2,passive,v1 opt-in and reviewed controls implemented;actual firmware/retention/termination/radio/subzero acceptance remains.",
+      "implementation_refs": [
+        "packages/health-codec/ARANET.md",
+        "packages/health-codec/src/integrations/aranet/source.json"
+      ]
+    },
+    {
+      "id": "aranet2",
+      "name": "aranet2",
+      "status": "partial_gated",
+      "scope": "Current,v2,humidity2 v1 opt-in,passive and reviewed controls implemented;actual firmware/negative-temperature/retention/permissions acceptance remains.",
+      "implementation_refs": [
+        "packages/health-codec/ARANET.md",
+        "packages/health-codec/src/integrations/aranet/source.json"
+      ]
+    },
+    {
+      "id": "radiation",
+      "name": "radiation",
+      "status": "partial_gated",
+      "scope": "Exact GATT/v2 uint64s,narrower passive fields and state/radio/integration readbacks implemented;wider v1 and actual firmware unestablished,no interval setter.",
+      "implementation_refs": [
+        "packages/health-codec/ARANET.md",
+        "packages/health-codec/src/integrations/aranet/source.json"
+      ]
+    },
+    {
+      "id": "radon-plus",
+      "name": "radon-plus",
+      "status": "partial_gated",
+      "scope": "Current/averages,v2,passive and state/radio/integration readbacks implemented;wider v1/subzero/actual firmware remain,no interval setter.",
+      "implementation_refs": [
+        "packages/health-codec/ARANET.md",
+        "packages/health-codec/src/integrations/aranet/source.json"
+      ]
+    },
+    {
+      "id": "radon-one",
+      "name": "radon-one",
+      "status": "partial_gated",
+      "scope": "Distinct current/averages,v2,passive and state/radio/integration readbacks implemented;no inherited Plus channels,interval setter or wider v1,actual firmware remains.",
+      "implementation_refs": [
+        "packages/health-codec/ARANET.md",
+        "packages/health-codec/src/integrations/aranet/source.json"
+      ]
+    }
+  ],
+  "contract": {
+    "entry": "health-codec/local/aranet",
+    "factory": "aranetDevice",
+    "currentModels": 5,
+    "explicitModelServiceFormat": true,
+    "concreteHints": true,
+    "nativeApi": true,
+    "rawTypedBytes": true,
+    "exactRadiationUint64": true,
+    "radonModelsSeparated": true,
+    "radonProgressAndZero": true,
+    "invalidAndAmbiguousRawNull": true,
+    "hostReceiptAndRelativeAge": true,
+    "sourceOwnership": true,
+    "sharedGattAndPull": true,
+    "demandOnly": true,
+    "boundedNativeOperations": true,
+    "lateCompletionFence": true,
+    "forcedCloseQuarantine": true,
+    "awaitedCallbacks": true,
+    "injectedCapacitor": true,
+    "physicalAranet": false,
+    "officialStableGattSpec": false,
+    "allFirmwareAccepted": false,
+    "historyImplemented": true,
+    "advertisementsImplemented": true,
+    "settingsImplemented": true,
+    "cloudImplemented": false,
+    "proBaseStationImplemented": false,
+    "clinicalMeasurement": false,
+    "newBackend": false,
+    "historyV2": true,
+    "historyParameters": 8,
+    "passiveLayouts": 5,
+    "rawHistoryFrames": true,
+    "requestedSlice": true,
+    "exactHistoryBigint": true,
+    "demandHistoryLease": true,
+    "historyBudgets": true,
+    "observableSnapshotFence": true,
+    "noAtomicSnapshotPromise": true,
+    "purePassiveDecoder": true,
+    "noFirmwareStringGuess": true,
+    "hostBoundedCommand": true,
+    "historyV1Implemented": true,
+    "scannerImplemented": false,
+    "v2CursorEachDemand": true,
+    "notificationModels": [
+      "aranet4",
+      "aranet2"
+    ],
+    "realNotificationHeaders": true,
+    "separateLogMetadata": true,
+    "notificationOptIn": true,
+    "boundedNotificationWindows": true,
+    "unsubscribeBeforeYield": true,
+    "nativeSettingsReadback": true,
+    "mismatchNotAcknowledged": true,
+    "intervalControlsSelectedOnly": true,
+    "noAutomaticMutationRetry": true,
+    "capacitorNotificationAndSettings": true,
+    "finalSourceReviewed": true
+  },
+  "validation": {
+    "newTests": 22,
+    "affectedTests": 57,
+    "totalTests": 79,
+    "failures": 0,
+    "skipped": 0,
+    "strictProfileHints": true,
+    "coreBuild": true,
+    "browser": {
+      "fiveModelLayouts": true,
+      "nativeRawBytes": true,
+      "exactRadiationUint64": true,
+      "radonProgressAndZeros": true,
+      "radonModelsSeparated": true,
+      "hostSourceAndReceipt": true,
+      "noImplicitReadWriteOrNotify": true,
+      "commonAmbientGetters": true,
+      "awaitedDemandCallback": true,
+      "injectedCapacitorRoute": true,
+      "ownedCloseReceipt": true,
+      "physicalAranet": false,
+      "nativeBackendInstalled": false,
+      "historyExercised": true,
+      "advertisementsExercised": true,
+      "lazyV2History": true,
+      "onePagePerDemand": true,
+      "originalHistoryFrames": true,
+      "exactHistoryBigintAndInvalid": true,
+      "relativeHistoryClock": true,
+      "normalHistoryReturnKeepsSession": true,
+      "fivePassiveLayouts": true,
+      "advertisementFieldWidths": true,
+      "disabledMetadataOnly": true,
+      "historyV1Implemented": true,
+      "settingsImplemented": true,
+      "v2CursorEachDemand": true,
+      "nativeNotificationHeaders": true,
+      "boundedNotificationWindows": true,
+      "unsubscribedBeforeYield": true,
+      "nativeSettingsReadback": true,
+      "mismatchNotAcknowledged": true,
+      "capacitorNotificationAndSettings": true,
+      "noUnreviewedIntervalControls": true,
+      "actualModuleWorker": true,
+      "browserVersion": "156.0.4314.58"
+    },
+    "http": {
+      "authenticatedWorkerHttp": true,
+      "unauthorizedRejected": true,
+      "hostPinnedDevices": true,
+      "ambientAndNativeRaw": true,
+      "nativeZerosAndReceipt": true,
+      "rawTypedBytes": true,
+      "radonProgress": true,
+      "boundedHostHistoryCommand": true,
+      "unlistedCommandDenied": true,
+      "exactHistoryBigint": true,
+      "originalHistoryFrames": true,
+      "notificationHistory": true,
+      "originalNotificationMetadata": true,
+      "remoteSettingsDenied": true,
+      "cleanClose": true,
+      "physicalAranet": false
+    },
+    "installed": {
+      "offlineTarballInstall": "passed",
+      "installedPackages": [
+        "health-codec"
+      ],
+      "optionalBackendsInstalled": false,
+      "workspaceLinks": false,
+      "proof": {
+        "fiveModelLayouts": true,
+        "nativeRawBytes": true,
+        "exactRadiationUint64": true,
+        "radonProgressAndZeros": true,
+        "radonModelsSeparated": true,
+        "hostSourceAndReceipt": true,
+        "noImplicitReadWriteOrNotify": true,
+        "commonAmbientGetters": true,
+        "awaitedDemandCallback": true,
+        "injectedCapacitorRoute": true,
+        "ownedCloseReceipt": true,
+        "physicalAranet": false,
+        "nativeBackendInstalled": false,
+        "historyExercised": true,
+        "advertisementsExercised": true,
+        "lazyV2History": true,
+        "onePagePerDemand": true,
+        "originalHistoryFrames": true,
+        "exactHistoryBigintAndInvalid": true,
+        "relativeHistoryClock": true,
+        "normalHistoryReturnKeepsSession": true,
+        "fivePassiveLayouts": true,
+        "advertisementFieldWidths": true,
+        "disabledMetadataOnly": true,
+        "historyV1Implemented": true,
+        "settingsImplemented": true,
+        "v2CursorEachDemand": true,
+        "nativeNotificationHeaders": true,
+        "boundedNotificationWindows": true,
+        "unsubscribedBeforeYield": true,
+        "nativeSettingsReadback": true,
+        "mismatchNotAcknowledged": true,
+        "capacitorNotificationAndSettings": true,
+        "noUnreviewedIntervalControls": true,
+        "strictInstalledDeclarations": true
+      }
+    },
+    "bundle": {
+      "bytes": 55293,
+      "modules": [
+        "dist/api/index.js",
+        "dist/api/local.js",
+        "dist/local/command-gatt.js",
+        "dist/local/aranet.js"
+      ],
+      "otherDeviceProfiles": false,
+      "vendorCloud": false,
+      "nativeBackends": false,
+      "capacitorRuntime": false,
+      "thirdPartyRuntime": false
+    },
+    "physicalAranet": false,
+    "nativeBackendInstalled": false,
+    "strictDownstreamFactoryDeclarations": true
+  },
+  "runtimeContractHashes": {
+    "packages/health-codec/src/integrations/aranet/types.ts": "4b3e945b72bab5d8fbd12d2c92e6fc6e32453540d59494112c6cadf3e5fb9c8c",
+    "packages/health-codec/src/integrations/aranet/codec.ts": "39e065af98e6cfb1b2dceb9735684a12191f8e3c75bc2b4400f625e271cc0482",
+    "packages/health-codec/src/integrations/aranet/client.ts": "222372497606c2b48391cb0511acb6b934c11787a44a5ee64216330e7657fe94",
+    "packages/health-codec/src/integrations/aranet/device.ts": "f3e1cc9be369e0d3b7e2abeb91e3028f543f0f4ce73e18270b5e5f30329739bc",
+    "packages/health-codec/src/local/aranet.ts": "a5ca57d3c9201b721286ba712280b13b28e9dc42f49846c2193563c66d72bf66",
+    "packages/health-codec/src/integrations/aranet/quantity.ts": "770dd2e8d0155b2ffa623116c24597b35ad211935bb4278d847a07681e548d7d",
+    "packages/health-codec/src/integrations/aranet/history-types.ts": "5a124e5a69bcba03dedbbc29c7fea49b713cff3bcc42059982719f946712a864",
+    "packages/health-codec/src/integrations/aranet/history.ts": "388bb18e5fe7787d4b2cf1cd29807a79164fa3de6269e10ffb3abe9a5efa97d5",
+    "packages/health-codec/src/integrations/aranet/advertisement.ts": "2542412ae9d214cf6b9926aee69b32829ef7aadd1a1a84b8c0054e8d7b954c26",
+    "packages/health-codec/src/integrations/aranet/notification-history.ts": "548c42b8f3e49f582e175394593b1875ea5fa8e859edcc9e237700df34064103",
+    "packages/health-codec/src/integrations/aranet/settings.ts": "9471002497793c811d975215a97dbce38fa3f38e814289910cc4cb3c370c57a3"
+  },
+  "reusedRuntimeHashes": {
+    "packages/health-codec/src/transports/bluetooth/command-gatt.ts": "f1f2a991568ec16915ff6bcf58df58c1263b635ba2b3fcc0c886cfd106b85ba1",
+    "packages/health-codec/src/api/pull.ts": "9c779731daf108e797785a8cac7e6779f8918b88d9af417359c14d17eb7a29b7",
+    "packages/health-codec/src/transports/bluetooth/capacitor.ts": "ac85dd09a585f0afed550da0e4c8c8906e5c6afa522b1dd7bc34855c8d10978f"
+  },
+  "sourceManifestHashes": {
+    "packages/health-codec/src/integrations/aranet/source.json": "16e8f0bc6824a4d65c351398bac65b8c6e1f024ef35d68971eba66bb967b5366",
+    "packages/health-codec/src/integrations/aranet/integration.json": "b2d5d0f59bd981eb885a77cdbf0ada8522d926a3d4613b6a3569660b6873a1c3",
+    "packages/health-codec/src/integrations/aranet/NOTICE": "a57c8321c81d9fa0be3435c74e4738c79f83fdd0a0b5d424a494f632669392fd"
+  },
+  "implementationRefs": [
+    "packages/health-codec/src/integrations/aranet/types.ts",
+    "packages/health-codec/src/integrations/aranet/codec.ts",
+    "packages/health-codec/src/integrations/aranet/client.ts",
+    "packages/health-codec/src/integrations/aranet/device.ts",
+    "packages/health-codec/src/integrations/aranet/integration.json",
+    "packages/health-codec/src/integrations/aranet/README.md",
+    "packages/health-codec/src/integrations/aranet/source.json",
+    "packages/health-codec/src/integrations/aranet/NOTICE",
+    "packages/health-codec/src/local/aranet.ts",
+    "packages/health-codec/ARANET.md",
+    "packages/health-codec/aranet-audit.json",
+    "packages/health-codec/tests/aranet.test.mjs",
+    "packages/health-codec/tests/aranet-fixture.mjs",
+    "packages/health-codec/tests/consumer-aranet.ts",
+    "packages/health-codec/tests/aranet-proof.mjs",
+    "packages/health-codec/tests/aranet-installed.mjs",
+    "packages/health-codec/scripts/check-aranet.mjs",
+    "packages/health-codec/scripts/check-aranet-browser.mjs",
+    "packages/health-codec/scripts/check-aranet-http.mjs",
+    "packages/health-codec/scripts/check-aranet-installed.mjs",
+    "packages/health-codec/scripts/check-aranet-bundle.mjs",
+    "packages/health-codec-node/tests/aranet-server-fixture.mjs",
+    "packages/health-codec/aranet-current-audit.json",
+    "packages/health-codec/src/integrations/aranet/quantity.ts",
+    "packages/health-codec/src/integrations/aranet/history-types.ts",
+    "packages/health-codec/src/integrations/aranet/history.ts",
+    "packages/health-codec/src/integrations/aranet/advertisement.ts",
+    "packages/health-codec/tests/aranet-history.test.mjs",
+    "packages/health-codec/tests/aranet-advertisement.test.mjs",
+    "packages/health-codec/tests/aranet-history-fixture.mjs",
+    "packages/health-codec/tests/aranet-history-proof.mjs",
+    "packages/health-codec/aranet-history-audit.json",
+    "packages/health-codec/src/integrations/aranet/notification-history.ts",
+    "packages/health-codec/src/integrations/aranet/settings.ts",
+    "packages/health-codec/tests/aranet-notification.test.mjs",
+    "packages/health-codec/tests/aranet-settings.test.mjs",
+    "packages/health-codec/tests/aranet-control-fixture.mjs",
+    "packages/health-codec/tests/aranet-final-proof.mjs"
+  ],
+  "remaining": [
+    "Exact firmware/model signed/subzero temperature and firmware-header encodings still differ between primary sources;retain raw/null/raw bytes until exact specs or original deidentified vectors establish semantics.",
+    "Actual five model pairing/service/characteristic/permissions/rates/retention/rollover/v1 termination/radio/settings readback/battery/firmware acceptance remains priority1,last;no clinical accuracy or authenticated physical identity claim.",
+    "Wider radiation/radon notification-v1 payload contracts and fixed-cadence interval control are not inferred from Aranet4/2. V1 frames lack atomic clock/log metadata;observable checks cannot guarantee an indistinguishable full-ring snapshot.",
+    "Aranet Cloud is a separate public workspace-key JSON/UTC adapter candidate,not approval-only. PRO/base MQTT needs independently configured broker/auth/topics/format;versioned CSV/export schema needs actual representative samples. These are not implemented by Home BLE."
+  ],
+  "next": "Priority10 / Airthings:documented environmental current/history/model access review.",
+  "previousIncrement": {
+    "file": "packages/health-codec/aranet-history-audit.json",
+    "sha256": "77c90e3fc2569b6c6444f03b0c19467dab6348df64d1e192aeb7c8844126b065",
+    "mirrorKey": "aranet_history_work",
+    "supersededFiles": [
+      "packages/health-codec/src/integrations/aranet/types.ts",
+      "packages/health-codec/src/integrations/aranet/codec.ts",
+      "packages/health-codec/src/integrations/aranet/client.ts",
+      "packages/health-codec/src/local/aranet.ts",
+      "packages/health-codec/src/integrations/aranet/history.ts",
+      "packages/health-codec/src/integrations/aranet/source.json",
+      "packages/health-codec/src/integrations/aranet/integration.json"
+    ],
+    "scope": "Historical step2 snapshot;current canonical aranet-audit.json records selected3/3 final contracts and gates."
+  }
+}

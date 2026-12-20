@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "id": "snirf",
+  "name": "SNIRF optical recordings",
+  "kind": "integration",
+  "guide": "../../../SNIRF.md",
+  "routes": [
+    {
+      "kind": "file",
+      "status": "stable SNIRF1.0/1.1 reader,typed finite common handle and actual HDF5 worker tested;vendor-file acceptance pending;optional generic exact owner/tag scope covers native APIs and manifest without changing unscoped behavior",
+      "sources": [
+        "reader.ts",
+        "types.ts",
+        "hdf5.ts",
+        "device.ts",
+        "selection.ts"
+      ],
+      "entrypoints": [
+        "health-codec/files/snirf",
+        "health-codec-node/snirf"
+      ]
+    }
+  ],
+  "shared": [
+    {
+      "path": "../../api/index.ts",
+      "description": "Common grouped readings and finite stream results"
+    }
+  ],
+  "commonHandles": [
+    {
+      "name": "snirfDevice",
+      "source": "device.ts",
+      "import": "health-codec/files/snirf"
+    }
+  ]
+}

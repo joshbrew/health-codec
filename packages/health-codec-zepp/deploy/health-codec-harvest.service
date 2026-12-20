@@ -1,0 +1,27 @@
+[Unit]
+Description=Health Codec wearable harvesting
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=healthcodec
+Group=healthcodec
+WorkingDirectory=/opt/health-codec-zepp
+EnvironmentFile=/etc/health-codec-harvest.env
+ExecStart=/usr/bin/node /opt/health-codec-zepp/server/service-cli.mjs start
+Restart=on-failure
+RestartSec=60
+TimeoutStopSec=60
+KillMode=control-group
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+StateDirectory=health-codec-harvest
+StateDirectoryMode=0700
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+
+[Install]
+WantedBy=multi-user.target

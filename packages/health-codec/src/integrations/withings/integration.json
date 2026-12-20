@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "withings",
+  "name": "withings",
+  "kind": "integration",
+  "guide": "../../../WITHINGS.md",
+  "routes": [
+    {
+      "kind": "cloud",
+      "status": "implemented",
+      "sources": [
+        "cloud/expected-withings.ts",
+        "cloud/withings-models.ts",
+        "cloud/withings-raw.ts",
+        "cloud/withings.ts"
+      ],
+      "entrypoints": [
+        "health-codec/cloud/withings"
+      ]
+    }
+  ],
+  "shared": [],
+  "access": {
+    "kind": "pipeline",
+    "description": "Register createWithingsProvider in CloudEngine with host authorization, credentials/store and scheduling; consume typed provider records. No configured-client common factory exists for this ingestion-only route."
+  }
+}

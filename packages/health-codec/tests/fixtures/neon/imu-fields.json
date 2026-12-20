@@ -1,0 +1,27 @@
+{
+  "generator": "Google protobuf 7.36.2",
+  "rootFields": [
+    {
+      "name": "tsNs",
+      "number": 1,
+      "type": 4
+    },
+    {
+      "name": "accelData",
+      "number": 2,
+      "type": 11
+    },
+    {
+      "name": "gyroData",
+      "number": 3,
+      "type": 11
+    },
+    {
+      "name": "rotVecData",
+      "number": 4,
+      "type": 11
+    }
+  ],
+  "tsNs": "1800000000000000123",
+  "sha256": "6c0590f5052d650bf0504879bdaabc4cfe4176a4527045bf1b71dd7ce2f9e374"
+}

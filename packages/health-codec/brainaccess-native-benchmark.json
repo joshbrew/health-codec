@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "integration": "brainaccess",
+  "reviewedAt": "2026-10-31",
+  "kind": "synthetic-copy-and-lifetime-only",
+  "pythonVersion": "3.11.0",
+  "platform": "win32",
+  "throughput": {
+    "chunks": 10000,
+    "rows": 13,
+    "samplesPerChunk": 64,
+    "rawBytesPerChunk": 3776,
+    "elapsedSeconds": 0.1400885000039125,
+    "chunksPerSecond": 71383.44689050646,
+    "rawMiBPerSecond": 257.05709024291264,
+    "includes": [
+      "synchronous C-pointer owned copies",
+      "bounded deque admission",
+      "identity verification",
+      "queue consumption"
+    ],
+    "excludes": [
+      "real native SDK",
+      "Bluetooth/driver timing",
+      "pipe serialization",
+      "Node/common projection",
+      "network consumers",
+      "signal processing"
+    ]
+  },
+  "resources": {
+    "copyIterationsWithTracing": 1000,
+    "pauseResumeCyclesWithTracing": 1000,
+    "fixedLifetimeCallbackObjects": 5,
+    "activeFutureRecordsAfterTransitions": 0,
+    "queueChunksAtEnd": 0,
+    "queueBytesAtEnd": 0,
+    "pythonTracedRetainedGrowthBytes": 4024,
+    "pythonTracedPeakBytes": 175126,
+    "nativeSdkHeapBoundClaimed": false,
+    "processRssBoundClaimed": false,
+    "managerCallsInSteadyStateCallback": 0,
+    "perSampleMessages": 0,
+    "cleanShutdown": true
+  },
+  "physicalHardware": false,
+  "vendorSdkLoaded": false
+}

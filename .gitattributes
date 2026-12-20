@@ -1,0 +1,14 @@
+* -text
+*.sh text eol=lf
+gradlew text eol=lf
+*.png binary
+*.jpg binary
+*.jar binary
+*.bin binary
+*.gz binary
+*.edf binary
+*.bdf binary
+*.snirf binary
+*.xdf binary
+*.avro binary
+*.pb binary

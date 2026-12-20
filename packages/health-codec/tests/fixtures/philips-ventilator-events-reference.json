@@ -1,0 +1,6086 @@
+{
+  "generator": "Independent Python struct/bitwise CRC and integer timing/alarm expectations",
+  "vectors": {
+    "f3v0": {
+      "hex": "02670001030002ffffffff00000080020078100001000101000201000301000401000501000601000701000801000901000a01000b01000c01000d01000e01000f0100fffc2c018200212d1b9611470f08a7030405ffff0000ffffffffffffffffee0b0c0d6706",
+      "headerHex": "02670001030002ffffffff00000080020078100001000101000201000301000401000501000601000701000801000901000a01000b01000c01000d01000e01000f0100fffc",
+      "payloadHex": "2c018200212d1b9611470f08a7030405ffff0000ffffffffffffffffee0b0c0d",
+      "crc": 1639,
+      "headerBytes": 69,
+      "blockBytes": 103,
+      "version": 2,
+      "type": 1,
+      "family": 3,
+      "familyVersion": 0,
+      "extension": 2,
+      "sessionId": 4294967295,
+      "timestampSeconds": 2147483648,
+      "profile": "f3v0",
+      "recordsHex": [
+        "2c018200212d1b9611470f08a7030405",
+        "ffff0000ffffffffffffffffee0b0c0d"
+      ]
+    },
+    "empty0": {
+      "hex": "02170001030002ffffffff0000008000007800ff120000",
+      "headerHex": "02170001030002ffffffff0000008000007800ff12",
+      "payloadHex": "",
+      "crc": 0,
+      "headerBytes": 21,
+      "blockBytes": 23,
+      "version": 2,
+      "type": 1,
+      "family": 3,
+      "familyVersion": 0,
+      "extension": 2,
+      "sessionId": 4294967295,
+      "timestampSeconds": 2147483648,
+      "profile": "f3v0",
+      "recordsHex": []
+    },
+    "badCount0": {
+      "hex": "02570001030002ffffffff00000080020078100001000101000201000301000401000501000601000701000801000901000a01000b01000c01000d01000e01000f0100ffec2c018200212d1b9611470f08a70304050d3c",
+      "headerHex": "02570001030002ffffffff00000080020078100001000101000201000301000401000501000601000701000801000901000a01000b01000c01000d01000e01000f0100ffec",
+      "payloadHex": "2c018200212d1b9611470f08a7030405",
+      "crc": 15373,
+      "headerBytes": 69,
+      "blockBytes": 87,
+      "version": 2,
+      "type": 1,
+      "family": 3,
+      "familyVersion": 0,
+      "extension": 2,
+      "sessionId": 4294967295,
+      "timestampSeconds": 2147483648,
+      "profile": "f3v0",
+      "recordsHex": [
+        "2c018200212d1b9611470f08a7030405"
+      ]
+    },
+    "partial0": {
+      "hex": "02560001030002ffffffff00000080010078100001000101000201000301000401000501000601000701000801000901000a01000b01000c01000d01000e01000f0100ffea2c018200212d1b9611470f08a70304e8e6",
+      "headerHex": "02560001030002ffffffff00000080010078100001000101000201000301000401000501000601000701000801000901000a01000b01000c01000d01000e01000f0100ffea",
+      "payloadHex": "2c018200212d1b9611470f08a70304",
+      "crc": 59112,
+      "headerBytes": 69,
+      "blockBytes": 86,
+      "version": 2,
+      "type": 1,
+      "family": 3,
+      "familyVersion": 0,
+      "extension": 2,
+      "sessionId": 4294967295,
+      "timestampSeconds": 2147483648,
+      "profile": "f3v0",
+      "recordsHex": [
+        "2c018200212d1b9611470f08a70304"
+      ]
+    },
+    "badSeconds0": {
+      "hex": "02570001030002ffffffff0000008001003c100001000101000201000301000401000501000601000701000801000901000a01000b01000c01000d01000e01000f0100ffaf2c018200212d1b9611470f08a70304050d3c",
+      "headerHex": "02570001030002ffffffff0000008001003c100001000101000201000301000401000501000601000701000801000901000a01000b01000c01000d01000e01000f0100ffaf",
+      "payloadHex": "2c018200212d1b9611470f08a7030405",
+      "crc": 15373,
+      "headerBytes": 69,
+      "blockBytes": 87,
+      "version": 2,
+      "type": 1,
+      "family": 3,
+      "familyVersion": 0,
+      "extension": 2,
+      "sessionId": 4294967295,
+      "timestampSeconds": 2147483648,
+      "profile": "f3v0",
+      "recordsHex": [
+        "2c018200212d1b9611470f08a7030405"
+      ]
+    },
+    "badWidth0": {
+      "hex": "022a0001030002ffffffff0000008001007801ff0200ff282c018200212d1b9611470f08a70304050d3c",
+      "headerHex": "022a0001030002ffffffff0000008001007801ff0200ff28",
+      "payloadHex": "2c018200212d1b9611470f08a7030405",
+      "crc": 15373,
+      "headerBytes": 24,
+      "blockBytes": 42,
+      "version": 2,
+      "type": 1,
+      "family": 3,
+      "familyVersion": 0,
+      "extension": 2,
+      "sessionId": 4294967295,
+      "timestampSeconds": 2147483648,
+      "profile": "f3v0",
+      "recordsHex": [
+        "2c018200212d1b9611470f08a7030405"
+      ]
+    },
+    "normal0": {
+      "hex": "02220000030002ffffffff00000080a52c018200212d1b9611470f08a70304050d3c",
+      "headerHex": "02220000030002ffffffff00000080a5",
+      "payloadHex": "2c018200212d1b9611470f08a7030405",
+      "crc": 15373,
+      "headerBytes": 16,
+      "blockBytes": 34,
+      "version": 2,
+      "type": 0,
+      "family": 3,
+      "familyVersion": 0,
+      "extension": 2,
+      "sessionId": 4294967295,
+      "timestampSeconds": 2147483648,
+      "profile": "f3v0",
+      "recordsHex": [
+        "2c018200212d1b9611470f08a7030405"
+      ]
+    },
+    "v3Header0": {
+      "hex": "03690001030002ffffffff0000008001007810000100080101000802010008030100080401000805010008060100080701000808010008090100080a0100080b0100080c0100080d0100080e0100080f010008ff7e2c018200212d1b9611470f08a7030405e4a18f25",
+      "headerHex": "03690001030002ffffffff0000008001007810000100080101000802010008030100080401000805010008060100080701000808010008090100080a0100080b0100080c0100080d0100080e0100080f010008ff7e",
+      "payloadHex": "2c018200212d1b9611470f08a7030405",
+      "crc": 630170084,
+      "headerBytes": 85,
+      "blockBytes": 105,
+      "version": 3,
+      "type": 1,
+      "family": 3,
+      "familyVersion": 0,
+      "extension": 2,
+      "sessionId": 4294967295,
+      "timestampSeconds": 2147483648,
+      "profile": "f3v0",
+      "recordsHex": [
+        "2c018200212d1b9611470f08a7030405"
+      ]
+    },
+    "noDescriptors0": {
+      "hex": "02270001030002ffffffff0000008001007800ff232c018200212d1b9611470f08a70304050d3c",
+      "headerHex": "02270001030002ffffffff0000008001007800ff23",
+      "payloadHex": "2c018200212d1b9611470f08a7030405",
+      "crc": 15373,
+      "headerBytes": 21,
+      "blockBytes": 39,
+      "version": 2,
+      "type": 1,
+      "family": 3,
+      "familyVersion": 0,
+      "extension": 2,
+      "sessionId": 4294967295,
+      "timestampSeconds": 2147483648,
+      "profile": "f3v0",
+      "recordsHex": [
+        "2c018200212d1b9611470f08a7030405"
+      ]
+    },
+    "duplicateDescriptors0": {
+      "hex": "022d0001030002ffffffff0000008001007802070100070100ff3b2c018200212d1b9611470f08a70304050d3c",
+      "headerHex": "022d0001030002ffffffff0000008001007802070100070100ff3b",
+      "payloadHex": "2c018200212d1b9611470f08a7030405",
+      "crc": 15373,
+      "headerBytes": 27,
+      "blockBytes": 45,
+      "version": 2,
+      "type": 1,
+      "family": 3,
+      "familyVersion": 0,
+      "extension": 2,
+      "sessionId": 4294967295,
+      "timestampSeconds": 2147483648,
+      "profile": "f3v0",
+      "recordsHex": [
+        "2c018200212d1b9611470f08a7030405"
+      ]
+    },
+    "zeroCountNonempty0": {
+      "hex": "02570001030002ffffffff00000080000078100001000101000201000301000401000501000601000701000801000901000a01000b01000c01000d01000e01000f0100ffea2c018200212d1b9611470f08a70304050d3c",
+      "headerHex": "02570001030002ffffffff00000080000078100001000101000201000301000401000501000601000701000801000901000a01000b01000c01000d01000e01000f0100ffea",
+      "payloadHex": "2c018200212d1b9611470f08a7030405",
+      "crc": 15373,
+      "headerBytes": 69,
+      "blockBytes": 87,
+      "version": 2,
+      "type": 1,
+      "family": 3,
+      "familyVersion": 0,
+      "extension": 2,
+      "sessionId": 4294967295,
+      "timestampSeconds": 2147483648,
+      "profile": "f3v0",
+      "recordsHex": [
+        "2c018200212d1b9611470f08a7030405"
+      ]
+    },
+    "maxCount0": {
+      "hex": "02570001030002ffffffff00000080ffff78100001000101000201000301000401000501000601000701000801000901000a01000b01000c01000d01000e01000f0100ffe82c018200212d1b9611470f08a70304050d3c",
+      "headerHex": "02570001030002ffffffff00000080ffff78100001000101000201000301000401000501000601000701000801000901000a01000b01000c01000d01000e01000f0100ffe8",
+      "payloadHex": "2c018200212d1b9611470f08a7030405",
+      "crc": 15373,
+      "headerBytes": 69,
+      "blockBytes": 87,
+      "version": 2,
+      "type": 1,
+      "family": 3,
+      "familyVersion": 0,
+      "extension": 2,
+      "sessionId": 4294967295,
+      "timestampSeconds": 2147483648,
+      "profile": "f3v0",
+      "recordsHex": [
+        "2c018200212d1b9611470f08a7030405"
+      ]
+    },
+    "f3v3": {
+      "hex": "02670001030302ffffffff00000080020078100001000101000201000301000401000501000601000701000801000901000a01000b01000c01000d01000e01000f0100ffff2c018200212d1b9611470f08a7030405ffff0000ffffffffffffffffee0b0c0d6706",
+      "headerHex": "02670001030302ffffffff00000080020078100001000101000201000301000401000501000601000701000801000901000a01000b01000c01000d01000e01000f0100ffff",
+      "payloadHex": "2c018200212d1b9611470f08a7030405ffff0000ffffffffffffffffee0b0c0d",
+      "crc": 1639,
+      "headerBytes": 69,
+      "blockBytes": 103,
+      "version": 2,
+      "type": 1,
+      "family": 3,
+      "familyVersion": 3,
+      "extension": 2,
+      "sessionId": 4294967295,
+      "timestampSeconds": 2147483648,
+      "profile": "f3v3",
+      "recordsHex": [
+        "2c018200212d1b9611470f08a7030405",
+        "ffff0000ffffffffffffffffee0b0c0d"
+      ]
+    },
+    "empty3": {
+      "hex": "02170001030302ffffffff0000008000007800ff150000",
+      "headerHex": "02170001030302ffffffff0000008000007800ff15",
+      "payloadHex": "",
+      "crc": 0,
+      "headerBytes": 21,
+      "blockBytes": 23,
+      "version": 2,
+      "type": 1,
+      "family": 3,
+      "familyVersion": 3,
+      "extension": 2,
+      "sessionId": 4294967295,
+      "timestampSeconds": 2147483648,
+      "profile": "f3v3",
+      "recordsHex": []
+    },
+    "badCount3": {
+      "hex": "02570001030302ffffffff00000080020078100001000101000201000301000401000501000601000701000801000901000a01000b01000c01000d01000e01000f0100ffef2c018200212d1b9611470f08a70304050d3c",
+      "headerHex": "02570001030302ffffffff00000080020078100001000101000201000301000401000501000601000701000801000901000a01000b01000c01000d01000e01000f0100ffef",
+      "payloadHex": "2c018200212d1b9611470f08a7030405",
+      "crc": 15373,
+      "headerBytes": 69,
+      "blockBytes": 87,
+      "version": 2,
+      "type": 1,
+      "family": 3,
+      "familyVersion": 3,
+      "extension": 2,
+      "sessionId": 4294967295,
+      "timestampSeconds": 2147483648,
+      "profile": "f3v3",
+      "recordsHex": [
+        "2c018200212d1b9611470f08a7030405"
+      ]
+    },
+    "partial3": {
+      "hex": "02560001030302ffffffff00000080010078100001000101000201000301000401000501000601000701000801000901000a01000b01000c01000d01000e01000f0100ffed2c018200212d1b9611470f08a70304e8e6",
+      "headerHex": "02560001030302ffffffff00000080010078100001000101000201000301000401000501000601000701000801000901000a01000b01000c01000d01000e01000f0100ffed",
+      "payloadHex": "2c018200212d1b9611470f08a70304",
+      "crc": 59112,
+      "headerBytes": 69,
+      "blockBytes": 86,
+      "version": 2,
+      "type": 1,
+      "family": 3,
+      "familyVersion": 3,
+      "extension": 2,
+      "sessionId": 4294967295,
+      "timestampSeconds": 2147483648,
+      "profile": "f3v3",
+      "recordsHex": [
+        "2c018200212d1b9611470f08a70304"
+      ]
+    },
+    "badSeconds3": {
+      "hex": "02570001030302ffffffff0000008001003c100001000101000201000301000401000501000601000701000801000901000a01000b01000c01000d01000e01000f0100ffb22c018200212d1b9611470f08a70304050d3c",
+      "headerHex": "02570001030302ffffffff0000008001003c100001000101000201000301000401000501000601000701000801000901000a01000b01000c01000d01000e01000f0100ffb2",
+      "payloadHex": "2c018200212d1b9611470f08a7030405",
+      "crc": 15373,
+      "headerBytes": 69,
+      "blockBytes": 87,
+      "version": 2,
+      "type": 1,
+      "family": 3,
+      "familyVersion": 3,
+      "extension": 2,
+      "sessionId": 4294967295,
+      "timestampSeconds": 2147483648,
+      "profile": "f3v3",
+      "recordsHex": [
+        "2c018200212d1b9611470f08a7030405"
+      ]
+    },
+    "badWidth3": {
+      "hex": "022a0001030302ffffffff0000008001007801ff0200ff2b2c018200212d1b9611470f08a70304050d3c",
+      "headerHex": "022a0001030302ffffffff0000008001007801ff0200ff2b",
+      "payloadHex": "2c018200212d1b9611470f08a7030405",
+      "crc": 15373,
+      "headerBytes": 24,
+      "blockBytes": 42,
+      "version": 2,
+      "type": 1,
+      "family": 3,
+      "familyVersion": 3,
+      "extension": 2,
+      "sessionId": 4294967295,
+      "timestampSeconds": 2147483648,
+      "profile": "f3v3",
+      "recordsHex": [
+        "2c018200212d1b9611470f08a7030405"
+      ]
+    },
+    "normal3": {
+      "hex": "02220000030302ffffffff00000080a82c018200212d1b9611470f08a70304050d3c",
+      "headerHex": "02220000030302ffffffff00000080a8",
+      "payloadHex": "2c018200212d1b9611470f08a7030405",
+      "crc": 15373,
+      "headerBytes": 16,
+      "blockBytes": 34,
+      "version": 2,
+      "type": 0,
+      "family": 3,
+      "familyVersion": 3,
+      "extension": 2,
+      "sessionId": 4294967295,
+      "timestampSeconds": 2147483648,
+      "profile": "f3v3",
+      "recordsHex": [
+        "2c018200212d1b9611470f08a7030405"
+      ]
+    },
+    "v3Header3": {
+      "hex": "03690001030302ffffffff0000008001007810000100080101000802010008030100080401000805010008060100080701000808010008090100080a0100080b0100080c0100080d0100080e0100080f010008ff812c018200212d1b9611470f08a7030405e4a18f25",
+      "headerHex": "03690001030302ffffffff0000008001007810000100080101000802010008030100080401000805010008060100080701000808010008090100080a0100080b0100080c0100080d0100080e0100080f010008ff81",
+      "payloadHex": "2c018200212d1b9611470f08a7030405",
+      "crc": 630170084,
+      "headerBytes": 85,
+      "blockBytes": 105,
+      "version": 3,
+      "type": 1,
+      "family": 3,
+      "familyVersion": 3,
+      "extension": 2,
+      "sessionId": 4294967295,
+      "timestampSeconds": 2147483648,
+      "profile": "f3v3",
+      "recordsHex": [
+        "2c018200212d1b9611470f08a7030405"
+      ]
+    },
+    "noDescriptors3": {
+      "hex": "02270001030302ffffffff0000008001007800ff262c018200212d1b9611470f08a70304050d3c",
+      "headerHex": "02270001030302ffffffff0000008001007800ff26",
+      "payloadHex": "2c018200212d1b9611470f08a7030405",
+      "crc": 15373,
+      "headerBytes": 21,
+      "blockBytes": 39,
+      "version": 2,
+      "type": 1,
+      "family": 3,
+      "familyVersion": 3,
+      "extension": 2,
+      "sessionId": 4294967295,
+      "timestampSeconds": 2147483648,
+      "profile": "f3v3",
+      "recordsHex": [
+        "2c018200212d1b9611470f08a7030405"
+      ]
+    },
+    "duplicateDescriptors3": {
+      "hex": "022d0001030302ffffffff0000008001007802070100070100ff3e2c018200212d1b9611470f08a70304050d3c",
+      "headerHex": "022d0001030302ffffffff0000008001007802070100070100ff3e",
+      "payloadHex": "2c018200212d1b9611470f08a7030405",
+      "crc": 15373,
+      "headerBytes": 27,
+      "blockBytes": 45,
+      "version": 2,
+      "type": 1,
+      "family": 3,
+      "familyVersion": 3,
+      "extension": 2,
+      "sessionId": 4294967295,
+      "timestampSeconds": 2147483648,
+      "profile": "f3v3",
+      "recordsHex": [
+        "2c018200212d1b9611470f08a7030405"
+      ]
+    },
+    "zeroCountNonempty3": {
+      "hex": "02570001030302ffffffff00000080000078100001000101000201000301000401000501000601000701000801000901000a01000b01000c01000d01000e01000f0100ffed2c018200212d1b9611470f08a70304050d3c",
+      "headerHex": "02570001030302ffffffff00000080000078100001000101000201000301000401000501000601000701000801000901000a01000b01000c01000d01000e01000f0100ffed",
+      "payloadHex": "2c018200212d1b9611470f08a7030405",
+      "crc": 15373,
+      "headerBytes": 69,
+      "blockBytes": 87,
+      "version": 2,
+      "type": 1,
+      "family": 3,
+      "familyVersion": 3,
+      "extension": 2,
+      "sessionId": 4294967295,
+      "timestampSeconds": 2147483648,
+      "profile": "f3v3",
+      "recordsHex": [
+        "2c018200212d1b9611470f08a7030405"
+      ]
+    },
+    "maxCount3": {
+      "hex": "02570001030302ffffffff00000080ffff78100001000101000201000301000401000501000601000701000801000901000a01000b01000c01000d01000e01000f0100ffeb2c018200212d1b9611470f08a70304050d3c",
+      "headerHex": "02570001030302ffffffff00000080ffff78100001000101000201000301000401000501000601000701000801000901000a01000b01000c01000d01000e01000f0100ffeb",
+      "payloadHex": "2c018200212d1b9611470f08a7030405",
+      "crc": 15373,
+      "headerBytes": 69,
+      "blockBytes": 87,
+      "version": 2,
+      "type": 1,
+      "family": 3,
+      "familyVersion": 3,
+      "extension": 2,
+      "sessionId": 4294967295,
+      "timestampSeconds": 2147483648,
+      "profile": "f3v3",
+      "recordsHex": [
+        "2c018200212d1b9611470f08a7030405"
+      ]
+    },
+    "f3v6": {
+      "hex": "03710000030602ffffffff000000800d0103020e03030403050306040705080309050a030b030c020d0298010a0015020a00ab3165211196082dc1d2070c030a0009040a00c8050a0004060a006305070a00ffffff080a0007090a000100030a0a00080b0a00090c0a000d0a0094328693",
+      "headerHex": "03710000030602ffffffff000000800d0103020e03030403050306040705080309050a030b030c020d0298",
+      "payloadHex": "010a0015020a00ab3165211196082dc1d2070c030a0009040a00c8050a0004060a006305070a00ffffff080a0007090a000100030a0a00080b0a00090c0a000d0a00",
+      "crc": 2475045524,
+      "headerBytes": 43,
+      "blockBytes": 113,
+      "version": 3,
+      "type": 0,
+      "family": 3,
+      "familyVersion": 6,
+      "extension": 2,
+      "sessionId": 4294967295,
+      "timestampSeconds": 2147483648,
+      "profile": "f3v6",
+      "expected": [
+        {
+          "code": 1,
+          "dataHex": "0a0015",
+          "delta": 10,
+          "sum": 10.0,
+          "relative": 10.0,
+          "onset": 7.9,
+          "duration": 2.1
+        },
+        {
+          "code": 2,
+          "dataHex": "0a00ab3165211196082dc1d2070c",
+          "delta": 10,
+          "sum": 20.0,
+          "relative": 20.0,
+          "onset": 20.0,
+          "duration": null
+        },
+        {
+          "code": 3,
+          "dataHex": "0a0009",
+          "delta": 10,
+          "sum": 30.0,
+          "relative": 30.0,
+          "onset": 30.0,
+          "duration": null
+        },
+        {
+          "code": 4,
+          "dataHex": "0a00c8",
+          "delta": 10,
+          "sum": 40.0,
+          "relative": 40.0,
+          "onset": -160.0,
+          "duration": null
+        },
+        {
+          "code": 5,
+          "dataHex": "0a0004",
+          "delta": 10,
+          "sum": 50.0,
+          "relative": 50.0,
+          "onset": 46.0,
+          "duration": null
+        },
+        {
+          "code": 6,
+          "dataHex": "0a006305",
+          "delta": 10,
+          "sum": 60.0,
+          "relative": 60.0,
+          "onset": 55.0,
+          "duration": null
+        },
+        {
+          "code": 7,
+          "dataHex": "0a00ffffff",
+          "delta": 10,
+          "sum": 70.0,
+          "relative": 70.0,
+          "onset": -131255.0,
+          "duration": 131070.0
+        },
+        {
+          "code": 8,
+          "dataHex": "0a0007",
+          "delta": 10,
+          "sum": 80.0,
+          "relative": 80.0,
+          "onset": 73.0,
+          "duration": null
+        },
+        {
+          "code": 9,
+          "dataHex": "0a00010003",
+          "delta": 10,
+          "sum": 90.0,
+          "relative": 90.0,
+          "onset": 85.0,
+          "duration": 2.0
+        },
+        {
+          "code": 10,
+          "dataHex": "0a0008",
+          "delta": 10,
+          "sum": 100.0,
+          "relative": 100.0,
+          "onset": 92.0,
+          "duration": null
+        },
+        {
+          "code": 11,
+          "dataHex": "0a0009",
+          "delta": 10,
+          "sum": 110.0,
+          "relative": 110.0,
+          "onset": 101.0,
+          "duration": null
+        },
+        {
+          "code": 12,
+          "dataHex": "0a00",
+          "delta": 10,
+          "sum": 120.0,
+          "relative": 120.0,
+          "onset": 120.0,
+          "duration": null
+        },
+        {
+          "code": 13,
+          "dataHex": "0a00",
+          "delta": 10,
+          "sum": 130.0,
+          "relative": 130.0,
+          "onset": 130.0,
+          "duration": null
+        }
+      ]
+    },
+    "empty6": {
+      "hex": "03150000030602ffffffff00000080009fffffffff",
+      "headerHex": "03150000030602ffffffff00000080009f",
+      "payloadHex": "",
+      "crc": 4294967295,
+      "headerBytes": 17,
+      "blockBytes": 21,
+      "version": 3,
+      "type": 0,
+      "family": 3,
+      "familyVersion": 6,
+      "extension": 2,
+      "sessionId": 4294967295,
+      "timestampSeconds": 2147483648,
+      "profile": "f3v6",
+      "expected": []
+    },
+    "unknown-0": {
+      "hex": "03250000030602ffffffff0000008003010300020c02c6010a001500ffff0c0a00ddf6ceaf",
+      "headerHex": "03250000030602ffffffff0000008003010300020c02c6",
+      "payloadHex": "010a001500ffff0c0a00",
+      "crc": 2949576413,
+      "headerBytes": 23,
+      "blockBytes": 37,
+      "version": 3,
+      "type": 0,
+      "family": 3,
+      "familyVersion": 6,
+      "extension": 2,
+      "sessionId": 4294967295,
+      "timestampSeconds": 2147483648,
+      "profile": "f3v6",
+      "expected": [
+        {
+          "code": 1,
+          "dataHex": "0a0015",
+          "delta": 10,
+          "sum": 10.0,
+          "relative": 10.0,
+          "onset": 7.9,
+          "duration": 2.1
+        },
+        {
+          "code": 0,
+          "dataHex": "ffff",
+          "delta": null,
+          "sum": 10.0,
+          "relative": null,
+          "onset": null,
+          "duration": null
+        },
+        {
+          "code": 12,
+          "dataHex": "0a00",
+          "delta": 10,
+          "sum": 20.0,
+          "relative": null,
+          "onset": null,
+          "duration": null
+        }
+      ]
+    },
+    "unknown-14": {
+      "hex": "03250000030602ffffffff000000800301030e020c02d4010a00150effff0c0a00c945900c",
+      "headerHex": "03250000030602ffffffff000000800301030e020c02d4",
+      "payloadHex": "010a00150effff0c0a00",
+      "crc": 210781641,
+      "headerBytes": 23,
+      "blockBytes": 37,
+      "version": 3,
+      "type": 0,
+      "family": 3,
+      "familyVersion": 6,
+      "extension": 2,
+      "sessionId": 4294967295,
+      "timestampSeconds": 2147483648,
+      "profile": "f3v6",
+      "expected": [
+        {
+          "code": 1,
+          "dataHex": "0a0015",
+          "delta": 10,
+          "sum": 10.0,
+          "relative": 10.0,
+          "onset": 7.9,
+          "duration": 2.1
+        },
+        {
+          "code": 14,
+          "dataHex": "ffff",
+          "delta": null,
+          "sum": 10.0,
+          "relative": null,
+          "onset": null,
+          "duration": null
+        },
+        {
+          "code": 12,
+          "dataHex": "0a00",
+          "delta": 10,
+          "sum": 20.0,
+          "relative": null,
+          "onset": null,
+          "duration": null
+        }
+      ]
+    },
+    "unknown-15": {
+      "hex": "03250000030602ffffffff000000800301030f020c02d5010a00150fffff0c0a00858829c9",
+      "headerHex": "03250000030602ffffffff000000800301030f020c02d5",
+      "payloadHex": "010a00150fffff0c0a00",
+      "crc": 3374942341,
+      "headerBytes": 23,
+      "blockBytes": 37,
+      "version": 3,
+      "type": 0,
+      "family": 3,
+      "familyVersion": 6,
+      "extension": 2,
+      "sessionId": 4294967295,
+      "timestampSeconds": 2147483648,
+      "profile": "f3v6",
+      "expected": [
+        {
+          "code": 1,
+          "dataHex": "0a0015",
+          "delta": 10,
+          "sum": 10.0,
+          "relative": 10.0,
+          "onset": 7.9,
+          "duration": 2.1
+        },
+        {
+          "code": 15,
+          "dataHex": "ffff",
+          "delta": null,
+          "sum": 10.0,
+          "relative": null,
+          "onset": null,
+          "duration": null
+        },
+        {
+          "code": 12,
+          "dataHex": "0a00",
+          "delta": 10,
+          "sum": 20.0,
+          "relative": null,
+          "onset": null,
+          "duration": null
+        }
+      ]
+    },
+    "unknown-112": {
+      "hex": "03250000030602ffffffff0000008003010370020c0236010a001570ffff0c0a001605fea2",
+      "headerHex": "03250000030602ffffffff0000008003010370020c0236",
+      "payloadHex": "010a001570ffff0c0a00",
+      "crc": 2734556438,
+      "headerBytes": 23,
+      "blockBytes": 37,
+      "version": 3,
+      "type": 0,
+      "family": 3,
+      "familyVersion": 6,
+      "extension": 2,
+      "sessionId": 4294967295,
+      "timestampSeconds": 2147483648,
+      "profile": "f3v6",
+      "expected": [
+        {
+          "code": 1,
+          "dataHex": "0a0015",
+          "delta": 10,
+          "sum": 10.0,
+          "relative": 10.0,
+          "onset": 7.9,
+          "duration": 2.1
+        },
+        {
+          "code": 112,
+          "dataHex": "ffff",
+          "delta": null,
+          "sum": 10.0,
+          "relative": null,
+          "onset": null,
+          "duration": null
+        },
+        {
+          "code": 12,
+          "dataHex": "0a00",
+          "delta": 10,
+          "sum": 20.0,
+          "relative": null,
+          "onset": null,
+          "duration": null
+        }
+      ]
+    },
+    "zeroUnknown6": {
+      "hex": "03230000030602ffffffff0000008003010370000d0233010a0015700d0a0008c07b80",
+      "headerHex": "03230000030602ffffffff0000008003010370000d0233",
+      "payloadHex": "010a0015700d0a00",
+      "crc": 2155593736,
+      "headerBytes": 23,
+      "blockBytes": 35,
+      "version": 3,
+      "type": 0,
+      "family": 3,
+      "familyVersion": 6,
+      "extension": 2,
+      "sessionId": 4294967295,
+      "timestampSeconds": 2147483648,
+      "profile": "f3v6",
+      "expected": [
+        {
+          "code": 1,
+          "dataHex": "0a0015",
+          "delta": 10,
+          "sum": 10.0,
+          "relative": 10.0,
+          "onset": 7.9,
+          "duration": 2.1
+        },
+        {
+          "code": 112,
+          "dataHex": "",
+          "delta": null,
+          "sum": 10.0,
+          "relative": null,
+          "onset": null,
+          "duration": null
+        },
+        {
+          "code": 13,
+          "dataHex": "0a00",
+          "delta": 10,
+          "sum": 20.0,
+          "relative": null,
+          "onset": null,
+          "duration": null
+        }
+      ]
+    },
+    "duration6": {
+      "hex": "036d0000030602ffffffff0000008002070509051307ffff0000ff0900000000ff0700000100ff0900000100ff070000ff00ff090000ff00ff0700000001ff0900000001ff070000ff7fff090000ff7fff0700000080ff0900000080ff070000ffffff090000ffffff96c374f6",
+      "headerHex": "036d0000030602ffffffff00000080020705090513",
+      "payloadHex": "07ffff0000ff0900000000ff0700000100ff0900000100ff070000ff00ff090000ff00ff0700000001ff0900000001ff070000ff7fff090000ff7fff0700000080ff0900000080ff070000ffffff090000ffffff",
+      "crc": 4134847382,
+      "headerBytes": 21,
+      "blockBytes": 109,
+      "version": 3,
+      "type": 0,
+      "family": 3,
+      "familyVersion": 6,
+      "extension": 2,
+      "sessionId": 4294967295,
+      "timestampSeconds": 2147483648,
+      "profile": "f3v6",
+      "expected": [
+        {
+          "code": 7,
+          "dataHex": "ffff0000ff",
+          "delta": 65535,
+          "sum": 65535.0,
+          "relative": 65535.0,
+          "onset": 65280.0,
+          "duration": 0.0
+        },
+        {
+          "code": 9,
+          "dataHex": "00000000ff",
+          "delta": 0,
+          "sum": 65535.0,
+          "relative": 65535.0,
+          "onset": 65280.0,
+          "duration": 0.0
+        },
+        {
+          "code": 7,
+          "dataHex": "00000100ff",
+          "delta": 0,
+          "sum": 65535.0,
+          "relative": 65535.0,
+          "onset": 65278.0,
+          "duration": 2.0
+        },
+        {
+          "code": 9,
+          "dataHex": "00000100ff",
+          "delta": 0,
+          "sum": 65535.0,
+          "relative": 65535.0,
+          "onset": 65278.0,
+          "duration": 2.0
+        },
+        {
+          "code": 7,
+          "dataHex": "0000ff00ff",
+          "delta": 0,
+          "sum": 65535.0,
+          "relative": 65535.0,
+          "onset": 64770.0,
+          "duration": 510.0
+        },
+        {
+          "code": 9,
+          "dataHex": "0000ff00ff",
+          "delta": 0,
+          "sum": 65535.0,
+          "relative": 65535.0,
+          "onset": 64770.0,
+          "duration": 510.0
+        },
+        {
+          "code": 7,
+          "dataHex": "00000001ff",
+          "delta": 0,
+          "sum": 65535.0,
+          "relative": 65535.0,
+          "onset": 64768.0,
+          "duration": 512.0
+        },
+        {
+          "code": 9,
+          "dataHex": "00000001ff",
+          "delta": 0,
+          "sum": 65535.0,
+          "relative": 65535.0,
+          "onset": 64768.0,
+          "duration": 512.0
+        },
+        {
+          "code": 7,
+          "dataHex": "0000ff7fff",
+          "delta": 0,
+          "sum": 65535.0,
+          "relative": 65535.0,
+          "onset": -254.0,
+          "duration": 65534.0
+        },
+        {
+          "code": 9,
+          "dataHex": "0000ff7fff",
+          "delta": 0,
+          "sum": 65535.0,
+          "relative": 65535.0,
+          "onset": -254.0,
+          "duration": 65534.0
+        },
+        {
+          "code": 7,
+          "dataHex": "00000080ff",
+          "delta": 0,
+          "sum": 65535.0,
+          "relative": 65535.0,
+          "onset": -256.0,
+          "duration": 65536.0
+        },
+        {
+          "code": 9,
+          "dataHex": "00000080ff",
+          "delta": 0,
+          "sum": 65535.0,
+          "relative": 65535.0,
+          "onset": -256.0,
+          "duration": 65536.0
+        },
+        {
+          "code": 7,
+          "dataHex": "0000ffffff",
+          "delta": 0,
+          "sum": 65535.0,
+          "relative": 65535.0,
+          "onset": -65790.0,
+          "duration": 131070.0
+        },
+        {
+          "code": 9,
+          "dataHex": "0000ffffff",
+          "delta": 0,
+          "sum": 65535.0,
+          "relative": 65535.0,
+          "onset": -65790.0,
+          "duration": 131070.0
+        }
+      ]
+    },
+    "shortStats6": {
+      "hex": "03250000030602ffffffff0000008001020dbf020a00ab3165211196082dc1d20711129702",
+      "headerHex": "03250000030602ffffffff0000008001020dbf",
+      "payloadHex": "020a00ab3165211196082dc1d207",
+      "crc": 43454993,
+      "headerBytes": 19,
+      "blockBytes": 37,
+      "version": 3,
+      "type": 0,
+      "family": 3,
+      "familyVersion": 6,
+      "extension": 2,
+      "sessionId": 4294967295,
+      "timestampSeconds": 2147483648,
+      "profile": "f3v6",
+      "expected": [
+        {
+          "code": 2,
+          "dataHex": "0a00ab3165211196082dc1d207",
+          "delta": 10,
+          "sum": 10.0,
+          "relative": 10.0,
+          "onset": 10.0,
+          "duration": null
+        }
+      ]
+    },
+    "shortHypopnea6": {
+      "hex": "031b0000030602ffffffff00000080010603af060a00059dcc3156",
+      "headerHex": "031b0000030602ffffffff00000080010603af",
+      "payloadHex": "060a0005",
+      "crc": 1446104221,
+      "headerBytes": 19,
+      "blockBytes": 27,
+      "version": 3,
+      "type": 0,
+      "family": 3,
+      "familyVersion": 6,
+      "extension": 2,
+      "sessionId": 4294967295,
+      "timestampSeconds": 2147483648,
+      "profile": "f3v6",
+      "expected": [
+        {
+          "code": 6,
+          "dataHex": "0a0005",
+          "delta": 10,
+          "sum": 10.0,
+          "relative": 10.0,
+          "onset": 10.0,
+          "duration": null
+        }
+      ]
+    },
+    "shortPb6": {
+      "hex": "031c0000030602ffffffff00000080010704b2070a00010081f4feee",
+      "headerHex": "031c0000030602ffffffff00000080010704b2",
+      "payloadHex": "070a000100",
+      "crc": 4009686145,
+      "headerBytes": 19,
+      "blockBytes": 28,
+      "version": 3,
+      "type": 0,
+      "family": 3,
+      "familyVersion": 6,
+      "extension": 2,
+      "sessionId": 4294967295,
+      "timestampSeconds": 2147483648,
+      "profile": "f3v6",
+      "expected": [
+        {
+          "code": 7,
+          "dataHex": "0a000100",
+          "delta": 10,
+          "sum": 10.0,
+          "relative": 10.0,
+          "onset": 10.0,
+          "duration": null
+        }
+      ]
+    },
+    "shortAlarm6": {
+      "hex": "03190000030602ffffffff00000080010c01b10c016b22d80c",
+      "headerHex": "03190000030602ffffffff00000080010c01b1",
+      "payloadHex": "0c01",
+      "crc": 215491179,
+      "headerBytes": 19,
+      "blockBytes": 25,
+      "version": 3,
+      "type": 0,
+      "family": 3,
+      "familyVersion": 6,
+      "extension": 2,
+      "sessionId": 4294967295,
+      "timestampSeconds": 2147483648,
+      "profile": "f3v6",
+      "expected": [
+        {
+          "code": 12,
+          "dataHex": "01",
+          "delta": null,
+          "sum": 0.0,
+          "relative": null,
+          "onset": null,
+          "duration": null
+        }
+      ]
+    },
+    "shortInactive6": {
+      "hex": "03190000030602ffffffff00000080010e01b30e0171edc29e",
+      "headerHex": "03190000030602ffffffff00000080010e01b3",
+      "payloadHex": "0e01",
+      "crc": 2663574897,
+      "headerBytes": 19,
+      "blockBytes": 25,
+      "version": 3,
+      "type": 0,
+      "family": 3,
+      "familyVersion": 6,
+      "extension": 2,
+      "sessionId": 4294967295,
+      "timestampSeconds": 2147483648,
+      "profile": "f3v6",
+      "expected": [
+        {
+          "code": 14,
+          "dataHex": "01",
+          "delta": null,
+          "sum": 0.0,
+          "relative": null,
+          "onset": null,
+          "duration": null
+        }
+      ]
+    },
+    "suffix6": {
+      "hex": "03360000030602ffffffff0000008003010502100c03ea010a0015fefd020a00ab3165211196082dc1d2070cfcfb0c0a00fa7d309e5d",
+      "headerHex": "03360000030602ffffffff0000008003010502100c03ea",
+      "payloadHex": "010a0015fefd020a00ab3165211196082dc1d2070cfcfb0c0a00fa",
+      "crc": 1570648189,
+      "headerBytes": 23,
+      "blockBytes": 54,
+      "version": 3,
+      "type": 0,
+      "family": 3,
+      "familyVersion": 6,
+      "extension": 2,
+      "sessionId": 4294967295,
+      "timestampSeconds": 2147483648,
+      "profile": "f3v6",
+      "expected": [
+        {
+          "code": 1,
+          "dataHex": "0a0015fefd",
+          "delta": 10,
+          "sum": 10.0,
+          "relative": 10.0,
+          "onset": 7.9,
+          "duration": 2.1
+        },
+        {
+          "code": 2,
+          "dataHex": "0a00ab3165211196082dc1d2070cfcfb",
+          "delta": 10,
+          "sum": 20.0,
+          "relative": 20.0,
+          "onset": 20.0,
+          "duration": null
+        },
+        {
+          "code": 12,
+          "dataHex": "0a00fa",
+          "delta": 10,
+          "sum": 30.0,
+          "relative": 30.0,
+          "onset": 30.0,
+          "duration": null
+        }
+      ]
+    },
+    "missingMap6": {
+      "hex": "031a0000030602ffffffff00000080010d02b40c0a0049106c91",
+      "headerHex": "031a0000030602ffffffff00000080010d02b4",
+      "payloadHex": "0c0a00",
+      "crc": 2439778377,
+      "headerBytes": 19,
+      "blockBytes": 26,
+      "version": 3,
+      "type": 0,
+      "family": 3,
+      "familyVersion": 6,
+      "extension": 2,
+      "sessionId": 4294967295,
+      "timestampSeconds": 2147483648,
+      "profile": "f3v6",
+      "expected": [
+        {
+          "code": 12,
+          "dataHex": "0a00",
+          "delta": 10,
+          "sum": 10.0,
+          "relative": 10.0,
+          "onset": 10.0,
+          "duration": null
+        }
+      ]
+    },
+    "duplicateMap6": {
+      "hex": "031c0000030602ffffffff00000080020c020c02c40c0a0049106c91",
+      "headerHex": "031c0000030602ffffffff00000080020c020c02c4",
+      "payloadHex": "0c0a00",
+      "crc": 2439778377,
+      "headerBytes": 21,
+      "blockBytes": 28,
+      "version": 3,
+      "type": 0,
+      "family": 3,
+      "familyVersion": 6,
+      "extension": 2,
+      "sessionId": 4294967295,
+      "timestampSeconds": 2147483648,
+      "profile": "f3v6",
+      "expected": [
+        {
+          "code": 12,
+          "dataHex": "0a00",
+          "delta": 10,
+          "sum": 10.0,
+          "relative": 10.0,
+          "onset": 10.0,
+          "duration": null
+        }
+      ]
+    }
+  },
+  "intervalScalarTruth": [
+    [
+      {
+        "alarmApnea": false,
+        "alarmDisconnect": false,
+        "alarmLowMv": false,
+        "alarmLowPressure": false,
+        "alarmUnknown": 0
+      },
+      {
+        "alarmApnea": true,
+        "alarmDisconnect": false,
+        "alarmLowMv": false,
+        "alarmLowPressure": false,
+        "alarmUnknown": 0
+      },
+      {
+        "alarmApnea": false,
+        "alarmDisconnect": true,
+        "alarmLowMv": false,
+        "alarmLowPressure": false,
+        "alarmUnknown": 0
+      },
+      {
+        "alarmApnea": true,
+        "alarmDisconnect": true,
+        "alarmLowMv": false,
+        "alarmLowPressure": false,
+        "alarmUnknown": 0
+      },
+      {
+        "alarmApnea": false,
+        "alarmDisconnect": false,
+        "alarmLowMv": true,
+        "alarmLowPressure": false,
+        "alarmUnknown": 0
+      },
+      {
+        "alarmApnea": true,
+        "alarmDisconnect": false,
+        "alarmLowMv": true,
+        "alarmLowPressure": false,
+        "alarmUnknown": 0
+      },
+      {
+        "alarmApnea": false,
+        "alarmDisconnect": true,
+        "alarmLowMv": true,
+        "alarmLowPressure": false,
+        "alarmUnknown": 0
+      },
+      {
+        "alarmApnea": true,
+        "alarmDisconnect": true,
+        "alarmLowMv": true,
+        "alarmLowPressure": false,
+        "alarmUnknown": 0
+      },
+      {
+        "alarmApnea": false,
+        "alarmDisconnect": false,
+        "alarmLowMv": false,
+        "alarmLowPressure": true,
+        "alarmUnknown": 0
+      },
+      {
+        "alarmApnea": true,
+        "alarmDisconnect": false,
+        "alarmLowMv": false,
+        "alarmLowPressure": true,
+        "alarmUnknown": 0
+      },
+      {
+        "alarmApnea": false,
+        "alarmDisconnect": true,
+        "alarmLowMv": false,
+        "alarmLowPressure": true,
+        "alarmUnknown": 0
+      },
+      {
+        "alarmApnea": true,
+        "alarmDisconnect": true,
+        "alarmLowMv": false,
+        "alarmLowPressure": true,
+        "alarmUnknown": 0
+      },
+      {
+        "alarmApnea": false,
+        "alarmDisconnect": false,
+        "alarmLowMv": true,
+        "alarmLowPressure": true,
+        "alarmUnknown": 0
+      },
+      {
+        "alarmApnea": true,
+        "alarmDisconnect": false,
+        "alarmLowMv": true,
+        "alarmLowPressure": true,
+        "alarmUnknown": 0
+      },
+      {
+        "alarmApnea": false,
+        "alarmDisconnect": true,
+        "alarmLowMv": true,
+        "alarmLowPressure": true,
+        "alarmUnknown": 0
+      },
+      {
+        "alarmApnea": true,
+        "alarmDisconnect": true,
+        "alarmLowMv": true,
+        "alarmLowPressure": true,
+        "alarmUnknown": 0
+      },
+      {
+        "alarmApnea": false,
+        "alarmDisconnect": false,
+        "alarmLowMv": false,
+        "alarmLowPressure": false,
+        "alarmUnknown": 16
+      },
+      {
+        "alarmApnea": true,
+        "alarmDisconnect": false,
+        "alarmLowMv": false,
+        "alarmLowPressure": false,
+        "alarmUnknown": 16
+      },
+      {
+        "alarmApnea": false,
+        "alarmDisconnect": true,
+        "alarmLowMv": false,
+        "alarmLowPressure": false,
+        "alarmUnknown": 16
+      },
+      {
+        "alarmApnea": true,
+        "alarmDisconnect": true,
+        "alarmLowMv": false,
+        "alarmLowPressure": false,
+        "alarmUnknown": 16
+      },
+      {
+        "alarmApnea": false,
+        "alarmDisconnect": false,
+        "alarmLowMv": true,
+        "alarmLowPressure": false,
+        "alarmUnknown": 16
+      },
+      {
+        "alarmApnea": true,
+        "alarmDisconnect": false,
+        "alarmLowMv": true,
+        "alarmLowPressure": false,
+        "alarmUnknown": 16
+      },
+      {
+        "alarmApnea": false,
+        "alarmDisconnect": true,
+        "alarmLowMv": true,
+        "alarmLowPressure": false,
+        "alarmUnknown": 16
+      },
+      {
+        "alarmApnea": true,
+        "alarmDisconnect": true,
+        "alarmLowMv": true,
+        "alarmLowPressure": false,
+        "alarmUnknown": 16
+      },
+      {
+        "alarmApnea": false,
+        "alarmDisconnect": false,
+        "alarmLowMv": false,
+        "alarmLowPressure": true,
+        "alarmUnknown": 16
+      },
+      {
+        "alarmApnea": true,
+        "alarmDisconnect": false,
+        "alarmLowMv": false,
+        "alarmLowPressure": true,
+        "alarmUnknown": 16
+      },
+      {
+        "alarmApnea": false,
+        "alarmDisconnect": true,
+        "alarmLowMv": false,
+        "alarmLowPressure": true,
+        "alarmUnknown": 16
+      },
+      {
+        "alarmApnea": true,
+        "alarmDisconnect": true,
+        "alarmLowMv": false,
+        "alarmLowPressure": true,
+        "alarmUnknown": 16
+      },
+      {
+        "alarmApnea": false,
+        "alarmDisconnect": false,
+        "alarmLowMv": true,
+        "alarmLowPressure": true,
+        "alarmUnknown": 16
+      },
+      {
+        "alarmApnea": true,
+        "alarmDisconnect": false,
+        "alarmLowMv": true,
+        "alarmLowPressure": true,
+        "alarmUnknown": 16
+      },
+      {
+        "alarmApnea": false,
+        "alarmDisconnect": true,
+        "alarmLowMv": true,
+        "alarmLowPressure": true,
+        "alarmUnknown": 16
+      },
+      {
+        "alarmApnea": true,
+        "alarmDisconnect": true,
+        "alarmLowMv": true,
+        "alarmLowPressure": true,
+        "alarmUnknown": 16
+      },
+      {
+        "alarmApnea": false,
+        "alarmDisconnect": false,
+        "alarmLowMv": false,
+        "alarmLowPressure": false,
+        "alarmUnknown": 32
+      },
+      {
+        "alarmApnea": true,
+        "alarmDisconnect": false,
+        "alarmLowMv": false,
+        "alarmLowPressure": false,
+        "alarmUnknown": 32
+      },
+      {
+        "alarmApnea": false,
+        "alarmDisconnect": true,
+        "alarmLowMv": false,
+        "alarmLowPressure": false,
+        "alarmUnknown": 32
+      },
+      {
+        "alarmApnea": true,
+        "alarmDisconnect": true,
+        "alarmLowMv": false,
+        "alarmLowPressure": false,
+        "alarmUnknown": 32
+      },
+      {
+        "alarmApnea": false,
+        "alarmDisconnect": false,
+        "alarmLowMv": true,
+        "alarmLowPressure": false,
+        "alarmUnknown": 32
+      },
+      {
+        "alarmApnea": true,
+        "alarmDisconnect": false,
+        "alarmLowMv": true,
+        "alarmLowPressure": false,
+        "alarmUnknown": 32
+      },
+      {
+        "alarmApnea": false,
+        "alarmDisconnect": true,
+        "alarmLowMv": true,
+        "alarmLowPressure": false,
+        "alarmUnknown": 32
+      },
+      {
+        "alarmApnea": true,
+        "alarmDisconnect": true,
+        "alarmLowMv": true,
+        "alarmLowPressure": false,
+        "alarmUnknown": 32
+      },
+      {
+        "alarmApnea": false,
+        "alarmDisconnect": false,
+        "alarmLowMv": false,
+        "alarmLowPressure": true,
+        "alarmUnknown": 32
+      },
+      {
+        "alarmApnea": true,
+        "alarmDisconnect": false,
+        "alarmLowMv": false,
+        "alarmLowPressure": true,
+        "alarmUnknown": 32
+      },
+      {
+        "alarmApnea": false,
+        "alarmDisconnect": true,
+        "alarmLowMv": false,
+        "alarmLowPressure": true,
+        "alarmUnknown": 32
+      },
+      {
+        "alarmApnea": true,
+        "alarmDisconnect": true,
+        "alarmLowMv": false,
+        "alarmLowPressure": true,
+        "alarmUnknown": 32
+      },
+      {
+        "alarmApnea": false,
+        "alarmDisconnect": false,
+        "alarmLowMv": true,
+        "alarmLowPressure": true,
+        "alarmUnknown": 32
+      },
+      {
+        "alarmApnea": true,
+        "alarmDisconnect": false,
+        "alarmLowMv": true,
+        "alarmLowPressure": true,
+        "alarmUnknown": 32
+      },
+      {
+        "alarmApnea": false,
+        "alarmDisconnect": true,
+        "alarmLowMv": true,
+        "alarmLowPressure": true,
+        "alarmUnknown": 32
+      },
+      {
+        "alarmApnea": true,
+        "alarmDisconnect": true,
+        "alarmLowMv": true,
+        "alarmLowPressure": true,
+        "alarmUnknown": 32
+      },
+      {
+        "alarmApnea": false,
+        "alarmDisconnect": false,
+        "alarmLowMv": false,
+        "alarmLowPressure": false,
+        "alarmUnknown": 48
+      },
+      {
+        "alarmApnea": true,
+        "alarmDisconnect": false,
+        "alarmLowMv": false,
+        "alarmLowPressure": false,
+        "alarmUnknown": 48
+      },
+      {
+        "alarmApnea": false,
+        "alarmDisconnect": true,
+        "alarmLowMv": false,
+        "alarmLowPressure": false,
+        "alarmUnknown": 48
+      },
+      {
+        "alarmApnea": true,
+        "alarmDisconnect": true,
+        "alarmLowMv": false,
+        "alarmLowPressure": false,
+        "alarmUnknown": 48
+      },
+      {
+        "alarmApnea": false,
+        "alarmDisconnect": false,
+        "alarmLowMv": true,
+        "alarmLowPressure": false,
+        "alarmUnknown": 48
+      },
+      {
+        "alarmApnea": true,
+        "alarmDisconnect": false,
+        "alarmLowMv": true,
+        "alarmLowPressure": false,
+        "alarmUnknown": 48
+      },
+      {
+        "alarmApnea": false,
+        "alarmDisconnect": true,
+        "alarmLowMv": true,
+        "alarmLowPressure": false,
+        "alarmUnknown": 48
+      },
+      {
+        "alarmApnea": true,
+        "alarmDisconnect": true,
+        "alarmLowMv": true,
+        "alarmLowPressure": false,
+        "alarmUnknown": 48
+      },
+      {
+        "alarmApnea": false,
+        "alarmDisconnect": false,
+        "alarmLowMv": false,
+        "alarmLowPressure": true,
+        "alarmUnknown": 48
+      },
+      {
+        "alarmApnea": true,
+        "alarmDisconnect": false,
+        "alarmLowMv": false,
+        "alarmLowPressure": true,
+        "alarmUnknown": 48
+      },
+      {
+        "alarmApnea": false,
+        "alarmDisconnect": true,
+        "alarmLowMv": false,
+        "alarmLowPressure": true,
+        "alarmUnknown": 48
+      },
+      {
+        "alarmApnea": true,
+        "alarmDisconnect": true,
+        "alarmLowMv": false,
+        "alarmLowPressure": true,
+        "alarmUnknown": 48
+      },
+      {
+        "alarmApnea": false,
+        "alarmDisconnect": false,
+        "alarmLowMv": true,
+        "alarmLowPressure": true,
+        "alarmUnknown": 48
+      },
+      {
+        "alarmApnea": true,
+        "alarmDisconnect": false,
+        "alarmLowMv": true,
+        "alarmLowPressure": true,
+        "alarmUnknown": 48
+      },
+      {
+        "alarmApnea": false,
+        "alarmDisconnect": true,
+        "alarmLowMv": true,
+        "alarmLowPressure": true,
+        "alarmUnknown": 48
+      },
+      {
+        "alarmApnea": true,
+        "alarmDisconnect": true,
+        "alarmLowMv": true,
+        "alarmLowPressure": true,
+        "alarmUnknown": 48
+      },
+      {
+        "alarmApnea": false,
+        "alarmDisconnect": false,
+        "alarmLowMv": false,
+        "alarmLowPressure": false,
+        "alarmUnknown": 64
+      },
+      {
+        "alarmApnea": true,
+        "alarmDisconnect": false,
+        "alarmLowMv": false,
+        "alarmLowPressure": false,
+        "alarmUnknown": 64
+      },
+      {
+        "alarmApnea": false,
+        "alarmDisconnect": true,
+        "alarmLowMv": false,
+        "alarmLowPressure": false,
+        "alarmUnknown": 64
+      },
+      {
+        "alarmApnea": true,
+        "alarmDisconnect": true,
+        "alarmLowMv": false,
+        "alarmLowPressure": false,
+        "alarmUnknown": 64
+      },
+      {
+        "alarmApnea": false,
+        "alarmDisconnect": false,
+        "alarmLowMv": true,
+        "alarmLowPressure": false,
+        "alarmUnknown": 64
+      },
+      {
+        "alarmApnea": true,
+        "alarmDisconnect": false,
+        "alarmLowMv": true,
+        "alarmLowPressure": false,
+        "alarmUnknown": 64
+      },
+      {
+        "alarmApnea": false,
+        "alarmDisconnect": true,
+        "alarmLowMv": true,
+        "alarmLowPressure": false,
+        "alarmUnknown": 64
+      },
+      {
+        "alarmApnea": true,
+        "alarmDisconnect": true,
+        "alarmLowMv": true,
+        "alarmLowPressure": false,
+        "alarmUnknown": 64
+      },
+      {
+        "alarmApnea": false,
+        "alarmDisconnect": false,
+        "alarmLowMv": false,
+        "alarmLowPressure": true,
+        "alarmUnknown": 64
+      },
+      {
+        "alarmApnea": true,
+        "alarmDisconnect": false,
+        "alarmLowMv": false,
+        "alarmLowPressure": true,
+        "alarmUnknown": 64
+      },
+      {
+        "alarmApnea": false,
+        "alarmDisconnect": true,
+        "alarmLowMv": false,
+        "alarmLowPressure": true,
+        "alarmUnknown": 64
+      },
+      {
+        "alarmApnea": true,
+        "alarmDisconnect": true,
+        "alarmLowMv": false,
+        "alarmLowPressure": true,
+        "alarmUnknown": 64
+      },
+      {
+        "alarmApnea": false,
+        "alarmDisconnect": false,
+        "alarmLowMv": true,
+        "alarmLowPressure": true,
+        "alarmUnknown": 64
+      },
+      {
+        "alarmApnea": true,
+        "alarmDisconnect": false,
+        "alarmLowMv": true,
+        "alarmLowPressure": true,
+        "alarmUnknown": 64
+      },
+      {
+        "alarmApnea": false,
+        "alarmDisconnect": true,
+        "alarmLowMv": true,
+        "alarmLowPressure": true,
+        "alarmUnknown": 64
+      },
+      {
+        "alarmApnea": true,
+        "alarmDisconnect": true,
+        "alarmLowMv": true,
+        "alarmLowPressure": true,
+        "alarmUnknown": 64
+      },
+      {
+        "alarmApnea": false,
+        "alarmDisconnect": false,
+        "alarmLowMv": false,
+        "alarmLowPressure": false,
+        "alarmUnknown": 80
+      },
+      {
+        "alarmApnea": true,
+        "alarmDisconnect": false,
+        "alarmLowMv": false,
+        "alarmLowPressure": false,
+        "alarmUnknown": 80
+      },
+      {
+        "alarmApnea": false,
+        "alarmDisconnect": true,
+        "alarmLowMv": false,
+        "alarmLowPressure": false,
+        "alarmUnknown": 80
+      },
+      {
+        "alarmApnea": true,
+        "alarmDisconnect": true,
+        "alarmLowMv": false,
+        "alarmLowPressure": false,
+        "alarmUnknown": 80
+      },
+      {
+        "alarmApnea": false,
+        "alarmDisconnect": false,
+        "alarmLowMv": true,
+        "alarmLowPressure": false,
+        "alarmUnknown": 80
+      },
+      {
+        "alarmApnea": true,
+        "alarmDisconnect": false,
+        "alarmLowMv": true,
+        "alarmLowPressure": false,
+        "alarmUnknown": 80
+      },
+      {
+        "alarmApnea": false,
+        "alarmDisconnect": true,
+        "alarmLowMv": true,
+        "alarmLowPressure": false,
+        "alarmUnknown": 80
+      },
+      {
+        "alarmApnea": true,
+        "alarmDisconnect": true,
+        "alarmLowMv": true,
+        "alarmLowPressure": false,
+        "alarmUnknown": 80
+      },
+      {
+        "alarmApnea": false,
+        "alarmDisconnect": false,
+        "alarmLowMv": false,
+        "alarmLowPressure": true,
+        "alarmUnknown": 80
+      },
+      {
+        "alarmApnea": true,
+        "alarmDisconnect": false,
+        "alarmLowMv": false,
+        "alarmLowPressure": true,
+        "alarmUnknown": 80
+      },
+      {
+        "alarmApnea": false,
+        "alarmDisconnect": true,
+        "alarmLowMv": false,
+        "alarmLowPressure": true,
+        "alarmUnknown": 80
+      },
+      {
+        "alarmApnea": true,
+        "alarmDisconnect": true,
+        "alarmLowMv": false,
+        "alarmLowPressure": true,
+        "alarmUnknown": 80
+      },
+      {
+        "alarmApnea": false,
+        "alarmDisconnect": false,
+        "alarmLowMv": true,
+        "alarmLowPressure": true,
+        "alarmUnknown": 80
+      },
+      {
+        "alarmApnea": true,
+        "alarmDisconnect": false,
+        "alarmLowMv": true,
+        "alarmLowPressure": true,
+        "alarmUnknown": 80
+      },
+      {
+        "alarmApnea": false,
+        "alarmDisconnect": true,
+        "alarmLowMv": true,
+        "alarmLowPressure": true,
+        "alarmUnknown": 80
+      },
+      {
+        "alarmApnea": true,
+        "alarmDisconnect": true,
+        "alarmLowMv": true,
+        "alarmLowPressure": true,
+        "alarmUnknown": 80
+      },
+      {
+        "alarmApnea": false,
+        "alarmDisconnect": false,
+        "alarmLowMv": false,
+        "alarmLowPressure": false,
+        "alarmUnknown": 96
+      },
+      {
+        "alarmApnea": true,
+        "alarmDisconnect": false,
+        "alarmLowMv": false,
+        "alarmLowPressure": false,
+        "alarmUnknown": 96
+      },
+      {
+        "alarmApnea": false,
+        "alarmDisconnect": true,
+        "alarmLowMv": false,
+        "alarmLowPressure": false,
+        "alarmUnknown": 96
+      },
+      {
+        "alarmApnea": true,
+        "alarmDisconnect": true,
+        "alarmLowMv": false,
+        "alarmLowPressure": false,
+        "alarmUnknown": 96
+      },
+      {
+        "alarmApnea": false,
+        "alarmDisconnect": false,
+        "alarmLowMv": true,
+        "alarmLowPressure": false,
+        "alarmUnknown": 96
+      },
+      {
+        "alarmApnea": true,
+        "alarmDisconnect": false,
+        "alarmLowMv": true,
+        "alarmLowPressure": false,
+        "alarmUnknown": 96
+      },
+      {
+        "alarmApnea": false,
+        "alarmDisconnect": true,
+        "alarmLowMv": true,
+        "alarmLowPressure": false,
+        "alarmUnknown": 96
+      },
+      {
+        "alarmApnea": true,
+        "alarmDisconnect": true,
+        "alarmLowMv": true,
+        "alarmLowPressure": false,
+        "alarmUnknown": 96
+      },
+      {
+        "alarmApnea": false,
+        "alarmDisconnect": false,
+        "alarmLowMv": false,
+        "alarmLowPressure": true,
+        "alarmUnknown": 96
+      },
+      {
+        "alarmApnea": true,
+        "alarmDisconnect": false,
+        "alarmLowMv": false,
+        "alarmLowPressure": true,
+        "alarmUnknown": 96
+      },
+      {
+        "alarmApnea": false,
+        "alarmDisconnect": true,
+        "alarmLowMv": false,
+        "alarmLowPressure": true,
+        "alarmUnknown": 96
+      },
+      {
+        "alarmApnea": true,
+        "alarmDisconnect": true,
+        "alarmLowMv": false,
+        "alarmLowPressure": true,
+        "alarmUnknown": 96
+      },
+      {
+        "alarmApnea": false,
+        "alarmDisconnect": false,
+        "alarmLowMv": true,
+        "alarmLowPressure": true,
+        "alarmUnknown": 96
+      },
+      {
+        "alarmApnea": true,
+        "alarmDisconnect": false,
+        "alarmLowMv": true,
+        "alarmLowPressure": true,
+        "alarmUnknown": 96
+      },
+      {
+        "alarmApnea": false,
+        "alarmDisconnect": true,
+        "alarmLowMv": true,
+        "alarmLowPressure": true,
+        "alarmUnknown": 96
+      },
+      {
+        "alarmApnea": true,
+        "alarmDisconnect": true,
+        "alarmLowMv": true,
+        "alarmLowPressure": true,
+        "alarmUnknown": 96
+      },
+      {
+        "alarmApnea": false,
+        "alarmDisconnect": false,
+        "alarmLowMv": false,
+        "alarmLowPressure": false,
+        "alarmUnknown": 112
+      },
+      {
+        "alarmApnea": true,
+        "alarmDisconnect": false,
+        "alarmLowMv": false,
+        "alarmLowPressure": false,
+        "alarmUnknown": 112
+      },
+      {
+        "alarmApnea": false,
+        "alarmDisconnect": true,
+        "alarmLowMv": false,
+        "alarmLowPressure": false,
+        "alarmUnknown": 112
+      },
+      {
+        "alarmApnea": true,
+        "alarmDisconnect": true,
+        "alarmLowMv": false,
+        "alarmLowPressure": false,
+        "alarmUnknown": 112
+      },
+      {
+        "alarmApnea": false,
+        "alarmDisconnect": false,
+        "alarmLowMv": true,
+        "alarmLowPressure": false,
+        "alarmUnknown": 112
+      },
+      {
+        "alarmApnea": true,
+        "alarmDisconnect": false,
+        "alarmLowMv": true,
+        "alarmLowPressure": false,
+        "alarmUnknown": 112
+      },
+      {
+        "alarmApnea": false,
+        "alarmDisconnect": true,
+        "alarmLowMv": true,
+        "alarmLowPressure": false,
+        "alarmUnknown": 112
+      },
+      {
+        "alarmApnea": true,
+        "alarmDisconnect": true,
+        "alarmLowMv": true,
+        "alarmLowPressure": false,
+        "alarmUnknown": 112
+      },
+      {
+        "alarmApnea": false,
+        "alarmDisconnect": false,
+        "alarmLowMv": false,
+        "alarmLowPressure": true,
+        "alarmUnknown": 112
+      },
+      {
+        "alarmApnea": true,
+        "alarmDisconnect": false,
+        "alarmLowMv": false,
+        "alarmLowPressure": true,
+        "alarmUnknown": 112
+      },
+      {
+        "alarmApnea": false,
+        "alarmDisconnect": true,
+        "alarmLowMv": false,
+        "alarmLowPressure": true,
+        "alarmUnknown": 112
+      },
+      {
+        "alarmApnea": true,
+        "alarmDisconnect": true,
+        "alarmLowMv": false,
+        "alarmLowPressure": true,
+        "alarmUnknown": 112
+      },
+      {
+        "alarmApnea": false,
+        "alarmDisconnect": false,
+        "alarmLowMv": true,
+        "alarmLowPressure": true,
+        "alarmUnknown": 112
+      },
+      {
+        "alarmApnea": true,
+        "alarmDisconnect": false,
+        "alarmLowMv": true,
+        "alarmLowPressure": true,
+        "alarmUnknown": 112
+      },
+      {
+        "alarmApnea": false,
+        "alarmDisconnect": true,
+        "alarmLowMv": true,
+        "alarmLowPressure": true,
+        "alarmUnknown": 112
+      },
+      {
+        "alarmApnea": true,
+        "alarmDisconnect": true,
+        "alarmLowMv": true,
+        "alarmLowPressure": true,
+        "alarmUnknown": 112
+      },
+      {
+        "alarmApnea": false,
+        "alarmDisconnect": false,
+        "alarmLowMv": false,
+        "alarmLowPressure": false,
+        "alarmUnknown": 128
+      },
+      {
+        "alarmApnea": true,
+        "alarmDisconnect": false,
+        "alarmLowMv": false,
+        "alarmLowPressure": false,
+        "alarmUnknown": 128
+      },
+      {
+        "alarmApnea": false,
+        "alarmDisconnect": true,
+        "alarmLowMv": false,
+        "alarmLowPressure": false,
+        "alarmUnknown": 128
+      },
+      {
+        "alarmApnea": true,
+        "alarmDisconnect": true,
+        "alarmLowMv": false,
+        "alarmLowPressure": false,
+        "alarmUnknown": 128
+      },
+      {
+        "alarmApnea": false,
+        "alarmDisconnect": false,
+        "alarmLowMv": true,
+        "alarmLowPressure": false,
+        "alarmUnknown": 128
+      },
+      {
+        "alarmApnea": true,
+        "alarmDisconnect": false,
+        "alarmLowMv": true,
+        "alarmLowPressure": false,
+        "alarmUnknown": 128
+      },
+      {
+        "alarmApnea": false,
+        "alarmDisconnect": true,
+        "alarmLowMv": true,
+        "alarmLowPressure": false,
+        "alarmUnknown": 128
+      },
+      {
+        "alarmApnea": true,
+        "alarmDisconnect": true,
+        "alarmLowMv": true,
+        "alarmLowPressure": false,
+        "alarmUnknown": 128
+      },
+      {
+        "alarmApnea": false,
+        "alarmDisconnect": false,
+        "alarmLowMv": false,
+        "alarmLowPressure": true,
+        "alarmUnknown": 128
+      },
+      {
+        "alarmApnea": true,
+        "alarmDisconnect": false,
+        "alarmLowMv": false,
+        "alarmLowPressure": true,
+        "alarmUnknown": 128
+      },
+      {
+        "alarmApnea": false,
+        "alarmDisconnect": true,
+        "alarmLowMv": false,
+        "alarmLowPressure": true,
+        "alarmUnknown": 128
+      },
+      {
+        "alarmApnea": true,
+        "alarmDisconnect": true,
+        "alarmLowMv": false,
+        "alarmLowPressure": true,
+        "alarmUnknown": 128
+      },
+      {
+        "alarmApnea": false,
+        "alarmDisconnect": false,
+        "alarmLowMv": true,
+        "alarmLowPressure": true,
+        "alarmUnknown": 128
+      },
+      {
+        "alarmApnea": true,
+        "alarmDisconnect": false,
+        "alarmLowMv": true,
+        "alarmLowPressure": true,
+        "alarmUnknown": 128
+      },
+      {
+        "alarmApnea": false,
+        "alarmDisconnect": true,
+        "alarmLowMv": true,
+        "alarmLowPressure": true,
+        "alarmUnknown": 128
+      },
+      {
+        "alarmApnea": true,
+        "alarmDisconnect": true,
+        "alarmLowMv": true,
+        "alarmLowPressure": true,
+        "alarmUnknown": 128
+      },
+      {
+        "alarmApnea": false,
+        "alarmDisconnect": false,
+        "alarmLowMv": false,
+        "alarmLowPressure": false,
+        "alarmUnknown": 144
+      },
+      {
+        "alarmApnea": true,
+        "alarmDisconnect": false,
+        "alarmLowMv": false,
+        "alarmLowPressure": false,
+        "alarmUnknown": 144
+      },
+      {
+        "alarmApnea": false,
+        "alarmDisconnect": true,
+        "alarmLowMv": false,
+        "alarmLowPressure": false,
+        "alarmUnknown": 144
+      },
+      {
+        "alarmApnea": true,
+        "alarmDisconnect": true,
+        "alarmLowMv": false,
+        "alarmLowPressure": false,
+        "alarmUnknown": 144
+      },
+      {
+        "alarmApnea": false,
+        "alarmDisconnect": false,
+        "alarmLowMv": true,
+        "alarmLowPressure": false,
+        "alarmUnknown": 144
+      },
+      {
+        "alarmApnea": true,
+        "alarmDisconnect": false,
+        "alarmLowMv": true,
+        "alarmLowPressure": false,
+        "alarmUnknown": 144
+      },
+      {
+        "alarmApnea": false,
+        "alarmDisconnect": true,
+        "alarmLowMv": true,
+        "alarmLowPressure": false,
+        "alarmUnknown": 144
+      },
+      {
+        "alarmApnea": true,
+        "alarmDisconnect": true,
+        "alarmLowMv": true,
+        "alarmLowPressure": false,
+        "alarmUnknown": 144
+      },
+      {
+        "alarmApnea": false,
+        "alarmDisconnect": false,
+        "alarmLowMv": false,
+        "alarmLowPressure": true,
+        "alarmUnknown": 144
+      },
+      {
+        "alarmApnea": true,
+        "alarmDisconnect": false,
+        "alarmLowMv": false,
+        "alarmLowPressure": true,
+        "alarmUnknown": 144
+      },
+      {
+        "alarmApnea": false,
+        "alarmDisconnect": true,
+        "alarmLowMv": false,
+        "alarmLowPressure": true,
+        "alarmUnknown": 144
+      },
+      {
+        "alarmApnea": true,
+        "alarmDisconnect": true,
+        "alarmLowMv": false,
+        "alarmLowPressure": true,
+        "alarmUnknown": 144
+      },
+      {
+        "alarmApnea": false,
+        "alarmDisconnect": false,
+        "alarmLowMv": true,
+        "alarmLowPressure": true,
+        "alarmUnknown": 144
+      },
+      {
+        "alarmApnea": true,
+        "alarmDisconnect": false,
+        "alarmLowMv": true,
+        "alarmLowPressure": true,
+        "alarmUnknown": 144
+      },
+      {
+        "alarmApnea": false,
+        "alarmDisconnect": true,
+        "alarmLowMv": true,
+        "alarmLowPressure": true,
+        "alarmUnknown": 144
+      },
+      {
+        "alarmApnea": true,
+        "alarmDisconnect": true,
+        "alarmLowMv": true,
+        "alarmLowPressure": true,
+        "alarmUnknown": 144
+      },
+      {
+        "alarmApnea": false,
+        "alarmDisconnect": false,
+        "alarmLowMv": false,
+        "alarmLowPressure": false,
+        "alarmUnknown": 160
+      },
+      {
+        "alarmApnea": true,
+        "alarmDisconnect": false,
+        "alarmLowMv": false,
+        "alarmLowPressure": false,
+        "alarmUnknown": 160
+      },
+      {
+        "alarmApnea": false,
+        "alarmDisconnect": true,
+        "alarmLowMv": false,
+        "alarmLowPressure": false,
+        "alarmUnknown": 160
+      },
+      {
+        "alarmApnea": true,
+        "alarmDisconnect": true,
+        "alarmLowMv": false,
+        "alarmLowPressure": false,
+        "alarmUnknown": 160
+      },
+      {
+        "alarmApnea": false,
+        "alarmDisconnect": false,
+        "alarmLowMv": true,
+        "alarmLowPressure": false,
+        "alarmUnknown": 160
+      },
+      {
+        "alarmApnea": true,
+        "alarmDisconnect": false,
+        "alarmLowMv": true,
+        "alarmLowPressure": false,
+        "alarmUnknown": 160
+      },
+      {
+        "alarmApnea": false,
+        "alarmDisconnect": true,
+        "alarmLowMv": true,
+        "alarmLowPressure": false,
+        "alarmUnknown": 160
+      },
+      {
+        "alarmApnea": true,
+        "alarmDisconnect": true,
+        "alarmLowMv": true,
+        "alarmLowPressure": false,
+        "alarmUnknown": 160
+      },
+      {
+        "alarmApnea": false,
+        "alarmDisconnect": false,
+        "alarmLowMv": false,
+        "alarmLowPressure": true,
+        "alarmUnknown": 160
+      },
+      {
+        "alarmApnea": true,
+        "alarmDisconnect": false,
+        "alarmLowMv": false,
+        "alarmLowPressure": true,
+        "alarmUnknown": 160
+      },
+      {
+        "alarmApnea": false,
+        "alarmDisconnect": true,
+        "alarmLowMv": false,
+        "alarmLowPressure": true,
+        "alarmUnknown": 160
+      },
+      {
+        "alarmApnea": true,
+        "alarmDisconnect": true,
+        "alarmLowMv": false,
+        "alarmLowPressure": true,
+        "alarmUnknown": 160
+      },
+      {
+        "alarmApnea": false,
+        "alarmDisconnect": false,
+        "alarmLowMv": true,
+        "alarmLowPressure": true,
+        "alarmUnknown": 160
+      },
+      {
+        "alarmApnea": true,
+        "alarmDisconnect": false,
+        "alarmLowMv": true,
+        "alarmLowPressure": true,
+        "alarmUnknown": 160
+      },
+      {
+        "alarmApnea": false,
+        "alarmDisconnect": true,
+        "alarmLowMv": true,
+        "alarmLowPressure": true,
+        "alarmUnknown": 160
+      },
+      {
+        "alarmApnea": true,
+        "alarmDisconnect": true,
+        "alarmLowMv": true,
+        "alarmLowPressure": true,
+        "alarmUnknown": 160
+      },
+      {
+        "alarmApnea": false,
+        "alarmDisconnect": false,
+        "alarmLowMv": false,
+        "alarmLowPressure": false,
+        "alarmUnknown": 176
+      },
+      {
+        "alarmApnea": true,
+        "alarmDisconnect": false,
+        "alarmLowMv": false,
+        "alarmLowPressure": false,
+        "alarmUnknown": 176
+      },
+      {
+        "alarmApnea": false,
+        "alarmDisconnect": true,
+        "alarmLowMv": false,
+        "alarmLowPressure": false,
+        "alarmUnknown": 176
+      },
+      {
+        "alarmApnea": true,
+        "alarmDisconnect": true,
+        "alarmLowMv": false,
+        "alarmLowPressure": false,
+        "alarmUnknown": 176
+      },
+      {
+        "alarmApnea": false,
+        "alarmDisconnect": false,
+        "alarmLowMv": true,
+        "alarmLowPressure": false,
+        "alarmUnknown": 176
+      },
+      {
+        "alarmApnea": true,
+        "alarmDisconnect": false,
+        "alarmLowMv": true,
+        "alarmLowPressure": false,
+        "alarmUnknown": 176
+      },
+      {
+        "alarmApnea": false,
+        "alarmDisconnect": true,
+        "alarmLowMv": true,
+        "alarmLowPressure": false,
+        "alarmUnknown": 176
+      },
+      {
+        "alarmApnea": true,
+        "alarmDisconnect": true,
+        "alarmLowMv": true,
+        "alarmLowPressure": false,
+        "alarmUnknown": 176
+      },
+      {
+        "alarmApnea": false,
+        "alarmDisconnect": false,
+        "alarmLowMv": false,
+        "alarmLowPressure": true,
+        "alarmUnknown": 176
+      },
+      {
+        "alarmApnea": true,
+        "alarmDisconnect": false,
+        "alarmLowMv": false,
+        "alarmLowPressure": true,
+        "alarmUnknown": 176
+      },
+      {
+        "alarmApnea": false,
+        "alarmDisconnect": true,
+        "alarmLowMv": false,
+        "alarmLowPressure": true,
+        "alarmUnknown": 176
+      },
+      {
+        "alarmApnea": true,
+        "alarmDisconnect": true,
+        "alarmLowMv": false,
+        "alarmLowPressure": true,
+        "alarmUnknown": 176
+      },
+      {
+        "alarmApnea": false,
+        "alarmDisconnect": false,
+        "alarmLowMv": true,
+        "alarmLowPressure": true,
+        "alarmUnknown": 176
+      },
+      {
+        "alarmApnea": true,
+        "alarmDisconnect": false,
+        "alarmLowMv": true,
+        "alarmLowPressure": true,
+        "alarmUnknown": 176
+      },
+      {
+        "alarmApnea": false,
+        "alarmDisconnect": true,
+        "alarmLowMv": true,
+        "alarmLowPressure": true,
+        "alarmUnknown": 176
+      },
+      {
+        "alarmApnea": true,
+        "alarmDisconnect": true,
+        "alarmLowMv": true,
+        "alarmLowPressure": true,
+        "alarmUnknown": 176
+      },
+      {
+        "alarmApnea": false,
+        "alarmDisconnect": false,
+        "alarmLowMv": false,
+        "alarmLowPressure": false,
+        "alarmUnknown": 192
+      },
+      {
+        "alarmApnea": true,
+        "alarmDisconnect": false,
+        "alarmLowMv": false,
+        "alarmLowPressure": false,
+        "alarmUnknown": 192
+      },
+      {
+        "alarmApnea": false,
+        "alarmDisconnect": true,
+        "alarmLowMv": false,
+        "alarmLowPressure": false,
+        "alarmUnknown": 192
+      },
+      {
+        "alarmApnea": true,
+        "alarmDisconnect": true,
+        "alarmLowMv": false,
+        "alarmLowPressure": false,
+        "alarmUnknown": 192
+      },
+      {
+        "alarmApnea": false,
+        "alarmDisconnect": false,
+        "alarmLowMv": true,
+        "alarmLowPressure": false,
+        "alarmUnknown": 192
+      },
+      {
+        "alarmApnea": true,
+        "alarmDisconnect": false,
+        "alarmLowMv": true,
+        "alarmLowPressure": false,
+        "alarmUnknown": 192
+      },
+      {
+        "alarmApnea": false,
+        "alarmDisconnect": true,
+        "alarmLowMv": true,
+        "alarmLowPressure": false,
+        "alarmUnknown": 192
+      },
+      {
+        "alarmApnea": true,
+        "alarmDisconnect": true,
+        "alarmLowMv": true,
+        "alarmLowPressure": false,
+        "alarmUnknown": 192
+      },
+      {
+        "alarmApnea": false,
+        "alarmDisconnect": false,
+        "alarmLowMv": false,
+        "alarmLowPressure": true,
+        "alarmUnknown": 192
+      },
+      {
+        "alarmApnea": true,
+        "alarmDisconnect": false,
+        "alarmLowMv": false,
+        "alarmLowPressure": true,
+        "alarmUnknown": 192
+      },
+      {
+        "alarmApnea": false,
+        "alarmDisconnect": true,
+        "alarmLowMv": false,
+        "alarmLowPressure": true,
+        "alarmUnknown": 192
+      },
+      {
+        "alarmApnea": true,
+        "alarmDisconnect": true,
+        "alarmLowMv": false,
+        "alarmLowPressure": true,
+        "alarmUnknown": 192
+      },
+      {
+        "alarmApnea": false,
+        "alarmDisconnect": false,
+        "alarmLowMv": true,
+        "alarmLowPressure": true,
+        "alarmUnknown": 192
+      },
+      {
+        "alarmApnea": true,
+        "alarmDisconnect": false,
+        "alarmLowMv": true,
+        "alarmLowPressure": true,
+        "alarmUnknown": 192
+      },
+      {
+        "alarmApnea": false,
+        "alarmDisconnect": true,
+        "alarmLowMv": true,
+        "alarmLowPressure": true,
+        "alarmUnknown": 192
+      },
+      {
+        "alarmApnea": true,
+        "alarmDisconnect": true,
+        "alarmLowMv": true,
+        "alarmLowPressure": true,
+        "alarmUnknown": 192
+      },
+      {
+        "alarmApnea": false,
+        "alarmDisconnect": false,
+        "alarmLowMv": false,
+        "alarmLowPressure": false,
+        "alarmUnknown": 208
+      },
+      {
+        "alarmApnea": true,
+        "alarmDisconnect": false,
+        "alarmLowMv": false,
+        "alarmLowPressure": false,
+        "alarmUnknown": 208
+      },
+      {
+        "alarmApnea": false,
+        "alarmDisconnect": true,
+        "alarmLowMv": false,
+        "alarmLowPressure": false,
+        "alarmUnknown": 208
+      },
+      {
+        "alarmApnea": true,
+        "alarmDisconnect": true,
+        "alarmLowMv": false,
+        "alarmLowPressure": false,
+        "alarmUnknown": 208
+      },
+      {
+        "alarmApnea": false,
+        "alarmDisconnect": false,
+        "alarmLowMv": true,
+        "alarmLowPressure": false,
+        "alarmUnknown": 208
+      },
+      {
+        "alarmApnea": true,
+        "alarmDisconnect": false,
+        "alarmLowMv": true,
+        "alarmLowPressure": false,
+        "alarmUnknown": 208
+      },
+      {
+        "alarmApnea": false,
+        "alarmDisconnect": true,
+        "alarmLowMv": true,
+        "alarmLowPressure": false,
+        "alarmUnknown": 208
+      },
+      {
+        "alarmApnea": true,
+        "alarmDisconnect": true,
+        "alarmLowMv": true,
+        "alarmLowPressure": false,
+        "alarmUnknown": 208
+      },
+      {
+        "alarmApnea": false,
+        "alarmDisconnect": false,
+        "alarmLowMv": false,
+        "alarmLowPressure": true,
+        "alarmUnknown": 208
+      },
+      {
+        "alarmApnea": true,
+        "alarmDisconnect": false,
+        "alarmLowMv": false,
+        "alarmLowPressure": true,
+        "alarmUnknown": 208
+      },
+      {
+        "alarmApnea": false,
+        "alarmDisconnect": true,
+        "alarmLowMv": false,
+        "alarmLowPressure": true,
+        "alarmUnknown": 208
+      },
+      {
+        "alarmApnea": true,
+        "alarmDisconnect": true,
+        "alarmLowMv": false,
+        "alarmLowPressure": true,
+        "alarmUnknown": 208
+      },
+      {
+        "alarmApnea": false,
+        "alarmDisconnect": false,
+        "alarmLowMv": true,
+        "alarmLowPressure": true,
+        "alarmUnknown": 208
+      },
+      {
+        "alarmApnea": true,
+        "alarmDisconnect": false,
+        "alarmLowMv": true,
+        "alarmLowPressure": true,
+        "alarmUnknown": 208
+      },
+      {
+        "alarmApnea": false,
+        "alarmDisconnect": true,
+        "alarmLowMv": true,
+        "alarmLowPressure": true,
+        "alarmUnknown": 208
+      },
+      {
+        "alarmApnea": true,
+        "alarmDisconnect": true,
+        "alarmLowMv": true,
+        "alarmLowPressure": true,
+        "alarmUnknown": 208
+      },
+      {
+        "alarmApnea": false,
+        "alarmDisconnect": false,
+        "alarmLowMv": false,
+        "alarmLowPressure": false,
+        "alarmUnknown": 224
+      },
+      {
+        "alarmApnea": true,
+        "alarmDisconnect": false,
+        "alarmLowMv": false,
+        "alarmLowPressure": false,
+        "alarmUnknown": 224
+      },
+      {
+        "alarmApnea": false,
+        "alarmDisconnect": true,
+        "alarmLowMv": false,
+        "alarmLowPressure": false,
+        "alarmUnknown": 224
+      },
+      {
+        "alarmApnea": true,
+        "alarmDisconnect": true,
+        "alarmLowMv": false,
+        "alarmLowPressure": false,
+        "alarmUnknown": 224
+      },
+      {
+        "alarmApnea": false,
+        "alarmDisconnect": false,
+        "alarmLowMv": true,
+        "alarmLowPressure": false,
+        "alarmUnknown": 224
+      },
+      {
+        "alarmApnea": true,
+        "alarmDisconnect": false,
+        "alarmLowMv": true,
+        "alarmLowPressure": false,
+        "alarmUnknown": 224
+      },
+      {
+        "alarmApnea": false,
+        "alarmDisconnect": true,
+        "alarmLowMv": true,
+        "alarmLowPressure": false,
+        "alarmUnknown": 224
+      },
+      {
+        "alarmApnea": true,
+        "alarmDisconnect": true,
+        "alarmLowMv": true,
+        "alarmLowPressure": false,
+        "alarmUnknown": 224
+      },
+      {
+        "alarmApnea": false,
+        "alarmDisconnect": false,
+        "alarmLowMv": false,
+        "alarmLowPressure": true,
+        "alarmUnknown": 224
+      },
+      {
+        "alarmApnea": true,
+        "alarmDisconnect": false,
+        "alarmLowMv": false,
+        "alarmLowPressure": true,
+        "alarmUnknown": 224
+      },
+      {
+        "alarmApnea": false,
+        "alarmDisconnect": true,
+        "alarmLowMv": false,
+        "alarmLowPressure": true,
+        "alarmUnknown": 224
+      },
+      {
+        "alarmApnea": true,
+        "alarmDisconnect": true,
+        "alarmLowMv": false,
+        "alarmLowPressure": true,
+        "alarmUnknown": 224
+      },
+      {
+        "alarmApnea": false,
+        "alarmDisconnect": false,
+        "alarmLowMv": true,
+        "alarmLowPressure": true,
+        "alarmUnknown": 224
+      },
+      {
+        "alarmApnea": true,
+        "alarmDisconnect": false,
+        "alarmLowMv": true,
+        "alarmLowPressure": true,
+        "alarmUnknown": 224
+      },
+      {
+        "alarmApnea": false,
+        "alarmDisconnect": true,
+        "alarmLowMv": true,
+        "alarmLowPressure": true,
+        "alarmUnknown": 224
+      },
+      {
+        "alarmApnea": true,
+        "alarmDisconnect": true,
+        "alarmLowMv": true,
+        "alarmLowPressure": true,
+        "alarmUnknown": 224
+      },
+      {
+        "alarmApnea": false,
+        "alarmDisconnect": false,
+        "alarmLowMv": false,
+        "alarmLowPressure": false,
+        "alarmUnknown": 240
+      },
+      {
+        "alarmApnea": true,
+        "alarmDisconnect": false,
+        "alarmLowMv": false,
+        "alarmLowPressure": false,
+        "alarmUnknown": 240
+      },
+      {
+        "alarmApnea": false,
+        "alarmDisconnect": true,
+        "alarmLowMv": false,
+        "alarmLowPressure": false,
+        "alarmUnknown": 240
+      },
+      {
+        "alarmApnea": true,
+        "alarmDisconnect": true,
+        "alarmLowMv": false,
+        "alarmLowPressure": false,
+        "alarmUnknown": 240
+      },
+      {
+        "alarmApnea": false,
+        "alarmDisconnect": false,
+        "alarmLowMv": true,
+        "alarmLowPressure": false,
+        "alarmUnknown": 240
+      },
+      {
+        "alarmApnea": true,
+        "alarmDisconnect": false,
+        "alarmLowMv": true,
+        "alarmLowPressure": false,
+        "alarmUnknown": 240
+      },
+      {
+        "alarmApnea": false,
+        "alarmDisconnect": true,
+        "alarmLowMv": true,
+        "alarmLowPressure": false,
+        "alarmUnknown": 240
+      },
+      {
+        "alarmApnea": true,
+        "alarmDisconnect": true,
+        "alarmLowMv": true,
+        "alarmLowPressure": false,
+        "alarmUnknown": 240
+      },
+      {
+        "alarmApnea": false,
+        "alarmDisconnect": false,
+        "alarmLowMv": false,
+        "alarmLowPressure": true,
+        "alarmUnknown": 240
+      },
+      {
+        "alarmApnea": true,
+        "alarmDisconnect": false,
+        "alarmLowMv": false,
+        "alarmLowPressure": true,
+        "alarmUnknown": 240
+      },
+      {
+        "alarmApnea": false,
+        "alarmDisconnect": true,
+        "alarmLowMv": false,
+        "alarmLowPressure": true,
+        "alarmUnknown": 240
+      },
+      {
+        "alarmApnea": true,
+        "alarmDisconnect": true,
+        "alarmLowMv": false,
+        "alarmLowPressure": true,
+        "alarmUnknown": 240
+      },
+      {
+        "alarmApnea": false,
+        "alarmDisconnect": false,
+        "alarmLowMv": true,
+        "alarmLowPressure": true,
+        "alarmUnknown": 240
+      },
+      {
+        "alarmApnea": true,
+        "alarmDisconnect": false,
+        "alarmLowMv": true,
+        "alarmLowPressure": true,
+        "alarmUnknown": 240
+      },
+      {
+        "alarmApnea": false,
+        "alarmDisconnect": true,
+        "alarmLowMv": true,
+        "alarmLowPressure": true,
+        "alarmUnknown": 240
+      },
+      {
+        "alarmApnea": true,
+        "alarmDisconnect": true,
+        "alarmLowMv": true,
+        "alarmLowPressure": true,
+        "alarmUnknown": 240
+      }
+    ],
+    [
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": false,
+        "alarmUnknown": 0
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": false,
+        "alarmUnknown": 1
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": false,
+        "alarmUnknown": 2
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": false,
+        "alarmUnknown": 3
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": false,
+        "alarmUnknown": 4
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": false,
+        "alarmUnknown": 5
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": false,
+        "alarmUnknown": 6
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": false,
+        "alarmUnknown": 7
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": true,
+        "alarmUnknown": 0
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": true,
+        "alarmUnknown": 1
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": true,
+        "alarmUnknown": 2
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": true,
+        "alarmUnknown": 3
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": true,
+        "alarmUnknown": 4
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": true,
+        "alarmUnknown": 5
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": true,
+        "alarmUnknown": 6
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": true,
+        "alarmUnknown": 7
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": false,
+        "alarmUnknown": 16
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": false,
+        "alarmUnknown": 17
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": false,
+        "alarmUnknown": 18
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": false,
+        "alarmUnknown": 19
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": false,
+        "alarmUnknown": 20
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": false,
+        "alarmUnknown": 21
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": false,
+        "alarmUnknown": 22
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": false,
+        "alarmUnknown": 23
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": true,
+        "alarmUnknown": 16
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": true,
+        "alarmUnknown": 17
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": true,
+        "alarmUnknown": 18
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": true,
+        "alarmUnknown": 19
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": true,
+        "alarmUnknown": 20
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": true,
+        "alarmUnknown": 21
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": true,
+        "alarmUnknown": 22
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": true,
+        "alarmUnknown": 23
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": false,
+        "alarmUnknown": 32
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": false,
+        "alarmUnknown": 33
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": false,
+        "alarmUnknown": 34
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": false,
+        "alarmUnknown": 35
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": false,
+        "alarmUnknown": 36
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": false,
+        "alarmUnknown": 37
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": false,
+        "alarmUnknown": 38
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": false,
+        "alarmUnknown": 39
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": true,
+        "alarmUnknown": 32
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": true,
+        "alarmUnknown": 33
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": true,
+        "alarmUnknown": 34
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": true,
+        "alarmUnknown": 35
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": true,
+        "alarmUnknown": 36
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": true,
+        "alarmUnknown": 37
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": true,
+        "alarmUnknown": 38
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": true,
+        "alarmUnknown": 39
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": false,
+        "alarmUnknown": 48
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": false,
+        "alarmUnknown": 49
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": false,
+        "alarmUnknown": 50
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": false,
+        "alarmUnknown": 51
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": false,
+        "alarmUnknown": 52
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": false,
+        "alarmUnknown": 53
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": false,
+        "alarmUnknown": 54
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": false,
+        "alarmUnknown": 55
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": true,
+        "alarmUnknown": 48
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": true,
+        "alarmUnknown": 49
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": true,
+        "alarmUnknown": 50
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": true,
+        "alarmUnknown": 51
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": true,
+        "alarmUnknown": 52
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": true,
+        "alarmUnknown": 53
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": true,
+        "alarmUnknown": 54
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": true,
+        "alarmUnknown": 55
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": false,
+        "alarmUnknown": 64
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": false,
+        "alarmUnknown": 65
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": false,
+        "alarmUnknown": 66
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": false,
+        "alarmUnknown": 67
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": false,
+        "alarmUnknown": 68
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": false,
+        "alarmUnknown": 69
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": false,
+        "alarmUnknown": 70
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": false,
+        "alarmUnknown": 71
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": true,
+        "alarmUnknown": 64
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": true,
+        "alarmUnknown": 65
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": true,
+        "alarmUnknown": 66
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": true,
+        "alarmUnknown": 67
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": true,
+        "alarmUnknown": 68
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": true,
+        "alarmUnknown": 69
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": true,
+        "alarmUnknown": 70
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": true,
+        "alarmUnknown": 71
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": false,
+        "alarmUnknown": 80
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": false,
+        "alarmUnknown": 81
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": false,
+        "alarmUnknown": 82
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": false,
+        "alarmUnknown": 83
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": false,
+        "alarmUnknown": 84
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": false,
+        "alarmUnknown": 85
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": false,
+        "alarmUnknown": 86
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": false,
+        "alarmUnknown": 87
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": true,
+        "alarmUnknown": 80
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": true,
+        "alarmUnknown": 81
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": true,
+        "alarmUnknown": 82
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": true,
+        "alarmUnknown": 83
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": true,
+        "alarmUnknown": 84
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": true,
+        "alarmUnknown": 85
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": true,
+        "alarmUnknown": 86
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": true,
+        "alarmUnknown": 87
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": false,
+        "alarmUnknown": 96
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": false,
+        "alarmUnknown": 97
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": false,
+        "alarmUnknown": 98
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": false,
+        "alarmUnknown": 99
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": false,
+        "alarmUnknown": 100
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": false,
+        "alarmUnknown": 101
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": false,
+        "alarmUnknown": 102
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": false,
+        "alarmUnknown": 103
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": true,
+        "alarmUnknown": 96
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": true,
+        "alarmUnknown": 97
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": true,
+        "alarmUnknown": 98
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": true,
+        "alarmUnknown": 99
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": true,
+        "alarmUnknown": 100
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": true,
+        "alarmUnknown": 101
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": true,
+        "alarmUnknown": 102
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": true,
+        "alarmUnknown": 103
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": false,
+        "alarmUnknown": 112
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": false,
+        "alarmUnknown": 113
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": false,
+        "alarmUnknown": 114
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": false,
+        "alarmUnknown": 115
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": false,
+        "alarmUnknown": 116
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": false,
+        "alarmUnknown": 117
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": false,
+        "alarmUnknown": 118
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": false,
+        "alarmUnknown": 119
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": true,
+        "alarmUnknown": 112
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": true,
+        "alarmUnknown": 113
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": true,
+        "alarmUnknown": 114
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": true,
+        "alarmUnknown": 115
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": true,
+        "alarmUnknown": 116
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": true,
+        "alarmUnknown": 117
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": true,
+        "alarmUnknown": 118
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": true,
+        "alarmUnknown": 119
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": false,
+        "alarmUnknown": 128
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": false,
+        "alarmUnknown": 129
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": false,
+        "alarmUnknown": 130
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": false,
+        "alarmUnknown": 131
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": false,
+        "alarmUnknown": 132
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": false,
+        "alarmUnknown": 133
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": false,
+        "alarmUnknown": 134
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": false,
+        "alarmUnknown": 135
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": true,
+        "alarmUnknown": 128
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": true,
+        "alarmUnknown": 129
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": true,
+        "alarmUnknown": 130
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": true,
+        "alarmUnknown": 131
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": true,
+        "alarmUnknown": 132
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": true,
+        "alarmUnknown": 133
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": true,
+        "alarmUnknown": 134
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": true,
+        "alarmUnknown": 135
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": false,
+        "alarmUnknown": 144
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": false,
+        "alarmUnknown": 145
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": false,
+        "alarmUnknown": 146
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": false,
+        "alarmUnknown": 147
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": false,
+        "alarmUnknown": 148
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": false,
+        "alarmUnknown": 149
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": false,
+        "alarmUnknown": 150
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": false,
+        "alarmUnknown": 151
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": true,
+        "alarmUnknown": 144
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": true,
+        "alarmUnknown": 145
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": true,
+        "alarmUnknown": 146
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": true,
+        "alarmUnknown": 147
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": true,
+        "alarmUnknown": 148
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": true,
+        "alarmUnknown": 149
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": true,
+        "alarmUnknown": 150
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": true,
+        "alarmUnknown": 151
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": false,
+        "alarmUnknown": 160
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": false,
+        "alarmUnknown": 161
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": false,
+        "alarmUnknown": 162
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": false,
+        "alarmUnknown": 163
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": false,
+        "alarmUnknown": 164
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": false,
+        "alarmUnknown": 165
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": false,
+        "alarmUnknown": 166
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": false,
+        "alarmUnknown": 167
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": true,
+        "alarmUnknown": 160
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": true,
+        "alarmUnknown": 161
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": true,
+        "alarmUnknown": 162
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": true,
+        "alarmUnknown": 163
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": true,
+        "alarmUnknown": 164
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": true,
+        "alarmUnknown": 165
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": true,
+        "alarmUnknown": 166
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": true,
+        "alarmUnknown": 167
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": false,
+        "alarmUnknown": 176
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": false,
+        "alarmUnknown": 177
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": false,
+        "alarmUnknown": 178
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": false,
+        "alarmUnknown": 179
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": false,
+        "alarmUnknown": 180
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": false,
+        "alarmUnknown": 181
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": false,
+        "alarmUnknown": 182
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": false,
+        "alarmUnknown": 183
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": true,
+        "alarmUnknown": 176
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": true,
+        "alarmUnknown": 177
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": true,
+        "alarmUnknown": 178
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": true,
+        "alarmUnknown": 179
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": true,
+        "alarmUnknown": 180
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": true,
+        "alarmUnknown": 181
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": true,
+        "alarmUnknown": 182
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": true,
+        "alarmUnknown": 183
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": false,
+        "alarmUnknown": 192
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": false,
+        "alarmUnknown": 193
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": false,
+        "alarmUnknown": 194
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": false,
+        "alarmUnknown": 195
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": false,
+        "alarmUnknown": 196
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": false,
+        "alarmUnknown": 197
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": false,
+        "alarmUnknown": 198
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": false,
+        "alarmUnknown": 199
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": true,
+        "alarmUnknown": 192
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": true,
+        "alarmUnknown": 193
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": true,
+        "alarmUnknown": 194
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": true,
+        "alarmUnknown": 195
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": true,
+        "alarmUnknown": 196
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": true,
+        "alarmUnknown": 197
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": true,
+        "alarmUnknown": 198
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": true,
+        "alarmUnknown": 199
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": false,
+        "alarmUnknown": 208
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": false,
+        "alarmUnknown": 209
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": false,
+        "alarmUnknown": 210
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": false,
+        "alarmUnknown": 211
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": false,
+        "alarmUnknown": 212
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": false,
+        "alarmUnknown": 213
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": false,
+        "alarmUnknown": 214
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": false,
+        "alarmUnknown": 215
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": true,
+        "alarmUnknown": 208
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": true,
+        "alarmUnknown": 209
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": true,
+        "alarmUnknown": 210
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": true,
+        "alarmUnknown": 211
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": true,
+        "alarmUnknown": 212
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": true,
+        "alarmUnknown": 213
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": true,
+        "alarmUnknown": 214
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": true,
+        "alarmUnknown": 215
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": false,
+        "alarmUnknown": 224
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": false,
+        "alarmUnknown": 225
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": false,
+        "alarmUnknown": 226
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": false,
+        "alarmUnknown": 227
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": false,
+        "alarmUnknown": 228
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": false,
+        "alarmUnknown": 229
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": false,
+        "alarmUnknown": 230
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": false,
+        "alarmUnknown": 231
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": true,
+        "alarmUnknown": 224
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": true,
+        "alarmUnknown": 225
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": true,
+        "alarmUnknown": 226
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": true,
+        "alarmUnknown": 227
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": true,
+        "alarmUnknown": 228
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": true,
+        "alarmUnknown": 229
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": true,
+        "alarmUnknown": 230
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": true,
+        "alarmUnknown": 231
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": false,
+        "alarmUnknown": 240
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": false,
+        "alarmUnknown": 241
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": false,
+        "alarmUnknown": 242
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": false,
+        "alarmUnknown": 243
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": false,
+        "alarmUnknown": 244
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": false,
+        "alarmUnknown": 245
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": false,
+        "alarmUnknown": 246
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": false,
+        "alarmUnknown": 247
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": true,
+        "alarmUnknown": 240
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": true,
+        "alarmUnknown": 241
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": true,
+        "alarmUnknown": 242
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": true,
+        "alarmUnknown": 243
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": true,
+        "alarmUnknown": 244
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": true,
+        "alarmUnknown": 245
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": true,
+        "alarmUnknown": 246
+      },
+      {
+        "alarmApnea": null,
+        "alarmDisconnect": null,
+        "alarmLowMv": null,
+        "alarmLowPressure": true,
+        "alarmUnknown": 247
+      }
+    ]
+  ],
+  "timedScalarTruth": [
+    {
+      "milliseconds": 0,
+      "seconds": 0.0,
+      "onset": 1.0
+    },
+    {
+      "milliseconds": 100,
+      "seconds": 0.1,
+      "onset": 1.9
+    },
+    {
+      "milliseconds": 200,
+      "seconds": 0.2,
+      "onset": 2.8
+    },
+    {
+      "milliseconds": 300,
+      "seconds": 0.3,
+      "onset": 3.7
+    },
+    {
+      "milliseconds": 400,
+      "seconds": 0.4,
+      "onset": 4.6
+    },
+    {
+      "milliseconds": 500,
+      "seconds": 0.5,
+      "onset": 5.5
+    },
+    {
+      "milliseconds": 600,
+      "seconds": 0.6,
+      "onset": 6.4
+    },
+    {
+      "milliseconds": 700,
+      "seconds": 0.7,
+      "onset": 7.3
+    },
+    {
+      "milliseconds": 800,
+      "seconds": 0.8,
+      "onset": 8.2
+    },
+    {
+      "milliseconds": 900,
+      "seconds": 0.9,
+      "onset": 9.1
+    },
+    {
+      "milliseconds": 1000,
+      "seconds": 1.0,
+      "onset": 10.0
+    },
+    {
+      "milliseconds": 1100,
+      "seconds": 1.1,
+      "onset": 10.9
+    },
+    {
+      "milliseconds": 1200,
+      "seconds": 1.2,
+      "onset": 11.8
+    },
+    {
+      "milliseconds": 1300,
+      "seconds": 1.3,
+      "onset": 12.7
+    },
+    {
+      "milliseconds": 1400,
+      "seconds": 1.4,
+      "onset": 13.6
+    },
+    {
+      "milliseconds": 1500,
+      "seconds": 1.5,
+      "onset": 14.5
+    },
+    {
+      "milliseconds": 1600,
+      "seconds": 1.6,
+      "onset": 15.4
+    },
+    {
+      "milliseconds": 1700,
+      "seconds": 1.7,
+      "onset": 16.3
+    },
+    {
+      "milliseconds": 1800,
+      "seconds": 1.8,
+      "onset": 17.2
+    },
+    {
+      "milliseconds": 1900,
+      "seconds": 1.9,
+      "onset": 18.1
+    },
+    {
+      "milliseconds": 2000,
+      "seconds": 2.0,
+      "onset": 19.0
+    },
+    {
+      "milliseconds": 2100,
+      "seconds": 2.1,
+      "onset": 19.9
+    },
+    {
+      "milliseconds": 2200,
+      "seconds": 2.2,
+      "onset": 20.8
+    },
+    {
+      "milliseconds": 2300,
+      "seconds": 2.3,
+      "onset": 21.7
+    },
+    {
+      "milliseconds": 2400,
+      "seconds": 2.4,
+      "onset": 22.6
+    },
+    {
+      "milliseconds": 2500,
+      "seconds": 2.5,
+      "onset": 23.5
+    },
+    {
+      "milliseconds": 2600,
+      "seconds": 2.6,
+      "onset": 24.4
+    },
+    {
+      "milliseconds": 2700,
+      "seconds": 2.7,
+      "onset": 25.3
+    },
+    {
+      "milliseconds": 2800,
+      "seconds": 2.8,
+      "onset": 26.2
+    },
+    {
+      "milliseconds": 2900,
+      "seconds": 2.9,
+      "onset": 27.1
+    },
+    {
+      "milliseconds": 3000,
+      "seconds": 3.0,
+      "onset": 28.0
+    },
+    {
+      "milliseconds": 3100,
+      "seconds": 3.1,
+      "onset": 28.9
+    },
+    {
+      "milliseconds": 3200,
+      "seconds": 3.2,
+      "onset": 29.8
+    },
+    {
+      "milliseconds": 3300,
+      "seconds": 3.3,
+      "onset": 30.7
+    },
+    {
+      "milliseconds": 3400,
+      "seconds": 3.4,
+      "onset": 31.6
+    },
+    {
+      "milliseconds": 3500,
+      "seconds": 3.5,
+      "onset": 32.5
+    },
+    {
+      "milliseconds": 3600,
+      "seconds": 3.6,
+      "onset": 33.4
+    },
+    {
+      "milliseconds": 3700,
+      "seconds": 3.7,
+      "onset": 34.3
+    },
+    {
+      "milliseconds": 3800,
+      "seconds": 3.8,
+      "onset": 35.2
+    },
+    {
+      "milliseconds": 3900,
+      "seconds": 3.9,
+      "onset": 36.1
+    },
+    {
+      "milliseconds": 4000,
+      "seconds": 4.0,
+      "onset": 37.0
+    },
+    {
+      "milliseconds": 4100,
+      "seconds": 4.1,
+      "onset": 37.9
+    },
+    {
+      "milliseconds": 4200,
+      "seconds": 4.2,
+      "onset": 38.8
+    },
+    {
+      "milliseconds": 4300,
+      "seconds": 4.3,
+      "onset": 39.7
+    },
+    {
+      "milliseconds": 4400,
+      "seconds": 4.4,
+      "onset": 40.6
+    },
+    {
+      "milliseconds": 4500,
+      "seconds": 4.5,
+      "onset": 41.5
+    },
+    {
+      "milliseconds": 4600,
+      "seconds": 4.6,
+      "onset": 42.4
+    },
+    {
+      "milliseconds": 4700,
+      "seconds": 4.7,
+      "onset": 43.3
+    },
+    {
+      "milliseconds": 4800,
+      "seconds": 4.8,
+      "onset": 44.2
+    },
+    {
+      "milliseconds": 4900,
+      "seconds": 4.9,
+      "onset": 45.1
+    },
+    {
+      "milliseconds": 5000,
+      "seconds": 5.0,
+      "onset": 46.0
+    },
+    {
+      "milliseconds": 5100,
+      "seconds": 5.1,
+      "onset": 46.9
+    },
+    {
+      "milliseconds": 5200,
+      "seconds": 5.2,
+      "onset": 47.8
+    },
+    {
+      "milliseconds": 5300,
+      "seconds": 5.3,
+      "onset": 48.7
+    },
+    {
+      "milliseconds": 5400,
+      "seconds": 5.4,
+      "onset": 49.6
+    },
+    {
+      "milliseconds": 5500,
+      "seconds": 5.5,
+      "onset": 50.5
+    },
+    {
+      "milliseconds": 5600,
+      "seconds": 5.6,
+      "onset": 51.4
+    },
+    {
+      "milliseconds": 5700,
+      "seconds": 5.7,
+      "onset": 52.3
+    },
+    {
+      "milliseconds": 5800,
+      "seconds": 5.8,
+      "onset": 53.2
+    },
+    {
+      "milliseconds": 5900,
+      "seconds": 5.9,
+      "onset": 54.1
+    },
+    {
+      "milliseconds": 6000,
+      "seconds": 6.0,
+      "onset": 55.0
+    },
+    {
+      "milliseconds": 6100,
+      "seconds": 6.1,
+      "onset": 55.9
+    },
+    {
+      "milliseconds": 6200,
+      "seconds": 6.2,
+      "onset": 56.8
+    },
+    {
+      "milliseconds": 6300,
+      "seconds": 6.3,
+      "onset": 57.7
+    },
+    {
+      "milliseconds": 6400,
+      "seconds": 6.4,
+      "onset": 58.6
+    },
+    {
+      "milliseconds": 6500,
+      "seconds": 6.5,
+      "onset": 59.5
+    },
+    {
+      "milliseconds": 6600,
+      "seconds": 6.6,
+      "onset": 60.4
+    },
+    {
+      "milliseconds": 6700,
+      "seconds": 6.7,
+      "onset": 61.3
+    },
+    {
+      "milliseconds": 6800,
+      "seconds": 6.8,
+      "onset": 62.2
+    },
+    {
+      "milliseconds": 6900,
+      "seconds": 6.9,
+      "onset": 63.1
+    },
+    {
+      "milliseconds": 7000,
+      "seconds": 7.0,
+      "onset": 64.0
+    },
+    {
+      "milliseconds": 7100,
+      "seconds": 7.1,
+      "onset": 64.9
+    },
+    {
+      "milliseconds": 7200,
+      "seconds": 7.2,
+      "onset": 65.8
+    },
+    {
+      "milliseconds": 7300,
+      "seconds": 7.3,
+      "onset": 66.7
+    },
+    {
+      "milliseconds": 7400,
+      "seconds": 7.4,
+      "onset": 67.6
+    },
+    {
+      "milliseconds": 7500,
+      "seconds": 7.5,
+      "onset": 68.5
+    },
+    {
+      "milliseconds": 7600,
+      "seconds": 7.6,
+      "onset": 69.4
+    },
+    {
+      "milliseconds": 7700,
+      "seconds": 7.7,
+      "onset": 70.3
+    },
+    {
+      "milliseconds": 7800,
+      "seconds": 7.8,
+      "onset": 71.2
+    },
+    {
+      "milliseconds": 7900,
+      "seconds": 7.9,
+      "onset": 72.1
+    },
+    {
+      "milliseconds": 8000,
+      "seconds": 8.0,
+      "onset": 73.0
+    },
+    {
+      "milliseconds": 8100,
+      "seconds": 8.1,
+      "onset": 73.9
+    },
+    {
+      "milliseconds": 8200,
+      "seconds": 8.2,
+      "onset": 74.8
+    },
+    {
+      "milliseconds": 8300,
+      "seconds": 8.3,
+      "onset": 75.7
+    },
+    {
+      "milliseconds": 8400,
+      "seconds": 8.4,
+      "onset": 76.6
+    },
+    {
+      "milliseconds": 8500,
+      "seconds": 8.5,
+      "onset": 77.5
+    },
+    {
+      "milliseconds": 8600,
+      "seconds": 8.6,
+      "onset": 78.4
+    },
+    {
+      "milliseconds": 8700,
+      "seconds": 8.7,
+      "onset": 79.3
+    },
+    {
+      "milliseconds": 8800,
+      "seconds": 8.8,
+      "onset": 80.2
+    },
+    {
+      "milliseconds": 8900,
+      "seconds": 8.9,
+      "onset": 81.1
+    },
+    {
+      "milliseconds": 9000,
+      "seconds": 9.0,
+      "onset": 82.0
+    },
+    {
+      "milliseconds": 9100,
+      "seconds": 9.1,
+      "onset": 82.9
+    },
+    {
+      "milliseconds": 9200,
+      "seconds": 9.2,
+      "onset": 83.8
+    },
+    {
+      "milliseconds": 9300,
+      "seconds": 9.3,
+      "onset": 84.7
+    },
+    {
+      "milliseconds": 9400,
+      "seconds": 9.4,
+      "onset": 85.6
+    },
+    {
+      "milliseconds": 9500,
+      "seconds": 9.5,
+      "onset": 86.5
+    },
+    {
+      "milliseconds": 9600,
+      "seconds": 9.6,
+      "onset": 87.4
+    },
+    {
+      "milliseconds": 9700,
+      "seconds": 9.7,
+      "onset": 88.3
+    },
+    {
+      "milliseconds": 9800,
+      "seconds": 9.8,
+      "onset": 89.2
+    },
+    {
+      "milliseconds": 9900,
+      "seconds": 9.9,
+      "onset": 90.1
+    },
+    {
+      "milliseconds": 10000,
+      "seconds": 10.0,
+      "onset": 91.0
+    },
+    {
+      "milliseconds": 10100,
+      "seconds": 10.1,
+      "onset": 91.9
+    },
+    {
+      "milliseconds": 10200,
+      "seconds": 10.2,
+      "onset": 92.8
+    },
+    {
+      "milliseconds": 10300,
+      "seconds": 10.3,
+      "onset": 93.7
+    },
+    {
+      "milliseconds": 10400,
+      "seconds": 10.4,
+      "onset": 94.6
+    },
+    {
+      "milliseconds": 10500,
+      "seconds": 10.5,
+      "onset": 95.5
+    },
+    {
+      "milliseconds": 10600,
+      "seconds": 10.6,
+      "onset": 96.4
+    },
+    {
+      "milliseconds": 10700,
+      "seconds": 10.7,
+      "onset": 97.3
+    },
+    {
+      "milliseconds": 10800,
+      "seconds": 10.8,
+      "onset": 98.2
+    },
+    {
+      "milliseconds": 10900,
+      "seconds": 10.9,
+      "onset": 99.1
+    },
+    {
+      "milliseconds": 11000,
+      "seconds": 11.0,
+      "onset": 100.0
+    },
+    {
+      "milliseconds": 11100,
+      "seconds": 11.1,
+      "onset": 100.9
+    },
+    {
+      "milliseconds": 11200,
+      "seconds": 11.2,
+      "onset": 101.8
+    },
+    {
+      "milliseconds": 11300,
+      "seconds": 11.3,
+      "onset": 102.7
+    },
+    {
+      "milliseconds": 11400,
+      "seconds": 11.4,
+      "onset": 103.6
+    },
+    {
+      "milliseconds": 11500,
+      "seconds": 11.5,
+      "onset": 104.5
+    },
+    {
+      "milliseconds": 11600,
+      "seconds": 11.6,
+      "onset": 105.4
+    },
+    {
+      "milliseconds": 11700,
+      "seconds": 11.7,
+      "onset": 106.3
+    },
+    {
+      "milliseconds": 11800,
+      "seconds": 11.8,
+      "onset": 107.2
+    },
+    {
+      "milliseconds": 11900,
+      "seconds": 11.9,
+      "onset": 108.1
+    },
+    {
+      "milliseconds": 12000,
+      "seconds": 12.0,
+      "onset": 109.0
+    },
+    {
+      "milliseconds": 12100,
+      "seconds": 12.1,
+      "onset": 109.9
+    },
+    {
+      "milliseconds": 12200,
+      "seconds": 12.2,
+      "onset": 110.8
+    },
+    {
+      "milliseconds": 12300,
+      "seconds": 12.3,
+      "onset": 111.7
+    },
+    {
+      "milliseconds": 12400,
+      "seconds": 12.4,
+      "onset": 112.6
+    },
+    {
+      "milliseconds": 12500,
+      "seconds": 12.5,
+      "onset": 113.5
+    },
+    {
+      "milliseconds": 12600,
+      "seconds": 12.6,
+      "onset": 114.4
+    },
+    {
+      "milliseconds": 12700,
+      "seconds": 12.7,
+      "onset": 115.3
+    },
+    {
+      "milliseconds": 12800,
+      "seconds": 12.8,
+      "onset": 116.2
+    },
+    {
+      "milliseconds": 12900,
+      "seconds": 12.9,
+      "onset": 117.1
+    },
+    {
+      "milliseconds": 13000,
+      "seconds": 13.0,
+      "onset": 118.0
+    },
+    {
+      "milliseconds": 13100,
+      "seconds": 13.1,
+      "onset": 118.9
+    },
+    {
+      "milliseconds": 13200,
+      "seconds": 13.2,
+      "onset": 119.8
+    },
+    {
+      "milliseconds": 13300,
+      "seconds": 13.3,
+      "onset": 120.7
+    },
+    {
+      "milliseconds": 13400,
+      "seconds": 13.4,
+      "onset": 121.6
+    },
+    {
+      "milliseconds": 13500,
+      "seconds": 13.5,
+      "onset": 122.5
+    },
+    {
+      "milliseconds": 13600,
+      "seconds": 13.6,
+      "onset": 123.4
+    },
+    {
+      "milliseconds": 13700,
+      "seconds": 13.7,
+      "onset": 124.3
+    },
+    {
+      "milliseconds": 13800,
+      "seconds": 13.8,
+      "onset": 125.2
+    },
+    {
+      "milliseconds": 13900,
+      "seconds": 13.9,
+      "onset": 126.1
+    },
+    {
+      "milliseconds": 14000,
+      "seconds": 14.0,
+      "onset": 127.0
+    },
+    {
+      "milliseconds": 14100,
+      "seconds": 14.1,
+      "onset": 127.9
+    },
+    {
+      "milliseconds": 14200,
+      "seconds": 14.2,
+      "onset": 128.8
+    },
+    {
+      "milliseconds": 14300,
+      "seconds": 14.3,
+      "onset": 129.7
+    },
+    {
+      "milliseconds": 14400,
+      "seconds": 14.4,
+      "onset": 130.6
+    },
+    {
+      "milliseconds": 14500,
+      "seconds": 14.5,
+      "onset": 131.5
+    },
+    {
+      "milliseconds": 14600,
+      "seconds": 14.6,
+      "onset": 132.4
+    },
+    {
+      "milliseconds": 14700,
+      "seconds": 14.7,
+      "onset": 133.3
+    },
+    {
+      "milliseconds": 14800,
+      "seconds": 14.8,
+      "onset": 134.2
+    },
+    {
+      "milliseconds": 14900,
+      "seconds": 14.9,
+      "onset": 135.1
+    },
+    {
+      "milliseconds": 15000,
+      "seconds": 15.0,
+      "onset": 136.0
+    },
+    {
+      "milliseconds": 15100,
+      "seconds": 15.1,
+      "onset": 136.9
+    },
+    {
+      "milliseconds": 15200,
+      "seconds": 15.2,
+      "onset": 137.8
+    },
+    {
+      "milliseconds": 15300,
+      "seconds": 15.3,
+      "onset": 138.7
+    },
+    {
+      "milliseconds": 15400,
+      "seconds": 15.4,
+      "onset": 139.6
+    },
+    {
+      "milliseconds": 15500,
+      "seconds": 15.5,
+      "onset": 140.5
+    },
+    {
+      "milliseconds": 15600,
+      "seconds": 15.6,
+      "onset": 141.4
+    },
+    {
+      "milliseconds": 15700,
+      "seconds": 15.7,
+      "onset": 142.3
+    },
+    {
+      "milliseconds": 15800,
+      "seconds": 15.8,
+      "onset": 143.2
+    },
+    {
+      "milliseconds": 15900,
+      "seconds": 15.9,
+      "onset": 144.1
+    },
+    {
+      "milliseconds": 16000,
+      "seconds": 16.0,
+      "onset": 145.0
+    },
+    {
+      "milliseconds": 16100,
+      "seconds": 16.1,
+      "onset": 145.9
+    },
+    {
+      "milliseconds": 16200,
+      "seconds": 16.2,
+      "onset": 146.8
+    },
+    {
+      "milliseconds": 16300,
+      "seconds": 16.3,
+      "onset": 147.7
+    },
+    {
+      "milliseconds": 16400,
+      "seconds": 16.4,
+      "onset": 148.6
+    },
+    {
+      "milliseconds": 16500,
+      "seconds": 16.5,
+      "onset": 149.5
+    },
+    {
+      "milliseconds": 16600,
+      "seconds": 16.6,
+      "onset": 150.4
+    },
+    {
+      "milliseconds": 16700,
+      "seconds": 16.7,
+      "onset": 151.3
+    },
+    {
+      "milliseconds": 16800,
+      "seconds": 16.8,
+      "onset": 152.2
+    },
+    {
+      "milliseconds": 16900,
+      "seconds": 16.9,
+      "onset": 153.1
+    },
+    {
+      "milliseconds": 17000,
+      "seconds": 17.0,
+      "onset": 154.0
+    },
+    {
+      "milliseconds": 17100,
+      "seconds": 17.1,
+      "onset": 154.9
+    },
+    {
+      "milliseconds": 17200,
+      "seconds": 17.2,
+      "onset": 155.8
+    },
+    {
+      "milliseconds": 17300,
+      "seconds": 17.3,
+      "onset": 156.7
+    },
+    {
+      "milliseconds": 17400,
+      "seconds": 17.4,
+      "onset": 157.6
+    },
+    {
+      "milliseconds": 17500,
+      "seconds": 17.5,
+      "onset": 158.5
+    },
+    {
+      "milliseconds": 17600,
+      "seconds": 17.6,
+      "onset": 159.4
+    },
+    {
+      "milliseconds": 17700,
+      "seconds": 17.7,
+      "onset": 160.3
+    },
+    {
+      "milliseconds": 17800,
+      "seconds": 17.8,
+      "onset": 161.2
+    },
+    {
+      "milliseconds": 17900,
+      "seconds": 17.9,
+      "onset": 162.1
+    },
+    {
+      "milliseconds": 18000,
+      "seconds": 18.0,
+      "onset": 163.0
+    },
+    {
+      "milliseconds": 18100,
+      "seconds": 18.1,
+      "onset": 163.9
+    },
+    {
+      "milliseconds": 18200,
+      "seconds": 18.2,
+      "onset": 164.8
+    },
+    {
+      "milliseconds": 18300,
+      "seconds": 18.3,
+      "onset": 165.7
+    },
+    {
+      "milliseconds": 18400,
+      "seconds": 18.4,
+      "onset": 166.6
+    },
+    {
+      "milliseconds": 18500,
+      "seconds": 18.5,
+      "onset": 167.5
+    },
+    {
+      "milliseconds": 18600,
+      "seconds": 18.6,
+      "onset": 168.4
+    },
+    {
+      "milliseconds": 18700,
+      "seconds": 18.7,
+      "onset": 169.3
+    },
+    {
+      "milliseconds": 18800,
+      "seconds": 18.8,
+      "onset": 170.2
+    },
+    {
+      "milliseconds": 18900,
+      "seconds": 18.9,
+      "onset": 171.1
+    },
+    {
+      "milliseconds": 19000,
+      "seconds": 19.0,
+      "onset": 172.0
+    },
+    {
+      "milliseconds": 19100,
+      "seconds": 19.1,
+      "onset": 172.9
+    },
+    {
+      "milliseconds": 19200,
+      "seconds": 19.2,
+      "onset": 173.8
+    },
+    {
+      "milliseconds": 19300,
+      "seconds": 19.3,
+      "onset": 174.7
+    },
+    {
+      "milliseconds": 19400,
+      "seconds": 19.4,
+      "onset": 175.6
+    },
+    {
+      "milliseconds": 19500,
+      "seconds": 19.5,
+      "onset": 176.5
+    },
+    {
+      "milliseconds": 19600,
+      "seconds": 19.6,
+      "onset": 177.4
+    },
+    {
+      "milliseconds": 19700,
+      "seconds": 19.7,
+      "onset": 178.3
+    },
+    {
+      "milliseconds": 19800,
+      "seconds": 19.8,
+      "onset": 179.2
+    },
+    {
+      "milliseconds": 19900,
+      "seconds": 19.9,
+      "onset": 180.1
+    },
+    {
+      "milliseconds": 20000,
+      "seconds": 20.0,
+      "onset": 181.0
+    },
+    {
+      "milliseconds": 20100,
+      "seconds": 20.1,
+      "onset": 181.9
+    },
+    {
+      "milliseconds": 20200,
+      "seconds": 20.2,
+      "onset": 182.8
+    },
+    {
+      "milliseconds": 20300,
+      "seconds": 20.3,
+      "onset": 183.7
+    },
+    {
+      "milliseconds": 20400,
+      "seconds": 20.4,
+      "onset": 184.6
+    },
+    {
+      "milliseconds": 20500,
+      "seconds": 20.5,
+      "onset": 185.5
+    },
+    {
+      "milliseconds": 20600,
+      "seconds": 20.6,
+      "onset": 186.4
+    },
+    {
+      "milliseconds": 20700,
+      "seconds": 20.7,
+      "onset": 187.3
+    },
+    {
+      "milliseconds": 20800,
+      "seconds": 20.8,
+      "onset": 188.2
+    },
+    {
+      "milliseconds": 20900,
+      "seconds": 20.9,
+      "onset": 189.1
+    },
+    {
+      "milliseconds": 21000,
+      "seconds": 21.0,
+      "onset": 190.0
+    },
+    {
+      "milliseconds": 21100,
+      "seconds": 21.1,
+      "onset": 190.9
+    },
+    {
+      "milliseconds": 21200,
+      "seconds": 21.2,
+      "onset": 191.8
+    },
+    {
+      "milliseconds": 21300,
+      "seconds": 21.3,
+      "onset": 192.7
+    },
+    {
+      "milliseconds": 21400,
+      "seconds": 21.4,
+      "onset": 193.6
+    },
+    {
+      "milliseconds": 21500,
+      "seconds": 21.5,
+      "onset": 194.5
+    },
+    {
+      "milliseconds": 21600,
+      "seconds": 21.6,
+      "onset": 195.4
+    },
+    {
+      "milliseconds": 21700,
+      "seconds": 21.7,
+      "onset": 196.3
+    },
+    {
+      "milliseconds": 21800,
+      "seconds": 21.8,
+      "onset": 197.2
+    },
+    {
+      "milliseconds": 21900,
+      "seconds": 21.9,
+      "onset": 198.1
+    },
+    {
+      "milliseconds": 22000,
+      "seconds": 22.0,
+      "onset": 199.0
+    },
+    {
+      "milliseconds": 22100,
+      "seconds": 22.1,
+      "onset": 199.9
+    },
+    {
+      "milliseconds": 22200,
+      "seconds": 22.2,
+      "onset": 200.8
+    },
+    {
+      "milliseconds": 22300,
+      "seconds": 22.3,
+      "onset": 201.7
+    },
+    {
+      "milliseconds": 22400,
+      "seconds": 22.4,
+      "onset": 202.6
+    },
+    {
+      "milliseconds": 22500,
+      "seconds": 22.5,
+      "onset": 203.5
+    },
+    {
+      "milliseconds": 22600,
+      "seconds": 22.6,
+      "onset": 204.4
+    },
+    {
+      "milliseconds": 22700,
+      "seconds": 22.7,
+      "onset": 205.3
+    },
+    {
+      "milliseconds": 22800,
+      "seconds": 22.8,
+      "onset": 206.2
+    },
+    {
+      "milliseconds": 22900,
+      "seconds": 22.9,
+      "onset": 207.1
+    },
+    {
+      "milliseconds": 23000,
+      "seconds": 23.0,
+      "onset": 208.0
+    },
+    {
+      "milliseconds": 23100,
+      "seconds": 23.1,
+      "onset": 208.9
+    },
+    {
+      "milliseconds": 23200,
+      "seconds": 23.2,
+      "onset": 209.8
+    },
+    {
+      "milliseconds": 23300,
+      "seconds": 23.3,
+      "onset": 210.7
+    },
+    {
+      "milliseconds": 23400,
+      "seconds": 23.4,
+      "onset": 211.6
+    },
+    {
+      "milliseconds": 23500,
+      "seconds": 23.5,
+      "onset": 212.5
+    },
+    {
+      "milliseconds": 23600,
+      "seconds": 23.6,
+      "onset": 213.4
+    },
+    {
+      "milliseconds": 23700,
+      "seconds": 23.7,
+      "onset": 214.3
+    },
+    {
+      "milliseconds": 23800,
+      "seconds": 23.8,
+      "onset": 215.2
+    },
+    {
+      "milliseconds": 23900,
+      "seconds": 23.9,
+      "onset": 216.1
+    },
+    {
+      "milliseconds": 24000,
+      "seconds": 24.0,
+      "onset": 217.0
+    },
+    {
+      "milliseconds": 24100,
+      "seconds": 24.1,
+      "onset": 217.9
+    },
+    {
+      "milliseconds": 24200,
+      "seconds": 24.2,
+      "onset": 218.8
+    },
+    {
+      "milliseconds": 24300,
+      "seconds": 24.3,
+      "onset": 219.7
+    },
+    {
+      "milliseconds": 24400,
+      "seconds": 24.4,
+      "onset": 220.6
+    },
+    {
+      "milliseconds": 24500,
+      "seconds": 24.5,
+      "onset": 221.5
+    },
+    {
+      "milliseconds": 24600,
+      "seconds": 24.6,
+      "onset": 222.4
+    },
+    {
+      "milliseconds": 24700,
+      "seconds": 24.7,
+      "onset": 223.3
+    },
+    {
+      "milliseconds": 24800,
+      "seconds": 24.8,
+      "onset": 224.2
+    },
+    {
+      "milliseconds": 24900,
+      "seconds": 24.9,
+      "onset": 225.1
+    },
+    {
+      "milliseconds": 25000,
+      "seconds": 25.0,
+      "onset": 226.0
+    },
+    {
+      "milliseconds": 25100,
+      "seconds": 25.1,
+      "onset": 226.9
+    },
+    {
+      "milliseconds": 25200,
+      "seconds": 25.2,
+      "onset": 227.8
+    },
+    {
+      "milliseconds": 25300,
+      "seconds": 25.3,
+      "onset": 228.7
+    },
+    {
+      "milliseconds": 25400,
+      "seconds": 25.4,
+      "onset": 229.6
+    },
+    {
+      "milliseconds": 25500,
+      "seconds": 25.5,
+      "onset": 230.5
+    }
+  ]
+}

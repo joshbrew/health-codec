@@ -1,0 +1,86 @@
+export declare const androidViewFeedbackConstants: readonly Readonly<{
+    readonly name: "LONG_PRESS";
+    readonly id: 0;
+    readonly minSdk: 3;
+} | {
+    readonly name: "VIRTUAL_KEY";
+    readonly id: 1;
+    readonly minSdk: 5;
+} | {
+    readonly name: "KEYBOARD_TAP";
+    readonly id: 3;
+    readonly minSdk: 8;
+} | {
+    readonly name: "CLOCK_TICK";
+    readonly id: 4;
+    readonly minSdk: 21;
+} | {
+    readonly name: "CONTEXT_CLICK";
+    readonly id: 6;
+    readonly minSdk: 23;
+} | {
+    readonly name: "KEYBOARD_PRESS";
+    readonly id: 3;
+    readonly minSdk: 27;
+} | {
+    readonly name: "KEYBOARD_RELEASE";
+    readonly id: 7;
+    readonly minSdk: 27;
+} | {
+    readonly name: "VIRTUAL_KEY_RELEASE";
+    readonly id: 8;
+    readonly minSdk: 27;
+} | {
+    readonly name: "TEXT_HANDLE_MOVE";
+    readonly id: 9;
+    readonly minSdk: 27;
+} | {
+    readonly name: "GESTURE_START";
+    readonly id: 12;
+    readonly minSdk: 30;
+} | {
+    readonly name: "GESTURE_END";
+    readonly id: 13;
+    readonly minSdk: 30;
+} | {
+    readonly name: "CONFIRM";
+    readonly id: 16;
+    readonly minSdk: 30;
+} | {
+    readonly name: "REJECT";
+    readonly id: 17;
+    readonly minSdk: 30;
+} | {
+    readonly name: "NO_HAPTICS";
+    readonly id: -1;
+    readonly minSdk: 34;
+} | {
+    readonly name: "TOGGLE_ON";
+    readonly id: 21;
+    readonly minSdk: 34;
+} | {
+    readonly name: "TOGGLE_OFF";
+    readonly id: 22;
+    readonly minSdk: 34;
+} | {
+    readonly name: "GESTURE_THRESHOLD_ACTIVATE";
+    readonly id: 23;
+    readonly minSdk: 34;
+} | {
+    readonly name: "GESTURE_THRESHOLD_DEACTIVATE";
+    readonly id: 24;
+    readonly minSdk: 34;
+} | {
+    readonly name: "DRAG_START";
+    readonly id: 25;
+    readonly minSdk: 34;
+} | {
+    readonly name: "SEGMENT_TICK";
+    readonly id: 26;
+    readonly minSdk: 34;
+} | {
+    readonly name: "SEGMENT_FREQUENT_TICK";
+    readonly id: 27;
+    readonly minSdk: 34;
+}>[];
+export type AndroidViewFeedbackType = (typeof androidViewFeedbackConstants)[number]["name"];

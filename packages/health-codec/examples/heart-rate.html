@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>health-codec · Heart-rate adapter</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5fb;color:#23304c;font:15px/1.6 system-ui,sans-serif}main{max-width:880px;margin:50px auto;padding:0 24px}header small{color:#6352b0;font-weight:700}h1{font-size:32px;line-height:1.2;letter-spacing:-1px}p{color:#56627b}.panel{background:#fff;border:1px solid #dce2ef;border-radius:18px;padding:26px;margin-top:24px;box-shadow:0 8px 24px #26386108}label{display:block;font-weight:600;font-size:13px}input{width:100%;max-width:360px;font:inherit;padding:9px 12px;border:1px solid #cbd2e4;border-radius:8px;margin:8px 0 18px}.actions{display:flex;flex-wrap:wrap;gap:10px}button{cursor:pointer;font:600 13px system-ui;padding:11px 16px;border-radius:9px;border:1px solid #bfc8e9;background:white;color:#4354ae}button.primary{background:#495bd5;color:#fff;border-color:#495bd5}button:disabled{opacity:.5;cursor:default}button:focus-visible,input:focus-visible{outline:3px solid #9585e3;outline-offset:3px}#status{margin:20px 0 0;color:#405078}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:24px}.metric{padding:20px;background:#eef2ff;border:1px solid #d4dcf6;border-radius:12px}.metric:nth-child(2){background:#eaf8ef;border-color:#c6e5d2}.metric:nth-child(3){background:#faf0ff;border-color:#e7d1f1}.metric small{display:block;color:#53627c}.metric strong{font-size:27px;line-height:1.8}.meta{font-size:12px;overflow-wrap:anywhere}#rr{font-variant-numeric:tabular-nums}.note{background:#fff7e5;border:1px solid #eeddb2;padding:16px 20px;border-radius:12px;color:#785a20;font-size:13px}footer{font-size:12px;color:#66748a;margin:24px 0}@media(max-width:580px){main{margin:28px auto;padding:0 16px}.metrics{grid-template-columns:1fr}h1{font-size:27px}.panel{padding:20px}}
+</style></head><body><main>
+<header><small>DEVICE API · STEP 1</small><h1>Heart rate & beat intervals</h1><p>Browser-native Bluetooth acquisition. Readings stay in this page; nothing is saved or uploaded.</p></header>
+<section class="panel" aria-label="Heart-rate connection"><label for="target">Target profile ID</label><input id="target" value="local-demo" autocomplete="off"><div class="actions"><button id="connect" class="primary">Connect heart-rate sensor</button><button id="disconnect" disabled>Disconnect</button><button id="sample">Try sample packet</button></div><p id="status" role="status">Ready to connect, or try a clearly labeled sample.</p><div class="metrics"><div class="metric"><small>Heart rate</small><strong id="bpm">—</strong><small>BPM</small></div><div class="metric"><small>Intervals in latest packet</small><strong id="count">—</strong><small>RR values, when provided</small></div><div class="metric"><small>Sensor contact</small><strong id="contact">—</strong><small>As reported by the sensor</small></div></div><p id="rr">No beat intervals received.</p><p class="meta" id="source">No device connected.</p></section>
+<p class="note">BPM alone is not HRV. This adapter preserves the sensor’s RR intervals and contact flags; it does not clean artifacts or calculate a clinical HRV score. Packet time is the host receipt time, not the time of an individual beat.</p>
+<footer>Use a browser with Web Bluetooth on HTTPS or localhost. Only devices advertising the Heart Rate Service appear in the chooser. Partner accounts, raw PPG, cloud polling, and BrainFlow/LSL are separate upcoming adapters.</footer>
+</main><script type="module">
+import { connectHeartRate, decodeHeartRateMeasurement, supportsWebBluetooth } from '../dist/local/index.js';
+const $ = id => document.getElementById(id);
+let connection, controller, pending = false, latest, frame = 0, packets = 0;
+function show(reading, sample = false) {
+  $('bpm').textContent = reading.hr;
+  $('count').textContent = reading.rrIntervalsMs.length;
+  $('contact').textContent = ({ detected: 'Detected', 'not-detected': 'Poor / none', 'not-supported': 'Unknown' })[reading.sensorContact];
+  $('rr').textContent = reading.rrIntervalsMs.length ? `RR intervals: ${Array.from(reading.rrIntervalsMs, value => value.toFixed(2)).join(', ')} ms` : 'This packet contains BPM only. No RR intervals were supplied.';
+  $('source').textContent = sample ? 'SAMPLE · Fixed test packet, not a device measurement.' : `LIVE · ${reading.source.deviceId} · Target: ${reading.source.targetUserId} · ${packets} packets · Received ${new Date(reading.timestamp).toLocaleTimeString()}`;
+}
+function clearFrame() { if (frame) cancelAnimationFrame(frame); frame = 0; latest = undefined; }
+function controls() { $('connect').disabled = pending || Boolean(connection && !connection.closed) || !supportsWebBluetooth(); $('disconnect').disabled = !pending && (!connection || connection.closed); $('sample').disabled = pending || Boolean(connection && !connection.closed); $('target').disabled = pending || Boolean(connection && !connection.closed); }
+$('connect').onclick = async () => {
+  if (!$('target').value.trim()) { $('status').textContent = 'Enter a target profile ID first.'; return; }
+  pending = true; packets = 0; controller = new AbortController(); controls();
+  $('status').textContent = 'Choose a sensor to begin. Nothing will be uploaded.';
+  try {
+    connection = await connectHeartRate({ targetUserId: $('target').value.trim(), connectionId: crypto.randomUUID(), signal: controller.signal,
+      onMeasurement: reading => { packets++; latest = reading; if (!frame) frame = requestAnimationFrame(() => { frame = 0; if (latest) show(latest); latest = undefined; }); },
+      onError: () => { $('status').textContent = 'A packet or connection operation failed. Check your sensor connection.'; },
+      onDisconnect: reason => { clearFrame(); $('status').textContent = reason === 'device' ? 'Sensor disconnected.' : 'Session stopped.'; controls(); }
+    });
+    $('status').textContent = `Connected to ${connection.deviceName || 'heart-rate sensor'}. Waiting for readings.`;
+  } catch (error) { $('status').textContent = error.name === 'AbortError' || error.name === 'NotFoundError' ? 'Connection cancelled.' : error.message; }
+  finally { pending = false; controls(); }
+};
+$('disconnect').onclick = async () => { controller?.abort(); await connection?.close(); controls(); };
+$('sample').onclick = () => { clearFrame(); show(decodeHeartRateMeasurement(new DataView(Uint8Array.from([0x16, 72, 0, 4, 0xe8, 3, 0x1a, 4]).buffer)), true); $('status').textContent = 'Sample packet decoded: 72 BPM and three RR intervals.'; };
+addEventListener('pagehide', () => { clearFrame(); controller?.abort(); });
+if (!supportsWebBluetooth()) $('status').textContent = 'Web Bluetooth is unavailable here. You can still try the sample packet.';
+controls();
+</script></body></html>

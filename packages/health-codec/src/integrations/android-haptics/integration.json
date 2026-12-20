@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "id": "android-haptics",
+  "name": "Android/Wear Haptics",
+  "kind": "integration",
+  "guide": "../../../ANDROID-HAPTICS.md",
+  "routes": [
+    {
+      "kind": "native",
+      "status": "Android/Wear selected source baseline complete:6/6 stages. One canonical UI/direct/manager WebView transport with protocol-bound tokens/IDs/credits,large actuator messages on the existing native worker,main-thread delivery,exact-origin/top-frame handoff,focus/detach/lifecycle scopes and one binding per session. SDK/Binder calls no longer hold the admission/lifecycle lock. Typed minimal common/native APIs,all effect/query families,raw IEEE754/long/null/order/Duration fidelity,explicit native opt-in demo.23 new/188 Android JS checks plus13 JSON-consumer regressions,91 host-JVM vectors (83 pure and8 actual worker scheduling using isolated test-only ABI substitutes),strict319factory consumers,SDK37.2/D8,desktop browser/worker/iframe and core-only offline install checks. No SDK/backend installed or shipped;no Gradle/Android runtime/physical output claim. Platform6/8;next Windows,then Meta/OpenXR and parent final review.",
+      "sources": [
+        "view-catalog.ts",
+        "view-types.ts",
+        "view-client.ts",
+        "view-device.ts",
+        "view-host.ts",
+        "source.json",
+        "NOTICE",
+        "../../../../health-codec-android-haptics/src/main/java/org/healthcodec/haptics/AndroidViewFeedbackSession.java",
+        "../../../../health-codec-android-haptics/src/main/java/org/healthcodec/haptics/ViewFeedbackCatalog.java",
+        "../../../../health-codec-android-haptics/README.md",
+        "view-port.ts",
+        "transport-source.json",
+        "../../../../health-codec-android-haptics/src/main/java/org/healthcodec/haptics/AndroidViewFeedbackWebView.java",
+        "../../../../health-codec-android-haptics/src/main/java/org/healthcodec/haptics/HapticsPortJson.java",
+        "../../../../health-codec-android-haptics/WEBVIEW.md",
+        "vibrator-types.ts",
+        "vibrator-request.ts",
+        "vibrator-client.ts",
+        "vibrator-device.ts",
+        "vibrator-host.ts",
+        "vibrator-source.json",
+        "../../../../health-codec-android-haptics/src/main/java/org/healthcodec/haptics/AndroidVibratorSession.java",
+        "../../../../health-codec-android-haptics/src/main/java/org/healthcodec/haptics/VibratorEffectSpec.java",
+        "../../../../health-codec-android-haptics/VIBRATOR.md",
+        "manager-types.ts",
+        "manager-request.ts",
+        "manager-client.ts",
+        "manager-device.ts",
+        "manager-host.ts",
+        "vibrator-profile.ts",
+        "manager-source.json",
+        "../../../../health-codec-android-haptics/src/main/java/org/healthcodec/haptics/AndroidActuatorSession.java",
+        "../../../../health-codec-android-haptics/src/main/java/org/healthcodec/haptics/ActuatorLease.java",
+        "../../../../health-codec-android-haptics/src/main/java/org/healthcodec/haptics/VibratorCapabilities.java",
+        "../../../../health-codec-android-haptics/src/main/java/org/healthcodec/haptics/AndroidVibratorManagerSession.java",
+        "../../../../health-codec-android-haptics/MANAGER.md",
+        "envelope-types.ts",
+        "envelope-request.ts",
+        "envelope-response.ts",
+        "envelope-source.json",
+        "vibrator-fields.ts",
+        "../../../../health-codec-android-haptics/src/main/java/org/healthcodec/haptics/HapticsNativeNumbers.java",
+        "../../../../health-codec-android-haptics/src/main/java/org/healthcodec/haptics/VibratorEnvelopeSpec.java",
+        "../../../../health-codec-android-haptics/src/main/java/org/healthcodec/haptics/VibratorFrequencyQueries.java",
+        "../../../../health-codec-android-haptics/ENVELOPES.md",
+        "../../local/haptics-port.ts",
+        "actuator-port.ts",
+        "final-source.json",
+        "../../../../health-codec-android-haptics/src/main/java/org/healthcodec/haptics/HapticsWebViewChannel.java",
+        "../../../../health-codec-android-haptics/src/main/java/org/healthcodec/haptics/HapticsWireHeader.java",
+        "../../../../health-codec-android-haptics/src/main/java/org/healthcodec/haptics/AndroidActuatorWebView.java",
+        "../../../../health-codec-android-haptics/ACTUATOR-WEBVIEW.md"
+      ],
+      "entrypoints": [
+        "health-codec/local/android-view-feedback",
+        "health-codec/local/android-vibrator",
+        "health-codec/local/android-vibrator-manager",
+        "health-codec/local/android-actuator-transport"
+      ]
+    }
+  ],
+  "shared": [
+    {
+      "path": "../../api/index.ts",
+      "description": "Canonical common setup/profile/commands/disconnect;source API preserved."
+    },
+    {
+      "path": "../../local/haptics-cue-session.ts",
+      "description": "Canonical bounded native discrete-cue owner and late/abort/close cleanup."
+    },
+    {
+      "path": "../../local/haptics-request.ts",
+      "description": "Canonical own-data request and structural signal validation."
+    }
+  ],
+  "commonHandles": [
+    {
+      "name": "androidViewFeedbackDevice",
+      "source": "view-device.ts",
+      "import": "health-codec/local/android-view-feedback"
+    },
+    {
+      "name": "androidVibratorDevice",
+      "source": "vibrator-device.ts",
+      "import": "health-codec/local/android-vibrator"
+    },
+    {
+      "name": "androidVibratorManagerDevice",
+      "source": "manager-device.ts",
+      "import": "health-codec/local/android-vibrator-manager"
+    }
+  ]
+}

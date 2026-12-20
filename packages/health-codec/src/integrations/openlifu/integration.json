@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "id": "openlifu",
+  "name": "Openwater Open-LIFU UART,read-only serial/common and native exports",
+  "kind": "integration",
+  "guide": "../../../OPENLIFU-AUDIT.md",
+  "routes": [
+    {
+      "kind": "codec",
+      "status": "Selected pinned SDK native UART/CRC and21read response opcode layouts;raw unknowns,float bits and preset extensions retained. No SDK/runtime or planning dependency.",
+      "sources": [
+        "types.ts",
+        "codec.ts",
+        "telemetry.ts",
+        "source.json",
+        "NOTICE.md"
+      ],
+      "entrypoints": ["health-codec/local/openlifu"]
+    },
+    {
+      "kind": "serial",
+      "status": "Selected serial/common step 2 complete:23 reviewed component/query combinations,demand-driven ownership,awaited callbacks,ID+command correlation and optional worker/gateway composition. Native exports/final step 3 complete separately;no physical acceptance or actuation.",
+      "sources": ["queries.ts", "client.ts", "device.ts"],
+      "entrypoints": ["health-codec/local/openlifu"]
+    },
+    {
+      "kind": "file",
+      "status": "Selected baseline3/3:ten canonical native JSON kinds,19 model field sets/146 typed fields,ten index keys,opaque operational logs and unparsed binary references. No planning/runtime/backend or file/network I/O;physical acceptance deferred.",
+      "sources": [
+        "export-types.ts",
+        "exports.ts",
+        "export-device.ts",
+        "exports-source.json"
+      ],
+      "entrypoints": ["health-codec/files/openlifu"]
+    }
+  ],
+  "shared": [
+    {
+      "path": "../../files/json.ts",
+      "description": "Canonical bounded duplicate-key-rejecting JSON parser;explicit Python nonfinite/lossless-integer mode,strict default unchanged."
+    },
+    {
+      "path": "../../files/binary.ts",
+      "description": "Shared strict UTF8 byte budget helpers;no filesystem or volume decoder automatically loaded."
+    },
+    {
+      "path": "../../local/byte-session.ts",
+      "description": "Canonical native owner,read/write/task deadlines,one copied chunk,cleanup receipt and quarantine."
+    },
+    {
+      "path": "../../transports/serial/byte-port.ts",
+      "description": "Explicit already-authorized Web Serial structural port;921600/8N1 suggested by pinned source."
+    },
+    {
+      "path": "../../api/pull.ts",
+      "description": "Canonical common getter/stream lifecycle;one request per demand with native raw response and no prefetch."
+    }
+  ],
+  "commonHandles": [
+    {
+      "name": "openLifuDevice",
+      "source": "device.ts",
+      "import": "health-codec/local/openlifu"
+    },
+    {
+      "name": "openLifuExportDevice",
+      "source": "export-device.ts",
+      "import": "health-codec/files/openlifu"
+    }
+  ]
+}

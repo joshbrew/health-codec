@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-11-02",
+  "integration": "webxr",
+  "scope": "Capability-driven explicit native output for one borrowed XR session/input source. Separate pulse and Gamepad effect contracts;no universal WebXR haptics or Chromium XR support inferred.",
+  "sources": [
+    {
+      "role": "XR Gamepad association,anonymous id/index,source/session lifetime and navigator separation",
+      "url": "https://github.com/immersive-web/webxr-gamepads-module/blob/f620e6c7b335ed9da2bf18735b0ff1b763752cf7/index.bs",
+      "ref": "f620e6c7b335ed9da2bf18735b0ff1b763752cf7"
+    },
+    {
+      "role": "Exact XR input objects,session visibility states and events;document visibility is independent",
+      "url": "https://github.com/immersive-web/webxr/blob/101f2243407ab9c29bd3f3f27d7619730d6e41eb/index.bs",
+      "ref": "101f2243407ab9c29bd3f3f27d7619730d6e41eb"
+    },
+    {
+      "role": "Actual Chromium XR limitation:GetVibrationActuatorForGamepad returns nullptr",
+      "url": "https://github.com/chromium/chromium/blob/30edb410bebb20a835e3c92de28eb7a1cc07a95e/third_party/blink/renderer/modules/xr/xr_input_source.h",
+      "ref": "30edb410bebb20a835e3c92de28eb7a1cc07a95e"
+    },
+    {
+      "role": "Legacy pulse(value,duration) Promise<boolean> interface,not universal XR availability",
+      "url": "https://github.com/mozilla/gecko-dev/blob/59b33b03adf2430bc1d5ef659aa50f2377fcba52/dom/webidl/GamepadHapticActuator.webidl",
+      "ref": "59b33b03adf2430bc1d5ef659aa50f2377fcba52"
+    },
+    {
+      "role": "Native Mozilla pulse delegation and dimensionless/millisecond inputs;boolean is retained without an invented completion meaning",
+      "url": "https://github.com/mozilla/gecko-dev/blob/886c2c65a880ae0e37adccd572f60a4b81c8309c/dom/gamepad/GamepadHapticActuator.cpp",
+      "ref": "886c2c65a880ae0e37adccd572f60a4b81c8309c"
+    },
+    {
+      "role": "Gamepad effect shapes and complete/preempted/reset semantics",
+      "url": "https://github.com/w3c/gamepad/blob/81ad0752c4dd06011722b158314eef68cbc2460d/index.html",
+      "ref": "81ad0752c4dd06011722b158314eef68cbc2460d"
+    },
+    {
+      "role": "Chromium effect/extra native result enums",
+      "url": "https://github.com/chromium/chromium/blob/2fc12fc2d747493d3a98f25de740ea0a6b8f1f64/third_party/blink/renderer/modules/gamepad/gamepad_haptic_actuator.idl",
+      "ref": "2fc12fc2d747493d3a98f25de740ea0a6b8f1f64"
+    }
+  ],
+  "coverage": {
+    "modes": [
+      "pulse",
+      "effect"
+    ],
+    "pulseResult": "boolean",
+    "effectResults": [
+      "complete",
+      "preempted",
+      "invalid-parameter",
+      "not-supported"
+    ],
+    "borrowedSession": true,
+    "endsHostSession": false,
+    "selectsByExactSourceObject": true,
+    "navigatorFallback": false,
+    "pulseImpliesDurationComplete": false,
+    "pulseStopRequest": [
+      0,
+      0
+    ],
+    "chromiumXrActuator": "nullptr",
+    "assumedHeadsetSupport": false,
+    "physicalXr": false
+  },
+  "contractNotes": [
+    "Native empty ids,index-1,profiles/handedness/gamepad fields and clocks preserved;no invented hardware identity or UTC",
+    "One canonical shared actuator lease/operation/reset owner and own-data Gamepad effect request validator",
+    "Reserve native dispatch credit and publish reset/close promises before host reentry",
+    "Borrowed source removal,session end/visibility,pagehide and abort own only adapter lifecycle;no session.end call",
+    "XR visibility is separate from HTML document visibility;visible-blurred and hidden close output ownership",
+    "Mode-specific generic expected I/O and original native session/input types retained on .api",
+    "No output on import/registration/setup,no native objects transferred to workers,no polling/queue/replay/automatic reconnect",
+    "Unsettled native work retains lease until settlement;forced stop is not reported as confirmed physical output"
+  ],
+  "distribution": {
+    "upstreamRuntimeBundled": false,
+    "runtimeDependencies": [],
+    "optionalDependencies": [],
+    "sdkOrPolyfillFetched": false
+  },
+  "remaining": [
+    "Priority1: actual browser/headset/controller/API exposure,permissions,visibility/preemption/stop/latency and sustained-output acceptance,last",
+    "Parent target: Apple,Android/Wear,Windows,Meta/OpenXR and final cross-platform/server review"
+  ]
+}

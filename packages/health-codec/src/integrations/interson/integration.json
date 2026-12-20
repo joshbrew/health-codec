@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "id": "interson",
+  "name": "Interson RF snapshots,owned common source and optional OpenIGTLink receive",
+  "kind": "integration",
+  "guide": "../../../INTERSON.md",
+  "routes": [
+    {
+      "kind": "codec",
+      "status": "Selected software scope3/3:exact selected SeeMore SDK1/Simpli Array SDK2 signed16 RF callback decode plus owned supplied-source imaging/events/profile. Raw words,native DTOs and clocks stay intact;no USB/managed runtime is loaded.",
+      "sources": [
+        "types.ts",
+        "rf.ts",
+        "source.json",
+        "NOTICE.md"
+      ],
+      "entrypoints": [
+        "health-codec/local/interson"
+      ]
+    },
+    {
+      "kind": "native",
+      "status": "Three separate old SeeMore/SDK1/Array SDK2 native routes audited. Public Kitware C++/CLI classes require vendor managed assemblies/drivers;no direct USB or generic C ABI is guessed. Native acquisition unimplemented;no runtime loaded.",
+      "sources": [
+        "README.md",
+        "source.json"
+      ],
+      "entrypoints": []
+    },
+    {
+      "kind": "native",
+      "status": "Optional receive-only Node OpenIGTLink channel implemented:host-pinned IP/port/name/format,exact INT16 full-frame selection,endian normalization with original wire/clock/metadata preserved;unselected native messages remain events. Existing transport limits/owner reused;no SDK/PLUS install or control writes. One pending low-level read;busy rejects without closing the active owner. Per-call abort listeners detach on completion.",
+      "sources": [
+        "../../../../health-codec-node/src/integrations/interson/client.mjs",
+        "../../../../health-codec-node/src/interson.mjs",
+        "../../../../health-codec-node/src/interson.d.ts"
+      ],
+      "entrypoints": [
+        "health-codec-node/interson"
+      ]
+    },
+    {
+      "kind": "native",
+      "status": "Owned supplied RF/event sources use canonical bounded input/pull lifecycles,full typed native source tools,metadata/buffer-alias snapshots and explicit finite/empty states. No decoded history,prefetch or implicit scanner controls.",
+      "sources": [
+        "source-types.ts",
+        "source-value.ts",
+        "source.ts",
+        "device.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/interson"
+      ]
+    }
+  ],
+  "shared": [
+    {
+      "path": "../openigtlink/codec.ts",
+      "description": "Exact IMAGE/header1/2/metadata/scalar/clock codec used by the optional receive-only gateway;not imported by passive callback decode."
+    },
+    {
+      "path": "../../api/owned-input.ts",
+      "description": "One canonical structural input owner for supplied native sources and file-specific policies:deadlines,abort,late-open fencing and cleanup receipts."
+    },
+    {
+      "path": "../../files/owned-input.ts",
+      "description": "Existing file input/error policy delegates to the same canonical owner;no duplicated lifecycle state machine."
+    },
+    {
+      "path": "../../api/pull.ts",
+      "description": "Familiar exact typed getters/events/finite streams and exclusive source reader;no extra queue or native acquisition."
+    }
+  ],
+  "commonHandles": [
+    {
+      "name": "intersonRfDevice",
+      "source": "device.ts",
+      "import": "health-codec/local/interson"
+    },
+    {
+      "name": "intersonOpenIgtLinkDevice",
+      "source": "../../../../health-codec-node/src/integrations/interson/client.mjs",
+      "import": "health-codec-node/interson"
+    }
+  ]
+}

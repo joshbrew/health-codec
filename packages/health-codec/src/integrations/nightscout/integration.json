@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "nightscout",
+  "name": "nightscout",
+  "kind": "integration",
+  "guide": "../../../NIGHTSCOUT.md",
+  "routes": [
+    {
+      "kind": "cloud",
+      "status": "implemented",
+      "sources": [
+        "cloud/expected-nightscout-v1.ts",
+        "cloud/expected-nightscout-v3.ts",
+        "cloud/nightscout-storage.ts",
+        "cloud/nightscout.ts",
+        "device.ts"
+      ],
+      "entrypoints": [
+        "health-codec/cloud/nightscout"
+      ]
+    }
+  ],
+  "shared": [],
+  "commonHandles": [
+    {
+      "name": "nightscoutDevice",
+      "source": "device.ts",
+      "import": "health-codec/api/sources"
+    }
+  ]
+}

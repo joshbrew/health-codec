@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 1,
+  "id": "procomp-step1",
+  "reviewedAt": "2026-10-31",
+  "status": "implemented-selected-export-route",
+  "completedSteps": 1,
+  "totalSteps": 3,
+  "routes": [
+    {
+      "id": "biograph-text",
+      "coreEntry": "health-codec/files/biograph",
+      "layout": "biograph-nine-line-two-column",
+      "modes": [
+        "channel",
+        "interval"
+      ],
+      "data": "Opaque9line header,original header bytes/CSV cells,both numeric columns,relative seconds,row and line indices;explicit metric/unit/rate alongside raw.",
+      "clock": "export-relative-seconds,no UTC/sample synthesis/loss inference",
+      "resourceOwner": "Canonical owned-file session + pull coordinator;one bounded cursor,abort/deadline/late-close receipt.",
+      "acceptance": "Original synthetic layout vector and actual browser module-worker only;no external recording/current version/device acceptance."
+    }
+  ],
+  "sources": [
+    {
+      "file": "pspm_get_biograph.m",
+      "url": "https://github.com/bachlab/PsPM/blob/1739a7472e3284f58680f4401f340bdd3724a9c1/src/pspm_get_biograph.m",
+      "bytes": 2937,
+      "sha256": "8c204f067b60d42cbe3a34b67b5a41a68706e733e6c256d5f523259f54aae85e",
+      "boundary": "Nine header lines,two comma-delimited numeric columns,channel/interval titles;interval first column seconds. No header digit concatenation copied."
+    },
+    {
+      "file": "pspm_get_biograph_test.m",
+      "url": "https://github.com/bachlab/PsPM/blob/1739a7472e3284f58680f4401f340bdd3724a9c1/test/pspm_get_biograph_test.m",
+      "bytes": 662,
+      "sha256": "19aa5c2a96ff6bce4e9d7e1d82d29196bc9b7d9805211af0f80ef8ec3af3b1dc",
+      "boundary": "Names two external recordings;not present in inspected tree and not used for validation."
+    },
+    {
+      "file": "TTLLiveCtrl.tlh",
+      "url": "https://github.com/opendragon/Core_MPlusM/blob/c82bb00761551a86abe50c86e0df1f247704c848/ProComp2/ProComp2InputService/ProCompLib/inc/TTLLiveCtrl.tlh",
+      "bytes": 62664,
+      "sha256": "75401d11939fad9b11070c8e026229e833a63fb963ce36d8b2d8bf3001d84424",
+      "boundary": "Generated2006 Win32 COM declarations available;historical interface evidence,not a current authorized ABI/runtime."
+    },
+    {
+      "file": "TTLLiveCtrl.tli",
+      "url": "https://github.com/opendragon/Core_MPlusM/blob/c82bb00761551a86abe50c86e0df1f247704c848/ProComp2/ProComp2InputService/ProCompLib/inc/TTLLiveCtrl.tli",
+      "bytes": 59025,
+      "sha256": "3904f8f83bad119668019d671714722970828de871446ab994e4115a53b65673",
+      "boundary": "Generated inline COM wrappers present;source inspection only,no copy/execute/distribution."
+    },
+    {
+      "file": "m+mProComp2InputThread.cpp",
+      "url": "https://github.com/opendragon/Core_MPlusM/blob/c82bb00761551a86abe50c86e0df1f247704c848/ProComp2/ProComp2InputService/m+mProComp2InputThread.cpp",
+      "bytes": 12939,
+      "sha256": "8b883cefc19f9de38049fa973b74c318a2890adc016830654cec6ff4f2e70a72",
+      "boundary": "Historical bulk acquisition/lifecycle example;does not establish current runtime/model support or safe defaults."
+    }
+  ],
+  "validation": {
+    "coreFocusedChecks": 15,
+    "browserModuleWorkerChecks": 1,
+    "totalFocusedChecks": 16,
+    "strictConsumerHints": true,
+    "sourceAudit": "separate-check-procomp-audit",
+    "physicalHardware": false,
+    "vendorRecording": false,
+    "vendorCodeExecuted": false,
+    "vendorRuntimeLoaded": false,
+    "optionalBackendsInstalled": 0
+  },
+  "browserProof": {
+    "actualModuleWorker": true,
+    "physicalHardware": false,
+    "optionalBackendsInstalled": 0,
+    "unicode": "Participant: Zoë 東京",
+    "values": [
+      1.25,
+      -2.5,
+      0
+    ],
+    "cells": [
+      "0.000",
+      " +1.2500e+0 "
+    ],
+    "rate": null,
+    "unit": null,
+    "done": true,
+    "byte": 239,
+    "events": [
+      [
+        0.25,
+        800
+      ],
+      [
+        0.25,
+        810
+      ]
+    ],
+    "wrongMode": true,
+    "closes": 1,
+    "browserVersion": "156.0.4314.50"
+  },
+  "dispositions": [
+    {
+      "id": "current-live-sdk",
+      "status": "access_required",
+      "reason": "Complete generated legacy COM source exists but current authorized runtime/version/architecture/licensing and native lifetime/threading/model semantics are not established.",
+      "nextRequirement": "Inspect complete current vendor declarations/docs with permitted runtime;typed binding and independent ABI/lifecycle proof before claiming live access."
+    },
+    {
+      "id": "connection-server",
+      "status": "specification_required",
+      "reason": "Vendor advertises TCP but public pages do not define usable physiological sample framing/control/timing schema.",
+      "nextRequirement": "Versioned usable protocol and reference vectors;do not invent TCP decoder."
+    },
+    {
+      "id": "additional-exports",
+      "status": "explicit_limit",
+      "reason": "Only selected nine-line UTF8 two-column layout implemented;one-column/ANSI/other header/database formats not inferred.",
+      "nextRequirement": "Actual authoritative layouts and deidentified authorized fixtures before additional readers."
+    },
+    {
+      "id": "node-gateway",
+      "status": "queued",
+      "reason": "Core/browser cursor implemented;host-fixed file registration and worker/HTTP proof are the next increment.",
+      "nextRequirement": "Reuse existing Node regular-file owner and gateway without another backend."
+    },
+    {
+      "id": "physical-acceptance",
+      "status": "deferred_verification",
+      "reason": "Synthetic proof does not establish device identity/current exported format or sensor/clock/loss semantics.",
+      "nextRequirement": "Priority1,last:actual selected model/runtime/export-version/unit/timing/loss and sustained resource acceptance."
+    }
+  ],
+  "implementationRefs": [
+    "PROCOMP-BIOGRAPH.md",
+    "PROCOMP.md",
+    "procomp-step1-audit.json",
+    "src/files/biograph.ts",
+    "src/integrations/procomp/README.md",
+    "src/integrations/procomp/integration.json",
+    "src/integrations/procomp/biograph/types.ts",
+    "src/integrations/procomp/biograph/reader.ts",
+    "src/integrations/procomp/biograph/device.ts",
+    "tests/biograph.test.mjs",
+    "tests/fixtures/biograph.mjs",
+    "tests/consumer-biograph.ts",
+    "scripts/check-biograph-browser.mjs",
+    "scripts/check-procomp-audit.mjs"
+  ]
+}

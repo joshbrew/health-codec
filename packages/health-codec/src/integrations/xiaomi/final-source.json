@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-11-02",
+  "scope": "Selected public software review3/3 complete;overall Xiaomi/Redmi family remains partial/gated.",
+  "boundaries": [
+    { "id": "observed-phone-store", "status": "implemented", "scope": "Explicit observed publisher/type profile over canonical HealthKit/Health Connect pages;no guessed IDs or universal sync field map." },
+    { "id": "selected-hr-broadcast", "status": "implemented", "scope": "Six documented model setting scopes use one standard service probe/decoder;physical GATT/firmware/model identity is not established." },
+    { "id": "existing-wear-route", "status": "implemented", "scope": "Existing optional companion/client and isolated common handle for actual OS/capability/permission selection;Watch2/Pro physical paired acceptance remains separate." },
+    { "id": "tcx-file-replay", "status": "implemented", "scope": "Existing canonical TCX parser plus finite typed common activity/HR/cadence/speed/power replay and existing acknowledged worker path. Synthetic primary-XSD-valid fixture;not runtime XSD or actual Xiaomi file acceptance." },
+    { "id": "account-archive", "status": "partial_gated", "scope": "User-owned account download documented;member/column/unit/clock contracts remain unestablished. TCX route export is separate,not all account health data." },
+    { "id": "partner-cloud", "status": "access_gated", "scope": "Historical public Health Cloud SDK limits formal access to ecosystem/partners;current production entitlement/auth/subject/scopes/delivery/response contracts remain required." },
+    { "id": "private-protocols", "status": "partial_gated", "scope": "No proprietary pairing/history/raw optical or HyperOS API invented. Related names and hardware marketing are insufficient for a decoder." },
+    { "id": "other-models", "status": "partial_gated", "scope": "Exact model/region/firmware/API/native capabilities and actual store sharing must be reviewed separately;Wear OS and HR broadcast are not inherited by every Redmi/Smart Band/S-series product." }
+  ],
+  "sources": [
+    { "url": "https://www.mi.com/global/support/faq/details/KA-703529/", "role": "S5 46mm My route exports TCX;named format is separate from full account history or a captured sample." },
+    { "url": "https://www8.garmin.com/xmlschemas/TrainingCenterDatabasev2.xsd", "role": "Primary TCXv2 activity/course structure,optional sensor fields and source time;synthetic reference independently validated,not runtime full schema validation." },
+    { "url": "https://www8.garmin.com/xmlschemas/ActivityExtensionv2.xsd", "role": "Primary known speed/power extensions;other field meanings remain in raw XML rather than being guessed." },
+    { "url": "https://www.mi.com/sg/support/article/KA-11566/", "role": "Documented account export request flow with no exact archive schema supplied." },
+    { "url": "https://dev.mi.com/docs/micloud/health/android_sdk/", "role": "Historical partner/ecosystem access restriction and app registration;not an approved modern Mi Fitness production client contract." }
+  ],
+  "canonicalTcxParserReused": true,
+  "newVendorTcxSchema": false,
+  "runtimeXsdValidatorAdded": false,
+  "accountArchiveSchemaEstablished": false,
+  "cloudClientImplemented": false,
+  "privateRadioDecoderImplemented": false,
+  "actualXiaomiCaptureValidated": false,
+  "allModelsSupported": false,
+  "physicalValidation": false
+}

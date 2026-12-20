@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "id": "hegduino",
+  "name": "hegduino",
+  "kind": "integration",
+  "guide": "../../../DEVICE-PROFILES.md",
+  "routes": [
+    {
+      "kind": "bluetooth",
+      "status": "implemented",
+      "sources": [
+        "profile.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/devices"
+      ]
+    },
+    {
+      "kind": "serial",
+      "status": "implemented",
+      "sources": [
+        "profile.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/devices/worker"
+      ]
+    }
+  ],
+  "shared": [
+    {
+      "label": "Shared delimited text/log parser",
+      "path": "../../local/devices/text.ts"
+    }
+  ],
+  "profile": {
+    "id": "hegduino",
+    "bluetooth": {
+      "streams": {
+        "data": {
+          "service": "6e400001-b5a3-f393-e0a9-e50e24dcca9e",
+          "characteristic": "6e400003-b5a3-f393-e0a9-e50e24dcca9e",
+          "delivery": "line"
+        }
+      },
+      "write": {
+        "service": "6e400001-b5a3-f393-e0a9-e50e24dcca9e",
+        "characteristic": "6e400002-b5a3-f393-e0a9-e50e24dcca9e",
+        "chunkBytes": 20
+      }
+    },
+    "serial": {
+      "baudRate": 115200,
+      "framing": "line"
+    },
+    "reads": {
+      "deviceId": {
+        "service": "6e400004-b5a3-f393-e0a9-e50e24dcca9e",
+        "characteristic": "6e400005-b5a3-f393-e0a9-e50e24dcca9e"
+      },
+      "hardwareVersion": {
+        "service": "6e400004-b5a3-f393-e0a9-e50e24dcca9e",
+        "characteristic": "6e400007-b5a3-f393-e0a9-e50e24dcca9e"
+      }
+    },
+    "startStopCommands": true
+  },
+  "commonHandles": [
+    {
+      "name": "profileBleDevice",
+      "source": "../../api/local-profile-ble.ts",
+      "import": "health-codec/api/local/profile-ble"
+    },
+    {
+      "name": "profileSerialDevice",
+      "source": "../../api/local-profile-serial.ts",
+      "import": "health-codec/api/local/profile-serial"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "id": "enophone",
+  "name": "Enophone EEG headphones",
+  "kind": "integration",
+  "guide": "../../../ENOPHONE.md",
+  "routes": [
+    {
+      "kind": "native",
+      "status": "Typed SDK5.23 bindings and actual synthetic playback implemented; paired Bluetooth Classic; native fragmented-read behavior unvalidated; physical/vendor runtime acceptance pending",
+      "sources": [
+        "../../../../health-codec-node/src/integrations/enophone/brainflow.mjs"
+      ],
+      "entrypoints": [
+        "health-codec-node/profiles"
+      ]
+    }
+  ],
+  "shared": [
+    {
+      "path": "../../../../health-codec-node/src/integrations/brainflow/profiles.mjs",
+      "description": "Shared owned native process, selector/version/descriptor validation, demand-driven typed getters and bounded gateway"
+    }
+  ],
+  "commonHandles": [
+    {
+      "name": "brainFlowProfileDevice",
+      "source": "../../../../health-codec-node/src/integrations/brainflow/profiles.mjs",
+      "import": "health-codec-node/profiles"
+    }
+  ]
+}

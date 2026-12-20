@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "abbott-libre",
+  "name": "Abbott / FreeStyle Libre",
+  "kind": "integration",
+  "guide": "../../../GATED-INTEGRATIONS.md",
+  "routes": [
+    {
+      "kind": "cloud",
+      "status": "approval-required",
+      "sources": [
+        "../../../GATED-INTEGRATIONS.md"
+      ],
+      "entrypoints": []
+    }
+  ],
+  "shared": [],
+  "access": {
+    "kind": "access-gated",
+    "description": "Cloud approval and its documented contract are required; no adapter or common handle is implied."
+  }
+}

@@ -1,0 +1,164 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-11-01",
+  "sdk": {
+    "repository": "https://github.com/OpenwaterHealth/openlifu-sdk",
+    "commit": "85240fce9d9712a5510423ceca77741481758295",
+    "commitDate": "2026-10-27",
+    "license": "Apache-2.0",
+    "pythonRequirement": ">=3.12",
+    "files": {
+      "io/uart_packet.py": {
+        "localSha256": "8e4a471dfbb57339f2645aa35c38cb26b850898ce2029d1160a6c33b71b749be",
+        "bytes": 5387
+      },
+      "io/uart.py": {
+        "localSha256": "0f7d133cfb314656cf3032dac62f0e92256fbc3934751240325966cb7d2f925b",
+        "bytes": 30253
+      },
+      "io/LIFUConfig.py": {
+        "localSha256": "8110d548b96b4d858bdb66df7bb8ae9e85d23a2512170868e24051e6cd70059a",
+        "bytes": 12291
+      },
+      "io/component.py": {
+        "localSha256": "0378cb75ea08c9611acde51d68b252cc73b6f3ac3ca803f1ef49a600264201e4",
+        "bytes": 21135
+      },
+      "io/LIFUTXDevice.py": {
+        "localSha256": "c3ff641b6620226289750542bc9eccb7a3c3a2956ef7dac3db06ce29e3f12d26",
+        "bytes": 119964
+      },
+      "io/LIFUHVController.py": {
+        "localSha256": "473dce5fd55f378aba6049a8286a2b7f307e35fdfc155d7f33457130fd52d407",
+        "bytes": 26665
+      },
+      "io/LIFUInterface.py": {
+        "localSha256": "56f79ae74dd726ee295c4d3d932ab93ed0b9ee5f5df7f1cb24f7c2e363cf4f0f",
+        "bytes": 38791
+      },
+      "io/LIFUUserConfig.py": {
+        "localSha256": "1ff1527d3695302e94cbeb46d5c9544b698d491acd7b8d79611c5ef8b6126187",
+        "bytes": 7428
+      },
+      "pyproject.toml": {
+        "localSha256": "c1325b3a9d55c5345dbd8ed22598342f8c3759baf1b2f9e4480e2d625d7608f3",
+        "bytes": 2705
+      },
+      "LICENSE": {
+        "localSha256": "c95bae1d1ce0235ecccd3560b772ec1efb97f348a79f0fbe0a634f0c2ccefe2c",
+        "bytes": 11358
+      }
+    }
+  },
+  "planning": {
+    "repository": "https://github.com/OpenwaterHealth/openlifu-python",
+    "commit": "b344092119936e8daa2f14e37f52ea02477637bd",
+    "commitDate": "2026-10-26",
+    "license": "Apache-2.0",
+    "pythonRequirement": ">=3.10",
+    "reviewedPaths": [
+      "src/openlifu/plan/run.py",
+      "src/openlifu/db/session.py",
+      "src/openlifu/plan/protocol.py",
+      "pyproject.toml",
+      "LICENSE"
+    ],
+    "runtimeImplemented": false
+  },
+  "sourceHashConvention": "SHA256 of locally cached LF-normalized primary source;immutable upstream commit URLs identify original blobs.",
+  "protocol": {
+    "profile": "openlifu-uart-sdk-85240fce",
+    "startByte": 170,
+    "endByte": 221,
+    "overheadBytes": 12,
+    "maxPayloadBytes": 4096,
+    "byteOrder": "big-endian header/CRC;selected little-endian payload fields",
+    "crc": {
+      "polynomial": 4129,
+      "seed": 65535,
+      "reflected": false,
+      "finalXor": 0,
+      "covers": "bytes1through8pluspayload"
+    },
+    "usbVendorId": 1155,
+    "consoleProductId": 22432,
+    "transmitterProductId": 22447,
+    "baudRate": 921600
+  },
+  "observationContext": {
+    "components": [
+      "transmitter",
+      "console"
+    ],
+    "decodedResponsePacketType": 227,
+    "deviceErrorPacketType": 239,
+    "ackTypes": [
+      224,
+      225
+    ],
+    "unknownRequestsAndAsyncData": "opaque/native",
+    "commandCount": 21
+  },
+  "observations": [
+    {
+      "component": "both",
+      "commands": [
+        2,
+        5
+      ],
+      "fields": [
+        "version triplet/text/empty/invalid UTF8",
+        "12-byte hardware ID and suffix"
+      ]
+    },
+    {
+      "component": "transmitter",
+      "commands": [
+        6,
+        7,
+        20,
+        26,
+        44,
+        27,
+        30,
+        41,
+        80,
+        85
+      ],
+      "fields": [
+        "core/ambient float32 temperatures",
+        "native trigger JSON",
+        "module count/mode",
+        "delay/pattern selector",
+        "preset descriptor",
+        "preset capacity"
+      ]
+    },
+    {
+      "component": "console",
+      "commands": [
+        50,
+        55,
+        56,
+        58,
+        61,
+        62,
+        60,
+        64,
+        68
+      ],
+      "fields": [
+        "voltage",
+        "primary/secondary temperatures",
+        "fan duty",
+        "HV/12V reserved flags",
+        "RGB reserved byte",
+        "8-channel raw ADC/float voltage monitor",
+        "preset table descriptor"
+      ]
+    }
+  ],
+  "scope": "Selected native packet/observation codec only. No command sender,connection,SDK import,hardware acceptance,planning execution or file database importer. Source-reported mode labels are not regulatory approval assertions.",
+  "upstreamSourceRedistributed": false,
+  "hardwareSdkInstalled": false
+}

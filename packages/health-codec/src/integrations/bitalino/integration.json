@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "id": "bitalino",
+  "name": "BITalino",
+  "kind": "integration",
+  "guide": "../../../BITALINO.md",
+  "routes": [
+    {
+      "kind": "serial",
+      "status": "independent serial/RFCOMM byte-port client and CRC decoder; hardware validation pending",
+      "sources": [
+        "codec.ts",
+        "client.ts",
+        "serial.ts",
+        "device.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/bitalino"
+      ]
+    },
+    {
+      "kind": "native",
+      "status": "explicit raw TCP byte-port hook implemented; no cloud or BLE inference",
+      "sources": [
+        "client.ts",
+        "../../../../health-codec-node/src/transports/network/tcp-port.mjs"
+      ],
+      "entrypoints": [
+        "health-codec/local/bitalino",
+        "health-codec-node/ports"
+      ]
+    }
+  ],
+  "shared": [],
+  "commonHandles": [
+    {
+      "name": "bitalinoDevice",
+      "source": "device.ts",
+      "import": "health-codec/local/bitalino"
+    }
+  ]
+}

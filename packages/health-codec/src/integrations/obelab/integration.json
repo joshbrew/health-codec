@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "id": "obelab",
+  "name": "OBELAB NIRSIT optical sources,recordings and numeric task markers",
+  "kind": "integration",
+  "guide": "../../../OBELAB.md",
+  "routes": [
+    {
+      "kind": "native",
+      "status": "Selected baseline3/3 complete;observed LSL/common/gateway and Lite reference implemented. Numeric task-marker codec1..255 is pure;existing TCP composition tested,not sensor acquisition/ACK. Overall partial/access-gated;no physical/current-vendor claim.",
+      "sources": [
+        "topology.ts",
+        "lsl.ts",
+        "gateway.ts",
+        "../../../../health-codec-node/src/integrations/obelab/device.mjs",
+        "../../../../health-codec-node/src/obelab.d.ts",
+        "markers.ts"
+      ],
+      "entrypoints": ["health-codec/local/obelab", "health-codec-node/obelab"]
+    },
+    {
+      "kind": "file",
+      "status": "Selected recording route:host-attested standardSNIRF recording/core/common and host-fixed Node HDF5 worker route implemented. Required exact native SubjectID/optional observed tag pins,explicit ambiguous subject/series selection and scoped manifest/data/aux/stim/dataset APIs prevent other-subject/native bypass before I/O. All canonical raw matrices/types/units/clocks/probe/measurement/opaque extensions retained. Existing SNIRF owner/worker/wire/server reused;optional h5wasm loads only on start. Proprietary DB/MAT/XLSX/CSV layouts and current vendor file/model acceptance remain explicit gates,not guessed parsers. Final baseline3/3 complete;overall partial/access-gated.",
+      "sources": [
+        "snirf.ts",
+        "../snirf/selection.ts",
+        "../../../../health-codec-node/src/integrations/obelab/snirf.mjs",
+        "../../../../health-codec-node/src/obelab-snirf.d.ts"
+      ],
+      "entrypoints": [
+        "health-codec/files/obelab",
+        "health-codec-node/obelab/snirf"
+      ]
+    }
+  ],
+  "shared": [
+    {
+      "path": "../nirs/lsl.ts",
+      "description": "Canonical semantic validation/raw-preserving NIRS profile and owned pull workflow"
+    },
+    {
+      "path": "../nirs/gateway.ts",
+      "description": "Existing browser worker/authenticated gateway adapter"
+    },
+    {
+      "path": "../../api/pull.ts",
+      "description": "Canonical bounded pull/abort/read/close owner"
+    },
+    {
+      "path": "../../../../health-codec-node/src/index.mjs",
+      "description": "Existing isolated lazy liblsl/native source owner;no vendor runtime required"
+    },
+    {
+      "path": "../snirf/device.ts",
+      "description": "Canonical finite replayable common file handle"
+    },
+    {
+      "path": "../snirf/selection.ts",
+      "description": "One generic exact owner/tag and native subject-group scope"
+    },
+    {
+      "path": "../../../../health-codec-node/src/integrations/snirf/client.mjs",
+      "description": "Existing bounded read-only HDF5 worker lifecycle,optional backend and hyperslabs"
+    },
+    {
+      "path": "../../../../health-codec-node/src/transports/network/tcp-port.mjs",
+      "description": "Existing optional bounded TCP transport for external task-marker input;not a sensor wire decoder."
+    },
+    {
+      "path": "../snirf/scoped-device.ts",
+      "description": "Shared canonical subject-scoped recording facade;preserves public SNIRF error identity."
+    },
+    {
+      "path": "../../../../health-codec-node/src/integrations/snirf/scoped-device.mjs",
+      "description": "Shared host-pinned file setup also used by Artinis."
+    }
+  ],
+  "commonHandles": [
+    {
+      "name": "nirsitDevice",
+      "source": "lsl.ts",
+      "import": "health-codec/local/obelab"
+    },
+    {
+      "name": "nirsitGatewayDevice",
+      "source": "gateway.ts",
+      "import": "health-codec/local/obelab"
+    },
+    {
+      "name": "nirsitDevice",
+      "source": "../../../../health-codec-node/src/integrations/obelab/device.mjs",
+      "import": "health-codec-node/obelab"
+    },
+    {
+      "name": "nirsitSnirfDevice",
+      "source": "snirf.ts",
+      "import": "health-codec/files/obelab"
+    },
+    {
+      "name": "nirsitSnirfDevice",
+      "source": "../../../../health-codec-node/src/integrations/obelab/snirf.mjs",
+      "import": "health-codec-node/obelab/snirf"
+    }
+  ]
+}

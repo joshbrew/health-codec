@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "id": "ads1299",
+  "reviewedAt": "2026-10-23",
+  "entry": "health-codec/local/ads1299",
+  "boundary": "Independent SPI conversion decoder and host-source common adapter;no shipped live SPI/GPIO transport",
+  "chips": [
+    {
+      "channels": 4,
+      "frameBytes": 15
+    },
+    {
+      "channels": 6,
+      "frameBytes": 21
+    },
+    {
+      "channels": 8,
+      "frameBytes": 27
+    }
+  ],
+  "counts": "Signed24bit big-endian two-s-complement,exact Int32Array,no offset/rectification",
+  "status": [
+    "original24bit word",
+    "LOFF_STATP8bit raw mask",
+    "LOFF_STATN8bit raw mask",
+    "GPIO data nibble"
+  ],
+  "voltage": "Optional explicit referenceVolts and actual supported PGA gain per channel;LSB=Vref/(gain*2^23);not measured calibration",
+  "batch": {
+    "layout": "sample-major",
+    "maxTransactions": 256,
+    "allocations": "Typed arrays per batch,not per sample",
+    "raw": "Owned exact joined transactions with frameBytes boundary"
+  },
+  "common": {
+    "factory": "ads1299Device",
+    "metrics": [
+      "eeg",
+      "emg",
+      "ecg",
+      "eog"
+    ],
+    "producer": "One capture object {transactions,timing?}",
+    "defaultMaxBatchFrames": 64,
+    "maxBatchFrames": 256,
+    "source": "Host provides owned raw SPI/bridge connection and optional native start/stop controls",
+    "timing": "Optional exact Float64/BigInt64 capture timestamps copied per batch;original clock basis/unit/type must stay stable;native ADC clock remains null",
+    "ownership": "Producer credit,bounded buffers,and shared abort/close lifecycle;whole host native methods retain their concrete type on .api.connection()"
+  },
+  "validation": {
+    "newChecks": 13,
+    "independentPythonVectors": 24,
+    "strictConsumerTypes": true,
+    "wireRoundTrips": true,
+    "physicalSpi": false,
+    "linuxTransport": false,
+    "calibration": false
+  },
+  "fixtureSha256": "c3c117d4bf7c22b7282254754d6f7a19cc537403c7b6d658892abb2ba3823dd7",
+  "generatorSha256": "af6fd57ee8d5191f0175b9e32061651e2e9ec31f46ebf52ba57e058e15065568",
+  "sources": [
+    {
+      "url": "https://www.ti.com/lit/ds/symlink/ads1299.pdf",
+      "document": "SBAS499C",
+      "sections": [
+        "9.4.4 SPI data output/status",
+        "9.5.1 data format/equation8"
+      ]
+    }
+  ],
+  "remaining": [
+    "Owned Linux SPI/GPIO capture bridge and physical DRDY/register/ADC acceptance",
+    "Explicit dual-chip identity/timing and optional coordinated board aggregation",
+    "Physical reference/gain calibration and externally captured clock validation"
+  ]
+}

@@ -1,0 +1,172 @@
+{
+  "schemaVersion": 1,
+  "id": "neuroelectrics",
+  "name": "Neuroelectrics Enobio / Starstim EASY,NEDF,NIC TCP and LSL",
+  "kind": "integration",
+  "guide": "../../../NEUROELECTRICS-AUDIT.md",
+  "routes": [
+    {
+      "kind": "file",
+      "status": "Independent bounded EASY/INFO recording reader,explicit layouts and typed EEG/motion/marker common handles;vendor demo/full numeric reference,browser worker and authenticated HTTP verified;physical/current NIC variants and live access remain separate",
+      "sources": [
+        "types.ts",
+        "info.ts",
+        "easy.ts",
+        "device.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/neuroelectrics"
+      ]
+    },
+    {
+      "kind": "codec",
+      "status": "Direct1/3:independent documented NIC TCP int32be EEG/optional signed markers;owned original frames/words,counted sample clock,strict layout/granted marker hints and bounded byte owner. Historical contract,current NIC/device acceptance remains separate.",
+      "sources": [
+        "tcp/types.ts",
+        "tcp/codec.ts",
+        "tcp/client.ts",
+        "tcp/device.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/neuroelectrics/tcp"
+      ]
+    },
+    {
+      "kind": "native",
+      "status": "Explicit host-fixed IP/port/identity NIC socket;existing bounded asynchronous TCP transport and acquisition worker/HTTP,granted local marker writes only,no SDK/backend/download or recording/stimulation commands.",
+      "sources": [
+        "../../../../health-codec-node/src/integrations/neuroelectrics/tcp.mjs",
+        "../../../../health-codec-node/src/neuroelectrics-tcp.d.ts"
+      ],
+      "entrypoints": [
+        "health-codec-node/neuroelectrics/tcp"
+      ]
+    },
+    {
+      "kind": "codec",
+      "status": "Direct step2 LSL branch:historical exact EEG500Hz,float32 motion100Hz,irregular int32 markers and1Hz native quality;exact UID/source/XML/full row map,original clocks/values/units,owned data and typed specific getters. Selected NEDF recording route is implemented separately;no hardware/current NIC acceptance.",
+      "sources": [
+        "lsl/types.ts",
+        "lsl/metadata.ts",
+        "lsl/device.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/neuroelectrics/lsl"
+      ]
+    },
+    {
+      "kind": "native",
+      "status": "Inert exact-UID host-installed optional liblsl registration,one isolated inlet per started profile;all4actual C-outlet/inlet proofs plus backend-free authenticated worker HTTP/browser/offline evidence. No NE SDK,automatic downloads,stream join or device-control commands.",
+      "sources": [
+        "../../../../health-codec-node/src/integrations/neuroelectrics/lsl.mjs",
+        "../../../../health-codec-node/src/neuroelectrics-lsl.d.ts"
+      ],
+      "entrypoints": [
+        "health-codec-node/neuroelectrics/lsl"
+      ]
+    },
+    {
+      "kind": "file",
+      "status": "Selected direct step2 complete:independent NEDF1.2/1.4 EEG500Hz,1.4 motion and combined EEG/stimulation native word tracks;header bytes/XML/typed metadata,counted clocks,finite raw/common workflow and bounded owned-file lifecycle. SDEEG/other variants and physical acceptance remain explicit.",
+      "sources": [
+        "nedf/types.ts",
+        "nedf/header.ts",
+        "nedf/reader.ts",
+        "nedf/device.ts"
+      ],
+      "entrypoints": [
+        "health-codec/files/neuroelectrics-nedf"
+      ]
+    },
+    {
+      "kind": "native",
+      "status": "Inert host-fixed regular-file NEDF registration using shared bounded async Node file owner;source identity/layout pins,actual file/workerHTTP/browser/Python/offline evidence. No SDK/backend or device commands.",
+      "sources": [
+        "../../../../health-codec-node/src/integrations/neuroelectrics/nedf.mjs",
+        "../../../../health-codec-node/src/neuroelectrics-nedf.d.ts"
+      ],
+      "entrypoints": [
+        "health-codec-node/neuroelectrics/nedf"
+      ]
+    }
+  ],
+  "shared": [
+    {
+      "path": "../../files/csv.ts",
+      "description": "Incremental bounded UTF-8/TSV source and iterator cleanup"
+    },
+    {
+      "path": "../../files/binary.ts",
+      "description": "Shared bounded UTF-8 metadata helpers"
+    },
+    {
+      "path": "../../api/index.ts",
+      "description": "Existing common lifecycle and typed payload coordinator"
+    },
+    {
+      "path": "../../local/byte-session.ts",
+      "description": "Canonical bounded byte source lifetime,port-object leases,deadlines,abort and duplex ownership"
+    },
+    {
+      "path": "../../../../health-codec-node/src/transports/network/tcp-port.mjs",
+      "description": "Canonical paused-mode bounded TCP source without DNS/device-clock inference"
+    },
+    {
+      "path": "../../bridges/lsl-profile.ts",
+      "description": "Canonical bounded XML/owned float32/string/int32 snapshots,source/clock/queue/sequence checks and cross-profile single-use claim registry"
+    },
+    {
+      "path": "../../files/binary.ts",
+      "description": "Canonical bounded memory/Blob/range input and sanitized error identity"
+    },
+    {
+      "path": "../../files/xml.ts",
+      "description": "Canonical bounded non-network XML events,no entity execution"
+    },
+    {
+      "path": "../../files/owned-input.ts",
+      "description": "Canonical deadline/abort/late opener/acknowledged close file owner"
+    },
+    {
+      "path": "../../../../health-codec-node/src/transports/files/binary-file.mjs",
+      "description": "Canonical pinned regular-file bounded async source shared with Nexus"
+    }
+  ],
+  "commonHandles": [
+    {
+      "name": "neuroelectricsDevice",
+      "source": "device.ts",
+      "import": "health-codec/local/neuroelectrics"
+    },
+    {
+      "name": "neuroelectricsTcpSourceDevice",
+      "source": "tcp/device.ts",
+      "import": "health-codec/local/neuroelectrics/tcp"
+    },
+    {
+      "name": "neuroelectricsTcpDevice",
+      "source": "../../../../health-codec-node/src/integrations/neuroelectrics/tcp.mjs",
+      "import": "health-codec-node/neuroelectrics/tcp"
+    },
+    {
+      "name": "neuroelectricsLslSourceDevice",
+      "source": "lsl/device.ts",
+      "import": "health-codec/local/neuroelectrics/lsl"
+    },
+    {
+      "name": "neuroelectricsLslDevice",
+      "source": "../../../../health-codec-node/src/integrations/neuroelectrics/lsl.mjs",
+      "import": "health-codec-node/neuroelectrics/lsl"
+    },
+    {
+      "name": "neuroelectricsNedfDevice",
+      "source": "nedf/device.ts",
+      "import": "health-codec/files/neuroelectrics-nedf"
+    },
+    {
+      "name": "neuroelectricsNedfFileDevice",
+      "source": "../../../../health-codec-node/src/integrations/neuroelectrics/nedf.mjs",
+      "import": "health-codec-node/neuroelectrics/nedf"
+    }
+  ]
+}

@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 1,
+  "id": "moticon",
+  "name": "Moticon OpenGo exports,desktop UDP and opaque Endpoint framing",
+  "kind": "integration",
+  "guide": "../../../MOTICON.md",
+  "routes": [
+    {
+      "kind": "file",
+      "status": "Independent incremental UTF8 export parser with native both-foot sensor/event/metadata preservation;vendor-reader parity checked,physical/other formats remain",
+      "sources": [
+        "types.ts",
+        "codec.ts",
+        "text.ts",
+        "device.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/moticon"
+      ]
+    },
+    {
+      "kind": "native",
+      "status": "Passive peer-selected Node UDP desktop numeric output with explicit host layout;browser host-feed adapter;no vendor SDK or direct BLE",
+      "sources": [
+        "device.ts",
+        "../../../../health-codec-node/src/integrations/moticon/device.mjs",
+        "../../../../health-codec-node/src/integrations/moticon/device.d.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/moticon",
+        "health-codec-node/moticon"
+      ]
+    },
+    {
+      "kind": "codec",
+      "status": "Bounded numeric UDP/text row decoders,typed native columnar batches/clocks/masks/events and selected common getters",
+      "sources": [
+        "codec.ts",
+        "types.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/moticon"
+      ]
+    },
+    {
+      "kind": "native",
+      "status": "Selected Endpoint baseline3/3 audited:opaque u16BE/native/common and optional peer-selected Node TCP/worker HTTP/browser routes;92focused checks,4096synthetic frame stress,actual worker shutdown and fixed-port reuse. Sensor schemas,direct BLE/models/resource-budget gates remain",
+      "sources": [
+        "endpoint/types.ts",
+        "endpoint/codec.ts",
+        "endpoint/client.ts",
+        "endpoint/device.ts",
+        "../../../../health-codec-node/src/integrations/moticon/endpoint.mjs",
+        "../../../../health-codec-node/src/moticon-endpoint.d.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/moticon-endpoint",
+        "health-codec-node/moticon/endpoint"
+      ]
+    }
+  ],
+  "shared": [
+    {
+      "path": "../../api/pull.ts",
+      "purpose": "One canonical exclusive demand cursor,typed getters/raw and finite file completion"
+    },
+    {
+      "path": "../../files/binary.ts",
+      "purpose": "Owned bytes and bounded Blob/random-access file input"
+    },
+    {
+      "path": "../../local/datagrams.ts",
+      "purpose": "Shared cross-integration feed lease,deadlines,abort and cleanup"
+    },
+    {
+      "path": "../../files/text-lines.ts",
+      "purpose": "Canonical bounded UTF8 line reader shared with Novel;same cancellation/deadline/source ownership"
+    },
+    {
+      "path": "../../local/byte-session.ts",
+      "purpose": "Canonical cross-integration byte-port lease,demand,deadlines,abort and acknowledged close"
+    },
+    {
+      "path": "../../local/ports.ts",
+      "purpose": "Explicit host-authorized byte transport boundary,no discovery or implicit backend"
+    },
+    {
+      "path": "../../../../health-codec-node/src/transports/network/tcp-listener.mjs",
+      "purpose": "Optional built-in incoming TCP peer selection,paused demand,bounded native close;no vendor backend"
+    }
+  ],
+  "commonHandles": [
+    {
+      "name": "moticonTextDevice",
+      "source": "device.ts",
+      "import": "health-codec/local/moticon"
+    },
+    {
+      "name": "moticonUdpDevice",
+      "source": "device.ts",
+      "import": "health-codec/local/moticon"
+    },
+    {
+      "name": "moticonUdpDeviceNode",
+      "source": "../../../../health-codec-node/src/integrations/moticon/device.mjs",
+      "import": "health-codec-node/moticon"
+    },
+    {
+      "name": "moticonEndpointDevice",
+      "source": "endpoint/device.ts",
+      "import": "health-codec/local/moticon-endpoint"
+    },
+    {
+      "name": "moticonEndpointDeviceNode",
+      "source": "../../../../health-codec-node/src/integrations/moticon/endpoint.mjs",
+      "import": "health-codec-node/moticon/endpoint"
+    }
+  ]
+}

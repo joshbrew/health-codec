@@ -1,0 +1,8 @@
+{
+  "name": "health-codec-manus",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Optional source-only MANUS SDK native acquisition owner. No SDK, binary or automatic backend install.",
+  "files": ["include", "src", "tests", "CMakeLists.txt", "README.md", "NOTICE", "source.json"],
+  "scripts": {}
+}

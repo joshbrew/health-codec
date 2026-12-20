@@ -1,0 +1,16 @@
+{
+  "name": "health-codec-senseglove",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Optional source-only native SenseGlove SGCore binding and bounded worker owner. No SDK or binary included.",
+  "files": [
+    "include",
+    "src",
+    "CMakeLists.txt",
+    "README.md",
+    "NOTICE",
+    "tests",
+    "source.json"
+  ],
+  "scripts": {}
+}

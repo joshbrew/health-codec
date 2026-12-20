@@ -1,0 +1,212 @@
+# Delsys Trigno local acquisition
+
+`health-codec/local/trigno` implements the public Trigno TCP protocol independently.
+`health-codec-node/trigno` owns its sockets, framing and float decoding in one
+worker. It covers the documented modern and legacy port layouts, native status/
+configuration queries and explicitly owned acquisition. No vendor SDK binary,
+account or license key is bundled. A compatible installed Trigno SDK Server/TCU
+and physical base are still required for actual hardware use.
+
+## Common workflow
+
+Pair/configure the sensors in the vendor application and enable its SDK server.
+The host must own acquisition of the whole base. The adapter checks `MASTER?`
+and refuses a non-master connection; it never sends `MASTER` to take control.
+
+```js
+import { createHealthApi } from 'health-codec/api';
+import { trignoDevice } from 'health-codec-node/trigno';
+
+const health = createHealthApi({
+  muscles: trignoDevice({ emg: 'primary', accelerometer: 'aux' }),
+});
+const muscles = health.device('muscles');
+try {
+  const setup = await muscles.setup({
+    source: authorizedWholeBaseSource,
+    ownership: 'exclusive',
+    slots: [1, 2],
+  });
+  if (setup.status !== 'ready') throw new Error('Base unavailable');
+  const reading = await muscles.getData({
+    emg: undefined, accelerometer: undefined,
+  });
+  if (reading.status === 'complete') {
+    consume(reading.data.emg, reading.data.accelerometer);
+  }
+} finally { await muscles.disconnect(); }
+```
+
+Metric-to-port mapping is explicit. A primary port may carry EMG, EKG or another
+sensor's primary signal; an auxiliary port may mix accelerometer, gyroscope,
+orientation, force-adapter or other channels. Port names do not identify the
+physiological modality. The example assumes the configured sensors actually
+offer the named signals. Each getter retains the complete selected native port;
+the app uses the reported sensor/channel metadata to select its channels.
+One metric can own each port in a registration. Duplicate mappings to the same
+socket are rejected; independent getters cannot drain it twice.
+
+`getEmg()` / `getAccelerometer()` consume one bounded block. `stream('emg')` and
+`stream('accelerometer')` keep their own socket/decoder leases. They can run
+concurrently with one shared START; their sample counts and clocks stay
+independent. Setup performs metadata reads and opens the selected sockets but
+does not start or prefetch samples. The first read starts the owned acquisition.
+Concurrent initial reads share that START acknowledgment.
+
+The host registration represents **all columns on the selected base ports**.
+Authorization must cover every included channel. `slots` selects which sensor
+metadata to query; it is not a participant filter and does not remove other
+sensors' raw columns. A gateway/server should expose a host-authorized
+registration and host-owned setup, using the existing [device server](SERVER.md).
+
+## Raw samples and clocks
+
+Each `TrignoBatch` includes `source`, `port`, `descriptor`, `portDescriptor`,
+`sequence`, `firstSampleIndex`, `sampleRateHz`, `clockId`, `samples`, `raw`,
+`nativeLoss`, `transportLoss` and `acquisitionTimestamps`.
+
+`samples` is a Float32Array with `[rows, columns]` shape and row-major layout.
+`raw` retains exact owned wire bytes, including float NaN payloads and inactive
+channel zeros. NaN/infinity and negative zero remain native values. Gains are
+reported as metadata, not applied a second time to the already scaled SDK
+output. No filter, physical unit conversion, calibration or clinical inference
+is added. Native units and per-channel rates remain available from sensor
+metadata and original query text.
+
+The TCP format provides no acquisition timestamp or device packet-loss counter.
+`acquisitionTimestamps`, `nativeLoss` and `transportLoss` therefore remain
+**null**. `firstSampleIndex` is a local received-row counter starting at zero;
+it is not proof of gap-free hardware acquisition. Each port/acquisition receives
+a distinct clock ID, even if the host reuses its logical routing IDs. No UTC or
+cross-port synchronization is fabricated from TCP receive time.
+
+The SDK can resample before transmission. Modern port rates use its queried
+`MAX SAMPLES ...?` divided by `FRAME INTERVAL?`. Sensor `nativeRateHz` and
+`nativeSamplesPerFrame` remain separate from that transported rate. The
+backwards-compatibility/upsampling replies are retained. Explicit readback of
+changed byte order, rate or resampling settings closes the stale decoder.
+Descriptors are setup snapshots; no continuous configuration polling is added.
+The host's exclusive acquisition contract must prevent other clients from
+changing the format during capture.
+
+## Ports and model scope
+
+| Port key | Default TCP port | Float columns per row | Rate handling |
+| --- | --- | --- | --- |
+| `primary` | 50043 | 16 | Queried max EMG samples / frame interval |
+| `aux` | 50044 | 144 | Queried max AUX samples / frame interval |
+| `legacyPrimary` | 50041 | 16 | Host supplies the exact transported legacy rate |
+| `legacyAux` | 50042 | 48 | Host supplies the exact transported legacy rate |
+
+Legacy output has different sensor eligibility/layout and may duplicate modern
+data. It is not silently merged with modern ports. Configure a legacy route with
+`legacySampleRates: { legacyPrimary: observedRate }`; no modern rate is guessed
+for it. Standalone native options use `ports: ['primary', 'aux']`. Common factory
+ports come from its metric mapping, so they are not repeated in setup.
+
+The manual describes Avanti/Snap/Spring/EKG/Mini, Duo, Quattro/Galileo, FSR,
+load-cell, goniometer and analog-adapter families on this SDK route. Sensor/mode
+logs and all port columns remain accessible. This is protocol-level coverage,
+not physical acceptance for every model/firmware. Multibandwidth allocation
+uses the queried zero-based `STARTINDEX?`, EMG/AUX counts and channel metadata;
+sensor slot number alone is not treated as a wire column. Native sensor types,
+serials, firmware, mode, gain, samples, rate and units are preserved.
+
+## Native tools and typed query results
+
+`muscles.api.connection()` exposes `ready`, `query`, `querySensor`,
+`queryChannel`, `read(port)`, `start`, `stop`, `close` and `closed`. Standalone
+use is available through `createTrignoSession(options)`. Imports and common
+factory construction are inert; standalone session construction opens its
+owned worker. Always close it in `finally`.
+
+```js
+const native = muscles.api.connection();
+const interval = await native.query('frameInterval');
+interval.value; // number,seconds; interval.text is unchanged native text
+const status = await native.querySensor(1, 'paired');
+status.value; // boolean; native YES/NO stays in status.text
+const units = await native.queryChannel(1, 1, 'units');
+units.value; // string
+const descriptor = await native.ready;
+descriptor.sensors[0].channels[0].raw.rate.text;
+```
+
+Each reply has `{ command, text, lines, value }`. The parsed metadata value is
+typed by the exact query; original text/line content remains intact. Supported
+read trees cover all 26 documented read-query families:
+
+- Base: `version`, `master`, `slave`, `triggers`, `backwardsCompatibility`,
+  `upsampling`, `frameInterval`, `maxSamplesEmg`, `maxSamplesAux`, `endianness`,
+  `baseSerial`, `baseFirmware`.
+- Sensor: `type`, `serial`, `firmware`, `paired`, `active`, `emgChannelCount`,
+  `auxChannelCount`, `startIndex`, `channelCount`, `mode`.
+- Channel: `gain`, `samples`, `rate`, `units`.
+
+START and STOP are separate native acquisition commands. Native query strings cannot
+inject arbitrary commands. The public manual's appendix uses `RATE?`, whereas
+one prose section says `RATES?`; this implementation uses the appendix's
+`RATE?`. Its allocation section specifies zero-based start indices, while an
+appendix example differs; that raw reply is retained and actual hardware
+acceptance remains required. Unknown/rejected commands fail explicitly.
+
+Pairing, mode/range/bandwidth writes, trigger configuration, firmware operations,
+master takeover and `QUIT` are not implemented. Configure those in the vendor
+application. Newer Discover/Aero/proprietary recording/HD-EMG routes require
+their own SDK/entitlement and model audit; no compatibility is inferred from
+this classic TCP protocol.
+
+## Ownership, backpressure and cleanup
+
+Each base has one command connection and one worker. Each selected data port
+has a separate paused socket, partial-row buffer, decoder, queue and reader
+lane. Control has its own single-request lane; control requests can report
+`busy` during the initial START handshake. There is no hidden command queue.
+The common pull layer now permits explicitly separate reader keys; other
+integrations retain its single-reader default.
+
+Only ports named in the mapping are opened, before START. Consume every opened
+port you intend to keep recording; an unconsumed port can reach its bounded
+socket capacity. Overflow fails visibly. It is not evidence of zero device or
+SDK loss. Defaults are 1 MiB socket buffering, 1,024 rows per output block,
+64 queued blocks per port, 64 KiB command framing and 1 MiB aggregate setup
+reply metadata. Frames are decoded in one pass; only a partial row is carried
+between chunks. Output sample/raw buffers transfer from the worker, while base
+and per-port metadata are sent once and reused.
+
+Getters/normal iterator return release their consumer lease while leaving the
+owned acquisition alive. Disconnect/abort closes all selected data sockets,
+attempts STOP only for this acquisition or an uncertain START acknowledgment,
+then closes control and the worker. It does not issue `QUIT`. Explicit STOP
+ends this acquisition; create a new session to start another epoch. No old
+queued data is relabelled as a restarted session. Native STOP during an active
+read returns `busy`; disconnect is the cancellation path for stalled readers.
+
+`api.lastCloseResult` reports `stop` (`not-started`, `already-stopped`,
+`acknowledged` or `failed`), original `stopReply`, `stopError`, per-port close
+reports, incomplete `trailingBytes` by port and the Node worker's `forced` flag.
+A failed STOP or terminated worker never claims the physical base stopped.
+Native `INVALID COMMAND` / `CANNOT COMPLETE` errors also retain their original
+rejected command/body on `.reply`. Application-facing common errors remain
+sanitized.
+
+Timeouts are bounded per command/read, plus Node startup/close deadlines. No
+periodic polling or sample prefetch is added. Host-supplied structural byte
+ports can use `createTrignoConnection`; browser applications use the existing
+authenticated server/gateway rather than attempting browser-native TCP.
+
+## Validation
+
+24 main protocol/common checks, four new independent-reader checks, ten actual
+TCP/worker checks and two new TCP deadline checks cover this increment. Eight
+independent Python IEEE754/multiplex vectors cover both byte orders and all four
+port widths at 3,592 byte-split positions. Tests include simultaneous EMG/AUX,
+typed metadata, no prefetch, raw HTTP/socket encoding, ownership refusal,
+cancellation, late initialization, format drift and failed/lost STOP replies.
+Strict public main/Node declarations pass. Targeted existing regressions are
+recorded in [trigno-coverage.json](trigno-coverage.json); no full-suite rerun or
+physical/vendor-server acceptance is claimed.
+
+Primary reference: [Delsys MAN-025-3-5 SDK manual](https://delsys.com/downloads/USERSGUIDE/MAN-025-3-5-Trigno-SDK.pdf).
+Current SDK availability/release notes are listed by
+[Delsys Europe](https://delsyseurope.com/support/trigno-sdk/).

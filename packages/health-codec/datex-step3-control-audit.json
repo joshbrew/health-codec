@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-11-01",
+  "priority": 9,
+  "target": "bedside-monitors",
+  "selectedProfile": "ge-datex",
+  "status": "in_progress",
+  "completedSteps": 2,
+  "totalSteps": 3,
+  "currentStep": 3,
+  "step3CompletedParts": 1,
+  "step3TotalParts": 3,
+  "step3Parts": [
+    {
+      "id": "Request-wire codecs and documented UART prerequisites",
+      "status": "implemented"
+    },
+    {
+      "id": "Opt-in active observation request/stop coordinator",
+      "status": "in_progress"
+    },
+    {
+      "id": "Final model/resource/long-window audit",
+      "status": "queued"
+    }
+  ],
+  "controlWireImplemented": true,
+  "activeStartupImplemented": false,
+  "liveTransportImplemented": false,
+  "newPublicImports": 0,
+  "newIntegrationFolders": 0,
+  "newRuntimeDependencies": 0,
+  "scope": "Priority9/bedside monitors:GE Datex baseline remains2/3,current step3 request-wire portion complete(1/3parts). Independent native49-byte physiology/72-byte waveform request encoders,explicit typed native inspection,canonical serial formatter and immutable documented19200/8E1/hardware-flow settings implemented. Reserved fields zeroed,full native interval/class bits/order preserved,and checksum computed before escaping both data and checksum. No transport opened or automatic startup/stop/grants introduced by codecs.14new+65related=79focused checks,strict core/public/Node hints,simulated Web Serial UART/write,browser module-worker and isolated core-only install pass. Independent65536physiology+6912waveform encodings/all256checksums/7639112bytes match Python. Next:opt-in active request/stop coordinator;final model/resource audit follows. IntelliVue3/3 remains complete;physical acceptance priority1,last.",
+  "commonAudit": "packages/health-codec/datex-step2-audit.json",
+  "sourceReview": {
+    "manufacturerQuickGuide": "https://www.scribd.com/document/862231759/Patient-Monitors-Data-Output-Guide-DOC1024106-Rev-3",
+    "document": "DOC1024106 Rev3",
+    "published": "2013",
+    "reviewScope": "Publicly indexed guide text for UART,model families and connector prerequisites;not an obtained original full guide.",
+    "framingCorroboration": "https://patents.google.com/patent/EP4021288A1/en",
+    "framingReviewScope": "Publicly indexed application-data/record+checksum escape description;full page retrieval did not succeed.",
+    "requestFieldClarification": "https://www.nickalls.org/dick/xenon/xenon2014b.pdf",
+    "clarificationReviewScope": "Publicly indexed original author correspondence about sr_type versus phdb_rcrd_type and native special interval effects.",
+    "pinnedDeclarations": "https://github.com/UN-GCPDS/python-pycollect/blob/c6cfdc1d204d412a07dc9dfce30e2a84324b71c2/pycollect/headers.py",
+    "fullManufacturerRecordSpecificationRead": false,
+    "referenceRuntimeExecuted": false
+  },
+  "contract": {
+    "nativePhysiologyRecordBytes": 49,
+    "nativeWaveformRecordBytes": 72,
+    "physiologyBodyBytes": 9,
+    "waveformBodyBytes": 32,
+    "intervalBits": 16,
+    "intervalSigned": true,
+    "classMaskBits": 32,
+    "classMaskSigned": false,
+    "waveformSlots": 8,
+    "maxSerialRecordBytes": 1490,
+    "maxEncodedAllocationBytes": 2984,
+    "checksum": "sum-unescaped-record-mod256",
+    "checksumEscaped": true,
+    "reservedRequestBytes": "zeroed",
+    "decodeReservedAndUnknownFields": "preserved",
+    "serialSettings": {
+      "baudRate": 19200,
+      "dataBits": 8,
+      "stopBits": 1,
+      "parity": "even",
+      "flowControl": "hardware"
+    },
+    "codecOpensTransport": false,
+    "codecAutomaticWrites": false,
+    "activeStartupImplemented": false,
+    "stopAcknowledgmentImplemented": false,
+    "intervalOrStopPolicyInferred": false
+  },
+  "validation": {
+    "newCoreTests": 14,
+    "relatedCoreTests": 61,
+    "relatedNodeTests": 4,
+    "totalFocusedTests": 79,
+    "coreTests": 75,
+    "nodeTests": 4,
+    "strictPublicCoreAndNodeHints": true,
+    "simulatedWebSerialUartAndExplicitWrite": true,
+    "independentEncoding": {
+      "physiologyRequests": 65536,
+      "waveformRequests": 6912,
+      "distinctChecksums": 256,
+      "recordAndWireBytes": 7639112,
+      "sha256": "63ac78f77b36e5ecbd0aba1e91d863a11aee3bfb9e0eb752caecce4a17ae9457",
+      "checkedIndividualVectors": 352,
+      "referenceRuntimeExecuted": false,
+      "physicalHardware": false,
+      "optionalBackends": 0
+    },
+    "actualBrowserWorker": {
+      "actualModuleWorker": true,
+      "signedInterval": true,
+      "waveformRequest": true,
+      "canonicalChecksum": true,
+      "networkOrDeviceOpened": false,
+      "physicalHardware": false,
+      "optionalBackendsInstalled": 0,
+      "browserVersion": "156.0.4314.58"
+    },
+    "isolatedCoreInstall": {
+      "offlineTarballInstall": "passed",
+      "installedPackages": [
+        "health-codec"
+      ],
+      "optionalBackendsInstalled": false,
+      "workspaceLinks": false,
+      "proof": {
+        "nativeRequestCodecs": true,
+        "canonicalSerialFraming": true,
+        "signedInterval": true,
+        "nativeWaveStopWord": true,
+        "immutableUartSettings": true,
+        "networkOrDeviceOpened": false,
+        "physicalHardware": false
+      }
+    },
+    "physicalHardware": false,
+    "optionalBackendsInstalled": 0
+  },
+  "remaining": [
+    "GE step3 active part2:implement an explicit opt-in active observation request/stop coordinator using the canonical byte owner. Establish model/software/version policy,accepted streams,interval/trend prerequisites,sample-bandwidth limits,stop scope and write/read/close fencing. Pure bytes are not monitor acceptance.",
+    "GE step3 part3 queued:final model/source/resource/long-window audit of the completed route,including counter/clock behavior,late writes/read cancellation,cleanup budgets,leases and worker supervision before closing the selected baseline.",
+    "The legacy270-byte profile preserves newer assignments as reserved;auxiliary physiology and network-only alarm/patient/device records remain opaque. Solar/Dash is a separate big-endian protocol audit;connector lists do not establish current-model compatibility.",
+    "Dräger and Mindray remain queued within bedside monitors. Physical/current firmware/clinical acceptance remains priority1,last;no all-model or acquisition-stop acknowledgment claim."
+  ],
+  "implementationRefs": [
+    "packages/health-codec/DATEX-CONTROL.md",
+    "packages/health-codec/datex-step3-control-audit.json",
+    "packages/health-codec/src/integrations/ge-datex/control-types.ts",
+    "packages/health-codec/src/integrations/ge-datex/commands.ts",
+    "packages/health-codec/src/clinical/datex.ts",
+    "packages/health-codec/tests/datex-control.test.mjs",
+    "packages/health-codec/tests/consumer-datex-control.ts",
+    "packages/health-codec/tests/datex-control-proof.mjs",
+    "packages/health-codec/scripts/reference-datex-control.py",
+    "packages/health-codec/scripts/check-datex-control-reference.mjs",
+    "packages/health-codec/scripts/check-datex-control-browser.mjs",
+    "packages/health-codec/scripts/check-datex-control-package.mjs",
+    "packages/health-codec/scripts/check-datex-control-audit.mjs"
+  ]
+}

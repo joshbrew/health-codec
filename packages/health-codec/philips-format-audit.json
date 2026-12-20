@@ -1,0 +1,572 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-10-30",
+  "status": "selected-plaintext-baseline6-of6-audited-with-gates",
+  "queueAuthority": "../../docs/health-codec-integration-backlog.json#priority_plan",
+  "runtimeEntry": "health-codec/files/philips-pap",
+  "selectedEventProfiles": [
+    "f0v2",
+    "f0v4",
+    "f0v6",
+    "f5v0",
+    "f5v1",
+    "f5v2",
+    "f5v3",
+    "f3v0",
+    "f3v3",
+    "f3v6"
+  ],
+  "eventFraming": "Canonical records.ts bounded code-prefixed records or no-prefix16byte intervals;exact count/120s/unit-width geometry foroldF3,header-map minima/duplicate rejection forV3",
+  "canonicalProjection": "One HealthEvent/HealthEventBatch projection for timestamped F0/F5/F3V6resolved onsets;oldF3aggregate records retain code:null and empty point-event array,not invented per-count flags",
+  "notInferred": [
+    "clock correction from tentative F0V2 signed adjustment",
+    "apnea duration from report lag",
+    "variable-breathing classification/duration certainty",
+    "Flex versus bilevel average-pressure semantics",
+    "UTC,AHI,whole-night merging,model/firmware identity",
+    "individual event onsets/durations/codes from F3V0/V3aggregate counts/alarm masks",
+    "verified final or intermediate interval duration from nominal120s headers",
+    "peak-flow/TMVunits or derived pressure support from uncertain statistical candidates"
+  ],
+  "formatBranches": [
+    {
+      "id": "f0v2",
+      "family": 0,
+      "familyVersion": 2,
+      "waveform": "selected-layout-implemented",
+      "reports": "implemented-selected",
+      "events": "implemented-selected",
+      "reference": "prs1_parser_xpap.cpp",
+      "reportFunctions": [
+        "ParseComplianceF0V23",
+        "ParseSummaryF0V23",
+        "ParseSettingsF0V23"
+      ],
+      "notes": "Fixed report/event sizes before V6;normal-v3 header-sized records at V6. Native models/firmware not authenticated."
+    },
+    {
+      "id": "f0v3",
+      "family": 0,
+      "familyVersion": 3,
+      "waveform": "selected-layout-implemented",
+      "reports": "implemented-selected",
+      "events": "ambiguous-actual-header-duration-contract",
+      "reference": "prs1_parser_xpap.cpp",
+      "reportFunctions": [
+        "ParseComplianceF0V23",
+        "ParseSummaryF0V23",
+        "ParseSettingsF0V23"
+      ],
+      "notes": "Properties F0V3 may accompany actual F0V2 headers;never overwrite the actual header. Actual F0V3 interval-duration ambiguity retained."
+    },
+    {
+      "id": "f0v4",
+      "family": 0,
+      "familyVersion": 4,
+      "waveform": "selected-layout-implemented",
+      "reports": "implemented-selected",
+      "events": "implemented-selected",
+      "reference": "prs1_parser_xpap.cpp",
+      "reportFunctions": [
+        "ParseComplianceF0V4",
+        "ParseSummaryF0V4",
+        "ParseSettingsF0V45"
+      ],
+      "notes": "Fixed report/event sizes before V6;normal-v3 header-sized records at V6. Native models/firmware not authenticated."
+    },
+    {
+      "id": "f0v5",
+      "family": 0,
+      "familyVersion": 5,
+      "waveform": "selected-layout-implemented",
+      "reports": "implemented-selected",
+      "events": "no-parser-in-source-dispatch",
+      "reference": "prs1_parser_xpap.cpp",
+      "reportFunctions": [
+        "ParseComplianceF0V5",
+        "ParseSettingsF0V45"
+      ],
+      "notes": "F0V5 is usage-only in the selected dispatch;no event adapter or summary interpretation inferred."
+    },
+    {
+      "id": "f0v6",
+      "family": 0,
+      "familyVersion": 6,
+      "waveform": "selected-layout-implemented",
+      "reports": "implemented-selected",
+      "events": "implemented-selected",
+      "reference": "prs1_parser_xpap.cpp",
+      "reportFunctions": [
+        "ParseComplianceF0V6",
+        "ParseSummaryF0V6",
+        "ParseSettingsF0V6"
+      ],
+      "notes": "Fixed report/event sizes before V6;normal-v3 header-sized records at V6. Native models/firmware not authenticated."
+    },
+    {
+      "id": "f5v0",
+      "family": 5,
+      "familyVersion": 0,
+      "waveform": "selected-layout-implemented",
+      "reports": "implemented-selected",
+      "events": "implemented-selected",
+      "reference": "prs1_parser_asv.cpp",
+      "reportFunctions": [
+        "ParseSummaryF5V012",
+        "ParseSettingsF5V012"
+      ],
+      "eventFunction": "ParseEventsF5V0",
+      "notes": "Separate ASV modes/statistics/timed-breath semantics;no F0 decoder alias. Older fixed record sizes vary by V0/V1/V2;V3 uses header-map records and0.125pressure gain. Selected summaries/settings/alarms now implemented with actual header/gain and bounded source-relative offsets;event/statistics bodies now implemented with exact widths/scales/100ms timed breaths and nominal-only interval evidence."
+    },
+    {
+      "id": "f5v1",
+      "family": 5,
+      "familyVersion": 1,
+      "waveform": "selected-layout-implemented",
+      "reports": "implemented-selected",
+      "events": "implemented-selected",
+      "reference": "prs1_parser_asv.cpp",
+      "reportFunctions": [
+        "ParseSummaryF5V012",
+        "ParseSettingsF5V012"
+      ],
+      "eventFunction": "ParseEventsF5V1",
+      "notes": "Separate ASV modes/statistics/timed-breath semantics;no F0 decoder alias. Older fixed record sizes vary by V0/V1/V2;V3 uses header-map records and0.125pressure gain. Selected summaries/settings/alarms now implemented with actual header/gain and bounded source-relative offsets;event/statistics bodies now implemented with exact widths/scales/100ms timed breaths and nominal-only interval evidence."
+    },
+    {
+      "id": "f5v2",
+      "family": 5,
+      "familyVersion": 2,
+      "waveform": "selected-layout-implemented",
+      "reports": "implemented-selected",
+      "events": "implemented-selected",
+      "reference": "prs1_parser_asv.cpp",
+      "reportFunctions": [
+        "ParseSummaryF5V012",
+        "ParseSettingsF5V012"
+      ],
+      "eventFunction": "ParseEventsF5V2",
+      "notes": "Separate ASV modes/statistics/timed-breath semantics;no F0 decoder alias. Older fixed record sizes vary by V0/V1/V2;V3 uses header-map records and0.125pressure gain. Selected summaries/settings/alarms now implemented with actual header/gain and bounded source-relative offsets;event/statistics bodies now implemented with exact widths/scales/100ms timed breaths and nominal-only interval evidence."
+    },
+    {
+      "id": "f5v3",
+      "family": 5,
+      "familyVersion": 3,
+      "waveform": "selected-layout-implemented",
+      "reports": "implemented-selected",
+      "events": "implemented-selected",
+      "reference": "prs1_parser_asv.cpp",
+      "reportFunctions": [
+        "ParseSummaryF5V3",
+        "ParseSettingsF5V3"
+      ],
+      "eventFunction": "ParseEventsF5V3",
+      "notes": "Separate ASV modes/statistics/timed-breath semantics;no F0 decoder alias. Older fixed record sizes vary by V0/V1/V2;V3 uses header-map records and0.125pressure gain. Selected summaries/settings/alarms now implemented with actual header/gain and bounded source-relative offsets;event/statistics bodies now implemented with exact widths/scales/100ms timed breaths and nominal-only interval evidence."
+    },
+    {
+      "id": "f3v0",
+      "family": 3,
+      "familyVersion": 0,
+      "waveform": "selected-layout-implemented",
+      "reports": "implemented-selected",
+      "events": "implemented-selected",
+      "reference": "prs1_parser_vent.cpp",
+      "reportFunctions": [
+        "ParseSummaryF3V03",
+        "ParseSettingsF3V03"
+      ],
+      "eventFunction": "ParseEventsF3V03",
+      "notes": "V0/V3 .002 uses interval headers and16byte/nominal120s records,with final-interval duration unresolved and version-specific count/alarms fields. V6 uses header-map records,0.125pressure scale and tenth-second timed breaths;not F0 events. Selected summary/settings/alarms now implemented with actual-body source offsets,absolute fixed versus deltaV6clocks and customhumidity;selected interval/timed/statistical/alarm bodies now implemented with native uncertainty;verified sessions remain step6."
+    },
+    {
+      "id": "f3v3",
+      "family": 3,
+      "familyVersion": 3,
+      "waveform": "selected-layout-implemented",
+      "reports": "implemented-selected",
+      "events": "implemented-selected",
+      "reference": "prs1_parser_vent.cpp",
+      "reportFunctions": [
+        "ParseSummaryF3V03",
+        "ParseSettingsF3V03"
+      ],
+      "eventFunction": "ParseEventsF3V03",
+      "notes": "V0/V3 .002 uses interval headers and16byte/nominal120s records,with final-interval duration unresolved and version-specific count/alarms fields. V6 uses header-map records,0.125pressure scale and tenth-second timed breaths;not F0 events. Selected summary/settings/alarms now implemented with actual-body source offsets,absolute fixed versus deltaV6clocks and customhumidity;selected interval/timed/statistical/alarm bodies now implemented with native uncertainty;verified sessions remain step6."
+    },
+    {
+      "id": "f3v6",
+      "family": 3,
+      "familyVersion": 6,
+      "waveform": "selected-layout-implemented",
+      "reports": "implemented-selected",
+      "events": "implemented-selected",
+      "reference": "prs1_parser_vent.cpp",
+      "reportFunctions": [
+        "ParseSummaryF3V6",
+        "ParseSettingsF3V6"
+      ],
+      "eventFunction": "ParseEventsF3V6",
+      "notes": "V0/V3 .002 uses interval headers and16byte/nominal120s records,with final-interval duration unresolved and version-specific count/alarms fields. V6 uses header-map records,0.125pressure scale and tenth-second timed breaths;not F0 events. Selected summary/settings/alarms now implemented with actual-body source offsets,absolute fixed versus deltaV6clocks and customhumidity;selected interval/timed/statistical/alarm bodies now implemented with native uncertainty;verified sessions remain step6."
+    }
+  ],
+  "ds2": {
+    "status": "contract-audited-not-implemented",
+    "reference": [
+      "prs1_loader.cpp:PRDS2File",
+      "crypto.cpp"
+    ],
+    "candidateFiles": [
+      "PROP.BIN",
+      "P<number>/<hex-session>.B<two-decimal-digits>"
+    ],
+    "headerBytes": 202,
+    "wordByteOrder": "u16 little-endian",
+    "initialWords": [
+      13,
+      1,
+      1
+    ],
+    "middleWords": [
+      {
+        "offset": 76,
+        "value": 0
+      },
+      {
+        "offset": 78,
+        "value": 1
+      }
+    ],
+    "lengthPrefixedFields": [
+      {
+        "name": "guid",
+        "lengthOffset": 6,
+        "dataOffset": 8,
+        "bytes": 36
+      },
+      {
+        "name": "iv",
+        "lengthOffset": 44,
+        "dataOffset": 46,
+        "bytes": 12
+      },
+      {
+        "name": "salt",
+        "lengthOffset": 58,
+        "dataOffset": 60,
+        "bytes": 16
+      },
+      {
+        "name": "deviceWrappedPayloadKey",
+        "lengthOffset": 80,
+        "dataOffset": 82,
+        "bytes": 32
+      },
+      {
+        "name": "deviceWrappedKeyTag",
+        "lengthOffset": 114,
+        "dataOffset": 116,
+        "bytes": 16
+      },
+      {
+        "name": "exportWrappedPayloadKey",
+        "lengthOffset": 132,
+        "dataOffset": 134,
+        "bytes": 32
+      },
+      {
+        "name": "exportWrappedKeyTag",
+        "lengthOffset": 166,
+        "dataOffset": 168,
+        "bytes": 16
+      },
+      {
+        "name": "payloadTag",
+        "lengthOffset": 184,
+        "dataOffset": 186,
+        "bytes": 16
+      }
+    ],
+    "guidAuthenticatesOwner": false,
+    "payloadStartsAt": 202,
+    "referenceCrypto": {
+      "payload": "AES-256-GCM,12byte IV,16byte detached tag,no associated data set by wrapper",
+      "keyUnwrap": "reference uses raw AES-256 block operation on static bootstrap material,PBKDF2-HMAC-SHA25610000iterations/salt16bytes/output32bytes,and AES-256-GCM32byte wrapped payload key",
+      "embeddedBootstrapMaterialCopied": false,
+      "referenceZeroTagRecovery": true,
+      "referenceKeyCache": "IV+salt+wrapped-export-key+export-tag,not host source ownership"
+    },
+    "healthCodecCurrent": {
+      "decrypts": false,
+      "installsBackend": false,
+      "executesReferenceSdk": false,
+      "shipsVendorOrSharedKeyMaterial": false,
+      "acceptsZeroTagUnauthenticatedRecovery": false,
+      "cardBehavior": "encrypted candidates indexed,plaintext methods reject before opening"
+    },
+    "requiredImplementationContract": [
+      "Explicit authorized host-supplied payload CryptoKey or scoped key-unwrap provider;no static shared keys in package",
+      "Strict bounded header/length/total ciphertext/plaintext validation;no truncated read defaulting to zero",
+      "Authenticated AES-GCM only;reject absent/zero/invalid tags without CRC-as-authentication fallback",
+      "One selected-file owner for asynchronous key resolution/decrypt/inner parse;abort/deadline/late cleanup and byte/expansion budgets",
+      "Scope any bounded key cache to host user/connection/device/header;no cross-owner reuse,logging or persistence by default",
+      "Optional worker/native crypto provider loaded only when used;avoid repeated PBKDF2 on UI thread",
+      "Independent encrypted positive/negative/tag/header/key/abort vectors before claiming encrypted support",
+      "Inner .Bxx content routed only after authenticated unwrap with explicit source metadata;no patient assignment from GUID"
+    ]
+  },
+  "sourceHazards": [
+    "F0V3 properties/header disagreement and F0V3 duration-multiplier uncertainty",
+    "Older unknown fixed-size records cannot be skipped using a generic3byte default",
+    "F0V5 reference reads index15 beyond its15byte equipment-on body;selected decoder exposes absent menu/duration as null and preserves bytes13/14 without reading the next record",
+    "Normal-v3 header maps can change per chunk;duplicates must not silently become last-wins lengths",
+    "F3V0/V3 nominal120s final interval is not a verified complete interval or session end",
+    "Timed breaths in F3V6/F5V3 carry0.1s duration;integer-second rounding would lose data",
+    "Pressure-pulse duration,variable-breathing and some pressure/statistics meanings remain tentative",
+    "Reference DS2 zero-tag recovery is unauthenticated and is not accepted by this package",
+    "F5V012 settings source receives entire code-prefixed payload;selected decoder translates sourceoffset2 to settingsbody1,no adjacent-record reads",
+    "F5V1 rawFlex08 source synthesizes level2 and F5V2 source forces valid bit from sparse evidence;selected decoder preserves raw validity/level and nullable interpretation",
+    "F5V3 source derives/clamps IPAP extrema;selected decoder exposes five encoded slots and leaves inferred extrema null",
+    "F0V23/F0V45 fixed-settings source receives entire code-prefixed payload,like ASV012;earlier off-by-one corrected,all actual-body fields/fixtures/source-coordinate anchors updated. V23source13 is body12;V4source17duration is body16. No absent-reserved-byte claim.",
+    "F5V0/V1 code08 has two value bytes while F5V2 code08 has one;no copied neighbor width/lag offset",
+    "F5 timed breaths carry100ms duration;selected onset uses integer milliseconds,not reference importer integer-second truncation",
+    "F5 statistics use10mL tidal-volume gain and absent V0unintentional-leak byte;source120s cadence remains nominal with unresolved actual boundaries",
+    "F3V0settings source pointer shifts one byte before code-relative fields;selected actual-body offsets retain inserted prefix and full unsigned16pressure words",
+    "F3V0/V3summary handlers assign low16reported seconds,not deltas;third-byte24bit hypothesis/backwards words stay native unresolved instead of summing or wrap repair",
+    "F3V3humidity uses a different bit arrangement from Series60/V3;all65536pairs independently checked,no no-data level3 fallback or classic-bit clearing",
+    "F3V6apnea alarm1/2 means10/20seconds;disconnect nonzero meaning is not confirmed,not copied from ASV15seconds",
+    "F3V0/V3 interval rows have no code prefix and no timestamp;selected output uses code:null/no canonical point events,not importer-generated counts spread over120s",
+    "F3V0byte12reserved/counts13..15 differs from F3V3counts12..14/leak15;confirmed V3alarm mapping onlylow-pressure bit8,otherbits retained unknown",
+    "F3V6statistic bytes1EPAP/2IPAP differ from ASVaverage/low/high;bytes0/8/9 stay unknown/candidate,explicit delta-only alarm bodies have no extra value byte",
+    "F3V3 fileVersion3interval header is mentioned but unobserved in source;selected profile remains exact fileV2,not blanket compatibility",
+    "Native filename ID can disagree with contained session ID;all selected chunks retained instead of filename filtering.",
+    "Session IDs can be reused;duplicate or conflicting anchors and same-origin stream chunks remain evidence,not first-wins.",
+    "Waveforms can span P directories;selection permits same-machine cross-P paths while preserving all raw chunks."
+  ],
+  "nextWork": [
+    "Priority4 Tobii Pro screen trackers,then EyeLink. Philips selected plaintext6/6baseline complete with explicit documented format/semantic/DS2/physical gates.",
+    "actual-f0v3-events: Actual F0V3 header event duration ambiguity;properties do not override actual headers.",
+    "f3v3-filev3-interval: Unobserved fileV3 F3V3 interval branch remains unsupported;selected old F3 profiles pin fileV2.",
+    "unknown-semantics: Opaque/uncertain statistics,pressure/mode defaults,counters,interval end completeness,clinical meaning and unknown firmware/descriptor layouts remain raw or rejected.",
+    "clock-recovery: Required common-device-clock assertion is not synchronization/authentication. No epoch/DST/reset repair,verified duration,per-event/sample containment,automatic deduplication or whole-night reconstruction.",
+    "ds2-decrypt: 202byte wrapper contract audit only. Host key/provider/authenticated-good-and-bad vectors/verified decryption path absent;no zero-tag recovery or keys embedded.",
+    "physical-platform: Authorized real cards,hardware/model/firmware/platform acceptance and clinical validation are not established by synthetic tests."
+  ],
+  "source": {
+    "project": "OSCAR",
+    "commit": "58bfe121498d1e0059ac3b697a8c4c0698117110",
+    "scope": "Independent protocol facts only;no reference implementation,key material,Qt/Botan/SDK or patient files redistributed",
+    "references": [
+      {
+        "url": "https://gitlab.com/CrimsonNape/oscar-sql/-/blob/58bfe121498d1e0059ac3b697a8c4c0698117110/oscar/SleepLib/loader_plugins/prs1_parser.cpp",
+        "sha256": "36508b457b49876bb31c016f2976b465fa7566d8ef9be6b3ab60c1ce32c1aa0e",
+        "sourceRedistributed": false
+      },
+      {
+        "url": "https://gitlab.com/CrimsonNape/oscar-sql/-/blob/58bfe121498d1e0059ac3b697a8c4c0698117110/oscar/SleepLib/loader_plugins/prs1_parser.h",
+        "sha256": "52796a6d9c7adb470a429df313d37c41a98dc974a5e20c95dee5e0bc7b14ba6c",
+        "sourceRedistributed": false
+      },
+      {
+        "url": "https://gitlab.com/CrimsonNape/oscar-sql/-/blob/58bfe121498d1e0059ac3b697a8c4c0698117110/oscar/SleepLib/loader_plugins/prs1_loader.cpp",
+        "sha256": "9d6648a23313b121edcd420d89382cb10781c371d4de68d2fb26cb2bd2b93703",
+        "sourceRedistributed": false
+      },
+      {
+        "url": "https://gitlab.com/CrimsonNape/oscar-sql/-/blob/58bfe121498d1e0059ac3b697a8c4c0698117110/oscar/SleepLib/loader_plugins/prs1_loader.h",
+        "sha256": "f47ab0a08a12989ef1071ac0e3924f96c69a7a5cb587040c188e06971383fad4",
+        "sourceRedistributed": false
+      },
+      {
+        "url": "https://gitlab.com/CrimsonNape/oscar-sql/-/blob/58bfe121498d1e0059ac3b697a8c4c0698117110/oscar/SleepLib/schema.cpp",
+        "sha256": "c5fefbd752efba31489601bbad06b151ee416481c2453458aec93cada85c52cc",
+        "sourceRedistributed": false
+      },
+      {
+        "url": "https://gitlab.com/CrimsonNape/oscar-sql/-/blob/58bfe121498d1e0059ac3b697a8c4c0698117110/oscar/SleepLib/loader_plugins/prs1_parser_xpap.cpp",
+        "sha256": "72595fbf2348e08d5881a2d21188f0b830ece8c8e236282f232bda5266ac4636",
+        "sourceRedistributed": false
+      },
+      {
+        "url": "https://gitlab.com/CrimsonNape/oscar-sql/-/blob/58bfe121498d1e0059ac3b697a8c4c0698117110/oscar/SleepLib/loader_plugins/prs1_parser_asv.cpp",
+        "sha256": "533f2a566253f735c27a1a99839f290ff58a1c0243c3267fbbf66b60b99bc7de",
+        "sourceRedistributed": false
+      },
+      {
+        "url": "https://gitlab.com/CrimsonNape/oscar-sql/-/blob/58bfe121498d1e0059ac3b697a8c4c0698117110/oscar/SleepLib/loader_plugins/prs1_parser_vent.cpp",
+        "sha256": "7df1ccaf47cdb6b02b2c31dfd9c8bf6459124b5beac88c80a6f43a9646353bed",
+        "sourceRedistributed": false
+      },
+      {
+        "url": "https://gitlab.com/CrimsonNape/oscar-sql/-/blob/58bfe121498d1e0059ac3b697a8c4c0698117110/oscar/SleepLib/crypto.cpp",
+        "sha256": "7768901856cd7cd3edd67426abb5572f1a03b948f2c00375e28885f192d9d761",
+        "sourceRedistributed": false
+      }
+    ]
+  },
+  "validation": {
+    "syntheticOnly": true,
+    "physicalDevice": false,
+    "realCard": false,
+    "encryptedVectorsExecuted": false,
+    "newEventTests": 21,
+    "focusedRegressions": 205,
+    "coreTests": 226,
+    "workerHttpTests": 12,
+    "totalFocusedChecks": 238,
+    "independentEventVectors": 17,
+    "strictConsumerHints": true,
+    "pinnedFiles": 9,
+    "fullSuiteRerun": false,
+    "newFixedReportTests": 20,
+    "independentFixedReportVectors": 37,
+    "independentSeries60ScalarCases": 65536,
+    "independentSeries50ScalarCases": 256,
+    "strictFixedProfileHints": true,
+    "newAsvReportTests": 18,
+    "independentAsvReportVectors": 37,
+    "independentAsvScalarRows": 768,
+    "strictAsvProfileHints": true,
+    "fixedF0SourceOffsetRegressionAnchors": true,
+    "newAsvEventTests": 20,
+    "independentAsvEventVectors": 30,
+    "independentAsvEventScalarRecords": 2048,
+    "strictAsvEventProfileHints": true,
+    "newVentilatorReportTests": 20,
+    "independentVentilatorReportVectors": 66,
+    "independentVentilatorHumidityScalarCases": 65536,
+    "independentVentilatorV6ScalarSettingsSlices": 256,
+    "strictVentilatorReportProfileHints": true,
+    "newVentilatorEventTests": 20,
+    "independentVentilatorEventVectors": 40,
+    "independentVentilatorIntervalWordRows": 131072,
+    "independentVentilatorEventScalarRecords": 1024,
+    "strictVentilatorIntervalTimedEventHints": true,
+    "newSessionTests": 21,
+    "independentSessionVectors": 25,
+    "strictSessionEvidenceHints": true,
+    "sourceHashesRechecked": true
+  },
+  "selectedReportProfiles": [
+    "f0v2",
+    "f0v3",
+    "f0v4",
+    "f0v5",
+    "f0v6",
+    "f5v0",
+    "f5v1",
+    "f5v2",
+    "f5v3",
+    "f3v0",
+    "f3v3",
+    "f3v6"
+  ],
+  "selectedFixedReportCombinations": 7,
+  "selectedAsvSummaryProfiles": 4,
+  "selectedAsvEventProfiles": 4,
+  "selectedVentilatorSummaryProfiles": 3,
+  "selectedVentilatorEventProfiles": 3,
+  "sessions": {
+    "implemented": true,
+    "scope": "Explicit selected plaintext native-header/time evidence;not complete clinical/whole-night reconstruction",
+    "native": "card.sessions(options)",
+    "common": "card.sessionsDevice(options) / philipsSessionsDevice({source,load});finite getProfile / .api.connection()",
+    "clock": "required shared-device-reported-seconds host assertion;epoch:null",
+    "selection": "explicit .000/.001 anchors,optional .002/.005/.006 details;all chunks at strict EOF;same selected machine,including cross-P directories;no default body scan",
+    "match": "exact fileVersion/family/familyVersion/session ID plus half-open declared equipment window;nominal-only interval extent fence",
+    "ambiguity": "all native candidates retained;overlap,unclosed/unknown clock,duplicate anchor and same-role/origin support remain explicit",
+    "bodyScope": "supporting bodies retained as checked original bytes,not semantically decoded or resampled by association",
+    "defaultLimits": {
+      "files": 128,
+      "chunks": 4096,
+      "nativeBytes": 16777216,
+      "reportRecords": 65536,
+      "settings": 65536,
+      "associations": 65536,
+      "comparisons": 1000000,
+      "operationTimeoutMs": 30000
+    },
+    "hardLimits": {
+      "files": 2048,
+      "chunks": 65536,
+      "nativeBytes": 134217728,
+      "reportRecords": 262144,
+      "settings": 262144,
+      "associations": 1000000,
+      "comparisons": 10000000,
+      "operationTimeoutMs": 300000
+    },
+    "memory": "original retained chunk byte budget,not JS heap/temp/host input size",
+    "delivery": "all selected files strict EOF and clean native close before report/readiness;existing exact-path lease/late-close quarantine",
+    "verifiedDurationSeconds": null
+  },
+  "finalAudit": {
+    "status": "implemented-selected-scope-with-gates",
+    "scope": "Final selected profile/integrity/clock/recovery/source/ownership/backend audit,not blanket model or firmware acceptance",
+    "checks": [
+      {
+        "id": "envelopes-integrity",
+        "result": "checked",
+        "scope": "V2/V3 normal/interval layouts,additive original header checksum,body-only KERMIT/word-expanded MPEG2 CRC;strict stop/no resync/trailing repair."
+      },
+      {
+        "id": "profile-boundaries",
+        "result": "checked",
+        "scope": "12report/10event/12signal selected profiles;actual native header pins,per-chunk mapped layouts,unknown raw fields and F3 nominal-only aggregate clocks remain explicit."
+      },
+      {
+        "id": "session-recovery",
+        "result": "checked",
+        "scope": "All selected chunk headers rather than filename/radix IDs;cross-directory streams and reused IDs retained;no first-wins duplicates/reset correction/UTC/owner inference."
+      },
+      {
+        "id": "ownership-cleanup-resources",
+        "result": "checked",
+        "scope": "Host source preserved with per-file connection IDs;selected canonical owner/strict EOF/native acknowledgement;forced/late close quarantine,abort/deadline and bounded bytes/counts/comparisons."
+      },
+      {
+        "id": "backend-packaging",
+        "result": "checked",
+        "scope": "Browser-safe independent JavaScript;existing optional worker/HTTP hosts;no SDK/Node-native/service backend imported or installed by this route."
+      },
+      {
+        "id": "source-integrity",
+        "result": "checked",
+        "scope": "9cached primary files verified against pinned commit58bfe121498d1e0059ac3b697a8c4c0698117110;facts only,not copied source,key material,SDK or patient data."
+      }
+    ],
+    "remainingGates": [
+      {
+        "id": "actual-f0v3-events",
+        "status": "format-contract-required",
+        "scope": "Actual F0V3 header event duration ambiguity;properties do not override actual headers."
+      },
+      {
+        "id": "f3v3-filev3-interval",
+        "status": "independent-reference-vectors-required",
+        "scope": "Unobserved fileV3 F3V3 interval branch remains unsupported;selected old F3 profiles pin fileV2."
+      },
+      {
+        "id": "unknown-semantics",
+        "status": "documented-semantics-required",
+        "scope": "Opaque/uncertain statistics,pressure/mode defaults,counters,interval end completeness,clinical meaning and unknown firmware/descriptor layouts remain raw or rejected."
+      },
+      {
+        "id": "clock-recovery",
+        "status": "explicit-host-evidence-required",
+        "scope": "Required common-device-clock assertion is not synchronization/authentication. No epoch/DST/reset repair,verified duration,per-event/sample containment,automatic deduplication or whole-night reconstruction."
+      },
+      {
+        "id": "ds2-decrypt",
+        "status": "unimplemented-authenticated-contract-required",
+        "scope": "202byte wrapper contract audit only. Host key/provider/authenticated-good-and-bad vectors/verified decryption path absent;no zero-tag recovery or keys embedded."
+      },
+      {
+        "id": "physical-platform",
+        "status": "deferred-priority1",
+        "scope": "Authorized real cards,hardware/model/firmware/platform acceptance and clinical validation are not established by synthetic tests."
+      }
+    ],
+    "physicalAcceptance": false,
+    "encryptedDs2Executed": false
+  }
+}

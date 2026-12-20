@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "id": "neon",
+  "name": "Pupil Labs Neon",
+  "kind": "integration",
+  "guide": "../../../NEON.md",
+  "routes": [
+    {
+      "kind": "native",
+      "status": "Independent HTTP/status WS,RTSP UDP/time echo plus browser/Node-native WebSocket RTSP source and common worker/gateway handles;physical/current firmware acceptance pending",
+      "sources": [
+        "http.ts",
+        "watch-status.ts",
+        "session.ts",
+        "device.ts",
+        "../../../../health-codec-node/src/integrations/neon/rtsp.mjs",
+        "../../../../health-codec-node/src/integrations/neon/status.mjs",
+        "../../../../health-codec-node/src/integrations/neon/time-echo.mjs",
+        "websocket-stream.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/neon",
+        "health-codec-node/neon"
+      ]
+    },
+    {
+      "kind": "codec",
+      "status": "Native gaze/events/IMU/RTP/RTCP/SDP,one shared bounded RTSP/interleaved parser,H264/AAC units and optional host RGBA/PCM;owned raw clocks and bounded lifecycle;physical gates remain",
+      "sources": [
+        "models.ts",
+        "codec.ts",
+        "json.ts",
+        "sdp.ts",
+        "time-echo.ts",
+        "h264.ts",
+        "h264-headers.ts",
+        "h264-access-units.ts",
+        "video-decoder.ts",
+        "aac-config.ts",
+        "aac.ts",
+        "audio-decoder.ts",
+        "rtsp-interleaved.ts"
+      ],
+      "entrypoints": [
+        "health-codec/local/neon"
+      ]
+    }
+  ],
+  "shared": [],
+  "commonHandles": [
+    {
+      "name": "neonDevice",
+      "source": "device.ts",
+      "import": "health-codec/local/neon"
+    }
+  ]
+}

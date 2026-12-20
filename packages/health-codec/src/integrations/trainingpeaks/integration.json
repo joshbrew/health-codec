@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "trainingpeaks",
+  "name": "trainingpeaks",
+  "kind": "integration",
+  "guide": "../../../TRAININGPEAKS.md",
+  "routes": [
+    {
+      "kind": "cloud",
+      "status": "implemented",
+      "sources": [
+        "cloud/expected-trainingpeaks.ts",
+        "cloud/trainingpeaks-admin.ts",
+        "cloud/trainingpeaks-routes.ts",
+        "cloud/trainingpeaks.ts",
+        "device.ts"
+      ],
+      "entrypoints": [
+        "health-codec/cloud/trainingpeaks"
+      ]
+    }
+  ],
+  "shared": [],
+  "commonHandles": [
+    {
+      "name": "trainingPeaksDevice",
+      "source": "device.ts",
+      "import": "health-codec/api/sources"
+    }
+  ]
+}

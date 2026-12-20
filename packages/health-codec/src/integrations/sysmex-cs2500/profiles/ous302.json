@@ -1,0 +1,337 @@
+{
+  "profile": "sysmex-cs2500-ous-3.02-e1394-97",
+  "manufacturer": "Sysmex Corporation",
+  "title": "CS-2500 ASTM Host Interface Specifications for out of US",
+  "revision": "3.02",
+  "date": "2020-11-18",
+  "url": "https://doclib.siemens-healthineers.com/rest/v1/view?document-id=777341",
+  "sha256": "3045e208db72661c96ea6a236d294e213482355016dbdbb4c9def3ef049b08b0",
+  "pages": 74,
+  "baseFieldInventory": "../fields.json",
+  "basePositionsIdentical": true,
+  "recordPages": {
+    "header": [22],
+    "patient": [23, 24],
+    "query": [25, 26, 27],
+    "order": [28, 29, 30, 31, 32],
+    "result": [33, 34, 35, 36, 37, 38, 39, 40, 41, 42],
+    "comment": [43, 44, 45],
+    "termination": [46]
+  },
+  "resultFieldDocs": {
+    "testId": "OUS3.02 R3 components:^^^test code^parameter^dilution percent^result type^extended request^extended result^reflex request^optional replication. Platelet evaluation labels start with ~;~APAL/~CPAL and Superimpose can have no code. No automatic grouping or cross-result inference.",
+    "value": "OUS3.02 R4:exact native numeric/qualitative/masked value,platelet evaluation value or raw escaped image/CSV reference. Evaluation display width6 and masks are source facts,not numeric coercion. No image acquisition or derived aggregation calculation.",
+    "units": "OUS3.02 R5:actual configured source units. Platelet evaluation references describe mOD,%,sec,%*sec,%/sec,deg or no unit;native contents remain authoritative and unconverted.",
+    "abnormalFlags": "OUS3.02 R7:flag^evaluation information^instrument error information. Marked unused for platelet evaluation outputs;unexpected/extra source contents stay native.",
+    "status": "OUS3.02 R9:optional S partial/F all-sample status for ordinary results;marked unused for platelet evaluations. No inferred clinical finality.",
+    "completedTime": "OUS3.02 R13:native unzoned civil time. Platelet evaluations carry measurement completion;~APAL/~CPAL carry calculation time;Superimpose carries image creation time. No host/UTC substitution."
+  },
+  "evaluationParameters": [
+    {
+      "parameter": "~Abs PPP",
+      "unit": "mOD",
+      "format": " #####",
+      "scope": "measurement",
+      "pages": [37, 38]
+    },
+    {
+      "parameter": "~Abs PRP_s",
+      "unit": "mOD",
+      "format": " #####",
+      "scope": "measurement",
+      "pages": [37, 38]
+    },
+    {
+      "parameter": "~Max",
+      "unit": "%",
+      "format": "####.#",
+      "scope": "measurement",
+      "pages": [37, 38]
+    },
+    {
+      "parameter": "~Fin",
+      "unit": "%",
+      "format": "####.#",
+      "scope": "measurement",
+      "pages": [37, 38]
+    },
+    {
+      "parameter": "~Lag Phase",
+      "unit": "sec",
+      "format": "####.#",
+      "scope": "measurement",
+      "pages": [37, 38]
+    },
+    {
+      "parameter": "~AUC",
+      "unit": "%*sec",
+      "format": "######",
+      "scope": "measurement",
+      "pages": [37, 38]
+    },
+    {
+      "parameter": "~VMax",
+      "unit": "%/sec",
+      "format": " #####",
+      "scope": "measurement",
+      "pages": [37, 38]
+    },
+    {
+      "parameter": "~VMax Time",
+      "unit": "sec",
+      "format": "  ####",
+      "scope": "measurement",
+      "pages": [37, 38]
+    },
+    {
+      "parameter": "~VMax Angle",
+      "unit": "deg",
+      "format": "###.##",
+      "scope": "measurement",
+      "pages": [37, 38]
+    },
+    {
+      "parameter": "~APAL",
+      "unit": "",
+      "format": "  ##.#",
+      "scope": "sample-calculation",
+      "pages": [37, 38]
+    },
+    {
+      "parameter": "~CPAL",
+      "unit": "",
+      "format": "  ##.#",
+      "scope": "sample-calculation",
+      "pages": [37, 38]
+    }
+  ],
+  "plateletAssays": [
+    {
+      "code": "671",
+      "parameter": "ADP%",
+      "unit": "%",
+      "format": "####.#",
+      "pages": [65, 66]
+    },
+    {
+      "code": "672",
+      "parameter": "ADP2%",
+      "unit": "%",
+      "format": "####.#",
+      "pages": [65, 66]
+    },
+    {
+      "code": "673",
+      "parameter": "ADP3%",
+      "unit": "%",
+      "format": "####.#",
+      "pages": [65, 66]
+    },
+    {
+      "code": "674",
+      "parameter": "ADP4%",
+      "unit": "%",
+      "format": "####.#",
+      "pages": [65, 66]
+    },
+    {
+      "code": "675",
+      "parameter": "ADP5%",
+      "unit": "%",
+      "format": "####.#",
+      "pages": [65, 66]
+    },
+    {
+      "code": "676",
+      "parameter": "APAL-1%",
+      "unit": "%",
+      "format": "####.#",
+      "pages": [65, 66]
+    },
+    {
+      "code": "677",
+      "parameter": "APAL-10%",
+      "unit": "%",
+      "format": "####.#",
+      "pages": [65, 66]
+    },
+    {
+      "code": "681",
+      "parameter": "Epi%",
+      "unit": "%",
+      "format": "####.#",
+      "pages": [65, 66]
+    },
+    {
+      "code": "682",
+      "parameter": "Epi2%",
+      "unit": "%",
+      "format": "####.#",
+      "pages": [65, 66]
+    },
+    {
+      "code": "683",
+      "parameter": "Epi3%",
+      "unit": "%",
+      "format": "####.#",
+      "pages": [65, 66]
+    },
+    {
+      "code": "684",
+      "parameter": "Epi4%",
+      "unit": "%",
+      "format": "####.#",
+      "pages": [65, 66]
+    },
+    {
+      "code": "685",
+      "parameter": "Epi5%",
+      "unit": "%",
+      "format": "####.#",
+      "pages": [65, 66]
+    },
+    {
+      "code": "701",
+      "parameter": "Col%",
+      "unit": "%",
+      "format": "####.#",
+      "pages": [65, 66]
+    },
+    {
+      "code": "702",
+      "parameter": "Col2%",
+      "unit": "%",
+      "format": "####.#",
+      "pages": [65, 66]
+    },
+    {
+      "code": "703",
+      "parameter": "Col3%",
+      "unit": "%",
+      "format": "####.#",
+      "pages": [65, 66]
+    },
+    {
+      "code": "704",
+      "parameter": "Col4%",
+      "unit": "%",
+      "format": "####.#",
+      "pages": [65, 66]
+    },
+    {
+      "code": "705",
+      "parameter": "Col5%",
+      "unit": "%",
+      "format": "####.#",
+      "pages": [65, 66]
+    },
+    {
+      "code": "706",
+      "parameter": "CPAL-1%",
+      "unit": "%",
+      "format": "####.#",
+      "pages": [65, 66]
+    },
+    {
+      "code": "707",
+      "parameter": "CPAL-5%",
+      "unit": "%",
+      "format": "####.#",
+      "pages": [65, 66]
+    },
+    {
+      "code": "711",
+      "parameter": "Ris%",
+      "unit": "%",
+      "format": "####.#",
+      "pages": [65, 66]
+    },
+    {
+      "code": "712",
+      "parameter": "Ris2%",
+      "unit": "%",
+      "format": "####.#",
+      "pages": [65, 66]
+    },
+    {
+      "code": "713",
+      "parameter": "Ris3%",
+      "unit": "%",
+      "format": "####.#",
+      "pages": [65, 66]
+    },
+    {
+      "code": "714",
+      "parameter": "Ris4%",
+      "unit": "%",
+      "format": "####.#",
+      "pages": [65, 66]
+    },
+    {
+      "code": "715",
+      "parameter": "Ris5%",
+      "unit": "%",
+      "format": "####.#",
+      "pages": [65, 66]
+    },
+    {
+      "code": "721",
+      "parameter": "Ara%",
+      "unit": "%",
+      "format": "####.#",
+      "pages": [65, 66]
+    },
+    {
+      "code": "722",
+      "parameter": "Ara2%",
+      "unit": "%",
+      "format": "####.#",
+      "pages": [65, 66]
+    },
+    {
+      "code": "723",
+      "parameter": "Ara3%",
+      "unit": "%",
+      "format": "####.#",
+      "pages": [65, 66]
+    },
+    {
+      "code": "724",
+      "parameter": "Ara4%",
+      "unit": "%",
+      "format": "####.#",
+      "pages": [65, 66]
+    },
+    {
+      "code": "725",
+      "parameter": "Ara5%",
+      "unit": "%",
+      "format": "####.#",
+      "pages": [65, 66]
+    }
+  ],
+  "imageReferences": [
+    {
+      "parameter": "Platelet",
+      "width": 625,
+      "height": 388,
+      "code": "measurement",
+      "time": "measurement-completed"
+    },
+    {
+      "parameter": "Superimpose",
+      "width": 625,
+      "height": 388,
+      "code": "none",
+      "time": "image-created"
+    }
+  ],
+  "notes": [
+    "Original factual source inventory only;no manufacturer prose,PDF,SDK or recording redistributed.",
+    "Host IDs/default parameter catalog are not a universal assay registry. Helpers never infer patient ownership,clinical validity,native units or drug/aggregation concentration.",
+    "The same H5 model/H13 version does not identify US versus OUS or physical firmware. Selection is an explicit host assertion.",
+    "Legacy platelet absorbance codes531..582 are documented as not output after software01-70. No legacy acquisition or calculation is implemented.",
+    "Platelet aggregation does not support host orders;no automatic Q response or host order is sent.",
+    "Unknown evaluation labels,extra fields,repeated native records and ordering remain available;no SetID or test-code deduplication."
+  ]
+}

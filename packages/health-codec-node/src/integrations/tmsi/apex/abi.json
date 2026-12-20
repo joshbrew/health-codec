@@ -1,0 +1,1146 @@
+{
+  "profile": "tmsi-apex-python-interface-5.3.0.0-c",
+  "source": {
+    "commit": "a681b36e4ba7eb8c64a78453f740fad654dc1627",
+    "files": [
+      {
+        "path": "apex_API.py",
+        "sha256": "a0b43e71c6965ec69396bf137ab7b89ad13edb9cd8b54a47bf61f7a8e7053445"
+      },
+      {
+        "path": "apex_API_structures.py",
+        "sha256": "57abe7b87de597705e5e4a8979a8a2c73b5979f33adf113fc8939a6c71c3b8a2"
+      },
+      {
+        "path": "apex_API_enums.py",
+        "sha256": "8146aaa894fbcfe1c829182ebedeb48afd23af1481985ae44843f02806621616"
+      },
+      {
+        "path": "apex_device.py",
+        "sha256": "ba7c3c504d6a8f4ee1a2ed1462cec023ab45c6cdb859911592b8c423b7b1bf21"
+      }
+    ]
+  },
+  "structures": {
+    "TMSiDevList": {
+      "pack": 1,
+      "fields": [
+        [
+          "TMSiDeviceID",
+          "u16"
+        ],
+        [
+          "SerialNumberDataRecorder",
+          "u32"
+        ],
+        [
+          "PairingStatus",
+          "u8"
+        ],
+        [
+          "SerialNumberDongle",
+          "u32"
+        ]
+      ]
+    },
+    "TMSiDongleList": {
+      "pack": 1,
+      "fields": [
+        [
+          "TMSiDongleID",
+          "u16"
+        ],
+        [
+          "SerialNumber",
+          "u32"
+        ]
+      ]
+    },
+    "TMSiDevInfoReport": {
+      "pack": 1,
+      "fields": [
+        [
+          "SerialNumber",
+          "u32"
+        ],
+        [
+          "DevID",
+          "u16"
+        ],
+        [
+          "APIVersion",
+          "u16"
+        ],
+        [
+          "APIVersionString",
+          [
+            "char",
+            18
+          ]
+        ],
+        [
+          "FWMCUVersion",
+          "u16"
+        ],
+        [
+          "FWMCUVersionString",
+          [
+            "char",
+            18
+          ]
+        ],
+        [
+          "FWBTPCVersion",
+          "u16"
+        ],
+        [
+          "FWBTPCVersionString",
+          [
+            "char",
+            18
+          ]
+        ],
+        [
+          "FWBTSensorVersion",
+          "u16"
+        ],
+        [
+          "FWBTSensorVersionString",
+          [
+            "char",
+            18
+          ]
+        ],
+        [
+          "NrOfHWChannels",
+          "u16"
+        ],
+        [
+          "NrOfChannels",
+          "u16"
+        ],
+        [
+          "NrOfImpChannels",
+          "u16"
+        ],
+        [
+          "NrOfCyclingStates",
+          "u16"
+        ],
+        [
+          "DeviceName",
+          [
+            "char",
+            18
+          ]
+        ]
+      ]
+    },
+    "TMSiDevPowerStatus": {
+      "pack": 1,
+      "fields": [
+        [
+          "BatTemp",
+          "i16"
+        ],
+        [
+          "BatVoltage",
+          "i16"
+        ],
+        [
+          "BatRemainingCapacity",
+          "i16"
+        ],
+        [
+          "BatFullChargeCapacity",
+          "i16"
+        ],
+        [
+          "BatAverageCurrent",
+          "i16"
+        ],
+        [
+          "BatTimeToEmpty",
+          "i16"
+        ],
+        [
+          "BatStateOfCharge",
+          "i16"
+        ],
+        [
+          "BatStateOfHealth",
+          "i16"
+        ],
+        [
+          "BatCycleCount",
+          "i16"
+        ],
+        [
+          "ChargeStatus",
+          "i16"
+        ],
+        [
+          "ExternalPowerState",
+          "i16"
+        ]
+      ]
+    },
+    "TMSiTime": {
+      "pack": 1,
+      "fields": [
+        [
+          "Seconds",
+          "i16"
+        ],
+        [
+          "Minutes",
+          "i16"
+        ],
+        [
+          "Hours",
+          "i16"
+        ],
+        [
+          "DayOfMonth",
+          "i16"
+        ],
+        [
+          "Month",
+          "i16"
+        ],
+        [
+          "Year",
+          "i16"
+        ],
+        [
+          "WeekDay",
+          "i16"
+        ],
+        [
+          "YearDay",
+          "i16"
+        ]
+      ]
+    },
+    "TMSiInterfaceStatus": {
+      "pack": 1,
+      "fields": [
+        [
+          "InterfaceControl",
+          "i8"
+        ],
+        [
+          "InterfaceStatus",
+          "i8"
+        ]
+      ]
+    },
+    "TMSiDevSamplingCfg": {
+      "pack": 1,
+      "fields": [
+        [
+          "BaseSampleRate",
+          "u16"
+        ],
+        [
+          "ImpedanceLimit",
+          "i16"
+        ],
+        [
+          "LiveImpedance",
+          "i8"
+        ]
+      ]
+    },
+    "TMSiDevChanRef": {
+      "pack": 1,
+      "fields": [
+        [
+          "ChanIdx",
+          "u16"
+        ],
+        [
+          "ChanRefStatus",
+          "i8"
+        ]
+      ]
+    },
+    "TMSiSampleMetadataHeader": {
+      "pack": 1,
+      "fields": [
+        [
+          "BaseFS",
+          "u16"
+        ],
+        [
+          "NrOfChannels",
+          "u16"
+        ],
+        [
+          "NrOfCyclingStates",
+          "u16"
+        ],
+        [
+          "Interface",
+          "i8"
+        ]
+      ]
+    },
+    "TMSiChannelMetadata": {
+      "pack": 1,
+      "fields": [
+        [
+          "ChanIdx",
+          "u16"
+        ],
+        [
+          "ChannelType",
+          "u16"
+        ],
+        [
+          "ChannelFormat",
+          "u16"
+        ],
+        [
+          "ChanDivider",
+          "i16"
+        ],
+        [
+          "ImpDivider",
+          "i16"
+        ],
+        [
+          "ChannelBandWidth",
+          "i32"
+        ],
+        [
+          "Unitconva",
+          "f32"
+        ],
+        [
+          "Unitconvb",
+          "f32"
+        ],
+        [
+          "Exp",
+          "i16"
+        ],
+        [
+          "UnitName",
+          [
+            "char",
+            10
+          ]
+        ],
+        [
+          "ChanName",
+          [
+            "char",
+            10
+          ]
+        ],
+        [
+          "AltChanName",
+          [
+            "char",
+            10
+          ]
+        ]
+      ]
+    },
+    "TMSiCyclingStateMetadata": {
+      "pack": 1,
+      "fields": [
+        [
+          "CyclingIdx",
+          "u16"
+        ],
+        [
+          "ST1Format",
+          "u16"
+        ],
+        [
+          "ST2Format",
+          "u16"
+        ],
+        [
+          "ST1Unitconva",
+          "f32"
+        ],
+        [
+          "ST1Unitconvb",
+          "f32"
+        ],
+        [
+          "ST2Unitconva",
+          "f32"
+        ],
+        [
+          "ST2Unitconvb",
+          "f32"
+        ],
+        [
+          "ST1Exp",
+          "i16"
+        ],
+        [
+          "ST2Exp",
+          "i16"
+        ],
+        [
+          "ST1UnitName",
+          [
+            "char",
+            10
+          ]
+        ],
+        [
+          "ST1ChanName",
+          [
+            "char",
+            10
+          ]
+        ],
+        [
+          "ST1AltChanName",
+          [
+            "char",
+            10
+          ]
+        ],
+        [
+          "ST2UnitName",
+          [
+            "char",
+            10
+          ]
+        ],
+        [
+          "ST2ChanName",
+          [
+            "char",
+            10
+          ]
+        ],
+        [
+          "ST2AltChanName",
+          [
+            "char",
+            10
+          ]
+        ]
+      ]
+    },
+    "TMSiImpedanceMetadata": {
+      "pack": 1,
+      "fields": [
+        [
+          "ChanIdx",
+          "u16"
+        ],
+        [
+          "ChanName",
+          [
+            "char",
+            10
+          ]
+        ],
+        [
+          "ImpedanceReUnit",
+          [
+            "char",
+            10
+          ]
+        ],
+        [
+          "ImpedanceImUnit",
+          [
+            "char",
+            10
+          ]
+        ]
+      ]
+    },
+    "TMSiImpedanceSample": {
+      "pack": 1,
+      "fields": [
+        [
+          "ChanIdx",
+          "u16"
+        ],
+        [
+          "ImpedanceRe",
+          "i16"
+        ],
+        [
+          "ImpedanceIm",
+          "i16"
+        ]
+      ]
+    },
+    "TMSiDevSampleRequest": {
+      "pack": 1,
+      "fields": [
+        [
+          "StartStop",
+          "i8"
+        ],
+        [
+          "DisableLiveImp",
+          "i8"
+        ],
+        [
+          "DisableAvrRefCalc",
+          "i8"
+        ]
+      ]
+    },
+    "TMSiDevImpedanceRequest": {
+      "pack": 1,
+      "fields": [
+        [
+          "StartStop",
+          "i8"
+        ]
+      ]
+    },
+    "TMSiDevCardStatus": {
+      "pack": 1,
+      "fields": [
+        [
+          "NrOfRecordings",
+          "u16"
+        ],
+        [
+          "TotalSpace",
+          "u32"
+        ],
+        [
+          "AvailableSpace",
+          "u32"
+        ]
+      ]
+    },
+    "TMSiDeviceDriverVersionInfo": {
+      "pack": 1,
+      "fields": [
+        [
+          "DllVersion",
+          "u32"
+        ],
+        [
+          "DllVersionString",
+          [
+            "char",
+            18
+          ]
+        ],
+        [
+          "LibUsbVersion",
+          "u32"
+        ],
+        [
+          "LibUsbVersionString",
+          [
+            "char",
+            18
+          ]
+        ]
+      ]
+    },
+    "TMSiDevChName": {
+      "pack": 1,
+      "fields": [
+        [
+          "ChanIdx",
+          "u16"
+        ],
+        [
+          "ChanName",
+          [
+            "char",
+            10
+          ]
+        ]
+      ]
+    },
+    "TMSiDevAltChName": {
+      "pack": 1,
+      "fields": [
+        [
+          "ChanIdx",
+          "u16"
+        ],
+        [
+          "AltChanName",
+          [
+            "char",
+            10
+          ]
+        ]
+      ]
+    },
+    "TMSiDevCardRecCfg": {
+      "pack": 1,
+      "fields": [
+        [
+          "ProtoVer",
+          "i16"
+        ],
+        [
+          "FileType",
+          "i16"
+        ],
+        [
+          "StartControl",
+          "i16"
+        ],
+        [
+          "EndControl",
+          "i32"
+        ],
+        [
+          "StorageStatus",
+          "i32"
+        ],
+        [
+          "InitIdentifier",
+          "i32"
+        ],
+        [
+          "PrefixFileName",
+          [
+            "char",
+            16
+          ]
+        ],
+        [
+          "StartTime",
+          "TMSiTime"
+        ],
+        [
+          "StopTime",
+          "TMSiTime"
+        ],
+        [
+          "PreImp",
+          "i16"
+        ],
+        [
+          "PreImpSec",
+          "i16"
+        ],
+        [
+          "UserString1",
+          [
+            "char",
+            64
+          ]
+        ],
+        [
+          "UserString2",
+          [
+            "char",
+            64
+          ]
+        ]
+      ]
+    },
+    "TMSiDevCardFileInfo": {
+      "pack": 1,
+      "fields": [
+        [
+          "RecFileID",
+          "u16"
+        ],
+        [
+          "RecFileName",
+          [
+            "char",
+            32
+          ]
+        ],
+        [
+          "StartTime",
+          "TMSiTime"
+        ],
+        [
+          "StopTime",
+          "TMSiTime"
+        ]
+      ]
+    },
+    "TMSiFileMetadataHeader": {
+      "pack": 1,
+      "fields": [
+        [
+          "BaseFS",
+          "u16"
+        ],
+        [
+          "NrOfChannels",
+          "u16"
+        ],
+        [
+          "NrOfCyclingStates",
+          "u16"
+        ],
+        [
+          "NrOfImpReportChannels",
+          "u16"
+        ],
+        [
+          "Interface",
+          "i8"
+        ]
+      ]
+    },
+    "TMSiDevCardFileDetails": {
+      "pack": 1,
+      "fields": [
+        [
+          "RecFileID",
+          "u16"
+        ],
+        [
+          "StorageStatus",
+          "i32"
+        ],
+        [
+          "NumberOfSamples",
+          "u32"
+        ],
+        [
+          "RecFileName",
+          [
+            "char",
+            32
+          ]
+        ],
+        [
+          "StartTime",
+          "TMSiTime"
+        ],
+        [
+          "StopTime",
+          "TMSiTime"
+        ],
+        [
+          "ImpAvailable",
+          "i16"
+        ],
+        [
+          "UserString1",
+          [
+            "char",
+            64
+          ]
+        ],
+        [
+          "UserString2",
+          [
+            "char",
+            64
+          ]
+        ]
+      ]
+    },
+    "TMSiDevImpReportMetadata": {
+      "pack": 1,
+      "fields": [
+        [
+          "NrOfImpReportChannels",
+          "u16"
+        ],
+        [
+          "ImpedanceReUnit",
+          [
+            "char",
+            10
+          ]
+        ],
+        [
+          "ImpedanceImUnit",
+          [
+            "char",
+            10
+          ]
+        ]
+      ]
+    },
+    "TMSiDevImpReport": {
+      "pack": 1,
+      "fields": [
+        [
+          "ChanIdx",
+          "u16"
+        ],
+        [
+          "ChanName",
+          [
+            "char",
+            10
+          ]
+        ],
+        [
+          "ImpedanceRe",
+          "i16"
+        ],
+        [
+          "ImpedanceIm",
+          "i16"
+        ]
+      ]
+    },
+    "TMSiDevSetCardFileReq": {
+      "pack": 1,
+      "fields": [
+        [
+          "StartStop",
+          "u16"
+        ],
+        [
+          "RecFileID",
+          "u16"
+        ],
+        [
+          "StartCounter",
+          "u32"
+        ],
+        [
+          "NumberOfSamples",
+          "u32"
+        ]
+      ]
+    },
+    "TMSiEvent": {
+      "pack": 1,
+      "fields": [
+        [
+          "EventID",
+          "u32"
+        ],
+        [
+          "Code",
+          "u32"
+        ],
+        [
+          "TMSiDeviceID",
+          "u16"
+        ],
+        [
+          "TMSiDongleID",
+          "u16"
+        ]
+      ]
+    }
+  },
+  "functions": {
+    "TMSiGetDeviceList": {
+      "arguments": [
+        "*TMSiDevList",
+        "u32",
+        "u32",
+        "*u32"
+      ],
+      "returns": "u32"
+    },
+    "TMSiOpenInterface": {
+      "arguments": [
+        "*handle",
+        "u16",
+        "u16",
+        "u32"
+      ],
+      "returns": "u32"
+    },
+    "TMSiCloseInterface": {
+      "arguments": [
+        "handle"
+      ],
+      "returns": "u32"
+    },
+    "TMSiGetDongleList": {
+      "arguments": [
+        "*TMSiDongleList",
+        "u32",
+        "*u32"
+      ],
+      "returns": "u32"
+    },
+    "TMSiGetDeviceInfo": {
+      "arguments": [
+        "handle",
+        "*TMSiDevInfoReport"
+      ],
+      "returns": "u32"
+    },
+    "TMSiGetDevicePowerStatus": {
+      "arguments": [
+        "handle",
+        "*TMSiDevPowerStatus"
+      ],
+      "returns": "u32"
+    },
+    "TMSiGetDeviceInterfaceStatus": {
+      "arguments": [
+        "handle",
+        "u32",
+        "*TMSiInterfaceStatus"
+      ],
+      "returns": "u32"
+    },
+    "TMSiGetDeviceSamplingConfig": {
+      "arguments": [
+        "handle",
+        "*TMSiDevSamplingCfg"
+      ],
+      "returns": "u32"
+    },
+    "TMSiGetDeviceReferenceConfig": {
+      "arguments": [
+        "handle",
+        "*TMSiDevChanRef",
+        "u32",
+        "*u32"
+      ],
+      "returns": "u32"
+    },
+    "TMSiGetDeviceRTC": {
+      "arguments": [
+        "handle",
+        "*TMSiTime"
+      ],
+      "returns": "u32"
+    },
+    "TMSiGetDeviceSampleMetadataHeader": {
+      "arguments": [
+        "handle",
+        "u32",
+        "*TMSiSampleMetadataHeader"
+      ],
+      "returns": "u32"
+    },
+    "TMSiGetDeviceSampleMetadata": {
+      "arguments": [
+        "handle",
+        "u32",
+        "*TMSiChannelMetadata",
+        "u32",
+        "*u32",
+        "*TMSiCyclingStateMetadata",
+        "u32",
+        "*u32"
+      ],
+      "returns": "u32"
+    },
+    "TMSiGetDeviceImpedanceMetadata": {
+      "arguments": [
+        "handle",
+        "*TMSiImpedanceMetadata",
+        "u32",
+        "*u32"
+      ],
+      "returns": "u32"
+    },
+    "TMSiSetDeviceSamplingRequest": {
+      "arguments": [
+        "handle",
+        "*TMSiDevSampleRequest"
+      ],
+      "returns": "u32"
+    },
+    "TMSiSetDeviceImpedanceRequest": {
+      "arguments": [
+        "handle",
+        "*TMSiDevImpedanceRequest"
+      ],
+      "returns": "u32"
+    },
+    "TMSiGetDeviceData": {
+      "arguments": [
+        "handle",
+        "*f32",
+        "u32",
+        "*u32",
+        "*i32"
+      ],
+      "returns": "u32"
+    },
+    "TMSiResetDeviceDataBuffer": {
+      "arguments": [
+        "handle"
+      ],
+      "returns": "u32"
+    },
+    "TMSiGetDeviceImpedanceData": {
+      "arguments": [
+        "handle",
+        "*TMSiImpedanceSample",
+        "u32",
+        "*u32"
+      ],
+      "returns": "u32"
+    },
+    "TMSiGetDeviceCardStatus": {
+      "arguments": [
+        "handle",
+        "*TMSiDevCardStatus"
+      ],
+      "returns": "u32"
+    },
+    "TMSiGetDeviceDriverVersionInfo": {
+      "arguments": [
+        "*TMSiDeviceDriverVersionInfo"
+      ],
+      "returns": "u32"
+    }
+  },
+  "corrections": [
+    "Use effective argtypes,not inert wrapper argtype",
+    "Power status pointer follows actual __get_device_power_status call and TMSiDevPowerStatus,not wrapper copy/pasted InfoReport",
+    "CloseInterface takes one handle per ordinary close/API declaration;do not copy stale two-argument takeover branch"
+  ],
+  "runtimeVersionExportAvailable": true,
+  "controlFunctions": {
+    "TMSiPairDevice": {
+      "arguments": [
+        "u16",
+        "u16"
+      ],
+      "returns": "u32"
+    },
+    "TMSiSetDeviceInterfaceConfig": {
+      "arguments": [
+        "handle",
+        "u32",
+        "i8"
+      ],
+      "returns": "u32"
+    },
+    "TMSiSetDeviceSamplingConfig": {
+      "arguments": [
+        "handle",
+        "*TMSiDevSamplingCfg"
+      ],
+      "returns": "u32"
+    },
+    "TMSiGetDeviceChannelConfig": {
+      "arguments": [
+        "handle",
+        "*TMSiDevChName",
+        "*TMSiDevAltChName",
+        "u32",
+        "*u32"
+      ],
+      "returns": "u32"
+    },
+    "TMSiSetDeviceChannelConfig": {
+      "arguments": [
+        "handle",
+        "*TMSiDevAltChName",
+        "u32"
+      ],
+      "returns": "u32"
+    },
+    "TMSiSetDeviceReferenceConfig": {
+      "arguments": [
+        "handle",
+        "*TMSiDevChanRef",
+        "u32"
+      ],
+      "returns": "u32"
+    },
+    "TMSiSetDeviceRTC": {
+      "arguments": [
+        "handle",
+        "*TMSiTime"
+      ],
+      "returns": "u32"
+    },
+    "TMSiGetDeviceCardRecordingConfig": {
+      "arguments": [
+        "handle",
+        "*TMSiDevCardRecCfg"
+      ],
+      "returns": "u32"
+    },
+    "TMSiSetDeviceCardRecordingConfig": {
+      "arguments": [
+        "handle",
+        "*TMSiDevCardRecCfg"
+      ],
+      "returns": "u32"
+    },
+    "TMSiResetDeviceCard": {
+      "arguments": [
+        "handle"
+      ],
+      "returns": "u32"
+    },
+    "TMSiSetDeviceFactoryDefaults": {
+      "arguments": [
+        "handle"
+      ],
+      "returns": "u32"
+    },
+    "TMSiGetDeviceCardFileList": {
+      "arguments": [
+        "handle",
+        "*TMSiDevCardFileInfo",
+        "u32",
+        "*u32"
+      ],
+      "returns": "u32"
+    },
+    "TMSiGetDeviceCardFileMetadataHeader": {
+      "arguments": [
+        "handle",
+        "u16",
+        "*TMSiFileMetadataHeader"
+      ],
+      "returns": "u32"
+    },
+    "TMSiGetDeviceCardFileMetadata": {
+      "arguments": [
+        "handle",
+        "u16",
+        "*TMSiDevCardFileDetails",
+        "*TMSiChannelMetadata",
+        "u32",
+        "*u32",
+        "*TMSiCyclingStateMetadata",
+        "u32",
+        "*u32",
+        "*TMSiDevImpReportMetadata",
+        "*TMSiDevImpReport",
+        "u32",
+        "*u32"
+      ],
+      "returns": "u32"
+    },
+    "TMSiSetDeviceCardFileRequest": {
+      "arguments": [
+        "handle",
+        "*TMSiDevSetCardFileReq"
+      ],
+      "returns": "u32"
+    },
+    "TMSiGetEvent": {
+      "arguments": [
+        "*TMSiEvent"
+      ],
+      "returns": "u32"
+    },
+    "TMSiGetEventBuffered": {
+      "arguments": [
+        "*u16"
+      ],
+      "returns": "u32"
+    },
+    "TMSiResetEventBuffer": {
+      "arguments": [],
+      "returns": "u32"
+    }
+  }
+}

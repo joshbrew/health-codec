@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "id": "samsung",
+  "name": "Samsung Health",
+  "kind": "integration",
+  "guide": "../../../SAMSUNG-HISTORY.md",
+  "routes": [
+    {
+      "kind": "native-history",
+      "status": "Step1/3:compact selected phone-store workflow with17 documented Health Connect mappings,exact publisher scope and concrete native .api. Exercise-associated records and BMR watts remain distinct;no direct SDK/HRV/raw-signal inference.",
+      "sources": [
+        "history.ts",
+        "history-types.ts",
+        "source.json",
+        "../../../SAMSUNG-SOURCE.md"
+      ],
+      "entrypoints": [
+        "health-codec/local/samsung"
+      ]
+    },
+    {
+      "kind": "native",
+      "status": "Selected software3/3:12 configured trackers including explicit host-fed running/cadence/final result;actual proprietary SDK/watch acceptance pending.",
+      "sources": [
+        "../../../../health-codec-wear/core/src/main/java/org/healthcodec/wear/SamsungSensors.kt",
+        "live-source.json",
+        "../../../SAMSUNG-LIVE.md",
+        "running.ts",
+        "final-source.json",
+        "../../../SAMSUNG-RUNNING.md"
+      ],
+      "entrypoints": [
+        "health-codec/local/wear",
+        "health-codec/local/samsung/running"
+      ]
+    },
+    {
+      "kind": "native-history",
+      "status": "approval-required",
+      "sources": [
+        "../../../SAMSUNG-HISTORY.md"
+      ],
+      "entrypoints": []
+    }
+  ],
+  "shared": [
+    {
+      "label": "Health Connect store route",
+      "path": "../health-connect"
+    },
+    {
+      "path": "../../api/health-store-profile.ts",
+      "description": "Canonical source-profile setup,getters,metric-specific pages and source/cursor scope."
+    }
+  ],
+  "access": {
+    "kind": "access-gated",
+    "description": "samsungHealthDevice offers the selected Health Connect publisher workflow;the separate live Wear adapter requires Samsung SDK/device validation and direct Data SDK history remains approval-gated."
+  },
+  "commonHandles": [
+    {
+      "name": "samsungHealthDevice",
+      "source": "history.ts",
+      "import": "health-codec/local/samsung"
+    },
+    {
+      "name": "samsungRunningDevice",
+      "source": "running.ts",
+      "import": "health-codec/local/samsung/running"
+    }
+  ]
+}

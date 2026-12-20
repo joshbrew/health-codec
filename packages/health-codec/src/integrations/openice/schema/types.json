@@ -1,0 +1,1111 @@
+{
+  "sourceCommit": "ea30b5d9ea91292353c36e87852dff84c32a3e23",
+  "sourceSha256": "aaf649b02e233da13ea8850b96d8d4a34009b2678e8fc1a1ff8ad251a4039f5e",
+  "definitions": {
+    "UniqueDeviceIdentifier": {
+      "kind": "alias",
+      "value": {
+        "kind": "string",
+        "max": 64
+      }
+    },
+    "MetricIdentifier": {
+      "kind": "alias",
+      "value": {
+        "kind": "string",
+        "max": 64
+      }
+    },
+    "VendorMetricIdentifier": {
+      "kind": "alias",
+      "value": {
+        "kind": "string",
+        "max": 64
+      }
+    },
+    "InstanceIdentifier": {
+      "kind": "alias",
+      "value": {
+        "kind": "long"
+      }
+    },
+    "UnitIdentifier": {
+      "kind": "alias",
+      "value": {
+        "kind": "string",
+        "max": 64
+      }
+    },
+    "LongString": {
+      "kind": "alias",
+      "value": {
+        "kind": "wstring",
+        "max": 128
+      }
+    },
+    "ValidTargets": {
+      "kind": "alias",
+      "value": {
+        "kind": "sequence",
+        "item": {
+          "kind": "ref",
+          "name": "LongString"
+        },
+        "max": 128
+      }
+    },
+    "ImageData": {
+      "kind": "alias",
+      "value": {
+        "kind": "sequence",
+        "item": {
+          "kind": "octet"
+        },
+        "max": 65530
+      }
+    },
+    "Values": {
+      "kind": "alias",
+      "value": {
+        "kind": "sequence",
+        "item": {
+          "kind": "float"
+        },
+        "max": 1024
+      }
+    },
+    "ConnectionState": {
+      "kind": "enum",
+      "values": [
+        "Initial",
+        "Connected",
+        "Connecting",
+        "Negotiating",
+        "Terminal"
+      ]
+    },
+    "ConnectionType": {
+      "kind": "enum",
+      "values": [
+        "Serial",
+        "Simulated",
+        "Network"
+      ]
+    },
+    "LimitType": {
+      "kind": "enum",
+      "values": [
+        "low_limit",
+        "high_limit"
+      ]
+    },
+    "AlarmPriority": {
+      "kind": "enum",
+      "values": [
+        "low",
+        "medium",
+        "high"
+      ]
+    },
+    "Time_t": {
+      "kind": "struct",
+      "extensibility": "final",
+      "fields": [
+        {
+          "name": "sec",
+          "key": false,
+          "type": {
+            "kind": "long"
+          }
+        },
+        {
+          "name": "nanosec",
+          "key": false,
+          "type": {
+            "kind": "long"
+          }
+        }
+      ]
+    },
+    "HeartBeat": {
+      "kind": "struct",
+      "extensibility": "mutable",
+      "fields": [
+        {
+          "name": "unique_device_identifier",
+          "key": true,
+          "type": {
+            "kind": "ref",
+            "name": "UniqueDeviceIdentifier"
+          }
+        },
+        {
+          "name": "type",
+          "key": false,
+          "type": {
+            "kind": "string",
+            "max": 32
+          }
+        }
+      ]
+    },
+    "TimeSync": {
+      "kind": "struct",
+      "extensibility": "mutable",
+      "fields": [
+        {
+          "name": "heartbeat_source",
+          "key": true,
+          "type": {
+            "kind": "ref",
+            "name": "UniqueDeviceIdentifier"
+          }
+        },
+        {
+          "name": "heartbeat_recipient",
+          "key": true,
+          "type": {
+            "kind": "ref",
+            "name": "UniqueDeviceIdentifier"
+          }
+        },
+        {
+          "name": "source_source_timestamp",
+          "key": false,
+          "type": {
+            "kind": "ref",
+            "name": "Time_t"
+          }
+        },
+        {
+          "name": "recipient_receipt_timestamp",
+          "key": false,
+          "type": {
+            "kind": "ref",
+            "name": "Time_t"
+          }
+        }
+      ]
+    },
+    "Image": {
+      "kind": "struct",
+      "extensibility": "nested",
+      "fields": [
+        {
+          "name": "content_type",
+          "key": false,
+          "type": {
+            "kind": "string",
+            "max": 64
+          }
+        },
+        {
+          "name": "image",
+          "key": false,
+          "type": {
+            "kind": "ref",
+            "name": "ImageData"
+          }
+        }
+      ]
+    },
+    "DeviceIdentity": {
+      "kind": "struct",
+      "extensibility": "mutable",
+      "fields": [
+        {
+          "name": "unique_device_identifier",
+          "key": true,
+          "type": {
+            "kind": "ref",
+            "name": "UniqueDeviceIdentifier"
+          }
+        },
+        {
+          "name": "manufacturer",
+          "key": false,
+          "type": {
+            "kind": "ref",
+            "name": "LongString"
+          }
+        },
+        {
+          "name": "model",
+          "key": false,
+          "type": {
+            "kind": "ref",
+            "name": "LongString"
+          }
+        },
+        {
+          "name": "serial_number",
+          "key": false,
+          "type": {
+            "kind": "ref",
+            "name": "LongString"
+          }
+        },
+        {
+          "name": "icon",
+          "key": false,
+          "type": {
+            "kind": "ref",
+            "name": "Image"
+          }
+        },
+        {
+          "name": "build",
+          "key": false,
+          "type": {
+            "kind": "string",
+            "max": 128
+          }
+        },
+        {
+          "name": "operating_system",
+          "key": false,
+          "type": {
+            "kind": "string",
+            "max": 128
+          }
+        }
+      ]
+    },
+    "DeviceConnectivity": {
+      "kind": "struct",
+      "extensibility": "mutable",
+      "fields": [
+        {
+          "name": "unique_device_identifier",
+          "key": true,
+          "type": {
+            "kind": "ref",
+            "name": "UniqueDeviceIdentifier"
+          }
+        },
+        {
+          "name": "state",
+          "key": false,
+          "type": {
+            "kind": "ref",
+            "name": "ConnectionState"
+          }
+        },
+        {
+          "name": "type",
+          "key": false,
+          "type": {
+            "kind": "ref",
+            "name": "ConnectionType"
+          }
+        },
+        {
+          "name": "info",
+          "key": false,
+          "type": {
+            "kind": "ref",
+            "name": "LongString"
+          }
+        },
+        {
+          "name": "valid_targets",
+          "key": false,
+          "type": {
+            "kind": "ref",
+            "name": "ValidTargets"
+          }
+        },
+        {
+          "name": "comPort",
+          "key": false,
+          "type": {
+            "kind": "string",
+            "max": 16
+          }
+        }
+      ]
+    },
+    "MDSConnectivity": {
+      "kind": "struct",
+      "extensibility": "mutable",
+      "fields": [
+        {
+          "name": "unique_device_identifier",
+          "key": true,
+          "type": {
+            "kind": "ref",
+            "name": "UniqueDeviceIdentifier"
+          }
+        },
+        {
+          "name": "partition",
+          "key": false,
+          "type": {
+            "kind": "string",
+            "max": 128
+          }
+        }
+      ]
+    },
+    "MDSConnectivityObjective": {
+      "kind": "struct",
+      "extensibility": "mutable",
+      "fields": [
+        {
+          "name": "unique_device_identifier",
+          "key": true,
+          "type": {
+            "kind": "ref",
+            "name": "UniqueDeviceIdentifier"
+          }
+        },
+        {
+          "name": "partition",
+          "key": false,
+          "type": {
+            "kind": "string",
+            "max": 128
+          }
+        }
+      ]
+    },
+    "Numeric": {
+      "kind": "struct",
+      "extensibility": "mutable",
+      "fields": [
+        {
+          "name": "unique_device_identifier",
+          "key": true,
+          "type": {
+            "kind": "ref",
+            "name": "UniqueDeviceIdentifier"
+          }
+        },
+        {
+          "name": "metric_id",
+          "key": true,
+          "type": {
+            "kind": "ref",
+            "name": "MetricIdentifier"
+          }
+        },
+        {
+          "name": "vendor_metric_id",
+          "key": true,
+          "type": {
+            "kind": "ref",
+            "name": "VendorMetricIdentifier"
+          }
+        },
+        {
+          "name": "instance_id",
+          "key": true,
+          "type": {
+            "kind": "ref",
+            "name": "InstanceIdentifier"
+          }
+        },
+        {
+          "name": "unit_id",
+          "key": true,
+          "type": {
+            "kind": "ref",
+            "name": "UnitIdentifier"
+          }
+        },
+        {
+          "name": "value",
+          "key": false,
+          "type": {
+            "kind": "float"
+          }
+        },
+        {
+          "name": "device_time",
+          "key": false,
+          "type": {
+            "kind": "ref",
+            "name": "Time_t"
+          }
+        },
+        {
+          "name": "presentation_time",
+          "key": false,
+          "type": {
+            "kind": "ref",
+            "name": "Time_t"
+          }
+        }
+      ]
+    },
+    "SampleArray": {
+      "kind": "struct",
+      "extensibility": "mutable",
+      "fields": [
+        {
+          "name": "unique_device_identifier",
+          "key": true,
+          "type": {
+            "kind": "ref",
+            "name": "UniqueDeviceIdentifier"
+          }
+        },
+        {
+          "name": "metric_id",
+          "key": true,
+          "type": {
+            "kind": "ref",
+            "name": "MetricIdentifier"
+          }
+        },
+        {
+          "name": "vendor_metric_id",
+          "key": true,
+          "type": {
+            "kind": "ref",
+            "name": "VendorMetricIdentifier"
+          }
+        },
+        {
+          "name": "instance_id",
+          "key": true,
+          "type": {
+            "kind": "ref",
+            "name": "InstanceIdentifier"
+          }
+        },
+        {
+          "name": "unit_id",
+          "key": true,
+          "type": {
+            "kind": "ref",
+            "name": "UnitIdentifier"
+          }
+        },
+        {
+          "name": "frequency",
+          "key": true,
+          "type": {
+            "kind": "long"
+          }
+        },
+        {
+          "name": "values",
+          "key": false,
+          "type": {
+            "kind": "ref",
+            "name": "Values"
+          }
+        },
+        {
+          "name": "device_time",
+          "key": false,
+          "type": {
+            "kind": "ref",
+            "name": "Time_t"
+          }
+        },
+        {
+          "name": "presentation_time",
+          "key": false,
+          "type": {
+            "kind": "ref",
+            "name": "Time_t"
+          }
+        }
+      ]
+    },
+    "InfusionObjective": {
+      "kind": "struct",
+      "extensibility": "mutable",
+      "fields": [
+        {
+          "name": "unique_device_identifier",
+          "key": true,
+          "type": {
+            "kind": "ref",
+            "name": "UniqueDeviceIdentifier"
+          }
+        },
+        {
+          "name": "requestor",
+          "key": false,
+          "type": {
+            "kind": "ref",
+            "name": "LongString"
+          }
+        },
+        {
+          "name": "stopInfusion",
+          "key": false,
+          "type": {
+            "kind": "boolean"
+          }
+        },
+        {
+          "name": "head",
+          "key": false,
+          "type": {
+            "kind": "long"
+          }
+        }
+      ]
+    },
+    "InfusionProgram": {
+      "kind": "struct",
+      "extensibility": "default",
+      "fields": [
+        {
+          "name": "unique_device_identifier",
+          "key": true,
+          "type": {
+            "kind": "ref",
+            "name": "UniqueDeviceIdentifier"
+          }
+        },
+        {
+          "name": "requestor",
+          "key": false,
+          "type": {
+            "kind": "ref",
+            "name": "LongString"
+          }
+        },
+        {
+          "name": "head",
+          "key": false,
+          "type": {
+            "kind": "long"
+          }
+        },
+        {
+          "name": "infusionRate",
+          "key": false,
+          "type": {
+            "kind": "float"
+          }
+        },
+        {
+          "name": "VTBI",
+          "key": false,
+          "type": {
+            "kind": "float"
+          }
+        },
+        {
+          "name": "bolusVolume",
+          "key": false,
+          "type": {
+            "kind": "float"
+          }
+        },
+        {
+          "name": "bolusRate",
+          "key": false,
+          "type": {
+            "kind": "float"
+          }
+        },
+        {
+          "name": "seconds",
+          "key": false,
+          "type": {
+            "kind": "long"
+          }
+        }
+      ]
+    },
+    "VentModeObjective": {
+      "kind": "struct",
+      "extensibility": "mutable",
+      "fields": [
+        {
+          "name": "unique_device_identifier",
+          "key": true,
+          "type": {
+            "kind": "ref",
+            "name": "UniqueDeviceIdentifier"
+          }
+        },
+        {
+          "name": "requestor",
+          "key": false,
+          "type": {
+            "kind": "ref",
+            "name": "LongString"
+          }
+        },
+        {
+          "name": "newMode",
+          "key": false,
+          "type": {
+            "kind": "float"
+          }
+        }
+      ]
+    },
+    "KeyValueObjective": {
+      "kind": "struct",
+      "extensibility": "default",
+      "fields": [
+        {
+          "name": "unique_device_identifier",
+          "key": true,
+          "type": {
+            "kind": "ref",
+            "name": "UniqueDeviceIdentifier"
+          }
+        },
+        {
+          "name": "requestor",
+          "key": false,
+          "type": {
+            "kind": "ref",
+            "name": "LongString"
+          }
+        },
+        {
+          "name": "paramName",
+          "key": false,
+          "type": {
+            "kind": "ref",
+            "name": "LongString"
+          }
+        },
+        {
+          "name": "newValue",
+          "key": false,
+          "type": {
+            "kind": "float"
+          }
+        }
+      ]
+    },
+    "RequestNKVSettingsObjective": {
+      "kind": "struct",
+      "extensibility": "default",
+      "fields": [
+        {
+          "name": "unique_device_identifier",
+          "key": true,
+          "type": {
+            "kind": "ref",
+            "name": "UniqueDeviceIdentifier"
+          }
+        },
+        {
+          "name": "requestor",
+          "key": false,
+          "type": {
+            "kind": "ref",
+            "name": "LongString"
+          }
+        }
+      ]
+    },
+    "OximetryAveragingObjective": {
+      "kind": "struct",
+      "extensibility": "mutable",
+      "fields": [
+        {
+          "name": "unique_device_identifier",
+          "key": true,
+          "type": {
+            "kind": "ref",
+            "name": "UniqueDeviceIdentifier"
+          }
+        },
+        {
+          "name": "requestor",
+          "key": false,
+          "type": {
+            "kind": "ref",
+            "name": "LongString"
+          }
+        },
+        {
+          "name": "newAverageTime",
+          "key": false,
+          "type": {
+            "kind": "long"
+          }
+        }
+      ]
+    },
+    "FlowRateObjective": {
+      "kind": "struct",
+      "extensibility": "mutable",
+      "fields": [
+        {
+          "name": "unique_device_identifier",
+          "key": true,
+          "type": {
+            "kind": "ref",
+            "name": "UniqueDeviceIdentifier"
+          }
+        },
+        {
+          "name": "requestor",
+          "key": false,
+          "type": {
+            "kind": "ref",
+            "name": "LongString"
+          }
+        },
+        {
+          "name": "newFlowRate",
+          "key": false,
+          "type": {
+            "kind": "float"
+          }
+        }
+      ]
+    },
+    "BPObjective": {
+      "kind": "struct",
+      "extensibility": "mutable",
+      "fields": [
+        {
+          "name": "unique_device_identifier",
+          "key": true,
+          "type": {
+            "kind": "ref",
+            "name": "UniqueDeviceIdentifier"
+          }
+        },
+        {
+          "name": "requestor",
+          "key": false,
+          "type": {
+            "kind": "ref",
+            "name": "LongString"
+          }
+        },
+        {
+          "name": "changeBy",
+          "key": false,
+          "type": {
+            "kind": "float"
+          }
+        }
+      ]
+    },
+    "BPPauseResumeObjective": {
+      "kind": "struct",
+      "extensibility": "mutable",
+      "fields": [
+        {
+          "name": "unique_device_identifier",
+          "key": true,
+          "type": {
+            "kind": "ref",
+            "name": "UniqueDeviceIdentifier"
+          }
+        },
+        {
+          "name": "requestor",
+          "key": false,
+          "type": {
+            "kind": "ref",
+            "name": "LongString"
+          }
+        },
+        {
+          "name": "running",
+          "key": false,
+          "type": {
+            "kind": "boolean"
+          }
+        }
+      ]
+    },
+    "InfusionStatus": {
+      "kind": "struct",
+      "extensibility": "mutable",
+      "fields": [
+        {
+          "name": "unique_device_identifier",
+          "key": true,
+          "type": {
+            "kind": "ref",
+            "name": "UniqueDeviceIdentifier"
+          }
+        },
+        {
+          "name": "infusionActive",
+          "key": false,
+          "type": {
+            "kind": "boolean"
+          }
+        },
+        {
+          "name": "drug_name",
+          "key": false,
+          "type": {
+            "kind": "wstring",
+            "max": 128
+          }
+        },
+        {
+          "name": "drug_mass_mcg",
+          "key": false,
+          "type": {
+            "kind": "long"
+          }
+        },
+        {
+          "name": "solution_volume_ml",
+          "key": false,
+          "type": {
+            "kind": "long"
+          }
+        },
+        {
+          "name": "volume_to_be_infused_ml",
+          "key": false,
+          "type": {
+            "kind": "long"
+          }
+        },
+        {
+          "name": "infusion_duration_seconds",
+          "key": false,
+          "type": {
+            "kind": "long"
+          }
+        },
+        {
+          "name": "infusion_fraction_complete",
+          "key": false,
+          "type": {
+            "kind": "float"
+          }
+        }
+      ]
+    },
+    "AlarmLimit": {
+      "kind": "struct",
+      "extensibility": "mutable",
+      "fields": [
+        {
+          "name": "unique_device_identifier",
+          "key": true,
+          "type": {
+            "kind": "ref",
+            "name": "UniqueDeviceIdentifier"
+          }
+        },
+        {
+          "name": "metric_id",
+          "key": true,
+          "type": {
+            "kind": "ref",
+            "name": "MetricIdentifier"
+          }
+        },
+        {
+          "name": "limit_type",
+          "key": true,
+          "type": {
+            "kind": "ref",
+            "name": "LimitType"
+          }
+        },
+        {
+          "name": "unit_identifier",
+          "key": false,
+          "type": {
+            "kind": "ref",
+            "name": "UnitIdentifier"
+          }
+        },
+        {
+          "name": "value",
+          "key": false,
+          "type": {
+            "kind": "float"
+          }
+        }
+      ]
+    },
+    "GlobalAlarmLimitObjective": {
+      "kind": "struct",
+      "extensibility": "mutable",
+      "fields": [
+        {
+          "name": "metric_id",
+          "key": true,
+          "type": {
+            "kind": "ref",
+            "name": "MetricIdentifier"
+          }
+        },
+        {
+          "name": "limit_type",
+          "key": true,
+          "type": {
+            "kind": "ref",
+            "name": "LimitType"
+          }
+        },
+        {
+          "name": "unit_identifier",
+          "key": false,
+          "type": {
+            "kind": "ref",
+            "name": "UnitIdentifier"
+          }
+        },
+        {
+          "name": "value",
+          "key": false,
+          "type": {
+            "kind": "float"
+          }
+        }
+      ]
+    },
+    "LocalAlarmLimitObjective": {
+      "kind": "struct",
+      "extensibility": "mutable",
+      "fields": [
+        {
+          "name": "unique_device_identifier",
+          "key": true,
+          "type": {
+            "kind": "ref",
+            "name": "UniqueDeviceIdentifier"
+          }
+        },
+        {
+          "name": "metric_id",
+          "key": true,
+          "type": {
+            "kind": "ref",
+            "name": "MetricIdentifier"
+          }
+        },
+        {
+          "name": "limit_type",
+          "key": true,
+          "type": {
+            "kind": "ref",
+            "name": "LimitType"
+          }
+        },
+        {
+          "name": "unit_identifier",
+          "key": false,
+          "type": {
+            "kind": "ref",
+            "name": "UnitIdentifier"
+          }
+        },
+        {
+          "name": "value",
+          "key": false,
+          "type": {
+            "kind": "float"
+          }
+        }
+      ]
+    },
+    "DeviceAlertCondition": {
+      "kind": "struct",
+      "extensibility": "mutable",
+      "fields": [
+        {
+          "name": "unique_device_identifier",
+          "key": true,
+          "type": {
+            "kind": "ref",
+            "name": "UniqueDeviceIdentifier"
+          }
+        },
+        {
+          "name": "alert_state",
+          "key": false,
+          "type": {
+            "kind": "string",
+            "max": 256
+          }
+        }
+      ]
+    },
+    "Alert": {
+      "kind": "struct",
+      "extensibility": "mutable",
+      "fields": [
+        {
+          "name": "unique_device_identifier",
+          "key": true,
+          "type": {
+            "kind": "ref",
+            "name": "UniqueDeviceIdentifier"
+          }
+        },
+        {
+          "name": "identifier",
+          "key": true,
+          "type": {
+            "kind": "string",
+            "max": 256
+          }
+        },
+        {
+          "name": "text",
+          "key": false,
+          "type": {
+            "kind": "string",
+            "max": 256
+          }
+        }
+      ]
+    },
+    "Patient": {
+      "kind": "struct",
+      "extensibility": "default",
+      "fields": [
+        {
+          "name": "mrn",
+          "key": true,
+          "type": {
+            "kind": "string",
+            "max": 16
+          }
+        },
+        {
+          "name": "given_name",
+          "key": false,
+          "type": {
+            "kind": "wstring",
+            "max": 256
+          }
+        },
+        {
+          "name": "family_name",
+          "key": false,
+          "type": {
+            "kind": "wstring",
+            "max": 256
+          }
+        }
+      ]
+    }
+  },
+  "topics": {
+    "HeartBeat": "HeartBeat",
+    "TimeSync": "TimeSync",
+    "DeviceIdentity": "DeviceIdentity",
+    "DeviceConnectivity": "DeviceConnectivity",
+    "MDSConnectivity": "MDSConnectivity",
+    "Numeric": "Numeric",
+    "SampleArray": "SampleArray",
+    "InfusionStatus": "InfusionStatus",
+    "AlarmLimit": "AlarmLimit",
+    "DeviceAlertCondition": "DeviceAlertCondition",
+    "PatientAlert": "Alert",
+    "TechnicalAlert": "Alert",
+    "Patient": "Patient"
+  }
+}

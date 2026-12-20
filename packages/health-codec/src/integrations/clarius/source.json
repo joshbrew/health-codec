@@ -1,0 +1,190 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-11-01",
+  "repositories": {
+    "cast": {
+      "repository": "https://github.com/clariusdev/cast",
+      "commit": "87b5ba58556c5a3b65ab325124a1995266af8844",
+      "license": "BSD-3-Clause",
+      "files": {
+        "README.md": {
+          "localSha256": "8e7f6034be992f0a798e88755496ecfcaf6a0dbb7e24050cb67c001f627d185d",
+          "bytes": 7201
+        },
+        "LICENSE": {
+          "localSha256": "182961ce905cd4d077fed7fd69d951e9dcad5599ec10960ef504b8bc0252a6b8",
+          "bytes": 1529
+        },
+        "docs/api-reference.md": {
+          "localSha256": "b2876f6ba2734e544988f944681b5b9441bafcd67e6a609efb9926883b9669f6",
+          "bytes": 9204
+        },
+        "docs/getting-started.md": {
+          "localSha256": "b7bf8b5afae3c3256453a4ae587c1514aed74a296a83564637465eadaa22e2e2",
+          "bytes": 7041
+        },
+        "include/cast/cast.h": {
+          "localSha256": "428386ad420fa6c039f5603cee8e431dbaeb7d004797bc057f4416037c1c5284",
+          "bytes": 12587
+        },
+        "include/cast/cast_cb.h": {
+          "localSha256": "733cd5b9afde5d0c3b48f316df29e629df0d0fa7a64fa7629fcb0fd87792435f",
+          "bytes": 4346
+        },
+        "include/cast/cast_def.h": {
+          "localSha256": "57a2507c1aaed3040179616138e32bd196af68e4a2016d0046e068aeb9eda2ad",
+          "bytes": 8663
+        }
+      }
+    },
+    "research": {
+      "repository": "https://github.com/clariusdev/research",
+      "commit": "f6b475cd66c987fc918e86f0f8f496e920e30222",
+      "license": "BSD-3-Clause",
+      "files": {
+        "README.md": {
+          "localSha256": "bf742f2a2c97f6062e15a123c990b5fcd7a724e827e1e13a5c8364e6157d950c",
+          "bytes": 2676
+        },
+        "LICENSE": {
+          "localSha256": "182961ce905cd4d077fed7fd69d951e9dcad5599ec10960ef504b8bc0252a6b8",
+          "bytes": 1529
+        },
+        "docs/raw-data-format.md": {
+          "localSha256": "df6b6fd1562b5b2631e87e874d6a55aa7eaa8127488f80f09173decbdc06a20e",
+          "bytes": 7384
+        },
+        "common/python/rdataread.py": {
+          "localSha256": "eebc15912f23b3a92bac03ed25f851431bc036cf556a0ef04754d56fc437c0e9",
+          "bytes": 3214
+        },
+        "common/matlab/rdataread.m": {
+          "localSha256": "f1f0cb410b4fbf9156337def2d89c47ff482d2b00bf2a73ae98cc2d1006c477c",
+          "bytes": 2150
+        }
+      }
+    },
+    "solum": {
+      "repository": "https://github.com/clariusdev/solum",
+      "commit": "d197a18d7171d5ffdebf8a4dce457136109a447c",
+      "license": "BSD-3-Clause",
+      "files": {
+        "README.md": {
+          "localSha256": "14dd8cbe39f489723cae715f3c12588fe09d822f5492b57b5617b338c73c1890",
+          "bytes": 3838
+        },
+        "LICENSE": {
+          "localSha256": "7a09f50d1b1faa82599409524a06db6bf609e1d230616599180aae121a5d3631",
+          "bytes": 1548
+        },
+        "specifications.md": {
+          "localSha256": "801b6354415c2aaff1598563ffe7b5ab6d412b2970a6bab02446a462add033fa",
+          "bytes": 11837
+        },
+        "include/solum/solum.h": {
+          "localSha256": "0715dc9096105c07a286677a181bbd191c35547d0029def1677320427c8fb440",
+          "bytes": 24579
+        },
+        "include/solum/solum_cb.h": {
+          "localSha256": "0631346d689eeac06b172695aaeee6ac4c3ed339a9f7fa30978210d667ab3a4f",
+          "bytes": 6133
+        },
+        "include/solum/solum_def.h": {
+          "localSha256": "350d00730d3305f73299ba3e1ad3a5f753f25a72ce080f388eddb97b274757c0",
+          "bytes": 19155
+        }
+      }
+    },
+    "imu": {
+      "repository": "https://github.com/clariusdev/imu",
+      "commit": "d0235c989d7472d9c242c198c4bb34ca6c815932",
+      "license": "BSD-3-Clause",
+      "files": {
+        "README.md": {
+          "localSha256": "99c848c3d2180c6784aedd950e6394a8338d2c8875c362c567a5117118582690",
+          "bytes": 5820
+        },
+        "LICENSE": {
+          "localSha256": "182961ce905cd4d077fed7fd69d951e9dcad5599ec10960ef504b8bc0252a6b8",
+          "bytes": 1529
+        },
+        "docs/orientation-and-filtering.md": {
+          "localSha256": "1c5e8e30337892c63ff9591706a2d31dbadc16855bc9d5b2173aedc823464228",
+          "bytes": 4861
+        }
+      }
+    }
+  },
+  "sourceHashConvention": "SHA256 of local LF-normalized primary references;immutable commit URLs identify originals",
+  "implementedScope": "Decompressed native .raw files only:20-byte header,8-byte uint64 LE ns timestamp,then exact line-major payload;independent browser/common random access. No live SDK or YAML/IMU/TGC interpretation yet.",
+  "protocol": {
+    "headerBytes": 20,
+    "timestampBytes": 8,
+    "headerWords": [
+      "id",
+      "numFrames",
+      "numScanLines",
+      "numSamplesPerLine",
+      "sampleSizeInBytes"
+    ],
+    "byteOrder": "little-endian",
+    "timestamp": "uint64 native nanoseconds;origin unspecified",
+    "sampleWidths": [
+      1,
+      2,
+      4
+    ],
+    "samples": {
+      "envelope": "uint8",
+      "rf": "signed int16",
+      "iq": "interleaved signed int16 pairs"
+    },
+    "semantics": "Caller-selected kind validates sample width;ID numbers are retained,not used to detect format/firmware/model"
+  },
+  "routes": {
+    "researchRaw": {
+      "implemented": true,
+      "requiresSdk": false,
+      "requiresAlreadyAuthorizedExport": true,
+      "archiveBoundary": "ZIP Zstandard method93 from13.1;older TAR/LZO. Caller supplies decompressed .raw;no decompressor loaded."
+    },
+    "cast": {
+      "implemented": false,
+      "documentationTracks": "v12",
+      "requiresClariusApp": true,
+      "requiresExactAppSdkVersion": true,
+      "featureEntitlementsRequired": true
+    },
+    "solum": {
+      "implemented": false,
+      "documentationTracks": "v12",
+      "requiresClariusApp": false,
+      "requiresOemPartnership": true,
+      "requiresProbeLicenseAndCertificate": true
+    },
+    "imu": {
+      "implemented": false,
+      "requiresEnabledNativeSource": true
+    }
+  },
+  "findings": [
+    {
+      "id": "raw-id-drift",
+      "detail": "RF ID2 up to12.x vs4 in13.1;per-channel RF5 in13.1. Sample width and explicit caller meaning remain authoritative."
+    },
+    {
+      "id": "magnetometer-units-conflict",
+      "detail": "IMU README describes Gauss;Cast CusPosInfo comments describe normalization to earth field (T/T). No chosen conversion/unit is implemented;exact path/version must resolve this before physical projection."
+    },
+    {
+      "id": "uint64-timestamp",
+      "detail": "Raw-format docs specify uint64 nanoseconds;Python reference stores timestamps into signed int64. Native JS reader retains full uint64 as bigint;reference comparisons use signed-int64-compatible synthetic timestamps."
+    },
+    {
+      "id": "version-boundaries",
+      "detail": "Current public Cast/Solum docs trackv12,while Research documentation includes13.1 layouts/packages. Shared branding does not establish ABI/app/firmware compatibility."
+    }
+  ],
+  "upstreamSourceBundled": false,
+  "hardwareSdkImported": false
+}

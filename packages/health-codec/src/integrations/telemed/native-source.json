@@ -1,0 +1,155 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-11-01",
+  "wrapperVersion": "1.0.1",
+  "primaryPage": "https://pcultrasound.com/research/research_tools/",
+  "sdkPage": "https://pcultrasound.com/support/sdk/",
+  "baseManifest": "source.json",
+  "baseManifestSha256": "f66717d4b478b1236fd04ddd10af0ffef387072ecf4ad123662b99a5e76acebf",
+  "files": {
+    "ArtUs_RFDataControl_for-MATLAB_Python_LabVIEW/readme.txt": {
+      "sha256": "7e16744a9966823e39f59e7f9644e5b1521c99fbc64fdffb64bc5d00614bd1d4",
+      "bytes": 445
+    },
+    "ArtUs_RFDataControl_for-MATLAB_Python_LabVIEW/ArtUsRF2python.py": {
+      "sha256": "4f96a643b3d5e04b0e8dfb218afbc540c112d347291ada33fabca9a7a8e78a2e",
+      "bytes": 85138
+    },
+    "ArtUs_RFDataControl_for-MATLAB_Python_LabVIEW/ArtUsRF2MATLAB.m": {
+      "sha256": "e3da2ae5b51f889ba07da3b58cfd7592dcda4ad6e0d9646d6d89d3cb024a815e",
+      "bytes": 170959
+    },
+    "ArtUs_RFDataControl_for-MATLAB_Python_LabVIEW/ArtUs RF Data Control in other programing languages.pdf": {
+      "sha256": "f428eb4eb3bbba3502db5125b740a0205c386dfd8914c8ca013216a7d11fc659",
+      "bytes": 1137509
+    },
+    "ArtUs_RFDataControl_for-MATLAB_Python_LabVIEW/usgfw2wrapper_C++_sources/usgfw2wrapper/usgfw2wrapper.h": {
+      "sha256": "f59ad63b16816645039f1773b89fceb44642d91645e7635487aaf99affff2e6f",
+      "bytes": 5965
+    },
+    "ArtUs_RFDataControl_for-MATLAB_Python_LabVIEW/usgfw2wrapper_C++_sources/usgfw2wrapper/usgfw2wrapper.cpp": {
+      "sha256": "97b83aca215a1bed67798da877b0fcdef47401aaf50850cff72a9bf6a72e6c7f",
+      "bytes": 62629
+    },
+    "ArtUs_RFDataControl_for-MATLAB_Python_LabVIEW/usgfw2wrapper_C++_sources/usgfw2wrapper/Exports.def": {
+      "sha256": "cd2ab33a7235b8b9114e52f9f5df8afafea64036dcd27d046dcf0588850253b3",
+      "bytes": 2831
+    },
+    "ArtUs_RFDataControl_for-MATLAB_Python_LabVIEW/usgfw2wrapper_C++_sources/usgfw2wrapper/UsgfwWindow.h": {
+      "sha256": "5327aad64c399c33ced3eacf500f56da1b23799182be683d48a2eb87828b384a",
+      "bytes": 4182
+    },
+    "ArtUs_RFDataControl_for-MATLAB_Python_LabVIEW/usgfw2wrapper_C++_sources/usgfw2wrapper/UsgfwWindow.cpp": {
+      "sha256": "d178c52699444cc956aa6f48618e052fd0e0fef2f3dab03e6c5d97e0c9377019",
+      "bytes": 6548
+    },
+    "ArtUs_RFDataControl_for-MATLAB_Python_LabVIEW/usgfw2wrapper_C++_sources/usgfw2wrapper/SampleGraberCallback.h": {
+      "sha256": "cdf66e46a9d368f9ba621848fcd33b1c4b7237f4b61a754f0cedf174719cc4e6",
+      "bytes": 1673
+    },
+    "ArtUs_RFDataControl_for-MATLAB_Python_LabVIEW/usgfw2wrapper_C++_sources/usgfw2wrapper/ScanConverterCallback.h": {
+      "sha256": "7673214921ca07553ec1b9c4845e01d7629bb901ac7f2766ecadb90f7659c518",
+      "bytes": 5251
+    },
+    "ArtUs_RFDataControl_for-MATLAB_Python_LabVIEW/usgfw2wrapper_C++_sources/usgfw2wrapper/usgdatarf.h": {
+      "sha256": "2b00f9c846d8ef81615679f5dbf7316dbcc065e807e4b819a18ea14d67d396a3",
+      "bytes": 5568
+    },
+    "ArtUs_RFDataControl_for-MATLAB_Python_LabVIEW/usgfw2wrapper_C++_sources/usgfw2wrapper/usgdata.h": {
+      "sha256": "22f7779b2e7031982f71e54cfd39920fa7046df62a1c1b893236b052ba91d08f",
+      "bytes": 9325
+    },
+    "ArtUs_RFDataControl_for-MATLAB_Python_LabVIEW/usgfw2wrapper_C++_sources/usgfw2wrapper/usgfw2wrapper.vcxproj": {
+      "sha256": "b68a9b1e9a70aa7480f880bb5c73524df49b564434997ca4aa08e46f8e34d326",
+      "bytes": 13312
+    },
+    "ArtUs_RFDataControl_for-MATLAB_Python_LabVIEW/usgfw2wrapper_C++_sources/usgfw2wrapper/Usgfw2_h.h": {
+      "sha256": "532790260da4ed56b6b22b858f5f3c4ccfd3bb2ba3b10c2a1c8348ade676eb01",
+      "bytes": 555613
+    }
+  },
+  "expectedExports": [
+    "B_DynamicRangeSetPrevNext",
+    "B_FocusSetPrevNext",
+    "B_FrequencySetPrevNext",
+    "B_GainSetByIdx",
+    "B_LinesDensitySetPrevNext",
+    "B_PowerSetByIdx",
+    "B_SteeringAngleSetPrevNext",
+    "B_dynamic_range",
+    "B_view_areaSetPrevNext",
+    "ChangeScanDirection",
+    "Close_and_release",
+    "CompoundAngleSetPrevNext",
+    "CompoundFramesSetPrevNext",
+    "CompoundSubframeSetPrevNext",
+    "DepthSetPrevNext",
+    "Freeze_ultrasound_scanning",
+    "RF_Data_source_ID",
+    "RF_WindowMove",
+    "RF_WindowSize",
+    "RF_data_controls",
+    "RF_lines_get",
+    "RF_window_get",
+    "RF_window_set",
+    "Run_ultrasound_scanning",
+    "Stop_ultrasound_scanning",
+    "TGC_control",
+    "UsgQualProp_control",
+    "WideViewAngleSetPrevNext",
+    "adjust_TGC",
+    "cine_loop_controls",
+    "compound_angle",
+    "compound_frames_number",
+    "convert_units_to_pixels",
+    "data_view_function",
+    "depth_control",
+    "find_connected_probe",
+    "focus_control",
+    "frequency_control",
+    "gain_control",
+    "get_cine_frame",
+    "get_cine_interval",
+    "get_probe_code",
+    "get_resolution",
+    "get_sampling_period",
+    "image_orientation",
+    "init_ultrasound_usgfw2",
+    "lines_density",
+    "mixer_control_function",
+    "on_init",
+    "on_probe_button_pressed",
+    "power_control",
+    "return_RF_data",
+    "return_pixel_values",
+    "return_pixel_values2",
+    "scan_type_control",
+    "set_callback_Sample_Grabber",
+    "set_callback_scan_converter",
+    "start_write_RF_to_bin_file",
+    "steering_angle",
+    "stop_write_RF_to_bin_file",
+    "turn_on_scan_type",
+    "view_area",
+    "wide_view_angle"
+  ],
+  "knownArtifacts": [
+    {
+      "id": "published-root",
+      "path": "ArtUs_RFDataControl_for-MATLAB_Python_LabVIEW/usgfw2wrapper.dll",
+      "sha256": "75e11b2da5421eb1f15f705326c513725bb391321655f27b3f97d9b4a1578d1e",
+      "bytes": 46592
+    },
+    {
+      "id": "published-x64-release",
+      "path": "ArtUs_RFDataControl_for-MATLAB_Python_LabVIEW/usgfw2wrapper_C++_sources/x64/Release/usgfw2wrapper.dll",
+      "sha256": "75e11b2da5421eb1f15f705326c513725bb391321655f27b3f97d9b4a1578d1e",
+      "bytes": 46592
+    }
+  ],
+  "inspectionOnly": true,
+  "vendorCodeExecuted": false,
+  "dllLoaded": false,
+  "protectedSdkDownloaded": false,
+  "redistributedVendorFiles": false
+}

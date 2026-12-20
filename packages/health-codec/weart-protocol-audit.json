@@ -1,0 +1,498 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-11-03",
+  "priority": 10,
+  "target": "wearable-actuator-haptics",
+  "candidate": "weart",
+  "status": "source-implemented",
+  "completedSteps": 4,
+  "totalSteps": 4,
+  "deviceBaselineComplete": true,
+  "scope": "WEART selected G1/Pro software baseline complete,stages1–4/4:28 independently typed native wire families,17 outgoing IDs,pinned Python/C++ source parity,optional builtin TCP worker,exact whole-endpoint inventory/hand/model guards,common getters/credit streams/native observers and explicit host-limited finite force/thermal/texture/global commands. Worker hold/stop/freshness/keepalive/shared cancellation remain independent of parent callbacks. Controlled cleanup uncertainty now propagates through typed forced/transportForced receipts and retained native lifecycle markers,including initializing owners;matching host-asserted external recovery alone releases local incidents. Shared HTTP/socket broker pins configuration,authenticates source/subject/target,reauthorizes before egress and preserves whole-endpoint quarantine across session-worker destruction. Native .api/recovery stay host-only;remote command allowlist and device control roles are separate. Compact inert JSON-configured HTTP demo snapshots endpoint/policy and imports no optional backend.12 new server/lifecycle tests plus120 affected codec/transport/read/control/shared-server regressions,strict324-factory/concrete remote/native consumers,isolated import graphs and actual offline HTTP/control worker install pass with only core+Node packages. No vendor runtime/device/physical output executed;all command receipts local-TCP-only,physical confirmation not-reported. Wearable selected source routes3/9;MANUS next;physical/runtime acceptance priority1,last.",
+  "wireFamilies": 28,
+  "encodedCommandIds": 17,
+  "physicalOutput": false,
+  "transportOpened": true,
+  "vendorSdkRedistributed": false,
+  "validation": {
+    "tests": {
+      "focusedTests": 37,
+      "passed": true
+    },
+    "reference": {
+      "commandVectors": 81,
+      "trackingVectors": 2,
+      "sdkVersion": "2.0.3",
+      "vendorNetworkExecuted": false,
+      "physicalOutput": false
+    },
+    "browser": {
+      "protocolWorkflow": true,
+      "jsonFamilies": 8,
+      "splitUtf8": true,
+      "rawPreserved": true,
+      "commandEncodingOnly": true,
+      "transportOpened": false,
+      "vendorRuntimeImported": false,
+      "physicalOutput": false,
+      "browserVersion": "156.0.4314.58"
+    },
+    "installed": {
+      "offlineTarballInstall": "passed",
+      "installedPackages": [
+        "health-codec"
+      ],
+      "optionalBackendsInstalled": false,
+      "workspaceLinks": false,
+      "strictInstalledDeclarations": true,
+      "proof": {
+        "protocolWorkflow": true,
+        "jsonFamilies": 8,
+        "splitUtf8": true,
+        "rawPreserved": true,
+        "commandEncodingOnly": true,
+        "transportOpened": false,
+        "vendorRuntimeImported": false,
+        "physicalOutput": false
+      }
+    },
+    "bundles": {
+      "bytes": 23864,
+      "inputs": 1,
+      "runtimeDependencies": 0,
+      "transportImported": false,
+      "deviceOwnerImported": false
+    },
+    "commonFactoryBindings": 324,
+    "transport": {
+      "tests": {
+        "focusedTests": 23,
+        "passed": true,
+        "simulator": true,
+        "workerDeadlineDuringParentBlock": true,
+        "physicalOutput": false
+      },
+      "installed": {
+        "offlineTarballInstall": "passed",
+        "installedPackages": [
+          "health-codec",
+          "health-codec-node"
+        ],
+        "optionalBackendsInstalled": false,
+        "workspaceLinks": false,
+        "strictInstalledDeclarations": true,
+        "proof": {
+          "workerTcpWorkflow": true,
+          "rawPreserved": true,
+          "statusQueryOnly": true,
+          "workerExited": true,
+          "optionalBackendsInstalled": false,
+          "simulator": true,
+          "physicalOutput": false
+        }
+      },
+      "imports": {
+        "runtimeDependencies": 0,
+        "optionalBackends": 0,
+        "separateWorkerAsset": true,
+        "entries": [
+          {
+            "entry": "src/weart.mjs",
+            "bytes": 25070,
+            "inputs": [
+              "packages/health-codec-node/src/transports/process/native-validation.mjs",
+              "packages/health-codec-node/src/integrations/weart/options.mjs",
+              "packages/health-codec-node/src/integrations/weart/selection.mjs",
+              "packages/health-codec-node/src/integrations/weart/control-input.mjs",
+              "packages/health-codec-node/src/integrations/weart/recovery.mjs",
+              "packages/health-codec-node/src/native/lifecycle.mjs",
+              "packages/health-codec-node/src/integrations/weart/lifecycle.mjs",
+              "packages/health-codec-node/src/integrations/weart/client.mjs",
+              "packages/health-codec-node/src/weart.mjs"
+            ]
+          },
+          {
+            "entry": "src/integrations/weart/worker.mjs",
+            "bytes": 57305,
+            "inputs": [
+              "packages/health-codec/dist/local/weart.js",
+              "packages/health-codec-node/src/transports/process/native-validation.mjs",
+              "packages/health-codec-node/src/integrations/weart/options.mjs",
+              "packages/health-codec-node/src/integrations/weart/selection.mjs",
+              "packages/health-codec-node/src/integrations/weart/control-input.mjs",
+              "packages/health-codec-node/src/integrations/weart/control-owner.mjs",
+              "packages/health-codec-node/src/integrations/weart/worker.mjs"
+            ]
+          },
+          {
+            "entry": "src/weart-session.mjs",
+            "bytes": 41418,
+            "inputs": [
+              "packages/health-codec-node/src/transports/process/native-validation.mjs",
+              "packages/health-codec-node/src/integrations/weart/options.mjs",
+              "packages/health-codec-node/src/integrations/weart/selection.mjs",
+              "packages/health-codec-node/src/integrations/weart/control-input.mjs",
+              "packages/health-codec-node/src/integrations/weart/recovery.mjs",
+              "packages/health-codec-node/src/native/lifecycle.mjs",
+              "packages/health-codec-node/src/integrations/weart/lifecycle.mjs",
+              "packages/health-codec-node/src/integrations/weart/client.mjs",
+              "packages/health-codec-node/src/integrations/weart/selected.mjs",
+              "packages/health-codec-node/src/weart-session.mjs"
+            ]
+          },
+          {
+            "entry": "src/weart-device.mjs",
+            "bytes": 55202,
+            "inputs": [
+              "packages/health-codec/dist/api/index.js",
+              "packages/health-codec/dist/api/callback.js",
+              "packages/health-codec-node/src/transports/process/native-validation.mjs",
+              "packages/health-codec-node/src/integrations/weart/options.mjs",
+              "packages/health-codec-node/src/integrations/weart/selection.mjs",
+              "packages/health-codec-node/src/integrations/weart/control-input.mjs",
+              "packages/health-codec-node/src/integrations/weart/recovery.mjs",
+              "packages/health-codec-node/src/native/lifecycle.mjs",
+              "packages/health-codec-node/src/integrations/weart/lifecycle.mjs",
+              "packages/health-codec-node/src/integrations/weart/client.mjs",
+              "packages/health-codec-node/src/integrations/weart/selected.mjs",
+              "packages/health-codec-node/src/integrations/weart/device.mjs",
+              "packages/health-codec-node/src/weart-device.mjs"
+            ]
+          }
+        ]
+      },
+      "middlewareRuntimeTested": false,
+      "physicalOutput": false,
+      "strictConcreteAnd324FactoryConsumers": "passed"
+    },
+    "commonReads": {
+      "tests": {
+        "focusedTests": 29,
+        "passed": true,
+        "simulator": true,
+        "workerIdentityGuardDuringParentBlock": true,
+        "losslessCommonStream": true,
+        "awaitedNativeObserver": true,
+        "controlPermissionGranted": false,
+        "physicalOutput": false
+      },
+      "installed": {
+        "offlineTarballInstall": "passed",
+        "installedPackages": [
+          "health-codec",
+          "health-codec-node"
+        ],
+        "optionalBackendsInstalled": false,
+        "workspaceLinks": false,
+        "strictInstalledDeclarations": true,
+        "proof": {
+          "selectedCommonWorkflow": true,
+          "exactInventory": true,
+          "rawPreserved": true,
+          "canonicalApi": true,
+          "workerExited": true,
+          "optionalBackendsInstalled": false,
+          "simulator": true,
+          "controlPermissionGranted": false,
+          "physicalOutput": false
+        }
+      },
+      "strictConcreteAnd324FactoryConsumers": "passed",
+      "middlewareRuntimeTested": false,
+      "physicalOutput": false
+    },
+    "controls": {
+      "tests": {
+        "focusedTests": 20,
+        "passed": true,
+        "simulator": true,
+        "independentPeerThread": true,
+        "workerStopDuringParentBlock": true,
+        "globalWatchdogDuringParentBlock": true,
+        "nonStarvableKeepalive": true,
+        "quarantineAndExplicitRecovery": true,
+        "physicalOutput": false
+      },
+      "installed": {
+        "offlineTarballInstall": "passed",
+        "installedPackages": [
+          "health-codec",
+          "health-codec-node"
+        ],
+        "optionalBackendsInstalled": false,
+        "workspaceLinks": false,
+        "strictInstalledDeclarations": true,
+        "proof": {
+          "controlledCommonWorkflow": true,
+          "guardedNativeOutput": true,
+          "explicitStopWritten": true,
+          "physicalConfirmation": "not-reported",
+          "workerExited": true,
+          "simulator": true,
+          "physicalOutput": false
+        }
+      },
+      "strictConcreteAnd324FactoryConsumers": "passed",
+      "nativeWriteBudget": {
+        "pending": 3,
+        "writableBytes": 16384
+      },
+      "registryBudget": {
+        "activeEndpoints": 256,
+        "controlledReservationsPlusQuarantines": 256
+      },
+      "middlewareRuntimeTested": false,
+      "physicalOutput": false
+    },
+    "finalReview": {
+      "source": "packages/health-codec/src/integrations/weart/final-source.json",
+      "tests": {
+        "focusedTests": 23,
+        "weartServerTests": 12,
+        "passed": true,
+        "simulator": true,
+        "httpAndOptionalSockets": true,
+        "authenticatedSourceAndPinnedSetup": true,
+        "commandAllowlistAndHostPolicyIndependent": true,
+        "reauthorizationBeforeEgress": true,
+        "crossSessionCleanupQuarantine": true,
+        "nativeRegistryAndMatchedRecovery": true,
+        "initializingOwnerCleanup": true,
+        "physicalOutput": false
+      },
+      "installed": {
+        "offlineTarballInstall": "passed",
+        "installedPackages": [
+          "health-codec",
+          "health-codec-node"
+        ],
+        "optionalBackendsInstalled": false,
+        "workspaceLinks": false,
+        "strictInstalledDeclarations": true,
+        "proof": {
+          "workerHttpWorkflow": true,
+          "pinnedSetup": true,
+          "authenticatedSource": true,
+          "rawBytesAndSignedZero": true,
+          "allowlistedFiniteControl": true,
+          "nativeApiHostOnly": true,
+          "cleanupConfirmed": true,
+          "optionalWebSocketBackendLoaded": false,
+          "simulator": true,
+          "physicalOutput": false
+        }
+      },
+      "strictConcreteRemoteAnd324FactoryConsumers": "passed",
+      "middlewareRuntimeTested": false,
+      "physicalOutput": false
+    }
+  },
+  "source": {
+    "python": {
+      "repository": "https://github.com/WEARTHaptics/WEART-SDK-Python",
+      "commit": "d8ba11006eb9531a882e9f572c3382b00b29f652",
+      "sdkVersion": "2.0.3",
+      "files": {
+        "weartsdk/WeArtClient.py": "a931944c11ebadc414d87733a58510f2cf30418e",
+        "weartsdk/WeArtMessages.py": "c4d39361caffd256b03f5721219eaf548f3224e2",
+        "weartsdk/WeArtMessageSerializer.py": "8e2192dd5d540199c38ee68992cb2bef7f301f87",
+        "weartsdk/WeArtCommon.py": "6c04aa04603f2e2b744cf3b7489fa78f5d74c48e",
+        "weartsdk/WeArtHapticObject.py": "c9111fe071ccd033efd8d42690233702238cb906",
+        "weartsdk/WeArtTemperature.py": "ba27c658164270b54856ac26db9a589599a777b5",
+        "weartsdk/WeArtForce.py": "644740c8379b964e5118506e39c30fccd92d56c1",
+        "weartsdk/WeArtTexture.py": "dbcf8f6f45382737ccbf76f20dd6a564c53f3cb9",
+        "weartsdk/WeArtTrackingRawData.py": "851c093a761d647e0c54e4bc228b6bbc12fd4edd",
+        "weartsdk/WeArtAnalogSensorData.py": "d91696a44cbfe33c5cbaf9b8b27d2a76545d466b",
+        "README.md": "6b709cd84fdacd02354b0ba6ca7f905793f16f0c",
+        "LICENSE.md": "1a7ff638f3a5a16957bf00c289f89fc1fe2adf9b"
+      }
+    },
+    "cpp": {
+      "repository": "https://github.com/WEARTHaptics/WEART-SDK-Cpp",
+      "commit": "504be299f382b06145dce0260c0b2817e49253b4",
+      "sdkVersion": "2.0.2",
+      "files": {
+        "WeArtMessages.cpp": "8f3e1e1a380981d4d105ba2d003fd42e8a254625",
+        "WeArtMessages.h": "b14396215ff3146d3d4968d0eb571f12bd59d394",
+        "WeArtClient.cpp": "28c9ec1ef14f40bd8cc9067c24182fd98497a7ce",
+        "WeArtCommon.h": "ae6081d09bb71c49e1f667a5c3b222fc6cab52fb",
+        "WeArtHapticObject.cpp": "633b27427e73520eaa6fc52aa4654435e8a10407",
+        "WeArtForce.h": "9af76f4b77073b0af1f54b9dff8a07616f1e48da",
+        "WeArtTemperature.h": "97aae98c9234baf0cb8fd7fef6a422735b037f9e",
+        "README.md": "d83a464a5e0b8abe0d43b179406cda273fdf07d8",
+        "LICENSE.md": "1a7ff638f3a5a16957bf00c289f89fc1fe2adf9b"
+      }
+    }
+  },
+  "runtimeContractHashes": {
+    "packages/health-codec/WEART.md": "6317d4ee0481300f399428550907b9612dc1dfcece3a1f24c66a25fe5c3ae0d7",
+    "packages/health-codec/README.md": "f05ddc2736de63e89851a5a0d89ad2e2d2feffa98cd789a7b0f5b8f2996360f5",
+    "packages/health-codec/package.json": "8c64fb04d26ff2ca718da7b0b22676ba83b3b5008173891ddc348ee2684c4cff",
+    "packages/health-codec/scripts/build.mjs": "9124cdd579e677cb3f57f38e002bef78f72a99adf54f4d571056055f3b234330",
+    "packages/health-codec/scripts/check-package.mjs": "c0671aa8b43ec14df075ae7385c543c76eb006a727d37a1466baa804c54cdd21",
+    "packages/health-codec/src/local/weart.ts": "05cc517c51e318364bf0284337422b50c839a8cc946623e854033b4f7075cd38",
+    "packages/health-codec/assets/icons/weart.svg": "1c4393b52681190dd36f10243cca1d1ee97db04edad14e7944724c29a38abca8",
+    "packages/health-codec/src/integrations/weart/types.ts": "e078909eddd4916c0475617108331f56c87c77a2eb468c10211b703c37bc23b4",
+    "packages/health-codec/src/integrations/weart/constants.ts": "46c1ea5178ce99de146d3f86cebba9b3623c58a1fb8b52c7e169f1e3e2a8837b",
+    "packages/health-codec/src/integrations/weart/error.ts": "7afb6a27f9cdf2d867986076a929e349be18a1093f302e9e0221d1d29565c7a5",
+    "packages/health-codec/src/integrations/weart/reader.ts": "383b0aa6e21439602e28715c159687c93e7328847836a2ca6e39d6539dc45553",
+    "packages/health-codec/src/integrations/weart/writer.ts": "647f6d670f5d2889354c873ff0db45ab9c6ce437a41459a350f5837ffef6236a",
+    "packages/health-codec/src/integrations/weart/framer.ts": "3576c7b101d7d12bb6caff34f5ab5a626052425b7c0d3189de1e6d53e72e0fd0",
+    "packages/health-codec/src/integrations/weart/integration.json": "05e51c1c4015844b0053a85f36a20fdb183505a7b1ba3a549d7464d6ff552b80",
+    "packages/health-codec/src/integrations/weart/source.json": "5906d0632a4c17e5bfb167c871e77689f0cdafbb84ac551a3458839f94a9b21d",
+    "packages/health-codec/src/integrations/weart/NOTICE": "67b1d4336872d9f9a2ecc9d227cdcad8071978fa9e8143b563ad5b3b2ca6c9dc",
+    "packages/health-codec/src/integrations/weart/README.md": "8514a3b3e280008d9831ce5d7e2ac712ca221fed6a021742bdd46eb0e7a15bed",
+    "packages/health-codec/scripts/check-weart.mjs": "08e842904e8634f91c390657dd4a1439baa228592ebbabcbf47ded3faae6456d",
+    "packages/health-codec/scripts/check-weart-reference.mjs": "91a0b696814b96c2ea700399c8bafca2b9ad35ecb059af5a8cc604acc62218b9",
+    "packages/health-codec/scripts/weart-sdk-reference.py": "8ce9482185ef11822c7ce560a97574ee2dba7bd6cad53cd5edb698de116e64ab",
+    "packages/health-codec/scripts/check-weart-browser.mjs": "6bd68f46213ee2525e308fcf661ac2530074dc7d290d12147037ba3881a51768",
+    "packages/health-codec/scripts/check-weart-installed.mjs": "66e7c5e186df5699e03e532483a1952fdb88d962393903eeb5802ecbd052c860",
+    "packages/health-codec/tests/weart.test.mjs": "663097d58379cb2486b27b672ddc5236bc3e565a8fd718a558260b8ba1fa5bdd",
+    "packages/health-codec/tests/fixtures/weart.mjs": "ab83b87ee1ed28d857fa9b6b614b2c21201622ac83f706694425b3f15ae6249a",
+    "packages/health-codec/tests/weart-proof.mjs": "015e4d67b6f4f5473104847cc8623aa048158d63174901e028ce1a7b4f6216f8",
+    "packages/health-codec/tests/weart-installed.mjs": "7adf843749cfbd6d4c15e8187da34ef23acf2a6ac1e53e4203c26216358753d9",
+    "packages/health-codec-node/tests/weart-types.ts": "5effb61af2450565b119e57d949877cb4eeca5c528a2668a2b03e4e9b9606db0",
+    "packages/health-codec-node/package.json": "1362813b71214658f59f2898ea6188a0e4307bd9fb1c4188e8f667c65099d1d4",
+    "packages/health-codec-node/README.md": "afd5c1a9f6a6b029805d1e5dd93c95e928b068c31ee5942dc38a576796d7e201",
+    "packages/health-codec-node/src/weart.mjs": "1b6d59feb101e8bd5fcea0eaee4c65546043d822e58ce742e80fd23be667b38d",
+    "packages/health-codec-node/src/weart.d.ts": "96ab0144ebde4a0d4f6f32340698599777779b1fdb028b5980a9e76d76527a12",
+    "packages/health-codec-node/src/integrations/weart/options.mjs": "1eba973511d733f1d450a4a996998e5dd58cdc0f77cc5297fe286760a63a0bcd",
+    "packages/health-codec-node/src/integrations/weart/client.mjs": "9df7ffc6ca53dd1800a1107d45db68cb2af1d9b9639096098626f8e05ac66b00",
+    "packages/health-codec-node/src/integrations/weart/worker.mjs": "11692478d4733681543633690ce248e93630562825fdf977ae8cbd6d9eb842a1",
+    "packages/health-codec-node/src/integrations/weart/README.md": "763c243970dbda6b65e4c0c710c2d9cd1fc129ae747684873c8f08288d959e09",
+    "packages/health-codec-node/src/transports/process/native-validation.mjs": "92f7b83ffde09cc7ff94ebf99f7b76ef1679a8318600d7251b014608c2bf3f55",
+    "packages/health-codec-node/tests/weart-tcp.test.mjs": "3a616fe0cc9716d4af43a16f73c810b0ec815603072e070ccb723990fe7746d0",
+    "packages/health-codec-node/tests/weart-tcp-types.ts": "9142e8bc9dbd0f5ea8ff39c8fc000bc64397c703c75a6fca5e4b8e4fea5a44b4",
+    "packages/health-codec-node/tests/weart-tcp-proof.mjs": "7c723afd6710f7fa2b26a5943cd6cefb84353bb6c0fc376386933fbb9ea9f74d",
+    "packages/health-codec-node/scripts/check-weart-tcp.mjs": "9a47a7d9b87332d4f57a93095068e0ca6608089593f56ab8595d427ff0dfd2d1",
+    "packages/health-codec-node/scripts/check-weart-installed.mjs": "303b501e14a1e4990227580154bf3a45e64db9b472ba7784d4a7cafb364a1834",
+    "packages/health-codec-node/examples/weart.mjs": "22fddf407b4217f3207b5267e93ad67833449138f064cba496ab6fedb6b33606",
+    "packages/health-codec-node/src/weart-session.mjs": "2c947fe681c5841e62e6888ace2427bbf0e617e24a889a53cbf3370ecef130c4",
+    "packages/health-codec-node/src/weart-session.d.ts": "bc72a869499a53707de7a82c308a025d3ce1140eb7dd1626dbe84b5a8d9033b4",
+    "packages/health-codec-node/src/weart-device.mjs": "c3031cbeb337fcc977a70c4d8666858ffed41c4a11def287f0a37daa978a5cf0",
+    "packages/health-codec-node/src/weart-device.d.ts": "b1176c4adef5bf2ea4f3f2b620a6f7808b56d574c6d53c1da570d4538ba09c93",
+    "packages/health-codec-node/src/integrations/weart/selection.mjs": "50e68b73d00890db67c9c134551e5df98c1e389574658751619e4a492f8fb48b",
+    "packages/health-codec-node/src/integrations/weart/selected.mjs": "9254a4f53d241dbd1be4bf4c08ea9a4f6aa4977a916d64989743fea04875d20f",
+    "packages/health-codec-node/src/integrations/weart/device.mjs": "e2b3dde18db4458994fbe0d48a3c761c83efba190fece4da9b2260c2907014d2",
+    "packages/health-codec-node/tests/weart-device.test.mjs": "5160419342935ea16d38908c4285625672c87bc1be27109336ce6b5dde14068c",
+    "packages/health-codec-node/tests/weart-device-types.ts": "14ec0c26e5b1f8e1759b60c425756a6d5b997088dadd98c0c6f8183e6a3e4813",
+    "packages/health-codec-node/tests/weart-device-fixture.mjs": "cb61914a0596273844ded1756b2f073e43d6b7a04921a88fbd806a3e4e86adbe",
+    "packages/health-codec-node/tests/weart-device-proof.mjs": "2493961d51049c5fe5042191b0c7271726fab0825fc70a41bdbed27fc3855501",
+    "packages/health-codec-node/scripts/check-weart-device.mjs": "25d69e918dd9048f034f1377ccd9d2d1a936667cd3dbd5dddc07779730bf8891",
+    "packages/health-codec-node/scripts/check-weart-device-installed.mjs": "123ffe92814eec6286e71966c268e3b6d826e227bb78f16aace0206cb6fd9c57",
+    "packages/health-codec-node/examples/weart-device.mjs": "cdb6755b4b30ca0a03f7fd7eade1b1150edcb5847fe511ee688738b0331b44d3",
+    "packages/health-codec/DEVICE-ACCESS.md": "4958c90006c7899e7f18a9164a1c428c9fc0e6548ffdd7142fb1720c4e0e7bda",
+    "packages/health-codec/src/api/callback.ts": "0c1180e3f7eb46efedd4e214680ae6a859f41a4cf594a78aa1554f478032c5cc",
+    "packages/health-codec-node/src/weart-controls.d.ts": "25c2ae2ef198fc8317912997ca0e716604b951226b732338ac03ade8c772b7e2",
+    "packages/health-codec-node/src/integrations/weart/control-input.mjs": "4c001aa110cec9a19e4486466d6fd9e8393b95e8c144281e7a018d4cb932bbb8",
+    "packages/health-codec-node/src/integrations/weart/control-owner.mjs": "314ec43b28d1411fe141483e960d9a3a4da9095075ede6dc09f28326f33dca63",
+    "packages/health-codec-node/src/integrations/weart/recovery.mjs": "12c099b6514a661958c3f2fb34b3717e5426c2835c0e2164bfa8727600b4ecae",
+    "packages/health-codec-node/tests/weart-controls.test.mjs": "5f08d59717060d75e5c81b4e535bfd03b76ef28025b461f04f9ff458bd63f8fe",
+    "packages/health-codec-node/tests/weart-control-peer.mjs": "8ced0acac03e589e08bbc04c6691af8ce4643b676f6e4c4fe127ed1f513c4067",
+    "packages/health-codec-node/tests/weart-controls-types.ts": "3c70da99da677ed373ac4aeb9e296a864db8559d635bb4c714700963739c7853",
+    "packages/health-codec-node/tests/weart-controls-proof.mjs": "46ee13678f846fe7c0f2654747ef143872c9be2fdf01dbbcab39a342c92a0323",
+    "packages/health-codec-node/scripts/check-weart-controls.mjs": "bdba23c77b088cbede1b269d9154f81524faf3438a7620ae261a66a17e593546",
+    "packages/health-codec-node/scripts/check-weart-controls-installed.mjs": "52a21d784a43d73c7baa7160314448cc7fc35d637a29289208eeceec9a64370a",
+    "packages/health-codec/src/integrations/weart/final-source.json": "a53e623edd421b35959ff824c7c64639d5e22be7fe653df200326bc902b68027",
+    "packages/health-codec-node/src/integrations/weart/lifecycle.mjs": "0bbe8224cb153de99b29b32b3c54d2b6d9ddc63063e8c154554fd6a78f9f9702",
+    "packages/health-codec-node/src/native/lifecycle.mjs": "9206f7b4bf09dd4df44dfcb1767f07868dbde4b1dcdc1eadb05d046616758b2b",
+    "packages/health-codec-node/examples/weart-server-devices.mjs": "a727da8082518c5cf0503d8949e38645a0fc174936c265baf5fcfbef5701811d",
+    "packages/health-codec-node/examples/weart-server.mjs": "774070c7d5bbc80ab198b175d606e0581ddb60a7247ffcea8739fe19c8c3fdb1",
+    "packages/health-codec-node/tests/weart-server.test.mjs": "8fd1471ec96be7b6d2bae0342b5a85a130cb5687027ce8305fd56cfc13aaa364",
+    "packages/health-codec-node/tests/weart-server-proof.mjs": "efe25755ba79fd584745be00c39e5329d421791f36ae999e4f36fbc89aa4cb55",
+    "packages/health-codec-node/tests/weart-server-types.ts": "497bcd6110d078ab6ef0d2ecd2210f13b37bcb97dd503fc617db7acfc0521286",
+    "packages/health-codec-node/scripts/check-weart-final.mjs": "c8127a06d1bb193a2feafdbde597422e339fa7bd430c62c8de42dcf12c5ad836",
+    "packages/health-codec-node/scripts/check-weart-final-installed.mjs": "22b6abc2258f002a911eaf8f3e418f4543e3962048096dec4c8b292cf9d1f315"
+  },
+  "implementationRefs": [
+    "packages/health-codec/WEART.md",
+    "packages/health-codec/README.md",
+    "packages/health-codec/package.json",
+    "packages/health-codec/scripts/build.mjs",
+    "packages/health-codec/scripts/check-package.mjs",
+    "packages/health-codec/src/local/weart.ts",
+    "packages/health-codec/assets/icons/weart.svg",
+    "packages/health-codec/src/integrations/weart/types.ts",
+    "packages/health-codec/src/integrations/weart/constants.ts",
+    "packages/health-codec/src/integrations/weart/error.ts",
+    "packages/health-codec/src/integrations/weart/reader.ts",
+    "packages/health-codec/src/integrations/weart/writer.ts",
+    "packages/health-codec/src/integrations/weart/framer.ts",
+    "packages/health-codec/src/integrations/weart/integration.json",
+    "packages/health-codec/src/integrations/weart/source.json",
+    "packages/health-codec/src/integrations/weart/NOTICE",
+    "packages/health-codec/src/integrations/weart/README.md",
+    "packages/health-codec/scripts/check-weart.mjs",
+    "packages/health-codec/scripts/check-weart-reference.mjs",
+    "packages/health-codec/scripts/weart-sdk-reference.py",
+    "packages/health-codec/scripts/check-weart-browser.mjs",
+    "packages/health-codec/scripts/check-weart-installed.mjs",
+    "packages/health-codec/tests/weart.test.mjs",
+    "packages/health-codec/tests/fixtures/weart.mjs",
+    "packages/health-codec/tests/weart-proof.mjs",
+    "packages/health-codec/tests/weart-installed.mjs",
+    "packages/health-codec-node/tests/weart-types.ts",
+    "packages/health-codec-node/package.json",
+    "packages/health-codec-node/README.md",
+    "packages/health-codec-node/src/weart.mjs",
+    "packages/health-codec-node/src/weart.d.ts",
+    "packages/health-codec-node/src/integrations/weart/options.mjs",
+    "packages/health-codec-node/src/integrations/weart/client.mjs",
+    "packages/health-codec-node/src/integrations/weart/worker.mjs",
+    "packages/health-codec-node/src/integrations/weart/README.md",
+    "packages/health-codec-node/src/transports/process/native-validation.mjs",
+    "packages/health-codec-node/tests/weart-tcp.test.mjs",
+    "packages/health-codec-node/tests/weart-tcp-types.ts",
+    "packages/health-codec-node/tests/weart-tcp-proof.mjs",
+    "packages/health-codec-node/scripts/check-weart-tcp.mjs",
+    "packages/health-codec-node/scripts/check-weart-installed.mjs",
+    "packages/health-codec-node/examples/weart.mjs",
+    "packages/health-codec-node/src/weart-session.mjs",
+    "packages/health-codec-node/src/weart-session.d.ts",
+    "packages/health-codec-node/src/weart-device.mjs",
+    "packages/health-codec-node/src/weart-device.d.ts",
+    "packages/health-codec-node/src/integrations/weart/selection.mjs",
+    "packages/health-codec-node/src/integrations/weart/selected.mjs",
+    "packages/health-codec-node/src/integrations/weart/device.mjs",
+    "packages/health-codec-node/tests/weart-device.test.mjs",
+    "packages/health-codec-node/tests/weart-device-types.ts",
+    "packages/health-codec-node/tests/weart-device-fixture.mjs",
+    "packages/health-codec-node/tests/weart-device-proof.mjs",
+    "packages/health-codec-node/scripts/check-weart-device.mjs",
+    "packages/health-codec-node/scripts/check-weart-device-installed.mjs",
+    "packages/health-codec-node/examples/weart-device.mjs",
+    "packages/health-codec/DEVICE-ACCESS.md",
+    "packages/health-codec/src/api/callback.ts",
+    "packages/health-codec-node/src/weart-controls.d.ts",
+    "packages/health-codec-node/src/integrations/weart/control-input.mjs",
+    "packages/health-codec-node/src/integrations/weart/control-owner.mjs",
+    "packages/health-codec-node/src/integrations/weart/recovery.mjs",
+    "packages/health-codec-node/tests/weart-controls.test.mjs",
+    "packages/health-codec-node/tests/weart-control-peer.mjs",
+    "packages/health-codec-node/tests/weart-controls-types.ts",
+    "packages/health-codec-node/tests/weart-controls-proof.mjs",
+    "packages/health-codec-node/scripts/check-weart-controls.mjs",
+    "packages/health-codec-node/scripts/check-weart-controls-installed.mjs",
+    "packages/health-codec/src/integrations/weart/final-source.json",
+    "packages/health-codec-node/src/integrations/weart/lifecycle.mjs",
+    "packages/health-codec-node/src/native/lifecycle.mjs",
+    "packages/health-codec-node/examples/weart-server-devices.mjs",
+    "packages/health-codec-node/examples/weart-server.mjs",
+    "packages/health-codec-node/tests/weart-server.test.mjs",
+    "packages/health-codec-node/tests/weart-server-proof.mjs",
+    "packages/health-codec-node/tests/weart-server-types.ts",
+    "packages/health-codec-node/scripts/check-weart-final.mjs",
+    "packages/health-codec-node/scripts/check-weart-final-installed.mjs"
+  ],
+  "remaining": [
+    "Physical middleware/G1/Pro/firmware/OS acceptance stays priority1,last;no physical stop/actuation confirmation or hardware TTL inferred",
+    "Host-owned persistent/distributed resource and alias policy remains application responsibility;SDK effect helpers are caller-composed native commands"
+  ],
+  "next": "MANUS:primary source/model/protocol audit,then feasible typed optional adapter",
+  "transportScope": "local-simulator-only",
+  "liveEndpointOpened": false,
+  "activeStep": null,
+  "activeSubstep": null,
+  "commonReadsComplete": true,
+  "controlsImplemented": true
+}

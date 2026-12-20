@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "id": "amti",
+  "name": "AMTI observed NetForce BSF105 recordings",
+  "kind": "integration",
+  "guide": "../../../AMTI.md",
+  "routes": [
+    {
+      "kind": "file",
+      "status": "Selected AMTI baseline3/3 complete:bounded observed BSF105 reader,typed common/native handles and optional readonly Node worker/HTTP. Final audit validates complete raw-backed custom metadata and ordinary bounded batch buffers,sanitizes host offsets,and checks4096 structural common batches plus8192 synthetic worker rows/49152cells with exact raw hashes,no idle pulls and actual-exit abort/reopen.39focused AMTI tests plus10Tekscan regressions,strict hints,independent public reference,actual browser and isolated packages. Overall partial/contract-gated:direct SDK,additional exports/calibration and server budget supervision remain explicit;physical acceptance is priority1,last.",
+      "sources": [
+        "types.ts",
+        "options.ts",
+        "header.ts",
+        "reader.ts",
+        "device.ts",
+        "../../../../health-codec-node/src/integrations/amti/options.mjs",
+        "../../../../health-codec-node/src/integrations/amti/client.mjs",
+        "../../../../health-codec-node/src/integrations/amti/worker.mjs",
+        "../../../../health-codec-node/src/integrations/amti/device.mjs"
+      ],
+      "entrypoints": [
+        "health-codec/files/amti",
+        "health-codec-node/amti"
+      ]
+    }
+  ],
+  "shared": [
+    {
+      "path": "../../files/binary.ts",
+      "description": "Canonical owned byte snapshots,exact bounded ranges and shared import errors."
+    },
+    {
+      "path": "../../files/owned-input.ts",
+      "description": "Existing deadline/abort/busy/late completion/close owner;external sources remain host-owned."
+    },
+    {
+      "path": "../../api/pull.ts",
+      "description": "Canonical exclusive demand cursor,late setup/finite EOF and common/raw references."
+    },
+    {
+      "path": "../../../../health-codec-node/src/transports/files/binary-file.mjs",
+      "description": "Readonly regular-file FD owner,identity/size/mtime checks and bounded ranges."
+    },
+    {
+      "path": "../../../../health-codec-node/src/transports/files/file-worker.mjs",
+      "description": "Shared one-pending readonly worker lifecycle,deadlines,abort and actual-exit cleanup."
+    }
+  ],
+  "commonHandles": [
+    {
+      "name": "amtiBsfDevice",
+      "source": "device.ts",
+      "import": "health-codec/files/amti"
+    },
+    {
+      "name": "amtiBsfDevice",
+      "source": "../../../../health-codec-node/src/integrations/amti/device.mjs",
+      "import": "health-codec-node/amti"
+    }
+  ]
+}

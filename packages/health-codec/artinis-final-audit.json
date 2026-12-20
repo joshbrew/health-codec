@@ -1,0 +1,242 @@
+{
+  "schemaVersion": 1,
+  "id": "artinis-final",
+  "reviewedAt": "2026-11-01",
+  "status": "partial_gated",
+  "completedSteps": 3,
+  "totalSteps": 3,
+  "adapterImplemented": true,
+  "scope": "Selected Artinis baseline3/3 complete:typed observed LSL,host-fixed native/browser gateway,scoped standard SNIRF/readonly worker HTTP and final source/model/resource/access audit. Hardened bounded data-only gateway snapshots and late startup fences;actual browser-to-native liblsl proof. Overall partial/contract-gated for proprietary files,direct radio/vendor controls and current model/vendor acceptance;physical acceptance priority1,last.",
+  "publicEntries": [
+    "health-codec/local/artinis",
+    "health-codec/files/artinis",
+    "health-codec-node/artinis",
+    "health-codec-node/artinis/snirf"
+  ],
+  "sources": [
+    {
+      "url": "https://artinis.com/oxysoft",
+      "boundary": "Manufacturer live LSL and separate standard recording/export route,not universal channel/metadata/radio contract."
+    },
+    {
+      "url": "https://artinis.com/brite-connect",
+      "boundary": "Manufacturer Brite-family LSL/event/recording route,not all-model direct radio/SDK contract."
+    },
+    {
+      "url": "https://artinis.com/blogpost-all/2021/fnirs-analysis-toolbox-oxysoft",
+      "boundary": "Version-specific acquisition manual accompanies installed/shipped software;processing provenance must be established for actual setup."
+    },
+    {
+      "url": "https://github.com/lpollonini/phoebe/blob/f3baf397486c0cb6d5f89bc8f14420c5f5cc4868/subfunctions/parse_fnirs_channels_oxysoft.m",
+      "commit": "f3baf397486c0cb6d5f89bc8f14420c5f5cc4868",
+      "gitBlob": "074d361b2fe81635c82db33682949c9d9f8c4025",
+      "boundary": "Original-author historical label-assumption consumer inspected only;not copied/executed/packaged or treated as universal vendor contract."
+    },
+    {
+      "url": "https://github.com/fNIRS/snirf/blob/811c16ee730275d196b0ad910157ee632460bd57/snirf_specification.md",
+      "commit": "811c16ee730275d196b0ad910157ee632460bd57",
+      "gitBlob": "bb0e6b559707379905876da42a2d0730557f74ef",
+      "boundary": "Canonical standard SNIRF1.1 shared reader contract;not proprietary Artinis file or current vendor acceptance."
+    },
+    {
+      "url": "https://artinis.com/device-overview",
+      "boundary": "Manufacturer model-family route context,not universal protocol/geometry/current firmware acceptance."
+    }
+  ],
+  "selectedNative": {
+    "emptySetup": true,
+    "hostPinned": [
+      "libraryPath",
+      "source",
+      "uid",
+      "includeXml",
+      "native limits"
+    ],
+    "oneExistingNativeChild": true,
+    "publisherPinsPreserved": true,
+    "nativeTools": [
+      "read",
+      "readFrame",
+      "clockCorrection",
+      "close"
+    ],
+    "backendLoadedOnImport": false
+  },
+  "selectedGateway": {
+    "emptySetup": true,
+    "hostPinned": [
+      "url",
+      "token",
+      "streamId",
+      "workerUrl"
+    ],
+    "oneExistingBrowserWorker": true,
+    "publisherPinsPreserved": true,
+    "inletHintsOnly": true,
+    "actualBrowserUdpClaim": false,
+    "shutdownAcknowledgment": "browser worker terminates;native/gateway host owns source cleanup and idle lease"
+  },
+  "selectedRecording": {
+    "standardVersions": [
+      "1.0",
+      "1.1"
+    ],
+    "expectedSubjectIdRequired": true,
+    "exactTagsOptional": true,
+    "nativeApiSubjectScoped": true,
+    "hostPathAndLimitsFixed": true,
+    "emptyNodeSetup": true,
+    "readonlyWorker": true,
+    "optionalHdf5Lazy": true,
+    "finiteNoPrefetch": true,
+    "rawTimeUnitsAndProcessedTypesPreserved": true,
+    "arbitraryNativeOtherSubjectAccess": false,
+    "proprietaryFormatClaim": false
+  },
+  "modelBoundaries": [
+    {
+      "route": "OxySoft/Brite Connect observed LSL",
+      "status": "implemented"
+    },
+    {
+      "route": "One optional native liblsl inlet",
+      "status": "implemented"
+    },
+    {
+      "route": "Authenticated browser-worker gateway",
+      "status": "implemented"
+    },
+    {
+      "route": "Scoped standard SNIRF1.0/1.1/core/HDF5/HTTP",
+      "status": "implemented"
+    },
+    {
+      "route": "Separate live event/physiology publishers",
+      "status": "raw_or_separate_explicit_source"
+    },
+    {
+      "route": "Proprietary oxy3/oxy4/oxyproj",
+      "status": "contract_required"
+    },
+    {
+      "route": "Direct radio/vendor acquisition controls",
+      "status": "contract_required"
+    },
+    {
+      "route": "Hardware/firmware/model/medical contexts",
+      "status": "not_attested_by_metadata"
+    },
+    {
+      "route": "Unannounced vendor processing changes",
+      "status": "not_detectable_from_unchanged_metadata"
+    }
+  ],
+  "resources": {
+    "maxPublisherChannels": 4096,
+    "maxPublisherTextCodeUnits": 131072,
+    "maxGatewayUrlCodeUnits": 8192,
+    "maxWorkerUrlCodeUnits": 8192,
+    "maxTokenCodeUnits": 8192,
+    "maxStreamIdCodeUnits": 1024,
+    "dataOnlyGatewaySettings": true,
+    "workerUrlCopied": true,
+    "lateReadyFenced": true,
+    "publisherChecksPerFrame": 0,
+    "addedWaveformCopies": 0,
+    "backgroundWaveformPolling": 0,
+    "perFrameWorkers": 0,
+    "structuralFrames": 16384,
+    "totalProcessRamBoundClaim": false,
+    "physicalThroughputClaim": false
+  },
+  "validation": {
+    "historicalRouteTests": 34,
+    "newFinalTests": 5,
+    "totalFocusedTests": 39,
+    "strictCoreAndNodeHints": true,
+    "actualBrowserNativeGateway": {
+      "actualBrowserGateway": true,
+      "rawChannels": 2,
+      "selectedChannels": 1,
+      "values": [
+        0,
+        123.25,
+        -1
+      ],
+      "timestamps": [
+        127973.929034,
+        127974.054034,
+        127974.180034
+      ],
+      "nan": true,
+      "infinity": true,
+      "typed": true,
+      "sameSelectedArray": true,
+      "source": "synthetic-authorized-person",
+      "xml": true,
+      "clockEvidence": true,
+      "setupWaveformPulls": 0,
+      "idleExtraPulls": 0,
+      "physicalHardware": false,
+      "browserVersion": "156.0.4314.50",
+      "physicalNeon": false
+    },
+    "actualNativeCloseAcknowledged": true,
+    "optionalBackendsInstalled": 0,
+    "offlineCoreNodeInstall": true,
+    "workspaceLinks": false,
+    "physicalHardware": false,
+    "vendorRecording": false
+  },
+  "followups": [
+    {
+      "id": "artinis-radio-controls",
+      "name": "Artinis direct radio/vendor acquisition controls",
+      "status": "access_gated",
+      "reason": "Complete exact-model/version/UUID/page/command/ack/calibration/lifecycle contracts not established in reviewed material;no blanket approval requirement asserted.",
+      "next_requirement": "Published or authorized exact model/firmware/runtime contracts and vectors before direct acquisition/control implementation.",
+      "url": "https://artinis.com/brite-connect"
+    },
+    {
+      "id": "artinis-proprietary-recordings",
+      "name": "Artinis proprietary recording/processing contracts",
+      "status": "access_gated",
+      "reason": "No independently validated complete versioned oxy3/oxy4/oxyproj reader or native processing/calibration contract implemented in this package;standard SNIRF remains separate.",
+      "next_requirement": "Exact supported recording/runtime versions,all data/log/probe/unit/time/ownership/processing semantics and authorized examples;no inferred label parser.",
+      "url": "https://artinis.com/oxysoft"
+    }
+  ],
+  "implementationRefs": [
+    "packages/health-codec/src/integrations/artinis/gateway.ts",
+    "packages/health-codec/src/integrations/artinis/snirf.ts",
+    "packages/health-codec/src/files/artinis.ts",
+    "packages/health-codec/src/integrations/snirf/scoped-device.ts",
+    "packages/health-codec/src/integrations/obelab/snirf.ts",
+    "packages/health-codec/tests/artinis-routes.test.mjs",
+    "packages/health-codec-node/src/artinis.mjs",
+    "packages/health-codec-node/src/artinis.d.ts",
+    "packages/health-codec-node/src/artinis-snirf.mjs",
+    "packages/health-codec-node/src/artinis-snirf.d.ts",
+    "packages/health-codec-node/src/integrations/artinis/device.mjs",
+    "packages/health-codec-node/src/integrations/artinis/snirf.mjs",
+    "packages/health-codec-node/src/integrations/snirf/scoped-device.mjs",
+    "packages/health-codec-node/src/integrations/obelab/snirf.mjs",
+    "packages/health-codec-node/tests/artinis-native.test.mjs",
+    "packages/health-codec-node/tests/artinis-snirf.test.mjs",
+    "packages/health-codec-node/tests/artinis-snirf-http-proof.mjs",
+    "packages/health-codec-node/tests/artinis-snirf-server-fixture.mjs",
+    "packages/health-codec-node/tests/artinis-types.ts",
+    "packages/health-codec-node/tests/artinis-installed-proof.mjs",
+    "packages/health-codec-node/scripts/check-artinis-installed.mjs",
+    "packages/health-codec/scripts/check-artinis-routes-audit.mjs",
+    "packages/health-codec/artinis-step2-audit.json",
+    "packages/health-codec/ARTINIS-AUDIT.md",
+    "packages/health-codec/artinis-final-audit.json",
+    "packages/health-codec/tests/artinis-final.test.mjs",
+    "packages/health-codec-node/scripts/check-artinis-browser-gateway.mjs",
+    "packages/health-codec/scripts/check-artinis-final-audit.mjs",
+    "packages/health-codec/src/integrations/artinis/device.ts",
+    "packages/health-codec/tests/consumer-artinis.ts",
+    "packages/health-codec/scripts/browser-media-proof.mjs"
+  ]
+}

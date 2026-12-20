@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-10-23",
+  "sourceCommit": "7994b54b4ee23898456d96446dc7e51ebfa18840",
+  "sources": [
+    {
+      "path": "src/board_controller/brainalive/brainalive.cpp",
+      "gitBlob": "a5b40930e72fc8f9dae81c70356f16ff42406e0c",
+      "sha256": "1789b7e90fabaa04fca09102125c2bbb6a41821ae6cfdd3acbd1ae2befcead20",
+      "url": "https://github.com/brainflow-dev/brainflow/blob/7994b54b4ee23898456d96446dc7e51ebfa18840/src/board_controller/brainalive/brainalive.cpp"
+    },
+    {
+      "path": "src/board_controller/brainalive/inc/brainalive.h",
+      "gitBlob": "e7f59a4d507cf7b3881d9c9c763b9801c7c7dbea",
+      "sha256": "045d94214096ad5467b82691b6bf371477e028dd131cb0dfdcfe8473912d7501",
+      "url": "https://github.com/brainflow-dev/brainflow/blob/7994b54b4ee23898456d96446dc7e51ebfa18840/src/board_controller/brainalive/inc/brainalive.h"
+    },
+    {
+      "path": "src/board_controller/aavaa/aavaa_v3.cpp",
+      "gitBlob": "7c36f30fe0715d921e10f35c1acebd6ece08859a",
+      "sha256": "d0be5eda4bd4c18c29cfd47ed1229d8b94cf96cbec941374a3a054e2317bf611",
+      "url": "https://github.com/brainflow-dev/brainflow/blob/7994b54b4ee23898456d96446dc7e51ebfa18840/src/board_controller/aavaa/aavaa_v3.cpp"
+    },
+    {
+      "path": "src/board_controller/aavaa/inc/aavaa_v3.h",
+      "gitBlob": "520e337eca22269b7692da2b36946825968913cb",
+      "sha256": "29ba389e532cde1dd64e5a625d4939579f4c8bbc36957343761c46ab286883df",
+      "url": "https://github.com/brainflow-dev/brainflow/blob/7994b54b4ee23898456d96446dc7e51ebfa18840/src/board_controller/aavaa/inc/aavaa_v3.h"
+    },
+    {
+      "path": "src/utils/inc/custom_cast.h",
+      "gitBlob": "7ae2b501d8f10941c2ec1ac482907d20dd13bca3",
+      "sha256": "27d09abdb803b0e6a5c7d0d80488c05c01976b427d99959d86270fdc13ab1ec6",
+      "url": "https://github.com/brainflow-dev/brainflow/blob/7994b54b4ee23898456d96446dc7e51ebfa18840/src/utils/inc/custom_cast.h"
+    }
+  ],
+  "implementation": "New independent JS/TS parsers plus typed host-notification common handles; no vendor/native decoder runtime",
+  "routes": {
+    "brainalive": {
+      "import": "health-codec/local/brainalive",
+      "factory": "brainAliveDevice",
+      "getters": [
+        "getEeg",
+        "getAccelerometer",
+        "getGyroscope",
+        "getEvents"
+      ],
+      "wire": "8-byte config or220-byte notification containing five44-byte records",
+      "bounds": {
+        "notificationBytes": 220,
+        "samplesPerNotification": 5
+      },
+      "nativeDriverAvoided": "Per-sample allocation without release; motion negative conversion subtracts65535 instead of65536",
+      "limitations": [
+        "Unknown data header/trailer/reserved fields preserved, no checksum/identity attestation",
+        "No native capture clock or exact loss measure",
+        "Reference config code has unknown physical encoding; optional nominal scaling requires actual reference volts plus expected raw code/gains",
+        "Direct SDK/GATT setup,commands,firmware/MTU/platform/calibration/log acceptance remain pending"
+      ]
+    },
+    "aavaa": {
+      "import": "health-codec/local/aavaa",
+      "factory": "aavaaV3Device",
+      "getters": [
+        "One explicitly selected electrical role: getEeg/getEmg/getEcg/getEog",
+        "getEvents"
+      ],
+      "wire": "47-byte aligned records;244-byte notifications=>3-byte prefix,2..243=>1-byte prefix",
+      "bounds": {
+        "notificationBytes": 244,
+        "carryBytes": 46,
+        "recordsPerNotification": 6,
+        "standaloneRecords": 256
+      },
+      "nativeDriverAvoided": "Unchecked short non-streaming accesses and unreleased rejected-frame buffers; CPU-endian float/tick assumptions removed",
+      "limitations": [
+        "Normal signal mode only; non-streaming status parsed separately, no impedance interpretation",
+        "Float/tick byte order explicitly pinned; rotation signed16BE from source helper, units unknown",
+        "Raw uint32 ticks preserved, nominal10us source convention only, no rollover extension/UTC/sync",
+        "Electrical wire floats not automatically calibrated; host role does not establish simultaneous independent physiology",
+        "Events preserve each accepted notification boundary; electrical getters skip empty fragment notifications",
+        "Direct GATT/configuration/radio/physical/firmware/platform/calibration/log acceptance remains pending"
+      ]
+    }
+  },
+  "fixtures": {
+    "path": "tests/fixtures/safe-eeg-vectors.json",
+    "sha256": "0d0455f988ed94fa17b9af5b9e9303e8e47b807f198eddcbd8ae07a03dc2c224",
+    "generator": "tests/fixtures/generate-safe-eeg.py",
+    "generatorSha256": "7fad5fbe714d8837c75ed0d2946bed3ace4f79678033d687b2da7cff13c38873",
+    "independent": "Python signed int.to_bytes and struct IEEE754 fixtures; no SDK decoder",
+    "brainAliveNotifications": 8,
+    "aavaaEndianCombinations": 4,
+    "aavaaRecords": 24
+  },
+  "validation": {
+    "test": "tests/safe-eeg.test.mjs",
+    "checks": 28,
+    "workerChecks": 2,
+    "strictConsumer": "tests/consumer-safe-eeg.ts",
+    "strictConfig": "tests/tsconfig.safe-eeg.json",
+    "hardware": false,
+    "directRadio": false,
+    "nativeSDKRuntime": false
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "synthetic": true,
+  "msgpackVersion": "1.1.2",
+  "codecVectors": 80,
+  "messageVectors": 12,
+  "files": [
+    {
+      "file": "vectors.json",
+      "sha256": "bd4de57d6e912527d78e979b53e60c6df49df0f1f985d83a4cbc0a0d1c0fe304"
+    },
+    {
+      "file": "messages.json",
+      "sha256": "d8604a14b8b9c0fcd21e08c9d67da5af28d30adf7c08fb3ff909a6849814e14f"
+    }
+  ]
+}

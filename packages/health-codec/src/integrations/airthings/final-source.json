@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-11-02",
+  "selectedReviewComplete": true,
+  "overall": "partial_gated",
+  "scope": "Three selected software review increments complete;remaining contract gaps and actual device/account acceptance are explicit.",
+  "routes": [
+    {
+      "route": "Wave current/diagnostics/passive",
+      "models": [
+        "Gen1/2900",
+        "Mini/2920",
+        "Plus/2930",
+        "Radon/2950"
+      ],
+      "status": "selected-software-implemented",
+      "notes": "Gen1 requires observed per-field services;packed diagnostics opt-in,Plus/Radon SUB only;no guessed local history."
+    },
+    {
+      "route": "Atom latest/connectivity",
+      "models": [
+        "Enhance EU/3210",
+        "Enhance US/3220",
+        "Corentium Home2/3250"
+      ],
+      "status": "selected-software-implemented",
+      "notes": "Observed Atom service,correlation/fragment/CBOR bounds and21-byte write support;actual firmware/MTU remains physical acceptance."
+    },
+    {
+      "route": "Consumer cloud",
+      "status": "selected-read-only-software-implemented",
+      "notes": "Current account-scoped endpoint host,device-reported capabilities,latest-only pages and Renew reported-state read. No universal device data assumption."
+    },
+    {
+      "route": "Business cloud",
+      "status": "selected-read-only-software-implemented",
+      "notes": "26 native GET tools and51 expected schemas;selected device/segment/location/native logs and durable latest/history polling."
+    },
+    {
+      "route": "Publisher MQTT",
+      "status": "selected-host-adapter-implemented",
+      "notes": "Current sample/Hub payloads,exact-topic owned structural client;no broker/MQTT package forced."
+    },
+    {
+      "route": "HTTPS webhooks",
+      "status": "selected-software-implemented",
+      "notes": "Seven current events,configured static-header auth and freshness-bound REST reconciliation;no invented HMAC or timezone."
+    }
+  ],
+  "otherModels": [
+    {
+      "models": [
+        "View Plus",
+        "View Pollution",
+        "View Radon",
+        "Hub",
+        "Renew",
+        "Business Space models"
+      ],
+      "route": "Account-published native device capabilities/cloud data and Hub Publisher metadata where the account reports them;no BLE sensor access inferred from onboarding,brand name or cloud membership."
+    }
+  ],
+  "gaps": [
+    {
+      "route": "Consumer historical download",
+      "status": "contract-unavailable",
+      "requirement": "No historical endpoint in the current Consumer specification;local archives start at polling."
+    },
+    {
+      "route": "Local Wave/Atom historical archive",
+      "status": "contract-unavailable",
+      "requirement": "Reviewed current/Atom request contracts do not establish a local historical-download path."
+    },
+    {
+      "route": "Renew control write",
+      "status": "contract-conflict",
+      "requirement": "Current authorization documentation says read-only while OpenAPI documents PUT;needs authoritative scope/permission clarification."
+    },
+    {
+      "route": "Business thresholds URL",
+      "status": "contract-defect",
+      "requirement": "Current schema contains //v1/thresholds;needs a corrected authoritative route."
+    },
+    {
+      "route": "Business authorization-code callback",
+      "status": "host-owned",
+      "requirement": "Use the host approved state/callback/PKCE policy;documented token rotation is supported,not an invented public redirect adapter."
+    },
+    {
+      "route": "MQTT Publisher management",
+      "status": "dashboard-managed",
+      "requirement": "Native dashboard configures broker credentials,locations,event types and units;no unpublished private management calls."
+    },
+    {
+      "route": "Retired hosted MQTT / deprecated Airly event",
+      "status": "retired-not-reimplemented",
+      "requirement": "Use current Publisher and current webhook contract;no invented legacy aliases."
+    }
+  ],
+  "acceptance": {
+    "priority": 1,
+    "deferred": true,
+    "scope": [
+      "Physical BLE models/firmware/services/MTU/pairing",
+      "Real Consumer/Business accounts and exact device capabilities",
+      "Production broker TLS/certificates/ACL/WebSocket deployment",
+      "Real Publisher/webhook routing,units,timezones and delivery rates"
+    ]
+  },
+  "next": "Priority10 / Home Assistant"
+}

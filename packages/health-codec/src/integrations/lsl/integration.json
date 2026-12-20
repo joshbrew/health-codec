@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "lsl",
+  "name": "Lab Streaming Layer (LSL)",
+  "kind": "integration",
+  "guide": "../../../BRIDGES.md",
+  "routes": [
+    {
+      "kind": "native",
+      "status": "implemented",
+      "sources": [
+        "../../../../health-codec-node/src/integrations/lsl/native.mjs",
+        "../../../../health-codec-node/src/integrations/lsl/device.mjs",
+        "../../../../health-codec-node/src/integrations/lsl/public.mjs"
+      ],
+      "entrypoints": [
+        "health-codec-node",
+        "health-codec-node/api",
+        "health-codec-node/lsl"
+      ]
+    }
+  ],
+  "shared": [],
+  "commonHandles": [
+    {
+      "name": "lslDevice",
+      "source": "../../../../health-codec-node/src/integrations/lsl/device.mjs",
+      "import": "health-codec-node/lsl"
+    }
+  ]
+}

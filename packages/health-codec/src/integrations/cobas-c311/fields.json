@@ -1,0 +1,492 @@
+{
+  "source": "Roche/Hitachi cobas c 311 Host Interface Manual New Mode,Version1.3,May2011",
+  "url": "https://yoctobe.com/wp-content/uploads/2025/06/host-interface-manual-cobas-c-311.pdf",
+  "sha256": "17e584dd515eda16b9c7f571a84030fdfbcda68b5c3714a1bbb0ad1a6824633e",
+  "mapping": "Original factual field-position inventory; source PDF/prose not redistributed. Analyzer-to-host only; no claim for other cobas models or protocol modes.",
+  "records": {
+    "header": {
+      "pages": [32],
+      "fields": [
+        {
+          "name": "delimiterCharacters",
+          "position": 2,
+          "doc": "Declared repeat/component/escape delimiters; field delimiter is declared by H itself."
+        },
+        {
+          "name": "senderId",
+          "position": 5,
+          "doc": "Configured sender name and program version components; not authenticated identity."
+        },
+        {
+          "name": "receiverId",
+          "position": 10,
+          "doc": "Configured host receiver name; not source ownership."
+        },
+        {
+          "name": "messageType",
+          "position": 11,
+          "doc": "Native meaning and mode components. Analyzer uploads: TSREQ/RSUPL/PCUPL/ICUPL/ABUPL; not an executable request."
+        },
+        {
+          "name": "processingId",
+          "position": 12,
+          "doc": "Native processing indicator, documented P."
+        },
+        {
+          "name": "version",
+          "position": 13,
+          "doc": "Native application version, documented 1; not the internal wire version."
+        }
+      ]
+    },
+    "termination": {
+      "pages": [33],
+      "fields": [
+        {
+          "name": "sequence",
+          "position": 2,
+          "doc": "Native record sequence text, scoped to the current message/layer; never a global identifier."
+        },
+        {
+          "name": "code",
+          "position": 3,
+          "doc": "Native termination indicator; retained without asserting clinical validity."
+        }
+      ]
+    },
+    "query": {
+      "pages": [34, 35],
+      "fields": [
+        {
+          "name": "sequence",
+          "position": 2,
+          "doc": "Native record sequence text, scoped to the current message/layer; never a global identifier."
+        },
+        {
+          "name": "startingRangeId",
+          "position": 3,
+          "doc": "Composite sample ID, sequence, rack, position, sample/container type and optional first/rerun kind; not patient identity."
+        },
+        {
+          "name": "testId",
+          "position": 5,
+          "doc": "Native requested test selector, documented ALL."
+        },
+        {
+          "name": "requestStatus",
+          "position": 13,
+          "doc": "Native query status O/A/F; no automatic worklist, cancellation or response."
+        }
+      ]
+    },
+    "patient": {
+      "pages": [36],
+      "fields": [
+        {
+          "name": "sequence",
+          "position": 2,
+          "doc": "Native record sequence text, scoped to the current message/layer; never a global identifier."
+        },
+        {
+          "name": "birthDate",
+          "position": 8,
+          "doc": "Native YYYYMMDD string; no Date conversion or timezone inference."
+        },
+        {
+          "name": "sex",
+          "position": 9,
+          "doc": "Native M/F/U indicator; preserve other values."
+        },
+        {
+          "name": "age",
+          "position": 15,
+          "doc": "Native age and Y/M/D unit components; no inferred birth date."
+        }
+      ]
+    },
+    "order": {
+      "pages": [37, 38],
+      "fields": [
+        {
+          "name": "sequence",
+          "position": 2,
+          "doc": "Native record sequence text, scoped to the current message/layer; never a global identifier."
+        },
+        {
+          "name": "specimenId",
+          "position": 3,
+          "doc": "Sample text, QC name/lot or comment depending on analyzer mode; retain padding, never use as a globally unique patient ID."
+        },
+        {
+          "name": "instrumentSpecimenId",
+          "position": 4,
+          "doc": "Sequence/rack/position/reserved/sample type/container components; do not infer identity from a rack number."
+        },
+        {
+          "name": "testId",
+          "position": 5,
+          "doc": "Repeated requested tests: leading empty components then application code and dilution. Result identifiers use a different slash syntax."
+        },
+        {
+          "name": "priority",
+          "position": 6,
+          "doc": "Native routine/stat priority; not applied automatically."
+        },
+        {
+          "name": "collectedAt",
+          "position": 8,
+          "doc": "Native request reception time per manual; potentially deletable; no UTC inference."
+        },
+        {
+          "name": "actionCode",
+          "position": 12,
+          "doc": "Analyzer upload N=patient, Q=control. Host download A/C is outside this receive-only profile."
+        },
+        {
+          "name": "specimenDescriptor",
+          "position": 16,
+          "doc": "Native specimen descriptor code; retained even when it disagrees with instrument specimen components."
+        },
+        {
+          "name": "reportedAt",
+          "position": 23,
+          "doc": "Native measuring-schedule timestamp per manual; not host receipt or verified acquisition time."
+        },
+        {
+          "name": "reportType",
+          "position": 26,
+          "doc": "Native upload report indicator F; download O belongs to the host direction."
+        }
+      ]
+    },
+    "order-comment": {
+      "pages": [39],
+      "fields": [
+        {
+          "name": "sequence",
+          "position": 2,
+          "doc": "Native record sequence text, scoped to the current message/layer; never a global identifier."
+        },
+        {
+          "name": "source",
+          "position": 3,
+          "doc": "Native comment source I=instrument or L=host; not authenticated origin."
+        },
+        {
+          "name": "text",
+          "position": 4,
+          "doc": "Exact comment payload including repetitions/components and spaces."
+        },
+        {
+          "name": "type",
+          "position": 5,
+          "doc": "Native comment category G=sample text, I=result alarm; never a clinical verdict."
+        }
+      ]
+    },
+    "result-comment": {
+      "pages": [42],
+      "fields": [
+        {
+          "name": "sequence",
+          "position": 2,
+          "doc": "Native record sequence text, scoped to the current message/layer; never a global identifier."
+        },
+        {
+          "name": "source",
+          "position": 3,
+          "doc": "Native comment source I=instrument or L=host; not authenticated origin."
+        },
+        {
+          "name": "text",
+          "position": 4,
+          "doc": "Exact comment payload including repetitions/components and spaces."
+        },
+        {
+          "name": "type",
+          "position": 5,
+          "doc": "Native comment category G=sample text, I=result alarm; never a clinical verdict."
+        }
+      ]
+    },
+    "comment-unknown": {
+      "pages": [39, 42],
+      "fields": [
+        {
+          "name": "sequence",
+          "position": 2,
+          "doc": "Native record sequence text, scoped to the current message/layer; never a global identifier."
+        },
+        {
+          "name": "source",
+          "position": 3,
+          "doc": "Native comment source I=instrument or L=host; not authenticated origin."
+        },
+        {
+          "name": "text",
+          "position": 4,
+          "doc": "Exact comment payload including repetitions/components and spaces."
+        },
+        {
+          "name": "type",
+          "position": 5,
+          "doc": "Native comment category G=sample text, I=result alarm; never a clinical verdict."
+        }
+      ]
+    },
+    "result": {
+      "pages": [40, 41],
+      "fields": [
+        {
+          "name": "sequence",
+          "position": 2,
+          "doc": "Native record sequence text, scoped to the current message/layer; never a global identifier."
+        },
+        {
+          "name": "testId",
+          "position": 3,
+          "doc": "Leading empty components then application/dilution/pre-dilution slash tokens; no numeric coercion."
+        },
+        {
+          "name": "value",
+          "position": 4,
+          "doc": "Quantitative or qualitative/measurement components; six spaces can mean no result or overflow. Do not coerce blanks or qualitative codes."
+        },
+        {
+          "name": "units",
+          "position": 5,
+          "doc": "Native unit text without conversion."
+        },
+        {
+          "name": "abnormalFlags",
+          "position": 7,
+          "doc": "Native L/H/LL/HH/N/A flags; no clinical evaluation."
+        },
+        {
+          "name": "status",
+          "position": 9,
+          "doc": "Vendor F=initial, C=rerun, not a generic corrected/final interpretation."
+        },
+        {
+          "name": "operatorId",
+          "position": 11,
+          "doc": "Native analyzer operator text, not authenticated host owner."
+        },
+        {
+          "name": "startedAt",
+          "position": 12,
+          "doc": "Optional pipetting YYYYMMDDHHMMSS without timezone."
+        },
+        {
+          "name": "instrumentId",
+          "position": 14,
+          "doc": "Native analytic module identifier P1/ISE11/Non, not verified hardware identity."
+        }
+      ]
+    },
+    "photometric-calibration": {
+      "pages": [43, 44],
+      "fields": [
+        {
+          "name": "sequence",
+          "position": 2,
+          "doc": "Native record sequence text, scoped to the current message/layer; never a global identifier."
+        },
+        {
+          "name": "subtype",
+          "position": 3,
+          "doc": "Manufacturer record discriminator PCR."
+        },
+        {
+          "name": "operatorId",
+          "position": 4,
+          "doc": "Native operator text; not authenticated identity."
+        },
+        {
+          "name": "testId",
+          "position": 5,
+          "doc": "Native composite application code."
+        },
+        {
+          "name": "moduleId",
+          "position": 6,
+          "doc": "Native analytic module identifier."
+        },
+        {
+          "name": "calibrationAlarm",
+          "position": 7,
+          "doc": "Native calibration alarm code; retained without automatic acceptance."
+        },
+        {
+          "name": "sd",
+          "position": 8,
+          "doc": "Native SD text; no numeric/unit inference."
+        },
+        {
+          "name": "standards",
+          "position": 9,
+          "doc": "Repeated STD1..STD6: two absorbance pairs, data alarm and prozone components; retain blanks."
+        },
+        {
+          "name": "reagentLot",
+          "position": 10,
+          "doc": "Optional detailed reagent lot field; retain every component despite single-NM table annotation."
+        },
+        {
+          "name": "reagentBottle",
+          "position": 11,
+          "doc": "Optional detailed bottle field; native text/components unchanged."
+        },
+        {
+          "name": "expiredFlag",
+          "position": 12,
+          "doc": "Native 0/1 calibration bottle flag; absent when detail disabled."
+        },
+        {
+          "name": "calibratorLot",
+          "position": 13,
+          "doc": "Optional detailed calibrator lot field, including all components."
+        },
+        {
+          "name": "pipettedAt",
+          "position": 14,
+          "doc": "Optional native calibrator scheduling timestamp; no timezone inference."
+        }
+      ]
+    },
+    "ise-calibration": {
+      "pages": [45],
+      "fields": [
+        {
+          "name": "sequence",
+          "position": 2,
+          "doc": "Native record sequence text, scoped to the current message/layer; never a global identifier."
+        },
+        {
+          "name": "subtype",
+          "position": 3,
+          "doc": "Manufacturer record discriminator ICR."
+        },
+        {
+          "name": "operatorId",
+          "position": 4,
+          "doc": "Native operator text; not authenticated identity."
+        },
+        {
+          "name": "moduleId",
+          "position": 5,
+          "doc": "Native ISE module and calibration type identifier."
+        },
+        {
+          "name": "sodiumCalibrationAlarm",
+          "position": 6,
+          "doc": "Native sodium calibration alarm code."
+        },
+        {
+          "name": "potassiumCalibrationAlarm",
+          "position": 7,
+          "doc": "Native potassium calibration alarm code."
+        },
+        {
+          "name": "chlorideCalibrationAlarm",
+          "position": 8,
+          "doc": "Native chloride calibration alarm code."
+        },
+        {
+          "name": "sodiumAlarms",
+          "position": 9,
+          "doc": "Eight native electromotive-force/slope/concentration/compensation alarm components."
+        },
+        {
+          "name": "potassiumAlarms",
+          "position": 10,
+          "doc": "Eight native potassium alarm components, same layout as sodium."
+        },
+        {
+          "name": "chlorideAlarms",
+          "position": 11,
+          "doc": "Eight native chloride alarm components, same layout as sodium."
+        },
+        {
+          "name": "sodium",
+          "position": 12,
+          "doc": "Eight native standard/low/high/calibrator EMF,slope,standard/calibrator concentration and compensation components; no inferred units."
+        },
+        {
+          "name": "potassium",
+          "position": 13,
+          "doc": "Eight native potassium data components; signed decimal strings unchanged."
+        },
+        {
+          "name": "chloride",
+          "position": 14,
+          "doc": "Eight native chloride data components; signed decimal strings unchanged."
+        }
+      ]
+    },
+    "absorbance": {
+      "pages": [46],
+      "fields": [
+        {
+          "name": "sequence",
+          "position": 2,
+          "doc": "Native record sequence text, scoped to the current message/layer; never a global identifier."
+        },
+        {
+          "name": "subtype",
+          "position": 3,
+          "doc": "Manufacturer record discriminator ABS."
+        },
+        {
+          "name": "moduleId",
+          "position": 4,
+          "doc": "Native analytic module identifier."
+        },
+        {
+          "name": "cellNumber",
+          "position": 5,
+          "doc": "Native reaction cell text, documented 1..66."
+        },
+        {
+          "name": "reactionMinutes",
+          "position": 7,
+          "doc": "Native reaction duration in minutes; not a sample rate or timestamp."
+        },
+        {
+          "name": "pointCount",
+          "position": 8,
+          "doc": "Declared number of reaction points, documented 1..57; not silently enforced or repaired."
+        },
+        {
+          "name": "cellBlank",
+          "position": 9,
+          "doc": "Repeated native differential cell-blank absorbance points, documented up to four; no physical scale inferred."
+        },
+        {
+          "name": "deltaAbsorbance",
+          "position": 10,
+          "doc": "Repeated native main-minus-sub-wavelength absorbance points; no timing or absolute optical density inferred."
+        }
+      ]
+    },
+    "manufacturer-unknown": {
+      "pages": [],
+      "fields": [
+        {
+          "name": "sequence",
+          "position": 2,
+          "doc": "Native record sequence text, scoped to the current message/layer; never a global identifier."
+        },
+        {
+          "name": "subtype",
+          "position": 3,
+          "doc": "Unrecognized manufacturer discriminator; original record and extra fields remain available."
+        }
+      ]
+    },
+    "unknown": {
+      "pages": [],
+      "fields": []
+    }
+  }
+}

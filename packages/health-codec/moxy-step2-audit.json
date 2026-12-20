@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-11-01",
+  "priority": 7,
+  "target": "moxy",
+  "status": "in_progress",
+  "completedSteps": 2,
+  "totalSteps": 3,
+  "codecImplemented": true,
+  "adapterImplemented": true,
+  "scope": "Selected Moxy baseline2/3:independent Rev A converter codec plus owned native serial/common getNirs and optional browser-worker/TCP/threaded HTTP composition. Raw pages,host clocks,source/channel pins,exclusive reads,deadlines and bounded cleanup preserved. No direct sensor BLE,full ANT+ negotiation,stored CSV/USB download or physical/current-model acceptance claim.",
+  "sourceRef": "moxy-step1-audit.json#/source",
+  "sources": [
+    {
+      "url": "https://www.moxymonitor.com/device/",
+      "reviewedAt": "2026-11-01"
+    },
+    {
+      "url": "https://www.moxymonitor.com/settings-app/",
+      "reviewedAt": "2026-11-01"
+    },
+    {
+      "url": "https://www.moxymonitor.com/product/ant-to-serial-converter/",
+      "reviewedAt": "2026-11-01"
+    },
+    {
+      "url": "https://github.com/GoldenCheetah/GoldenCheetah/blob/f9744e2334122ce0342eb2c78586d55520618d96/src/FileIO/MoxyDevice.cpp",
+      "commit": "f9744e2334122ce0342eb2c78586d55520618d96",
+      "gitBlob": "63113d8c7d22335e6a5ed425363a3ed41e65f454",
+      "reviewedAt": "2026-11-01",
+      "purpose": "Read-only historical USB/export audit;no source copied,executed or packaged;no inferred year/UTC/sorting/drop policy adopted"
+    }
+  ],
+  "public": {
+    "entry": "health-codec/local/moxy",
+    "nativeFactory": "connectMoxy",
+    "commonFactory": "moxyDevice",
+    "commonMetrics": [
+      "nirs"
+    ],
+    "nativeTools": ".api",
+    "emptySetup": true,
+    "chosenChannelProfile": 1,
+    "sourceIdentityMaxCodeUnits": 256,
+    "deviceWrites": 0,
+    "controlsRegistered": 0,
+    "rawPages": "all profiles/pages preserved by native read",
+    "clock": "host-receipt-no-device-clock",
+    "timestamps": "host receipt of completing chunk;local accepted index only"
+  },
+  "resources": {
+    "sharedEngine": "health-codec/local/byte-session",
+    "partialBufferBytes": 20,
+    "maxCopiedInputChunkBytes": 1048576,
+    "defaultCopiedInputChunkBytes": 65536,
+    "maxAssignments": 15,
+    "outputHistory": 0,
+    "backgroundPolling": 0,
+    "perFrameWorkers": 0,
+    "readers": 1,
+    "timeoutDefaultMs": 15000,
+    "timeoutMaxMs": 300000,
+    "closeTimeoutDefaultMs": 2000,
+    "closeTimeoutMaxMs": 30000,
+    "quarantineOnForcedClose": true,
+    "commonMaxSkippedReadings": 64,
+    "backendsLoadedOnImport": 0,
+    "optionalBackendsInstalled": 0
+  },
+  "checks": {
+    "newSessionTests": 19,
+    "codecAndSessionTests": 33,
+    "strictCorePublicHints": true,
+    "browser": {
+      "moduleWorker": true,
+      "frames": 4096,
+      "fragmentPulls": 16384,
+      "readsBeforeGet": 0,
+      "idleReads": 0,
+      "deviceWrites": 0,
+      "forcedClose": false
+    },
+    "http": {
+      "actualTcp": true,
+      "authenticatedDeviceAndServerWorkers": true,
+      "hostSourceAndSetupPinned": true,
+      "rawTypedArrays": true,
+      "deviceWriteBytes": 0,
+      "forcedClose": false
+    },
+    "isolatedInstall": {
+      "packages": [
+        "health-codec",
+        "health-codec-node"
+      ],
+      "offline": true,
+      "workspaceLinks": false,
+      "optionalBackendsInstalled": false
+    },
+    "physicalHardware": false
+  },
+  "remaining": [
+    "Final source/model/resource/access audit of selected converter route",
+    "Direct BLE/current-generation contracts and historical/native USB/export time/column/sentinel contracts remain unimplemented;no guessed offsets or current-year/sort/drop policies",
+    "Physical/current hardware acceptance stays priority1,last"
+  ],
+  "implementationRefs": [
+    "packages/health-codec/src/integrations/moxy/client.ts",
+    "packages/health-codec/src/integrations/moxy/device.ts",
+    "packages/health-codec/src/integrations/moxy/session-types.ts",
+    "packages/health-codec/tests/moxy-session.test.mjs",
+    "packages/health-codec/tests/fixtures/moxy-port.mjs",
+    "packages/health-codec/tests/consumer-moxy.ts",
+    "packages/health-codec/scripts/check-moxy-session-browser.mjs",
+    "packages/health-codec/scripts/check-moxy-session-audit.mjs",
+    "packages/health-codec/moxy-step2-audit.json",
+    "packages/health-codec-node/tests/moxy-server-fixture.mjs",
+    "packages/health-codec-node/tests/moxy-http-proof.mjs",
+    "packages/health-codec-node/scripts/check-moxy-http.mjs",
+    "packages/health-codec-node/scripts/check-moxy-installed.mjs"
+  ]
+}

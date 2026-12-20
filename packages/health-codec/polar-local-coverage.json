@@ -1,0 +1,283 @@
+{
+  "schemaVersion": 1,
+  "id": "polar-local-extended",
+  "reviewedAt": "2026-10-23",
+  "sourceRevision": "18638ca1dcff594cd2d12de521da8b837b7ac531",
+  "publicImport": "health-codec/local/polar",
+  "commonFactories": [
+    "polarDevice",
+    "polarPpiDevice"
+  ],
+  "uniformMeasurements": [
+    "ecg",
+    "ppg",
+    "accelerometer",
+    "gyroscope",
+    "magnetometer",
+    "skinTemperature",
+    "pressure",
+    "temperature"
+  ],
+  "formats": {
+    "ecg": {
+      "raw": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "notes": "Tagged ADC masks/contact/impedance/ECG/pacing codes stay numeric;type3 data0/data1 retain count units;packed type1/2 words retained"
+    },
+    "ppg": {
+      "raw": [
+        0
+      ],
+      "compressed": [
+        0,
+        7,
+        8,
+        10,
+        13
+      ],
+      "metadataRaw": [
+        4,
+        5,
+        6,
+        9,
+        14
+      ],
+      "notes": "Status words bypass factor;metadata stays separate from waveform clock"
+    },
+    "accelerometer": {
+      "raw": [
+        0,
+        1,
+        2
+      ],
+      "compressed": [
+        0,
+        1
+      ]
+    },
+    "gyroscope": {
+      "compressed": [
+        0,
+        1
+      ],
+      "unit": "deg/s"
+    },
+    "magnetometer": {
+      "compressed": [
+        0,
+        1
+      ],
+      "unit": "Gauss",
+      "calibration": "unscaled original status code"
+    },
+    "skinTemperature": {
+      "raw": [
+        0
+      ],
+      "compressed": [
+        0
+      ],
+      "unit": "degC"
+    },
+    "pressure": {
+      "raw": [
+        0
+      ],
+      "compressed": [
+        0
+      ],
+      "unit": "bar;not blood pressure"
+    },
+    "temperature": {
+      "raw": [
+        0
+      ],
+      "compressed": [
+        0
+      ],
+      "unit": "degC"
+    },
+    "ppi": {
+      "raw": [
+        0
+      ],
+      "sampleRate": "not invented",
+      "timestamps": "native bigint endpoint and interval reconstruction;zero endpoint => null sample times",
+      "quality": [
+        "raw flags",
+        "blocker",
+        "skinContactStatus",
+        "skinContactSupported",
+        "errorEstimateMs"
+      ]
+    }
+  },
+  "nativeControls": [
+    "settings",
+    "start",
+    "stop",
+    "startPpi",
+    "stopPpi",
+    "setSdkMode",
+    "close"
+  ],
+  "modePolicy": "explicit,advertised,serialized and only when all acquisition is stopped;last-acknowledged state only",
+  "metadataPolicy": "optional complete observer;otherwise latest-per-type only,cleared on PPG restart/close",
+  "bounds": {
+    "notificationBytes": 4096,
+    "defaultMaxSamples": 4096,
+    "maxSamplesLimit": 65536,
+    "defaultPending": 4,
+    "extraInConsumer": 1,
+    "metadataTypesRetained": 5
+  },
+  "validation": {
+    "newFocusedChecks": 26,
+    "affectedRegressions": 33,
+    "total": 59,
+    "independentPythonVectors": 17,
+    "exhaustiveEcgFlagWords": 512,
+    "capacitor": "actual structural transport with synthetic BleClient callback boundary",
+    "httpSocketWire": "typed PPI arrays,null clocks and exact uint64 metadata verified",
+    "physicalHardware": false,
+    "fullSuiteRerun": false
+  },
+  "remaining": [
+    "Physical model/firmware/transport/MTU/rate/quality validation",
+    "Combined PMD and standard HR service on one owned GATT session",
+    "Location and derived-measurement formats",
+    "Offline recording/file system,device-time writes and firmware control",
+    "Raw PPG type10 helper is unreachable in audited vendor dispatch;not inferred as supported"
+  ],
+  "sources": [
+    {
+      "path": "documentation/PPIData.md",
+      "url": "https://github.com/polarofficial/polar-ble-sdk/blob/18638ca1dcff594cd2d12de521da8b837b7ac531/documentation/PPIData.md",
+      "sha256": "c78a7874293bb2668a04aabbfaf3a1a1c128815f12c30f61f62b0078650cd451"
+    },
+    {
+      "path": "documentation/TimeSystemExplained.md",
+      "url": "https://github.com/polarofficial/polar-ble-sdk/blob/18638ca1dcff594cd2d12de521da8b837b7ac531/documentation/TimeSystemExplained.md",
+      "sha256": "b28e62b8bf3b585aa3a1bad8a3dc5907480a28031ecd4e35c0c6c403347fd2cc"
+    },
+    {
+      "path": "documentation/products/PolarVeritySense.md",
+      "url": "https://github.com/polarofficial/polar-ble-sdk/blob/18638ca1dcff594cd2d12de521da8b837b7ac531/documentation/products/PolarVeritySense.md",
+      "sha256": "3322cb68db10277376a7a6d2c0ec475b5aff14644bbf0319351911f1f5a18d8e"
+    },
+    {
+      "path": "sources/Android/android-communications/library/src/main/java/com/polar/androidcommunications/api/ble/model/gatt/client/pmd/PmdDataFrame.kt",
+      "url": "https://github.com/polarofficial/polar-ble-sdk/blob/18638ca1dcff594cd2d12de521da8b837b7ac531/sources/Android/android-communications/library/src/main/java/com/polar/androidcommunications/api/ble/model/gatt/client/pmd/PmdDataFrame.kt",
+      "sha256": "bc54f0a7a1c7db97f94f6700750c02b1d65d752312881210e0ed365ef592fdf2"
+    },
+    {
+      "path": "sources/Android/android-communications/library/src/main/java/com/polar/androidcommunications/api/ble/model/gatt/client/pmd/PmdDataFrameUtils.kt",
+      "url": "https://github.com/polarofficial/polar-ble-sdk/blob/18638ca1dcff594cd2d12de521da8b837b7ac531/sources/Android/android-communications/library/src/main/java/com/polar/androidcommunications/api/ble/model/gatt/client/pmd/PmdDataFrameUtils.kt",
+      "sha256": "d30e75756720f6213effaa2795d03846f118dba03f6d009486d91292029c45e8"
+    },
+    {
+      "path": "sources/Android/android-communications/library/src/main/java/com/polar/androidcommunications/api/ble/model/gatt/client/pmd/PmdMeasurementType.kt",
+      "url": "https://github.com/polarofficial/polar-ble-sdk/blob/18638ca1dcff594cd2d12de521da8b837b7ac531/sources/Android/android-communications/library/src/main/java/com/polar/androidcommunications/api/ble/model/gatt/client/pmd/PmdMeasurementType.kt",
+      "sha256": "257e4d2173f72969e576e708ff8833eda3b1c115b324df562c1371cf8608eec3"
+    },
+    {
+      "path": "sources/Android/android-communications/library/src/main/java/com/polar/androidcommunications/api/ble/model/gatt/client/pmd/PmdSetting.kt",
+      "url": "https://github.com/polarofficial/polar-ble-sdk/blob/18638ca1dcff594cd2d12de521da8b837b7ac531/sources/Android/android-communications/library/src/main/java/com/polar/androidcommunications/api/ble/model/gatt/client/pmd/PmdSetting.kt",
+      "sha256": "48b338bcb6e79e0eb6102f1fb8dd63debafb3a7405509657409aa72153f3a89a"
+    },
+    {
+      "path": "sources/Android/android-communications/library/src/main/java/com/polar/androidcommunications/api/ble/model/gatt/client/pmd/model/GyrData.kt",
+      "url": "https://github.com/polarofficial/polar-ble-sdk/blob/18638ca1dcff594cd2d12de521da8b837b7ac531/sources/Android/android-communications/library/src/main/java/com/polar/androidcommunications/api/ble/model/gatt/client/pmd/model/GyrData.kt",
+      "sha256": "a7367f9dc54204fffaa7f24340342f6ec51a500dc8a8ec9d186d56582fe18e31"
+    },
+    {
+      "path": "sources/Android/android-communications/library/src/main/java/com/polar/androidcommunications/api/ble/model/gatt/client/pmd/model/MagData.kt",
+      "url": "https://github.com/polarofficial/polar-ble-sdk/blob/18638ca1dcff594cd2d12de521da8b837b7ac531/sources/Android/android-communications/library/src/main/java/com/polar/androidcommunications/api/ble/model/gatt/client/pmd/model/MagData.kt",
+      "sha256": "dd29cae50cf6c9d0b7696548c692791d9e92d3d63f94f466c57dde9178357c54"
+    },
+    {
+      "path": "sources/Android/android-communications/library/src/main/java/com/polar/androidcommunications/api/ble/model/gatt/client/pmd/model/PpgData.kt",
+      "url": "https://github.com/polarofficial/polar-ble-sdk/blob/18638ca1dcff594cd2d12de521da8b837b7ac531/sources/Android/android-communications/library/src/main/java/com/polar/androidcommunications/api/ble/model/gatt/client/pmd/model/PpgData.kt",
+      "sha256": "1190d7b3e30f3f517498491956df57a84c39ad65d3b040c23f6281d6754c7068"
+    },
+    {
+      "path": "sources/Android/android-communications/library/src/main/java/com/polar/androidcommunications/api/ble/model/gatt/client/pmd/model/PpiData.kt",
+      "url": "https://github.com/polarofficial/polar-ble-sdk/blob/18638ca1dcff594cd2d12de521da8b837b7ac531/sources/Android/android-communications/library/src/main/java/com/polar/androidcommunications/api/ble/model/gatt/client/pmd/model/PpiData.kt",
+      "sha256": "e9e01fa6faa68e7f6eed6fdc8024fb611c650911d86169f2025b05686b50ca20"
+    },
+    {
+      "path": "sources/Android/android-communications/library/src/main/java/com/polar/androidcommunications/api/ble/model/gatt/client/pmd/model/PressureData.kt",
+      "url": "https://github.com/polarofficial/polar-ble-sdk/blob/18638ca1dcff594cd2d12de521da8b837b7ac531/sources/Android/android-communications/library/src/main/java/com/polar/androidcommunications/api/ble/model/gatt/client/pmd/model/PressureData.kt",
+      "sha256": "1b0c156a414f9a7172637099903db15970b6bab5d6ee172474b7fedcc18c741e"
+    },
+    {
+      "path": "sources/Android/android-communications/library/src/main/java/com/polar/androidcommunications/api/ble/model/gatt/client/pmd/model/SkinTemperatureData.kt",
+      "url": "https://github.com/polarofficial/polar-ble-sdk/blob/18638ca1dcff594cd2d12de521da8b837b7ac531/sources/Android/android-communications/library/src/main/java/com/polar/androidcommunications/api/ble/model/gatt/client/pmd/model/SkinTemperatureData.kt",
+      "sha256": "5d87f5664c565caf185229cd99ee90f7aaa474a216f55ac1aed6d7431714140f"
+    },
+    {
+      "path": "sources/Android/android-communications/library/src/main/java/com/polar/androidcommunications/api/ble/model/gatt/client/pmd/model/TemperatureData.kt",
+      "url": "https://github.com/polarofficial/polar-ble-sdk/blob/18638ca1dcff594cd2d12de521da8b837b7ac531/sources/Android/android-communications/library/src/main/java/com/polar/androidcommunications/api/ble/model/gatt/client/pmd/model/TemperatureData.kt",
+      "sha256": "eda424f9f53d1e08baa3612ed4b68ab1257ab2cc4de90d790a4fd13476417c53"
+    },
+    {
+      "path": "sources/Android/android-communications/library/src/test/java/com/polar/androidcommunications/api/ble/model/gatt/client/pmd/PmdSettingTest.kt",
+      "url": "https://github.com/polarofficial/polar-ble-sdk/blob/18638ca1dcff594cd2d12de521da8b837b7ac531/sources/Android/android-communications/library/src/test/java/com/polar/androidcommunications/api/ble/model/gatt/client/pmd/PmdSettingTest.kt",
+      "sha256": "e7efb7bcab9546ed5a6035b7c8ed93f3aab9093e745f315639cc3b133fd4a6c1"
+    },
+    {
+      "path": "sources/Android/android-communications/library/src/test/java/com/polar/androidcommunications/api/ble/model/gatt/client/pmd/model/GyrDataTest.kt",
+      "url": "https://github.com/polarofficial/polar-ble-sdk/blob/18638ca1dcff594cd2d12de521da8b837b7ac531/sources/Android/android-communications/library/src/test/java/com/polar/androidcommunications/api/ble/model/gatt/client/pmd/model/GyrDataTest.kt",
+      "sha256": "2e36b11cc07ad89b983854cff3a79d1d400f638b536d75b6788a1c87cf87b0a0"
+    },
+    {
+      "path": "sources/Android/android-communications/library/src/test/java/com/polar/androidcommunications/api/ble/model/gatt/client/pmd/model/MagDataTest.kt",
+      "url": "https://github.com/polarofficial/polar-ble-sdk/blob/18638ca1dcff594cd2d12de521da8b837b7ac531/sources/Android/android-communications/library/src/test/java/com/polar/androidcommunications/api/ble/model/gatt/client/pmd/model/MagDataTest.kt",
+      "sha256": "dc6682e36a93ac3dca5948df8afca1d54182d6e646a7b418ef850258328b177d"
+    },
+    {
+      "path": "sources/Android/android-communications/library/src/test/java/com/polar/androidcommunications/api/ble/model/gatt/client/pmd/model/PpgDataTest.kt",
+      "url": "https://github.com/polarofficial/polar-ble-sdk/blob/18638ca1dcff594cd2d12de521da8b837b7ac531/sources/Android/android-communications/library/src/test/java/com/polar/androidcommunications/api/ble/model/gatt/client/pmd/model/PpgDataTest.kt",
+      "sha256": "8bf7a4bfb5c70647e97c4b46ea4d9ee760b0641fd72ab6853f7ebf1ac02f54ca"
+    },
+    {
+      "path": "sources/Android/android-communications/library/src/test/java/com/polar/androidcommunications/api/ble/model/gatt/client/pmd/model/PpiDataTest.kt",
+      "url": "https://github.com/polarofficial/polar-ble-sdk/blob/18638ca1dcff594cd2d12de521da8b837b7ac531/sources/Android/android-communications/library/src/test/java/com/polar/androidcommunications/api/ble/model/gatt/client/pmd/model/PpiDataTest.kt",
+      "sha256": "bf5535fde2e5c080d4060560154961bd981a603123ebc3abddfada8c2db789c4"
+    },
+    {
+      "path": "sources/Android/android-communications/library/src/test/java/com/polar/androidcommunications/api/ble/model/gatt/client/pmd/model/PressureDataTest.kt",
+      "url": "https://github.com/polarofficial/polar-ble-sdk/blob/18638ca1dcff594cd2d12de521da8b837b7ac531/sources/Android/android-communications/library/src/test/java/com/polar/androidcommunications/api/ble/model/gatt/client/pmd/model/PressureDataTest.kt",
+      "sha256": "2839a7d775d6c591f8634adf7126b767df69e7e217bfeecdc0604e46eca4eb78"
+    },
+    {
+      "path": "sources/Android/android-communications/library/src/test/java/com/polar/androidcommunications/api/ble/model/gatt/client/pmd/model/SkinTemperatureDataTest.kt",
+      "url": "https://github.com/polarofficial/polar-ble-sdk/blob/18638ca1dcff594cd2d12de521da8b837b7ac531/sources/Android/android-communications/library/src/test/java/com/polar/androidcommunications/api/ble/model/gatt/client/pmd/model/SkinTemperatureDataTest.kt",
+      "sha256": "6bfaa6f9acb0c9b091951a1074853c7efa80457461f18cf56e8221a68623cfbb"
+    },
+    {
+      "path": "sources/Android/android-communications/library/src/test/java/com/polar/androidcommunications/api/ble/model/gatt/client/pmd/model/TemperatureDataTest.kt",
+      "url": "https://github.com/polarofficial/polar-ble-sdk/blob/18638ca1dcff594cd2d12de521da8b837b7ac531/sources/Android/android-communications/library/src/test/java/com/polar/androidcommunications/api/ble/model/gatt/client/pmd/model/TemperatureDataTest.kt",
+      "sha256": "0312fd1f94318feb21f79a15316f3c00f0f43cc98ee55317618ecba940c60fa9"
+    },
+    {
+      "path": "sources/Android/android-communications/library/src/main/java/com/polar/androidcommunications/api/ble/model/gatt/client/pmd/model/EcgData.kt",
+      "url": "https://github.com/polarofficial/polar-ble-sdk/blob/18638ca1dcff594cd2d12de521da8b837b7ac531/sources/Android/android-communications/library/src/main/java/com/polar/androidcommunications/api/ble/model/gatt/client/pmd/model/EcgData.kt",
+      "sha256": "c2c1ff1d45b2fe70bfa0279f488dc69a2dea812f88a00c09b60d028730bba10e"
+    },
+    {
+      "path": "sources/Android/android-communications/library/src/test/java/com/polar/androidcommunications/api/ble/model/gatt/client/pmd/model/EcgDataTest.kt",
+      "url": "https://github.com/polarofficial/polar-ble-sdk/blob/18638ca1dcff594cd2d12de521da8b837b7ac531/sources/Android/android-communications/library/src/test/java/com/polar/androidcommunications/api/ble/model/gatt/client/pmd/model/EcgDataTest.kt",
+      "sha256": "55dedd1dfb9638cdf71d4df0ea21c2191508921f69b9493dcb73e893da96e3dd"
+    },
+    {
+      "path": "BlePMDClient.kt",
+      "url": "https://github.com/polarofficial/polar-ble-sdk/blob/18638ca1dcff594cd2d12de521da8b837b7ac531/sources/Android/android-communications/library/src/main/java/com/polar/androidcommunications/api/ble/model/gatt/client/pmd/BlePMDClient.kt",
+      "sha256": "9f8d95184a8b159bb03250ce4365e0d6ed4022ba133feb6ddeda716e6c48cc25"
+    }
+  ]
+}

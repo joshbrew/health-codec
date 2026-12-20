@@ -1,0 +1,334 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-11-01",
+  "priority": 8,
+  "target": "bertec-depth",
+  "status": "partial_gated",
+  "completedSteps": 3,
+  "totalSteps": 3,
+  "adapterImplemented": true,
+  "scope": "Selected Bertec controls baseline3/3 complete:checked SDK2.57 native/common startup sync/gating/filter and diagnostic routes plus final source/model/resource/server audit. Final hardening requires complete native settings/ranges and registers the actual-exit owner for server cleanup.42focused Bertec tests,5shared-process regressions,4096structural batches,strict hints,actual browser worker/HTTP/native-value and denied-command proof,isolated packages. Overall partial/gated:additional generator/layout/calibration/log/server-budget contracts remain named follow-ups;physical/vendor-runtime acceptance is priority1,last. Priority8/AMTI next.",
+  "sourceAudit": {
+    "archiveUrl": "https://downloads.bertec.com/SDK/Bertec_Device_SDK_July_2026.zip",
+    "archiveSha256": "7f881a6abdbc4c3895e2d0bd88f497bb48a3843813420ba87b57e48e1f9f4b69",
+    "header": "bertecif.h",
+    "headerSha256": "313b69379491f3709d58a18a1ac33ff894aeddd05c08e785900db97557a63d72",
+    "manual": "80P-0165 Bertec Device Interface Library.pdf",
+    "manualSha256": "4c230443ca7f98d48583c79223c76046448a37abff26228dd58d2fa38581b787",
+    "libraryVersion": 599,
+    "vendorBinariesInstalled": false,
+    "vendorBinariesExecuted": false,
+    "vendorFilesRedistributed": false,
+    "bufferSizeDecision": "Manual sizeof(DataFrame) and pack8 zero-array alignment,verified ctypes offsets and exact runtime SDK allocator size;header sizeof(int) comment not used"
+  },
+  "sources": [
+    "https://www.bertec.com/downloads",
+    "https://downloads.bertec.com/SDK/Bertec_Device_SDK_July_2026.zip",
+    "https://www.bertec.com/developers"
+  ],
+  "sourceContracts": [
+    {
+      "area": "Stream control",
+      "headerLines": [
+        489,
+        585
+      ],
+      "manualPrintedPages": [
+        32,
+        38
+      ],
+      "decision": "Selected native input/gating modes plus explicit CLASSIC reference output;all-device filter;preflight and matching readback. Internal clock generation2/4 and subset masks remain separate."
+    },
+    {
+      "area": "Averaging/lowpass",
+      "headerLines": [
+        603,
+        609
+      ],
+      "manualPrintedPages": [
+        42,
+        43
+      ],
+      "decision": "Startup-only1..4096 adapter cap;omitted retains SDK state. Native0/1 disabling readbacks preserved;header/manual lowpass threshold difference documented. External-clock modes reject requested windows>1."
+    },
+    {
+      "area": "Readonly diagnostics",
+      "functions": [
+        "GetCurrentDataStreamControl",
+        "GetAveraging",
+        "GetLowpassFiltering",
+        "GetEnableAutozero",
+        "GetComputedChannelsFlags",
+        "GetMaxBufferedDataSize",
+        "GetZeroLevelNoiseValue",
+        "GetFrequencyGenerationLimits"
+      ],
+      "decision": "Full native fields,Float32 values,negative noise semantics and signed native failure status. No output generation,implicit zeroing or added clock conversion."
+    },
+    {
+      "area": "Explicit follow-ups",
+      "decision": "Internal clock mode4 field descriptions conflict across manual sections;resolve before binding. Device-filter bit description is duplicated/ambiguous;no subset masks. Computed/aggregate/blended/unified/resampling/pin/timestamp/log setters alter independent contracts."
+    }
+  ],
+  "publicEntries": [
+    "health-codec/local/bertec",
+    "health-codec-node/bertec"
+  ],
+  "startup": {
+    "syncModes": [
+      0,
+      1,
+      3,
+      5,
+      6,
+      32,
+      33,
+      34,
+      35
+    ],
+    "auxModes": [
+      0,
+      32,
+      33,
+      34,
+      35
+    ],
+    "defaults": {
+      "syncPinMode": 0,
+      "auxPinMode": 0,
+      "allDevices": true,
+      "autoZero": false
+    },
+    "classicReferenceOutputExplicit": true,
+    "externalClockFilterConflictRejected": true,
+    "filterWindowMin": 1,
+    "filterWindowMax": 4096,
+    "filterCapIsAdapterPolicy": true,
+    "omittedFiltersPreserveSdkState": true,
+    "dataOnlyHostSnapshot": true,
+    "unknownFieldsAndAccessorsRejected": true,
+    "exactReadback": true,
+    "preAndPostBatchContractChecks": true,
+    "liveReconfiguration": false,
+    "internalGeneratorModes": false,
+    "subsetMasks": false
+  },
+  "native": {
+    "commandsAdded": [
+      "currentControl",
+      "settings",
+      "zeroLevelNoise",
+      "frequencyGenerationLimits"
+    ],
+    "nativeNoiseRetained": true,
+    "noiseUnitInferred": false,
+    "frequencyLimitsPin": 0,
+    "frequencyLimitsGenerateOutput": false,
+    "optionalDiagnosticSymbolsLazy": true,
+    "processes": 1,
+    "maxPending": 1,
+    "perSampleProcesses": 0,
+    "backgroundWaveformPolling": 0,
+    "actualExitAwaited": true,
+    "serialLeaseReleasedAfterActualExit": true,
+    "closeBudgetIsTotalExitGuarantee": false,
+    "optionalBackendDependenciesAdded": 0,
+    "vendorBinariesBundled": false,
+    "registryUsesActualExitOwner": true,
+    "requiredNativeSettingsValidated": true,
+    "nativeControlIntegerRangesValidated": true
+  },
+  "validation": {
+    "coreTests": 14,
+    "existingNodeTests": 13,
+    "newControlTests": 11,
+    "totalFocusedTests": 42,
+    "strictCoreAndNodeHints": true,
+    "allSelectedSyncModes": true,
+    "hostSelectionImmutable": true,
+    "nativePreflightAndUnsupportedHardware": true,
+    "settingsAndControlReadbackMismatch": true,
+    "preExposureSettingsDrift": true,
+    "nativeSignedErrorStatus": true,
+    "negativeNativeNoise": true,
+    "blockedStartupDeadline": true,
+    "actualChildExitAndReopen": true,
+    "authenticatedAcquisitionWorkerHttp": true,
+    "isolatedCoreNodeInstall": true,
+    "optionalBackendsInstalled": 0,
+    "workspaceLinks": false,
+    "vendorDllExecuted": false,
+    "physicalHardware": false,
+    "physicalSynchronizedTiming": false,
+    "relatedTekscanNodeRegressions": 10,
+    "newCoreFinalTests": 2,
+    "newNodeFinalTests": 4,
+    "sharedProcessRegressions": 5,
+    "structuralBatches": 4096,
+    "structuralOnly": true,
+    "sharedNativeArrayReferences": true,
+    "zeroIdlePulls": true,
+    "registryPendingSetupCleanup": true,
+    "failedLaunchOwnershipFenced": true,
+    "readOverlapAndAbort": true,
+    "requiredNativeMetadata": true,
+    "actualBrowserHttp": {
+      "actualBrowserWorkerHttp": true,
+      "ungrantedNativeCommandBlocked": true,
+      "syncMode": 32,
+      "auxMode": 33,
+      "averaging": 5,
+      "lowpass": 8,
+      "source": "fixture-owner",
+      "nativeChannels": 38,
+      "exactUInt64": true,
+      "nanPayload": true,
+      "negativeZero": true,
+      "infinity": true,
+      "pinStatus": true,
+      "optionalBackendsInstalled": 0,
+      "vendorDllExecuted": false,
+      "physicalHardware": false,
+      "browserVersion": "156.0.4314.50"
+    },
+    "actualBrowserCodec": {
+      "actualModuleWorker": true,
+      "independentDeviceInfoVectors": 2,
+      "independentFrameVectors": 3,
+      "exactUInt64": true,
+      "exactFloatWords": true,
+      "typedForceTorque": true,
+      "optionalBackends": 0,
+      "physicalHardware": false,
+      "browserVersion": "156.0.4314.50"
+    },
+    "acknowledgedBrowserServerCleanup": true
+  },
+  "remaining": [
+    "Internal generator modes2/4,arbitrary pin/frequency output and subset-mask identity require their own exact configuration/readback/ownership contracts.",
+    "Computed channels,subject/covering changes,aggregate/unified/blended modes,resampling and timestamp changes remain separately scoped typed layout/processing contracts.",
+    "Calibration and vendor file-log workflows require explicit host/global-path policy and complete native I/O.",
+    "Generic server/native cleanup-budget alignment and independent child supervision remain explicit;forced hosting-worker termination is not proof of native child exit.",
+    "Authorized physical hardware,SDK/driver/firmware/platform,signal wiring,timing and sustained acceptance remains priority1,last."
+  ],
+  "implementationRefs": [
+    "packages/health-codec/BERTEC-CONTROLS.md",
+    "packages/health-codec/bertec-controls-audit.json",
+    "docs/health-codec-bertec-source-audit.md",
+    "packages/health-codec/src/integrations/bertec/types.ts",
+    "packages/health-codec-node/src/bertec.d.ts",
+    "packages/health-codec-node/src/integrations/bertec/options.mjs",
+    "packages/health-codec-node/src/integrations/bertec/client.mjs",
+    "packages/health-codec-node/src/integrations/bertec/bridge.py",
+    "packages/health-codec-node/tests/bertec-controls.test.mjs",
+    "packages/health-codec-node/tests/bertec.test.mjs",
+    "packages/health-codec-node/tests/bertec-types.ts",
+    "packages/health-codec-node/tests/bertec_fixture.py",
+    "packages/health-codec-node/tests/bertec-proof.mjs",
+    "packages/health-codec-node/tests/bertec-server-fixture.mjs",
+    "packages/health-codec-node/tests/bertec-controls-installed-proof.mjs",
+    "packages/health-codec-node/scripts/check-bertec-controls-installed.mjs",
+    "packages/health-codec/scripts/check-bertec-controls-audit.mjs",
+    "packages/health-codec-node/src/transports/process/native-validation.mjs",
+    "packages/health-codec/BERTEC-AUDIT.md",
+    "packages/health-codec/bertec-final-audit.json",
+    "packages/health-codec/tests/bertec-final.test.mjs",
+    "packages/health-codec/scripts/check-bertec-final-audit.mjs",
+    "packages/health-codec-node/tests/bertec-final.test.mjs",
+    "packages/health-codec-node/scripts/check-bertec-final-browser.mjs",
+    "packages/health-codec-node/src/transports/process/wire-process.mjs",
+    "packages/health-codec-node/src/native/lifecycle.mjs"
+  ],
+  "selectedBaselineComplete": true,
+  "modelMatrix": [
+    {
+      "id": "checked-abi",
+      "route": "SDK2.57 Windows-x64 little-endian pack8",
+      "implemented": true,
+      "boundary": "Exact version/layout/allocator checks. Vendor DLL,USB-driver and physical platform acceptance pending."
+    },
+    {
+      "id": "other-abi",
+      "route": "Other SDK versions,32-bit and other platforms",
+      "implemented": false,
+      "boundary": "Separate checked ABI/platform contract required;no automatic compatibility fallback."
+    },
+    {
+      "id": "basic-capabilities",
+      "route": "Devices without extended pins",
+      "implemented": true,
+      "boundary": "Basic NONE/conditional native CLASSIC only;no nonbasic pin modes without capability and preflight."
+    },
+    {
+      "id": "extended-pins",
+      "route": "AM6500 versus AM6800/AM6817 AUX/ZERO",
+      "implemented": true,
+      "boundary": "Native capability/data preserved;bidirectional AUX and input-only ZERO are not universal output capabilities. Actual model acceptance pending."
+    },
+    {
+      "id": "timestamp-provenance",
+      "route": "Hardware versus SDK UInt64 timestamps",
+      "implemented": true,
+      "boundary": "Native provenance flag and exact counter preserved;no UTC/timing alignment assertion."
+    },
+    {
+      "id": "channel-layout",
+      "route": "1..32 active native channels per device",
+      "implemented": true,
+      "boundary": "Full native channels with explicit host mappings;no universal unit/order or computed-channel configuration."
+    },
+    {
+      "id": "commercial-assemblies",
+      "route": "Plate/treadmill/handrail/multidevice products",
+      "implemented": false,
+      "boundary": "Product labels alone do not establish actual identity,firmware,coordinate,calibration or control acceptance."
+    },
+    {
+      "id": "remaining-controls",
+      "route": "Internal generators,subset masks and layout/processing setters",
+      "implemented": false,
+      "boundary": "Separate exact contracts;no guessed field-use or automatic mutation."
+    }
+  ],
+  "resources": {
+    "maxDevices": 32,
+    "maxChannelsPerDevice": 32,
+    "defaultBatchFrames": 64,
+    "maxBatchFrames": 256,
+    "maxRawBatchBytes": 1378304,
+    "defaultCapacityFrames": 1024,
+    "minCapacityFrames": 128,
+    "maxCapacityFrames": 8192,
+    "maxRawCapacityBytes": 44105728,
+    "maxWireBytes": 4194304,
+    "pythonInputMaxBytes": 65536,
+    "pythonQueueDepth": 1,
+    "maxPending": 1,
+    "backgroundWaveformPolling": 0,
+    "defaultTimeoutMs": 90000,
+    "maxTimeoutMs": 125000,
+    "defaultDiscoveryTimeoutMs": 75000,
+    "maxDiscoveryTimeoutMs": 120000,
+    "defaultCloseTimeoutMs": 2000,
+    "maxCloseTimeoutMs": 30000,
+    "defaultLeaseMs": 10000,
+    "minLeaseMs": 1000,
+    "maxLeaseMs": 60000,
+    "commonArrayReferencesShared": true,
+    "totalProcessRamBoundClaim": false,
+    "hardRealtimeGuarantee": false,
+    "callerRetainedHistoryBoundClaim": false
+  },
+  "server": {
+    "actualExitOwnerRegistered": true,
+    "hostChoicesPinned": true,
+    "nativeCommandsAutomaticallyExposed": false,
+    "ungrantedNativeCommandBlocked": true,
+    "workerCleanupBudgetMs": 3000,
+    "outerDemoCloseBudgetMs": 5000,
+    "recommendedNativeCloseBudgetMs": 2000,
+    "forcedWorkerKillProvesNativeExit": false,
+    "physicalPinStateGuaranteed": false,
+    "extendedBudgetAndChildSupervisionFollowup": true
+  }
+}

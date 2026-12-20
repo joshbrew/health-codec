@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-11-02",
+  "scope": "Current Publisher sample/Hub metadata sources and all seven current webhook contracts;structural optional MQTT host adapter and authenticated hint-only REST reconciliation. Hosted broker retired,not reimplemented.",
+  "sources": [
+    {
+      "role": "mqtt-publisher-introduction",
+      "url": "https://developer-business.airthings.com/docs/mqtt-publisher-introduction"
+    },
+    {
+      "role": "mqtt-publisher-getting-started",
+      "url": "https://developer-business.airthings.com/docs/mqtt-publisher-getting-started"
+    },
+    {
+      "role": "mqtt-publisher-topics",
+      "url": "https://developer-business.airthings.com/docs/mqtt-publisher-topics"
+    },
+    {
+      "role": "mqtt-introduction",
+      "url": "https://developer-business.airthings.com/docs/mqtt-introduction"
+    },
+    {
+      "role": "webhooks-event-types",
+      "url": "https://developer-business.airthings.com/docs/webhooks-event-types"
+    },
+    {
+      "role": "webhooks-faq",
+      "url": "https://developer-business.airthings.com/docs/webhooks-faq"
+    }
+  ],
+  "publisher": {
+    "kinds": [
+      "sample",
+      "metadata"
+    ],
+    "protocol": "Host-selected MQTT.js-compatible connected client;exact topic QoS0,optional browser WebSocket/Node TLS host",
+    "defaultTopic": "${account_id}/${location_id}/${serial_number}/${message_type}",
+    "topicTemplateSerialRequired": true,
+    "payloadBytes": 65536,
+    "jsonNodes": 4096,
+    "jsonDepth": 16,
+    "defaultBufferedReadings": 4,
+    "defaultBufferedBytes": 1048576,
+    "subscribeTimeoutMs": 10000,
+    "closeTimeoutMs": 2000,
+    "retainedDefault": "skip",
+    "sharedClientEnded": false,
+    "oneTopicOwner": true,
+    "lateNativeLeaseQuarantine": true,
+    "callbackCredit": "canonical callbackDevice",
+    "nativeTimesAndUnits": true,
+    "unknownFieldsAndOriginalBytes": true
+  },
+  "webhooks": {
+    "types": [
+      "sample",
+      "metadata",
+      "mold",
+      "virusRisk",
+      "hourlyRadon",
+      "occupancy",
+      "ventilation"
+    ],
+    "nativeSpecVersion": "0.2",
+    "authentication": "Configured custom static header;fixed-length digest comparison,not a body HMAC signature",
+    "secretMinimumCharacters": 32,
+    "freshness": "Only explicit-zone envelope UTC is accepted by reconciliation;native unzoned text preserved by authenticated hints",
+    "maximumAgeMs": 900000,
+    "futureSkewMs": 60000,
+    "queuePolicy": "Host-fixed account/device/type/metric bounds;canonical engine durable dedup and REST reconciliation;no raw webhook record admission",
+    "fingerprint": "Complete canonical native JSON and account;sender ID alone is not assumed unique"
+  },
+  "retired": {
+    "route": "Airthings-hosted MQTT broker",
+    "announced": "2026-03-26",
+    "end": "2026-09",
+    "implemented": false,
+    "reason": "Manufacturer retirement precedes review date;current Publisher is the supported route."
+  },
+  "claims": {
+    "businessPushImplemented": true,
+    "allSevenCurrentWebhookTypes": true,
+    "hostedBrokerImplemented": false,
+    "mqttRuntimeForced": false,
+    "directWebhookRecordAdmission": false,
+    "signedFreshness": false,
+    "timezoneInferred": false,
+    "liveAirthings": false,
+    "productionBrokerTlsAccepted": false,
+    "physicalAirthings": false
+  }
+}

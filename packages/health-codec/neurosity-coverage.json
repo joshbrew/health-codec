@@ -1,0 +1,158 @@
+{
+  "reviewedAt": "2026-10-22",
+  "sdk": {
+    "version": "7.5.1",
+    "sourceCommit": "fe0fe332bf6cb9d3954cc12b2358becbcd264f06",
+    "integrity": "sha512-1sDDkOYc3na/zEMoFXL0K3tR84fim1cMofFNpxeu73uzeFleGBhuTXPmQlkTu/PyEfZxi8m0QmvvnL/RMieDwA==",
+    "runtimeDependency": false,
+    "source": "https://github.com/neurosity/neurosity-sdk-js",
+    "streams": [
+      "raw",
+      "rawUnfiltered",
+      "psd",
+      "powerByBand",
+      "accelerometer",
+      "signalQuality",
+      "signalQualityV2",
+      "status",
+      "settings",
+      "focus",
+      "calm",
+      "osVersion",
+      "streamingState"
+    ],
+    "boundary": "Host-owned factory, login and disposal; full concrete SDK on .api.connection().sdk",
+    "upstreamTypingLimit": "7.5.1 declarations use extensionless ESM paths; actual SDK consumer passes Bundler resolution, upstream NodeNext barrel unresolved",
+    "backendSetup": "Optional host-pinned device ID, UID and authenticate callback; remote clients cannot override host identity/login"
+  },
+  "codec": {
+    "timestamp": "uint64 big-endian, exact BigUint64Array",
+    "marker": "uint16 big-endian, exact Uint16Array",
+    "amplitudes": "channel-major owned Float64Array from sample-major BE doubles",
+    "partialFrames": "reject",
+    "integrity": "No wire checksum; framing/model correctness belongs to transport",
+    "physicalValidation": false
+  },
+  "nativeProfiles": [
+    {
+      "id": "neurosity-crown",
+      "boardId": 23,
+      "metrics": {
+        "eeg": {
+          "preset": 0,
+          "field": "eeg_channels"
+        }
+      },
+      "descriptors": [
+        {
+          "preset": 0,
+          "eeg_channels": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "eeg_names": "CP3,C3,F5,PO3,PO4,F6,C4,CP4",
+          "marker_channel": 11,
+          "name": "CrownOSC",
+          "num_rows": 12,
+          "other_channels": [
+            9
+          ],
+          "package_num_channel": 0,
+          "sampling_rate": 256,
+          "timestamp_channel": 10
+        }
+      ]
+    },
+    {
+      "id": "neurosity-notion-1",
+      "boardId": 13,
+      "metrics": {
+        "eeg": {
+          "preset": 0,
+          "field": "eeg_channels"
+        }
+      },
+      "descriptors": [
+        {
+          "preset": 0,
+          "eeg_channels": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "eeg_names": "CP6,F6,C4,CP4,CP3,F5,C3,CP5",
+          "marker_channel": 11,
+          "name": "NotionOSC1",
+          "num_rows": 12,
+          "other_channels": [
+            9
+          ],
+          "package_num_channel": 0,
+          "sampling_rate": 250,
+          "timestamp_channel": 10
+        }
+      ]
+    },
+    {
+      "id": "neurosity-notion-2",
+      "boardId": 14,
+      "metrics": {
+        "eeg": {
+          "preset": 0,
+          "field": "eeg_channels"
+        }
+      },
+      "descriptors": [
+        {
+          "preset": 0,
+          "eeg_channels": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "eeg_names": "CP5,F5,C3,CP3,CP6,F6,C4,CP4",
+          "marker_channel": 11,
+          "name": "NotionOSC2",
+          "num_rows": 12,
+          "other_channels": [
+            9
+          ],
+          "package_num_channel": 0,
+          "sampling_rate": 250,
+          "timestamp_channel": 10
+        }
+      ]
+    }
+  ],
+  "validation": {
+    "sdkFixtureTests": 19,
+    "profileFixtureTests": 8,
+    "actualNativeTests": 3,
+    "actualDspWorker": "passed",
+    "sdkConsumerTypes": "passed with published SDK and Bundler resolution",
+    "physicalDevice": false,
+    "realAccount": false
+  },
+  "sources": [
+    "https://docs.neurosity.co/docs/api/brainwaves/",
+    "https://docs.neurosity.co/docs/api/streaming/",
+    "https://docs.neurosity.co/docs/api/bluetooth-web/",
+    "https://brainflow.readthedocs.io/en/stable/SupportedBoards.html"
+  ]
+}

@@ -1,0 +1,1946 @@
+{
+  "schemaVersion": 1,
+  "id": "huawei",
+  "reviewedAt": "2026-10-23",
+  "publicImport": "health-codec/cloud/huawei",
+  "commonFactory": "huaweiDevice",
+  "status": "implemented against current public contracts;live approval/account/device acceptance pending",
+  "runtimeDependencies": 0,
+  "readOperations": 23,
+  "sharedNativeModels": 50,
+  "catalogDataTypes": 104,
+  "catalogFields": 454,
+  "commonGetters": [
+    "getSleep",
+    "getHeartRate",
+    "getHrv",
+    "getSteps",
+    "getGlucose",
+    "getWeight",
+    "getBloodPressure",
+    "getOxygenSaturation",
+    "getTemperature",
+    "getEcg",
+    "getRespiration",
+    "getActivity",
+    "getProfile",
+    "getDevices"
+  ],
+  "protocols": [
+    "cloud HTTPS v2",
+    "confidential OAuth2",
+    "enterprise HMAC subscription callbacks"
+  ],
+  "models": [
+    {
+      "name": "ActivityRecord",
+      "fields": [
+        {
+          "name": "appInfo",
+          "nativeType": "AppInfo",
+          "required": true
+        },
+        {
+          "name": "id",
+          "nativeType": "String",
+          "required": true
+        },
+        {
+          "name": "modifyTime",
+          "nativeType": "Long",
+          "required": true
+        },
+        {
+          "name": "name",
+          "nativeType": "String",
+          "required": true
+        },
+        {
+          "name": "startTime",
+          "nativeType": "Long",
+          "required": true
+        },
+        {
+          "name": "endTime",
+          "nativeType": "Long",
+          "required": true
+        },
+        {
+          "name": "timeZone",
+          "nativeType": "String",
+          "required": true
+        },
+        {
+          "name": "activeTime",
+          "nativeType": "Long",
+          "required": false
+        },
+        {
+          "name": "activitySummary",
+          "nativeType": "ActivitySummary",
+          "required": true
+        },
+        {
+          "name": "activityType",
+          "nativeType": "Integer",
+          "required": true
+        },
+        {
+          "name": "deviceInfo",
+          "nativeType": "DeviceInfo",
+          "required": false
+        },
+        {
+          "name": "cursor",
+          "nativeType": "String",
+          "required": false
+        },
+        {
+          "name": "desc",
+          "nativeType": "String",
+          "required": false
+        },
+        {
+          "name": "subDataRelation",
+          "nativeType": "List< SamplePointRelation >",
+          "required": false
+        },
+        {
+          "name": "details",
+          "nativeType": "List< SampleSet >",
+          "required": false
+        },
+        {
+          "name": "metadata",
+          "nativeType": "String",
+          "required": false
+        },
+        {
+          "name": "sourceType",
+          "nativeType": "Integer",
+          "required": false
+        },
+        {
+          "name": "abnormal",
+          "nativeType": "Integer",
+          "required": false
+        },
+        {
+          "name": "duplicate",
+          "nativeType": "Integer",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "ActivitySummary",
+      "fields": [
+        {
+          "name": "dataSummary",
+          "nativeType": "List< SamplePoint >",
+          "required": false
+        },
+        {
+          "name": "paceSummary",
+          "nativeType": "PaceSummary",
+          "required": false
+        },
+        {
+          "name": "activityFeature",
+          "nativeType": "SamplePoint",
+          "required": false
+        },
+        {
+          "name": "sectionSummary",
+          "nativeType": "List< SampleSection >",
+          "required": false
+        },
+        {
+          "name": "performanceSummary",
+          "nativeType": "PerformanceSummary",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "PaceSummary",
+      "fields": [
+        {
+          "name": "avgPace",
+          "nativeType": "Double",
+          "required": true
+        },
+        {
+          "name": "bestPace",
+          "nativeType": "Double",
+          "required": true
+        },
+        {
+          "name": "paceMap",
+          "nativeType": "Map<String,Double>",
+          "required": false
+        },
+        {
+          "name": "partTimeMap",
+          "nativeType": "Map<String,Double>",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "PerformanceSummary",
+      "fields": [
+        {
+          "name": "aerobicTrainingStress",
+          "nativeType": "Double",
+          "required": false
+        },
+        {
+          "name": "anaerobicTrainingStress",
+          "nativeType": "Double",
+          "required": false
+        },
+        {
+          "name": "recoveryTime",
+          "nativeType": "Integer",
+          "required": false
+        },
+        {
+          "name": "vo2Max",
+          "nativeType": "Integer",
+          "required": false
+        },
+        {
+          "name": "loadPeak",
+          "nativeType": "Integer",
+          "required": false
+        },
+        {
+          "name": "paceZoneStatistics",
+          "nativeType": "Map<String, Integer>",
+          "required": false
+        },
+        {
+          "name": "heartRateZoneStatistics",
+          "nativeType": "Map<String, Integer>",
+          "required": false
+        },
+        {
+          "name": "runningAbility",
+          "nativeType": "Double",
+          "required": false
+        },
+        {
+          "name": "aerobicLoadPeak",
+          "nativeType": "Integer",
+          "required": false
+        },
+        {
+          "name": "anaerobicLoadPeak",
+          "nativeType": "Integer",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "AppInfo",
+      "fields": [
+        {
+          "name": "appName",
+          "nativeType": "String",
+          "required": false
+        },
+        {
+          "name": "appPackageName",
+          "nativeType": "String",
+          "required": false
+        },
+        {
+          "name": "appVersion",
+          "nativeType": "String",
+          "required": false
+        },
+        {
+          "name": "clientId",
+          "nativeType": "String",
+          "required": false
+        },
+        {
+          "name": "desc",
+          "nativeType": "String",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "DataCollector",
+      "fields": [
+        {
+          "name": "appInfo",
+          "nativeType": "AppInfo",
+          "required": true
+        },
+        {
+          "name": "collectorDataType",
+          "nativeType": "DataType",
+          "required": true
+        },
+        {
+          "name": "collectorType",
+          "nativeType": "String",
+          "required": true
+        },
+        {
+          "name": "collectorId",
+          "nativeType": "String",
+          "required": false
+        },
+        {
+          "name": "collectorName",
+          "nativeType": "String",
+          "required": false
+        },
+        {
+          "name": "deviceInfo",
+          "nativeType": "DeviceInfo",
+          "required": false
+        },
+        {
+          "name": "name",
+          "nativeType": "String",
+          "required": false
+        },
+        {
+          "name": "lastUpdateTime",
+          "nativeType": "Long",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "DataType",
+      "fields": [
+        {
+          "name": "field",
+          "nativeType": "List< DataTypeField >",
+          "required": true
+        },
+        {
+          "name": "name",
+          "nativeType": "String",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "DataType.Field",
+      "fields": [
+        {
+          "name": "format",
+          "nativeType": "String",
+          "required": true
+        },
+        {
+          "name": "name",
+          "nativeType": "String",
+          "required": true
+        },
+        {
+          "name": "desc",
+          "nativeType": "String",
+          "required": false
+        },
+        {
+          "name": "optional",
+          "nativeType": "Boolean",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "DelAuthRecord",
+      "fields": [
+        {
+          "name": "clientId",
+          "nativeType": "String",
+          "required": true
+        },
+        {
+          "name": "deauthorizedTime",
+          "nativeType": "Long",
+          "required": true
+        },
+        {
+          "name": "packageName",
+          "nativeType": "String",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "DeviceInfo",
+      "fields": [
+        {
+          "name": "devType",
+          "nativeType": "String",
+          "required": true
+        },
+        {
+          "name": "manufacturer",
+          "nativeType": "String",
+          "required": true
+        },
+        {
+          "name": "modelNum",
+          "nativeType": "String",
+          "required": true
+        },
+        {
+          "name": "uniqueId",
+          "nativeType": "String",
+          "required": true
+        },
+        {
+          "name": "version",
+          "nativeType": "String",
+          "required": false
+        },
+        {
+          "name": "prodId",
+          "nativeType": "String",
+          "required": false
+        },
+        {
+          "name": "devId",
+          "nativeType": "String",
+          "required": false
+        },
+        {
+          "name": "deviceCode",
+          "nativeType": "Long",
+          "required": false
+        },
+        {
+          "name": "bindStatus",
+          "nativeType": "Integer",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "Group",
+      "fields": [
+        {
+          "name": "sampleSet",
+          "nativeType": "List< SampleSet >",
+          "required": true
+        },
+        {
+          "name": "endTime",
+          "nativeType": "Long",
+          "required": false
+        },
+        {
+          "name": "startTime",
+          "nativeType": "Long",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "GroupByTime",
+      "fields": [
+        {
+          "name": "duration",
+          "nativeType": "Long",
+          "required": false
+        },
+        {
+          "name": "groupPeriod",
+          "nativeType": "GroupByTimeGroupPeriod",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "GroupByTimeGroupPeriod",
+      "fields": [
+        {
+          "name": "timeZone",
+          "nativeType": "String",
+          "required": true
+        },
+        {
+          "name": "unit",
+          "nativeType": "String",
+          "required": true
+        },
+        {
+          "name": "value",
+          "nativeType": "Integer",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "PolymerizeWith",
+      "fields": [
+        {
+          "name": "dataCollectorId",
+          "nativeType": "String",
+          "required": false
+        },
+        {
+          "name": "dataTypeName",
+          "nativeType": "String",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "SampleConfig",
+      "fields": [
+        {
+          "name": "type",
+          "nativeType": "String",
+          "required": true
+        },
+        {
+          "name": "id",
+          "nativeType": "String",
+          "required": true
+        },
+        {
+          "name": "scopeApp",
+          "nativeType": "String",
+          "required": false
+        },
+        {
+          "name": "scopeDeviceType",
+          "nativeType": "String",
+          "required": false
+        },
+        {
+          "name": "configData",
+          "nativeType": "String",
+          "required": false
+        },
+        {
+          "name": "modifyTime",
+          "nativeType": "Long",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "SamplePoint",
+      "fields": [
+        {
+          "name": "dataTypeName",
+          "nativeType": "String",
+          "required": true
+        },
+        {
+          "name": "endTime",
+          "nativeType": "Long",
+          "required": true
+        },
+        {
+          "name": "startTime",
+          "nativeType": "Long",
+          "required": true
+        },
+        {
+          "name": "value",
+          "nativeType": "List< SamplePointValue >",
+          "required": true
+        },
+        {
+          "name": "modifyTime",
+          "nativeType": "Long",
+          "required": false
+        },
+        {
+          "name": "originalDataCollectorId",
+          "nativeType": "String",
+          "required": false
+        },
+        {
+          "name": "metadata",
+          "nativeType": "String",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "SamplePoint.Value",
+      "fields": [
+        {
+          "name": "fieldName",
+          "nativeType": "String",
+          "required": true
+        },
+        {
+          "name": "floatValue",
+          "nativeType": "Double",
+          "required": false
+        },
+        {
+          "name": "integerValue",
+          "nativeType": "Integer",
+          "required": false
+        },
+        {
+          "name": "longValue",
+          "nativeType": "Long",
+          "required": false
+        },
+        {
+          "name": "mapValue",
+          "nativeType": "List< SamplePointMap >",
+          "required": false
+        },
+        {
+          "name": "stringValue",
+          "nativeType": "String",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "SamplePoint.Value.Map",
+      "fields": [
+        {
+          "name": "key",
+          "nativeType": "String",
+          "required": true
+        },
+        {
+          "name": "value",
+          "nativeType": "SamplePointMapVal",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "SamplePoint.Value.Map.Value",
+      "fields": [
+        {
+          "name": "floatValue",
+          "nativeType": "Double",
+          "required": false
+        },
+        {
+          "name": "integerValue",
+          "nativeType": "Integer",
+          "required": false
+        },
+        {
+          "name": "longValue",
+          "nativeType": "Long",
+          "required": false
+        },
+        {
+          "name": "stringValue",
+          "nativeType": "String",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "SampleSection",
+      "fields": [
+        {
+          "name": "sectionNum",
+          "nativeType": "Integer",
+          "required": true
+        },
+        {
+          "name": "sectionTime",
+          "nativeType": "Long",
+          "required": true
+        },
+        {
+          "name": "startTime",
+          "nativeType": "Long",
+          "required": true
+        },
+        {
+          "name": "endTime",
+          "nativeType": "Long",
+          "required": true
+        },
+        {
+          "name": "sectionDataList",
+          "nativeType": "List< SamplePoint >",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "SampleSet",
+      "fields": [
+        {
+          "name": "dataCollectorId",
+          "nativeType": "String",
+          "required": true
+        },
+        {
+          "name": "endTime",
+          "nativeType": "Long",
+          "required": true
+        },
+        {
+          "name": "samplePoints",
+          "nativeType": "List< SamplePoint >",
+          "required": true
+        },
+        {
+          "name": "startTime",
+          "nativeType": "Long",
+          "required": true
+        },
+        {
+          "name": "timeZone",
+          "nativeType": "String",
+          "required": true
+        },
+        {
+          "name": "cursor",
+          "nativeType": "String",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "ScopeLangItem",
+      "fields": [
+        {
+          "name": "url2Desc",
+          "nativeType": "Map<String, String>",
+          "required": true
+        },
+        {
+          "name": "authTime",
+          "nativeType": "String",
+          "required": true
+        },
+        {
+          "name": "appName",
+          "nativeType": "Long",
+          "required": true
+        },
+        {
+          "name": "appIconPath",
+          "nativeType": "String",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "Subscription",
+      "fields": [
+        {
+          "name": "appId",
+          "nativeType": "String",
+          "required": true
+        },
+        {
+          "name": "eventType",
+          "nativeType": "String",
+          "required": true
+        },
+        {
+          "name": "type",
+          "nativeType": "String",
+          "required": true
+        },
+        {
+          "name": "subType",
+          "nativeType": "String",
+          "required": true
+        },
+        {
+          "name": "subscriptionMode",
+          "nativeType": "int",
+          "required": true
+        },
+        {
+          "name": "subscriberId",
+          "nativeType": "String",
+          "required": true
+        },
+        {
+          "name": "subscriptionId",
+          "nativeType": "String",
+          "required": true
+        },
+        {
+          "name": "openId",
+          "nativeType": "String",
+          "required": true
+        },
+        {
+          "name": "goalInfo",
+          "nativeType": "GoalInfo",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "EventType",
+      "fields": [
+        {
+          "name": "type",
+          "nativeType": "String",
+          "required": true
+        },
+        {
+          "name": "subType",
+          "nativeType": "String",
+          "required": true
+        },
+        {
+          "name": "eventType",
+          "nativeType": "String",
+          "required": true
+        },
+        {
+          "name": "goalInfo",
+          "nativeType": "GoalInfo",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "Event",
+      "fields": [
+        {
+          "name": "eventId",
+          "nativeType": "String",
+          "required": false
+        },
+        {
+          "name": "name",
+          "nativeType": "String",
+          "required": true
+        },
+        {
+          "name": "holdingTime",
+          "nativeType": "Long",
+          "required": true
+        },
+        {
+          "name": "timeZone",
+          "nativeType": "String",
+          "required": true
+        },
+        {
+          "name": "city",
+          "nativeType": "String",
+          "required": true
+        },
+        {
+          "name": "type",
+          "nativeType": "int",
+          "required": true
+        },
+        {
+          "name": "subType",
+          "nativeType": "int",
+          "required": true
+        },
+        {
+          "name": "totalDistance",
+          "nativeType": "Float",
+          "required": true
+        },
+        {
+          "name": "userChosenGroupType",
+          "nativeType": "int",
+          "required": true
+        },
+        {
+          "name": "userChosenDistance",
+          "nativeType": "Float",
+          "required": false
+        },
+        {
+          "name": "modifyTime",
+          "nativeType": "Long",
+          "required": false
+        },
+        {
+          "name": "createTime",
+          "nativeType": "Long",
+          "required": false
+        },
+        {
+          "name": "appInfo",
+          "nativeType": "AppInfo",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "GoalInfo",
+      "fields": [
+        {
+          "name": "createTime",
+          "nativeType": "Long",
+          "required": false
+        },
+        {
+          "name": "startDay",
+          "nativeType": "Integer",
+          "required": true
+        },
+        {
+          "name": "recurrence",
+          "nativeType": "Recurrence",
+          "required": true
+        },
+        {
+          "name": "goals",
+          "nativeType": "List< Goal >",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "Recurrence",
+      "fields": [
+        {
+          "name": "count",
+          "nativeType": "int",
+          "required": true
+        },
+        {
+          "name": "unit",
+          "nativeType": "int",
+          "required": true
+        },
+        {
+          "name": "expectedAchievedCount",
+          "nativeType": "Integer",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "Goal",
+      "fields": [
+        {
+          "name": "goalType",
+          "nativeType": "int",
+          "required": true
+        },
+        {
+          "name": "metricGoal",
+          "nativeType": "MetricGoal",
+          "required": false
+        },
+        {
+          "name": "durationGoal",
+          "nativeType": "DurationGoal",
+          "required": false
+        },
+        {
+          "name": "frequencyGoal",
+          "nativeType": "FrequencyGoal",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "MetricGoal",
+      "fields": [
+        {
+          "name": "value",
+          "nativeType": "double",
+          "required": true
+        },
+        {
+          "name": "fieldName",
+          "nativeType": "String",
+          "required": true
+        },
+        {
+          "name": "dataType",
+          "nativeType": "String",
+          "required": true
+        },
+        {
+          "name": "healthRecordType",
+          "nativeType": "String",
+          "required": false
+        },
+        {
+          "name": "activityTypes",
+          "nativeType": "List<Integer>",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "DurationGoal",
+      "fields": [
+        {
+          "name": "duration",
+          "nativeType": "long",
+          "required": true
+        },
+        {
+          "name": "dataType",
+          "nativeType": "String",
+          "required": true
+        },
+        {
+          "name": "healthRecordType",
+          "nativeType": "String",
+          "required": false
+        },
+        {
+          "name": "activityTypes",
+          "nativeType": "List<Integer>",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "FrequencyGoal",
+      "fields": [
+        {
+          "name": "frequency",
+          "nativeType": "int",
+          "required": true
+        },
+        {
+          "name": "dataType",
+          "nativeType": "String",
+          "required": true
+        },
+        {
+          "name": "healthRecordType",
+          "nativeType": "String",
+          "required": false
+        },
+        {
+          "name": "activityTypes",
+          "nativeType": "List<Integer>",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "AchieveRecord",
+      "fields": [
+        {
+          "name": "openId",
+          "nativeType": "String",
+          "required": true
+        },
+        {
+          "name": "appId",
+          "nativeType": "String",
+          "required": true
+        },
+        {
+          "name": "subscriptionId",
+          "nativeType": "String",
+          "required": true
+        },
+        {
+          "name": "periodIndex",
+          "nativeType": "int",
+          "required": true
+        },
+        {
+          "name": "periodStartDay",
+          "nativeType": "int",
+          "required": true
+        },
+        {
+          "name": "periodEndDay",
+          "nativeType": "int",
+          "required": true
+        },
+        {
+          "name": "goalAchieve",
+          "nativeType": "List< GoalAchieve >",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "GoalAchieve",
+      "fields": [
+        {
+          "name": "goalType",
+          "nativeType": "int",
+          "required": true
+        },
+        {
+          "name": "metricGoal",
+          "nativeType": "MetricGoal",
+          "required": false
+        },
+        {
+          "name": "durationGoal",
+          "nativeType": "DurationGoal",
+          "required": false
+        },
+        {
+          "name": "achievedResult",
+          "nativeType": "String",
+          "required": true
+        },
+        {
+          "name": "achievedFlag",
+          "nativeType": "Boolean",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "MetaData",
+      "fields": [
+        {
+          "name": "metaKey",
+          "nativeType": "String",
+          "required": true
+        },
+        {
+          "name": "metaValue",
+          "nativeType": "String",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "HealthRecord",
+      "fields": [
+        {
+          "name": "id",
+          "nativeType": "String",
+          "required": false
+        },
+        {
+          "name": "dataTypeName",
+          "nativeType": "String",
+          "required": true
+        },
+        {
+          "name": "endTime",
+          "nativeType": "Long",
+          "required": true
+        },
+        {
+          "name": "startTime",
+          "nativeType": "Long",
+          "required": true
+        },
+        {
+          "name": "value",
+          "nativeType": "List< SamplePointValue >",
+          "required": true
+        },
+        {
+          "name": "modifyTime",
+          "nativeType": "Long",
+          "required": false
+        },
+        {
+          "name": "originalDataCollectorId",
+          "nativeType": "String",
+          "required": false
+        },
+        {
+          "name": "metadata",
+          "nativeType": "String",
+          "required": false
+        },
+        {
+          "name": "subDataRelation",
+          "nativeType": "List< SamplePointRelation >",
+          "required": false
+        },
+        {
+          "name": "subData",
+          "nativeType": "Map<String, SampleSet >",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "HealthRecords",
+      "fields": [
+        {
+          "name": "healthRecords",
+          "nativeType": "List< HealthRecord >",
+          "required": true
+        },
+        {
+          "name": "timeZone",
+          "nativeType": "String",
+          "required": true
+        },
+        {
+          "name": "cursor",
+          "nativeType": "String",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "SamplePointRelation",
+      "fields": [
+        {
+          "name": "dataTypeName",
+          "nativeType": "String",
+          "required": true
+        },
+        {
+          "name": "endTime",
+          "nativeType": "Long",
+          "required": true
+        },
+        {
+          "name": "startTime",
+          "nativeType": "Long",
+          "required": true
+        },
+        {
+          "name": "dataCollectorId",
+          "nativeType": "String",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "DeviceBindResp",
+      "fields": [
+        {
+          "name": "deviceCode",
+          "nativeType": "Long",
+          "required": true
+        },
+        {
+          "name": "dataCollectors",
+          "nativeType": "List< DataCollector >",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "Workout",
+      "fields": [
+        {
+          "name": "workoutId",
+          "nativeType": "String",
+          "required": false
+        },
+        {
+          "name": "name",
+          "nativeType": "String",
+          "required": true
+        },
+        {
+          "name": "description",
+          "nativeType": "String",
+          "required": false
+        },
+        {
+          "name": "createTime",
+          "nativeType": "Long",
+          "required": false
+        },
+        {
+          "name": "modifyTime",
+          "nativeType": "Long",
+          "required": false
+        },
+        {
+          "name": "actionCombine",
+          "nativeType": "List< ActionCombine >",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "ActionCombine",
+      "fields": [
+        {
+          "name": "repeatTimes",
+          "nativeType": "int",
+          "required": true
+        },
+        {
+          "name": "actionList",
+          "nativeType": "List< RunAction >",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "RunAction",
+      "fields": [
+        {
+          "name": "name",
+          "nativeType": "String",
+          "required": true
+        },
+        {
+          "name": "describe",
+          "nativeType": "String",
+          "required": false
+        },
+        {
+          "name": "target",
+          "nativeType": "Target",
+          "required": false
+        },
+        {
+          "name": "strength",
+          "nativeType": "Strength",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "Target",
+      "fields": [
+        {
+          "name": "name",
+          "nativeType": "String",
+          "required": true
+        },
+        {
+          "name": "value",
+          "nativeType": "double",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "Strength",
+      "fields": [
+        {
+          "name": "name",
+          "nativeType": "String",
+          "required": true
+        },
+        {
+          "name": "valueH",
+          "nativeType": "double",
+          "required": true
+        },
+        {
+          "name": "valueL",
+          "nativeType": "double",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "HealthTrend",
+      "fields": [
+        {
+          "name": "dataType",
+          "nativeType": "String",
+          "required": true
+        },
+        {
+          "name": "item",
+          "nativeType": "String",
+          "required": true
+        },
+        {
+          "name": "trendPeriod",
+          "nativeType": "int",
+          "required": true
+        },
+        {
+          "name": "startDate",
+          "nativeType": "int",
+          "required": true
+        },
+        {
+          "name": "endDate",
+          "nativeType": "int",
+          "required": true
+        },
+        {
+          "name": "statistical",
+          "nativeType": "boolean",
+          "required": true
+        },
+        {
+          "name": "daysNeed",
+          "nativeType": "int",
+          "required": false
+        },
+        {
+          "name": "trendConclusion",
+          "nativeType": "int",
+          "required": false
+        },
+        {
+          "name": "trendResult",
+          "nativeType": "int",
+          "required": false
+        },
+        {
+          "name": "trendSplitPosition",
+          "nativeType": "long",
+          "required": false
+        },
+        {
+          "name": "format",
+          "nativeType": "int",
+          "required": false
+        },
+        {
+          "name": "frontValue",
+          "nativeType": "String",
+          "required": false
+        },
+        {
+          "name": "backValue",
+          "nativeType": "String",
+          "required": false
+        },
+        {
+          "name": "diffValue",
+          "nativeType": "String",
+          "required": false
+        },
+        {
+          "name": "trendDescText",
+          "nativeType": "String",
+          "required": false
+        },
+        {
+          "name": "statValues",
+          "nativeType": "List< PeriodStatistic >",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "PeriodStatistic",
+      "fields": [
+        {
+          "name": "startDate",
+          "nativeType": "int",
+          "required": true
+        },
+        {
+          "name": "avgValue",
+          "nativeType": "String",
+          "required": false
+        },
+        {
+          "name": "minValue",
+          "nativeType": "String",
+          "required": false
+        },
+        {
+          "name": "maxValue",
+          "nativeType": "String",
+          "required": false
+        },
+        {
+          "name": "valueQuality",
+          "nativeType": "Float",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "AthleticPerformance",
+      "fields": [
+        {
+          "name": "runningAbility",
+          "nativeType": "Double",
+          "required": true
+        },
+        {
+          "name": "condition",
+          "nativeType": "Double",
+          "required": true
+        },
+        {
+          "name": "fitness",
+          "nativeType": "Double",
+          "required": true
+        },
+        {
+          "name": "fatigue",
+          "nativeType": "Double",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "PredictedTimes",
+      "fields": [
+        {
+          "name": "km1",
+          "nativeType": "Integer",
+          "required": true
+        },
+        {
+          "name": "km3",
+          "nativeType": "Integer",
+          "required": true
+        },
+        {
+          "name": "km5",
+          "nativeType": "Integer",
+          "required": true
+        },
+        {
+          "name": "km10",
+          "nativeType": "Integer",
+          "required": true
+        },
+        {
+          "name": "halfMarathon",
+          "nativeType": "Integer",
+          "required": true
+        },
+        {
+          "name": "marathon",
+          "nativeType": "Integer",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "SportReports",
+      "fields": [
+        {
+          "name": "activityType",
+          "nativeType": "String",
+          "required": false
+        },
+        {
+          "name": "personalBest",
+          "nativeType": "List< BestSportReports >",
+          "required": false
+        },
+        {
+          "name": "accumulate",
+          "nativeType": "List<AccumulatedSportReports>",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "AccumulatedSportReports",
+      "fields": [
+        {
+          "name": "name",
+          "nativeType": "String",
+          "required": false
+        },
+        {
+          "name": "value",
+          "nativeType": "float",
+          "required": false
+        },
+        {
+          "name": "startDate",
+          "nativeType": "Long",
+          "required": false
+        },
+        {
+          "name": "endDate",
+          "nativeType": "Long",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "BestSportReports",
+      "fields": [
+        {
+          "name": "name",
+          "nativeType": "String",
+          "required": false
+        },
+        {
+          "name": "value",
+          "nativeType": "float",
+          "required": false
+        },
+        {
+          "name": "startTime",
+          "nativeType": "Long",
+          "required": false
+        },
+        {
+          "name": "endTime",
+          "nativeType": "Long",
+          "required": false
+        },
+        {
+          "name": "recordDay",
+          "nativeType": "Long",
+          "required": false
+        }
+      ]
+    }
+  ],
+  "time": {
+    "activitiesAndConvergence": "milliseconds",
+    "collectorSamplesAndHealthRecords": "19-digit nanoseconds as string/BigInt inputs",
+    "response": "lossless-integers;unsafe parsed native long Numbers rejected",
+    "calendar": "explicit yyyyMMdd and fixed-offset timezone"
+  },
+  "polling": {
+    "families": [
+      "samples",
+      "health-records",
+      "activities"
+    ],
+    "windowMs": 86400000,
+    "overlapMs": 604800000,
+    "minIntervalMs": 900000,
+    "maxPagesPerCycle": 10000,
+    "maxConcurrency": 2,
+    "representation": "native response parts plus exact-query-window completion manifests",
+    "deletions": "preserved native arrays inside snapshots;not fabricated per-sample tombstones",
+    "fullMirror": false,
+    "hiddenSampleCursor": "reject;never claim complete",
+    "worker": "existing shared CloudEngine HTTP/store infrastructure;no per-user worker"
+  },
+  "notification": {
+    "signedFields": [
+      "openId",
+      "eventType",
+      "eventTime"
+    ],
+    "unsignedMetadata": "discarded from trusted result;no targeted deletions or data injection",
+    "enterpriseSetupRequired": true,
+    "scenarioArrayVerifier": false,
+    "engineDeduplication": true
+  },
+  "knownReferenceAmbiguities": [
+    "Subscription table wrapper versus native array example",
+    "SampleSet timeZone mandatory in model but absent in duration example",
+    "HealthRecord endpoint plural model reference versus direct record examples",
+    "ScopeLangItem.appName declared Long",
+    "MessageResp referenced but absent in common model",
+    "Latest endpoint type restrictions versus newer HRV guide"
+  ],
+  "validation": {
+    "focusedChecks": 32,
+    "actualEncryptedEngineChecks": 3,
+    "publicMainTypes": "passed",
+    "liveAccounts": false,
+    "physicalHardware": false,
+    "nativeSdk": false,
+    "fullSuiteRerun": false,
+    "affectedRegressions": 52,
+    "optionalNodeTypes": "passed"
+  },
+  "sources": [
+    {
+      "title": "REST",
+      "url": "https://developer.huawei.com/consumer/en/doc/HMSCore-References/api_server-0000001050116803",
+      "version": "V14",
+      "updatedDate": "2026-08-19 06:38:06",
+      "sha256": "134b722fe5f0475b2f27beea4cf68999760321fd4ff0f15b492ee59b7eacd46f"
+    },
+    {
+      "title": "API Usage",
+      "url": "https://developer.huawei.com/consumer/en/doc/HMSCore-References/rest-overview-0000001254420693",
+      "version": "V23",
+      "updatedDate": "2026-08-19 06:38:06",
+      "sha256": "a4ed92e3bbd0867a972a70db0dbcc872cf6d9c150145b72f6a8c5f8fc75bdde9"
+    },
+    {
+      "title": "APIs for Data Collectors",
+      "url": "https://developer.huawei.com/consumer/en/doc/HMSCore-References/datacollectors-all-0000001088433659",
+      "version": "V14",
+      "updatedDate": "2026-08-19 06:38:06",
+      "sha256": "56cb5d2fbbf04f9b9cf063c2d0edff4de354c8258a0066974319bec9e174b522"
+    },
+    {
+      "title": "Querying a Specified Data Collector",
+      "url": "https://developer.huawei.com/consumer/en/doc/HMSCore-References/datacollectors_get-0000001050116807",
+      "version": "V35",
+      "updatedDate": "2026-08-19 06:38:09",
+      "sha256": "f4fa3341333c562b412256a244537d0912593526638976476dd137fd13cdc21e"
+    },
+    {
+      "title": "Querying All Data Collectors",
+      "url": "https://developer.huawei.com/consumer/en/doc/HMSCore-References/datacollectors_list-0000001050114856",
+      "version": "V35",
+      "updatedDate": "2026-08-19 06:38:10",
+      "sha256": "686e4f49c8e523d2df422e66e288634badf353493a9e478d16d379722c845191"
+    },
+    {
+      "title": "APIs for Sampling Datasets",
+      "url": "https://developer.huawei.com/consumer/en/doc/HMSCore-References/datacollectors_samplesets_all-0000001088436007",
+      "version": "V14",
+      "updatedDate": "2026-08-19 06:38:07",
+      "sha256": "79cfe7fa3170db23346e5d36f79ec40c56136b5d47171699b9d6262ea7d8e14d"
+    },
+    {
+      "title": "Querying the Historical Records of Sampling Data",
+      "url": "https://developer.huawei.com/consumer/en/doc/HMSCore-References/datacollectors_samplesets_history-0000001050116809",
+      "version": "V35",
+      "updatedDate": "2026-08-19 06:38:08",
+      "sha256": "8b1261e1e1a75d5020b1572a608dc91bf563ac50ec09fa48f9651594644db8bc"
+    },
+    {
+      "title": "Querying Sampling Datasets Within a Duration",
+      "url": "https://developer.huawei.com/consumer/en/doc/HMSCore-References/datacollectors_samplesets_get-0000001050116811",
+      "version": "V35",
+      "updatedDate": "2026-08-19 06:38:09",
+      "sha256": "a17b49de0494643570395a98ead66322ff20941b1f8a4039f5f9f7c2681a5aef"
+    },
+    {
+      "title": "Querying Sampling Data Details",
+      "url": "https://developer.huawei.com/consumer/en/doc/HMSCore-References/sampleset_polymerize_detailed-0000001050114864",
+      "version": "V25",
+      "updatedDate": "2026-08-19 06:38:10",
+      "sha256": "9337f3910deca87e34a4dc50a3adc8f02948fb490f6ac7a5c2e929d9ec6f77a7"
+    },
+    {
+      "title": "Querying Sampling Data Statistics",
+      "url": "https://developer.huawei.com/consumer/en/doc/HMSCore-References/sampleset_polymerize_aggregated-0000001176294110",
+      "version": "V25",
+      "updatedDate": "2026-08-19 06:38:10",
+      "sha256": "7f9d343142dd31a83e7726c5a7caaa6fde84d2abe3b17aba5e2050823d58c826"
+    },
+    {
+      "title": "Querying Sampling Data Statistics of Multiple Days",
+      "url": "https://developer.huawei.com/consumer/en/doc/HMSCore-References/sampleset_daily_polymerize-0000001078113560",
+      "version": "V33",
+      "updatedDate": "2026-08-19 06:38:10",
+      "sha256": "147404c5788a1941fe167587f962a922513baf698c0a1d123ef0b222d54e7955"
+    },
+    {
+      "title": "Querying the Latest Sampling Data",
+      "url": "https://developer.huawei.com/consumer/en/doc/HMSCore-References/latest-sampleset-0000001078273166",
+      "version": "V34",
+      "updatedDate": "2026-08-19 06:38:10",
+      "sha256": "83bba5a49c5ece780c8ad9336f08e58ce143c2d32ee9b40a376222b2ac74e564"
+    },
+    {
+      "title": "Querying Daily Activity Statistics",
+      "url": "https://developer.huawei.com/consumer/en/doc/HMSCore-References/querying-daily-activity-statistics-0000001572908385",
+      "version": "V16",
+      "updatedDate": "2026-08-19 06:38:11",
+      "sha256": "4f58083a11325e6da02ae4e0b45b0da3ceaa860374ba941b74c1033678ce5f86"
+    },
+    {
+      "title": "APIs for Recording Activities",
+      "url": "https://developer.huawei.com/consumer/en/doc/HMSCore-References/activityrecords-all-0000001088892993",
+      "version": "V14",
+      "updatedDate": "2026-08-19 06:38:07",
+      "sha256": "4cc18328bd66d26d55269d542cbb3b5fc64af94f367822dd31ec4cc440684274"
+    },
+    {
+      "title": "Querying Created Exercise Records",
+      "url": "https://developer.huawei.com/consumer/en/doc/HMSCore-References/activityrecords_list-0000001050114862",
+      "version": "V36",
+      "updatedDate": "2026-08-19 06:38:08",
+      "sha256": "9c268c62bc1752999fcbcfb9aec2bbbb887abd0950bac06d3f4ada17e1d3ffe9"
+    },
+    {
+      "title": "Querying Activity Goals",
+      "url": "https://developer.huawei.com/consumer/en/doc/HMSCore-References/query-sports-target-0000001657230865",
+      "version": "V14",
+      "updatedDate": "2026-08-19 06:38:09",
+      "sha256": "aded9b8b9ae385dd4af9f38c9d76f409b58a48b51ebd49087afe5827eb4725d6"
+    },
+    {
+      "title": "APIs for Health Records",
+      "url": "https://developer.huawei.com/consumer/en/doc/HMSCore-References/user-health-all-0000001143123841",
+      "version": "V14",
+      "updatedDate": "2026-08-19 06:38:07",
+      "sha256": "bc66d37398a939c5dec78239290be50550c4450958b97e28e4b3633e9c78b16b"
+    },
+    {
+      "title": "Querying Health Records in a Specified Period",
+      "url": "https://developer.huawei.com/consumer/en/doc/HMSCore-References/get-health-record-by-timespan-0000001096203878",
+      "version": "V1",
+      "updatedDate": "2026-08-19 06:38:09",
+      "sha256": "b6891c53ffccf8ec5b9bdb36ce7e4fe6f75072acc015fc36e88eaa12a1c7351f"
+    },
+    {
+      "title": "Querying Health Records of a Data Type",
+      "url": "https://developer.huawei.com/consumer/en/doc/HMSCore-References/get-health-record-by-datatype-0000001142843917",
+      "version": "V33",
+      "updatedDate": "2026-08-19 06:38:09",
+      "sha256": "8c0ce56622a3d6b721d4ba660aa908ce007697c5484dd15eb33501757f3f153d"
+    },
+    {
+      "title": "Querying the Privacy Authorization Status",
+      "url": "https://developer.huawei.com/consumer/en/doc/HMSCore-References/get-privacy-records-0000001058868980",
+      "version": "V33",
+      "updatedDate": "2026-08-19 06:38:08",
+      "sha256": "883f0198e5b223d0e87b2a93ecb3927c9fa53685d50cb65de0689fb5ada80fc2"
+    },
+    {
+      "title": "Querying the Scopes Granted to an App",
+      "url": "https://developer.huawei.com/consumer/en/doc/HMSCore-References/get-scopes-0000001059712559",
+      "version": "V33",
+      "updatedDate": "2026-08-19 06:38:09",
+      "sha256": "f164ec0a2ba0bf8c53f54a5dc552fb17d1d51d02c740e3ab541cf309371d0cf0"
+    },
+    {
+      "title": "APIs for Data Subscription",
+      "url": "https://developer.huawei.com/consumer/en/doc/HMSCore-References/subscribers-all-0000001077037824",
+      "version": "V14",
+      "updatedDate": "2026-08-19 06:38:07",
+      "sha256": "b78dc56400dc9683367b954ba26d5cdcfc5fccddd25bfcb01aab686e34ea3ce2"
+    },
+    {
+      "title": "Querying Subscription Records",
+      "url": "https://developer.huawei.com/consumer/en/doc/HMSCore-References/subscriber-records-list-0000001088432141",
+      "version": "V34",
+      "updatedDate": "2026-08-19 06:38:10",
+      "sha256": "666c57188529eb0e7eb61ca0b2700d67831306f18444d79fbe425ebdfead4b63"
+    },
+    {
+      "title": "Querying Scenario-Based Event Results",
+      "url": "https://developer.huawei.com/consumer/en/doc/HMSCore-References/event-notifications-0000001283100022",
+      "version": "V22",
+      "updatedDate": "2026-08-19 06:38:10",
+      "sha256": "1e73741d1a3fb8e8df89d67aa6c9909cc0eda9a2cf71f99399dd64500b2c00c8"
+    },
+    {
+      "title": "Subscribing to Event Notifications",
+      "url": "https://developer.huawei.com/consumer/en/doc/HMSCore-References/subscriber-event-0000001076878214",
+      "version": "V34",
+      "updatedDate": "2026-08-19 06:38:10",
+      "sha256": "286c5fc2ec6e57cc2659e9f6f83ab63960c3f3fd0a8c8095cc3ddbbc4afd7848"
+    },
+    {
+      "title": "Data Sync API",
+      "url": "https://developer.huawei.com/consumer/en/doc/HMSCore-References/data-synchronization-0000001529915988",
+      "version": "V13",
+      "updatedDate": "2026-08-19 06:38:07",
+      "sha256": "e936ac74af3ebbf30d2a577537d1815e6da6d4defd4d7f761cfcd2ff42cec4ca"
+    },
+    {
+      "title": "Querying the Time of the Most Recent Data Sync",
+      "url": "https://developer.huawei.com/consumer/en/doc/HMSCore-References/query-the-synchronization-time-0000001530282026",
+      "version": "V13",
+      "updatedDate": "2026-08-19 06:38:08",
+      "sha256": "936c0f1531268120d9e45e0cebc69bcb3fdf7338b90132e85fc21634d9238f47"
+    },
+    {
+      "title": "APIs for Querying Running Ability Data",
+      "url": "https://developer.huawei.com/consumer/en/doc/HMSCore-References/query-running-data-0000002055614194",
+      "version": "V12",
+      "updatedDate": "2026-08-19 06:38:07",
+      "sha256": "7aad72afbd6210a16b6ed206cc160a1d64b135afaca0137f60f055ed6b425908"
+    },
+    {
+      "title": "Querying the Latest Exercise Performance",
+      "url": "https://developer.huawei.com/consumer/en/doc/HMSCore-References/query-latest-running-data-0000002091616601",
+      "version": "V12",
+      "updatedDate": "2026-08-19 06:38:08",
+      "sha256": "954e403a6206a603b279145a3e6789910db84e9d44287edd2a054c76f2ffe36e"
+    },
+    {
+      "title": "Querying Historical Exercise Performance",
+      "url": "https://developer.huawei.com/consumer/en/doc/HMSCore-References/query-historical-running-data-0000002091538021",
+      "version": "V12",
+      "updatedDate": "2026-08-19 06:38:09",
+      "sha256": "95c63394af63fe105d97a982f45056bc33789b9688f5513f7dbaa24c28006880"
+    },
+    {
+      "title": "Health Trends API",
+      "url": "https://developer.huawei.com/consumer/en/doc/HMSCore-References/health-trends-0000002039446232",
+      "version": "V12",
+      "updatedDate": "2026-08-19 06:38:07",
+      "sha256": "abb75455dcd3335d7d8255431a5ed974244d8fc092e8fffc2419c7d076ceb900"
+    },
+    {
+      "title": "Querying Health Trends",
+      "url": "https://developer.huawei.com/consumer/en/doc/HMSCore-References/query-health-trends-0000002039289036",
+      "version": "V12",
+      "updatedDate": "2026-08-19 06:38:08",
+      "sha256": "9a5b55672d435a90314227e5fc5b986552e22be714760edb6638636d3863bef0"
+    },
+    {
+      "title": "Querying Personal Score Report",
+      "url": "https://developer.huawei.com/consumer/en/doc/HMSCore-References/query-personal-scores-0000002048084148",
+      "version": "V12",
+      "updatedDate": "2026-08-19 06:38:07",
+      "sha256": "8d780ac465cf06ded58164567d7c747c2166deca180c34e4a3ca7857dbbd631b"
+    },
+    {
+      "title": "Querying Personal Information",
+      "url": "https://developer.huawei.com/consumer/en/doc/HMSCore-References/query-personal-info-0000002490975636",
+      "version": "V9",
+      "updatedDate": "2026-08-19 06:38:07",
+      "sha256": "85b83dbcb0536d7a92930e78a943751065a05663398ff71d896055c34d285b04"
+    },
+    {
+      "title": "Common Parameters",
+      "url": "https://developer.huawei.com/consumer/en/doc/HMSCore-References/public-parameter-0000001050202130",
+      "version": "V33",
+      "updatedDate": "2026-08-19 06:38:07",
+      "sha256": "c10745ada416f7b8b47f1159efde6628e2384d02e3a10f752c4186d5069db1a1"
+    },
+    {
+      "title": "Data Model",
+      "url": "https://developer.huawei.com/consumer/en/doc/HMSCore-References/data-model-0000001054556973",
+      "version": "V35",
+      "updatedDate": "2026-10-08 03:14:02",
+      "sha256": "6dc504bc33d7baf6566cabc1e26930e95f1f165b64cfd7e6f4aad2d7523deb83"
+    },
+    {
+      "title": "Result Codes",
+      "url": "https://developer.huawei.com/consumer/en/doc/HMSCore-References/error-code-0000001054236973",
+      "version": "V33",
+      "updatedDate": "2026-08-19 06:38:07",
+      "sha256": "4dfa3b805ae73d85e68a262662a9f8002415f947270e1f77b1500f1dd98e9cea"
+    },
+    {
+      "title": "Adding/Updating a Subscription Record",
+      "url": "https://developer.huawei.com/consumer/en/doc/HMSCore-References/subscriber-records-0000001088575341",
+      "version": "V35",
+      "updatedDate": "2026-08-19 06:38:08",
+      "sha256": "10807d4bbc754aa8f4ff0254a5f8255503eafa2dcc0969972fbd10d62b9698fa"
+    },
+    {
+      "title": "Deleting a Subscription Record",
+      "url": "https://developer.huawei.com/consumer/en/doc/HMSCore-References/subscriber-records-delete-0000001088889043",
+      "version": "V34",
+      "updatedDate": "2026-08-19 06:38:08",
+      "sha256": "361d4d350978ee60af3534f43af2bfb4efcb87063ef1de41dabad1bd8d8c1ce4"
+    },
+    {
+      "title": "Obtaining an Access Token",
+      "url": "https://developer.huawei.com/consumer/en/doc/HMSCore-References/account-obtain-token_hms_reference-0000001050048618",
+      "version": "V15",
+      "updatedDate": "2023-10-26 09:29:56",
+      "sha256": "6d977fb22974123917cc8b702ae64a8a606bb83105fe657fe4110dd3b9da3aa7"
+    },
+    {
+      "title": "Parsing an Access Token",
+      "url": "https://developer.huawei.com/consumer/en/doc/HMSCore-References/account-gettokeninfo-0000001050050585",
+      "version": "V15",
+      "updatedDate": "2023-05-27 02:05:50",
+      "sha256": "755fb6188fdc97517796cfceff34a468402e6596e9d95c3895998011b0569deb"
+    }
+  ],
+  "remaining": [
+    "Developer approval and actual grants/history/region entitlements",
+    "Live confidential OAuth and refresh acceptance",
+    "Enterprise registration,HTTP callbacks and scenario-goal acceptance",
+    "Exact Watch/Band model and sync behavior",
+    "Special access for trends,performance and scores",
+    "Native HarmonyOS/Android APIs and direct raw watch sensor streaming"
+  ]
+}

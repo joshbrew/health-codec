@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-11-02",
+  "integration": "web-vibration",
+  "scope": "Optional Window navigator.vibrate scalar/dense-array requests and synchronous native boolean receipts. Shared bounded ownership,raw navigator and canonical common commands;no hardware detection,amplitude or completion inference.",
+  "sources": [
+    {
+      "role": "Published2026 snapshot:10 entries/10000ms,visibility/sticky activation,boolean before asynchronous playback,cancel forms and implementation status",
+      "url": "https://www.w3.org/TR/2026/CRD-vibration-20260521/",
+      "version": "CRD-vibration-20260521"
+    },
+    {
+      "role": "Pinned exact corresponding specification source",
+      "url": "https://github.com/w3c/vibration/blob/11df75f4a349140e88a46e8bcbde2ef6056a6301/index.html",
+      "ref": "11df75f4a349140e88a46e8bcbde2ef6056a6301"
+    },
+    {
+      "role": "Actual Chromium99-entry/10000ms normalization,trailing-pause removal,activation/visibility,cancel and asynchronous scheduling",
+      "url": "https://github.com/chromium/chromium/blob/0488f340b54088e3ecf978b6a2ff7227ccb187de/third_party/blink/renderer/modules/vibration/vibration_controller.cc",
+      "ref": "0488f340b54088e3ecf978b6a2ff7227ccb187de"
+    },
+    {
+      "role": "Native synchronous boolean scalar/sequence IDL overloads",
+      "url": "https://github.com/chromium/chromium/blob/ea4d661f6e6c3ec80cffc66854b86a79075ed766/third_party/blink/renderer/modules/vibration/navigator_vibration.idl",
+      "ref": "ea4d661f6e6c3ec80cffc66854b86a79075ed766"
+    }
+  ],
+  "coverage": {
+    "patternForms": [
+      "scalar",
+      "dense-array"
+    ],
+    "nativeResult": "synchronous boolean",
+    "nativeStopPattern": 0,
+    "w3cPatternEntries": 10,
+    "chromiumPatternEntries": 99,
+    "nativeSegmentCapMs": 10000,
+    "adapterDefaultEntries": 10,
+    "adapterMaxEntries": 99,
+    "adapterDefaultTotalMs": 10000,
+    "adapterMaxTotalMs": 60000,
+    "reconstructsAppliedPattern": false,
+    "completionEvents": false,
+    "amplitudeControl": false,
+    "hardwareAvailability": "unknown",
+    "physicalVibration": false
+  },
+  "contractNotes": [
+    "No lookup/output on registration;native presence/visible Window checked at connect without a probing pulse",
+    "Original scalar/array,zero/empty/trailing pause and native boolean retained;dense owned copies are bounded and immutable",
+    "Adapter rejects unsupported/coerced/sparse/accessor/extra/iterable inputs rather than silently normalizing;raw native API remains accessible",
+    "W3C reference10 and actual Chromium99 are distinct evidence;no fabricated applied pattern or measured timing",
+    "Canonical shared owner bounds wrappers/reentry/stop/close,with no pattern queue,polling,replay or required backend",
+    "Native synchronous dispatch occurs before first await;wrapper fulfillment/true cannot establish duration completion or physical output",
+    "Visibility/pagehide/abort fences owner and uses captured native vibrate(0);source navigator/method identity fixed",
+    "Raw navigator/concrete native hints and canonical common profile/play/stop/authorization retained",
+    "Source user/connection labels are registration information,not hardware attestation"
+  ],
+  "distribution": {
+    "upstreamImplementationCopied": false,
+    "runtimeDependencies": [],
+    "optionalDependencies": [],
+    "sdkOrPolyfillFetched": false
+  },
+  "remaining": [
+    "Priority1: real phone/browser/user-settings/hardware output,pattern truncation/timing,visibility/cancellation and sustained-use acceptance,last",
+    "Parent target: Apple,Android/Wear,Windows,Meta/OpenXR and final cross-platform/server audit"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-11-02",
+  "sources": [
+    { "url": "https://www8.garmin.com/xmlschemas/TrainingCenterDatabasev2.xsd", "role": "Primary TCXv2 schema:distinct activities/courses,tracks/trackpoints,optional native sensor fields and exact source dates. Used for independent synthetic fixture validation,not runtime full-schema enforcement." },
+    { "url": "https://www8.garmin.com/xmlschemas/ActivityExtensionv2.xsd", "role": "Primary extension schema:native Speed/Watts and distinct RunCadence meaning;unknown extensions remain in raw XML." },
+    { "url": "https://www.mi.com/global/support/faq/details/KA-703529/", "role": "S5 46mm My route export names TCX;does not establish a captured vendor file or complete health account archive." }
+  ],
+  "implementation": "Existing readTcx in files/health-xml.ts;new finite common handle and isolated export reuse that parser without a second wire/record format.",
+  "namespace": "http://www.garmin.com/xmlschemas/TrainingCenterDatabase/v2",
+  "activityExtensionNamespace": "http://www.garmin.com/xmlschemas/ActivityExtension/v2",
+  "fixture": "tests/fixtures/tcx-route-reference.tcx",
+  "syntheticFixtureValidatedAgainstPrimaryXsds": true,
+  "runtimeFullXsdValidator": false,
+  "actualXiaomiCaptureValidated": false,
+  "timeConvertedToUtc": false,
+  "courseHeartRateInferred": false,
+  "externalSchemaOrEntityFetch": false
+}

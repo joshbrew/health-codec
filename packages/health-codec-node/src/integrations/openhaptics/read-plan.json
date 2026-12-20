@@ -1,0 +1,705 @@
+[
+  {
+    "parameter": "HD_CURRENT_BUTTONS",
+    "accessors": [
+      "hdGetIntegerv"
+    ],
+    "lengths": [
+      1
+    ],
+    "kind": "int32",
+    "profiles": [
+      "windows-3.5.0-x64",
+      "linux-3.4-0-amd64"
+    ]
+  },
+  {
+    "parameter": "HD_CURRENT_SAFETY_SWITCH",
+    "accessors": [
+      "hdGetBooleanv"
+    ],
+    "lengths": [
+      1
+    ],
+    "kind": "boolean-byte",
+    "profiles": [
+      "windows-3.5.0-x64",
+      "linux-3.4-0-amd64"
+    ]
+  },
+  {
+    "parameter": "HD_CURRENT_INKWELL_SWITCH",
+    "accessors": [
+      "hdGetBooleanv"
+    ],
+    "lengths": [
+      1
+    ],
+    "kind": "boolean-byte",
+    "profiles": [
+      "windows-3.5.0-x64",
+      "linux-3.4-0-amd64"
+    ]
+  },
+  {
+    "parameter": "HD_CURRENT_ENCODER_VALUES",
+    "accessors": [
+      "hdGetLongv"
+    ],
+    "lengths": [
+      6
+    ],
+    "kind": "long",
+    "profiles": [
+      "windows-3.5.0-x64",
+      "linux-3.4-0-amd64"
+    ]
+  },
+  {
+    "parameter": "HD_CURRENT_POSITION",
+    "accessors": [
+      "hdGetDoublev",
+      "hdGetFloatv"
+    ],
+    "lengths": [
+      3
+    ],
+    "kind": "real",
+    "profiles": [
+      "windows-3.5.0-x64",
+      "linux-3.4-0-amd64"
+    ]
+  },
+  {
+    "parameter": "HD_CURRENT_VELOCITY",
+    "accessors": [
+      "hdGetDoublev",
+      "hdGetFloatv"
+    ],
+    "lengths": [
+      3
+    ],
+    "kind": "real",
+    "profiles": [
+      "windows-3.5.0-x64",
+      "linux-3.4-0-amd64"
+    ]
+  },
+  {
+    "parameter": "HD_CURRENT_TRANSFORM",
+    "accessors": [
+      "hdGetDoublev",
+      "hdGetFloatv"
+    ],
+    "lengths": [
+      16
+    ],
+    "kind": "real",
+    "profiles": [
+      "windows-3.5.0-x64",
+      "linux-3.4-0-amd64"
+    ]
+  },
+  {
+    "parameter": "HD_CURRENT_ANGULAR_VELOCITY",
+    "accessors": [
+      "hdGetDoublev",
+      "hdGetFloatv"
+    ],
+    "lengths": [
+      3
+    ],
+    "kind": "real",
+    "profiles": [
+      "windows-3.5.0-x64",
+      "linux-3.4-0-amd64"
+    ]
+  },
+  {
+    "parameter": "HD_CURRENT_JOINT_ANGLES",
+    "accessors": [
+      "hdGetDoublev",
+      "hdGetFloatv"
+    ],
+    "lengths": [
+      3
+    ],
+    "kind": "real",
+    "profiles": [
+      "windows-3.5.0-x64",
+      "linux-3.4-0-amd64"
+    ]
+  },
+  {
+    "parameter": "HD_CURRENT_GIMBAL_ANGLES",
+    "accessors": [
+      "hdGetDoublev",
+      "hdGetFloatv"
+    ],
+    "lengths": [
+      3
+    ],
+    "kind": "real",
+    "profiles": [
+      "windows-3.5.0-x64",
+      "linux-3.4-0-amd64"
+    ]
+  },
+  {
+    "parameter": "HD_USER_STATUS_LIGHT",
+    "accessors": [
+      "hdGetIntegerv"
+    ],
+    "lengths": [
+      1
+    ],
+    "kind": "int32",
+    "profiles": [
+      "windows-3.5.0-x64",
+      "linux-3.4-0-amd64"
+    ]
+  },
+  {
+    "parameter": "HD_CURRENT_PINCH_VALUE",
+    "accessors": [
+      "hdGetDoublev",
+      "hdGetFloatv"
+    ],
+    "lengths": [
+      1
+    ],
+    "kind": "real",
+    "profiles": [
+      "windows-3.5.0-x64"
+    ]
+  },
+  {
+    "parameter": "HD_LAST_PINCH_VALUE",
+    "accessors": [
+      "hdGetDoublev",
+      "hdGetFloatv"
+    ],
+    "lengths": [
+      1
+    ],
+    "kind": "real",
+    "profiles": [
+      "windows-3.5.0-x64"
+    ]
+  },
+  {
+    "parameter": "HD_CURRENT_FORCE",
+    "accessors": [
+      "hdGetDoublev",
+      "hdGetFloatv"
+    ],
+    "lengths": [
+      3
+    ],
+    "kind": "real",
+    "profiles": [
+      "windows-3.5.0-x64",
+      "linux-3.4-0-amd64"
+    ]
+  },
+  {
+    "parameter": "HD_CURRENT_TORQUE",
+    "accessors": [
+      "hdGetDoublev",
+      "hdGetFloatv"
+    ],
+    "lengths": [
+      3
+    ],
+    "kind": "real",
+    "profiles": [
+      "windows-3.5.0-x64",
+      "linux-3.4-0-amd64"
+    ]
+  },
+  {
+    "parameter": "HD_CURRENT_MOTOR_DAC_VALUES",
+    "accessors": [
+      "hdGetLongv"
+    ],
+    "lengths": [
+      3,
+      6
+    ],
+    "kind": "long",
+    "profiles": [
+      "windows-3.5.0-x64",
+      "linux-3.4-0-amd64"
+    ]
+  },
+  {
+    "parameter": "HD_CURRENT_JOINT_TORQUE",
+    "accessors": [
+      "hdGetDoublev",
+      "hdGetFloatv"
+    ],
+    "lengths": [
+      3
+    ],
+    "kind": "real",
+    "profiles": [
+      "windows-3.5.0-x64",
+      "linux-3.4-0-amd64"
+    ]
+  },
+  {
+    "parameter": "HD_CURRENT_GIMBAL_TORQUE",
+    "accessors": [
+      "hdGetDoublev",
+      "hdGetFloatv"
+    ],
+    "lengths": [
+      3
+    ],
+    "kind": "real",
+    "profiles": [
+      "windows-3.5.0-x64",
+      "linux-3.4-0-amd64"
+    ]
+  },
+  {
+    "parameter": "HD_VERSION",
+    "accessors": [
+      "hdGetString"
+    ],
+    "lengths": [],
+    "kind": "bytes",
+    "profiles": [
+      "windows-3.5.0-x64",
+      "linux-3.4-0-amd64"
+    ]
+  },
+  {
+    "parameter": "HD_DEVICE_MODEL_TYPE",
+    "accessors": [
+      "hdGetString"
+    ],
+    "lengths": [],
+    "kind": "bytes",
+    "profiles": [
+      "windows-3.5.0-x64",
+      "linux-3.4-0-amd64"
+    ]
+  },
+  {
+    "parameter": "HD_DEVICE_DRIVER_VERSION",
+    "accessors": [
+      "hdGetString"
+    ],
+    "lengths": [],
+    "kind": "bytes",
+    "profiles": [
+      "windows-3.5.0-x64",
+      "linux-3.4-0-amd64"
+    ]
+  },
+  {
+    "parameter": "HD_DEVICE_VENDOR",
+    "accessors": [
+      "hdGetString"
+    ],
+    "lengths": [],
+    "kind": "bytes",
+    "profiles": [
+      "windows-3.5.0-x64",
+      "linux-3.4-0-amd64"
+    ]
+  },
+  {
+    "parameter": "HD_DEVICE_SERIAL_NUMBER",
+    "accessors": [
+      "hdGetString"
+    ],
+    "lengths": [],
+    "kind": "bytes",
+    "profiles": [
+      "windows-3.5.0-x64",
+      "linux-3.4-0-amd64"
+    ]
+  },
+  {
+    "parameter": "HD_MAX_WORKSPACE_DIMENSIONS",
+    "accessors": [
+      "hdGetDoublev",
+      "hdGetFloatv"
+    ],
+    "lengths": [
+      6
+    ],
+    "kind": "real",
+    "profiles": [
+      "windows-3.5.0-x64",
+      "linux-3.4-0-amd64"
+    ]
+  },
+  {
+    "parameter": "HD_USABLE_WORKSPACE_DIMENSIONS",
+    "accessors": [
+      "hdGetDoublev",
+      "hdGetFloatv"
+    ],
+    "lengths": [
+      6
+    ],
+    "kind": "real",
+    "profiles": [
+      "windows-3.5.0-x64",
+      "linux-3.4-0-amd64"
+    ]
+  },
+  {
+    "parameter": "HD_TABLETOP_OFFSET",
+    "accessors": [
+      "hdGetFloatv"
+    ],
+    "lengths": [
+      1
+    ],
+    "kind": "real",
+    "profiles": [
+      "windows-3.5.0-x64",
+      "linux-3.4-0-amd64"
+    ]
+  },
+  {
+    "parameter": "HD_INPUT_DOF",
+    "accessors": [
+      "hdGetIntegerv"
+    ],
+    "lengths": [
+      1
+    ],
+    "kind": "int32",
+    "profiles": [
+      "windows-3.5.0-x64",
+      "linux-3.4-0-amd64"
+    ]
+  },
+  {
+    "parameter": "HD_OUTPUT_DOF",
+    "accessors": [
+      "hdGetIntegerv"
+    ],
+    "lengths": [
+      1
+    ],
+    "kind": "int32",
+    "profiles": [
+      "windows-3.5.0-x64",
+      "linux-3.4-0-amd64"
+    ]
+  },
+  {
+    "parameter": "HD_CALIBRATION_STYLE",
+    "accessors": [
+      "hdGetIntegerv"
+    ],
+    "lengths": [
+      1
+    ],
+    "kind": "int32",
+    "profiles": [
+      "windows-3.5.0-x64",
+      "linux-3.4-0-amd64"
+    ]
+  },
+  {
+    "parameter": "HD_LAST_BUTTONS",
+    "accessors": [
+      "hdGetIntegerv"
+    ],
+    "lengths": [
+      1
+    ],
+    "kind": "int32",
+    "profiles": [
+      "windows-3.5.0-x64",
+      "linux-3.4-0-amd64"
+    ]
+  },
+  {
+    "parameter": "HD_LAST_SAFETY_SWITCH",
+    "accessors": [
+      "hdGetBooleanv"
+    ],
+    "lengths": [
+      1
+    ],
+    "kind": "boolean-byte",
+    "profiles": [
+      "windows-3.5.0-x64",
+      "linux-3.4-0-amd64"
+    ]
+  },
+  {
+    "parameter": "HD_LAST_INKWELL_SWITCH",
+    "accessors": [
+      "hdGetBooleanv"
+    ],
+    "lengths": [
+      1
+    ],
+    "kind": "boolean-byte",
+    "profiles": [
+      "windows-3.5.0-x64",
+      "linux-3.4-0-amd64"
+    ]
+  },
+  {
+    "parameter": "HD_LAST_ENCODER_VALUES",
+    "accessors": [
+      "hdGetLongv"
+    ],
+    "lengths": [
+      6
+    ],
+    "kind": "long",
+    "profiles": [
+      "windows-3.5.0-x64",
+      "linux-3.4-0-amd64"
+    ]
+  },
+  {
+    "parameter": "HD_LAST_POSITION",
+    "accessors": [
+      "hdGetDoublev",
+      "hdGetFloatv"
+    ],
+    "lengths": [
+      3
+    ],
+    "kind": "real",
+    "profiles": [
+      "windows-3.5.0-x64",
+      "linux-3.4-0-amd64"
+    ]
+  },
+  {
+    "parameter": "HD_LAST_VELOCITY",
+    "accessors": [
+      "hdGetDoublev",
+      "hdGetFloatv"
+    ],
+    "lengths": [
+      3
+    ],
+    "kind": "real",
+    "profiles": [
+      "windows-3.5.0-x64",
+      "linux-3.4-0-amd64"
+    ]
+  },
+  {
+    "parameter": "HD_LAST_TRANSFORM",
+    "accessors": [
+      "hdGetDoublev",
+      "hdGetFloatv"
+    ],
+    "lengths": [
+      16
+    ],
+    "kind": "real",
+    "profiles": [
+      "windows-3.5.0-x64",
+      "linux-3.4-0-amd64"
+    ]
+  },
+  {
+    "parameter": "HD_LAST_ANGULAR_VELOCITY",
+    "accessors": [
+      "hdGetDoublev",
+      "hdGetFloatv"
+    ],
+    "lengths": [
+      3
+    ],
+    "kind": "real",
+    "profiles": [
+      "windows-3.5.0-x64",
+      "linux-3.4-0-amd64"
+    ]
+  },
+  {
+    "parameter": "HD_LAST_JOINT_ANGLES",
+    "accessors": [
+      "hdGetDoublev",
+      "hdGetFloatv"
+    ],
+    "lengths": [
+      3
+    ],
+    "kind": "real",
+    "profiles": [
+      "windows-3.5.0-x64",
+      "linux-3.4-0-amd64"
+    ]
+  },
+  {
+    "parameter": "HD_LAST_GIMBAL_ANGLES",
+    "accessors": [
+      "hdGetDoublev",
+      "hdGetFloatv"
+    ],
+    "lengths": [
+      3
+    ],
+    "kind": "real",
+    "profiles": [
+      "windows-3.5.0-x64",
+      "linux-3.4-0-amd64"
+    ]
+  },
+  {
+    "parameter": "HD_NOMINAL_MAX_STIFFNESS",
+    "accessors": [
+      "hdGetDoublev",
+      "hdGetFloatv"
+    ],
+    "lengths": [
+      1
+    ],
+    "kind": "real",
+    "profiles": [
+      "windows-3.5.0-x64",
+      "linux-3.4-0-amd64"
+    ]
+  },
+  {
+    "parameter": "HD_NOMINAL_MAX_DAMPING",
+    "accessors": [
+      "hdGetDoublev",
+      "hdGetFloatv"
+    ],
+    "lengths": [
+      1
+    ],
+    "kind": "real",
+    "profiles": [
+      "windows-3.5.0-x64",
+      "linux-3.4-0-amd64"
+    ]
+  },
+  {
+    "parameter": "HD_NOMINAL_MAX_FORCE",
+    "accessors": [
+      "hdGetDoublev",
+      "hdGetFloatv"
+    ],
+    "lengths": [
+      1
+    ],
+    "kind": "real",
+    "profiles": [
+      "windows-3.5.0-x64",
+      "linux-3.4-0-amd64"
+    ]
+  },
+  {
+    "parameter": "HD_NOMINAL_MAX_CONTINUOUS_FORCE",
+    "accessors": [
+      "hdGetDoublev",
+      "hdGetFloatv"
+    ],
+    "lengths": [
+      1
+    ],
+    "kind": "real",
+    "profiles": [
+      "windows-3.5.0-x64",
+      "linux-3.4-0-amd64"
+    ]
+  },
+  {
+    "parameter": "HD_MOTOR_TEMPERATURE",
+    "accessors": [
+      "hdGetDoublev",
+      "hdGetFloatv"
+    ],
+    "lengths": [
+      3,
+      6
+    ],
+    "kind": "real",
+    "profiles": [
+      "windows-3.5.0-x64",
+      "linux-3.4-0-amd64"
+    ]
+  },
+  {
+    "parameter": "HD_SOFTWARE_VELOCITY_LIMIT",
+    "accessors": [
+      "hdGetDoublev",
+      "hdGetFloatv"
+    ],
+    "lengths": [
+      1
+    ],
+    "kind": "real",
+    "profiles": [
+      "windows-3.5.0-x64",
+      "linux-3.4-0-amd64"
+    ]
+  },
+  {
+    "parameter": "HD_SOFTWARE_FORCE_IMPULSE_LIMIT",
+    "accessors": [
+      "hdGetFloatv"
+    ],
+    "lengths": [
+      1
+    ],
+    "kind": "real",
+    "profiles": [
+      "windows-3.5.0-x64",
+      "linux-3.4-0-amd64"
+    ]
+  },
+  {
+    "parameter": "HD_FORCE_RAMPING_RATE",
+    "accessors": [
+      "hdGetDoublev",
+      "hdGetFloatv"
+    ],
+    "lengths": [
+      1
+    ],
+    "kind": "real",
+    "profiles": [
+      "windows-3.5.0-x64",
+      "linux-3.4-0-amd64"
+    ]
+  },
+  {
+    "parameter": "HD_UPDATE_RATE",
+    "accessors": [
+      "hdGetIntegerv"
+    ],
+    "lengths": [
+      1
+    ],
+    "kind": "int32",
+    "profiles": [
+      "windows-3.5.0-x64",
+      "linux-3.4-0-amd64"
+    ]
+  },
+  {
+    "parameter": "HD_INSTANTANEOUS_UPDATE_RATE",
+    "accessors": [
+      "hdGetIntegerv"
+    ],
+    "lengths": [
+      1
+    ],
+    "kind": "int32",
+    "profiles": [
+      "windows-3.5.0-x64",
+      "linux-3.4-0-amd64"
+    ]
+  }
+]

@@ -1,0 +1,3 @@
+Original health-codec SDK interop implementation. No bHaptics SDK implementation, WASM, assets, binary, credentials or vendor logo is redistributed.
+Published signatures/semantics reviewed from bhaptics/tact-js at d68c687cade7a5072cc4be703f7555982fcb9f29 (SDK package 2.1.0) and official developer documentation on 2026-11-03.
+Vendor SDK use is subject to the bHaptics SDK License Agreement referenced by that repository's LICENSE; it is not granted by health-codec licensing. Applications obtain, license, initialize and supply their own SDK namespace and Player runtime.

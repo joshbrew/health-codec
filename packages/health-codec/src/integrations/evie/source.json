@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-11-01",
+  "vendor": "Movano Evie consumer ring and separately identified EvieMED clinical ring",
+  "scope": "Source/access audit only;no functioning device adapter or model acceptance.",
+  "primarySources": [
+    {
+      "id": "consumer-app",
+      "url": "https://apps.apple.com/us/app/evie-ring/id1636846759",
+      "observation": "Developer listing identifies Movano Inc and an iOS companion app. The reviewed description/release notes do not establish native health-store publisher IDs,metric mappings or a developer API.",
+      "access": "page-reviewed",
+      "establishesDataAccess": false
+    },
+    {
+      "id": "consumer-product",
+      "url": "https://eviering.com/products/evie-ring",
+      "observation": "Search-indexed official product copy describes physiological/app metrics and iOS/Android compatibility. It does not establish HealthKit/Health Connect write contracts,raw signal access or a CSV schema. Direct page fetch returned502 during this audit.",
+      "access": "search-indexed-primary-copy;direct-fetch-failed",
+      "establishesDataAccess": false
+    },
+    {
+      "id": "app-privacy",
+      "url": "https://support.eviering.com/hc/en-us/articles/20369378690573-Privacy-Policy",
+      "observation": "Developer privacy link is present in the official app listing. The page could not be retrieved in this audit;no sharing/export entitlement or schema is inferred from the link.",
+      "access": "linked-by-developer;direct-fetch-failed",
+      "establishesDataAccess": false
+    },
+    {
+      "id": "evie-med-label",
+      "url": "https://accessgudid.nlm.nih.gov/devices/00850047602282",
+      "observation": "Government registry identifies one specific EvieMED Ring Size6 Silver kit,DI00850047602282 and catalog EvieMEDKit-6-SFP. Label metadata is not an SDK,wire contract,consumer-ring equivalence or current retail/service availability proof.",
+      "access": "page-reviewed",
+      "establishesDataAccess": false
+    },
+    {
+      "id": "vendor-security",
+      "url": "https://movanohealth.com/security/",
+      "observation": "Search-indexed primary copy discusses cloud storage/security and EvieMED firmware controls,not public authentication,polling,endpoints or BLE characteristics. Direct page fetch returned502 during this audit.",
+      "access": "search-indexed-primary-copy;direct-fetch-failed",
+      "establishesDataAccess": false
+    }
+  ],
+  "excludedEvidence": [
+    "Third-party aggregator/review claims are not used as the implementation specification for Apple Health,Health Connect,CSV or cloud access.",
+    "Fetch failures and cached product copy do not establish that sales,service,firmware or the company have stopped or remain operational.",
+    "Sensor lists,radio compatibility,registry distribution fields and clinical labeling do not establish access to raw data or SDK methods."
+  ],
+  "contracts": {
+    "vendorCloud": "approved-auth-subject-endpoint-schema-refresh-paging-rate-limit-contract-needed",
+    "healthkit": "vendor-write-contract-and-exact-observed-publisher-record-types-needed",
+    "healthConnect": "vendor-write-contract-and-exact-observed-publisher-record-types-needed",
+    "userExport": "versioned-schema-units-timezones-or-authorized-representative-export-needed",
+    "localBluetooth": "exact-services-characteristics-pairing-framing-model-firmware-contract-needed",
+    "evieMed": "separate-exact-clinical-model-sdk-and-authorized-access-contract-needed"
+  },
+  "phoneCompatibilityIsStoreSharing": false,
+  "retailOrServiceAvailabilityEstablished": false,
+  "physicalValidation": false
+}

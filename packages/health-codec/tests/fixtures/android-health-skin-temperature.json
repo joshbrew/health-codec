@@ -1,0 +1,73 @@
+{
+  "source": "connect-client1.1.0 official fake;synthetic only",
+  "fromTimeMs": 1790855999000,
+  "toTimeMs": 1790856121000,
+  "page": {
+    "provider": "health-connect",
+    "changes": [
+      {
+        "type": "upsert",
+        "record": {
+          "id": "testHCid0",
+          "metric": "skinTemperature",
+          "startTimeMs": 1790856000000,
+          "endTimeMs": 1790856060000,
+          "origin": {
+            "appId": "org.healthcodec.fixtures",
+            "recordingMethod": 3
+          },
+          "nativeType": "SkinTemperatureRecord",
+          "modifiedTimeMs": 1793594317165,
+          "startZoneOffsetSeconds": 10800,
+          "endZoneOffsetSeconds": 10800,
+          "kind": "skin-temperature",
+          "unit": "degC",
+          "measurementLocation": 1,
+          "baselineCelsius": 0,
+          "deltas": [
+            {
+              "timeMs": 1790856001000,
+              "deltaCelsius": -0.5
+            },
+            {
+              "timeMs": 1790856002000,
+              "deltaCelsius": 0
+            },
+            {
+              "timeMs": 1790856002000,
+              "deltaCelsius": 0.75
+            }
+          ]
+        }
+      },
+      {
+        "type": "upsert",
+        "record": {
+          "id": "testHCid1",
+          "metric": "skinTemperature",
+          "startTimeMs": 1790856060000,
+          "endTimeMs": 1790856120000,
+          "origin": {
+            "appId": "org.healthcodec.fixtures",
+            "recordingMethod": 3
+          },
+          "nativeType": "SkinTemperatureRecord",
+          "modifiedTimeMs": 1793594317168,
+          "kind": "skin-temperature",
+          "unit": "degC",
+          "measurementLocation": 0,
+          "deltas": [
+            {
+              "timeMs": 1790856061000,
+              "deltaCelsius": 0.25
+            }
+          ]
+        }
+      }
+    ],
+    "hasMore": false,
+    "originAppIds": [
+      "org.healthcodec.fixtures"
+    ]
+  }
+}

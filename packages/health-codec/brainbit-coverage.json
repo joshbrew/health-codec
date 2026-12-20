@@ -1,0 +1,55 @@
+{
+  "reviewedAt": "2026-10-22",
+  "status": "Read preset profiles implemented; physical sensors and vendor configuration unverified",
+  "source": "Actual installed BrainFlow 5.19.0 BoardController read-only metadata queries; no prepare/start/device discovery",
+  "libraryVersion": "5.19.0",
+  "modelProfiles": [
+    {
+      "id": "brainbit",
+      "boardId": 7,
+      "metrics": {
+        "eeg": {
+          "preset": 0,
+          "field": "eeg_channels"
+        }
+      },
+      "descriptors": [
+        {
+          "preset": 0,
+          "battery_channel": 9,
+          "eeg_channels": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "eeg_names": "T3,T4,O1,O2",
+          "marker_channel": 11,
+          "name": "BrainBit",
+          "num_rows": 12,
+          "package_num_channel": 0,
+          "resistance_channels": [
+            5,
+            6,
+            7,
+            8
+          ],
+          "sampling_rate": 250,
+          "timestamp_channel": 10
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "No hardware/driver entitlement validation",
+    "No automatic resampling, unit guessing or synchronized cross-preset data",
+    "Vendor configuration commands and debug log controls not added",
+    "Native raw retains all preset rows and queue/clock evidence"
+  ],
+  "validation": {
+    "fixtureTests": 8,
+    "nativeTests": 3,
+    "physicalDevice": false,
+    "realAccount": false
+  }
+}

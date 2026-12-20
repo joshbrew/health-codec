@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-11-03",
+  "priority": 10,
+  "target": "wearable-actuator-haptics",
+  "candidate": "bhaptics",
+  "status": "source-implemented",
+  "selectedBaselineComplete": true,
+  "scope": "bHaptics selected source baseline implemented: optional initialized raw JS/WASM namespace, all33 native callable exports typed, exact native JSON inventory/mappings plus unknown fields/raw text, explicit verified layouts/indexes, dot/path/8-motor glove/event/loop output and signed request IDs. Canonical common start/getters/commands/disconnect; scoped stop and finite late-result cleanup, failed-stop/disconnect/ambiguous-output quarantine without Player-wide stop-all.30 focused checks,strict322factory/concrete/native declaration compatibility,browser-worker fixture and offline core-only installed workflow pass;29.3KB selected bundle,0 runtime dependencies. App supplies licensed SDK/Player;DK3 frequency remains native-only until an authoritative units/range/model contract. No vendor SDK/runtime/WASM installed or shipped and no physical/runtime acceptance claimed. Wearable target1/9 selected vendor routes;SenseGlove next.",
+  "physicalOutput": false,
+  "vendorRuntimeExecuted": false,
+  "optionalBackendsInstalled": false,
+  "source": {
+    "repository": "https://github.com/bhaptics/tact-js",
+    "commit": "d68c687cade7a5072cc4be703f7555982fcb9f29",
+    "sdkPackageVersion": "2.1.0"
+  },
+  "validation": {
+    "focusedTests": 30,
+    "commonFactoryBindings": 322,
+    "vendorDeclarationCompatibility": true,
+    "declarationSnapshotSha256": "8e12dca053dfff310a17750e96b6bfd94fd85dc6a3fe19ac3da0ecd765c70636",
+    "nativeExports": 33,
+    "vendorRuntimeExecuted": false,
+    "browser": {
+      "commonWorkflow": true,
+      "rawJsonPreserved": true,
+      "nativeExtensions": true,
+      "scopedStop": true,
+      "confirmedSdkCleanup": true,
+      "optionalBackendImported": false,
+      "vendorRuntimeExecuted": false,
+      "physicalOutput": false,
+      "browserVersion": "156.0.4314.58"
+    },
+    "installed": {
+      "offlineTarballInstall": "passed",
+      "installedPackages": [
+        "health-codec"
+      ],
+      "optionalBackendsInstalled": false,
+      "workspaceLinks": false,
+      "strictInstalledDeclarations": true,
+      "proof": {
+        "commonWorkflow": true,
+        "rawJsonPreserved": true,
+        "nativeExtensions": true,
+        "scopedStop": true,
+        "confirmedSdkCleanup": true,
+        "optionalBackendImported": false,
+        "vendorRuntimeExecuted": false,
+        "physicalOutput": false
+      }
+    },
+    "bundles": {
+      "bytes": 29344,
+      "inputs": 4,
+      "runtimeDependencies": 0,
+      "optionalBackendImported": false
+    }
+  },
+  "runtimeContractHashes": {
+    "packages/health-codec/BHAPTICS.md": "dca01074a7e46b0d4b4929c4723690158e4e8130242cbacc1b4cd8c39e920eae",
+    "packages/health-codec/README.md": "f05ddc2736de63e89851a5a0d89ad2e2d2feffa98cd789a7b0f5b8f2996360f5",
+    "packages/health-codec/package.json": "8c64fb04d26ff2ca718da7b0b22676ba83b3b5008173891ddc348ee2684c4cff",
+    "packages/health-codec/scripts/build.mjs": "9124cdd579e677cb3f57f38e002bef78f72a99adf54f4d571056055f3b234330",
+    "packages/health-codec/scripts/check-package.mjs": "c0671aa8b43ec14df075ae7385c543c76eb006a727d37a1466baa804c54cdd21",
+    "packages/health-codec/scripts/check-bhaptics.mjs": "dd9a85f00176f8744aa3425d6d62207950b3681d95a5466067e3682790c472f7",
+    "packages/health-codec/scripts/check-bhaptics-sdk.mjs": "729dbdcfaee4507e1581d736394b87a69d04b303494d0a34d47e0a1779b3af36",
+    "packages/health-codec/scripts/check-bhaptics-browser.mjs": "850670422b9880490493646331136b65ac5c69ff6013b5e3867b10165cca7995",
+    "packages/health-codec/scripts/check-bhaptics-installed.mjs": "48f794db84300ba9b8805b194091b71a328d9e33d297dac180503a6f40c5290f",
+    "packages/health-codec/src/local/bhaptics.ts": "caa4375ae28e2ca09fee7f8b5997ba05976a95faf6cef5fb3164a839af3013cc",
+    "packages/health-codec/assets/icons/bhaptics.svg": "bb7de4ba4bf7970e772e9fc75e194b0c060af6f759e99fab6d43a5e711c8d34b",
+    "packages/health-codec/src/integrations/bhaptics/types.ts": "09b51bd42b5497332dca1b3e3d03f2a2aff89d385de3e9344110cb6f2f379264",
+    "packages/health-codec/src/integrations/bhaptics/input.ts": "565b3f8a0ed6193dc70cfde79006f1950bbcf4ebdda6dd0925138eab097b1bea",
+    "packages/health-codec/src/integrations/bhaptics/client.ts": "0ab432693e8f48ecfa778b00780685a6ff7181227034e7a25b7db744169052f5",
+    "packages/health-codec/src/integrations/bhaptics/device.ts": "9e10bcd5a0c5c5bcc74b7d07ac92f8cc993819af99a0c383c68b648e2adfa84b",
+    "packages/health-codec/src/integrations/bhaptics/source.json": "336cb51de2ac9640d962b1c8e2f34470b791bf054b37fe946749cfcf2f086a19",
+    "packages/health-codec/src/integrations/bhaptics/integration.json": "bfb52604a767c1150d5946f86dc12c41f38c5cac3dd022cd9b0cf89c70171d1e",
+    "packages/health-codec/src/integrations/bhaptics/README.md": "f7c5025798b91813f9ee8e380962ecb8e26c294df939c51a592752039d13c46e",
+    "packages/health-codec/src/integrations/bhaptics/NOTICE": "59e0732073ba9b4c966b7cf7d029f9234c5a7d1063e59b085e4f563d68d026af",
+    "packages/health-codec/tests/bhaptics.test.mjs": "72b9c18718e072769eff096025d2ef570fdfd068d939dcf933824efc6317d5bd",
+    "packages/health-codec/tests/fixtures/bhaptics.mjs": "fb7be13efd8db8ae09409038085037d1033edf3c1c7ada9e60943bc56e3fccd8",
+    "packages/health-codec/tests/bhaptics-proof.mjs": "a459f1def19164acf3f84769eec477b3184efe6d7d4fc0b78541a2f3fb5f9222",
+    "packages/health-codec/tests/bhaptics-installed.mjs": "ffab60cb7ab6bbec31c42ed3e8eaf4d428514fb8a4f6f3ac6d070f748b9f06dd",
+    "packages/health-codec-node/tests/bhaptics-types.ts": "7146e80e9b9e5accde7a9d9252e2c99a5eef846851036dffff501538562e3263"
+  },
+  "implementationRefs": [
+    "packages/health-codec/BHAPTICS.md",
+    "packages/health-codec/README.md",
+    "packages/health-codec/package.json",
+    "packages/health-codec/scripts/build.mjs",
+    "packages/health-codec/scripts/check-package.mjs",
+    "packages/health-codec/scripts/check-bhaptics.mjs",
+    "packages/health-codec/scripts/check-bhaptics-sdk.mjs",
+    "packages/health-codec/scripts/check-bhaptics-browser.mjs",
+    "packages/health-codec/scripts/check-bhaptics-installed.mjs",
+    "packages/health-codec/src/local/bhaptics.ts",
+    "packages/health-codec/assets/icons/bhaptics.svg",
+    "packages/health-codec/src/integrations/bhaptics/types.ts",
+    "packages/health-codec/src/integrations/bhaptics/input.ts",
+    "packages/health-codec/src/integrations/bhaptics/client.ts",
+    "packages/health-codec/src/integrations/bhaptics/device.ts",
+    "packages/health-codec/src/integrations/bhaptics/source.json",
+    "packages/health-codec/src/integrations/bhaptics/integration.json",
+    "packages/health-codec/src/integrations/bhaptics/README.md",
+    "packages/health-codec/src/integrations/bhaptics/NOTICE",
+    "packages/health-codec/tests/bhaptics.test.mjs",
+    "packages/health-codec/tests/fixtures/bhaptics.mjs",
+    "packages/health-codec/tests/bhaptics-proof.mjs",
+    "packages/health-codec/tests/bhaptics-installed.mjs",
+    "packages/health-codec-node/tests/bhaptics-types.ts"
+  ],
+  "remaining": [
+    "Actual licensed SDK/Player connection and physical model/browser/firmware acceptance:priority1,last",
+    "App-owned cross-process/realm resource coordination and authorized server deployment",
+    "Native-only DK3 frequency until authoritative range/units/model contract;no fabricated common frequency wrapper",
+    "Inventory does not establish model motor layout or MAC/index mapping;application assertions required"
+  ]
+}
