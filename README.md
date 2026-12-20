@@ -1,10 +1,32 @@
-# health-codec
+<h1 align="center">health-codec</h1>
 
-JavaScript and TypeScript drivers for health devices, recordings and cloud services.
+<p align="center">
+  Stream live sensor data, read recordings and connect health accounts<br>
+  through one JavaScript and TypeScript API.
+</p>
 
-[Find a driver](packages/health-codec/src/integrations/README.md) · [Quick start](packages/health-codec/QUICKSTART.md) · [Recipes](packages/health-codec/RECIPES.md) · [Support and testing](packages/health-codec/SUPPORT.md) · [Distributions](packages/README.md)
+<p align="center">
+  <a href="packages/health-codec/src/integrations/README.md"><strong>Find a driver</strong></a> &nbsp;·&nbsp;
+  <a href="packages/health-codec/QUICKSTART.md"><strong>Quick start</strong></a> &nbsp;·&nbsp;
+  <a href="packages/health-codec/RECIPES.md">Recipes</a> &nbsp;·&nbsp;
+  <a href="#how-it-works">How it works</a> &nbsp;·&nbsp;
+  <a href="packages/README.md">Packages</a> &nbsp;·&nbsp;
+  <a href="#get-involved">Get involved</a>
+</p>
+
+<p align="center">
+  <a href="packages/health-codec/RECIPES.md#browser-bluetooth-heart-rate-strap"><img src="packages/health-codec/assets/icons/bluetooth.svg" width="30" alt="Bluetooth heart-rate strap"></a> &nbsp;
+  <a href="packages/health-codec/RECIPES.md#usb-serial-with-worker-decoding"><img src="packages/health-codec/assets/icons/serial.svg" width="30" alt="USB serial"></a> &nbsp;
+  <a href="packages/health-codec/RECIPES.md#native-brainflow-board"><img src="packages/health-codec/assets/icons/brainflow.svg" width="30" alt="BrainFlow"></a> &nbsp;
+  <a href="packages/health-codec/RECIPES.md#native-lsl-inlet"><img src="packages/health-codec/assets/icons/lsl.svg" width="30" alt="Lab Streaming Layer"></a> &nbsp;
+  <a href="packages/health-codec/RECIPES.md#cloud-oauth-refresh-polling-and-reads"><img src="packages/health-codec/assets/icons/google-health-cloud.svg" width="30" alt="Cloud accounts"></a> &nbsp;
+  <a href="packages/health-codec/RECIPES.md#recording-workers-and-finite-playback"><img src="packages/health-codec/assets/icons/recording-files.svg" width="30" alt="Recording playback"></a> &nbsp;
+  <a href="packages/health-codec/RECIPES.md#filters-processing-workers-and-charting"><img src="packages/health-codec/assets/icons/gpu-chart.svg" width="30" alt="Filters and charts"></a>
+</p>
 
 ## Drivers
+
+Browse **200 entries** across device families, protocols, file formats and services. **194** have code you can import. The other **6** document access requirements. Check the [support table](packages/health-codec/SUPPORT.md) for hardware tests, simulated results and known limits.
 
 | Area | Browse |
 | --- | --- |
@@ -15,6 +37,53 @@ JavaScript and TypeScript drivers for health devices, recordings and cloud servi
 | Medical systems | [Clinical and laboratory](packages/health-codec/src/integrations/README.md#clinical-and-laboratory) · [Imaging and ultrasound](packages/health-codec/src/integrations/README.md#imaging-and-ultrasound) |
 | Data | [Streams and recordings](packages/health-codec/src/integrations/README.md#streams-and-recordings) · [LSL](packages/health-codec/src/integrations/lsl/README.md) · [BrainFlow](packages/health-codec/src/integrations/brainflow/README.md) · [Signal processing](packages/dynamic-signal-filter/README.md) |
 
+## How it works
+
+Import just the drivers you need and give each one a name. Your app uses the same [device API](packages/health-codec/DEVICE-ACCESS.md) to start a driver and ask for readings. Each driver handles its own setup, from picking a Bluetooth device to signing in to a cloud account.
+
+### Read a heart-rate strap
+
+In a browser with Web Bluetooth, call `readHeartRate` from a Connect button and pass the current user's ID.
+
+```js
+import { createHealthApi } from 'health-codec/api'
+import { heartRateDevice } from 'health-codec/api/local/heart-rate'
+
+async function readHeartRate(targetUserId) {
+  const health = createHealthApi({ strap: heartRateDevice() })
+  try {
+    const strap = await health.start('strap', {
+      targetUserId, connectionId: crypto.randomUUID()
+    })
+    return await strap.getHeartRate()
+  } finally {
+    await health.close()
+  }
+}
+```
+
+For a [live feed](packages/health-codec/RECIPES.md#browser-bluetooth-heart-rate-strap), use `strap.stream('heartRate')`. The driver's own methods are available through `strap.api`.
+
+### Core and optional packages
+
+| Package | What it does |
+| --- | --- |
+| [Core](packages/health-codec/README.md) (`health-codec`) | Runs in browsers and Node.js. Provides the shared API, decodes readings, reads files, filters signals and talks to cloud services. Supported browsers can also connect over Bluetooth or serial. |
+| [Node add-on](packages/health-codec-node/README.md) (`health-codec-node`) | Lets a computer use native libraries like LSL and BrainFlow, receive TCP or UDP data, and share readings with other apps over HTTP or WebSocket. |
+| [Phone and watch packages](packages/README.md) | Connect to mobile Bluetooth through Capacitor, read HealthKit or Health Connect, or collect data on Wear OS and Zepp watches. |
+
+A [Bluetooth strap](packages/health-codec/RECIPES.md#browser-bluetooth-heart-rate-strap) can send readings straight to a browser running Core. For [EEG over LSL](packages/health-codec/RECIPES.md#native-lsl-inlet), the computer receiving the EEG runs Core, the Node add-on and liblsl. It can [forward the stream](packages/health-codec/RECIPES.md#browser-binary-gateway-to-lsl-or-brainflow) to a browser that only needs Core.
+
 ## Development
 
 [Build and verify](CONTRIBUTING.md) · [Device API](packages/health-codec/DEVICE-ACCESS.md) · [Typed methods](packages/health-codec/DEVICE-ACCESS-COVERAGE.md) · [Optional backends](packages/health-codec/BACKENDS.md) · [Server and workers](packages/health-codec/SERVER.md) · [Catalog JSON](packages/health-codec/integration-catalog.json)
+
+## Get involved
+
+**Have a device you can test?** We'd love to hear how it works. Even a quick report that a particular model connects, streams and reconnects helps the next person choosing hardware.
+
+- **Test a driver.** Open an issue with the model, firmware, operating system, connection method and what happened. Leave out personal readings and credentials.
+- **Share a working example.** A short script that reads one sensor or opens one recording makes a useful recipe.
+- **Add or improve a driver.** Start with the [contributor guide](CONTRIBUTING.md#add-or-edit-a-driver) and send a pull request.
+
+If you're building something with health-codec, tell us what you're working on and where you'd like to collaborate.
