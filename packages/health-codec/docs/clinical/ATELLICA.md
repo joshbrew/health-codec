@@ -1,5 +1,24 @@
 # Atellica laboratory reports
 
+<!-- guide navigation -->
+[All guides](../README.md) · [Drivers](../../src/integrations/README.md) · [Examples](../../examples/README.md) · [API reference](../api/API.md)
+
+**Driver setup** · [Siemens Atellica Rev12 ASTM laboratory reports](../../src/integrations/atellica/README.md)
+
+**External resources** · [Siemens interface manual](https://doclib.siemens-healthineers.com/rest/v1/view?document-id=1086358)
+
+<details>
+<summary>On this page</summary>
+
+- [Few-line common workflow](#few-line-common-workflow)
+- [Browser, mirror and worker use](#browser-mirror-and-worker-use)
+- [Typed native records](#typed-native-records)
+- [Native semantics](#native-semantics)
+- [Bounds, raw access and acceptance](#bounds-raw-access-and-acceptance)
+
+</details>
+<!-- end guide navigation -->
+
 Independent **receive-only ASTM** projection from Siemens **Atellica Solution LIS Interface Guide, 11312743 Rev.12, 2024-11**. [Manufacturer document](https://doclib.siemens-healthineers.com/rest/v1/view?document-id=1086358). Public import: `health-codec/clinical/atellica`. [Field inventory](../../src/integrations/atellica/fields.json) · [Coverage/source evidence](../../evidence/coverage/atellica-coverage.json) · [Shared ASTM transport and records](ASTM.md).
 
 This supplies 13 native record kinds and 73 named field mappings with editor hints, complete original records/bytes and a single `getEvents()`/`stream('events')` cursor. Source-specific result values and timestamps remain native text. It does not implement order downloads, queries, assay controls, calibration commands or the guide's separate HL7/IHE-LAW vendor profile. Existing generic HL7 support remains a separate boundary. Physical Atellica Solution/CI, configured LIS and site/clinical acceptance remain pending.
@@ -109,21 +128,21 @@ This route uses Node built-ins only. No Siemens/vendor SDK, Python, FFI, databas
 
 Every record has a discriminating `kind`, concrete `native` fields, its original `record` and a message-local `parentRecordIndex`. Each named field is an `AstmField` with exact `raw`, `state` and escaped `repetitions`/components. Null/empty/delete/absent states and every unknown extra field remain available. The [original factual mapping](../../src/integrations/atellica/fields.json) is the authority; `scripts/generate-atellica-types.mjs` generates interfaces and the runtime position map from it. Native protocol field numbering is one-based.
 
-| Kind                       | Native positions retained with named hints                                                                                                                                           |
+| Kind | Native positions retained with named hints |
 | -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `header`                   | H2 delimiters; H5/H10 sender/receiver; H12 processing; H13 native version; H14 message date                                                                                          |
-| `patient`                  | P2 sequence; P3/P4 identifiers; P6 name; P8 birth date; P9 sex; P14 physician; P15 species; P25 status; P26 location                                                                 |
-| `order`                    | O2 sequence; O3 sample/rack/position; O5 repeated tests/dilutions/replicates; O6 priority; O7/O8 dates; O12 action; O15 received date; O16 specimen; O25 instrument; O26 report type |
-| `result`                   | R2 sequence; R3 test/aspect/SetID; R4 exact value; R5 units; R6 reference range; R7 flags; R9 status; R11 operators; R13 completed date; R14 system/module                           |
-| `comment`                  | C2 sequence; C3 source; C4 code/text including QCINFO/CALINFO/flags; C5 type                                                                                                         |
-| `query`                    | Q2 sequence; Q3/Q4 criteria; Q5 tests; Q6 time-limit nature; Q7/Q8 date criteria; Q13 request status                                                                                 |
-| `manufacturer-order`       | M2 sequence; M3 SHD/CEN:NG/V1/O; M4 QC control name; M5 QC control lot                                                                                                               |
-| `manufacturer-calibration` | Same M3 signature under a calibration order; M4 calibration lot; M5 calibrator; M6 reagent lot; M7 reagent pack; M8 expiry                                                           |
-| `manufacturer-assay`       | SHD/CEN:NG/V1/S; M4 test; M5 specimen; M6 observed ENABLE/DISABLE; M7 instrument                                                                                                     |
-| `manufacturer-diagnostic`  | SHD/CEN:NG/V1/T; M4 native escaped diagnostic bytes                                                                                                                                  |
-| `manufacturer-unknown`     | Sequence/identifier plus every original field; no guessed vendor extension meaning                                                                                                   |
-| `termination`              | L2 sequence; L3 native completion/error/query status                                                                                                                                 |
-| `unknown`                  | Original record/type/fields/bytes, including null records                                                                                                                            |
+| `header` | H2 delimiters; H5/H10 sender/receiver; H12 processing; H13 native version; H14 message date |
+| `patient` | P2 sequence; P3/P4 identifiers; P6 name; P8 birth date; P9 sex; P14 physician; P15 species; P25 status; P26 location |
+| `order` | O2 sequence; O3 sample/rack/position; O5 repeated tests/dilutions/replicates; O6 priority; O7/O8 dates; O12 action; O15 received date; O16 specimen; O25 instrument; O26 report type |
+| `result` | R2 sequence; R3 test/aspect/SetID; R4 exact value; R5 units; R6 reference range; R7 flags; R9 status; R11 operators; R13 completed date; R14 system/module |
+| `comment` | C2 sequence; C3 source; C4 code/text including QCINFO/CALINFO/flags; C5 type |
+| `query` | Q2 sequence; Q3/Q4 criteria; Q5 tests; Q6 time-limit nature; Q7/Q8 date criteria; Q13 request status |
+| `manufacturer-order` | M2 sequence; M3 SHD/CEN:NG/V1/O; M4 QC control name; M5 QC control lot |
+| `manufacturer-calibration` | Same M3 signature under a calibration order; M4 calibration lot; M5 calibrator; M6 reagent lot; M7 reagent pack; M8 expiry |
+| `manufacturer-assay` | SHD/CEN:NG/V1/S; M4 test; M5 specimen; M6 observed ENABLE/DISABLE; M7 instrument |
+| `manufacturer-diagnostic` | SHD/CEN:NG/V1/T; M4 native escaped diagnostic bytes |
+| `manufacturer-unknown` | Sequence/identifier plus every original field; no guessed vendor extension meaning |
+| `termination` | L2 sequence; L3 native completion/error/query status |
+| `unknown` | Original record/type/fields/bytes, including null records |
 
 Manufacturer O records are ambiguous without order context: Q in outgoing O12 selects QC, C selects calibration. Both or neither leave the manufacturer record unclassified rather than relabeling reagent lots as QC names. Unknown vendor signatures remain opaque. Recognized assay/diagnostic records reset patient/order context. An unknown non-null record is a scope barrier; a later result cannot be silently attached to the preceding specimen. Result records without a known patient/order context fail, while native unknown records remain inspectable when no unsafe result follows.
 
@@ -141,7 +160,7 @@ The source's older diagrams, newer frame-size sections and diagnostic examples h
 
 ## Bounds, raw access and acceptance
 
-Shared frame/record/message/transport limits are documented in [ASTM.md](ASTM.md#demand-workers-and-limits). Atellica adds one complete-message deadline (default 15s, maximum 5min) that intermediate frames cannot reset, at most 4096 retained frame references (maximum 65536) and an 8MiB full-native-frame byte budget (maximum 32MiB). Coalesced following messages remain as a bounded accepted-frame suffix until the next pull. No following application message is prefetched into a result queue. Hot buffered streams periodically yield while active.
+Shared frame/record/message/transport limits are documented in [ASTM.md](ASTM.md#demand-workers-and-limits). Atellica adds one complete-message deadline (default 15s, maximum 5min) that intermediate frames cannot reset, at most 4096 retained frame references (maximum 65536) and an 8 MiB full-native-frame byte budget (maximum 32 MiB). Coalesced following messages remain as a bounded accepted-frame suffix until the next pull. No following application message is prefetched into a result queue. Hot buffered streams periodically yield while active.
 
 `rawMessage.raw` is the exact H…L application message. `frames` contains complete checked native frames that contributed to it; **a shared frame may also contain neighboring messages or subjects**. These raw frames are for an authorized whole-feed consumer, not a patient-filtered export. Structural patient/order indices do not create row-level authorization. Use explicitly authorized upstream middleware/filtering when the application must expose narrower data.
 

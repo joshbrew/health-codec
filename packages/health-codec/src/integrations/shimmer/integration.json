@@ -5,6 +5,10 @@
   "kind": "integration",
   "guide": "../../../docs/biofeedback/SHIMMER.md",
   "quickStart": {"task":"Collect heart, motion or skin conductance samples","needs":"Use BrainFlow for Shimmer3 or supply a compatible SDK connection for your model."},
+  "resources": {
+    "BrainFlow boards": "https://brainflow.readthedocs.io/en/stable/SupportedBoards.html",
+    "Board implementation": "https://github.com/brainflow-dev/brainflow/blob/5.23.0/src/board_controller/shimmer/shimmer3.cpp"
+  },
   "routes": [
     {
       "kind": "native",

@@ -5,6 +5,9 @@
   "kind": "integration",
   "guide": "../../../docs/optical/MOXY-AUDIT.md",
   "quickStart": {"task":"Collect muscle oxygen readings from a Moxy feed","needs":"Use the supported Rev A converter and choose the sensor’s channel number and serial port."},
+  "resources": {
+    "Moxy manual": "https://my.moxymonitor.com/hubfs/Software/Moxy5%20Owners%20Manual-Rev%203.pdf"
+  },
   "routes": [
     {
       "kind": "codec",

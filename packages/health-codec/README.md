@@ -1,11 +1,14 @@
 # health-codec
 
-[Quick start](docs/start/QUICKSTART.md) · [Application examples](examples/README.md) · [Find a driver](src/integrations/README.md) · [All guides](docs/README.md)
+[Quick start](docs/start/QUICKSTART.md) · [API reference](docs/api/API.md) · [Application examples](examples/README.md) · [Find a driver](src/integrations/README.md) · [All guides](docs/README.md)
 
-The shared API starts and closes devices, handles read results and delivers samples. Each driver defines its setup arguments, available metrics, data fields and native methods. See [what changes when you switch devices](examples/README.md#what-changes-when-you-switch-devices).
+[Read your first recording](docs/start/QUICKSTART.md) with [Node.js](https://nodejs.org/en/download). You can use the sample data without a device or account.
+
+To connect your own device, find its driver below. The driver page includes install commands, product or protocol links, examples and TypeScript types.
 
 | Start with | Guides |
 | --- | --- |
+| Connect and read | [Show live heart rate](docs/api/DEVICE-ACCESS.md) · [Collect batches](docs/api/RECORDING.md) · [Understand the result](docs/api/API.md#one-authoritative-data-model) |
 | Build an app | [Offline demos](examples/README.md#try-it-offline) · [Recipes](docs/start/RECIPES.md) · [Install a backend](docs/start/BACKENDS.md) |
 | Choose a device | [Support table](docs/reference/SUPPORT.md) · [Factory imports](docs/reference/DEVICE-ACCESS-COVERAGE.md) |
 

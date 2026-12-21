@@ -5,6 +5,9 @@
   "kind": "integration",
   "guide": "../../../docs/eeg/AAVAA.md",
   "quickStart": {"task":"Decode AAVAA electrical signals and event messages","needs":"Your app connects to the hardware and forwards V3 notification bytes."},
+  "resources": {
+    "BrainFlow decoder reference": "https://github.com/brainflow-dev/brainflow/blob/7994b54b4ee23898456d96446dc7e51ebfa18840/src/board_controller/aavaa/aavaa_v3.cpp"
+  },
   "routes": [
     {
       "kind": "codec",

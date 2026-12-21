@@ -2,9 +2,11 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#eeg-and-brain-interfaces) · [API reference and types](#api-reference-and-types) · [Guide](../../../docs/eeg/TMSI.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
+[All drivers](../README.md) / [EEG and brain interfaces](../README.md#eeg-and-brain-interfaces) · [Detailed guide](../../../docs/eeg/TMSI.md) · [API reference and types](#api-reference-and-types)
 
 **Read selected SAGA or APEX signal channels.** Choose a published LSL stream, samples from your app or a host with the TMSi SDK.
+
+**External resources** · [TMSi Python interface](https://gitlab.com/tmsi/tmsi-python-interface/-/tree/a681b36e4ba7eb8c64a78453f740fad654dc1627)
 
 <details>
 <summary>Supported formats and testing limits</summary>
@@ -12,6 +14,8 @@
 SAGA/APEX LSL, supplied SampleData, raw C acquisition/controls/cards
 
 Actual liblsl, synthetic C descriptors and worker proofs. SDK/platform, physical models, stored layouts and device acceptance pending.
+
+[Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 </details>
 
@@ -1220,12 +1224,12 @@ APEX raw C acquisition is now implemented alongside SAGA. See [TMSI-APEX.md](../
 
 The [SAGA](../../../docs/eeg/TMSI-SAGA.md) and [APEX](../../../docs/eeg/TMSI-APEX.md) direct C routes supply
 isolated native acquisition and read-only diagnostics separately from this LSL
-publisher profile. The selected public SDK baseline is complete,3/3 steps;
+publisher profile. The selected public SDK baseline is complete, 3/3 steps;
 see the [final audit](../../../docs/eeg/TMSI-AUDIT.md) for exact coverage and physical gates.
 
 The separate [SDK SampleData route](../../../docs/eeg/TMSI-SDK.md) adds owned Float64 data,
 complete channel-rate metadata and scalar/complex impedance from an explicit
-host provider. Direct C acquisition,explicit controls and native card access
+host provider. Direct C acquisition, explicit controls and native card access
 are also implemented. This guide describes the LSL route.
 
 The independent `health-codec/local/tmsi` profile reads the published TMSi Python Interface **5.3.0.0 LSL writer schema**. `health-codec-node/tmsi` adds a small registration for the existing isolated liblsl inlet. It installs or starts neither the TMSi SDK nor its acquisition application. The core adapter, browser worker and HTTP client need no optional backend; selecting the native inlet requires the host's existing liblsl and optional Koffi installation.
@@ -1313,7 +1317,7 @@ The publisher also writes `synchronization/offset_mean` from its `lsl_offset` se
 
 ## Bounds and shared lifecycle
 
-Core profile: maximum 256 total source rows, default 4,096/max 65,536 samples per pull, default 262,144/max 1,048,576 aggregate values, and default 8MiB/max 64MiB retained-input/owned-output byte ceilings checked separately. Full XML is at most 32,768 characters/65,536 UTF-8 bytes at the core boundary; the existing native inlet has a stricter 32KiB UTF-8 ceiling. It also limits `batchSamples × totalChannels` to 65,536 values. Keep the native batch size within both constraints; `batchSamples:128` fits the 256-row ceiling.
+Core profile: maximum 256 total source rows, default 4,096/max 65,536 samples per pull, default 262,144/max 1,048,576 aggregate values, and default 8 MiB/max 64 MiB retained-input/owned-output byte ceilings checked separately. Full XML is at most 32,768 characters/65,536 UTF-8 bytes at the core boundary; the existing native inlet has a stricter 32 KiB UTF-8 ceiling. It also limits `batchSamples × totalChannels` to 65,536 values. Keep the native batch size within both constraints; `batchSamples:128` fits the 256-row ceiling.
 
 The metadata parser rejects duplicate known scalars, shifted/duplicate/missing indexed channel fields, namespaces, DTD/entities, nested scalar tricks and mismatched UID/source/rate/unit/count declarations. Unknown XML extensions remain in the original XML without executing or interpreting them. Bounds fail visibly; no rows are dropped to fit. Each data pull checks host ownership, full row layout, float32 dtype, source rate/clock, finite timestamps, increasing host sequence and queue evidence before one owned copy. Signal projections share the owned arrays rather than copying a second time.
 
@@ -1335,17 +1339,17 @@ Run the focused core tests with `npm run test:tmsi` after building the core pack
 
 ## Current direct implementation progress
 
-TMSi is complete,3/3 selected implementation steps. The SampleData source,
-SAGA/APEX raw acquisition,explicit management/card access and
+TMSi is complete, 3/3 selected implementation steps. The SampleData source,
+SAGA/APEX raw acquisition, explicit management/card access and
 [final cross-model audit](../../../docs/eeg/TMSI-AUDIT.md) are implemented.
 
 - [SAGA acquisition](../../../docs/eeg/TMSI-SAGA.md) and [APEX acquisition](../../../docs/eeg/TMSI-APEX.md) preserve raw C data separately from converted Python SampleData.
 - [SAGA management](../../../docs/eeg/TMSI-SAGA-MANAGEMENT.md) exposes explicit idle controls and stored downloads requiring a trusted saved layout.
-- [APEX management](../../../docs/eeg/TMSI-APEX-MANAGEMENT.md) exposes explicit pairing/idle controls,driver-global events and downloads using native stored metadata.
+- [APEX management](../../../docs/eeg/TMSI-APEX-MANAGEMENT.md) exposes explicit pairing/idle controls, driver-global events and downloads using native stored metadata.
 
-Native hosts require Python3.11+ and an explicitly supplied trusted library.
+Native hosts require Python 3.11+ and an explicitly supplied trusted library.
 Browser/source codecs require no Python or native backend. Actual installed
-binary/driver/firmware/device/transport acceptance stays priority1,last.
+binary/driver/firmware/device/transport acceptance stays priority 1, last.
 
 <!-- generated API reference -->
 
@@ -1773,3 +1777,5 @@ type Listener = ReturnType<Device['subscribe']>;
 ~~~
 
 </details>
+
+[Back to EEG and brain interfaces](../README.md#eeg-and-brain-interfaces) · [Device API](../../../docs/api/API.md) · [All guides](../../../docs/README.md)

@@ -5,6 +5,11 @@
   "kind": "integration",
   "guide": "../../../docs/home-health/viatom/VIATOM.md",
   "quickStart": {"task":"Read a Wellue ring live or open a supported monitor recording","needs":"Choose your exact model and connection. The first example uses an O2Ring with the oxy2 protocol."},
+  "resources": {
+    "Lepu demo": "https://github.com/viatom-develop/LepuDemo/tree/c6b54051b44bf4cbc106d03477f252e7964a0b5c",
+    "Community O2Ring protocol": "https://github.com/farolone/wellue-o2ring-protocol/tree/b2694237a63f0ae620f11126202d8cfba5c32b45",
+    "Community O2Ring S protocol": "https://github.com/nglessner/o2ring-s-protocol/tree/8a1d60367f79f97af68177242657954b0462963a"
+  },
   "routes": [
     {
       "kind": "bluetooth",

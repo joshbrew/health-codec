@@ -5,6 +5,10 @@
   "kind": "integration",
   "guide": "../../../docs/biofeedback/MOVISENS.md",
   "quickStart": {"task":"Read selected sensor attributes or replay exported measurements","needs":"Have your app supply the Bluetooth data or open the corresponding Unisens files."},
+  "resources": {
+    "Bluetooth protocol": "https://docs.movisens.com/BluetoothLowEnergy/",
+    "GATT library": "https://github.com/movisens/MovisensGattLib/tree/9a681e01287133bbfaba545ba5cb95269ffeec1b"
+  },
   "routes": [
     {
       "kind": "codec",

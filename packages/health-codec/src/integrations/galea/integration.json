@@ -5,6 +5,10 @@
   "kind": "integration",
   "guide": "../../../docs/eeg/GALEA.md",
   "quickStart": {"task":"Compare brain, muscle, eye and motion signals","needs":"Choose the Galea profile in BrainFlow. Use samples from the same packet when comparing channels."},
+  "resources": {
+    "BrainFlow boards": "https://brainflow.readthedocs.io/en/stable/SupportedBoards.html",
+    "Board implementation": "https://github.com/brainflow-dev/brainflow/blob/5.23.0/src/board_controller/openbci/galea.cpp"
+  },
   "routes": [
     {
       "kind": "native",

@@ -5,6 +5,10 @@
   "kind": "integration",
   "guide": "../../../docs/eeg/PIEEG.md",
   "quickStart": {"task":"Read EEG from a PiEEG board","needs":"Use the matching BrainFlow library on the Pi and select the board interface."},
+  "resources": {
+    "BrainFlow boards": "https://brainflow.readthedocs.io/en/stable/SupportedBoards.html",
+    "Board implementation": "https://github.com/brainflow-dev/brainflow/blob/5.23.0/src/board_controller/pieeg/pieeg_board.cpp"
+  },
   "routes": [
     {
       "kind": "native",

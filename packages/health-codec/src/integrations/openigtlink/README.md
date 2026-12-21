@@ -2,9 +2,11 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#imaging-and-ultrasound) · [API reference and types](#api-reference-and-types) · [Guide](../../../docs/imaging/OPENIGTLINK.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
+[All drivers](../README.md) / [Imaging and ultrasound](../README.md#imaging-and-ultrasound) · [Detailed guide](../../../docs/imaging/OPENIGTLINK.md) · [API reference and types](#api-reference-and-types)
 
 **Receive images and position updates from imaging software.** Start the sender and give the Node reader its network address and port.
+
+**External resources** · [OpenIGTLink source](https://github.com/openigtlink/OpenIGTLink/blob/94244fed7051e00cbcd4c341a7d7656be8ac404a/Documents/Protocol/header.md)
 
 <details>
 <summary>Supported formats and testing limits</summary>
@@ -12,6 +14,8 @@
 Read-only IMAGE/TRANSFORM/opaque messages over TCP
 
 Independent CRC/metadata/scalars and owned worker framing. Actual PLUS/Slicer/scanner and encrypted deployment acceptance pending.
+
+[Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 </details>
 
@@ -99,38 +103,38 @@ All messages expose `header`, exact owned `raw`, `body`, type-specific `content`
 
 | Form | Expected fields / interpretation |
 | --- | --- |
-| Header | Version1 or2, native ASCII type/device name, exact body size and CRC64 |
-| Timestamp | `{raw:bigint, seconds:number, fraction:number, used:boolean}`;32-bit seconds/fraction retained; zero marks unused. No Date conversion, clock correction or synchronization claim |
+| Header | Version 1 or 2, native ASCII type/device name, exact body size and CRC64 |
+| Timestamp | `{raw:bigint, seconds:number, fraction:number, used:boolean}`; 32-bit seconds/fraction retained; zero marks unused. No Date conversion, clock correction or synchronization claim |
 | Header1 | Protocol1/2 body content, without an extended header |
 | Header2 | Protocol3 extended header, content, metadata header and key/value payload; header and protocol version are distinct concepts |
 | Extended header | Declared size, metadata sizes, message ID, full original extended-header bytes (including extra bytes), metadata-header bytes |
 | Metadata | Ordered `{key, encoding, keyBytes, valueBytes}` entries; duplicate keys and unknown MIBenum value encodings survive. No implicit text decoding or map collapse |
-| IMAGE | `kind:'image'`, image-body version1, scalar code/name, component count, pixel endian, RAS/LPS, full dimensions,12 native matrix floats, subvolume offset/size, raw pixel view and scalar value count |
-| TRANSFORM | `kind:'transform'`, exact48-byte body and12 native network-order matrix floats. No coordinate-system flag, tool frame, registration or patient association is invented |
+| IMAGE | `kind:'image'`, image-body version 1, scalar code/name, component count, pixel endian, RAS/LPS, full dimensions, 12 native matrix floats, subvolume offset/size, raw pixel view and scalar value count |
+| TRANSFORM | `kind:'transform'`, exact48-byte body and 12 native network-order matrix floats. No coordinate-system flag, tool frame, registration or patient association is invented |
 | Other types | `kind:'unknown'`, validated envelope/CRC/metadata plus exact opaque content. No guessed status/control/tracking decoder or command execution |
 
-IMAGE supports all eight declared scalar codes:2/int8,3/uint8,4/int16,5/uint16,6/int32,7/uint32,10/float32,11/float64. Header numerics are big-endian; pixel endian is separately1/big or2/little. Components remain fully interleaved. Two components are not automatically a complex MRI sample, and three/four components are not automatically RGB/RGBA. Raw pixel count must exactly match subvolume dimensions × components × scalar width. Dimensions are positive, and subvolume bounds must fit the full declared size. No full-volume allocation or assembly occurs for partial updates.
+IMAGE supports all eight declared scalar codes:2/int8, 3/uint8, 4/int16, 5/uint16, 6/int32, 7/uint32, 10/float32, 11/float64. Header numerics are big-endian; pixel endian is separately1/big or 2/little. Components remain fully interleaved. Two components are not automatically a complex MRI sample, and three/four components are not automatically RGB/RGBA. Raw pixel count must exactly match subvolume dimensions × components × scalar width. Dimensions are positive, and subvolume bounds must fit the full declared size. No full-volume allocation or assembly occurs for partial updates.
 
-`matrixColumnTriplets` preserves the12 floats in wire order: three axis triplets followed by the native position triplet. The IMAGE documentation describes the position as image center; source helper terminology also uses origin. No voxel-corner origin, DICOM orientation transform, RAS/LPS flip, orthonormalization, spacing normalization, calibration or registration is derived. Native NaN/Infinity geometry survives and is not asserted to be usable geometry. TRANSFORM likewise retains its column triplets without assigning an unstated coordinate convention. A host must audit the actual sender's geometry contract.
+`matrixColumnTriplets` preserves the 12 floats in wire order: three axis triplets followed by the native position triplet. The IMAGE documentation describes the position as image center; source helper terminology also uses origin. No voxel-corner origin, DICOM orientation transform, RAS/LPS flip, orthonormalization, spacing normalization, calibration or registration is derived. Native NaN/Infinity geometry survives and is not asserted to be usable geometry. TRANSFORM likewise retains its column triplets without assigning an unstated coordinate convention. A host must audit the actual sender's geometry contract.
 
 `openIgtPixelValues(image)` is an explicit conversion to a **new** native-order typed array. Matching byte order uses one bulk byte copy; other byte order uses a bounded byte swap, preserving exceptional float bit patterns. It does not modify the wire pixels, rescale intensities, calculate MRI magnitude/phase, beamform ultrasound RF/IQ, interpolate volumes or render images. Keeping raw pixels avoids this allocation entirely.
 
 ## Integrity, memory and compute boundaries
 
-CRC64/ECMA-182 is always checked across the entire declared body, including protocol3 extended/metadata bytes. `openIgtCrc64(body)` exposes the same checksum (maximum256MiB). It uses a lazily built2KiB table and two32-bit lanes, with no per-byte BigInt allocation. A checksum verifies transport integrity, not sender authentication. Unsupported header/body versions, inconsistent metadata layouts and native scalar/geometry flags fail explicitly.
+CRC64/ECMA-182 is always checked across the entire declared body, including protocol3 extended/metadata bytes. `openIgtCrc64(body)` exposes the same checksum (maximum 256 MiB). It uses a lazily built2 KiB table and two32-bit lanes, with no per-byte BigInt allocation. A checksum verifies transport integrity, not sender authentication. Unsupported header/body versions, inconsistent metadata layouts and native scalar/geometry flags fail explicitly.
 
 | Limit | Default | Range / behavior |
 | --- | --- | --- |
-| Body |64MiB|0–256MiB; uint64 checked before allocation/Number conversion |
-| Input chunk |1MiB core /64KiB Node|1byte–16MiB |
-| Completed messages per push |64|1–4096; further bytes after the quota fail capacity |
-| Metadata entries |256|0–4096 |
-| Metadata header + data |1MiB|0–16MiB |
-| Node native buffering |1MiB|64KiB–16MiB; inherited byte-port backpressure/overflow checks |
-| Connect deadline |10s|1ms–300s |
-| Active read inactivity |30s|1ms–300s |
-| Partial-frame active network wait |30s|1ms–300s,cumulative; trickling bytes do not restart it |
-| Close confirmation |2s|1ms–30s; `forced:true` means unconfirmed native cleanup |
+| Body | 64 MiB | 0–256 MiB; uint64 checked before allocation/Number conversion |
+| Input chunk | 1 MiB core /64 KiB Node | 1 byte–16 MiB |
+| Completed messages per push | 64 | 1–4096; further bytes after the quota fail capacity |
+| Metadata entries | 256 | 0–4096 |
+| Metadata header + data | 1 MiB | 0–16 MiB |
+| Node native buffering | 1 MiB | 64 KiB–16 MiB; inherited byte-port backpressure/overflow checks |
+| Connect deadline | 10s | 1 ms–300s |
+| Active read inactivity | 30s | 1 ms–300s |
+| Partial-frame active network wait | 30s | 1 ms–300s, cumulative; trickling bytes do not restart it |
+| Close confirmation | 2s | 1 ms–30s; `forced:true` means unconfirmed native cleanup |
 
 The framer reserves the bounded whole frame after its valid header arrives; a peer can therefore reserve its configured body ceiling before sending the full body. Choose per-peer budgets and connection counts for your workload. Only one frame is assembled at a time; completed batches are bounded by input size/prior partial frame and message quota. Outputs retained by your application, parsed geometry, optional converted pixels, native/kernel buffers and worker-transfer ownership add their own memory costs. This is not arbitrary-size image streaming with constant memory.
 
@@ -146,7 +150,7 @@ Run `node packages/health-codec-node/examples/openigtlink-demo.mjs`. A finite lo
 
 Use the same ownership pattern for a sustained gateway. Transfer `message.raw.buffer` once when sending a decoded message to another worker/UI: raw/body/content/pixels/metadata share that storage. Geometry arrays are small separate buffers; do not transfer the same raw buffer multiple times or use the detached sender's views. Pixel conversion/filtering/reconstruction should be selected explicitly in the worker that owns the buffers. No image renderer or GPU backend is imported by this codec.
 
-Validation uses37 independently generated Python-stdlib packets, a known CRC check vector and independent bit-at-a-time CRC fixture,22 codec tests and12 actual TCP/worker tests. All scalar/endian/header variants, raw/metadata ownership (including >64KiB metadata), malformed/bounded frames, every split position, truncation, deadlines and cancellation are checked. Strict public consumers check image/transform/opaque discrimination. Physical PLUS/Slicer/scanner compatibility, RF/IQ/k-space access, clinical calibration and maximum sustainable frame rate remain unvalidated.
+Validation uses 37 independently generated Python-stdlib packets, a known CRC check vector and independent bit-at-a-time CRC fixture, 22 codec tests and 12 actual TCP/worker tests. All scalar/endian/header variants, raw/metadata ownership (including >64 KiB metadata), malformed/bounded frames, every split position, truncation, deadlines and cancellation are checked. Strict public consumers check image/transform/opaque discrimination. Physical PLUS/Slicer/scanner compatibility, RF/IQ/k-space access, clinical calibration and maximum sustainable frame rate remain unvalidated.
 
 Audited OpenIGTLink commit `94244fed7051e00cbcd4c341a7d7656be8ac404a`: [header/metadata specification](https://github.com/openigtlink/OpenIGTLink/blob/94244fed7051e00cbcd4c341a7d7656be8ac404a/Documents/Protocol/header.md), [IMAGE](https://github.com/openigtlink/OpenIGTLink/blob/94244fed7051e00cbcd4c341a7d7656be8ac404a/Documents/Protocol/image.md), [TRANSFORM](https://github.com/openigtlink/OpenIGTLink/blob/94244fed7051e00cbcd4c341a7d7656be8ac404a/Documents/Protocol/transform.md) and [reference envelope packing](https://github.com/openigtlink/OpenIGTLink/blob/94244fed7051e00cbcd4c341a7d7656be8ac404a/Source/igtlMessageBase.cxx). Runtime implementation/artwork are independent; no reference source, PLUS/Slicer runtime or vendor binary is bundled. [Machine evidence](../../../evidence/coverage/openigtlink-coverage.json), [route manifest](integration.json).
 
@@ -202,3 +206,5 @@ type Pixels = Awaited<ReturnType<typeof openIgtPixelValues>>;
 
 type Messages = Link['messages'];
 ~~~
+
+[Back to Imaging and ultrasound](../README.md#imaging-and-ultrasound) · [Device API](../../../docs/api/API.md) · [All guides](../../../docs/README.md)

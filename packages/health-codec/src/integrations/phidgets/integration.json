@@ -5,6 +5,9 @@
   "kind": "integration",
   "guide": "../../../docs/sensors/PHIDGETS.md",
   "quickStart": {"task":"Collect measurements from selected USB or network sensor channels","needs":"Install the Phidgets SDK, select the channels and supply the calibration your sensors need."},
+  "resources": {
+    "Phidgets guide": "https://www.phidgets.com/docs/Language_-_JavaScript"
+  },
   "routes": [
     {
       "kind": "native",

@@ -5,6 +5,9 @@
   "kind": "integration",
   "guide": "../../../docs/haptics/META-HAPTICS.md",
   "quickStart": {"task":"Read a haptic clip and prepare it for a controller","needs":"Supply a supported effect file. Playback needs a compatible OpenXR host and controller."},
+  "resources": {
+    "Meta Haptics SDK": "https://github.com/meta/meta-haptics-sdk/tree/41c9dcbe86faafd993244d63510c856b7345e20a"
+  },
   "routes": [
     {
       "kind": "codec",

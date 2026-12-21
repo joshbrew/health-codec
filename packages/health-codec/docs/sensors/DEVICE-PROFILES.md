@@ -1,5 +1,22 @@
 # Independent local device profiles
 
+<!-- guide navigation -->
+[All guides](../README.md) · [Drivers](../../src/integrations/README.md) · [Examples](../../examples/README.md) · [API reference](../api/API.md)
+
+<details>
+<summary>On this page</summary>
+
+- [Quick start: explicit device and streams](#quick-start-explicit-device-and-streams)
+- [Coverage and selection](#coverage-and-selection)
+- [Packet shape, ownership and timing](#packet-shape-ownership-and-timing)
+- [Serial and worker integration](#serial-and-worker-integration)
+- [Firmware contracts and complete data/log notes](#firmware-contracts-and-complete-datalog-notes)
+- [DSP without changing the raw record](#dsp-without-changing-the-raw-record)
+- [References and evidence](#references-and-evidence)
+
+</details>
+<!-- end guide navigation -->
+
 <img src="../../assets/icons/bluetooth.svg" width="30" alt="Bluetooth"> <img src="../../assets/icons/serial.svg" width="30" alt="Serial"> <img src="../../assets/icons/typescript.svg" width="30" alt="JavaScript and TypeScript"> <img src="../../assets/icons/capacitor.svg" width="30" alt="Capacitor">
 
 `health-codec/local/devices` contains independently rebuilt wire codecs and a plain
@@ -350,7 +367,7 @@ and limited to a 20-byte atomic packet.
 
 Ganglion **requires** `ganglionMode`. Choose the delta option for the archived SDK or `'msb-absolute'` for current firmware. The archived
 SDK and current firmware encode incompatible data. The earlier mode needs ID0
-four-channel signed24 reference, then IDs1–100/101–200 hold two four-channel
+four-channel signed 24 reference, then IDs1–100/101–200 hold two four-channel
 18/19-bit deltas with the sign at bit0. Deltas subtract from the preceding sample.
 Any missing packet/changed compression clears the reference and emits explicit
 resync-required status until a new ID0. No chain is continued through a gap.

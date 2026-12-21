@@ -2,9 +2,11 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#health-records-and-fitness-services) · [API reference and types](#api-reference-and-types) · [Guide](../../../docs/health-services/GOOGLE-HEALTH.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
+[All drivers](../README.md) / [Health records and fitness services](../README.md#health-records-and-fitness-services) · [Detailed guide](../../../docs/health-services/GOOGLE-HEALTH.md) · [API reference and types](#api-reference-and-types)
 
 **Look up health records that connected apps and devices have uploaded.** Authorize your Google Health project and the person whose records you want to read.
+
+**External resources** · [Google Health overview](https://developers.google.com/health/about) · [REST reference](https://developers.google.com/health/reference/rest) · [Data types](https://developers.google.com/health/data-types)
 
 <details>
 <summary>Supported formats and testing limits</summary>
@@ -12,6 +14,8 @@
 Google Health v4 and explicit v4beta selection
 
 Typed reads, OAuth, polling and webhook hints fixture-checked. Live project/user/approval and actual device data pending.
+
+[Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 </details>
 
@@ -512,3 +516,5 @@ type Readings = import('health-codec/api').HealthBatchResult<
 
 type Native = Device['api'];
 ~~~
+
+[Back to Health records and fitness services](../README.md#health-records-and-fitness-services) · [Device API](../../../docs/api/API.md) · [All guides](../../../docs/README.md)

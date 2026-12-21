@@ -5,6 +5,10 @@
   "kind": "integration",
   "guide": "../../../docs/wearables/EVIE.md",
   "quickStart": {"task":"Check what access is missing for Evie or EvieMED","needs":"A verified data format and access agreement are still needed. No direct reader is available."},
+  "resources": {
+    "Evie Ring": "https://eviering.com/products/evie-ring",
+    "iOS app": "https://apps.apple.com/us/app/evie-ring/id1636846759"
+  },
   "routes": [
     {
       "kind": "cloud",

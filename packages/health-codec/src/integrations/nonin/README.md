@@ -1,17 +1,21 @@
-# Nonin OEM III and7500-family serial
+# Nonin OEM III and 7500-family serial
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#home-health-and-sleep) · [API reference and types](#api-reference-and-types) · [Guide](../../../docs/home-health/NONIN.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
+[All drivers](../README.md) / [Home health and sleep](../README.md#home-health-and-sleep) · [Detailed guide](../../../docs/home-health/NONIN.md) · [API reference and types](#api-reference-and-types)
 
 **Read oxygen, pulse and signal quality messages.** Match the model and serial output format before choosing the reader.
+
+**External resources** · [OEM specification](https://www.nonin.com/wp-content/uploads/2018/09/OEM-III-Module-Specifications.pdf) · [Model 7500 manual](https://www.nonin.com/wp-content/uploads/7500-English.pdf)
 
 <details>
 <summary>Supported formats and testing limits</summary>
 
-OEM III formats 1/2/7,7500-family serial and explicit TCP bridge
+OEM III formats 1/2/7, 7500-family serial and explicit TCP bridge
 
 Independent readonly packets/quality and worker/reference checks. Exact hardware, firmware and UART acceptance pending.
+
+[Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 </details>
 
@@ -362,11 +366,11 @@ The ASCII factory is `nonin7500Device` from the same public import;no OEM missin
 
 <img src="../../../assets/icons/nonin.svg" width="28" height="28" alt="Pulse oximetry waveform"> Independent, read-only decoding of the **OEM III 4518-001-10 Rev J** serial formats **1, 2 and 7**. Source: [Nonin's manufacturer specification](https://www.nonin.com/wp-content/uploads/2018/09/OEM-III-Module-Specifications.pdf), pages 6–9. [Machine-readable scope and evidence](../../../evidence/coverage/nonin-coverage.json).
 
-| Selected external UART format | Pulse / SpO2                                                                | PPG                                           | Integrity                                        |
+| Selected external UART format | Pulse / SpO2 | PPG | Integrity |
 | ----------------------------- | --------------------------------------------------------------------------- | --------------------------------------------- | ------------------------------------------------ |
-| `1`                           | Standard four-beat readings; three bytes, nominal 1 packet/s                | Absent; no `getPpg()`                         | Framing only; no checksum                        |
-| `2`                           | Standard/display four/eight-beat pulse and SpO2; fast and beat-to-beat SpO2 | 25 vendor-compressed 8-bit values/packet      | Every frame checksum and whole-packet SYNC phase |
-| `7`                           | Same named measurement families as format 2                                 | 25 unsigned 16-bit vendor pleth values/packet | Every frame checksum and whole-packet SYNC phase |
+| `1` | Standard four-beat readings; three bytes, nominal 1 packet/s | Absent; no `getPpg()` | Framing only; no checksum |
+| `2` | Standard/display four/eight-beat pulse and SpO2; fast and beat-to-beat SpO2 | 25 vendor-compressed 8-bit values/packet | Every frame checksum and whole-packet SYNC phase |
+| `7` | Same named measurement families as format 2 | 25 unsigned 16-bit vendor pleth values/packet | Every frame checksum and whole-packet SYNC phase |
 
 These are external device wire modes. Applications receive the existing authoritative `data`/`raw` model, with native tools under `.api`; there is no second internal format, compatibility alias or new persistence codec. Use `health-codec/rpc/wire` for exact typed-array transport/persistence.
 
@@ -412,18 +416,18 @@ The `nonin7500Device(model, options)` factory provides typed `getHeartRate`, `ge
 
 `decodeNonin7500Line(model,bytes)` and `createNonin7500Decoder(model,{maxLineBytes})` expose the independent codec. A complete packet is one of:
 
-| Kind      | Typed native output                                                                                           |
+| Kind | Typed native output |
 | --------- | ------------------------------------------------------------------------------------------------------------- |
-| `reading` | `{model,raw,text,integrity,pulseRate,oxygenSaturation,eventMarker,nominalRecordRateHz:1}`                     |
-| `text`    | `{model,raw,text,integrity}`; uninterpreted startup/header/blank text, without inferred identity or date/time |
+| `reading` | `{model,raw,text,integrity,pulseRate,oxygenSaturation,eventMarker,nominalRecordRateHz:1}` |
+| `text` | `{model,raw,text,integrity}`; uninterpreted startup/header/blank text, without inferred identity or date/time |
 
 The reader accepts the documented uppercase SPO2/HR keys in order, preserves exact original ASCII/spacing/CRLF in owned `raw` bytes and keeps each extracted token. Decimal tokens of one to three digits become numbers; zero and values outside the published display ranges remain unchanged. Padding/spacing is accepted without changing the raw line. At-most-three-character nonnumeric/blank tokens remain `interpretation:'uninterpreted-token'` with no `value`. Their spelling is not assigned an undocumented missing-value meaning. Numeric results report `interpretation:'numeric'`, native `%` or `beats/min`, and `inDocumentedRange` against 0..100 or 18..321 respectively. All quantities say `validity:'not-transmitted'`; numeric range does not establish sensor/patient validity. In particular, ASCII 127/511 are **not automatically assigned the OEM binary missing sentinels**. Native averaging, hold behavior and physiological acquisition timestamps are not specified by this ASCII record contract.
 
 `eventMarker` is true only for the native trailing asterisk. `nonin7500Events(batch)` and getEvents use the existing HealthEvent model with code system `nonin:7500:serial` / code `event-marker` and received-line-order sample clock, without sample rate or invented UTC. A live link has no checked EOF, so done is false. Header calendar text remains raw. getEvents waits for a marked reading under the common request deadline/skipped-reading bound. Each getter consumes another line/interval; use `.api.connection().read()` once for a correlated complete native line, marker and both measurements. Header/text lines are available through that native read and are skipped by physiological getters.
 
-One fixed line assembly defaults to 256 bytes including CRLF, configurable 32..4096. Each feed is bounded 1MiB and may pause exactly after a line by returning false from its callback; no decoded-line queue is retained. Restricted ASCII, malformed measurement syntax, overlong tokens/lines, embedded controls and broken CRLF fail visibly and leave the decoder terminal. Unknown short value tokens are retained as uninterpreted values. There is no silent byte repair or checksum claim. A connection joining mid-line can receive an incomplete first text line; raw framing and model identity are not certified by a header match.
+One fixed line assembly defaults to 256 bytes including CRLF, configurable 32..4096. Each feed is bounded 1 MiB and may pause exactly after a line by returning false from its callback; no decoded-line queue is retained. Restricted ASCII, malformed measurement syntax, overlong tokens/lines, embedded controls and broken CRLF fail visibly and leave the decoder terminal. Unknown short value tokens are retained as uninterpreted values. There is no silent byte repair or checksum claim. A connection joining mid-line can receive an incomplete first text line; raw framing and model identity are not certified by a header match.
 
-The shared session keeps one bounded copied host remainder (default 64KiB, allowed32 bytes–1MiB), one consumer lease and one complete-line deadline. Both ASCII and OEM routes now use the **same owner/abort/deadline/close implementation**, preventing either route from taking an already-leased port. Defaults remain 15s per open/complete native line and 2s close; cancellation/forced-close evidence follows the existing lifecycle below. ASCII diagnostics count all accepted lines under acceptedPackets/acceptedLines and separately readingLines/textLines; these are local counters, not a native sequence or packet-loss certificate. Host receipt of the completing chunk is independent from device acquisition time. No background polling, reconnect, CRC, native loss counter or missed whole-line detection is invented.
+The shared session keeps one bounded copied host remainder (default 64 KiB, allowed32 bytes–1 MiB), one consumer lease and one complete-line deadline. Both ASCII and OEM routes now use the **same owner/abort/deadline/close implementation**, preventing either route from taking an already-leased port. Defaults remain 15s per open/complete native line and 2s close; cancellation/forced-close evidence follows the existing lifecycle below. ASCII diagnostics count all accepted lines under acceptedPackets/acceptedLines and separately readingLines/textLines; these are local counters, not a native sequence or packet-loss certificate. Host receipt of the completing chunk is independent from device acquisition time. No background polling, reconnect, CRC, native loss counter or missed whole-line detection is invented.
 
 The optional [7500-family server registration](../../../../health-codec-node/examples/nonin-7500-devices.mjs) uses the existing built-in TCP port and worker/HTTP host. Select the authorized bridge using HEALTH_CODEC_NONIN_HOST/PORT/OWNER/DEVICE and exact MODEL 7500 or 7500FO. The bridge itself must already present the correctly configured serial byte stream. Browser clients receive the same getters and canonical data/raw wire. No Node/vendor SDK, driver, Python, nVISION installation or network endpoint is automatically installed or selected.
 
@@ -514,37 +518,37 @@ Formats 2/7 consist of 25 five-byte frames. Format 2 is `[0x01, status, pleth8, 
 
 Status bit 7 is set. In formats 2/7, bits 6/5/4/3 mean sensor disconnect, artifact, out-of-track and sensor alarm; bits 2+1 jointly encode unspecified/green/red/yellow perfusion. Bit 0 is SYNC. `statuses` preserves **all 25** raw status bytes and their separate flags. Format 1 has a different map: bits 6/5/4/3/2 are disconnect/out-of-track/low perfusion/marginal perfusion/artifact; bits 1+0 carry pulse high bits. It is decoded separately.
 
-| Floating frame number (1-based) | Rev J interpretation                                                |
+| Floating frame number (1-based) | Rev J interpretation |
 | ------------------------------- | ------------------------------------------------------------------- |
-| 1–2                             | Standard four-beat pulse high/low                                   |
-| 3                               | Standard four-beat SpO2                                             |
-| 4                               | Native firmware revision byte                                       |
-| 5–8                             | Reserved; preserved without timer/battery/SmartPoint interpretation |
-| 9                               | Display four-beat SpO2                                              |
-| 10                              | Fast four-beat SpO2, non-slew-limited                               |
-| 11                              | Beat-to-beat SpO2, unaveraged and non-slew-limited                  |
-| 12–13                           | Reserved                                                            |
-| 14–15                           | Standard eight-beat pulse high/low                                  |
-| 16                              | Standard eight-beat SpO2                                            |
-| 17                              | Display eight-beat SpO2                                             |
-| 18–19                           | Reserved                                                            |
-| 20–21                           | Display four-beat pulse high/low                                    |
-| 22–23                           | Display eight-beat pulse high/low                                   |
-| 24–25                           | Reserved                                                            |
+| 1–2 | Standard four-beat pulse high/low |
+| 3 | Standard four-beat SpO2 |
+| 4 | Native firmware revision byte |
+| 5–8 | Reserved; preserved without timer/battery/SmartPoint interpretation |
+| 9 | Display four-beat SpO2 |
+| 10 | Fast four-beat SpO2, non-slew-limited |
+| 11 | Beat-to-beat SpO2, unaveraged and non-slew-limited |
+| 12–13 | Reserved |
+| 14–15 | Standard eight-beat pulse high/low |
+| 16 | Standard eight-beat SpO2 |
+| 17 | Display eight-beat SpO2 |
+| 18–19 | Reserved |
+| 20–21 | Display four-beat pulse high/low |
+| 22–23 | Display eight-beat pulse high/low |
+| 24–25 | Reserved |
 
 The pulse formula is `((high & 3) << 7) | (low & 127)`, **not** a 16-bit concatenation. SpO2 uses `byte & 127`. Missing pulse `511` and SpO2 `127` remain in `value` with `missing: true`; other values are never clamped, replaced with zero or silently dropped. `inDocumentedRange` checks the published pulse display range 18–321 or SpO2 range 0–100, not clinical usability. Unused high bits and every reserved byte remain untouched in `floating` and `raw`.
 
 Standard, display, fast and beat-to-beat values remain separate. In particular, display values can hold previous in-track readings for ten seconds after out-of-track before showing missing. A retained value and a good numeric range do **not** override the packet's quality flags. The adapter does not assert patient validity, smooth a signal, compute HRV, suppress artifacts or turn held values into current observations.
 
-Format 2 samples remain in the vendor's compressed eight-bit representation; no unsupported inverse companding is invented. Format 7 remains unsigned 16-bit native pleth counts. Neither is a calibrated optical channel, volts, percentage modulation or separately identified raw red/infrared sample. The separate OEM III 250Hz digital PPG pin and current HRPO fractional-SpO2 products are outside these UART modes.
+Format 2 samples remain in the vendor's compressed eight-bit representation; no unsupported inverse companding is invented. Format 7 remains unsigned 16-bit native pleth counts. Neither is a calibrated optical channel, volts, percentage modulation or separately identified raw red/infrared sample. The separate OEM III 250 Hz digital PPG pin and current HRPO fractional-SpO2 products are outside these UART modes.
 
 ## Timing, buffering and cleanup
 
 Formats 2/7 carry a published **nominal 75 samples/s**, grouped into three packets/s. `nominalSampleRateHz` is deliberately source metadata, not a reconstructed hardware clock. The payload contains no native loss counter or per-sample timestamp. `receivedTimeMs` is the host receipt timestamp of the chunk completing a packet, and `receivedPacketIndex` is accepted local packet order only. Checksum and phase checks cannot detect missing whole packets or prove lossless sampling. Do not align these streams to ECG/EEG/LSL from receipt timestamps alone.
 
-`createNoninDecoder(format, {corruption})` retains at most 130 assembly bytes and accepts at most 1MiB per `feed`. It copies completed packets. Its callback may return `false`; the returned consumed-byte count lets the host retain exactly the unconsumed suffix. Initial synchronization may discard a partial packet. The default `fail` policy becomes terminal after synchronization. Explicit `resync` discards an entire incomplete packet and searches for a checked SYNC frame; diagnostics count discarded bytes/packets and checksum/framing errors. No partial PPG packet becomes a reading. Format 1 can validate framing only.
+`createNoninDecoder(format, {corruption})` retains at most 130 assembly bytes and accepts at most 1 MiB per `feed`. It copies completed packets. Its callback may return `false`; the returned consumed-byte count lets the host retain exactly the unconsumed suffix. Initial synchronization may discard a partial packet. The default `fail` policy becomes terminal after synchronization. Explicit `resync` discards an entire incomplete packet and searches for a checked SYNC frame; diagnostics count discarded bytes/packets and checksum/framing errors. No partial PPG packet becomes a reading. Format 1 can validate framing only.
 
-`connectNonin` adds one owned reader and at most one copied host remainder (`maxChunkBytes`, default 64KiB, maximum 1MiB). Opening and each complete packet read have a whole-operation `timeoutMs` (default 15s, maximum 5min), so fragments cannot indefinitely reset the deadline. Hot immediate transport fragments periodically yield while a read is active; there are no per-sample timers or idle polling. Empty/oversized/shared-memory chunks and nonfinite host timestamps fail explicitly. `stats()` reports decoder counters, not inferred packet loss.
+`connectNonin` adds one owned reader and at most one copied host remainder (`maxChunkBytes`, default 64 KiB, maximum 1 MiB). Opening and each complete packet read have a whole-operation `timeoutMs` (default 15s, maximum 5min), so fragments cannot indefinitely reset the deadline. Hot immediate transport fragments periodically yield while a read is active; there are no per-sample timers or idle polling. Empty/oversized/shared-memory chunks and nonfinite host timestamps fail explicitly. `stats()` reports decoder counters, not inferred packet loss.
 
 Abort, corruption, deadline or transport fault closes the owned link. `close()` is idempotent and bounded by `closeTimeoutMs` (default 2s, maximum 30s); its report includes `forced`, `portClosed`, `partialBytes` and `nativeAcquisitionStopped: false`. Only settled clean I/O releases a port object for reuse; forced/unsettled closes quarantine it. Late-opening owned ports are closed when they arrive. Close cannot prove that a sensor stopped acquiring, and sends no device command.
 
@@ -556,7 +560,7 @@ The separately compiled [OpenICE Nonin source](https://github.com/mdpnp/mdpnp/tr
 
 The current focused run passes **78 checks**: 34 OEM protocol/lifecycle checks, 13 ASCII/model/ownership checks, 3 explicit-UART/snapshot checks, 26 existing NeuroSky/shared-serial checks and 2 worker/HTTP tests (one test covers both new model hosts). Strict core and Node consumers pass. Synthetic vectors cover all 0..999 ASCII numeric words, unknown tokens, headers, native markers, every split, CRLF/bounds, shared cross-route ownership, Buffer snapshots and 8N2 Web Serial. Actual TCP producers exercise each new model in separate workers through authenticated HTTP, with zero outgoing device bytes. No full 500+suite rerun was performed. [Independent ASCII fixture producer](../../../tests/fixtures/nonin-7500-reference.py).
 
-**Physical OEM III/7500/7500FO, actual UART/cable adapters and firmware acceptance remain pending.** Onyx II 9560, WristOx2 3150,9650, newer OEM III/HRPO, proprietary Nonin BLE GATT/cloud and additional analyzer profiles still require their own audited specifications and acceptance. The [manufacturer’s 3150 BLE feature matrix](https://www.nonin.com/wp-content/uploads/2018/10/M-18-032-01-WristOx2-3150-with-BLE-Key-FABs-Matrix.pdf) distinguishes standard PLX Continuous Measurement from proprietary pleth/PIT characteristics; this serial implementation does not turn either into an unverified BLE device profile. This increment supplies no control/alarm/medical decision system and makes no blanket Nonin model claim.
+**Physical OEM III/7500/7500FO, actual UART/cable adapters and firmware acceptance remain pending.** Onyx II 9560, WristOx2 3150, 9650, newer OEM III/HRPO, proprietary Nonin BLE GATT/cloud and additional analyzer profiles still require their own audited specifications and acceptance. The [manufacturer’s 3150 BLE feature matrix](https://www.nonin.com/wp-content/uploads/2018/10/M-18-032-01-WristOx2-3150-with-BLE-Key-FABs-Matrix.pdf) distinguishes standard PLX Continuous Measurement from proprietary pleth/PIT characteristics; this serial implementation does not turn either into an unverified BLE device profile. This increment supplies no control/alarm/medical decision system and makes no blanket Nonin model claim.
 
 Fresh offline archives pass 145 public imports and 14 HTTP hosts, including both new model workers and the existing OEM route, with zero optional backends installed. All six archives exclude vendor PDFs/binaries/runtimes/caches; credential and 80 icon hashes pass. The exact evidence path is recorded in [machine coverage](../../../evidence/coverage/nonin-coverage.json).
 
@@ -685,3 +689,5 @@ type Listener = ReturnType<Device['subscribe']>;
 ~~~
 
 </details>
+
+[Back to Home health and sleep](../README.md#home-health-and-sleep) · [Device API](../../../docs/api/API.md) · [All guides](../../../docs/README.md)

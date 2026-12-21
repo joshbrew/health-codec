@@ -21,6 +21,14 @@ const install = (...names) => run(process.env.npm_execpath,'install','--ignore-s
 try {
   writeFileSync(join(cwd,'package.json'),JSON.stringify({private:true,type:'module'}));
   install('health-codec');
+  const guide = readFileSync(join(cwd,'node_modules/health-codec/docs/start/QUICKSTART.md'),'utf8');
+  const pulse = guide.match(/^~~~js\r?\n([\s\S]*?)^~~~/m)?.[1];
+  assert(pulse, 'Quick start needs a runnable JavaScript example');
+  writeFileSync(join(cwd,'pulse.mjs'),pulse);
+  const printed = execFileSync(process.execPath,['pulse.mjs'],{cwd,encoding:'utf8'}).trim();
+  assert.equal(printed,'[ 70, 71, 72 ]');
+  assert(guide.includes(printed),'Quick start output changed');
+  console.log('Offline first reading passed');
   assert(!existsSync(join(cwd,'node_modules/dynamic-signal-filter')));
   const code = `import { createSource } from 'health-codec';
 import { createHealthApi } from 'health-codec/api';

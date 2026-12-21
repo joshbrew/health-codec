@@ -2,9 +2,11 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#clinical-and-laboratory) · [API reference and types](#api-reference-and-types) · [Guide](../../../docs/clinical/COBAS-C311.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
+[All drivers](../README.md) / [Clinical and laboratory](../README.md#clinical-and-laboratory) · [Detailed guide](../../../docs/clinical/COBAS-C311.md) · [API reference and types](#api-reference-and-types)
 
 **Read uploaded test reports from a cobas c 311.** Use the matching New Mode interface and supply the bytes from the configured serial port.
+
+**External resources** · [Host interface manual](https://yoctobe.com/wp-content/uploads/2025/06/host-interface-manual-cobas-c-311.pdf)
 
 <details>
 <summary>Supported formats and testing limits</summary>
@@ -12,6 +14,8 @@
 New Mode v1.3 ASTM upload via selected serial/byte port
 
 Typed records and synthetic worker/HTTP checked. RS-232 cable, firmware and site acceptance pending.
+
+[Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 </details>
 
@@ -297,11 +301,11 @@ Recognized results require message-local P→O→R hierarchy. A new patient, que
 
 ## Bounds, ownership and evidence
 
-Both c311 and Atellica use one `connectAstmMessages()` implementation. Its default whole-message deadline is15s, maximum5min; intermediate frames never renew it. Default frame text is240bytes plus7 framing bytes. Default retained frame references4096 (maximum65536), retained native bytes8MiB (maximum32MiB), record64KiB/message4MiB and8192 records; see [ASTM](../../../docs/clinical/ASTM.md) for remaining limits. Native full frames can include neighboring reports and must not be treated as a patient-filtered export. Each returned frame has owned byte copies so a caller cannot overwrite an unread suffix.
+Both c311 and Atellica use one `connectAstmMessages()` implementation. Its default whole-message deadline is 15s, maximum 5min; intermediate frames never renew it. Default frame text is 240 bytes plus 7 framing bytes. Default retained frame references4096 (maximum 65536), retained native bytes 8 MiB (maximum 32 MiB), record64 KiB/message4 MiB and 8192 records; see [ASTM](../../../docs/clinical/ASTM.md) for remaining limits. Native full frames can include neighboring reports and must not be treated as a patient-filtered export. Each returned frame has owned byte copies so a caller cannot overwrite an unread suffix.
 
 Reads are exclusive, source/port ownership is shared across ASTM/vendor readers, cancellation closes acquisition, hot input yields periodically, and unresolved close quarantines the port. There is no read-ahead/background queue. Canonical `data/raw` and `health-codec/rpc/wire` v1 carry typed reports and native bytes over existing worker HTTP, with no second internal format or alias.
 
-`tests/fixtures/cobas-c311-reference.py` independently creates five synthetic report categories and ten240-byte-bounded checksum frames using Python's standard library. Focused tests exercise every capture split, qualitative/blank/large values, all57 absorbance points, calibration details, custom delimiters, raw unknowns, direction/scope rejection, owner leases, deadline/abort/close, retained-byte limits and mutation isolation. Strict consumer tests check concrete native hints and reject invented getters/setup overrides. The actual Node worker/TCP/authenticated-HTTP proof reads all five reports and is repeated after an isolated offline archive installation. No real patient data, physical analyzer, firmware or hospital acceptance is implied.
+`tests/fixtures/cobas-c311-reference.py` independently creates five synthetic report categories and ten240-byte-bounded checksum frames using Python's standard library. Focused tests exercise every capture split, qualitative/blank/large values, all 57 absorbance points, calibration details, custom delimiters, raw unknowns, direction/scope rejection, owner leases, deadline/abort/close, retained-byte limits and mutation isolation. Strict consumer tests check concrete native hints and reject invented getters/setup overrides. The actual Node worker/TCP/authenticated-HTTP proof reads all five reports and is repeated after an isolated offline archive installation. No real patient data, physical analyzer, firmware or hospital acceptance is implied.
 
 <!-- generated API reference -->
 
@@ -355,3 +359,5 @@ type Native = Device['api'];
 type Connection = ReturnType<Native['connection']>;
 type Listener = ReturnType<Device['subscribe']>;
 ~~~
+
+[Back to Clinical and laboratory](../README.md#clinical-and-laboratory) · [Device API](../../../docs/api/API.md) · [All guides](../../../docs/README.md)

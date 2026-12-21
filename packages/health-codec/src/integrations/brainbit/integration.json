@@ -5,6 +5,9 @@
   "kind": "integration",
   "guide": "../../../docs/eeg/BRAINFLOW-PROFILES.md",
   "quickStart": {"task":"Collect EEG from a BrainBit board","needs":"Select the BrainFlow profile and connect through the computer that runs BoardController."},
+  "resources": {
+    "BrainFlow boards": "https://brainflow.readthedocs.io/en/stable/SupportedBoards.html"
+  },
   "routes": [
     {
       "kind": "native",

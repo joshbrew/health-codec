@@ -2,9 +2,11 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#watches-and-rings) · [API reference and types](#api-reference-and-types) · [Guide](../../../docs/wearables/SUUNTO.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
+[All drivers](../README.md) / [Watches and rings](../README.md#watches-and-rings) · [Detailed guide](../../../docs/wearables/SUUNTO.md) · [API reference and types](#api-reference-and-types)
 
 **Read completed activities and their recorded samples.** Connect an authorized Suunto account. The cloud supplies uploaded workouts and files.
+
+**External resources** · [Get started](https://apizone.suunto.com/how-to-start) · [API portal](https://apizone.suunto.com/apis)
 
 <details>
 <summary>Supported formats and testing limits</summary>
@@ -12,6 +14,8 @@
 Cloud REST, sample windows, FIT/GPX and notification hints
 
 Typed read/poll/OAuth/signature fixtures checked. Approved live app, data and hardware acceptance pending.
+
+[Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 </details>
 
@@ -440,3 +444,5 @@ type Readings = import('health-codec/api').HealthBatchResult<
 
 type Native = Device['api'];
 ~~~
+
+[Back to Watches and rings](../README.md#watches-and-rings) · [Device API](../../../docs/api/API.md) · [All guides](../../../docs/README.md)

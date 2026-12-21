@@ -1,5 +1,23 @@
 # Clinical FHIR R4 client and common getters
 
+<!-- guide navigation -->
+[All guides](../README.md) · [Drivers](../../src/integrations/README.md) · [Examples](../../examples/README.md) · [API reference](../api/API.md)
+
+**Driver setup** · [FHIR R4 / SMART clinical standards](../../src/integrations/fhir/README.md)
+
+**External resources** · [FHIR R4 specification](https://hl7.org/fhir/R4/) · [HAPI FHIR server](https://hapifhir.io/hapi-fhir/docs/server_plain/introduction.html)
+
+<details>
+<summary>On this page</summary>
+
+- [Local HAPI FHIR preflight](#local-hapi-fhir-preflight)
+- [Native object tree and exact types](#native-object-tree-and-exact-types)
+- [Common patient-bound handles](#common-patient-bound-handles)
+- [HTTP, limits and execution](#http-limits-and-execution)
+
+</details>
+<!-- end guide navigation -->
+
 Public import: **`health-codec/clinical/fhir`**. Independent read/search/version/history JSON access with complete R4 resource type hints and preserved native responses. This is the first clinical standards foundation, not a claim of access to every EHR or all vendor-specific APIs. It has no SDK/runtime dependency, automatic patient matching, write operation, data upload, endpoint registry scan or background polling.
 
 ```js
@@ -39,18 +57,18 @@ The example uses the Plain Server classes in the JAR to serve fixed synthetic re
 
 | Method | Expected native output / behavior |
 | --- | --- |
-|`capabilities(request?)`|Complete CapabilityStatement, with explicit R4 version check (4.0.0/4.0.1)|
-|`read(type,id,request?)`|`FhirResponse<FhirResourceMap[type]>`;146 exact resource names|
-|`vread(type,id,versionId,request?)`|Specific historical resource version; no guessed latest revision|
-|`search(type,query?,request?)`|Original searchset Bundle plus typed `matches[]`; included resources/outcomes stay in native Bundle|
-|`next(page,request?)`|Next page or null; only pages issued by this client, same service path/origin|
-|`searchPages(type,query?,{signal,maxPages}?)`|Demand-driven iterator, default10 pages, maximum1000; cycles and bounds fail before an extra request|
-|`history(type,id?,query?,request?)`|Complete history Bundle, preserving deleted-resource response entries|
-|`close()`|Abort pending work and prevent new HTTP requests|
+| `capabilities(request?)` | Complete CapabilityStatement, with explicit R4 version check (4.0.0/4.0.1) |
+| `read(type,id,request?)` | `FhirResponse<FhirResourceMap[type]>`; 146 exact resource names |
+| `vread(type,id,versionId,request?)` | Specific historical resource version; no guessed latest revision |
+| `search(type,query?,request?)` | Original searchset Bundle plus typed `matches[]`; included resources/outcomes stay in native Bundle |
+| `next(page,request?)` | Next page or null; only pages issued by this client, same service path/origin |
+| `searchPages(type,query?,{signal,maxPages}?)` | Demand-driven iterator, default 10 pages, maximum 1000; cycles and bounds fail before an extra request |
+| `history(type,id?,query?,request?)` | Complete history Bundle, preserving deleted-resource response entries |
+| `close()` | Abort pending work and prevent new HTTP requests |
 
 `FhirResponse<T>` contains `data:T`, `raw:T` (the **same complete parsed object**), exact original UTF8 `rawText`, HTTP status, ETag and Last-Modified. Parsed JSON numbers follow JavaScript number precision; `rawText` preserves decimal lexemes and other exact JSON text. No field stripping, unit conversion, time normalization or interpretation is applied. Keep raw data and error objects out of automatic diagnostic logs: resources, queries and OperationOutcome diagnostics can contain clinical content.
 
-All146 R4 resources and680 schema definitions are generated from the pinned official schema with full field JSDoc, primitive-extension fields, components and native nested shapes. This includes Observation/SampledData, Device/DeviceMetric/DeviceUseStatement, DiagnosticReport, Patient, Encounter, ServiceRequest, Specimen, DocumentReference/Binary, ImagingStudy, Medication resources, Consent, Provenance and AuditEvent. **146 typed resource names is not146 APIs offered by Epic or any given site.** Actual resource interactions/searches depend on its CapabilityStatement, OAuth grants and site configuration. [Generated type provenance and limitations](FHIR-R4-NOTICE.md).
+All 146 R4 resources and 680 schema definitions are generated from the pinned official schema with full field JSDoc, primitive-extension fields, components and native nested shapes. This includes Observation/SampledData, Device/DeviceMetric/DeviceUseStatement, DiagnosticReport, Patient, Encounter, ServiceRequest, Specimen, DocumentReference/Binary, ImagingStudy, Medication resources, Consent, Provenance and AuditEvent. **146 typed resource names is not146 APIs offered by Epic or any given site.** Actual resource interactions/searches depend on its CapabilityStatement, OAuth grants and site configuration. [Generated type provenance and limitations](FHIR-R4-NOTICE.md).
 
 Examples preserve clinical distinctions: Observation values can be Quantity, string/code, boolean, range, ratio, timing or SampledData; components can carry blood-pressure panels; DiagnosticReport can link observations and reports. A SampledData field is not automatically live PPG/EEG or evidence of an acquisition clock. Resource `effective[x]`, `issued`, `meta.lastUpdated`, UCUM/coding strings, data-absent reasons, quality/interpretation, device/provenance links and extensions remain native. The client never follows references, renders XHTML, downloads attachments, decodes Binary payloads or dereferences external images automatically.
 
@@ -66,7 +84,7 @@ Common getters make one page request; they do not secretly fetch an entire chart
 
 HTTPS is required, with explicit HTTP loopback support for local development. Base URLs reject credentials, fragments and query strings. Resource IDs cannot escape the service path. Next-links may carry opaque search tokens at the exact service root, with or without a trailing slash, or under its path on the same origin. Redirects, cookies, referrers and caching are disabled; no 401 retry, cross-tenant fallback or anonymous retry follows a rejected token provider. The host's `getAccessToken(signal)` handles its account/refresh policy; [SMART](SMART.md) supplies compatible auth and demand-only token caching.
 
-The default HTTP deadline is15s (100ms–120s), covering a stalled token provider/fetch/body. Default JSON response budget is1MiB, configurable1KiB–8MiB. `maxConcurrentRequests` defaults to4 (maximum32), failing before another token callback/request when full; there is no hidden queue. JSON parsing also caps100000 nodes/depth64. Responses are expected JSON/FHIR JSON; XML, NDJSON/bulk and raw Binary bodies are separate routes. Early type/size/protocol failures cancel response bodies, including late responses from a host fetcher that ignored cancellation. Error messages contain only a stable code/status; typed native OperationOutcome is available on `FhirError.outcome` without copying its diagnostics into the message. These transport/envelope checks are not full FHIR/profile/terminology validation.
+The default HTTP deadline is 15s (100 ms–120s), covering a stalled token provider/fetch/body. Default JSON response budget is 1 MiB, configurable 1 KiB–8 MiB. `maxConcurrentRequests` defaults to 4 (maximum 32), failing before another token callback/request when full; there is no hidden queue. JSON parsing also caps100000 nodes/depth 64. Responses are expected JSON/FHIR JSON; XML, NDJSON/bulk and raw Binary bodies are separate routes. Early type/size/protocol failures cancel response bodies, including late responses from a host fetcher that ignored cancellation. Error messages contain only a stable code/status; typed native OperationOutcome is available on `FhirError.outcome` without copying its diagnostics into the message. These transport/envelope checks are not full FHIR/profile/terminology validation.
 
 Factories/imports are inert, and all requests are demand-driven with no idle timer. Async HTTP can run in an existing host/server worker; no worker is silently started. Pure JSON parsing runs in the invoking execution context, so place large chart reads in your host worker where needed. Generated types do not become runtime validator payloads. Browser CORS and site permissions remain the service's configuration; a backend gateway can keep OAuth/private keys on the server.
 

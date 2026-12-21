@@ -2,9 +2,11 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#imaging-and-ultrasound) · [API reference and types](#api-reference-and-types) · [Guide](../../../docs/imaging/CEPHASONICS.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
+[All drivers](../README.md) / [Imaging and ultrasound](../README.md#imaging-and-ultrasound) · [Detailed guide](../../../docs/imaging/CEPHASONICS.md) · [API reference and types](#api-reference-and-types)
 
 **Unpack ultrasound samples from a CHCAP12 capture.** Supply a supported packed 12-bit payload. Direct scanner access requires a separate SDK.
+
+**External resources** · [SUPRA reader](https://github.com/IFL-CAMP/supra/blob/d960f9d344a60430ef2c24e62f67ac7331e092e1/src/SupraLib/InputOutput/UsIntCephasonicsCc.cu)
 
 <details>
 <summary>Supported formats and testing limits</summary>
@@ -12,6 +14,8 @@
 Observed CHCAP12 payload decoder
 
 Selected packed12 decoder checked. Direct CuSDK/US-Server ABI, connection and schema remain access-gated.
+
+[Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 </details>
 
@@ -80,9 +84,9 @@ This selected format is based on [SUPRA's pinned Cephasonics input kernel](https
 
 ## Exact input/output contract
 
-For each beam, each sample contains96 bytes:16 consecutive6-byte groups, with four little-endian signed two's-complement12-bit values per group. Input order is beam, sample, packed channel group. Physical16-channel blocks arrive in order0..15,32..47,16..31,48..63. The decoder sign-extends and restores physical channel rows without voltage scaling or bit shifts that change amplitude. Output index is `(beam*64 + channel)*samples + sample`; contiguous per-channel views are available with ordinary `subarray`.
+For each beam, each sample contains96 bytes:16 consecutive6-byte groups, with four little-endian signed two's-complement12-bit values per group. Input order is beam, sample, packed channel group. Physical16-channel blocks arrive in order0..15, 32..47, 16..31, 48..63. The decoder sign-extends and restores physical channel rows without voltage scaling or bit shifts that change amplitude. Output index is `(beam*64 + channel)*samples + sample`; contiguous per-channel views are available with ordinary `subarray`.
 
-The source must contain exactly `beams*samples*96` bytes. There is no implicit header/trailer, row padding or partial-packet carry. Input dimensions are nonnegative safe integers up to signed31-bit maximum, with bigint products checked before allocation. Empty axes preserve shape and return immediately; they cannot create huge empty loops. Wrong byte length rejects, including trailing bytes. Shared producer/output buffers reject rather than racing a snapshot. Options are plain own data properties; accessors and unknown fields reject without being evaluated.
+The source must contain exactly `beams*samples*96` bytes. There is no implicit header/trailer, row padding or partial-packet carry. Input dimensions are nonnegative safe integers up to signed 31-bit maximum, with bigint products checked before allocation. Empty axes preserve shape and return immediately; they cannot create huge empty loops. Wrong byte length rejects, including trailing bytes. Shared producer/output buffers reject rather than racing a snapshot. Options are plain own data properties; accessors and unknown fields reject without being evaluated.
 
 | Returned field | Meaning |
 | --- | --- |
@@ -90,7 +94,7 @@ The source must contain exactly `beams*samples*96` bytes. There is no implicit h
 | `beams`, `channels:64`, `samplesPerChannel` | This one payload's shape |
 | `shape`, `order` | `[beams,64,samples]`, `beam-channel-sample` |
 | `unit` | `native-adc-counts`; no physical calibration is inferred |
-| `samples` | Signed16 storage containing native12-bit values [-2048,2047] |
+| `samples` | Signed 16 storage containing native 12-bit values [-2048, 2047] |
 | `raw` | Owned exact packed bytes; does not retain unrelated source backing bytes |
 | `retainedBytes` | Raw snapshot plus full decoded backing buffer, not an exact engine heap estimate |
 | `reusedOutput` | Whether caller-owned output was supplied |
@@ -112,7 +116,7 @@ const frame = decodeCephasonicsChcap12(nextPayload, {
 
 Supplying output avoids decoded-array allocation and exposes that exact array in `samples`. Earlier frames using the same array observe subsequent writes. There is no implicit cache/pool/history. Input/output overlap is supported because the packed bytes are snapshotted before decoded writes. Source ownership still requires one packed-byte copy; reuse is not a claim of zero-copy transport. Run large decodes on your selected acquisition worker. This module starts no worker/thread, timer, GPU task or background poller itself.
 
-`maxValues` defaults4,194,304 and allows0..67,108,864 decoded values. `maxRetainedBytes` defaults64MiB and allows0..256MiB. Both are checked before copying/allocating/writing. A supplied output must be exactly the requested signed16 length; its **entire backing buffer** counts against retention, including unrelated bytes behind a subview. A fresh result retains3.5 bytes per decoded value (1.5 raw+2 decoded), plus small bounded descriptor/offset storage. Caller-retained histories and the caller's original source allocation remain under host control. `CephasonicsCodecError.code` distinguishes input, format and capacity failures. No credentials or clinical byte dumps appear in its messages.
+`maxValues` defaults 4,194,304 and allows0..67,108,864 decoded values. `maxRetainedBytes` defaults 64 MiB and allows0..256 MiB. Both are checked before copying/allocating/writing. A supplied output must be exactly the requested signed 16 length; its **entire backing buffer** counts against retention, including unrelated bytes behind a subview. A fresh result retains3.5 bytes per decoded value (1.5 raw+2 decoded), plus small bounded descriptor/offset storage. Caller-retained histories and the caller's original source allocation remain under host control. `CephasonicsCodecError.code` distinguishes input, format and capacity failures. No credentials or clinical byte dumps appear in its messages.
 
 ## Why direct access is still gated
 
@@ -127,15 +131,15 @@ To implement direct access, the next source package needs:
 - For platform/subframe assembly: exact IDs, sequence boundaries, loss/duplicate policy, sample representation and native clocks; for physical meaning: calibration, element/probe mapping and source unit definitions.
 - For external events: the [manufacturer describes synchronization and optional encoder observations](https://www.cephasonics.com/remote.html), but their concrete versioned payload/clock schema is also needed. They must not be fabricated from host receipt time.
 
-No vendor messages or permissions are requested automatically. The user's approved workflow is to record missing access/contracts and continue to the next candidate. Direct acquisition/transmit/trigger controls remain separate from this read-only payload decoder. Physical/current firmware acceptance remains priority1,last.
+No vendor messages or permissions are requested automatically. The user's approved workflow is to record missing access/contracts and continue to the next candidate. Direct acquisition/transmit/trigger controls remain separate from this read-only payload decoder. Physical/current firmware acceptance remains priority 1, last.
 
 ## Validation and next candidate
 
-Ten focused tests cover all4096 signed12 patterns in all four positions across64 channels, multibeam ordering, source subviews, raw ownership, reusable/overlapping output, huge empty shapes, product/retention bounds, malformed inputs/shared memory and4097 packets through one reused output. Strict consumer hints expose the complete selected data shape and reject invented timestamps/connect methods/unsigned output.
+Ten focused tests cover all 4096 signed 12 patterns in all four positions across 64 channels, multibeam ordering, source subviews, raw ownership, reusable/overlapping output, huge empty shapes, product/retention bounds, malformed inputs/shared memory and 4097 packets through one reused output. Strict consumer hints expose the complete selected data shape and reject invented timestamps/connect methods/unsigned output.
 
-An independently compiled, hash-checked SUPRA kernel agrees on312,896 values across eight inputs. A temporary scalar C++ harness supplies CUDA thread indices without changing its packing expressions; no CUDA runtime or vendor SDK is used. The upstream source/generated C++/executable/data are not redistributed. Actual browser module-worker and isolated offline core-only installation proofs pass. The selected unminified browser module is3,468 bytes with no other profiles/backends. This validates the observed byte contract, not live CuSDK/US-Server interoperability or physical calibration.
+An independently compiled, hash-checked SUPRA kernel agrees on 312,896 values across eight inputs. A temporary scalar C++ harness supplies CUDA thread indices without changing its packing expressions; no CUDA runtime or vendor SDK is used. The upstream source/generated C++/executable/data are not redistributed. Actual browser module-worker and isolated offline core-only installation proofs pass. The selected unminified browser module is 3,468 bytes with no other profiles/backends. This validates the observed byte contract, not live CuSDK/US-Server interoperability or physical calibration.
 
-Cephasonics is **partial/gated** overall: source audit and selected decoder are complete, direct access is pending the contracts above. Priority9 continues with **TELEMED's public SDK/data access review**. SUPRA decoded-file playback is a separate feasible future format route, not the packed native payload implemented here.
+Cephasonics is **partial/gated** overall: source audit and selected decoder are complete, direct access is pending the contracts above. Priority 9 continues with **TELEMED's public SDK/data access review**. SUPRA decoded-file playback is a separate feasible future format route, not the packed native payload implemented here.
 
 <!-- generated API reference -->
 
@@ -157,3 +161,5 @@ import type {
 type FrameArgs = Parameters<typeof decodeCephasonicsChcap12>;
 type Frame = Awaited<ReturnType<typeof decodeCephasonicsChcap12>>;
 ~~~
+
+[Back to Imaging and ultrasound](../README.md#imaging-and-ultrasound) · [Device API](../../../docs/api/API.md) · [All guides](../../../docs/README.md)

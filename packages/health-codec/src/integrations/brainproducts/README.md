@@ -2,16 +2,20 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#eeg-and-brain-interfaces) · [API reference and types](#api-reference-and-types) · [Guide](../../../docs/eeg/BRAINPRODUCTS.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
+[All drivers](../README.md) / [EEG and brain interfaces](../README.md#eeg-and-brain-interfaces) · [Detailed guide](../../../docs/eeg/BRAINPRODUCTS.md) · [API reference and types](#api-reference-and-types)
 
 **Read brain signals and event markers from BrainVision Recorder.** Enable the Recorder data feed and pass the incoming RDA messages to the reader.
+
+**External resources** · [BrainVision RDA bridge](https://github.com/brain-products/LSL-BrainVisionRDA)
 
 <details>
 <summary>Supported formats and testing limits</summary>
 
-BrainVision RDA signed16/float32 → TCP/worker
+BrainVision RDA signed 16/float32 → TCP/worker
 
 Independent framing, markers and worker/HTTP checks. Physical Recorder/amplifier/current release acceptance pending.
+
+[Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 </details>
 
@@ -198,9 +202,9 @@ Setup, typed getters, native I/O, boundaries and validation: [../../../BRAINPROD
 
 ## Brain Products / BrainVision RDA
 
-The `health-codec/local/brainproducts` entry independently reads BrainVision Recorder's **RDA float32 or signed16 TCP stream**, with typed EEG and marker getters. It needs no BrainFlow, LSL, amplifier SDK or third-party JavaScript backend. Recorder and its licensed, configured amplifier remain the source; this is not a direct USB driver or blanket compatibility claim for every Brain Products amplifier.
+The `health-codec/local/brainproducts` entry independently reads BrainVision Recorder's **RDA float32 or signed 16 TCP stream**, with typed EEG and marker getters. It needs no BrainFlow, LSL, amplifier SDK or third-party JavaScript backend. Recorder and its licensed, configured amplifier remain the source; this is not a direct USB driver or blanket compatibility claim for every Brain Products amplifier.
 
-Enable Remote Data Access in the selected Recorder installation and start monitoring or recording there. The vendor's established float32 port is **51244**; signed16 uses **51234**. Use the actual operator-approved source IP/port. No discovery, remote recording control, login, reconnect or automatic fallback runs.
+Enable Remote Data Access in the selected Recorder installation and start monitoring or recording there. The vendor's established float32 port is **51244**; signed 16 uses **51234**. Use the actual operator-approved source IP/port. No discovery, remote recording control, login, reconnect or automatic fallback runs.
 
 ```js
 import { createHealthApi } from 'health-codec/api';
@@ -306,7 +310,7 @@ See [server hosting](../../../../health-codec-node/README.md) for transport perm
 
 ## Selecting the wire format
 
-Omitting `format` keeps the explicit float32 default. Select signed16 together with the corresponding trusted TCP port; the adapter never chooses ports or falls back automatically.
+Omitting `format` keeps the explicit float32 default. Select signed 16 together with the corresponding trusted TCP port; the adapter never chooses ports or falls back automatically.
 
 ```js
 const definition = brainProductsDevice({
@@ -352,7 +356,7 @@ The selected Recorder channel list can include EEG, ECG, EOG and auxiliary chann
 
 ## Envelope, markers and source clocks
 
-The independent parser checks the exact 16-byte RDA GUID, 24-byte packed little-endian header, total uint32 size and native type. Start (1) contains channel count, float64 sampling interval, float64 resolutions and one NUL-terminated label per channel. Data16 (2) and Data32 (4) contain block number, points per channel, marker count, interleaved signed16 or float32 samples and the same size-delimited markers. Stop (3) is header-only and clears active metadata. A subsequent Start begins a new local epoch. Data without a checked active Start is rejected.
+The independent parser checks the exact 16-byte RDA GUID, 24-byte packed little-endian header, total uint32 size and native type. Start (1) contains channel count, float64 sampling interval, float64 resolutions and one NUL-terminated label per channel. Data16 (2) and Data32 (4) contain block number, points per channel, marker count, interleaved signed 16 or float32 samples and the same size-delimited markers. Stop (3) is header-only and clears active metadata. A subsequent Start begins a new local epoch. Data without a checked active Start is rejected.
 
 Markers retain their zero-based block position, native duration, signed channel (-1 means all), type, description and complete raw record, including extension bytes. Duration may extend beyond this block. Position/channel/string boundaries and record sizes are checked. Text encoding is not specified by the pinned source. Default `textEncoding: 'ascii'` decodes only seven-bit text; choose `'utf-8'` or `'windows-1252'` only for a verified source. Undecodable text remains undefined and original bytes remain available; canonical marker codes use exact type-byte hex with a distinct code system when text is undecoded.
 
@@ -364,7 +368,7 @@ INFO (9), NEWSTATE, impedance (6–8), keepalive (10000) and unknown native enve
 
 | Option | Default | Maximum / meaning |
 | --- | --- | --- |
-| `maxMessageBytes` | 8MiB | 16MiB including header; checked before frame allocation |
+| `maxMessageBytes` | 8 MiB | 16 MiB including header; checked before frame allocation |
 | `maxChannels` | 256 | 1024 |
 | `maxPoints` | 65536 | 1048576 points per channel/block |
 | `maxSampleValues` | 1048576 | 4194304 aggregate points × channels |
@@ -372,11 +376,11 @@ INFO (9), NEWSTATE, impedance (6–8), keepalive (10000) and unknown native enve
 | `maxStringBytes` | 4096 | 65536 per text field, excluding terminator |
 | `maxFragments` | 4096 | 65536 contributing feed calls per partial message |
 | `maxRecordsPerFeed` | 256 | 4096; stop earlier with callback credit |
-| `maxChunkBytes` | 64KiB | 1MiB per native host read |
-| `timeoutMs` | 15000ms | 300000ms, whole open/read, not renewed by fragments |
-| `closeTimeoutMs` | 2000ms | 30000ms |
+| `maxChunkBytes` | 64 KiB | 1 MiB per native host read |
+| `timeoutMs` | 15000 ms | 300000 ms, whole open/read, not renewed by fragments |
+| `closeTimeoutMs` | 2000 ms | 30000 ms |
 
-The frame byte budget includes two bytes per int16 value or four per float32 value. Shared dimensions, marker bounds, parser credit, ownership and cleanup apply to both formats. All 65536 signed16 words are tested without rounding or a float32 intermediate.
+The frame byte budget includes two bytes per int16 value or four per float32 value. Shared dimensions, marker bounds, parser credit, ownership and cleanup apply to both formats. All 65536 signed 16 words are tested without rounding or a float32 intermediate.
 
 One header scratch, one checked message allocation, one retained host chunk and one current result; samples get an owned native Int16Array or Float32Array. Marker raw records are views into their owned frame. There is no repeated whole-buffer concatenation or per-sample timer. Microvolt projection allocates only when requested. The caller controls retained results; these bounds do not bound an application's own history or native TCP/kernel buffers. The Node paused-mode source has its own buffering limits and visible overflow failure. Backpressure pauses host reads; it does not promise that Recorder or its native buffers can wait forever.
 
@@ -384,7 +388,7 @@ The session snapshots host chunks, pins source metadata, reserves each port once
 
 ## Source audit and validation
 
-The route was independently implemented from the [official Brain Products RDA client](https://github.com/brain-products/LSL-BrainVisionRDA), pinned at `dbc27fed53b73803c1944e8b22dd5131e1e19639`, particularly `rda_message.h` and its data32/resolution handling. The vendor-authored [Recorder 1.23.0003 manual, revision027 (2020-11-09), pages180–182](https://www.nmr.mgh.harvard.edu/~tatiana/BrainVisionManuals/Recorder_and_VideoRecorder/20201109_Recorder.pdf) explicitly defines signed16 Data16 and the matching Data32 layout. That public manual is source evidence for this implementation, not a claim that current Recorder releases are identical. File hashes, scope and access gates are recorded in [coverage](../../../evidence/coverage/brainproducts-coverage.json). Vendor code, manuals, SDKs and binaries are not redistributed. The current [vendor download page](https://www.brainproducts.com/downloads/recorder-1/) links newer examples/manuals behind account access; those were not accessed or assumed equivalent.
+The route was independently implemented from the [official Brain Products RDA client](https://github.com/brain-products/LSL-BrainVisionRDA), pinned at `dbc27fed53b73803c1944e8b22dd5131e1e19639`, particularly `rda_message.h` and its data32/resolution handling. The vendor-authored [Recorder 1.23.0003 manual, revision027 (2020-11-09), pages180–182](https://www.nmr.mgh.harvard.edu/~tatiana/BrainVisionManuals/Recorder_and_VideoRecorder/20201109_Recorder.pdf) explicitly defines signed 16 Data16 and the matching Data32 layout. That public manual is source evidence for this implementation, not a claim that current Recorder releases are identical. File hashes, scope and access gates are recorded in [coverage](../../../evidence/coverage/brainproducts-coverage.json). Vendor code, manuals, SDKs and binaries are not redistributed. The current [vendor download page](https://www.brainproducts.com/downloads/recorder-1/) links newer examples/manuals behind account access; those were not accessed or assumed equivalent.
 
 Validation uses ten original independent Python `struct` vectors for both formats across 1/2/3/8/32-channel streams, exact sample and scaled values, uint32 wrap, marker duration and extension bytes. Focused tests cover every byte split, one-byte fragments, coalescence, native float words, malformed dimensions/strings/markers/GUIDs, budgets, source ownership, cancellation, whole deadlines, late opening, forced cleanup and precise TypeScript hints. Actual local TCP sources also pass through the acquisition module worker and authenticated HTTP to typed arrays/canonical events, with zero source writes and no optional backend installed.
 
@@ -453,3 +457,5 @@ type Native = Device['api'];
 type Connection = ReturnType<Native['connection']>;
 type Listener = ReturnType<Device['subscribe']>;
 ~~~
+
+[Back to EEG and brain interfaces](../README.md#eeg-and-brain-interfaces) · [Device API](../../../docs/api/API.md) · [All guides](../../../docs/README.md)

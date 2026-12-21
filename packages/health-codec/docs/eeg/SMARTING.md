@@ -1,6 +1,21 @@
 # mBrainTrain SMARTING
 
-The selected direct baseline is **3/3 steps complete**;the [final audit](SMARTING-AUDIT.md) records exact scope and remaining requirements. The implemented route is a checked,
+<!-- guide navigation -->
+[All guides](../README.md) · [Drivers](../../src/integrations/README.md) · [Examples](../../examples/README.md) · [API reference](../api/API.md)
+
+<details>
+<summary>On this page</summary>
+
+- [Minimal workflow](#minimal-workflow)
+- [Expected I/O](#expected-io)
+- [Validation, ownership and bounds](#validation-ownership-and-bounds)
+- [Vendor facts and remaining scope](#vendor-facts-and-remaining-scope)
+- [Evidence](#evidence)
+
+</details>
+<!-- end guide navigation -->
+
+The selected direct baseline is **3/3 steps complete**; the [final audit](SMARTING-AUDIT.md) records exact scope and remaining requirements. The implemented route is a checked,
 **host-pinned numeric LSL adapter** for an observed SMARTING/mbtStreamer outlet.
 It is not a universal manufacturer stream schema or a direct Bluetooth/SDK driver.
 Exact model/runtime and physical acceptance remain separate.
@@ -103,7 +118,7 @@ access. Config and mutable readiness objects are snapshotted before async parsin
 | Native rows | 1..256 |
 | Samples per pull | 4096 / 65536 |
 | Samples × all native rows | 262144 / 1048576 |
-| Retained backing/output budget | 8MiB / 64MiB, each checked separately |
+| Retained backing/output budget | 8 MiB / 64 MiB, each checked separately |
 | Original XML | 32768 characters, shared bounded XML parser |
 | Native queue/startup/deadline/lease | Existing LSL host bounds in [BRIDGES.md](../api/BRIDGES.md) |
 
@@ -131,22 +146,22 @@ Public [unit guidance](https://support.mbraintrain.com/what-are-the-units-and-sc
 provides classic EEG/gyro/impedance units, not every model's LSL encoding/order.
 The [motion note](https://support.mbraintrain.com/what-is-the-sampling-rate-for-the-gyroscope-data)
 explains publisher upsampling into the EEG stream. Actual observed rates/samples
-remain unchanged; no separate 100Hz track is reconstructed. Public
+remain unchanged; no separate 100 Hz track is reconstructed. Public
 [filtering guidance](https://support.mbraintrain.com/does-the-smarting-system-apply-any-filtering)
 and [manual-trigger guidance](https://support.mbraintrain.com/faq/manual-triggering-in-mbt-software)
 remain separate from exact model-specific byte/schema contracts.
 
 **Step 2 is implemented:** [opaque LSL markers and canonical BDF/XDF recording
-compatibility](SMARTING-MARKERS-RECORDINGS.md),with explicit SDK/serial/BLE/UDP
+compatibility](SMARTING-MARKERS-RECORDINGS.md), with explicit SDK/serial/BLE/UDP
 specification requirements. Marker handles have typed getEvents/native inlet tools;
 recordings reuse existing standard readers without guessed vendor status bits.
 
 **Step 3 is complete:** [final model/source/resource audit](SMARTING-AUDIT.md),
-including consistent native `label`/`name` metadata checks. Classic,S,PRO,PRO X,
+including consistent native `label`/`name` metadata checks. Classic, S, PRO, PRO X,
 Smartfones and Spectra names are not automatically accepted device profiles.
 Exact SDK/radio/UDP/status specifications and actual physical/runtime/calibration/
-processing/clock/loss/throughput acceptance remain explicit,priority1,last.
-Priority6 now6/8;ProComp next,then HeartMath.
+processing/clock/loss/throughput acceptance remain explicit, priority 1, last.
+Priority 6 now6/8; ProComp next, then HeartMath.
 
 ## Evidence
 

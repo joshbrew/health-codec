@@ -5,6 +5,9 @@
   "kind": "integration",
   "guide": "../../../docs/files/BIDS.md",
   "quickStart": {"task":"Find research recordings and read their descriptive files","needs":"Point the reader at a BIDS dataset and select a file and its accompanying metadata."},
+  "resources": {
+    "BIDS specification": "https://github.com/bids-standard/bids-specification/tree/fbe1af9aa1fa1bb32811d0e5f4be4bee3130bc3b"
+  },
   "routes": [
     {
       "kind": "file",

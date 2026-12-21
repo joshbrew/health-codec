@@ -2,9 +2,11 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#health-records-and-fitness-services) · [API reference and types](#api-reference-and-types) · [Guide](../../../docs/health-services/RIDEWITHGPS.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
+[All drivers](../README.md) / [Health records and fitness services](../README.md#health-records-and-fitness-services) · [Detailed guide](../../../docs/health-services/RIDEWITHGPS.md) · [API reference and types](#api-reference-and-types)
 
 **Inspect a ride and its saved sensor readings.** Use a permitted Ride with GPS account or a supported activity export.
+
+**External resources** · [Ride with GPS API](https://ridewithgps.com/api/v1/openapi.yaml)
 
 <details>
 <summary>Supported formats and testing limits</summary>
@@ -12,6 +14,8 @@
 REST, recorded streams, exports, Basic/OAuth and hints
 
 Typed/polling/storage/signature fixtures checked. Actual user/org account, scopes and device exports pending.
+
+[Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 </details>
 
@@ -596,3 +600,5 @@ type Readings = import('health-codec/api').HealthBatchResult<
 
 type Native = Device['api'];
 ~~~
+
+[Back to Health records and fitness services](../README.md#health-records-and-fitness-services) · [Device API](../../../docs/api/API.md) · [All guides](../../../docs/README.md)

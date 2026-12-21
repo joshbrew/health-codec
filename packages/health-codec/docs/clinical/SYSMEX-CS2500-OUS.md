@@ -1,5 +1,19 @@
 # Sysmex CS-2500 out-of-US 3.02
 
+<!-- guide navigation -->
+[All guides](../README.md) · [Drivers](../../src/integrations/README.md) · [Examples](../../examples/README.md) · [API reference](../api/API.md)
+
+<details>
+<summary>On this page</summary>
+
+- [Select the profile explicitly](#select-the-profile-explicitly)
+- [Native results and platelet views](#native-results-and-platelet-views)
+- [Source and boundary](#source-and-boundary)
+- [Verification](#verification)
+
+</details>
+<!-- end guide navigation -->
+
 <img src="../../assets/icons/astm.svg" width="28" height="28" alt="ASTM laboratory protocol">
 
 The selected OUS3.02 receive-only software profile is complete **3/3**: source and typed application codec, common/native feed, and resource/package audit. It shares the existing `health-codec/clinical/sysmex-cs2500` entry point and ASTM transport engine. [US/default and transport guide](SYSMEX-CS2500.md) · [profile facts](../../src/integrations/sysmex-cs2500/profiles/ous302.json) · [audit receipt](../../evidence/audits/sysmex-cs2500-ous-audit.json).
@@ -86,7 +100,7 @@ The 29 maximum-aggregation references are ADP/ADP2–5 (671–675), APAL-1/APAL-
 
 ## Source and boundary
 
-Primary source: Sysmex, **CS-2500 ASTM Host Interface Specifications for out of US**, Revision3.02, November18,2020, [manufacturer-hosted document](https://doclib.siemens-healthineers.com/rest/v1/view?document-id=777341). The 74-page, 1,078,699-byte PDF has SHA256 `3045e208db72661c96ea6a236d294e213482355016dbdbb4c9def3ef049b08b0`. Only factual mappings and original implementation are packaged; the PDF and vendor software are not redistributed.
+Primary source: Sysmex, **CS-2500 ASTM Host Interface Specifications for out of US**, Revision3.02, November 18, 2020, [manufacturer-hosted document](https://doclib.siemens-healthineers.com/rest/v1/view?document-id=777341). The 74-page, 1,078,699-byte PDF has SHA256 `3045e208db72661c96ea6a236d294e213482355016dbdbb4c9def3ef049b08b0`. Only factual mappings and original implementation are packaged; the PDF and vendor software are not redistributed.
 
 Transport and settings: pp13–15/62; record tables: pp22–46; platelet evaluation tables15–17: pp37–38; default platelet references: pp65–66; output/calibration notes: pp73–74. CR after every record and explicitly configured ISO-8859-1 are the selected contract. Serial settings must match the site; 9600/8N1 is one documented choice. Maximum frame text is 63,993 bytes plus seven framing bytes. Earlier E1394-95, no-CR streams, other encodings, CN profiles and unspecified software versions require separate work.
 
@@ -96,4 +110,4 @@ Platelet host orders are unsupported by this source. Output depends on IPU evalu
 
 Focused receipts cover 117 core and 24 Node tests, strict consumer/native-port types, an actual browser module worker, authenticated HTTP over a worker-owned accepted TCP feed, and fresh offline core-only/core+Node installs. A 4,097-report OUS window covers 73,746 native frames in 257 host reads, preserves the host wire-event index 81,938, requires no extra read and releases scratch storage after close. Synthetic vectors include all eleven evaluations, all 29 code/name pairs, code-less levels, masks, repeated identifiers, unknown labels, raw image references and arbitrary byte fragmentation.
 
-`scripts/reference-cs2500-ous.py` independently matches all 29 default rows and eleven evaluation units against PDF coordinates and verifies the source hash/page count. Its caller-supplied PyMuPDF dependency is development-only. `scripts/check-sysmex-cs2500-ous.mjs` checks shipped source/type/profile/audit pointers and synchronized queue state. These receipts establish the selected software boundary. Physical matching firmware, UART/cable/network configuration and site acceptance remain priority1, last.
+`scripts/reference-cs2500-ous.py` independently matches all 29 default rows and eleven evaluation units against PDF coordinates and verifies the source hash/page count. Its caller-supplied PyMuPDF dependency is development-only. `scripts/check-sysmex-cs2500-ous.mjs` checks shipped source/type/profile/audit pointers and synchronized queue state. These receipts establish the selected software boundary. Physical matching firmware, UART/cable/network configuration and site acceptance remain priority 1, last.

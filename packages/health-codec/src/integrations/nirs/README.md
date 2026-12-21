@@ -2,9 +2,11 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#optical-sensors-and-nirs) · [API reference and types](#api-reference-and-types) · [Guide](../../../docs/optical/NIRS.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
+[All drivers](../README.md) / [Optical sensors and NIRS](../README.md#optical-sensors-and-nirs) · [Detailed guide](../../../docs/optical/NIRS.md) · [API reference and types](#api-reference-and-types)
 
 **Read near-infrared measurements from a running experiment.** Select the optical LSL stream. Match the channels, wavelengths and sensor positions to the experiment.
+
+**External resources** · [NIRx file formats](https://nirx.net/file-formats)
 
 <details>
 <summary>Supported formats and testing limits</summary>
@@ -12,6 +14,8 @@
 Explicit optical LSL source and browser gateway
 
 Typed wavelengths/geometry/quality and isolated inlet implemented. Vendor publisher schema, clocks and physical acceptance required.
+
+[Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 </details>
 
@@ -245,7 +249,7 @@ Actual vendor/model and clinical validation remain pending.
 
 ## Near-infrared and fNIRS data
 
-[Muse S Athena raw optics](../../../docs/eeg/MUSE-ATHENA.md) is available through a separate version-gated native profile. Sixteen canonical SDK optical rows do not supply verified wavelengths,optode geometry,active masks or hemoglobin conversion.
+[Muse S Athena raw optics](../../../docs/eeg/MUSE-ATHENA.md) is available through a separate version-gated native profile. Sixteen canonical SDK optical rows do not supply verified wavelengths, optode geometry, active masks or hemoglobin conversion.
 
 `health-codec/local/nirs` provides a typed `getNirs()` / `stream('nirs')`
 handle over an explicitly selected LSL source. `health-codec-node/nirs` supplies
@@ -493,3 +497,5 @@ type Listener = ReturnType<Device['subscribe']>;
 type Recorder = ReturnType<Device['record']>;
 type NextBatch = Awaited<ReturnType<Recorder['getBatch']>>;
 ~~~
+
+[Back to Optical sensors and NIRS](../README.md#optical-sensors-and-nirs) · [Device API](../../../docs/api/API.md) · [All guides](../../../docs/README.md)

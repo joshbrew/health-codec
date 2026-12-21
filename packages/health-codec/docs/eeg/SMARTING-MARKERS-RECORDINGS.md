@@ -1,7 +1,21 @@
 # SMARTING markers and recordings
 
+<!-- guide navigation -->
+[All guides](../README.md) · [Drivers](../../src/integrations/README.md) · [Examples](../../examples/README.md) · [API reference](../api/API.md)
+
+<details>
+<summary>On this page</summary>
+
+- [Receive a selected marker outlet](#receive-a-selected-marker-outlet)
+- [Recordings use the canonical format readers](#recordings-use-the-canonical-format-readers)
+- [Data loss and direct hardware requirements](#data-loss-and-direct-hardware-requirements)
+- [Evidence and next step](#evidence-and-next-step)
+
+</details>
+<!-- end guide navigation -->
+
 Selected direct **step 2 is complete**. This guide covers its marker and recording routes.
-The selected baseline is now **3/3**;see the [final scope audit](SMARTING-AUDIT.md).
+The selected baseline is now **3/3**; see the [final scope audit](SMARTING-AUDIT.md).
 This increment adds checked observed LSL marker inlets, verifies the existing standard
 BDF/XDF paths, and audits direct SDK/protocol requirements. The final model,
 source and resource audit is complete. No vendor-wide hardware acceptance is claimed.
@@ -69,7 +83,7 @@ are independent; common source attribution does not synchronize streams.
 Default event cap is 4096 per pull, maximum 65536. Sample cap is also applied;
 overflow fails before publication. A native pull may already have consumed the
 batch, so there is no automatic retry or truncated event result. Existing
-8MiB-default/64MiB-maximum snapshot backing/output budgets, value/sample caps and
+8 MiB-default/64 MiB-maximum snapshot backing/output budgets, value/sample caps and
 32768-character XML bound apply. Strings count slots plus UTF16 storage; native
 liblsl also has its existing UTF8 batch limits. No prefetch/history/sample queue,
 poller, per-event worker message or new backend is introduced. Existing single-use
@@ -106,7 +120,7 @@ await board.start(selectedFile);
 `actualHeaderMapping` pins each selected `signalIndex` and exact `label`, such as
 `{ eeg: [{ signalIndex, label }] }`. It does not infer physiology from names.
 All record signals/header metadata remain in raw; mapped common getters share a
-finite record cursor. Original signed24 BDF digital counts, unequal channel rates,
+finite record cursor. Original signed 24 BDF digital counts, unequal channel rates,
 prefilter/calibration declarations, record timing and header bytes remain explicit.
 `physical: false` omits calibrated arrays; optional physical output uses the file's
 own affine header calibration, not guessed device gain. `events: true` exposes
@@ -172,9 +186,9 @@ two-package install. Strict core/Node consumers prove marker code/raw types and
 native method hints. Synthetic sources/files are not vendor recordings; no
 physical headset or vendor SDK was used. Backend loading remains optional.
 
-SMARTING selected baseline is **3/3**. [Step3](SMARTING-AUDIT.md) records final model/source/resource
+SMARTING selected baseline is **3/3**. [Step 3](SMARTING-AUDIT.md) records final model/source/resource
 scope and remaining SDK/UDP/status contracts. Actual model/runtime/OS/firmware,
-processing/calibration, clock/loss/throughput acceptance stays priority 1,last.
+processing/calibration, clock/loss/throughput acceptance stays priority 1, last.
 
-The final audit also checks native channel `name` when `label` is absent,with
+The final audit also checks native channel `name` when `label` is absent, with
 explicit-label precedence. Original metadata and strict XML limits are retained.

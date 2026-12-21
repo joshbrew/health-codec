@@ -2,9 +2,11 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#health-records-and-fitness-services) · [API reference and types](#api-reference-and-types) · [Guide](../../../docs/health-services/MYFITNESSPAL.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
+[All drivers](../README.md) / [Health records and fitness services](../README.md#health-records-and-fitness-services) · [Detailed guide](../../../docs/health-services/MYFITNESSPAL.md) · [API reference and types](#api-reference-and-types)
 
 **Read a food diary, water intake or recorded weight.** Use a CSV or JSON export. The cloud reader requires an existing partner account.
+
+**External resources** · [API docs](https://myfitnesspalapi.com/docs/) · [Authentication](https://myfitnesspalapi.com/docs/user-authentication/)
 
 <details>
 <summary>Supported formats and testing limits</summary>
@@ -12,6 +14,8 @@
 Existing-partner cloud plus user CSV/JSON exports
 
 Typed native reads, polling and imports checked. New partner access closed/gated and live account/export acceptance pending.
+
+[Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 </details>
 
@@ -294,3 +298,5 @@ type Readings = import('health-codec/api').HealthBatchResult<
 
 type Native = Device['api'];
 ~~~
+
+[Back to Health records and fitness services](../README.md#health-records-and-fitness-services) · [Device API](../../../docs/api/API.md) · [All guides](../../../docs/README.md)

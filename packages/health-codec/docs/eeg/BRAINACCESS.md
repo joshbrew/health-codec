@@ -1,11 +1,30 @@
 # BrainAccess EEG, contact and motion through LSL
 
-**Active priority6 / BrainAccess direct baseline3/3:** the separate
+<!-- guide navigation -->
+[All guides](../README.md) · [Drivers](../../src/integrations/README.md) · [Examples](../../examples/README.md) · [API reference](../api/API.md)
+
+**Driver setup** · [BrainAccess SDK callback data and Mobile / Kotlin LSL profile](../../src/integrations/brainaccess/README.md)
+
+**External resources** · [BrainAccess docs](https://www.brainaccess.ai/documentation/mobile-app-docs/1.0.0/lsl.html)
+
+<details>
+<summary>On this page</summary>
+
+- [Minimal workflow](#minimal-workflow)
+- [Native layout and typed outputs](#native-layout-and-typed-outputs)
+- [Normal, diagnostic and unavailable provenance](#normal-diagnostic-and-unavailable-provenance)
+- [Bounds and integration boundaries](#bounds-and-integration-boundaries)
+- [Sources, checks and work left](#sources-checks-and-work-left)
+
+</details>
+<!-- end guide navigation -->
+
+**Active priority 6 / BrainAccess direct baseline 3/3:** the separate
 [SDK callback/source API](BRAINACCESS-SDK.md) now preserves all four public3.6.1
-callback types,exact size_t counters,native contact/digital/streaming rows and
-typed common getters. Public Python/C SDK contracts are available;the old blanket
+callback types, exact size_t counters, native contact/digital/streaming rows and
+typed common getters. Public Python/C SDK contracts are available; the old blanket
 SDK-access gate has been superseded by that source audit. [Isolated native acquisition and read-only SDK tools](BRAINACCESS-NATIVE.md) are
-implemented with explicit controls/configuration and final C/Python ABI/resource audit (selected baseline3/3). This guide describes the LSL route.
+implemented with explicit controls/configuration and final C/Python ABI/resource audit (selected baseline 3/3). This guide describes the LSL route.
 
 `health-codec/local/brainaccess` implements the documented **Mobile1.0 / Kotlin2.2 outlet layout**. `health-codec-node/brainaccess` registers it on the existing isolated native inlet. The core profile and HTTP/browser consumers have zero third-party runtime dependencies. Native acquisition selects the host's existing liblsl/Koffi installation only on setup. No BrainAccess SDK, Android runtime, driver or publisher is installed or started.
 
@@ -86,13 +105,13 @@ Waveform NaN/infinity, clock repeats/regressions and source units remain unchang
 
 `outputMode` defaults to `normal`. A source advertising `test_signal` fails setup unless config explicitly selects `outputMode:'test_signal'`. Diagnostic output remains tagged in `data.eeg.outputMode` and `raw.brainaccess.outputMode`; literal configurations preserve the literal mode in editor hints, while dynamic mode selections have a union type. Test-signal samples are not asserted to be physiological EEG. Mode/schema changes require a new explicit source setup.
 
-Only the published 250/500Hz profile is accepted; optional `sampleRateHz` pins one exact rate. A rate outside that profile is rejected, rather than guessed from a hardware name. Ohm/impedance layouts and other units are rejected. Reported metadata cannot attest a publisher's true hardware state or calibration, and no separate unadvertised SDK impedance flag is inferred.
+Only the published 250/500 Hz profile is accepted; optional `sampleRateHz` pins one exact rate. A rate outside that profile is rejected, rather than guessed from a hardware name. Ohm/impedance layouts and other units are rejected. Reported metadata cannot attest a publisher's true hardware state or calibration, and no separate unadvertised SDK impedance flag is inferred.
 
 The Kotlin outlet pushes whole chunks with implicit LSL push time. These are source-host LSL seconds, not UTC or independently verified hardware capture times. Native `.api.connection().clockCorrection()` remains separate evidence and is never applied implicitly. The richer SDK `EegChunk` device/host timestamps, sample indexes, battery and missing-sample/gap-fill flags do not appear in the documented LSL columns. They are not reconstructed from zeros, counter guesses or receipt times. Metadata explicitly reports `gapFill:'not-advertised'`; upstream synthetic gap-filled values cannot be identified reliably through this route. A richer SDK/native route is needed for that provenance.
 
 ## Bounds and integration boundaries
 
-Config accepts 1–64 active EEG labels and explicit independent motion flags; this is a parser ceiling, not a physical channel-count claim. Default limits: 4,096 samples/pull (max 65,536), 262,144 aggregate native values (max 1,048,576), 8MiB input backing buffers and 8MiB owned output (each max 64MiB). The shared envelope allows 256 total rows, 32,768 XML characters/65,536 UTF-8 bytes; the existing native inlet is stricter at 32KiB UTF-8 and 65,536 values per pull. `batchSamples:128` fits this profile's maximum layout.
+Config accepts 1–64 active EEG labels and explicit independent motion flags; this is a parser ceiling, not a physical channel-count claim. Default limits: 4,096 samples/pull (max 65,536), 262,144 aggregate native values (max 1,048,576), 8 MiB input backing buffers and 8 MiB owned output (each max 64 MiB). The shared envelope allows 256 total rows, 32,768 XML characters/65,536 UTF-8 bytes; the existing native inlet is stricter at 32 KiB UTF-8 and 65,536 values per pull. `batchSamples:128` fits this profile's maximum layout.
 
 One shared XML/envelope/float32/ownership implementation serves BrainAccess, DSI and TMSi. Metadata is copied before asynchronous parsing. Known scalar/container duplicates, shifted/missing row fields, namespaces, nested scalar tricks, DTD/entities, unsupported modes/units/rates and UID/source mismatches fail visibly. Unknown extensions remain in the original XML. There is no XML network/schema execution. Data pulls check source ownership, all rows/dtypes/clock/rate, increasing host sequence, byte budgets and native contact flags before delivery.
 
@@ -106,6 +125,6 @@ Primary references: [Mobile1.0 LSL contract](https://www.brainaccess.ai/document
 
 Validation: 18 new BrainAccess checks plus 36 DSI/TMSi regressions, strict core/native type consumers, original synthetic sources, actual liblsl implicit chunk-push timing, acquisition-worker/authenticated HTTP and real browser module workers. These do not validate physical headsets or an actual current vendor app. Physical model/firmware/mobile/platform, sustained throughput and timing acceptance remain pending.
 
-Direct BLE packet/config/state/OTA behavior is **not implemented**. The public packet API refers to PROTOCOL.md and golden vectors in the customer SDK;the byte-level contract/artifacts remain unavailable. The public Python3.6.1 source and shipped C headers are audited;the [typed callback data/source adapter](BRAINACCESS-SDK.md) accepts an explicit host provider,and the [isolated C route](BRAINACCESS-NATIVE.md) supplies one with native acquisition,read-only tools,grant-scoped controls and fixed configuration. Selected baseline3/3 is complete with explicit model/ABI/resource limits. No SDK/native runtime is bundled or imported implicitly. Other desktop outlet schemas,computed impedance,OTA policy and recording contracts remain separate.
+Direct BLE packet/config/state/OTA behavior is **not implemented**. The public packet API refers to PROTOCOL.md and golden vectors in the customer SDK; the byte-level contract/artifacts remain unavailable. The public Python 3.6.1 source and shipped C headers are audited; the [typed callback data/source adapter](BRAINACCESS-SDK.md) accepts an explicit host provider, and the [isolated C route](BRAINACCESS-NATIVE.md) supplies one with native acquisition, read-only tools, grant-scoped controls and fixed configuration. Selected baseline 3/3 is complete with explicit model/ABI/resource limits. No SDK/native runtime is bundled or imported implicitly. Other desktop outlet schemas, computed impedance, OTA policy and recording contracts remain separate.
 
 Focused checks: build the core, then `npm run test:brainaccess`. Node checks: `node --test packages/health-codec-node/tests/brainaccess.test.mjs packages/health-codec-node/tests/brainaccess.native.integration.mjs`; native acceptance requires the explicitly installed liblsl/Koffi runtime. The full test suite is not needed for this increment.

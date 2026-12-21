@@ -1,11 +1,32 @@
 # SR Research EyeLink
 
+<!-- guide navigation -->
+[All guides](../README.md) · [Drivers](../../src/integrations/README.md) · [Examples](../../examples/README.md) · [API reference](../api/API.md)
+
+**Driver setup** · [SR Research EyeLink snapshots and optional owned link](../../src/integrations/eyelink/README.md)
+
+**External resources** · [SR Research support](https://www.sr-research.com/support/thread-13.html)
+
+<details>
+<summary>On this page</summary>
+
+- [Optional native acquisition](#optional-native-acquisition)
+- [Explicit controls,calibration and files](#explicit-controlscalibration-and-files)
+- [Worker / HTTP / socket use](#worker--http--socket-use)
+- [One authoritative data format](#one-authoritative-data-format)
+- [Units, clocks and validity](#units-clocks-and-validity)
+- [Ownership, boundedness and getters](#ownership-boundedness-and-getters)
+- [Evidence and remaining work](#evidence-and-remaining-work)
+
+</details>
+<!-- end guide navigation -->
+
 ![EyeLink local data](../../assets/integrations/eyelink.svg)
 
 `health-codec/local/eyelink` is a browser-safe, dependency-free typed adapter for
 **host-supplied PyLink getter-result snapshots**. Selected implementation: **3/3**.
 `health-codec-node/eyelink` now supplies an optional isolated live acquisition
-helper with explicit configuration,calibration and EDF workflows. The
+helper with explicit configuration, calibration and EDF workflows. The
 [audit](../../evidence/audits/eyelink-audit.json) records the selected public SDK baseline and limits.
 No SR Research SDK, binary, Python environment or vendor source is bundled,
 installed, downloaded or imported by this entry point.
@@ -110,8 +131,8 @@ estimate or proof of uninterrupted acquisition.
 | `bridgePath` | Optional absolute trusted host override for testing; never remote setup |
 
 The queue threshold does not cap SDK memory or detect all earlier tracker/network
-loss. The canonical health-wire pipe is capped at4MiB,4096 object nodes/depth32;
-native time integers are bounded to signed64. Input/getter snapshots retain the
+loss. The canonical health-wire pipe is capped at 4 MiB, 4096 object nodes/depth 32;
+native time integers are bounded to signed 64. Input/getter snapshots retain the
 core's field/coordinate/message bounds. Python stdout, CRT descriptor1 and Windows
 STD_OUTPUT_HANDLE are redirected before SDK import; the original private pipe is
 reserved for health-wire, preventing SDK banners from becoming sensor messages.
@@ -161,23 +182,8 @@ await eyes.start({});
 const native = eyes.api.connection();
 await native.configure({
   screenPixelCoords: [0, 0, 1919, 1079],
-  linkSampleData: [
-    'LEFT',
-    'RIGHT',
-    'GAZE',
-    'HREF',
-    'PUPIL',
-    'AREA',
-    'STATUS',
-  ],
-  linkEventFilter: [
-    'LEFT',
-    'RIGHT',
-    'FIXATION',
-    'SACCADE',
-    'BLINK',
-    'MESSAGE',
-  ],
+  linkSampleData: ['LEFT', 'RIGHT', 'GAZE', 'HREF', 'PUPIL', 'AREA', 'STATUS'],
+  linkEventFilter: ['LEFT', 'RIGHT', 'FIXATION', 'SACCADE', 'BLINK', 'MESSAGE'],
   pupilDiameter: true,
   calibrationType: 'HV9',
 });
@@ -193,32 +199,32 @@ await eyes.disconnect();
 ```
 
 Always disconnect in application cleanup/finally; an operation's native failure
-closes the owned session. `controls` defaults to `[]`,a copied frozen host policy.
+closes the owned session. `controls` defaults to `[]`, a copied frozen host policy.
 Four independent grants are `configuration`, `messages`, `calibration`, `files`.
-Remote common setup cannot replace them,load Python code,choose paths or invoke a
+Remote common setup cannot replace them, load Python code, choose paths or invoke a
 native command dispatcher. Business HTTP/socket handlers may deliberately expose
 selected typed native methods under their own authorization; they are not exposed
 by the demo's generic getters.
 
 | Method | Expected input/output and state |
 | --- | --- |
-| `status()` | Native mode flags,tracker milliseconds,tracker version code,recording state,last calibration result/message. `modeData` is null until sample/eye-event admission;then exactly `[eye,rate,CRmode,fileFilter,linkFilter]`. No grant needed |
-| `configure(options)` | Configuration grant and idle mode. Finite typed screen bounds,link sample fields,event filter/data,pupil diameter and calibration type. Returns ordered `{command,result}` pairs plus last acknowledged pupil-unit selection |
-| `message(text)` | Messages grant,printable ASCII1–255 bytes. Returns `{result}` from the actual Python `sendMessage` wrapper;no discarded native status |
-| `startRecording()` | Owned idle session;returns native `{result:0}`. Uses `(0,0,1,1)` unless this session opened its EDF,then `(1,1,1,1)` |
-| `stopRecording()` | Only an attempted/started owned recording;native void result becomes null. A failed explicit stop is never silently retried during cleanup |
-| `calibrate()` | Calibration grant,manual idle state and explicit host display module. Opens custom graphics,runs native setup,returns unchanged last `{result,message}`,then releases hooks/display |
-| `driftCorrect({x,y})` | Calibration grant and idle mode;external target already drawn by caller. Uses native `(x,y,0,0)`,so no implicit drawing or setup fallback. Returns operation result and unchanged last calibration result/message |
-| `openDataFile()` | Files grant,host-pinned EDF and idle state. One file selection per connection;no per-call remote name/path. SDK may close/replace its current remote EDF;the host grant explicitly authorizes this native behavior |
-| `closeDataFile()` | Only the session's owned file,in idle mode. Returns `{result:0}`. Original failed status is retained in the close receipt and never automatically retried |
-| `transferDataFile()` | Only after successful owned file close,in idle mode. EDF-only option0;returns `{remoteName,localPath,bytes,nativeBytes,sha256}` with exact file size/native count agreement |
+| `status()` | Native mode flags, tracker milliseconds, tracker version code, recording state, last calibration result/message. `modeData` is null until sample/eye-event admission; then exactly `[eye,rate,CRmode,fileFilter,linkFilter]`. No grant needed |
+| `configure(options)` | Configuration grant and idle mode. Finite typed screen bounds, link sample fields, event filter/data, pupil diameter and calibration type. Returns ordered `{command,result}` pairs plus last acknowledged pupil-unit selection |
+| `message(text)` | Messages grant, printable ASCII1–255 bytes. Returns `{result}` from the actual Python `sendMessage` wrapper; no discarded native status |
+| `startRecording()` | Owned idle session; returns native `{result:0}`. Uses `(0,0,1,1)` unless this session opened its EDF, then `(1,1,1,1)` |
+| `stopRecording()` | Only an attempted/started owned recording; native void result becomes null. A failed explicit stop is never silently retried during cleanup |
+| `calibrate()` | Calibration grant, manual idle state and explicit host display module. Opens custom graphics, runs native setup, returns unchanged last `{result,message}`, then releases hooks/display |
+| `driftCorrect({x,y})` | Calibration grant and idle mode; external target already drawn by caller. Uses native `(x,y,0,0)`, so no implicit drawing or setup fallback. Returns operation result and unchanged last calibration result/message |
+| `openDataFile()` | Files grant, host-pinned EDF and idle state. One file selection per connection; no per-call remote name/path. SDK may close/replace its current remote EDF; the host grant explicitly authorizes this native behavior |
+| `closeDataFile()` | Only the session's owned file, in idle mode. Returns `{result:0}`. Original failed status is retained in the close receipt and never automatically retried |
+| `transferDataFile()` | Only after successful owned file close, in idle mode. EDF-only option0; returns `{remoteName,localPath,bytes,nativeBytes,sha256}` with exact file size/native count agreement |
 
 Invalid local input/grants reject before helper I/O. Native idle/ownership/unsupported
-precondition rejections leave the valid session open. SDK errors,malformed responses
-or partially applied commands fail closed. Commands are applied once,in fixed order;
+precondition rejections leave the valid session open. SDK errors, malformed responses
+or partially applied commands fail closed. Commands are applied once, in fixed order;
 there is no rollback or retry after partial success. Configuring a pupil selection
 does not refresh the initial admitted profile; the configure result records the last
-successful requested setting,not an independent readback. Common pupil readings
+successful requested setting, not an independent readback. Common pupil readings
 remain `native-arbitrary` and carry native flags/status.
 
 The optional Python display module has this trusted host contract:
@@ -234,34 +240,34 @@ def closeDisplay(display):
     display.close()
 ```
 
-The module is imported lazily once per helper;no renderer or GUI dependency is
+The module is imported lazily once per helper; no renderer or GUI dependency is
 bundled. It must clean up its own partially failed factory construction. After a
-display is returned,the helper attempts SDK hook release and host display close
-even if SDK hook setup,calibration or result retrieval fails;failed close remains
+display is returned, the helper attempts SDK hook release and host display close
+even if SDK hook setup, calibration or result retrieval fails; failed close remains
 explicit and is not silently retried. `doTrackerSetup()` is an interactive setup
-menu that can calibrate,validate or change tracker settings;the calibration grant
-authorizes that menu,not a guaranteed successful calibration. NO_REPLY,27,-1,1 and
+menu that can calibrate, validate or change tracker settings; the calibration grant
+authorizes that menu, not a guaranteed successful calibration. NO_REPLY, 27,-1, 1 and
 other native result codes/messages are preserved without a success score. Long
-interactive work needs an explicit suitable operation deadline (hard120s).
+interactive work needs an explicit suitable operation deadline (hard 120s).
 
-EDF names use uppercase1–8-character DOS stems plus `.EDF`;the existing local
-directory,filename and post-transfer `maxBytes` (default64MiB,hard1GiB) are pinned.
+EDF names use uppercase1–8-character DOS stems plus `.EDF`; the existing local
+directory, filename and post-transfer `maxBytes` (default 64 MiB, hard 1 GiB) are pinned.
 An SDK transfer writes only to a unique private staging directory. Successful
-results must be a regular file,fit the admission limit and match the native byte
-count. SHA256 is computed in64KiB blocks on the helper thread. The staged file is
-published with an atomic no-replace hard link;an existing destination or publication
+results must be a regular file, fit the admission limit and match the native byte
+count. SHA256 is computed in 64 KiB blocks on the helper thread. The staged file is
+published with an atomic no-replace hard link; an existing destination or publication
 race cannot overwrite data. Filesystems without hard-link support fail explicitly.
 Normal errors clean private staging. The SDK does not expose a documented hard disk
 quota here:the size limit is checked after native completion. Forced termination
-may leave private staging;host disk quotas and later host-owned cleanup are separate.
-The file stays opaque **EyeLink EDF**,which is not a claim of compatibility with
+may leave private staging; host disk quotas and later host-owned cleanup are separate.
+The file stays opaque **EyeLink EDF**, which is not a claim of compatibility with
 the generic biomedical EDF/EDF+ parser. No file contents are pushed through a giant
 RPC buffer or assigned to a patient from a filename.
 
 ## Worker / HTTP / socket use
 
 Return `{ eyes: { device: eyeLinkDevice(hostOptions), setup: {} } }` from an existing
-trusted `createDevices()` module. Use `startHealthDemoWorker({moduleUrl,ownerId,
+trusted `createDevices()` module. Use `startHealthDemoWorker({moduleUrl, ownerId,
 deviceIds:['eyes'],...})` and browser `connectHealthServer(url,{token})` as with other
 devices. The worker owns the helper through the shared native session registry.
 The server's pinned `setup:{}` ignores remote runtime/address/recording replacements;
@@ -353,7 +359,7 @@ Do not alternate metric getters expecting each to replay all previously read dat
 Bounds: 1–64 records/batch; 64 head-data values; 8 button/state list values; fixed
 2D/3D vectors; 4096 UTF-16 message units. No recursive arbitrary payload, retention
 queue, background drain or implicit poll exists. Common idle polling backs off
-10–250ms and stops while a yielded frame is held. `api.stats()` exposes common pull
+10–250 ms and stops while a yielded frame is held. `api.stats()` exposes common pull
 counters; `api.lastCloseResult` retains the injected close report. Host `read()`
 and `metadata()` outputs must already follow this explicit getter snapshot format.
 
@@ -364,7 +370,7 @@ The [official SDK release](https://www.sr-research.com/support/thread-13.html) a
 identify the backend. The public SR Research `sr-research-pylink` Windows CPython3.11
 wheel 2.2.596.0 was downloaded for **static AST audit only**, not installed or
 executed. [Pinned facts](../../tests/fixtures/eyelink-sdk-surface.json) record public
-method names, inheritance, numeric constants, source/wheel/binary hashes and23
+method names, inheritance, numeric constants, source/wheel/binary hashes and 23
 selected native signatures/documentation hashes. No vendor
 source or binary is redistributed. Reproduce with:
 
@@ -375,17 +381,17 @@ python scripts/audit-eyelink-sdk.py <sr_research_pylink-2.2.596.0-cp311-cp311-wi
 Focused tests check selected zero-argument getters against those independent facts,
 record discrimination, scalar/vector limits, missing values, source ownership,
 acquisition order, common raw retention, exclusive reading and close reports.
-The production isolated helper is exercised with an original simulated SDK,including
-Python/CRT/Win32 stdout isolation,partial startup/abort/lease/failure cleanup,unknown
-codes,queue guards and authenticated worker HTTP. The vendor SDK itself was not
+The production isolated helper is exercised with an original simulated SDK, including
+Python/CRT/Win32 stdout isolation, partial startup/abort/lease/failure cleanup, unknown
+codes, queue guards and authenticated worker HTTP. The vendor SDK itself was not
 installed/imported/executed. The final package proof installs only core+Node tarballs
 offline and runs acquisition/configuration/custom-display calibration/EDF transfer
-with the original simulated SDK;no workspace links or optional backends.
+with the original simulated SDK; no workspace links or optional backends.
 
 The separate `rawSample` class and `enablePCRSample` toggle exist in the audited
-wheel,but its public native signatures/docstrings do not establish the returned raw
-stream's delivery/association contract. That toggle remains disabled;full pupil/CR
+wheel, but its public native signatures/docstrings do not establish the returned raw
+stream's delivery/association contract. That toggle remains disabled; full pupil/CR
 raw optics require a documented SDK contract before a direct route can be claimed.
 Standard sample `getRawPupil()` centre coordinates are already retained. No raw
 field is fabricated from gaze or substituted for an unavailable corneal reflection.
-Physical trackers and platform/firmware acceptance remain priority1, last.
+Physical trackers and platform/firmware acceptance remain priority 1, last.

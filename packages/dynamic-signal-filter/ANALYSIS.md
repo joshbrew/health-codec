@@ -1,6 +1,6 @@
 > Purpose: label signal events/artifacts, then detect or filter matching intervals. [Actual algorithms and limitations](METHODOLOGY.md).
 
-> This project is now standalone. Run commands from this directory. The simulator and guided lesson work offline after building. Recorded-data preparation is opt-in and requires `WFDB_MODULE`; see [README](README.md#optional-recorded-data-and-runtimes). Historical experiment results below describe their recorded fixtures, not new device validation.
+> This project is now standalone. Run commands from this directory. The simulator and guided lesson work offline after building. Recorded-data preparation is opt-in and requires `WFDB_MODULE`; see [recorded data setup](docs/SETUP.md). Historical experiment results below describe their recorded fixtures, not new device validation.
 
 # Event labeling, signal processing and portable inference
 

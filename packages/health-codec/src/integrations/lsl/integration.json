@@ -5,6 +5,11 @@
   "kind": "integration",
   "guide": "../../../docs/api/BRIDGES.md",
   "quickStart": {"task":"Read samples that another application is already publishing","needs":"Start the publisher first. Use liblsl on the host, or connect the browser to a running gateway."},
+  "resources": {
+    "LSL quick start": "https://labstreaminglayer.readthedocs.io/info/getting_started.html",
+    "Download liblsl": "https://github.com/sccn/liblsl/releases",
+    "Language bindings": "https://labstreaminglayer.readthedocs.io/info/language_wrappers.html"
+  },
   "routes": [
     {
       "kind": "native",

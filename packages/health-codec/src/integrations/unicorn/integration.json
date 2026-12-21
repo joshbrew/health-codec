@@ -5,6 +5,9 @@
   "kind": "integration",
   "guide": "../../../docs/eeg/BRAINFLOW-PROFILES.md",
   "quickStart": {"task":"Read EEG and headset movement","needs":"Use the Unicorn BrainFlow profile and install the required device driver on the host."},
+  "resources": {
+    "BrainFlow boards": "https://brainflow.readthedocs.io/en/stable/SupportedBoards.html"
+  },
   "routes": [
     {
       "kind": "native",

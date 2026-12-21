@@ -5,6 +5,9 @@
   "kind": "integration",
   "guide": "../../../docs/haptics/ULTRALEAP-HAPTICS.md",
   "quickStart": {"task":"Read the haptics array status and control point history","needs":"Use the matching SDK and host. This monitoring path leaves ultrasound output off."},
+  "resources": {
+    "Ultraleap downloads": "https://www.ultraleap.com/downloads/haptics-dev-kit/"
+  },
   "routes": [
     {
       "kind": "codec",

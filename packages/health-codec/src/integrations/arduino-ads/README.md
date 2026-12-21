@@ -2,9 +2,11 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#bluetooth-and-sensor-boards) · [API reference and types](#api-reference-and-types) · [Guide](../../../docs/sensors/DEVICE-PROFILES.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
+[All drivers](../README.md) / [Bluetooth and sensor boards](../README.md#bluetooth-and-sensor-boards) · [Detailed guide](../../../docs/sensors/DEVICE-PROFILES.md) · [API reference and types](#api-reference-and-types)
 
 **Read eight channels from a board connected by serial cable.** Use firmware that sends the expected lines and select the matching serial port and speed.
+
+**External resources** · [Arduino IDE](https://www.arduino.cc/en/software/) · [Packet examples](https://github.com/joshbrew/device-decoder)
 
 <details>
 <summary>Supported formats and testing limits</summary>
@@ -12,6 +14,8 @@
 Serial line frames → eight-channel decoder
 
 Selected protocol/worker implementation. Firmware, scaling and physical acceptance pending.
+
+[Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 </details>
 
@@ -248,3 +252,5 @@ type Native = Device['api'];
 type Connection = ReturnType<Native['connection']>;
 type Listener = ReturnType<Device['subscribe']>;
 ~~~
+
+[Back to Bluetooth and sensor boards](../README.md#bluetooth-and-sensor-boards) · [Device API](../../../docs/api/API.md) · [All guides](../../../docs/README.md)

@@ -1,8 +1,27 @@
 # ProComp / BioGraph selected text exports
 
+<!-- guide navigation -->
+[All guides](../README.md) · [Drivers](../../src/integrations/README.md) · [Examples](../../examples/README.md) · [API reference](../api/API.md)
+
+**Driver setup** · [Thought Technology ProComp / BioGraph selected text exports](../../src/integrations/procomp/README.md)
+
+**External resources** · [PsPM reader](https://github.com/bachlab/PsPM/blob/1739a7472e3284f58680f4401f340bdd3724a9c1/src/pspm_get_biograph.m)
+
+<details>
+<summary>On this page</summary>
+
+- [Small common workflow](#small-common-workflow)
+- [Supported layout and fields](#supported-layout-and-fields)
+- [Native file API and bounded work](#native-file-api-and-bounded-work)
+- [Node files and application servers](#node-files-and-application-servers)
+- [Evidence and continuation](#evidence-and-continuation)
+
+</details>
+<!-- end guide navigation -->
+
 <img src="../../assets/icons/recording-files.svg" width="24" height="24" alt="Recording-file protocol">
 
-Priority6, ProComp **selected export baseline3/3 complete**: independent browser-compatible import, typed common handle, Node regular-file/worker gateway and final source/resource audit implemented. The overall ProComp target remains partial/access-gated for live SDK/TCP access; see [the final audit](PROCOMP-AUDIT.md). The selected layout is BioGraph Infiniti's header-bearing nine-line, two-column channel/interval CSV export, as described by the pinned [PsPM importer](https://github.com/bachlab/PsPM/blob/1739a7472e3284f58680f4401f340bdd3724a9c1/src/pspm_get_biograph.m). This is an independently written format reader, with no MATLAB/PsPM code or runtime dependency. The local icon represents file acquisition, not a manufacturer logo or device certification.
+Priority 6, ProComp **selected export baseline 3/3 complete**: independent browser-compatible import, typed common handle, Node regular-file/worker gateway and final source/resource audit implemented. The overall ProComp target remains partial/access-gated for live SDK/TCP access; see [the final audit](PROCOMP-AUDIT.md). The selected layout is BioGraph Infiniti's header-bearing nine-line, two-column channel/interval CSV export, as described by the pinned [PsPM importer](https://github.com/bachlab/PsPM/blob/1739a7472e3284f58680f4401f340bdd3724a9c1/src/pspm_get_biograph.m). This is an independently written format reader, with no MATLAB/PsPM code or runtime dependency. The local icon represents file acquisition, not a manufacturer logo or device certification.
 
 This step does not establish physical ProComp acceptance, current BioGraph-version compatibility or live COM/TCP acquisition. The original PsPM tests name external `Biograph_SCR.txt` and `Biograph_HB.txt` fixtures; those recordings are not in the inspected repository tree and were not used here. Checks use an original synthetic layout vector. See [the native access audit](PROCOMP.md) and [source/proof record](../../evidence/audits/procomp-step1-audit.json).
 
@@ -77,9 +96,9 @@ One-column IBI exports, headerless files, localized decimal-comma/semicolon vari
 
 On a common handle use `.api.connection().metadata()`, `.headerBytes()`, `.readBytes()`, `.read()` and `.close()`. No `.specific` alias or live hardware methods are present. `data[metric]` provides metric/unit/rate/clock/rows/done; `raw` preserves source, full header and original row cells alongside the projection.
 
-Memory input is snapshotted once, limited to64MiB. `Blob` and host `BinaryFileSource` use bounded ranges. Defaults are256MiB total accepted file size,64KiB header,32KiB chunks,128characters per cell,10million rows and256rows per common read. Configurable maxima are8GiB file,1MiB header/chunk,4096characters per cell,1billion rows and4096rows per read. Memory is bounded by the selected header/chunk/row/read limits, not recording duration. No growing history or prefetch queue is retained. The shared incremental CSV lexer handles quoting/UTF-8 across byte boundaries; no per-sample worker messages or new parser backend is needed.
+Memory input is snapshotted once, limited to 64 MiB. `Blob` and host `BinaryFileSource` use bounded ranges. Defaults are 256 MiB total accepted file size, 64 KiB header, 32 KiB chunks, 128characters per cell, 10million rows and 256 rows per common read. Configurable maxima are 8 GiB file, 1 MiB header/chunk, 4096characters per cell, 1billion rows and 4096 rows per read. Memory is bounded by the selected header/chunk/row/read limits, not recording duration. No growing history or prefetch queue is retained. The shared incremental CSV lexer handles quoting/UTF-8 across byte boundaries; no per-sample worker messages or new parser backend is needed.
 
-The plain parser does not own a host range source's lifetime. The common adapter uses the existing owned-file session: one in-flight operation, abort/deadline handling, late-open cleanup, one close and an explicit `{forced}` close receipt. Default operation deadline is5seconds and close acknowledgment deadline2seconds. A source that ignores cancellation can leave cleanup unconfirmed; a `forced:true` receipt never claims resource disposal succeeded. Custom range sources must remain open/immutable until disconnect. Owned nonmemory sources are single-use and cannot be claimed by another handle.
+The plain parser does not own a host range source's lifetime. The common adapter uses the existing owned-file session: one in-flight operation, abort/deadline handling, late-open cleanup, one close and an explicit `{forced}` close receipt. Default operation deadline is 5 seconds and close acknowledgment deadline2 seconds. A source that ignores cancellation can leave cleanup unconfirmed; a `forced:true` receipt never claims resource disposal succeeded. Custom range sources must remain open/immutable until disconnect. Owned nonmemory sources are single-use and cannot be claimed by another handle.
 
 For exact multiples of `blockRows`, the next read returns an empty `done:true` terminal reading; the coordinator then finishes the stream. This avoids speculative row prefetch. Use a `try/finally` disconnect for every started handle. Error messages contain only codes/positions, including when a host range reader fails.
 
@@ -157,7 +176,7 @@ The packaged Node example `examples/procomp-biograph-devices.mjs` accepts an exp
 - Strict consumer hints verify selected metric methods, precise raw tuple/rate types and absent hardware/alias methods.
 - Actual Edge module-worker proof imports the built browser entry, reads a `Blob` in one-byte ranges, verifies Unicode/raw cells/values, interval timestamps, mode refusal, finite completion and close ownership. No native backend is installed.
 - Source hashes and proof result are recorded in `procomp-step1-audit.json`; `scripts/check-procomp-audit.mjs` validates source/route/type/work-state pointers without downloading or executing third-party code.
-- Step2: six focused Node checks cover inert registration/configuration snapshots, invalid setup, original bytes/cells/restart/clock identity, file growth/same-size mutation, missing/directory/layout failures and an actual authenticated worker HTTP round trip. The HTTP proof includes both channel and interval files, duplicate timestamps, rejected native commands, original raw/header data and an awaited application hook with authenticated owner attribution.
-- An actual offline tarball install contains only `health-codec` and `health-codec-node`, with no workspace links or optional backends, and repeats the file/worker HTTP proof. Node strict consumer hints cover exact getters, raw tuple/rate types, empty setup and the typed server business hook. Current evidence: [procomp-step2-audit.json](../../evidence/audits/procomp-step2-audit.json); step1's proof counts remain historical.
+- Step 2: six focused Node checks cover inert registration/configuration snapshots, invalid setup, original bytes/cells/restart/clock identity, file growth/same-size mutation, missing/directory/layout failures and an actual authenticated worker HTTP round trip. The HTTP proof includes both channel and interval files, duplicate timestamps, rejected native commands, original raw/header data and an awaited application hook with authenticated owner attribution.
+- An actual offline tarball install contains only `health-codec` and `health-codec-node`, with no workspace links or optional backends, and repeats the file/worker HTTP proof. Node strict consumer hints cover exact getters, raw tuple/rate types, empty setup and the typed server business hook. Current evidence: [procomp-step2-audit.json](../../evidence/audits/procomp-step2-audit.json); step 1's proof counts remain historical.
 
-Final step3 adds precision and bounded-demand regressions (17core checks total) and a complete historical declaration/source audit. The historical COM sources still need exact current runtime/architecture/version/permission and lifecycle evidence before a live binding can be claimed. See [final evidence](../../evidence/audits/procomp-final-audit.json). Physical/current export fixtures and live SDK/device tests remain priority1,last. Next priority6 target: HeartMath.
+Final step 3 adds precision and bounded-demand regressions (17core checks total) and a complete historical declaration/source audit. The historical COM sources still need exact current runtime/architecture/version/permission and lifecycle evidence before a live binding can be claimed. See [final evidence](../../evidence/audits/procomp-final-audit.json). Physical/current export fixtures and live SDK/device tests remain priority 1, last. Next priority 6 target: HeartMath.

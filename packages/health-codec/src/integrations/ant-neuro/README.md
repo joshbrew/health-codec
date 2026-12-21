@@ -2,9 +2,11 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#eeg-and-brain-interfaces) · [API reference and types](#api-reference-and-types) · [Guide](../../../docs/eeg/ANT-NEURO.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
+[All drivers](../README.md) / [EEG and brain interfaces](../README.md#eeg-and-brain-interfaces) · [Detailed guide](../../../docs/eeg/ANT-NEURO.md) · [API reference and types](#api-reference-and-types)
 
 **Record EEG from a supported EE-series amplifier.** Select the exact amplifier in BrainFlow and install its driver on the computer.
+
+**External resources** · [BrainFlow boards](https://brainflow.readthedocs.io/en/stable/SupportedBoards.html) · [Board implementation](https://github.com/brainflow-dev/brainflow/blob/5.23.0/src/board_controller/ant_neuro/ant_neuro.cpp)
 
 <details>
 <summary>Supported formats and testing limits</summary>
@@ -12,6 +14,8 @@
 EE-series → BrainFlow native host
 
 Versioned model descriptors and SDK playback checked. Physical amplifier, driver and controls acceptance pending.
+
+[Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 </details>
 
@@ -288,7 +292,7 @@ try {
 }
 ```
 
-The audited native version is5.23, required by these new profiles. A live
+The audited native version is 5.23, required by these new profiles. A live
 serial selector is required unless the host explicitly opts into
 `allowDiscovery:true`. The SDK matches the model's amplifier name and optional
 serial; no generic amplifier substitution is added. Host source IDs remain
@@ -296,20 +300,20 @@ routing/authorization context, not authenticated amplifier identity.
 
 | Profile suffix (`ant-neuro-ee-…`) | Board ID | Default SDK rate | Common readings |
 | --- | --- | --- | --- |
-|410|24|2000Hz|EMG only|
-|411|25|2000Hz|EEG only|
-|430|26|512Hz|EEG only|
-|211|27|2000Hz|EEG only|
-|212|28|2000Hz|EEG only|
-|213|29|2000Hz|EEG only|
-|214|30|2000Hz|EEG and EMG|
-|215|31|2000Hz|EEG and EMG|
-|221|32|16000Hz|EEG only|
-|222|33|16000Hz|EEG only|
-|223|34|16000Hz|EEG and EMG|
-|224|35|16000Hz|EEG only|
-|225|36|16000Hz|EEG and EMG|
-|511|51|4096Hz|EEG and EMG|
+| 410 | 24 | 2000 Hz | EMG only |
+| 411 | 25 | 2000 Hz | EEG only |
+| 430 | 26 | 512 Hz | EEG only |
+| 211 | 27 | 2000 Hz | EEG only |
+| 212 | 28 | 2000 Hz | EEG only |
+| 213 | 29 | 2000 Hz | EEG only |
+| 214 | 30 | 2000 Hz | EEG and EMG |
+| 215 | 31 | 2000 Hz | EEG and EMG |
+| 221 | 32 | 16000 Hz | EEG only |
+| 222 | 33 | 16000 Hz | EEG only |
+| 223 | 34 | 16000 Hz | EEG and EMG |
+| 224 | 35 | 16000 Hz | EEG only |
+| 225 | 36 | 16000 Hz | EEG and EMG |
+| 511 | 51 | 4096 Hz | EEG and EMG |
 
 Complete row counts, channel indices and additional native fields are recorded
 per model in the [machine inventory](../../../evidence/coverage/medical-profiles-coverage.json); they are
@@ -423,3 +427,5 @@ type Listener = ReturnType<Device['subscribe']>;
 type Recorder = ReturnType<Device['record']>;
 type NextBatch = Awaited<ReturnType<Recorder['getBatch']>>;
 ~~~
+
+[Back to EEG and brain interfaces](../README.md#eeg-and-brain-interfaces) · [Device API](../../../docs/api/API.md) · [All guides](../../../docs/README.md)

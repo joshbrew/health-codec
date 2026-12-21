@@ -5,6 +5,10 @@
   "kind": "integration",
   "guide": "../../../docs/clinical/DATEX-AUDIT.md",
   "quickStart": {"task":"Read observations and waveform packets from a Datex feed","needs":"Use the supported DRI interface and provide its serial bytes and channel selections."},
+  "resources": {
+    "GE patient monitoring": "https://www.gehealthcare.com/en-us/products/patient-monitoring/patient-monitors/carescape-platform",
+    "Interface reference": "https://documents.cdn.ifixit.com/hjJOlVXkL1qSMdTU.pdf"
+  },
   "access": {
     "kind": "device",
     "description": "Typed selected native observations via passive feed or explicit reviewed active request/stop plans; host supplies an authorized exclusive serial endpoint and model/software contract."

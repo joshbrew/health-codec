@@ -5,6 +5,10 @@
   "kind": "integration",
   "guide": "../../../docs/sensors/DEVICE-PROFILES.md",
   "quickStart": {"task":"Collect optical readings over Bluetooth or serial","needs":"Choose the current firmware profile and the connection the board uses."},
+  "resources": {
+    "HEGduino firmware": "https://github.com/joshbrew/HEG_ESP32",
+    "Original board": "https://github.com/joshbrew/hegduino_v0"
+  },
   "routes": [
     {
       "kind": "bluetooth",

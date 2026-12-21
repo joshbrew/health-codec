@@ -5,6 +5,9 @@
   "kind": "integration",
   "guide": "../../../docs/home-health/PHILIPS-PAP.md",
   "quickStart": {"task":"Review events and signals from a saved breathing therapy session","needs":"Supply supported unencrypted report, event or signal files and choose the matching format."},
+  "resources": {
+    "OSCAR source": "https://gitlab.com/CrimsonNape/oscar-sql/-/blob/58bfe121498d1e0059ac3b697a8c4c0698117110/oscar/SleepLib/loader_plugins/prs1_parser.cpp"
+  },
   "routes": [
     {
       "kind": "file",

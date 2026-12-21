@@ -2,9 +2,11 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#health-records-and-fitness-services) · [API reference and types](#api-reference-and-types) · [Guide](../../../docs/health-services/HEALTH-HISTORY.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md) · [Example](../../../docs/start/RECIPES.md#healthkit-or-health-connect-history)
+[All drivers](../README.md) / [Health records and fitness services](../README.md#health-records-and-fitness-services) · [Detailed guide](../../../docs/health-services/HEALTH-HISTORY.md) · [API reference and types](#api-reference-and-types) · [Example](../../../docs/start/RECIPES.md#healthkit-or-health-connect-history)
 
 **Read a day of Android health data and pick up later changes.** Ask for the specific records on the phone and choose which source apps to include.
+
+**External resources** · [Health Connect records](https://developer.android.com/health-and-fitness/health-connect/data-types) · [Sync changes](https://developer.android.com/health-and-fitness/health-connect/sync-data)
 
 <details>
 <summary>Supported formats and testing limits</summary>
@@ -12,6 +14,8 @@
 Android native Health Connect store
 
 History, changes and selected publisher filters native/emulator-tested. Physical grants, device and source coverage pending.
+
+[Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 </details>
 
@@ -178,14 +182,13 @@ Imports remain inert. Real account access, hardware support and validation limit
 
 ## HealthKit or Health Connect history
 
+[Apple HealthKit](https://developer.apple.com/documentation/healthkit) · [Android Health Connect](https://developer.android.com/health-and-fitness/guides/health-connect)
+
 Install/sync health-codec-native in your Capacitor app. Configure its HealthKit entitlement or Android metric-specific read permissions. Invoke the permission request from the user's access flow.
 
 ~~~js
 import { Capacitor } from '@capacitor/core';
-import {
-  createHealthKit,
-  createHealthConnect,
-} from 'health-codec/local/health';
+import { createHealthKit, createHealthConnect } from 'health-codec/local/health';
 import { createCapacitorHealthBridge } from 'health-codec-native';
 
 export async function importSteps({
@@ -199,8 +202,7 @@ export async function importSteps({
   const platform = Capacitor.getPlatform();
   if (!['ios', 'android'].includes(platform))
     throw new Error('Open the native app');
-  const createStore =
-    platform === 'ios' ? createHealthKit : createHealthConnect;
+  const createStore = platform === 'ios' ? createHealthKit : createHealthConnect;
   const store = createStore({
     bridge: createCapacitorHealthBridge(),
     targetUserId,
@@ -223,7 +225,9 @@ export async function importSteps({
 }
 ~~~
 
-Keep the logical storeId stable. For Android, save beginChanges(metric) before backfill and later drain changes({metric,cursor}). For iOS, start changes({metric,fromTimeMs}) and retain the cursor with that predicate. Commit records, deletions and checkpoint together. Apple Swift/Xcode acceptance remains pending. [Native setup and checkpoints](../../../../health-codec-native/README.md)
+Keep the logical storeId stable. For Android, save beginChanges(metric) before backfill and later drain changes({metric, cursor}). For iOS, start changes({metric, fromTimeMs}) and retain the cursor with that predicate. Commit records, deletions and checkpoint together.
+
+Apple Swift/Xcode acceptance remains pending. [Native setup and checkpoints](../../../../health-codec-native/README.md)
 
 <!-- generated API reference -->
 
@@ -312,3 +316,5 @@ type Readings = import('health-codec/api').HealthBatchResult<
 
 type Native = Device['api'];
 ~~~
+
+[Back to Health records and fitness services](../README.md#health-records-and-fitness-services) · [Device API](../../../docs/api/API.md) · [All guides](../../../docs/README.md)

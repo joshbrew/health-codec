@@ -2,9 +2,11 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#bluetooth-and-sensor-boards) · [API reference and types](#api-reference-and-types) · [Guide](../../../docs/sensors/DEVICE-PROFILES.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
+[All drivers](../README.md) / [Bluetooth and sensor boards](../README.md#bluetooth-and-sensor-boards) · [Detailed guide](../../../docs/sensors/DEVICE-PROFILES.md) · [API reference and types](#api-reference-and-types)
 
 **Unpack eight channels of voltage measurements.** Supply complete frames from your board. Your firmware controls the sensor and timing.
+
+**External resources** · [TI ADS131M08](https://www.ti.com/product/ADS131M08)
 
 <details>
 <summary>Supported formats and testing limits</summary>
@@ -12,6 +14,8 @@
 Host frames → conversion decoder
 
 Decoder only. Hardware framing and acquisition must be supplied.
+
+[Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 </details>
 
@@ -82,3 +86,5 @@ import type {
 type PacketsArgs = Parameters<typeof decodeAds131m08>;
 type Packets = Awaited<ReturnType<typeof decodeAds131m08>>;
 ~~~
+
+[Back to Bluetooth and sensor boards](../README.md#bluetooth-and-sensor-boards) · [Device API](../../../docs/api/API.md) · [All guides](../../../docs/README.md)

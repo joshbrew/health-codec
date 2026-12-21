@@ -2,9 +2,11 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#watches-and-rings) · [API reference and types](#api-reference-and-types) · [Guide](../../../docs/wearables/ZEPP.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md) · [Example](../../../docs/start/RECIPES.md#zepp-watch-to-google-drive-and-sheets)
+[All drivers](../README.md) / [Watches and rings](../README.md#watches-and-rings) · [Detailed guide](../../../docs/wearables/ZEPP.md) · [API reference and types](#api-reference-and-types) · [Example](../../../docs/start/RECIPES.md#zepp-watch-to-google-drive-and-sheets)
 
 **Show the latest watch update, including heart rate, steps and sleep.** Use a snapshot from the watch receiver or saved archive. The example also works with the sample below.
+
+**External resources** · [Supported watches](https://docs.zepp.com/docs/reference/related-resources/device-list/) · [Compatibility](https://docs.zepp.com/docs/guides/framework/device/compatibility/) · [Permissions](https://docs.zepp.com/docs/reference/device-app-api/newAPI/app/requestPermission/) · [Google Sheets setup](https://developers.google.com/sheets/api/quickstart/nodejs)
 
 <details>
 <summary>Supported formats and testing limits</summary>
@@ -12,6 +14,8 @@
 GTR4 app/foreground/background → phone → host → Drive/Sheets
 
 Watch build, synthetic queues and selected software checks. Physical GTR4, background reliability and live Google acceptance pending.
+
+[Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 </details>
 
@@ -195,7 +199,7 @@ Public imports belong to optional `health-codec-zepp/{device,data,google-drive,q
 
 The updated preflight passed 58 focused checks, strict types, the official GTR 4 build, isolated package installs and an Edge module worker. The portable server works without core or the Google SDK. Real-watch background behavior and live Google-account delivery remain pending.
 
-`cloud/models.ts` remains expected-model research,not a client or live entitlement. Current [partner onboarding](https://devopen.zepp.com/docs/getting-started/partner-onboarding) requires enterprise/application/data approval and distinguishes health-summary push from activity FIT ping-pull. No universal polling is inferred,and the requested Google bypass remains intact. No enterprise access,private strap history or Helio Ring native sensor compatibility is claimed.
+`cloud/models.ts` remains expected-model research, not a client or live entitlement. Current [partner onboarding](https://devopen.zepp.com/docs/getting-started/partner-onboarding) requires enterprise/application/data approval and distinguishes health-summary push from activity FIT ping-pull. No universal polling is inferred, and the requested Google bypass remains intact. No enterprise access, private strap history or Helio Ring native sensor compatibility is claimed.
 
 <!-- generated API reference -->
 
@@ -265,3 +269,5 @@ type Readings = import('health-codec/api').HealthBatchResult<
 
 type Native = Device['api'];
 ~~~
+
+[Back to Watches and rings](../README.md#watches-and-rings) · [Device API](../../../docs/api/API.md) · [All guides](../../../docs/README.md)

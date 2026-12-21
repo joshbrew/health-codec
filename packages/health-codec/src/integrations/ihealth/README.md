@@ -2,9 +2,11 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#home-health-and-sleep) · [API reference and types](#api-reference-and-types) · [Guide](../../../docs/home-health/IHEALTH.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
+[All drivers](../README.md) / [Home health and sleep](../README.md#home-health-and-sleep) · [Detailed guide](../../../docs/home-health/IHEALTH.md) · [API reference and types](#api-reference-and-types)
 
 **Read saved measurements or connect a supported monitor through your app.** Use the iHealth cloud account for history or supply the mobile SDK for a supported model.
+
+**External resources** · [iHealth developer guide](https://developer.ihealthlabs.com/documentation)
 
 <details>
 <summary>Supported formats and testing limits</summary>
@@ -12,6 +14,8 @@
 OpenAPI v2 cloud and selected supplied mobile SDK
 
 BP3L/BP5S/HS2/PO3 and cloud contracts checked. Host SDK, native platform, device and account acceptance pending.
+
+[Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 </details>
 
@@ -360,30 +364,30 @@ await device.disconnect();
 
 | Metric / common getter | Path / native array / grant | Expected fields beyond shared record metadata |
 | --- | --- | --- |
-| `bloodPressure` / `getBloodPressure` | `bp` / `BPDataList` / `OpenApiBP` | HP/LP/HR,BPL,IsArr;page BPUnit |
-| `weight` / `getWeight` | `weight` / `WeightDataList` / `OpenApiWeight` | WeightValue,BMI,BoneValue,DCI,FatValue,MuscaleValue,WaterValue,VFR;page WeightUnit |
-| `glucose` / `getGlucose` | `glucose` / `BGDataList` / `OpenApiBG` | BG,DinnerSituation,DrugSituation,Carbs,MedicineList,InsulinList;page BGUnit |
-| `oxygenSaturation` / `getOxygenSaturation` | `spo2` / `BODataList` / `OpenApiSpO2` | BO,HR |
-| `activity` / `getActivity` | `activity` / `ARDataList` / `OpenApiActivity` | Calories,DistanceTraveled,Steps;page DistanceUnit |
-| `sleep` / `getSleep` | `sleep` / `SRDataList` / `OpenApiSleep` | Awaken,EndTime,FallSleep,HoursSlept,SleepEfficiency,StartTime,start_time,end_time |
-| `food` / `getNutrition` | `food` / `FoodDataList` / `OpenApiFood` | Amount,Calories,FoodKind,FoodName;page FoodUnit |
-| `sport` / native access | `sport` / `SPORTDataList` / `OpenApiSport` | Calories,SportEndTime,SportName,SportStartTime,start_time,end_time |
-| `temperature` / `getTemperature` | `temperature` / `TemperatureDataList` / `OpenApiT` | Result;page TemperatureUnit |
+| `bloodPressure` / `getBloodPressure` | `bp` / `BPDataList` / `OpenApiBP` | HP/LP/HR, BPL, IsArr; page BPUnit |
+| `weight` / `getWeight` | `weight` / `WeightDataList` / `OpenApiWeight` | WeightValue, BMI, BoneValue, DCI, FatValue, MuscaleValue, WaterValue, VFR; page WeightUnit |
+| `glucose` / `getGlucose` | `glucose` / `BGDataList` / `OpenApiBG` | BG, DinnerSituation, DrugSituation, Carbs, MedicineList, InsulinList; page BGUnit |
+| `oxygenSaturation` / `getOxygenSaturation` | `spo2` / `BODataList` / `OpenApiSpO2` | BO, HR |
+| `activity` / `getActivity` | `activity` / `ARDataList` / `OpenApiActivity` | Calories, DistanceTraveled, Steps; page DistanceUnit |
+| `sleep` / `getSleep` | `sleep` / `SRDataList` / `OpenApiSleep` | Awaken, EndTime, FallSleep, HoursSlept, SleepEfficiency, StartTime, start_time, end_time |
+| `food` / `getNutrition` | `food` / `FoodDataList` / `OpenApiFood` | Amount, Calories, FoodKind, FoodName; page FoodUnit |
+| `sport` / native access | `sport` / `SPORTDataList` / `OpenApiSport` | Calories, SportEndTime, SportName, SportStartTime, start_time, end_time |
+| `temperature` / `getTemperature` | `temperature` / `TemperatureDataList` / `OpenApiT` | Result; page TemperatureUnit |
 | `heartRate` / `getHeartRate` | `heartrate` / `HeartRateDataList` / `OpenApiHR` | HeartRate |
 
 Each common result has the selected native array under `data.<metric>` (`data.nutrition` for food) and its native page under `raw`. Native sport reports remain available on `.api.measurements('sport', query)` and `.api.pages('sport', query)`.
 
-`getProfile({ locale? })` / `.api.profile()` uses `OpenApiUserInfo` and the exact configured user's profile path. It validates returned `userid`, retaining height/weight unit codes,dateofbirth,gender,height,logo,nickname and weight. Encoded portrait URLs remain data; no image is downloaded.
+`getProfile({ locale? })` / `.api.profile()` uses `OpenApiUserInfo` and the exact configured user's profile path. It validates returned `userid`, retaining height/weight unit codes, dateofbirth, gender, height, logo, nickname and weight. Encoded portrait URLs remain data; no image is downloaded.
 
-Shared record hints include DataID,MDate,LastChangeTime,DataSource,TimeZone,time_zone,measurement_time,Lat,Lon and Note where supplied. Source schemas vary: fields absent from a record stay absent. Unknown extensions remain `unknown`. Types describe expected provider output;runtime checks focus on routing,identity,envelopes and pagination rather than exhaustive clinical-field validation. Medication/insulin item schemas are not specified by the public tables and deliberately remain unknown rather than receiving invented types. `MuscaleValue` is the documented field spelling,with no alternate alias.
+Shared record hints include DataID, MDate, LastChangeTime, DataSource, TimeZone, time_zone, measurement_time, Lat, Lon and Note where supplied. Source schemas vary: fields absent from a record stay absent. Unknown extensions remain `unknown`. Types describe expected provider output; runtime checks focus on routing, identity, envelopes and pagination rather than exhaustive clinical-field validation. Medication/insulin item schemas are not specified by the public tables and deliberately remain unknown rather than receiving invented types. `MuscaleValue` is the documented field spelling, with no alternate alias.
 
-BP uses HP for systolic and LP for diastolic. `IsArr: -1` means unavailable rather than false;zero BP/HR values and `Lat/Lon: -1` are preserved. Body-composition negative values,unit preferences,manual source and native dates likewise remain untouched. Large numeric IDs survive as decimal strings when the host honors `numericMode: 'lossless-integers'`.
+BP uses HP for systolic and LP for diastolic. `IsArr: -1` means unavailable rather than false; zero BP/HR values and `Lat/Lon: -1` are preserved. Body-composition negative values, unit preferences, manual source and native dates likewise remain untouched. Large numeric IDs survive as decimal strings when the host honors `numericMode: 'lossless-integers'`.
 
-`iHealthUnitCodes` provides the documented code labels for HeightUnit,WeightUnit,BPUnit,BGUnit,FoodUnit,DistanceUnit and TemperatureUnit. It does not convert records or assign a unit when none is present. Prefer actual returned unit fields over assumptions about the requested locale. Source epoch timestamps and formatted text coexist; no formatted source time is parsed into UTC or used to overwrite another clock. Sleep summary fields are not relabeled as inferred stages or normalized durations.
+`iHealthUnitCodes` provides the documented code labels for HeightUnit, WeightUnit, BPUnit, BGUnit, FoodUnit, DistanceUnit and TemperatureUnit. It does not convert records or assign a unit when none is present. Prefer actual returned unit fields over assumptions about the requested locale. Source epoch timestamps and formatted text coexist; no formatted source time is parsed into UTC or used to overwrite another clock. Sleep summary fields are not relabeled as inferred stages or normalized durations.
 
 ## Bounded pagination and response handling
 
-Queries accept `startTime`/`endTime` in Unix **seconds**, `pageIndex` starting at one, `count` from 1 to 1000 (local default 100), and locale `default`, `en_US`, `en_UK` or `user`. Omitted history bounds accept provider defaults;they do not request all historical data. Count is a local bound,not a claim about plan entitlement or the provider's maximum.
+Queries accept `startTime`/`endTime` in Unix **seconds**, `pageIndex` starting at one, `count` from 1 to 1000 (local default 100), and locale `default`, `en_US`, `en_UK` or `user`. Omitted history bounds accept provider defaults; they do not request all historical data. Count is a local bound, not a claim about plan entitlement or the provider's maximum.
 
 ```ts
 for await (const page of device.api.pages(
@@ -400,11 +404,11 @@ for await (const page of device.api.pages(
 }
 ```
 
-The iterator retains one page and authorizes each read. `maxPages` defaults to 100 (maximum 1000),then rejects visibly if continuation remains. Next/previous links must use the fixed HTTPS origin/port,exact user/metric path,unambiguous permitted parameters and consistent credentials/query bounds. Next pages must advance by one. Requests are reconstructed from pinned credentials and the original query;arbitrary response URLs are never followed. Empty pages cannot advertise more data. Count/page metadata is checked when supplied,and contradictory missing continuations reject rather than claiming a complete archive.
+The iterator retains one page and authorizes each read. `maxPages` defaults to 100 (maximum 1000), then rejects visibly if continuation remains. Next/previous links must use the fixed HTTPS origin/port, exact user/metric path, unambiguous permitted parameters and consistent credentials/query bounds. Next pages must advance by one. Requests are reconstructed from pinned credentials and the original query; arbitrary response URLs are never followed. Empty pages cannot advertise more data. Count/page metadata is checked when supplied, and contradictory missing continuations reject rather than claiming a complete archive.
 
-Known credential fields are removed recursively from returned JSON. Pagination URLs have their credential/redirect parameters removed after validation. This is the intentional difference from an entirely unedited provider envelope;native measurement fields,unit codes,source timestamps,unknown noncredential fields and page metadata otherwise survive. Do not forward the injected transport's original response directly to another client. Sanitization has depth/node bounds and does not accumulate history.
+Known credential fields are removed recursively from returned JSON. Pagination URLs have their credential/redirect parameters removed after validation. This is the intentional difference from an entirely unedited provider envelope; native measurement fields, unit codes, source timestamps, unknown noncredential fields and page metadata otherwise survive. Do not forward the injected transport's original response directly to another client. Sanitization has depth/node bounds and does not accumulate history.
 
-HTTP-success bodies can still contain provider errors. Rate-limit bodies become `CloudError('rate-limited')`;expired/revoked tokens become `reauthorization-required`;other documented provider failures become sanitized errors without upstream URLs/messages/secrets. There is no implicit retry,regional fallback or guessed backoff. Documented plan quotas differ,and the portal's older sections disagree on some limits: configure your host's actual assigned quota and honor throttling.
+HTTP-success bodies can still contain provider errors. Rate-limit bodies become `CloudError('rate-limited')`; expired/revoked tokens become `reauthorization-required`; other documented provider failures become sanitized errors without upstream URLs/messages/secrets. There is no implicit retry, regional fallback or guessed backoff. Documented plan quotas differ, and the portal's older sections disagree on some limits: configure your host's actual assigned quota and honor throttling.
 
 ## OAuth,rotation and unbinding
 
@@ -434,29 +438,29 @@ const rotated = await oauth.refresh({
 });
 ```
 
-The documented callback mechanism allows query parameters inside the redirect URI. The helper puts state there and returns the exact URI for subsequent exchanges. It does not assume undocumented top-level state echo or PKCE support. Use a registered HTTPS base redirect with no preexisting `state`;persist the generated callback,bind it to the initiating session,verify returned state yourself,and consume it before exchanging a code. The helper does not authenticate callbacks or store transactions. Callback acceptance by the assigned live application still needs priority-1 account validation.
+The documented callback mechanism allows query parameters inside the redirect URI. The helper puts state there and returns the exact URI for subsequent exchanges. It does not assume undocumented top-level state echo or PKCE support. Use a registered HTTPS base redirect with no preexisting `state`; persist the generated callback, bind it to the initiating session, verify returned state yourself, and consume it before exchanging a code. The helper does not authenticate callbacks or store transactions. Callback acceptance by the assigned live application still needs priority-1 account validation.
 
-Token exchange uses the documented native GET flow with `grant_type=authorization_code`. Refresh uses `response_type=refresh_token`,not a substituted OAuth field. Native APIName,AccessToken,RefreshToken,Expires,UserID,client_para and token_type remain unchanged. Exchange requires UserID;refresh rejects a returned conflicting UserID. Serialize refreshes and atomically replace the host's stored grant. If refresh omits UserID,retain the already verified stored account binding. Do not log token request URLs.
+Token exchange uses the documented native GET flow with `grant_type=authorization_code`. Refresh uses `response_type=refresh_token`, not a substituted OAuth field. Native APIName, AccessToken, RefreshToken, Expires, UserID, client_para and token_type remain unchanged. Exchange requires UserID; refresh rejects a returned conflicting UserID. Serialize refreshes and atomically replace the host's stored grant. If refresh omits UserID, retain the already verified stored account binding. Do not log token request URLs.
 
 `oauth.unbind({ accessToken, providerUserId })` explicitly POSTs form data to the separately documented port-443 unbinding endpoint. The host transport must allow that exact endpoint as well as the data/token origin on port 8443. Unbinding does not delete your archive or establish that every token is invalidated. Archive deletion/revocation policy belongs to the host.
 
 ## Notifications,polling and optional backends
 
-`parseIHealthNotifications(body)` parses up to 1000 native collection hints. UserID,SubscriptionId,CollectionType and MDate survive;comma-separated heart-rate time strings are not turned into a guessed chronology. This parser provides **no** sender authentication,replay protection,account selection or verified deletion event. The public PubSub section does not establish a complete signature/replay contract. Your registered endpoint must apply its approved sender policy,match already verified accounts and enqueue authorized bounded reads. A hint is not a measurement to ingest blindly.
+`parseIHealthNotifications(body)` parses up to 1000 native collection hints. UserID, SubscriptionId, CollectionType and MDate survive; comma-separated heart-rate time strings are not turned into a guessed chronology. This parser provides **no** sender authentication, replay protection, account selection or verified deletion event. The public PubSub section does not establish a complete signature/replay contract. Your registered endpoint must apply its approved sender policy, match already verified accounts and enqueue authorized bounded reads. A hint is not a measurement to ingest blindly.
 
-For polling,run the client in your host's authorized per-account jobs with saved watermarks,overlap/reconciliation and an assigned quota. Each job may iterate pages explicitly. This entry supplies request/response handles,not a CloudEngine provider,token vault,scheduler or HTTP server. It can run inside an existing Node worker/server;network-bound JSON reads do not create an additional worker or timer. SDKs,React Native,Bluetooth libraries and mobile backends are not package dependencies or implicit downloads.
+For polling, run the client in your host's authorized per-account jobs with saved watermarks, overlap/reconciliation and an assigned quota. Each job may iterate pages explicitly. This entry supplies request/response handles, not a CloudEngine provider, token vault, scheduler or HTTP server. It can run inside an existing Node worker/server; network-bound JSON reads do not create an additional worker or timer. SDKs, React Native, Bluetooth libraries and mobile backends are not package dependencies or implicit downloads.
 
 ## Separate local SDK route
 
-The selected BP3L,BP5S,HS2 and PO3 native SDK baseline is now implemented in the optional `health-codec/local/ihealth` entry. It supplies model-specific common getters,live waves/results/history/metadata,explicit platform side effects and bounded ownership/cleanup over a host-linked SDK. See [the full native guide](../../../docs/home-health/IHEALTH-NATIVE.md). No browser-native proprietary GATT codec or SDK binary is included.
+The selected BP3L, BP5S, HS2 and PO3 native SDK baseline is now implemented in the optional `health-codec/local/ihealth` entry. It supplies model-specific common getters, live waves/results/history/metadata, explicit platform side effects and bounded ownership/cleanup over a host-linked SDK. See [the full native guide](../../../docs/home-health/IHEALTH-NATIVE.md). No browser-native proprietary GATT codec or SDK binary is included.
 
-The current React Native v2 guide requires Android license authentication and native permissions/build setup;it says iOS does not require SDK license authentication. This package loads neither runtime implicitly. Other SDK models,broader concurrency and physical/platform acceptance remain explicit follow-ups.
+The current React Native v2 guide requires Android license authentication and native permissions/build setup; it says iOS does not require SDK license authentication. This package loads neither runtime implicitly. Other SDK models, broader concurrency and physical/platform acceptance remain explicit follow-ups.
 
 ## Sources and validation
 
-Reviewed 2026-10-28: [official public OpenAPI portal](https://developer.ihealthlabs.com/documentation), [vendor reference client linked by that portal](https://github.com/ihealth-webmaster/OpenAPI-V2), [current native SDK quickstart](https://chenxuewei-ihealth.github.io/ihealthlabs-sdk-docs/docs/react-native/quickstart/), [current SDK repository](https://github.com/MyVitals/iHealth-rn-sdk), [BP native workflow](https://chenxuewei-ihealth.github.io/ihealthlabs-sdk-docs/docs/react-native/blood_pressure/bp3l/), [scale native workflow](https://chenxuewei-ihealth.github.io/ihealthlabs-sdk-docs/docs/react-native/scale/hs2/). Public documentation-bundle/reference hashes and exact coverage limits are in [ihealth-coverage.json](../../../evidence/coverage/ihealth-coverage.json). No vendor source,SDK,binary,example credentials or user tokens are redistributed.
+Reviewed 2026-10-28: [official public OpenAPI portal](https://developer.ihealthlabs.com/documentation), [vendor reference client linked by that portal](https://github.com/ihealth-webmaster/OpenAPI-V2), [current native SDK quickstart](https://chenxuewei-ihealth.github.io/ihealthlabs-sdk-docs/docs/react-native/quickstart/), [current SDK repository](https://github.com/MyVitals/iHealth-rn-sdk), [BP native workflow](https://chenxuewei-ihealth.github.io/ihealthlabs-sdk-docs/docs/react-native/blood_pressure/bp3l/), [scale native workflow](https://chenxuewei-ihealth.github.io/ihealthlabs-sdk-docs/docs/react-native/scale/hs2/). Public documentation-bundle/reference hashes and exact coverage limits are in [ihealth-coverage.json](../../../evidence/coverage/ihealth-coverage.json). No vendor source, SDK, binary, example credentials or user tokens are redistributed.
 
-20 focused synthetic tests plus 21 relevant shared checks pass,with strict public consumer hints. Tests exercise all ten lists/profile,common/native use,authorization,SC/SV/grant snapshots,continuation bounds/retarget rejection,credential removal,provider errors,OAuth callbacks/refresh/unbinding and unverified notification shapes. No live account,cloud entitlement,real callback,physical hardware or mobile SDK was used. Account/device acceptance stays priority 1. [Integration folder](README.md), [route manifest](integration.json).
+20 focused synthetic tests plus 21 relevant shared checks pass, with strict public consumer hints. Tests exercise all ten lists/profile, common/native use, authorization, SC/SV/grant snapshots, continuation bounds/retarget rejection, credential removal, provider errors, OAuth callbacks/refresh/unbinding and unverified notification shapes. No live account, cloud entitlement, real callback, physical hardware or mobile SDK was used. Account/device acceptance stays priority 1. [Integration folder](README.md), [route manifest](integration.json).
 
 <!-- generated API reference -->
 
@@ -585,3 +589,5 @@ type Listener = ReturnType<Device['subscribe']>;
 ~~~
 
 </details>
+
+[Back to Home health and sleep](../README.md#home-health-and-sleep) · [Device API](../../../docs/api/API.md) · [All guides](../../../docs/README.md)

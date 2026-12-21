@@ -5,6 +5,9 @@
   "kind": "integration",
   "guide": "../../../docs/haptics/APPLE-HAPTICS.md",
   "quickStart": {"task":"Check haptic support and play a supported feedback pattern","needs":"Use the matching Apple app bridge for the device. Pattern files require a compatible player."},
+  "resources": {
+    "Apple haptics API": "https://developer.apple.com/documentation/corehaptics/representing-haptic-patterns-in-ahap-files"
+  },
   "routes": [
     {
       "kind": "codec",

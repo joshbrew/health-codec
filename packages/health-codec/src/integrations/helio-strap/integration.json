@@ -1,6 +1,9 @@
 {
   "schemaVersion":1,"id":"helio-strap","name":"Amazfit Helio Strap","kind":"integration","guide":"../../../docs/wearables/HELIO-STRAP.md",
   "quickStart": {"task":"Show current heart rate as the strap broadcasts it","needs":"Enable heart-rate sharing and pair over Bluetooth. This only covers the live heart-rate broadcast."},
+  "resources": {
+    "Amazfit support": "https://support.amazfit.com/us/amazfit_helio_strap/docs/ZRrmdW46GoiwizxBLUacJ6XQn4d"
+  },
   "routes":[{"kind":"bluetooth","status":"Documented standard heart-rate broadcast workflow implemented;actual Helio hardware/firmware acceptance pending. No private history/raw PPG protocol.","sources":["device.ts","source.json"],"entrypoints":["health-codec/local/helio-strap"]}],
   "shared":[{"path":"../../api/local.ts","label":"Canonical heart-rate common factory"},{"path":"../../local/bluetooth-heart-rate.ts","label":"Owned GATT transport/lifecycle"},{"path":"../../local/heart-rate.ts","label":"Bluetooth Heart Rate Measurement decoder"},{"path":"../../transports/bluetooth/capacitor.ts","label":"Optional injected Capacitor BleClient boundary"}],
   "commonHandles":[

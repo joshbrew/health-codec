@@ -1,6 +1,21 @@
 # Pulsebit / HHM4 recorded files
 
-Import `health-codec/local/viatom/pulsebit`, or the same exports from `health-codec/local/viatom`. This entry implements the selected SDK 1.3.9 **stored index and ECG body** contracts for Pulsebit (selector 9) and HHM4 (76). These products use a different dispatcher from ER1/ER2. The file readers remain transport-independent. [Selected native Bluetooth/host acquisition](VIATOM-PULSEBIT-NATIVE.md) is now implemented through the shared classic session engine;live ECG is not implied. No SDK/backend/cloud access is loaded by import.
+<!-- guide navigation -->
+[All guides](../../../README.md) · [Drivers](../../../../src/integrations/README.md) · [Examples](../../../../examples/README.md) · [API reference](../../../api/API.md)
+
+<details>
+<summary>On this page</summary>
+
+- [Compact common workflow](#compact-common-workflow)
+- [Native file readers and I/O](#native-file-readers-and-io)
+- [Source samples and explicit SDK display behavior](#source-samples-and-explicit-sdk-display-behavior)
+- [Bounds, sharing and compute](#bounds-sharing-and-compute)
+- [Evidence and remaining acquisition work](#evidence-and-remaining-acquisition-work)
+
+</details>
+<!-- end guide navigation -->
+
+Import `health-codec/local/viatom/pulsebit`, or the same exports from `health-codec/local/viatom`. This entry implements the selected SDK 1.3.9 **stored index and ECG body** contracts for Pulsebit (selector 9) and HHM4 (76). These products use a different dispatcher from ER1/ER2. The file readers remain transport-independent. [Selected native Bluetooth/host acquisition](VIATOM-PULSEBIT-NATIVE.md) is now implemented through the shared classic session engine; live ECG is not implied. No SDK/backend/cloud access is loaded by import.
 
 ## Compact common workflow
 
@@ -32,7 +47,7 @@ const profile = await board.getProfile(); // no cursor advance
 await board.disconnect();
 ```
 
-Alternatively supply `open(signal)` returning authorized `Uint8Array` bytes (or a promise) instead of `bytes`. A third mutually exclusive `native` source now supports pinned download/END/clean-close before reader exposure;see the native guide. Exactly one acquisition source is allowed. Inline bytes/options/source are snapshotted when building the definition; provider output is checked and snapshotted when opening the reader. A provider that resolves after cancellation is rejected before parsing/exposing a reader. Only the selected common getters appear in TypeScript. Native reader methods are on `.api.connection()`; there is no `.specific` alias.
+Alternatively supply `open(signal)` returning authorized `Uint8Array` bytes (or a promise) instead of `bytes`. A third mutually exclusive `native` source now supports pinned download/END/clean-close before reader exposure; see the native guide. Exactly one acquisition source is allowed. Inline bytes/options/source are snapshotted when building the definition; provider output is checked and snapshotted when opening the reader. A provider that resolves after cancellation is rejected before parsing/exposing a reader. Only the selected common getters appear in TypeScript. Native reader methods are on `.api.connection()`; there is no `.specific` alias.
 
 The model literal narrows profile hints: `Pulsebit` has `sdkModelId:9`; `HHM4` has `sdkModelId:76`. These IDs describe the caller's selected SDK policy. The body has no independently verified product/person identifier.
 
@@ -77,7 +92,7 @@ An optional exact 17-byte `indexRow` associates a caller-selected row with the b
 
 Default `waveform:'source'` returns the stored signed LE16 words in `Int16Array values`, with exact raw bytes, original source indices, `provenance:0`, `clockBasis:'source-word-index'` and `validity:'not-specified'`. Values such as 32767 are retained without importing ER1's unavailable-sample rule. No interpolation, filtering, padding, sample loss repair or lead reconstruction runs.
 
-The manufacturer documents a 500 Hz display. Its decoder doubles N stored words to 2N display slots: word 0, midpoint(0,1), word 1, midpoint(1,2), …, word N−1, final zero. Midpoints use integer truncation toward zero. The final zero is allocated display padding, not a stored measurement. The source cadence is not independently established; `sourceSampleRateHz:null` and `documentedSdkDisplayRateHz:500` remain separate.
+The manufacturer documents a 500 Hz display. Its decoder doubles N stored words to 2N display slots: word 0, midpoint(0, 1), word 1, midpoint(1, 2), …, word N−1, final zero. Midpoints use integer truncation toward zero. The final zero is allocated display padding, not a stored measurement. The source cadence is not independently established; `sourceSampleRateHz:null` and `documentedSdkDisplayRateHz:500` remain separate.
 
 Opt in with `waveform:'sdk-linear-2x'` to reproduce that display sequence. It works across odd batch boundaries and preserves provenance per output: 0 stored word, 1 interpolated midpoint, 2 final padding. `sourceIndices` points to the source word (the right-hand word for a midpoint), or `FFFFFFFF` for padding. `raw` contains only the original covering source words, including midpoint left context; `sourceStartWord` locates that range. Clock basis is `sdk-display-index`. Empty source data stays empty. This opt-in output does not establish sensor acquisition timing.
 
@@ -97,4 +112,4 @@ Pinned [manufacturer source](https://github.com/viatom-develop/LepuDemo/tree/c6b
 
 Validation: 13 new focused file/common checks, 26 affected ECG-log/civil-name regressions, one four-source authenticated acquisition-worker HTTP check and two existing worker regressions. Strict positive/negative public consumers pass. Independent Python struct/reference vectors verify all 65,536 signed source words and 131,072 SDK display outputs at batch sizes 1/257/4096, plus 16 result words. These establish code/format behavior, not physical acceptance.
 
-The [native INFO/list/download and compact acquisition branch](VIATOM-PULSEBIT-NATIVE.md) is now implemented on shared ownership/GATT/file/END/close primitives. Next is the remaining group13 ECG/monitor model and extra-data audit. The SDK's live/reset helpers are explicit no-ops; no live ECG method is invented. Other file editions/integrity/identity and physical acceptance remain explicit limits. Group 13 and the Wellue target remain in progress; physical/account acceptance stays priority 1 last.
+The [native INFO/list/download and compact acquisition branch](VIATOM-PULSEBIT-NATIVE.md) is now implemented on shared ownership/GATT/file/END/close primitives. Next is the remaining group 13 ECG/monitor model and extra-data audit. The SDK's live/reset helpers are explicit no-ops; no live ECG method is invented. Other file editions/integrity/identity and physical acceptance remain explicit limits. Group 13 and the Wellue target remain in progress; physical/account acceptance stays priority 1 last.

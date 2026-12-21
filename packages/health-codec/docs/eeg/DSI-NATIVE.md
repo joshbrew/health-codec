@@ -1,5 +1,20 @@
 # DSI direct C acquisition
 
+<!-- guide navigation -->
+[All guides](../README.md) · [Drivers](../../src/integrations/README.md) · [Examples](../../examples/README.md) · [API reference](../api/API.md)
+
+<details>
+<summary>On this page</summary>
+
+- [Explicit host choices](#explicit-host-choices)
+- [Exact I/O and native provenance](#exact-io-and-native-provenance)
+- [Efficient bounded acquisition](#efficient-bounded-acquisition)
+- [Cleanup and server integration](#cleanup-and-server-integration)
+- [Evidence and remaining scope](#evidence-and-remaining-scope)
+
+</details>
+<!-- end guide navigation -->
+
 The selected public DSI baseline is **3/3 steps complete**.
 [Idle native controls and final audit](DSI-MANAGEMENT.md) complement this acquisition guide. The selected public C **1.13.1**
 baseline now supplies isolated acquisition, full native channel/source data and
@@ -117,10 +132,10 @@ encoding, and caller history are distinct allocations, not a whole-process heap
 claim. Strings have a 256 KiB aggregate metadata budget and individual 1 KiB
 caps, except the 16 KiB info string.
 
-Before requesting SDK buffer allocation,the sum of both requested durations
+Before requesting SDK buffer allocation, the sum of both requested durations
 times the pinned rate and total channel/source rows is capped at 1,048,576
 values (each duration is rounded up to full sample counts). This is a request
-budget;undocumented SDK stages and actual native allocation remain external.
+budget; undocumented SDK stages and actual native allocation remain external.
 
 The existing canonical health wire v1 stays bounded to 8 MiB and 4,096 graph
 nodes. Its shared Node coordinator now lives in `src/transports`, independently
@@ -136,7 +151,7 @@ is downloaded or bundled.
 Close disables callbacks, attempts acquisition stop once, explicitly disconnects
 and deletes the owned headset, then waits for actual process exit within the
 bounded grace. Each outcome is independent. A native acknowledgement here means an error-free
-SDK return,not verified completion of a radio command or persistence. Original SDK error bytes are copied
+SDK return, not verified completion of a radio command or persistence. Original SDK error bytes are copied
 before clearing its process-local error slot, retained in cleanup receipts with
 the operation name, and never substituted by a zero-success status. A failed
 stop is not retried. A late callback after close returns without reading handles.
@@ -173,11 +188,11 @@ Run the focused `dsi-sdk` core tests, Node `dsi-sdk-acquisition`/HTTP tests, and
 absolute `HEALTH_CODEC_DSI_PYTHON` path. [Acquisition audit](../../evidence/audits/dsi-sdk-acquisition-audit.json)
 records current counts and exact scope.
 
-Step3 is complete for the selected baseline: [explicit idle management](DSI-MANAGEMENT.md)
+Step 3 is complete for the selected baseline: [explicit idle management](DSI-MANAGEMENT.md)
 adds impedance/battery/alarms/configuration/reset/logs and read-only processing
-stage inspection. The final audit accounts for90 selected bindings and25
-explicit exclusions across all115 declarations. No native recording/export API
-exists in the pinned header;exact DSI export schemas remain separate gates.
-Newer SDK/ADC/accelerometer/features,access-gated TCP,optical/fNIRS and actual
+stage inspection. The final audit accounts for 90 selected bindings and 25
+explicit exclusions across all 115 declarations. No native recording/export API
+exists in the pinned header; exact DSI export schemas remain separate gates.
+Newer SDK/ADC/accelerometer/features, access-gated TCP, optical/fNIRS and actual
 runtime/driver/model/firmware/platform/calibration/timing acceptance remain
-explicitly outside this selected baseline. Physical acceptance is priority1,last.
+explicitly outside this selected baseline. Physical acceptance is priority 1, last.

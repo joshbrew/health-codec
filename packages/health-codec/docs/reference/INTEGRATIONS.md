@@ -1,5 +1,9 @@
 # Repository layout
 
+<!-- guide navigation -->
+[All guides](../README.md) · [Drivers](../../src/integrations/README.md) · [Examples](../../examples/README.md) · [API reference](../api/API.md)
+<!-- end guide navigation -->
+
 Start with the pipeline that supplies your data. Each device or format has an owned integration folder, and public imports select the route you need.
 
 | Pipeline | Source location | Runtime selection |
@@ -18,17 +22,17 @@ Start with the pipeline that supplies your data. Each device or format has an ow
 
 The [integration catalog](../../integration-catalog.json) lists device routes by name. Each device's `integration.json` points to the source and public import. See [backend requirements](../start/BACKENDS.md) for the tools each route needs.
 
-[Airthings](../environment/AIRTHINGS.md) owns local Wave/Atom,[Consumer/Business cloud](../environment/AIRTHINGS-CLOUD.md) and [current Publisher/webhooks](../environment/AIRTHINGS-PUSH.md) in `src/integrations/airthings`. Select the specific local/cloud/push import;no other protocol or backend forced. Selected review3/3 complete,overall partial/gated for explicit source-contract gaps. Hosted broker retired;physical acceptance last.
+[Airthings](../environment/AIRTHINGS.md) owns local Wave/Atom, [Consumer/Business cloud](../environment/AIRTHINGS-CLOUD.md) and [current Publisher/webhooks](../environment/AIRTHINGS-PUSH.md) in `src/integrations/airthings`. Select the specific local/cloud/push import; no other protocol or backend forced. Selected review 3/3 complete, overall partial/gated for explicit source-contract gaps. Hosted broker retired; physical acceptance last.
 
-[Aranet](../environment/ARANET.md) owns selected Home current/passive,v2,explicit Aranet4/2 v1 notification and native settings/readback contracts in `src/integrations/aranet`. Only `health-codec/local/aranet` is selected;canonical GATT/pull and optional host/Capacitor/server machinery stay independent. Selected review3/3 complete,overall partial/gated;exact firmware/wider formats/cloud/base/export remain. Next:Airthings.
+[Aranet](../environment/ARANET.md) owns selected Home current/passive, v2, explicit Aranet4/2 v1 notification and native settings/readback contracts in `src/integrations/aranet`. Only `health-codec/local/aranet` is selected; canonical GATT/pull and optional host/Capacitor/server machinery stay independent. Selected review 3/3 complete, overall partial/gated; exact firmware/wider formats/cloud/base/export remain. Next:Airthings.
 
-[OPPO/OHealth/HeyTap](../wearables/OPPO.md) owns its conditional Android/Apple native profile,types and source/model gates in `src/integrations/oppo`. Select `health-codec/local/oppo`;existing Wear companion and Strava adapters remain separate. Apple calories read is not calorie write support. Private cloud,radio and archive schemas remain gated.
+[OPPO/OHealth/HeyTap](../wearables/OPPO.md) owns its conditional Android/Apple native profile, types and source/model gates in `src/integrations/oppo`. Select `health-codec/local/oppo`; existing Wear companion and Strava adapters remain separate. Apple calories read is not calorie write support. Private cloud, radio and archive schemas remain gated.
 
-[OnePlus/OHealth](../wearables/ONEPLUS.md) owns its Health Connect profile/types/source and model/region gates in `src/integrations/oneplus`. Import only `health-codec/local/oneplus` for observed store data;existing `health-codec/local/wear/device` and optional companion remain separate. No brand alias/native backend or direct vendor cloud client is added. Consumer inventory now separates OnePlus from the upcoming OPPO review.
+[OnePlus/OHealth](../wearables/ONEPLUS.md) owns its Health Connect profile/types/source and model/region gates in `src/integrations/oneplus`. Import only `health-codec/local/oneplus` for observed store data; existing `health-codec/local/wear/device` and optional companion remain separate. No brand alias/native backend or direct vendor cloud client is added. Consumer inventory now separates OnePlus from the upcoming OPPO review.
 
-[HONOR selected review3/3](../wearables/HONOR-FINAL.md) owns its signed cloud reads,17 typed row contracts,ten common getters and source/native/model/access matrix in `src/integrations/honor`. Existing `health-codec/cloud/honor` now adds observed-collection projectors;`health-codec/cloud/honor/account` stays optional and shares the same native client. Native acquisition/store/archive/push gates remain explicit;OnePlus is next.
+[HONOR selected review 3/3](../wearables/HONOR-FINAL.md) owns its signed cloud reads, 17 typed row contracts, ten common getters and source/native/model/access matrix in `src/integrations/honor`. Existing `health-codec/cloud/honor` now adds observed-collection projectors; `health-codec/cloud/honor/account` stays optional and shares the same native client. Native acquisition/store/archive/push gates remain explicit; OnePlus is next.
 
-[TCX finite replay](../files/TCX.md) owns its common definition/source pointers in `src/integrations/tcx` and exports independently from `health-codec/files/tcx`. It reuses `src/files/health-xml.ts` and the existing bounded XML engine/recording worker;no new vendor record format. [Xiaomi selected review3/3](../wearables/XIAOMI-FINAL.md) points to that format route rather than duplicating a parser.
+[TCX finite replay](../files/TCX.md) owns its common definition/source pointers in `src/integrations/tcx` and exports independently from `health-codec/files/tcx`. It reuses `src/files/health-xml.ts` and the existing bounded XML engine/recording worker; no new vendor record format. [Xiaomi selected review 3/3](../wearables/XIAOMI-FINAL.md) points to that format route rather than duplicating a parser.
 
 <img src="../../assets/icons/bluetooth.svg" width="22" height="22" alt="Bluetooth broadcast"> [Xiaomi step2 local paths](../wearables/XIAOMI-LOCAL.md): selected-model guidance stays in `src/integrations/xiaomi/heart-rate.ts`;canonical HRS/callback ownership stays shared. The isolated `health-codec/local/xiaomi/heart-rate` entry loads no phone history or optional backend. Existing `wearDevice` remains one implementation in `src/integrations/wear-os/device.ts`,with the small `health-codec/local/wear/device` entry. Exact-model OS/sensor/export limits remain explicit in owned metadata.
 
@@ -53,7 +57,6 @@ The [integration catalog](../../integration-catalog.json) lists device routes by
 <img src="../../assets/icons/serial.svg" width="22" height="22" alt="Native packed ultrasound capture protocol"> [Cephasonics](../imaging/CEPHASONICS.md):source/selected decoder audit3/3 complete;direct CuSDK/US-Server access remains gated. Independent observed64-channel signed12 CHCAP decode,exact raw bytes,physical channel order and reusable output;all4096patterns,312896reference values,browser/offline core-only checks. No SDK/CUDA forced. TELEMED source review next.
 
 <img src="../../assets/icons/serial.svg" width="22" height="22" alt="Native recording and SDK receive protocol"> [Clarius](../imaging/CLARIUS-NATIVE.md):selected baseline3/3 complete. Native raw/metadata/IMU/TGC playback plus full Cast13.1 callbacks and optional stdlib SDK child;generic event/imaging/axis handles,typed native tools,real SDK init/destroy and compiled C-thread/ABI proof. No SDK/backend forced;physical acceptance priority1,last. Cephasonics source/access audit next.
-
 
 <img src="../../assets/icons/serial.svg" width="22" height="22" alt="Serial protocol"> [Openwater Open-LIFU](../imaging/OPENLIFU-AUDIT.md): selected observational baseline 3/3 complete. Native UART/read-only serial/common access and ten native JSON kinds,146 typed model fields,opaque logs and explicit binary references.50 focused checks,97 JSON regressions,256 Run reference vectors,strict hints,browser/worker HTTP and offline core-only install. No SDK/planning/backend required;physical acceptance deferred. Ultrasound continues with Clarius access review.
 
@@ -87,7 +90,7 @@ The [integration catalog](../../integration-catalog.json) lists device routes by
 
 <img src="../../assets/icons/ihealth.svg" width="22" height="22" alt="Connected health"> [iHealth local SDK](../home-health/IHEALTH-NATIVE.md):selected BP3L/BP5S/HS2/PO3,typed raw wave/result/history/metadata and common getters. Lazy native binding,explicit clock effects and bounded ownership/late cleanup;25 native+43 shared checks and strict hints. [Cloud route](../home-health/IHEALTH.md) remains separate. Selected iHealth baseline complete.
 
-Current implementation priorities are tracked in the [numbered queue](../../../../docs/health-codec-priority-queue.md),generated from the existing backlog. Work proceeds through priorities2â€“10 before priority1 physical/account acceptance. Each reply repeats the ten-item checklist;partial and access-gated targets remain explicit.
+Current implementation priorities are tracked in the [numbered queue](../../../../docs/health-codec-priority-queue.md), generated from the existing backlog. Work proceeds through priorities2â€“10 before priority 1 physical/account acceptance. Each reply repeats the ten-item checklist; partial and access-gated targets remain explicit.
 
 <img src="../../assets/icons/sensel.svg" width="22" height="22" alt="Tactile force grid"> [Sensel Morph](../motion/SENSEL.md): independent USB CDC,force/label RLE,contacts and raw acceleration;typed common getters,strict native clocks and selected serial ownership/restore.32 new checks,45 regressions,515 captured frames/over5million grid cells,actual browser-worker and HTTP. No SDK/backend bundled;physical/current platforms and other controls remain.
 
@@ -113,7 +116,7 @@ Current implementation priorities are tracked in the [numbered queue](../../../.
 
 <img src="../../assets/icons/mentalab.svg" width="22" height="22" alt="Mentalab ExG and motion"> [Mentalab explorepy LSL](../eeg/MENTALAB.md): typed ExG assignments, motion with native units and9/13-row quaternion contracts, canonical string markers and exact publisher metadata. One shared LSL reader and existing isolated host/HTTP;25 new focused checks plus46 regressions,36 publisher probes and an actual browser worker. No bundled backend;physical/current publisher and direct hardware access remain. [SMARTING access audit](../eeg/SMARTING.md) records its pending public contract.
 
-[Noraxon MR HTTP v1](../../src/integrations/noraxon/README.md) owns its typed protocol,client and common factory;the existing optional server worker supplies isolation without a vendor backend. See [NORAXON.md](../motion/NORAXON.md).
+[Noraxon MR HTTP v1](../../src/integrations/noraxon/README.md) owns its typed protocol, client and common factory; the existing optional server worker supplies isolation without a vendor backend. See [NORAXON.md](../motion/NORAXON.md).
 
 <img src="../../assets/icons/plux.svg" width="22" height="22" alt="PLUX native acquisition"> [PLUX SDK](../biofeedback/PLUX.md):isolated host-supplied SDK1.10 live acquisition and finite stored replay,raw ADC/sequence batches,mixed-rate freshness masks,typed native events/sensors/session metadata and common worker HTTP. Eight explicit controls now include terminal reset and typed SDK receipts. Actual Win64 declarations verified;physical,parameter/stimulation and OpenSignals TCP gates remain.
 
@@ -125,17 +128,17 @@ Current implementation priorities are tracked in the [numbered queue](../../../.
 
 <img src="../../assets/icons/nonin.svg" width="22" height="22" alt="Pulse oximetry"> [Nonin serial](../home-health/NONIN.md): independent OEM III formats1/2/7 plus7500/7500FO ASCII pulse/SpO2,header text and native markers. Typed common handles,shared port ownership and explicit UART settings;existing worker HTTP,no SDK download;physical/cable/firmware acceptance pending.
 
-One authoritative [typed data/raw model](../api/API.md#one-authoritative-data-model) serves applications and the existing wire codec serves persistence. WFDB annotations now share one event batch across browser/Node;source file formats remain boundary codecs.
+One authoritative [typed data/raw model](../api/API.md#one-authoritative-data-model) serves applications and the existing wire codec serves persistence. WFDB annotations now share one event batch across browser/Node; source file formats remain boundary codecs.
 
 [WFDB native file bundles](../files/WFDB.md) add a shared events/range workflow with precise signal/annotation hints and optional file worker and opt-in FLAC process. Every source path/binding is explicit.
 
-Structured compact/AHA writing and byte-exact annotation export use bounded streams;the optional Node sink publishes completed files without replacing existing data. [Export workflow](../files/WFDB.md#annotation-writing-and-byte-exact-export).
+Structured compact/AHA writing and byte-exact annotation export use bounded streams; the optional Node sink publishes completed files without replacing existing data. [Export workflow](../files/WFDB.md#annotation-writing-and-byte-exact-export).
 
 [ARRUS RF/IQ](../imaging/ARRUS.md) provides source-audited host-output metadata and an explicit bounded CPU binary bridge. It does not bundle the research SDK or grant scanner access.
 
-[IHE DEV/PCD-01 and WCM](../clinical/IHE-PCD.md):dependency-free typed report/waveform codec,common events handle and existing built-in TCP/verified TLS. No implicit ACK,polling,device/patient association or backend installation.
+[IHE DEV/PCD-01 and WCM](../clinical/IHE-PCD.md):dependency-free typed report/waveform codec, common events handle and existing built-in TCP/verified TLS. No implicit ACK, polling, device/patient association or backend installation.
 
-[SDC/BICEPS](../clinical/SDC.md):dependency-free typed codec and generic handles,optional isolated read-only Python consumer. See the guide for exact model/clock/context/report boundaries and external-backend requirements.
+[SDC/BICEPS](../clinical/SDC.md):dependency-free typed codec and generic handles, optional isolated read-only Python consumer. See the guide for exact model/clock/context/report boundaries and external-backend requirements.
 
 The [integration directory](../../src/integrations/README.md) describes the per-device README and `integration.json` conventions. Registered hardware profiles have a `profile.ts` in their integration folder.
 
@@ -196,6 +199,6 @@ The optional Node model profiles have device-owned metadata folders for Neurosit
 
 [Movisens](../../src/integrations/movisens/README.md) owns its explicit attribute profiles, codec, bounded event-driven session and common handles. Structural Web/Capacitor GATT and authenticated plaintext host links share that session; neither a security implementation nor a recorder backend is bundled.
 
-[Vernier Go Direct](../../src/integrations/vernier/README.md) owns its independent native codec,typed metadata,live session and common channel map. Web/Capacitor Bluetooth and length-prefixed WebHID share that session; the existing HID port and common cursor supply shared lifecycle mechanisms. No vendor SDK or native Node backend is bundled.
+[Vernier Go Direct](../../src/integrations/vernier/README.md) owns its independent native codec, typed metadata, live session and common channel map. Web/Capacitor Bluetooth and length-prefixed WebHID share that session; the existing HID port and common cursor supply shared lifecycle mechanisms. No vendor SDK or native Node backend is bundled.
 
-[Unisens](../../src/integrations/unisens/README.md) owns one canonical recording model and binary/CSV/XML entry readers. Movisens points to that shared format;there is no duplicate vendor recording decoder. Existing XML/CSV/range helpers and independent common reader keys are reused;filesystem access stays in the optional Node package.
+[Unisens](../../src/integrations/unisens/README.md) owns one canonical recording model and binary/CSV/XML entry readers. Movisens points to that shared format; there is no duplicate vendor recording decoder. Existing XML/CSV/range helpers and independent common reader keys are reused; filesystem access stays in the optional Node package.

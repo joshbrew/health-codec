@@ -2,9 +2,11 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#watches-and-rings) · [API reference and types](#api-reference-and-types) · [Guide](../../../docs/wearables/OPPO.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
+[All drivers](../README.md) / [Watches and rings](../README.md#watches-and-rings) · [Detailed guide](../../../docs/wearables/OPPO.md) · [API reference and types](#api-reference-and-types)
 
 **Read sleep and activity that the watch app saved on the phone.** Use the phone store and source app IDs for your OHealth installation. Available records vary by region.
+
+**External resources** · [OHealth app](https://apps.apple.com/nz/app/ohealth/id1508479031)
 
 <details>
 <summary>Supported formats and testing limits</summary>
@@ -12,6 +14,8 @@
 Observed OHealth phone stores, selected Wear models and Strava handoff
 
 Shared source/software baseline checked. Region/model differences, private BLE/cloud/export and physical acceptance remain.
+
+[Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 </details>
 
@@ -218,7 +222,7 @@ This is a selectable native-store vocabulary, not a list of promised OHealth out
 
 The common getter's metric data and raw value reference the same canonical `HealthHistoryPage<selected-native-type>`. Original IDs/types, units, intervals, supplied zone offsets, native stages, optional source metadata and update/deletion semantics survive. Irregular/repeated times and zeros remain unchanged; native series use their existing typed arrays. `.api` is the full source-scoped native client for exact history/change/cursor tools; Android `beginChanges` remains absent from Apple client types. `getProfile()` reports selected contracts without reading records.
 
-Existing native source filtering and version2 cursor scope prevent a cursor/page from broadening publishers. Out-of-scope native data fails the whole page without returning its cursor or partial content. Record/point/concurrency/byte/time bounds and acknowledged cancellation stay in the existing client. Disconnect closes it and fences late completions. No new vendor record format, timezone substitution, physiological conversion or per-brand store runtime is added. See [history](../../../docs/health-services/HEALTH-HISTORY.md), [publisher ownership](../../../docs/api/HEALTH-ORIGINS.md) and [native plugin](../../../../health-codec-native/README.md) for platform declarations and limits. Any later backend/Google Drive sharing must apply host ownership/access policy to these pages; it cannot broaden local native ownership.
+Existing native source filtering and version 2 cursor scope prevent a cursor/page from broadening publishers. Out-of-scope native data fails the whole page without returning its cursor or partial content. Record/point/concurrency/byte/time bounds and acknowledged cancellation stay in the existing client. Disconnect closes it and fences late completions. No new vendor record format, timezone substitution, physiological conversion or per-brand store runtime is added. See [history](../../../docs/health-services/HEALTH-HISTORY.md), [publisher ownership](../../../docs/api/HEALTH-ORIGINS.md) and [native plugin](../../../../health-codec-native/README.md) for platform declarations and limits. Any later backend/Google Drive sharing must apply host ownership/access policy to these pages; it cannot broaden local native ownership.
 
 ## Existing live Wear OS path
 
@@ -259,11 +263,11 @@ No Samsung-only proprietary trackers, private optical/ECG/temperature/SpO2 SDK, 
 
 | Selected family | Documented route and boundary |
 | --- | --- |
-| International Watch X | OHealth Health Connect; Wear OS4+RTOS. Android8+/GMS23.45.23+, no iOS/Go. Actual source records and companion capabilities still required |
-| International Watch X2 | OHealth Health Connect/Strava; Wear OS5/ColorOSWatch7. Android9+/GMS23.45.23+, no iOS/Go. ECG/temperature features do not establish third-party raw data access |
+| International Watch X | OHealth Health Connect; Wear OS4+RTOS. Android 8+/GMS23.45.23+, no iOS/Go. Actual source records and companion capabilities still required |
+| International Watch X2 | OHealth Health Connect/Strava; Wear OS5/ColorOSWatch7. Android 9+/GMS23.45.23+, no iOS/Go. ECG/temperature features do not establish third-party raw data access |
 | International X2 Mini | Separate sensors/features; Health Connect/Strava and Wear OS+RTOS. Model/region note requires OHealth4.20.23+ for Health Connect; don't inherit larger-model sensor APIs |
 | International Watch X3 | Health Connect/Strava; Wear OS6/ColorOSWatch8. Current OS/target permission selection already exists; exact firmware/region/app data remains an acceptance step |
-| Watch S | Android9+/iOS14+pairing and dual-phone notification/call behavior documented separately. No inherited X-series Wear/HealthKit/raw-sensor compatibility |
+| Watch S | Android 9+/iOS14+pairing and dual-phone notification/call behavior documented separately. No inherited X-series Wear/HealthKit/raw-sensor compatibility |
 | Original Watch / Watch Free / Band / Band Style / Band2 | Separate old/current app, source, region and runtime contracts. Historical HeyTap/iOS or Google Wear pairing is not a current companion or full sharing matrix |
 | China Watch S/S2, X2/X3, Watch3/4Pro and other variants | China OPPO Health/ColorOS ecosystem is separate from international OHealth/GMS. Do not assume Google Data Layer, same publishers, Apple sharing or cloud entitlement |
 
@@ -275,7 +279,7 @@ For models with documented OHealth→Strava workout sharing, the user may enable
 
 This review did not establish approved direct OHealth/HeyTap/China OPPO Health login/refresh/read/user-scoping/polling or authenticated notification contracts. No scraper, token harvest, guessed endpoint or unauthenticated ingest is supplied. Advertised BLE/SPP and optical sensor channel counts do not define an acquisition wire. Native/private history/PPG/RR/ECG/SpO2/temperature needs exact authorized model/protocol/SDK evidence. Account privacy/download rights don't define archive members/fields/units/clocks; no guessed CSV/JSON/FIT/TCX vendor parser is advertised. Existing standard codecs remain independently available for actual supported files.
 
-Core profile imports have zero third-party runtime dependency and force no Apple/Android/Capacitor/Wear SDK, cloud adapter, radio or other vendor. Optional native/history/Wear/server/persistence routes are selected independently. JS proofs use synthetic bridges, not simulated signals presented as hardware. No phone/Zepp simulator, proprietary SDK download, Swift/native build, live account or physical-device acceptance is claimed. Selected review closes partial/gated and advances to Aranet; physical/accounts remain priority1,last. [Audit](../../../evidence/audits/oppo-audit.json).
+Core profile imports have zero third-party runtime dependency and force no Apple/Android/Capacitor/Wear SDK, cloud adapter, radio or other vendor. Optional native/history/Wear/server/persistence routes are selected independently. JS proofs use synthetic bridges, not simulated signals presented as hardware. No phone/Zepp simulator, proprietary SDK download, Swift/native build, live account or physical-device acceptance is claimed. Selected review closes partial/gated and advances to Aranet; physical/accounts remain priority 1, last. [Audit](../../../evidence/audits/oppo-audit.json).
 
 <!-- generated API reference -->
 
@@ -350,3 +354,5 @@ type Readings = import('health-codec/api').HealthBatchResult<
 
 type Native = Device['api'];
 ~~~
+
+[Back to Watches and rings](../README.md#watches-and-rings) · [Device API](../../../docs/api/API.md) · [All guides](../../../docs/README.md)

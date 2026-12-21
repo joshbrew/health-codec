@@ -1,5 +1,25 @@
 # Dexcom v3
 
+<!-- guide navigation -->
+[All guides](../README.md) · [Drivers](../../src/integrations/README.md) · [Examples](../../examples/README.md) · [API reference](../api/API.md)
+
+**Driver setup** · [dexcom](../../src/integrations/dexcom/README.md)
+
+**External resources** · [Developer setup](https://developer.dexcom.com/docs/dexcom/getting-started) · [Access scopes](https://developer.dexcom.com/docs/dexcom/scopes-access) · [Sandbox](https://developer.dexcom.com/docs/dexcom/sandbox-data)
+
+<details>
+<summary>On this page</summary>
+
+- [Access and setup](#access-and-setup)
+- [Complete read surface](#complete-read-surface)
+- [Clocks, glucose semantics and identity](#clocks-glucose-semantics-and-identity)
+- [Scheduled acquisition and bounds](#scheduled-acquisition-and-bounds)
+- [Optional Node transport](#optional-node-transport)
+- [Validation and boundaries](#validation-and-boundaries)
+
+</details>
+<!-- end guide navigation -->
+
 Independent `health-codec/cloud/dexcom` acquisition client and optional scheduled cloud provider. No dependency on device-decoder, a Dexcom SDK, Share/Follow login packages or a cloud broker. Six data GETs, confidential OAuth and an optional built-in Node TLS 1.3 transport are implemented. [Machine-readable audit](../../evidence/coverage/dexcom-coverage.json): eight method/path operations, nine logical operations including the two token grants, 21 schemas and 128 property entries. Reviewed 2026-10-21.
 
 ## Access and setup
@@ -84,7 +104,7 @@ The default quota is 60,000 calls/app/hour, shared durably across accounts. Mult
 
 ## Validation and boundaries
 
-Run `node examples/dexcom.mjs` for the offline six-branch example with the actual coordinator and encrypted in-memory SQLite worker. It simulates consent, one rotating refresh, duplicate glucose records, old event backfill and empty full reconciliation, then purges live records. No cloud requests, emails or disk health data are produced. Node22's SQLite experimental notice is expected.
+Run `node examples/dexcom.mjs` for the offline six-branch example with the actual coordinator and encrypted in-memory SQLite worker. It simulates consent, one rotating refresh, duplicate glucose records, old event backfill and empty full reconciliation, then purges live records. No cloud requests, emails or disk health data are produced. Node 22's SQLite experimental notice is expected.
 
 Forty focused checks cover the complete read surface, clocks/units/nulls/large integers, every polling branch, state/grant/subject/configuration binding, single-use rotation, backfill, empty ranges, manifests, adaptive capacity/retries, quota/purge and actual TLS1.3 loopback pooling/verification/queue bounds. Strict build/public consumer types and package checks also run; earlier provider suites are not rerun routinely.
 

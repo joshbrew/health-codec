@@ -1,5 +1,20 @@
 # Pulsebit / HHM4 native files
 
+<!-- guide navigation -->
+[All guides](../../../README.md) · [Drivers](../../../../src/integrations/README.md) · [Examples](../../../../examples/README.md) · [API reference](../../../api/API.md)
+
+<details>
+<summary>On this page</summary>
+
+- [Compact setup](#compact-setup)
+- [Native connection and expected I/O](#native-connection-and-expected-io)
+- [Identity, framing and filename rules](#identity-framing-and-filename-rules)
+- [Bounds, workers and cleanup](#bounds-workers-and-cleanup)
+- [Evidence, validation and scope](#evidence-validation-and-scope)
+
+</details>
+<!-- end guide navigation -->
+
 Import `health-codec/local/viatom/pulsebit`. The selected `pulsebit-classic-sdk139` contract adds native readonly INFO, listing, opaque downloads, validated recording downloads and compact common acquisition for Pulsebit (9) and HHM4 (76). It uses the **existing** classic AA/55/CRC/session/file/ownership engine; no SDK, Node backend, cloud account, scan or runtime download is required by import. A browser/Capacitor-compatible granted device or an injected owned host link supplies transport.
 
 This is a selected protocol implementation with synthetic/type/reference validation. Other firmware/auth/radio/startup editions and physical acceptance remain separate. Group 13 still has the remaining ECG/monitor model and extra-data audit; this increment completes its selected Pulsebit/HHM4 native-file branch.
@@ -84,7 +99,7 @@ Pulsebit has no invented `read()`/live getter: the inspected SDK's realtime/rese
 
 ## Identity, framing and filename rules
 
-`expectedInfo` requires exact **string** `SN`, `Model`, `SoftwareVer`, `FileVer`, `SPCPVer` and `BranchCode`. Pins must be nonempty printable ASCII, at most128 characters; there is no string/number coercion or field-name fallback. Stable pins are checked at startup and every explicit INFO refresh. Optional INFO strings include `HardwareVer`, `Region`, `LanguageVer`, `CurLanguage` and `Application`; the original JSON and payload retain other fields. The SDK selector is caller-declared model policy, not an inferred on-wire model ID or person identity.
+`expectedInfo` requires exact **string** `SN`, `Model`, `SoftwareVer`, `FileVer`, `SPCPVer` and `BranchCode`. Pins must be nonempty printable ASCII, at most 128 characters; there is no string/number coercion or field-name fallback. Stable pins are checked at startup and every explicit INFO refresh. Optional INFO strings include `HardwareVer`, `Region`, `LanguageVer`, `CurLanguage` and `Application`; the original JSON and payload retain other fields. The SDK selector is caller-declared model policy, not an inferred on-wire model ID or person identity.
 
 The selected route uses service `14839AC4-7D7E-415C-9A42-167340CF2339`, write `8B00ACE7-EB0B-49B0-BBE9-9AEE0A26E1A3` and notify `0734594A-A8E7-4B1A-A6B1-CD5243059A57`. Exactly one `device` or `openLink(signal, fail)` is required, tied to `expectedDeviceId`. The host supplies grants/drivers and link ownership. There is no advertised-name scan, first-device match or alternate-service fallback.
 
@@ -92,11 +107,11 @@ Classic requests are AA/command/complement/u16 counter/u16 length/payload/CRC8; 
 
 `responseCounter` is explicit: `preserve` retains the source counter and associates a reply only with the sole pending request; it does not claim counter-based correlation. `echo-request` additionally requires exact u16 equality. No runtime fallback switches policies. INFO/start/END use counter0; content04 requests use complete packet indices0..65535. The selected start reply is exactly four LE bytes (`sizeReplyBytes:4`); other size dialects reject.
 
-The public source declares07/08/09 list commands but its actual Pulsebit workflow downloads `1dlc.dat` using03/04/05; this implementation follows the latter. Recording names are sent exactly with one NUL terminator, at most64 ASCII letters/digits/underscore/dot/hyphen, with no separators, insertion, truncation or resume offset. `.` and `..` reject. App user IDs and device user slots are not prepended. Civil recording names are available from valid index rows; duplicate names or an invalid/null name require an application decision, never an implicit owner association.
+The public source declares07/08/09 list commands but its actual Pulsebit workflow downloads `1dlc.dat` using03/04/05; this implementation follows the latter. Recording names are sent exactly with one NUL terminator, at most 64 ASCII letters/digits/underscore/dot/hyphen, with no separators, insertion, truncation or resume offset. `.` and `..` reject. App user IDs and device user slots are not prepended. Civil recording names are available from valid index rows; duplicate names or an invalid/null name require an application decision, never an implicit owner association.
 
 ## Bounds, workers and cleanup
 
-Listing defaults to4096 rows, hard100000. Its17-byte row cap is forwarded to the native declared-size check **before** content allocation. Native file defaults are4MiB/8192 chunks/120 seconds; hard caps64MiB/65536 chunks/3600 seconds. Commands/open/subscription/write/chunk callbacks default to5 seconds, hard300 seconds; close defaults2 seconds, hard30 seconds. Payload default8192, hard65535 bytes. Requests, callbacks and operations share one exclusive lease. A callback is awaited before another content request and receives independent snapshots. No auto retry, recovery scan, background polling or whole-file chunk concatenation loop is introduced.
+Listing defaults to 4096 rows, hard 100000. Its17-byte row cap is forwarded to the native declared-size check **before** content allocation. Native file defaults are 4 MiB/8192 chunks/120 seconds; hard caps64 MiB/65536 chunks/3600 seconds. Commands/open/subscription/write/chunk callbacks default to 5 seconds, hard 300 seconds; close defaults 2 seconds, hard 30 seconds. Payload default 8192, hard 65535 bytes. Requests, callbacks and operations share one exclusive lease. A callback is awaited before another content request and receives independent snapshots. No auto retry, recovery scan, background polling or whole-file chunk concatenation loop is introduced.
 
 One canonical classic session and acquisition helper own CRC/fragmentation, INFO pinning, counters, native file allocation/END, cancellation, late providers, borrowed-link protection and honest forced-close receipts. Checkme LE/Pod/Pro use those same primitives with their own profiles. Product wrappers retain Pulsebit metadata without duplicating a backend. A failed or uncertain close retains the ownership guard as appropriate.
 
@@ -106,6 +121,6 @@ The same compact definition runs in optional `health-codec-node/server` acquisit
 
 Numeric commands and native workflow are pinned to manufacturer [PulsebitBleCmd.java](https://github.com/viatomEcho/LepuBle/blob/46c1de44d2affddd5a0eb8719a7fbfdc8a3c761a/blepro/src/main/java/com/lepu/blepro/ble/cmd/PulsebitBleCmd.java) (blob `4670043ac62f770eeba890ab174fb918940957c1`) and [PulsebitBleInterface.kt](https://github.com/viatomEcho/LepuBle/blob/46c1de44d2affddd5a0eb8719a7fbfdc8a3c761a/blepro/src/main/java/com/lepu/blepro/ble/PulsebitBleInterface.kt) (blob `1ee3c1a792186ef6b831527e5e2b3a3090036d40`). The SDK1.3.9 archive used for readonly structural/INFO/model/GATT/file inspection remains SHA-256 `a578425905179cf5433aa6c9323b77fe8b809e7ecd5acf91a13c81711f7cf966`; its optimized command holder is not treated as independent numeric-command evidence. Complete pins are in `viatom-coverage.json#sourcePins.pulsebitNative`. No SDK execution/install/private-key inspection or vendor source/binary redistribution.
 
-17 new native checks plus100 affected stored/LE/Pro/Pod regressions pass;one two-source native authenticated worker HTTP check plus three existing worker regressions;strict positive/negative native/common consumer hints. Ten independent Python command/counter/CRC vectors agree with the shared encoder, including255/256/65535 continuation counters. A pre-existing ownership regression fixture now omits incompatible Checkme INFO pins when constructing its other-family client, so it reaches the ownership check it is intended to test.
+17 new native checks plus 100 affected stored/LE/Pro/Pod regressions pass; one two-source native authenticated worker HTTP check plus three existing worker regressions; strict positive/negative native/common consumer hints. Ten independent Python command/counter/CRC vectors agree with the shared encoder, including 255/256/65535 continuation counters. A pre-existing ownership regression fixture now omits incompatible Checkme INFO pins when constructing its other-family client, so it reaches the ownership check it is intended to test.
 
-Selected Pulsebit/HHM4 native-file and stored-reader baseline is implemented. Other firmware/size/counter/auth/radio/clock-before-INFO/resume/control or body/integrity editions are not inferred. Physical hardware/current firmware/mobile permissions/recovery acceptance stays priority1,last. The remaining group13 ECG/monitor audit, groups14/15 and the wider priority plan remain open.
+Selected Pulsebit/HHM4 native-file and stored-reader baseline is implemented. Other firmware/size/counter/auth/radio/clock-before-INFO/resume/control or body/integrity editions are not inferred. Physical hardware/current firmware/mobile permissions/recovery acceptance stays priority 1, last. The remaining group 13 ECG/monitor audit, groups14/15 and the wider priority plan remain open.

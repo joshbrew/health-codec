@@ -5,6 +5,9 @@
   "kind": "integration",
   "guide": "../../../docs/eeg/BRAINALIVE.md",
   "quickStart": {"task":"Decode brain and movement data from BA_FLEX packets","needs":"Your app starts the headset and supplies the incoming notifications."},
+  "resources": {
+    "BrainFlow decoder reference": "https://github.com/brainflow-dev/brainflow/blob/7994b54b4ee23898456d96446dc7e51ebfa18840/src/board_controller/brainalive/brainalive.cpp"
+  },
   "routes": [
     {
       "kind": "codec",

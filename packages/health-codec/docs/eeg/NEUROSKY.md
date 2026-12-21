@@ -1,5 +1,25 @@
 # NeuroSky / ThinkGear
 
+<!-- guide navigation -->
+[All guides](../README.md) · [Drivers](../../src/integrations/README.md) · [Examples](../../examples/README.md) · [API reference](../api/API.md)
+
+**Driver setup** · [NeuroSky / ThinkGear](../../src/integrations/neurosky/README.md)
+
+**External resources** · [ThinkGear docs](https://developer.neurosky.com/docs/doku.php?id=thinkgear_communications_protocol)
+
+<details>
+<summary>On this page</summary>
+
+- [A few-line local workflow](#a-few-line-local-workflow)
+- [Connector workflow](#connector-workflow)
+- [Common getters and exact native data](#common-getters-and-exact-native-data)
+- [Native configuration and recording/history tools](#native-configuration-and-recordinghistory-tools)
+- [Clocks, batching and workers](#clocks-batching-and-workers)
+- [Evidence and remaining routes](#evidence-and-remaining-routes)
+
+</details>
+<!-- end guide navigation -->
+
 `health-codec/local/neurosky` implements the documented ThinkGear serial packet protocol and JSON ThinkGear Socket Protocol (TGSP). `neuroskyDevice` supplies common mapped getters with protocol-specific types; `.api.connection()` keeps the native serial controls or connector recording/history tools. The implementation is independent and imports no NeuroSky, device-decoder or other vendor runtime.
 
 These are **published protocols from earlier devices**, not proof that a current headset, connector installation or OS exposes them. Sources reviewed on 2026-10-22: [serial protocol](https://developer.neurosky.com/docs/doku.php?id=thinkgear_communications_protocol), [socket protocol](https://developer.neurosky.com/docs/doku.php?id=thinkgear_socket_protocol), [Connector development guide](https://developer.neurosky.com/docs/lib/exe/fetch.php?media=thinkgear_connector_development_guide.pdf), [SDK reference](https://developer.neurosky.com/docs/doku.php?id=thinkgear.net_sdk_dev_guide_and_api_reference), [ThinkGear product overview](https://developer.neurosky.com/docs/doku.php?id=what_is_thinkgear). Reviewed source hashes and exact implemented/gated coverage are in [neurosky-coverage.json](../../evidence/coverage/neurosky-coverage.json).
@@ -184,9 +204,9 @@ Neither route supplies a reliable per-sample acquisition clock or sequence count
 
 `neuroSkyBatchToSignalBlock(batch,{channels,startTimeMs,clockId,allowUnverifiedContinuity:true})` creates new Float64 buffers in native **counts**. It requires a host-declared nominal rate and explicit host clock/anchor. Serial selects only `raw16` or `raw8`, never mixtures of their scales; decoder fault history rejects projection. Connector selects `rawEeg` or explicit `ch1`..`ch8`; missing selected channels fail instead of filling/resampling. This is an explicitly approximated received-order timeline, not measured UTC/LSL time. Keep that provenance and reset filters at known discontinuities. Existing [processing tools](../start/RECIPES.md#streaming-signals) accept the new buffers.
 
-Acquisition is pull-driven, with no background consumer or sample queue in the coordinator. Raw-only data defaults to 32 samples per batch; a telemetry/unknown/empty packet flushes immediately. Whole native packets/JSON objects are retained, so a packet may contribute more than the requested sample target. A batch also caps at 128 packets/messages and a configured byte budget (64KiB serial, 1MiB connector). One transport chunk is at most 64KiB. Whole-operation deadline defaults to 15s, close to 2s; fragmented slow input does not reset the overall deadline. Defaults are configurable within explicit bounds.
+Acquisition is pull-driven, with no background consumer or sample queue in the coordinator. Raw-only data defaults to 32 samples per batch; a telemetry/unknown/empty packet flushes immediately. Whole native packets/JSON objects are retained, so a packet may contribute more than the requested sample target. A batch also caps at 128 packets/messages and a configured byte budget (64 KiB serial, 1 MiB connector). One transport chunk is at most 64 KiB. Whole-operation deadline defaults to 15s, close to 2s; fragmented slow input does not reset the overall deadline. Defaults are configurable within explicit bounds.
 
-The JSON line buffer grows only as needed, default maximum 64KiB (configurable to 16MiB); separate JSON limits cap depth24, nodes65536, arrays16384 and object fields4096. Native request interleaving defaults to 64 messages plus its byte budget. Node TCP has its own bounded native read buffer; overflow/source errors close visibly. These caps are not a promise of total heap usage, source backpressure or gap-free hardware delivery.
+The JSON line buffer grows only as needed, default maximum 64 KiB (configurable to 16 MiB); separate JSON limits cap depth 24, nodes65536, arrays16384 and object fields4096. Native request interleaving defaults to 64 messages plus its byte budget. Node TCP has its own bounded native read buffer; overflow/source errors close visibly. These caps are not a promise of total heap usage, source backpressure or gap-free hardware delivery.
 
 Keep serial/socket reads, decoding and filtering together in a worker where the platform permits. User chooser/permission work stays with the appropriate UI. Modules have no DOM imports, and no function source is sent/evaluated as strings. Actual tests exercise a structural serial worker and a Node TCP acquisition/filtering worker, transferring owned buffers. A browser needs its actual Web Serial/worker support; Node requires the optional TCP helper or a host serial implementation.
 
@@ -194,6 +214,6 @@ Keep serial/socket reads, decoding and filtering together in a worker where the 
 
 ## Evidence and remaining routes
 
-26 focused core/common/codec/worker tests and five optional Node factory/actual TCP/worker tests pass. Checks cover all 65,536 signed16 words, all 1,792 recognized single-byte code/value combinations, exact power/unsigned RR words, every maximum-frame split, checksum faults, opaque extended/unknown rows, UTF-8 splits, sparse metadata, native commands/history, explicit earlier authorization, snapshots, ownership, whole deadlines, byte bounds and cleanup. Sixteen existing BITalino regressions also pass after the shared serial extraction. Strict main and optional Node public consumers pass. The full suite was not rerun.
+26 focused core/common/codec/worker tests and five optional Node factory/actual TCP/worker tests pass. Checks cover all 65,536 signed 16 words, all 1,792 recognized single-byte code/value combinations, exact power/unsigned RR words, every maximum-frame split, checksum faults, opaque extended/unknown rows, UTF-8 splits, sparse metadata, native commands/history, explicit earlier authorization, snapshots, ownership, whole deadlines, byte bounds and cleanup. Sixteen existing BITalino regressions also pass after the shared serial extraction. Strict main and optional Node public consumers pass. The full suite was not rerun.
 
 No physical NeuroSky headset/module, Bluetooth/USB radio, actual TGC installation, native TGCD/.NET/mobile SDK, recording file, calibrated waveform or sustained device throughput was validated. Native TGCD/.NET/mobile SDK wrappers and historical binary TGSP remain separate unimplemented routes; no binary/library or installer is shipped. These limits do not reduce raw/unknown data access on the implemented documented transports.

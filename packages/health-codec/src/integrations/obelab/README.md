@@ -1,10 +1,12 @@
-# OBELAB NIRSIT optical sources,recordings and numeric task markers
+# OBELAB NIRSIT optical sources, recordings and numeric task markers
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#optical-sensors-and-nirs) · [API reference and types](#api-reference-and-types) · [Guide](../../../docs/optical/OBELAB.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
+[All drivers](../README.md) / [Optical sensors and NIRS](../README.md#optical-sensors-and-nirs) · [Detailed guide](../../../docs/optical/OBELAB.md) · [API reference and types](#api-reference-and-types)
 
 **Read NIRSIT optical channels.** Select the matching NIRSIT model and LSL stream or supply a compatible SNIRF recording.
+
+**External resources** · [OBELAB documentation](https://www.obelab.com/upload_file/notice/editor/NIRSIT_LITE_Channel_Information%2812%29.pdf)
 
 <details>
 <summary>Supported formats and testing limits</summary>
@@ -12,6 +14,8 @@
 Observed NIRSIT LSL, Lite reference and scoped standard SNIRF
 
 Typed common/gateway and selected file baseline checked. Proprietary DB/MAT/CSV formats, current vendor and physical acceptance gated.
+
+[Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 </details>
 
@@ -1133,7 +1137,7 @@ Selected baseline3/3 complete; overall partial/access-gated. `markers.ts` owns t
 
 <img src="../../../assets/icons/obelab.svg" width="28" height="28" alt="Optical source integration">
 
-Priority 7, OBELAB **3/3 selected steps complete; overall partial/access-gated**: the observed LSL/common profile described here plus the separately imported [scoped standard recording route](../../../docs/optical/OBELAB-SNIRF.md). This guide covers host-declared NIRSIT provenance and the historical Lite Adult/Kids channel reference. Core entry: `health-codec/local/obelab`. Optional Node entry: `health-codec-node/obelab`. This is not a proprietary radio driver or a guarantee that every vendor software/version publishes LSL. The [final audit](../../../docs/optical/OBELAB-AUDIT.md) documents numeric task markers, resource proofs and remaining proprietary contracts. Priority7 continues with Hamamatsu.
+Priority 7, OBELAB **3/3 selected steps complete; overall partial/access-gated**: the observed LSL/common profile described here plus the separately imported [scoped standard recording route](../../../docs/optical/OBELAB-SNIRF.md). This guide covers host-declared NIRSIT provenance and the historical Lite Adult/Kids channel reference. Core entry: `health-codec/local/obelab`. Optional Node entry: `health-codec-node/obelab`. This is not a proprietary radio driver or a guarantee that every vendor software/version publishes LSL. The [final audit](../../../docs/optical/OBELAB-AUDIT.md) documents numeric task markers, resource proofs and remaining proprietary contracts. Priority 7 continues with Hamamatsu.
 
 ## Minimal Node workflow
 
@@ -1174,35 +1178,35 @@ try {
 
 The example's key, unit, wavelength and physical-channel association are illustrative host assertions, not a default publisher schema. Use the existing `resolveLslStreams` to inspect exact UID, labels, units, format, clock and publisher XML. Rediscover/create a new definition if the UID changes. No fallback to first stream, name match, nearest device or automatic reconnect occurs.
 
-The optional Node route reuses one isolated existing LSL session. liblsl/native bridge dependencies are needed only when starting that route and remain separately installed; no OBELAB SDK, analysis tool, MATLAB runtime or vendor database is loaded or bundled. Core imports do not start I/O. Units and source permissions remain explicit in the shared NIRS/LSL workflow;see [NIRS](../../../docs/optical/NIRS.md) and [native bridges](../../../docs/api/BRIDGES.md).
+The optional Node route reuses one isolated existing LSL session. liblsl/native bridge dependencies are needed only when starting that route and remain separately installed; no OBELAB SDK, analysis tool, MATLAB runtime or vendor database is loaded or bundled. Core imports do not start I/O. Units and source permissions remain explicit in the shared NIRS/LSL workflow; see [NIRS](../../../docs/optical/NIRS.md) and [native bridges](../../../docs/api/BRIDGES.md).
 
 ## Browser and custom hosts
 
-`nirsitGatewayDevice(config, options?)` from the core entry uses the existing browser gateway worker and authenticated local host. Its setup takes the usual `url`,`token`,`streamId` and optional `workerUrl`;the host must independently pin the permitted publisher and target user. The browser does not acquire native LSL/UDP by itself.
+`nirsitGatewayDevice(config, options?)` from the core entry uses the existing browser gateway worker and authenticated local host. Its setup takes the usual `url`, `token`, `streamId` and optional `workerUrl`; the host must independently pin the permitted publisher and target user. The browser does not acquire native LSL/UDP by itself.
 
-`nirsitDevice(config,{connect,...bounds})` from the core entry accepts a concrete owned `NirsLslConnection`;its native type survives on `.api.connection()`. `nirsitConfig(rawConfig)` is the standalone mapping/snapshot helper for existing generic `nirsDevice` adapters. Pass original declarations to the NIRSIT factories;derived `nirsit` reference fields are reserved and cannot be injected as input. Model variants are `nirsit`,`nirsit-lite-adult`,`nirsit-lite-kids`. NIRSIT ON/ON+, SPORTS and other models are not silently mapped to these references.
+`nirsitDevice(config,{connect,...bounds})` from the core entry accepts a concrete owned `NirsLslConnection`; its native type survives on `.api.connection()`. `nirsitConfig(rawConfig)` is the standalone mapping/snapshot helper for existing generic `nirsDevice` adapters. Pass original declarations to the NIRSIT factories; derived `nirsit` reference fields are reserved and cannot be injected as input. Model variants are `nirsit`, `nirsit-lite-adult`, `nirsit-lite-kids`. NIRSIT ON/ON+, SPORTS and other models are not silently mapped to these references.
 
 ## Expected input/output and native access
 
 | Surface | Contract |
 | --- | --- |
-| `uid` | Exact observed native UID;verified by the existing NIRS source validator. |
+| `uid` | Exact observed native UID; verified by the existing NIRS source validator. |
 | `model` | Explicit host provenance only. It does not authenticate hardware or firmware. |
 | `channels` | Exact source key, quantity and native unit (including empty string for unknown), optional observed wavelength/quality keys/source-detector IDs. No default order, rate, scale or physiological meaning. |
-| `physicalChannel` | Optional explicit Lite reference association;not inferred from an ordinal, label or source key. Derives only reference `S#`/`D#` and checked historical metadata. Conflicting IDs and reference-unsupported18/21 refuse automatic mapping. Omit it and provide independently verified native mapping for another contract. |
+| `physicalChannel` | Optional explicit Lite reference association; not inferred from an ordinal, label or source key. Derives only reference `S#`/`D#` and checked historical metadata. Conflicting IDs and reference-unsupported18/21 refuse automatic mapping. Omit it and provide independently verified native mapping for another contract. |
 | `probe` | Optional actual host-declared optode geometry/length unit/coordinate system. A channel midpoint or estimated atlas coordinate is not an optode coordinate. Derived IDs must exist if a probe is supplied. |
 | `getNirs()` / `stream('nirs')` | Familiar bounded NIRS results. Selected channel wrappers carry typed `.nirs` declarations, including optional `.nirs.nirsit` reference metadata. `data.nirs.nirs.config` and `.descriptor` retain mapped configuration and actual publisher XML. |
-| `raw` | Original batch with all source channels, unchanged native arrays/timestamps, precision, sequence, clock, rate and buffer/capacity/loss evidence. Unselected markers, quality and motion remain raw;they are not discarded or interpreted. |
+| `raw` | Original batch with all source channels, unchanged native arrays/timestamps, precision, sequence, clock, rate and buffer/capacity/loss evidence. Unselected markers, quality and motion remain raw; they are not discarded or interpreted. |
 | `.api.connection()` | Concrete native connection, including actual `clockCorrection()` where provided. Correction evidence stays separate from original timestamps. No proprietary calibrate/start/LED/control commands are invented. |
 | `.api.stats()` / `.api.lastCloseResult` | Existing pull/resource counters and acknowledged versus forced cleanup. No polling/history/retry loop is added by this profile. |
 
-Numeric formats retain their native precision, including exact integer counts and Float32/Float64;NaN, zero, negative and unknown values remain unchanged. Optical density, raw intensity, processed oxy/deoxy/total hemoglobin, saturation, auxiliary and unknown quantities remain distinct host declarations. Intensity is never automatically converted using assumed pathlength/extinction/calibration parameters. A reading's common channel values share its raw array;no second waveform copy or per-sample worker is introduced.
+Numeric formats retain their native precision, including exact integer counts and Float32/Float64; NaN, zero, negative and unknown values remain unchanged. Optical density, raw intensity, processed oxy/deoxy/total hemoglobin, saturation, auxiliary and unknown quantities remain distinct host declarations. Intensity is never automatically converted using assumed pathlength/extinction/calibration parameters. A reading's common channel values share its raw array; no second waveform copy or per-sample worker is introduced.
 
 ## Lite channel-reference scope
 
-The source is the manufacturer's [2022 channel-information document](https://www.obelab.com/upload_file/notice/editor/NIRSIT_LITE_Channel_Information%2812%29.pdf), page20 (zero-based19), visually inspected and hashed in the audit. `nirsitLiteChannel(model, channel)` returns an immutable typed row for1..21:source/detector indices, nominal separation, availability, model and evidence identifier. The source has21reference rows;that is not a claim that21channels are available on each model/firmware. No atlas illustrations, anatomical lookup tables or PDFs are distributed.
+The source is the manufacturer's [2022 channel-information document](https://www.obelab.com/upload_file/notice/editor/NIRSIT_LITE_Channel_Information%2812%29.pdf), page20 (zero-based19), visually inspected and hashed in the audit. `nirsitLiteChannel(model, channel)` returns an immutable typed row for 1..21:source/detector indices, nominal separation, availability, model and evidence identifier. The source has 21reference rows; that is not a claim that21 channels are available on each model/firmware. No atlas illustrations, anatomical lookup tables or PDFs are distributed.
 
-Standard channels1..15 have30mm Adult/25mm Kids reference spacing.16/19 are8mm short references. Adult17/20 are20mm;18/21 are35mm and explicitly not supported in that reference. Kids auxiliary distances17/18/20/21 remain `null`:the document's merged cells, Kids diagram and older manual differ. These are recorded uncertainties, not approximate probe coordinates or automatic current-firmware assumptions. Estimated anatomical labels are not inferred for an individual's head.
+Standard channels1..15 have30mm Adult/25mm Kids reference spacing.16/19 are 8mm short references. Adult17/20 are 20mm; 18/21 are 35mm and explicitly not supported in that reference. Kids auxiliary distances17/18/20/21 remain `null`:the document's merged cells, Kids diagram and older manual differ. These are recorded uncertainties, not approximate probe coordinates or automatic current-firmware assumptions. Estimated anatomical labels are not inferred for an individual's head.
 
 ## Source/format audit and remaining work
 
@@ -1210,15 +1214,15 @@ The manufacturer's [analysis manual3.1.0](https://obelab.com/upload_file/down/%5
 
 The [user manual3.5](https://obelab.com/upload_file/down/%5BOBELAB%5DNIRSIT_Lite_Manual_v3.5ENG.pdf) documents serial-port workflows through BLED112 and an OBELAB dongle. It does not supply complete GATT/serial sensor framing, controls or identity semantics. Radio availability is not itself a decoding contract.
 
-An [original research LSL example](https://github.com/CognitiveAutonomy/Site_Visit_2024_ITSDemo/blob/f90538bdb883fde5cd9473ecd53f16b4e8d39c46/QuadrotorEnv/lsl_demo_code.py) provides evidence of a particular observed source, not a vendor-wide schema. It selects the first stream, extracts a subset, rebases timestamps and accumulates an unbounded history;none of those behaviors are ingestion defaults here. The complete schema and unspecified values are not guessed from its array indexes. Source was inspected only, not executed or packaged.
+An [original research LSL example](https://github.com/CognitiveAutonomy/Site_Visit_2024_ITSDemo/blob/f90538bdb883fde5cd9473ecd53f16b4e8d39c46/QuadrotorEnv/lsl_demo_code.py) provides evidence of a particular observed source, not a vendor-wide schema. It selects the first stream, extracts a subset, rebases timestamps and accumulates an unbounded history; none of those behaviors are ingestion defaults here. The complete schema and unspecified values are not guessed from its array indexes. Source was inspected only, not executed or packaged.
 
 The [SNIRF standard project](https://github.com/fNIRS/snirf) lists OBELAB among exporters. Exact model/software/SNIRF-version/time/measurement/probe/aux/event compatibility and authorized vectors remain to be checked against our existing [SNIRF reader](../../../docs/files/SNIRF.md). Generic standard support is not recorded as confirmed vendor-file acceptance. Direct BLE/serial/SDK acquisition and other proprietary file formats remain unimplemented pending their actual contracts.
 
 ## Focused validation
 
-Eleven new core profile/reference checks plus16shared NIRS regressions pass. Two actual liblsl checks pass using original synthetic optical publishers:the optional Node handle and the shipped browser gateway code executing in an owned Node worker through authenticated HTTP to a real native inlet. This worker proof is not an actual browser-engine or physical headset test. Native timestamps, Float64 precision, NaN, all raw channels, model-specific reference metadata, clock tools, demand-only pulls and cleanup are covered. Core/Node literal hints are checked. No vendor software, patient recording or headset was used. Physical/device/firmware/account acceptance remains priority1, last.
+Eleven new core profile/reference checks plus 16shared NIRS regressions pass. Two actual liblsl checks pass using original synthetic optical publishers:the optional Node handle and the shipped browser gateway code executing in an owned Node worker through authenticated HTTP to a real native inlet. This worker proof is not an actual browser-engine or physical headset test. Native timestamps, Float64 precision, NaN, all raw channels, model-specific reference metadata, clock tools, demand-only pulls and cleanup are covered. Core/Node literal hints are checked. No vendor software, patient recording or headset was used. Physical/device/firmware/account acceptance remains priority 1, last.
 
-A real offline tarball install also passes with only `health-codec` and `health-codec-node`, no workspace links or optional peers. Both Node import/construction and core observed-profile use work without loading a native backend. This brings the focused total to 30;starting an actual native inlet still requires the separately installed host runtime.
+A real offline tarball install also passes with only `health-codec` and `health-codec-node`, no workspace links or optional peers. Both Node import/construction and core observed-profile use work without loading a native backend. This brings the focused total to 30; starting an actual native inlet still requires the separately installed host runtime.
 
 <!-- generated API reference -->
 
@@ -1509,3 +1513,5 @@ type NextBatch = Awaited<ReturnType<Recorder['getBatch']>>;
 ~~~
 
 </details>
+
+[Back to Optical sensors and NIRS](../README.md#optical-sensors-and-nirs) · [Device API](../../../docs/api/API.md) · [All guides](../../../docs/README.md)

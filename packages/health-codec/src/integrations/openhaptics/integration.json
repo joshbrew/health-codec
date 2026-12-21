@@ -5,6 +5,9 @@
   "kind": "integration",
   "guide": "../../../docs/haptics/OPENHAPTICS-SERVER.md",
   "quickStart": {"task":"Monitor handle position, force and torque","needs":"Install the compatible OpenHaptics runtime and host bridge, then choose the device to monitor."},
+  "resources": {
+    "OpenHaptics SDK": "https://www.3dsystems.com/haptics-devices/openhaptics"
+  },
   "routes": [
     {
       "kind": "native",

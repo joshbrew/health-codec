@@ -5,6 +5,11 @@
   "kind": "integration",
   "guide": "../../../docs/wearables/WEAR.md",
   "quickStart": {"task":"Collect movement samples from a paired watch","needs":"Run the companion on the watch and use the Android phone bridge to choose an available sensor."},
+  "resources": {
+    "Wear OS Health Services": "https://developer.android.com/health-and-fitness/guides/health-services",
+    "Samsung ECG sample": "https://developer.samsung.com/health/sensor/sample/ecg-monitor.html",
+    "Sensor permissions": "https://developer.samsung.com/health/sensor/guide/permission-request.html"
+  },
   "routes": [
     {
       "kind": "native",

@@ -1,5 +1,26 @@
 # BIOPAC AcqKnowledge Network Data Transfer
 
+<!-- guide navigation -->
+[All guides](../README.md) · [Drivers](../../src/integrations/README.md) · [Examples](../../examples/README.md) · [API reference](../api/API.md)
+
+**Driver setup** · [BIOPAC AcqKnowledge NDT](../../src/integrations/biopac/README.md)
+
+**External resources** · [BIOPAC software](https://www.biopac.com/product/network-data-transfer-licenses/)
+
+<details>
+<summary>On this page</summary>
+
+- [Minimal use](#minimal-use)
+- [Complete native methods](#complete-native-methods)
+- [Raw data and failures](#raw-data-and-failures)
+- [Efficiency, ownership and limits](#efficiency-ownership-and-limits)
+- [Workers and your own HTTP/socket server](#workers-and-your-own-httpsocket-server)
+- [Continuous TCP/UDP reception](#continuous-tcpudp-reception)
+- [Evidence and sources](#evidence-and-sources)
+
+</details>
+<!-- end guide navigation -->
+
 `health-codec/local/biopac` independently implements the **32 XML-RPC methods in BIOPAC's 2009 NDT reference**, with a typed HTTP(S) client and common latest-value snapshot device. Browser/Node imports require no runtime dependency or vendor SDK. A licensed, configured AcqKnowledge application remains external. Compatibility with an actual current AcqKnowledge version and physical hardware has not been validated.
 
 NDT has separate control and binary-data connections. The core entry implements the control surface, latest-value reads and browser-compatible binary codecs/common waveform projection. Continuous reverse TCP and UDP reception use the explicitly selected `health-codec-node/biopac` worker. UDP discovery, direct MP hardware access and vendor file decoding remain separate work.
@@ -88,40 +109,40 @@ These are most-recent values, with no source timestamp, sample index, age or ato
 
 `channel` means `{type:'analog'|'digital'|'calc', index:number}`, with a zero-based nonnegative signed 32-bit index. `format` means `{type:'short'|'float'|'double', endian:'little'|'big'}`. These shapes, expected result fields and method notes are in the public declarations. Four representative native method hover descriptions were verified through the installed TypeScript language API. Optional/dynamic metric mappings do not promise getters that may be absent.
 
-| Method                                       | Native arguments                                     | `data` result / meaning                                                                                      |
+| Method | Native arguments | `data` result / meaning |
 | -------------------------------------------- | ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
-| `getMPUnitType`                              | none                                                 | signed 32-bit model code; unknown newer codes retained                                                       |
-| `getEnabledChannels`                         | channel type                                         | unique zero-based integer indices                                                                            |
-| `getChannelScaling`                          | channel                                              | `{scale:number, offset:number}` doubles, unknown fields retained; short physical value=`sample*scale+offset` |
-| `getSamplingRate`                            | none                                                 | double base sampling Hz                                                                                      |
-| `getDownsamplingDivider`                     | channel                                              | integer divider; channel rate=base/divider                                                                   |
-| `getDataConnectionMethod`                    | none                                                 | `'single'                                                                                                    | 'multiple'`                                      |
-| `changeDataConnectionMethod`                 | `'single'                                            | 'multiple'`                                                                                                  | integer acknowledgement; subsequent acquisitions |
-| `getDataConnectionHostname`                  | none                                                 | string; empty means most recent control client                                                               |
-| `changeDataConnectionHostname`               | string, empty permitted                              | integer acknowledgement                                                                                      |
-| `getTransportType`                           | none                                                 | `'tcp'                                                                                                       | 'udp'`                                           |
-| `changeTransportType`                        | `'tcp'                                               | 'udp'`                                                                                                       | integer acknowledgement                          |
-| `getUDPPacketSize`                           | none                                                 | configured datagram bytes, including eight-byte header                                                       |
-| `setUDPPacketSize`                           | integer 8..65507 bytes                               | integer acknowledgement; local bound does not prove source support                                           |
-| `getUDPBroadcastEnabled`                     | none                                                 | native boolean                                                                                               |
-| `changeUDPBroadcastEnabled`                  | boolean                                              | integer acknowledgement                                                                                      |
-| `getSingleConnectionModePort`                | none                                                 | integer port                                                                                                 |
-| `changeSingleConnectionModePort`             | integer 1..65535                                     | integer acknowledgement                                                                                      |
-| `getDataDeliveryEnabled`                     | channel                                              | native boolean                                                                                               |
-| `changeDataDeliveryEnabled`                  | channel, boolean                                     | integer acknowledgement; next acquisition                                                                    |
-| `getMostRecentSampleValueDeliveryEnabled`    | channel                                              | native boolean                                                                                               |
-| `changeMostRecentSampleValueDeliveryEnabled` | channel, boolean                                     | integer acknowledgement; next acquisition                                                                    |
-| `getDataConnectionPort`                      | channel                                              | integer port; multiple-connection mode                                                                       |
-| `changeDataConnectionPort`                   | channel, integer 1..65535                            | integer acknowledgement                                                                                      |
-| `getDataType`                                | channel                                              | format struct; unknown fields retained                                                                       |
-| `changeDataType`                             | channel, format                                      | integer acknowledgement; unsupported combinations fault                                                      |
-| `setDataConnectionTimeoutSec`                | integer 0..2147483647 seconds                        | integer acknowledgement; native default 0 can lose trailing data                                             |
-| `getMostRecentSampleValue`                   | channel                                              | double value; tracking/acquisition must already be enabled                                                   |
-| `getMostRecentSampleValueArray`              | none                                                 | `[{channel, value:number,...nativeFields}]`; double values, one per tracked channel                          |
-| `loadTemplate`                               | nonempty owned/snapshotted `Uint8Array` of GTL bytes | integer acknowledgement; changes source configuration, may block on UI                                       |
-| `getAcquisitionInProgress`                   | none                                                 | boolean; any open graph, not proof of a selected graph                                                       |
-| `toggleAcquisition`                          | none                                                 | integer acknowledgement; frontmost graph start/stop, may start configured outputs                            |
-| `setOutputChannel`                           | channel, finite double                               | integer acknowledgement; physical output, model/graph constraints apply                                      |
+| `getMPUnitType` | none | signed 32-bit model code; unknown newer codes retained |
+| `getEnabledChannels` | channel type | unique zero-based integer indices |
+| `getChannelScaling` | channel | `{scale:number, offset:number}` doubles, unknown fields retained; short physical value=`sample*scale+offset` |
+| `getSamplingRate` | none | double base sampling Hz |
+| `getDownsamplingDivider` | channel | integer divider; channel rate=base/divider |
+| `getDataConnectionMethod` | none | `'single'                                                                                                    | 'multiple'` |
+| `changeDataConnectionMethod` | `'single'                                            | 'multiple'` | integer acknowledgement; subsequent acquisitions |
+| `getDataConnectionHostname` | none | string; empty means most recent control client |
+| `changeDataConnectionHostname` | string, empty permitted | integer acknowledgement |
+| `getTransportType` | none | `'tcp'                                                                                                       | 'udp'` |
+| `changeTransportType` | `'tcp'                                               | 'udp'` | integer acknowledgement |
+| `getUDPPacketSize` | none | configured datagram bytes, including eight-byte header |
+| `setUDPPacketSize` | integer 8..65507 bytes | integer acknowledgement; local bound does not prove source support |
+| `getUDPBroadcastEnabled` | none | native boolean |
+| `changeUDPBroadcastEnabled` | boolean | integer acknowledgement |
+| `getSingleConnectionModePort` | none | integer port |
+| `changeSingleConnectionModePort` | integer 1..65535 | integer acknowledgement |
+| `getDataDeliveryEnabled` | channel | native boolean |
+| `changeDataDeliveryEnabled` | channel, boolean | integer acknowledgement; next acquisition |
+| `getMostRecentSampleValueDeliveryEnabled` | channel | native boolean |
+| `changeMostRecentSampleValueDeliveryEnabled` | channel, boolean | integer acknowledgement; next acquisition |
+| `getDataConnectionPort` | channel | integer port; multiple-connection mode |
+| `changeDataConnectionPort` | channel, integer 1..65535 | integer acknowledgement |
+| `getDataType` | channel | format struct; unknown fields retained |
+| `changeDataType` | channel, format | integer acknowledgement; unsupported combinations fault |
+| `setDataConnectionTimeoutSec` | integer 0..2147483647 seconds | integer acknowledgement; native default 0 can lose trailing data |
+| `getMostRecentSampleValue` | channel | double value; tracking/acquisition must already be enabled |
+| `getMostRecentSampleValueArray` | none | `[{channel, value:number,...nativeFields}]`; double values, one per tracked channel |
+| `loadTemplate` | nonempty owned/snapshotted `Uint8Array` of GTL bytes | integer acknowledgement; changes source configuration, may block on UI |
+| `getAcquisitionInProgress` | none | boolean; any open graph, not proof of a selected graph |
+| `toggleAcquisition` | none | integer acknowledgement; frontmost graph start/stop, may start configured outputs |
+| `setOutputChannel` | channel, finite double | integer acknowledgement; physical output, model/graph constraints apply |
 
 Mutations are absent at runtime and in types unless constructed with literal `allowMutations:true`. A dynamic boolean cannot promise mutation methods in static hints. Nothing automatically calls these methods, retries them or toggles acquisition on disconnect. They are exact native tools rather than an inferred declarative start/stop layer:
 
@@ -151,19 +172,19 @@ The public `biopacMethods` catalog lists parameters/result kind/mutation flags. 
 
 The shared bounded XML reader rejects DTD/entity expansion, external retrieval and malformed XML. This codec rejects attributes/namespaces, multiple return parameters, unsupported/nil tags, invalid UTF8, nonfinite numbers, invalid signed 32-bit integers and invalid base64/pad bits. Outbound doubles use decimal notation, including subnormals and negative zero. Inbound finite scientific notation is an explicit interoperability extension to the original XML-RPC specification. Original XML always survives a valid semantic result or native fault; malformed/unbounded bodies are not retained as error text.
 
-`BiopacError.message` contains a fixed sanitized code. `.detail.raw`,`.detail.faultCode` and `.detail.faultString` preserve bounded native fault details privately; these may contain graph/user information. The client never logs them. `.lastFailure` is available through native tools, including after the common API converts a failure to a sanitized status. Native XML-RPC faults leave a directly used client open; transport, format, capacity, abort and deadline errors close it. The common pull lifecycle closes the owned session after any source read failure.
+`BiopacError.message` contains a fixed sanitized code. `.detail.raw`, `.detail.faultCode` and `.detail.faultString` preserve bounded native fault details privately; these may contain graph/user information. The client never logs them. `.lastFailure` is available through native tools, including after the common API converts a failure to a sanitized status. Native XML-RPC faults leave a directly used client open; transport, format, capacity, abort and deadline errors close it. The common pull lifecycle closes the owned session after any source read failure.
 
-If a dispatched mutation is interrupted, loses transport or has an unreadable acknowledgement,`.detail.outcome` is `'unknown'`. The source may already have executed it. A fresh client/readback and explicit source reconciliation are required; no retry is made. Cancellation is not an acknowledgement or a physical stop command.
+If a dispatched mutation is interrupted, loses transport or has an unreadable acknowledgement, `.detail.outcome` is `'unknown'`. The source may already have executed it. A fresh client/readback and explicit source reconciliation are required; no retry is made. Cancellation is not an acknowledgement or a physical stop command.
 
 ## Efficiency, ownership and limits
 
 One operation can be in flight per client. Concurrent calls fail `busy`; there is no hidden queue. Use one owned client per selected AcqKnowledge control source and do not create simultaneous clients to bypass the source's control-connection limit. Underlying HTTP connection pooling belongs to the chosen fetch implementation.
 
-Only latest-value reads are paced, from their previous dispatch, default 250ms. There is no timer or polling while idle. An active common snapshot stream makes one request per consumed reading; it adds no prefetch or sample history. All getters/streams share an exclusive consumer lease. Native calls and common getters share the same client's operation guard. A client cannot be reused by another common handle, or reopened after close.
+Only latest-value reads are paced, from their previous dispatch, default 250 ms. There is no timer or polling while idle. An active common snapshot stream makes one request per consumed reading; it adds no prefetch or sample history. All getters/streams share an exclusive consumer lease. Native calls and common getters share the same client's operation guard. A client cannot be reused by another common handle, or reopened after close.
 
-Default whole-call deadline 5000ms includes pacing, HTTP body and XML; max 300000ms. Close waits up to 2000ms(default; max 30000ms), then returns `{forced:true}` if host I/O ignores cancellation. Actual pending I/O retains its lease until it settles; the client stays permanently closed. A custom fetch that ignores abort may keep its underlying operation alive; forced close reports this rather than claiming it stopped.
+Default whole-call deadline 5000 ms includes pacing, HTTP body and XML; max 300000 ms. Close waits up to 2000 ms(default; max 30000 ms), then returns `{forced:true}` if host I/O ignores cancellation. Actual pending I/O retains its lease until it settles; the client stays permanently closed. A custom fetch that ignores abort may keep its underlying operation alive; forced close reports this rather than claiming it stopped.
 
-Request/response default 1MiB, max 4MiB; XML nodes default 16384, max 65536; XML depth default 32, max 64. Limits are configurable via `BiopacClientOptions`. Template input bytes are copied before I/O. Responses are incrementally UTF8-decoded with byte accounting; XML parsing checks abort/deadline per event. No full waveform history or automatic background recorder is retained.
+Request/response default 1 MiB, max 4 MiB; XML nodes default 16384, max 65536; XML depth default 32, max 64. Limits are configurable via `BiopacClientOptions`. Template input bytes are copied before I/O. Responses are incrementally UTF8-decoded with byte accounting; XML parsing checks abort/deadline per event. No full waveform history or automatic background recorder is retained.
 
 HTTP(S) URL must explicitly end at `/RPC2`, with no URL credentials, query, fragment or redirects. No destination comes from remote read/setup requests. AcqKnowledge's old reference does not define OAuth or participant authentication. Use a trusted host-owned endpoint and registration; do not treat a graph name, model code or latest sample as authenticated patient/device identity. No automatic discovery, broadcast, cloud login or fallback occurs.
 
@@ -241,7 +262,7 @@ const reading = await board.getPpg();
 await board.disconnect();
 ```
 
-Edit the exact graph rate, channel order, format, divider and addresses before use. This example assumes a fresh graph starting at index 0 and one short channel at 1000Hz; it is not a discovered hardware configuration. Configure AcqKnowledge's single/multiple transfer mode, destination host/ports, enabled delivery channels and types through its UI or the explicit XML-RPC methods. Setup does not mutate the source. Port 0 selects a local ephemeral port; use `.addresses` to configure the actual destination before starting acquisition. [Trusted worker/server registration](../../../health-codec-node/examples/biopac-stream-devices.mjs) reads source addresses from host configuration and keeps remote setup from retargeting it.
+Edit the exact graph rate, channel order, format, divider and addresses before use. This example assumes a fresh graph starting at index 0 and one short channel at 1000 Hz; it is not a discovered hardware configuration. Configure AcqKnowledge's single/multiple transfer mode, destination host/ports, enabled delivery channels and types through its UI or the explicit XML-RPC methods. Setup does not mutate the source. Port 0 selects a local ephemeral port; use `.addresses` to configure the actual destination before starting acquisition. [Trusted worker/server registration](../../../health-codec-node/examples/biopac-stream-devices.mjs) reads source addresses from host configuration and keeps remote setup from retargeting it.
 
 `localAddress` and `remoteAddress` are explicit IPv4 addresses. Source peer filtering compares the remote IP, and optional UDP `remotePort` adds a sender-port pin. This is network filtering, not authenticated hardware or participant identity. Bind a specific interface where practical; explicit `0.0.0.0` binding is allowed. There is no DNS lookup, discovery, multicast membership or broadcast setup. IPv6/TLS data ingress is not implemented by this receiver.
 
@@ -267,19 +288,19 @@ The worker keeps socket callbacks active while application getters are idle. It 
 
 TCP decoders reuse a bounded typed-array workspace. Their frame schedule uses cached channel widths and reusable active-channel storage rather than allocating arrays per sample. Complete outputs own compact arrays and bytes; later feeds cannot overwrite earlier output. `finish()`/`close()` release the workspace. `stats().workspaceBytes` permits inspection. Source data is not filtered/resampled, and scratch arrays never cross the worker boundary.
 
-| Limit                                                         | Default / range                                                      |
+| Limit | Default / range |
 | ------------------------------------------------------------- | -------------------------------------------------------------------- |
-| streams per worker                                            | explicit 1..16                                                       |
-| channels per stream                                           | explicit 1..256                                                      |
-| frames per segment                                            | 256 /1..4096                                                         |
-| total configured channel × segment-frame slots across streams | max 262144                                                           |
-| buffered packets                                              | 256 /1..4096                                                         |
-| buffered owned-array/raw bytes                                | 8MiB /4096..64MiB                                                    |
-| UDP requested OS receive buffer                               | 1MiB /8192..8MiB; actual size reported in address metadata           |
-| setup and each parent/worker request deadline                 | 5000ms /1..300000ms                                                  |
-| graceful close deadline                                       | 2000ms /1..30000ms, then worker termination                          |
-| worker JavaScript heap ceiling                                | 64MiB; separate from counted owned-array bytes and OS socket buffers |
-| standalone core decoder input per feed                        | 4MiB /1..16MiB                                                       |
+| streams per worker | explicit 1..16 |
+| channels per stream | explicit 1..256 |
+| frames per segment | 256 /1..4096 |
+| total configured channel × segment-frame slots across streams | max 262144 |
+| buffered packets | 256 /1..4096 |
+| buffered owned-array/raw bytes | 8 MiB /4096..64 MiB |
+| UDP requested OS receive buffer | 1 MiB /8192..8 MiB; actual size reported in address metadata |
+| setup and each parent/worker request deadline | 5000 ms /1..300000 ms |
+| graceful close deadline | 2000 ms /1..30000 ms, then worker termination |
+| worker JavaScript heap ceiling | 64 MiB; separate from counted owned-array bytes and OS socket buffers |
+| standalone core decoder input per feed | 4 MiB /1..16 MiB |
 
 Exceeding the application queue's byte/packet limit fails closed with `capacity`, discards unread queued packets explicitly, and stops sockets. It does not silently overwrite data or pause a TCP socket until AcqKnowledge drops its source buffer. This is not a durable recorder or a complete process-RSS bound. Consume continuously, size limits for the workload and separately validate real hardware throughput.
 

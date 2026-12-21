@@ -1,5 +1,27 @@
 # Wahoo Cloud
 
+<!-- guide navigation -->
+[All guides](../README.md) · [Drivers](../../src/integrations/README.md) · [Examples](../../examples/README.md) · [API reference](../api/API.md)
+
+**Driver setup** · [wahoo](../../src/integrations/wahoo/README.md)
+
+**External resources** · [Wahoo Cloud API](https://developers.wahooligan.com/cloud)
+
+<details>
+<summary>On this page</summary>
+
+- [Access and setup](#access-and-setup)
+- [Authorization and rotation](#authorization-and-rotation)
+- [Full read surface and data](#full-read-surface-and-data)
+- [Pagination, reconciliation and compute limits](#pagination-reconciliation-and-compute-limits)
+- [Files, FIT and structured plans](#files-fit-and-structured-plans)
+- [Callback hints and logs](#callback-hints-and-logs)
+- [Disconnect, erasure and permitted retention](#disconnect-erasure-and-permitted-retention)
+- [Validation](#validation)
+
+</details>
+<!-- end guide navigation -->
+
 Reviewed **2026-10-21**. Independent `health-codec/cloud/wahoo` implementation,
 zero third-party runtime dependencies. This covers all **11 read-only
 health/training GETs**, six scheduled data branches, OAuth, explicit revocation,

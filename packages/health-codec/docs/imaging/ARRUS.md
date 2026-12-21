@@ -1,5 +1,25 @@
 # ARRUS ultrasound RF/IQ receive bridge
 
+<!-- guide navigation -->
+[All guides](../README.md) · [Drivers](../../src/integrations/README.md) · [Examples](../../examples/README.md) · [API reference](../api/API.md)
+
+**Driver setup** · [ARRUS ultrasound RF/IQ host-output bridge](../../src/integrations/arrus/README.md)
+
+**External resources** · [ARRUS source](https://github.com/us4useu/arrus/tree/09799e6bd2155e4d1c6e44e7db51bc974f5772f8)
+
+<details>
+<summary>On this page</summary>
+
+- [JavaScript: one familiar imaging handle](#javascript-one-familiar-imaging-handle)
+- [Python: export an already-owned output](#python-export-an-already-owned-output)
+- [Expected data and metadata](#expected-data-and-metadata)
+- [Bounded threading and lifecycle](#bounded-threading-and-lifecycle)
+- [Existing worker HTTP/socket service](#existing-worker-httpsocket-service)
+- [Wire format and source audit](#wire-format-and-source-audit)
+
+</details>
+<!-- end guide navigation -->
+
 <img src="../../assets/icons/arrus.svg" width="32" height="32" alt="Ultrasound acquisition bridge">
 
 `health-codec/clinical/arrus` provides a dependency-free browser/worker codec and common imaging definition. `health-codec-node/arrus` adds a demand-driven TCP/verified-TLS receiver and the path to an optional Python sender. No import installs ARRUS, Python, NumPy, CuPy, CUDA or a manufacturer SDK. No code here opens an ultrasound session, uploads a sequence, enables voltage, starts/stops a scan or executes a pickle.
@@ -129,4 +149,4 @@ Reviewed 2026-10-24 against ARRUS branch `v0.14.x`, immutable commit [`09799e6bd
 
 Validation uses original synthetic metadata, independent CPU NumPy output, loopback TCP/mutual TLS and the worker-to-browser-compatible client. No actual ARRUS runtime, us4R/us4OEM hardware, GPU/CUDA session, clinical scanner, patient data, physical probe calibration or sustained device throughput was validated. Other ARRUS versions, compressed/packed hardware encodings, direct unremapped us4OEM interpretation, per-frame hardware trigger clocks, changing pipelines, full native object serialization and direct vendor scanner controls remain explicit follow-up work.
 
-Final verification: **74 focused checks passed** (62 JavaScript and12 Python), with strict core/Node consumer declarations. A fresh offline archive installation verified **136 public imports**, only three selected packages, zero optional backends/implicit downloads and packaged RF/IQ decoding/reading/exporter availability. All six package archive audits were free of bundled SDK/native libraries or mandatory third-party dependencies. [Evidence inventory](../../evidence/coverage/arrus-coverage.json).
+Final verification: **74 focused checks passed** (62 JavaScript and 12 Python), with strict core/Node consumer declarations. A fresh offline archive installation verified **136 public imports**, only three selected packages, zero optional backends/implicit downloads and packaged RF/IQ decoding/reading/exporter availability. All six package archive audits were free of bundled SDK/native libraries or mandatory third-party dependencies. [Evidence inventory](../../evidence/coverage/arrus-coverage.json).

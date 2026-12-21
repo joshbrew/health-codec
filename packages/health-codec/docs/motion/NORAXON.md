@@ -1,5 +1,28 @@
 # Noraxon MR HTTP v1
 
+<!-- guide navigation -->
+[All guides](../README.md) · [Drivers](../../src/integrations/README.md) · [Examples](../../examples/README.md) · [API reference](../api/API.md)
+
+**Driver setup** · [Noraxon MR HTTP v1](../../src/integrations/noraxon/README.md)
+
+**External resources** · [Noraxon LSL bridge](https://github.com/Noraxon/Noraxon-LSL/tree/73823d54fe220bc18f158dced203cc6d6369c99a)
+
+<details>
+<summary>On this page</summary>
+
+- [Source and software boundary](#source-and-software-boundary)
+- [Discover native channel identities once](#discover-native-channel-identities-once)
+- [Familiar typed handles](#familiar-typed-handles)
+- [Native tools and exact output](#native-tools-and-exact-output)
+- [Clocks, continuity and refresh](#clocks-continuity-and-refresh)
+- [Compute, limits and lifecycle](#compute-limits-and-lifecycle)
+- [Existing server and browser routes](#existing-server-and-browser-routes)
+- [LSL, UDP and SDK boundaries](#lsl-udp-and-sdk-boundaries)
+- [Validation](#validation)
+
+</details>
+<!-- end guide navigation -->
+
 Independent JavaScript acquisition for the published MR HTTP contract. Import `health-codec/local/noraxon`; no Noraxon SDK, Python, LSL library, Unity, npm runtime dependency or automatic download is required. Browser fetch and Node fetch share this implementation. The existing acquisition-worker/server runs the HTTP/decode work away from the application thread.
 
 This is a source-protocol implementation, tested against synthetic MR HTTP responses. Licensed MR, actual Ultium hardware, timing accuracy and sustained-throughput acceptance remain pending. It does not provide a direct Ultium radio/USB/BLE driver or decode every proprietary MR format.
@@ -119,15 +142,15 @@ MR PC microseconds(n) = timestamp0_pc_us + n * (1_000_000 / samplerate) * (1 + p
 
 This is the **MR host's QPC domain**. It is not Unix/UTC, browser `performance.now()`, or an LSL timestamp. The output carries native t0/ppm and `samplePeriodUs`, an attribution-scoped `clockId` and model `revision`; it does not fabricate timestamps in another domain. Missing/null `ppm` follows the vendor bridge's zero-ppm fallback. Missing/null t0 yields `timing:null`, even if sample rate is known.
 
-Header refresh runs only during a consumer's `read()`, default every 2000ms. Any channel set/index/ID/name/type/device/units/sample-rate change fails `descriptor`; stop and explicitly set up the new source instead of silently following another configuration. Timing field changes increment revision and replace the raw model. No continuity-preserving t0 rewrite or smoothing is applied. A refresh can legitimately change projected time; callers can inspect consecutive raw header snapshots/revisions.
+Header refresh runs only during a consumer's `read()`, default every 2000 ms. Any channel set/index/ID/name/type/device/units/sample-rate change fails `descriptor`; stop and explicitly set up the new source instead of silently following another configuration. Timing field changes increment revision and replace the raw model. No continuity-preserving t0 rewrite or smoothing is applied. A refresh can legitimately change projected time; callers can inspect consecutive raw header snapshots/revisions.
 
 Independent per-channel high-water diagnostics identify `first`, `contiguous`, `gap`, or `backward`, with expected index and signed delta. Backward/duplicate data is retained and never rewinds the high-water mark. A backward block may mean overlap, reset, wrap or a changed acquisition; the adapter does not guess which, reorder data, fill gaps or unroll counters. Local response sequence is not a hardware sample counter. HTTP collection cannot recover radio losses or prove the source's finite buffer retained all data while the client was idle.
 
 ## Compute, limits and lifecycle
 
-Construction/import is inert. Default sample pacing is 8ms between caller-driven pulls; `sampleIntervalMs:0` disables that spacing for measured hosts. Empty common pulls use existing bounded backoff. There is no hot 2ms idle loop, prefetch, background timing thread, automatic reconnect or hidden cross-device queue. JSON validation uses nesting-sized scratch storage; mapped channel lookup uses precomputed index sets. Headers are frozen once per refresh; typed sample arrays are created once per aggregate reading and reused by common projections. No expensive per-sample timestamp array is created.
+Construction/import is inert. Default sample pacing is 8 ms between caller-driven pulls; `sampleIntervalMs:0` disables that spacing for measured hosts. Empty common pulls use existing bounded backoff. There is no hot 2 ms idle loop, prefetch, background timing thread, automatic reconnect or hidden cross-device queue. JSON validation uses nesting-sized scratch storage; mapped channel lookup uses precomputed index sets. Headers are frozen once per refresh; typed sample arrays are created once per aggregate reading and reused by common projections. No expensive per-sample timestamp array is created.
 
-Each native HTTP operation owns one deadline over fetch, body reading, UTF-8/JSON parsing and validation. Default `timeoutMs:5000` (range1–300000), `closeTimeoutMs:2000` (1–30000), `maxBytes:4194304` (128–16777216), `maxNodes:262144` (1–1048576), `maxDepth:32` (1–64). At most1024 headers and4096 blocks per response. A read that refreshes headers has two sequential HTTP operations, each with its own deadline. Decoding is synchronous within the bounded body; use the worker-hosted route for larger streams. Limits prevent unbounded allocations, but memory includes parsed JSON, exact text and the owned Float64 projections.
+Each native HTTP operation owns one deadline over fetch, body reading, UTF-8/JSON parsing and validation. Default `timeoutMs:5000` (range1–300000), `closeTimeoutMs:2000` (1–30000), `maxBytes:4194304` (128–16777216), `maxNodes:262144` (1–1048576), `maxDepth:32` (1–64). At most 1024 headers and 4096 blocks per response. A read that refreshes headers has two sequential HTTP operations, each with its own deadline. Decoding is synchronous within the bounded body; use the worker-hosted route for larger streams. Limits prevent unbounded allocations, but memory includes parsed JSON, exact text and the owned Float64 projections.
 
 Abort/deadline/schema/format/HTTP/transport failures terminate the connection and cancel the body; no later response can reopen it. Pre-abort and busy rejection dispatch nothing. `close()` also interrupts pacing and returns `{forced}`; `forced:true` means an injected/uncooperative fetch has not settled before the cleanup deadline. No code can forcibly terminate arbitrary host JavaScript; the host must supply an abort-compliant fetch or isolate/terminate its worker. Error text omits response bodies, subject metadata, URLs and underlying exception messages; numeric HTTP status and sanitized error codes remain available on native errors. Common reads use the existing source-error representation.
 
@@ -143,7 +166,7 @@ Direct browser fetch requires MR's actual CORS policy and browser secure-context
 
 The vendor LSL bridge publishes one outlet per timed HTTP channel, scalar or XYZ float32, with source ID `noraxon_mr_{index}_{id}_{type}` and channel/device metadata. Its published timing implementation converts the **same-PC** QPC clock to LSL and can apply continuity-preserving model changes. Existing `health-codec-node` LSL discovery/exact UID selection, native inlet and gateway can consume those outlets; install the vendor bridge and the explicit existing LSL backend only if choosing that path. No new Noraxon-specific LSL parser or bundled Python backend is added here. Its float32 conversion/timestamp adjustments have different provenance from direct HTTP Float64/raw-text acquisition. Do not compare those clocks across machines by subtracting arbitrary local `performance.now()` values.
 
-The separately published [MR4.2+ Unity UDP example](https://github.com/Noraxon/Noraxon-Unity-Plugin/tree/97089e5e7878d7e897c8816947778281be130803) was audited as a candidate. Its parser reads only a minimum304-byte prefix, infers quaternion w from XYZ, applies Unity coordinate transforms and leaves frame count undecoded. It does not establish a complete generic EMG/IMU/landmark packet contract. This package does not present that example as a lossless native UDP decoder. Acquire SDK/direct radio, historical HTTP variants, native MR/C3D/CSV imports, offline recovery and a complete verified UDP format remain separate work.
+The separately published [MR4.2+ Unity UDP example](https://github.com/Noraxon/Noraxon-Unity-Plugin/tree/97089e5e7878d7e897c8816947778281be130803) was audited as a candidate. Its parser reads only a minimum 304-byte prefix, infers quaternion w from XYZ, applies Unity coordinate transforms and leaves frame count undecoded. It does not establish a complete generic EMG/IMU/landmark packet contract. This package does not present that example as a lossless native UDP decoder. Acquire SDK/direct radio, historical HTTP variants, native MR/C3D/CSV imports, offline recovery and a complete verified UDP format remain separate work.
 
 ## Validation
 

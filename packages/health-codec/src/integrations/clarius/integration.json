@@ -5,6 +5,9 @@
   "kind": "integration",
   "guide": "../../../docs/imaging/CLARIUS-NATIVE.md",
   "quickStart": {"task":"Review saved ultrasound data or receive frames from a running scan","needs":"Choose a research recording or connect through an authorized Clarius Cast host."},
+  "resources": {
+    "Cast SDK release": "https://github.com/clariusdev/cast/releases/tag/v13.1.0"
+  },
   "routes": [
     {
       "kind": "file",

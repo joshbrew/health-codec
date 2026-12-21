@@ -5,6 +5,9 @@
   "kind": "integration",
   "guide": "../../../docs/clinical/HL7-V2.md",
   "quickStart": {"task":"Extract a value from a hospital or lab message","needs":"Start with a test message. Use the network reader when the site sends a continuous stream of framed messages."},
+  "resources": {
+    "HL7 v2 reference": "https://hl7.eu/HL7v2x/v251/std251/ch02.html"
+  },
   "routes": [
     {
       "kind": "codec",

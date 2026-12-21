@@ -2,9 +2,11 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#home-health-and-sleep) · [API reference and types](#api-reference-and-types) · [Guide](../../../docs/home-health/DEXCOM.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
+[All drivers](../README.md) / [Home health and sleep](../README.md#home-health-and-sleep) · [Detailed guide](../../../docs/home-health/DEXCOM.md) · [API reference and types](#api-reference-and-types)
 
 **Read uploaded glucose values and logged events.** Connect the wearer’s Dexcom account for the correct region. Available times depend on uploads.
+
+**External resources** · [Developer setup](https://developer.dexcom.com/docs/dexcom/getting-started) · [Access scopes](https://developer.dexcom.com/docs/dexcom/scopes-access) · [Sandbox](https://developer.dexcom.com/docs/dexcom/sandbox-data)
 
 <details>
 <summary>Supported formats and testing limits</summary>
@@ -12,6 +14,8 @@
 Official v3 REST with regional OAuth and incremental polling
 
 Six reads and upload-watermark logic fixture-checked. Approved live account, scopes and CGM acceptance pending.
+
+[Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 </details>
 
@@ -223,7 +227,7 @@ The default quota is 60,000 calls/app/hour, shared durably across accounts. Mult
 
 ## Validation and boundaries
 
-Run `node examples/dexcom.mjs` for the offline six-branch example with the actual coordinator and encrypted in-memory SQLite worker. It simulates consent, one rotating refresh, duplicate glucose records, old event backfill and empty full reconciliation, then purges live records. No cloud requests, emails or disk health data are produced. Node22's SQLite experimental notice is expected.
+Run `node examples/dexcom.mjs` for the offline six-branch example with the actual coordinator and encrypted in-memory SQLite worker. It simulates consent, one rotating refresh, duplicate glucose records, old event backfill and empty full reconciliation, then purges live records. No cloud requests, emails or disk health data are produced. Node 22's SQLite experimental notice is expected.
 
 Forty focused checks cover the complete read surface, clocks/units/nulls/large integers, every polling branch, state/grant/subject/configuration binding, single-use rotation, backfill, empty ranges, manifests, adaptive capacity/retries, quota/purge and actual TLS1.3 loopback pooling/verification/queue bounds. Strict build/public consumer types and package checks also run; earlier provider suites are not rerun routinely.
 
@@ -291,3 +295,5 @@ type Readings = import('health-codec/api').HealthBatchResult<
 
 type Native = Device['api'];
 ~~~
+
+[Back to Home health and sleep](../README.md#home-health-and-sleep) · [Device API](../../../docs/api/API.md) · [All guides](../../../docs/README.md)

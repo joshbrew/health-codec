@@ -5,6 +5,9 @@
   "kind": "integration",
   "guide": "../../../docs/clinical/SYSMEX-CS2500.md",
   "quickStart": {"task":"Import CS-2500 analyzer reports","needs":"Select the regional report version and the serial or network interface configured by the lab."},
+  "resources": {
+    "Analyzer manual": "https://doclib.siemens-healthineers.com/rest/v1/view?document-id=1178774"
+  },
   "routes": [
     {
       "kind": "codec",

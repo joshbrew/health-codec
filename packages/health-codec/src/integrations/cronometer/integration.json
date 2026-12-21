@@ -5,6 +5,10 @@
   "kind": "integration",
   "guide": "../../../docs/health-services/CRONOMETER.md",
   "quickStart": {"task":"Import food servings, nutrients and saved recipes","needs":"Start with an exported CSV or recipe JSON file. Direct partner access requires approval."},
+  "resources": {
+    "Cronometer partner program": "https://cronometer.com/blog/partner-with-us/",
+    "Cronometer Pro FAQ": "https://cronometer.com/blog/cronometer-pro-faq/"
+  },
   "routes": [
     {
       "kind": "file",

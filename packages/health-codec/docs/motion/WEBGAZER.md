@@ -1,5 +1,24 @@
 # WebGazer webcam gaze
 
+<!-- guide navigation -->
+[All guides](../README.md) · [Drivers](../../src/integrations/README.md) · [Examples](../../examples/README.md) · [API reference](../api/API.md)
+
+**Driver setup** · [WebGazer browser webcam gaze estimation](../../src/integrations/webgazer/README.md)
+
+**External resources** · [WebGazer package](https://www.npmjs.com/package/webgazer/v/3.5.3)
+
+<details>
+<summary>On this page</summary>
+
+- [Common workflow](#common-workflow)
+- [Native tools and types](#native-tools-and-types)
+- [Runtime deployment and execution](#runtime-deployment-and-execution)
+- [Ownership, limits and failure](#ownership-limits-and-failure)
+- [Evidence and remaining acceptance](#evidence-and-remaining-acceptance)
+
+</details>
+<!-- end guide navigation -->
+
 `health-codec/local/webgazer` provides a browser camera route for the selected
 **WebGazer 3.5.3** contract. It owns one isolated DOM frame and one SDK instance per
 session. Registering a device imports no SDK, requests no camera, creates no frame,
@@ -27,8 +46,7 @@ const gaze = createHealthApi({
       transport: 'browser',
     },
     runtime: {
-      scriptUrl: new URL('/optional/webgazer/webgazer.js', location.href)
-        .href,
+      scriptUrl: new URL('/optional/webgazer/webgazer.js', location.href).href,
       solutionPath: new URL(
         '/optional/webgazer/mediapipe/face_mesh',
         location.href,
@@ -75,15 +93,15 @@ options; nonempty setup input on an unopened definition is rejected before I/O.
 
 `gaze.api.connection()` returns `WebGazerSession`, with complete output hints:
 
-| Method                                     | Expected I/O and behavior                                                                                                                                                                       |
+| Method | Expected I/O and behavior |
 | ------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `getCurrentPrediction()`                   | One fresh native resume/callback/pause cycle; returns `WebGazerReading`, including a nullable prediction.                                                                                       |
+| `getCurrentPrediction()` | One fresh native resume/callback/pause cycle; returns `WebGazerReading`, including a nullable prediction. |
 | `recordScreenPosition({x, y, eventType?})` | One fresh inference, then SDK `recordScreenPosition` while that cycle is active. Returns the original inference and a calibration-request receipt. Target must lie within the current viewport. |
-| `getCalibrationData()`                     | Owned snapshot of upstream `getRegression()[0].getData()`: click rows only, maximum 50, with native `eyes`, `screenPos:[x, y]`, `type:'click'`. No extra history or synthetic event timestamps. |
-| `resetCalibration()`                       | Calls native regression `init()` for this session; clears its in-memory training/filter state. Does not touch browser storage.                                                                  |
-| `metadata()`                               | Copied `WebGazerProfile`, including selected runtime/options, limits, and explicit missing confidence/version information.                                                                      |
-| `stats()`                                  | Submitted/completed inference counts and whether an operation holds the exclusive native lease. Logs/profile/reset are not counted as inference.                                                |
-| `close()`                                  | Idempotent bounded cleanup returning `WebGazerCloseResult`.                                                                                                                                     |
+| `getCalibrationData()` | Owned snapshot of upstream `getRegression()[0].getData()`: click rows only, maximum 50, with native `eyes`, `screenPos:[x, y]`, `type:'click'`. No extra history or synthetic event timestamps. |
+| `resetCalibration()` | Calls native regression `init()` for this session; clears its in-memory training/filter state. Does not touch browser storage. |
+| `metadata()` | Copied `WebGazerProfile`, including selected runtime/options, limits, and explicit missing confidence/version information. |
+| `stats()` | Submitted/completed inference counts and whether an operation holds the exclusive native lease. Logs/profile/reset are not counted as inference. |
+| `close()` | Idempotent bounded cleanup returning `WebGazerCloseResult`. |
 
 For native-only use, `createWebGazer(options)` returns the same session; await its
 `ready` and always await `close()` in `finally`. There is one canonical native
@@ -92,7 +110,7 @@ the same connection/lease. Concurrent native operations fail `busy` without
 queuing, training twice, or closing a healthy operation. Common profile reads are
 independent of the gaze reader. If a native calibration/prediction already owns the
 connection, the common gaze reader waits with the existing bounded empty-pull
-backoff;it does not fault-close the other operation or queue another SDK cycle. There is no arbitrary SDK method dispatcher that
+backoff; it does not fault-close the other operation or queue another SDK cycle. There is no arbitrary SDK method dispatcher that
 can replace the callback, start another loop, acquire another camera, or overwrite
 the owned regression.
 
@@ -102,7 +120,7 @@ the owned regression.
 - `kind:'webcam-gaze-estimate'`, `sequence`: zero-based accepted reading number.
 - `prediction`: native `{x, y, eyeFeatures:{left, right}, all:[{x, y}|null]}` or `null`.
 - `elapsedTimeMs`, `clockId:'webgazer-begin-ms'`: upstream callback time since SDK
-  `begin`, sampled **before** asynchronous inference. This is not UTC, exposure time,
+ `begin`, sampled **before** asynchronous inference. This is not UTC, exposure time,
   media time, or the time the result becomes available.
 - `receivedTimeMs`: parent `performance.now()` on receipt, a separate clock.
 - `viewport:{width, height, devicePixelRatio}`: current parent layout viewport in CSS
@@ -169,7 +187,7 @@ a real module worker for its supported landmark tasks; it is not a WebGazer gaze
 model or a way to reuse WebGazer calibration across backends.
 
 Browser HTTPS/localhost, DOM, MessageChannel, camera permissions and SDK-compatible
-WebGL/WASM are required. Audio is always false. Default video hints are640 × 480,
+WebGL/WASM are required. Audio is always false. Default video hints are 640 × 480,
 ideal 10/max 15 fps, facingMode user. `video` accepts a copied, bounded
 `MediaTrackConstraints` tree; browsers may choose different dimensions. Track
 settings and the decoded video dimensions are checked against the pixel limit.
@@ -213,20 +231,20 @@ identity/camera permission are not supported by this route.
 
 ## Ownership, limits and failure
 
-| Bound                                        |       Default |       Allowed maximum |
+| Bound | Default | Allowed maximum |
 | -------------------------------------------- | ------------: | --------------------: |
-| Startup/operation deadline                   |       30000ms | 120000ms (minimum100) |
-| Cleanup grace                                |        1000ms |    5000ms (minimum10) |
-| Estimated raw result/log bytes               |          8MiB |   64MiB (minimum1KiB) |
-| Decoded camera area                          | 2073600pixels |        16777216pixels |
-| Native prediction regressions                |             1 |                     1 |
-| Tracker positions                            |           478 |                   478 |
-| Native click log                             |            50 |                    50 |
-| Pending native operation / inference backlog |         1 / 0 |                 1 / 0 |
+| Startup/operation deadline | 30000 ms | 120000 ms (minimum 100) |
+| Cleanup grace | 1000 ms | 5000 ms (minimum 10) |
+| Estimated raw result/log bytes | 8 MiB | 64 MiB (minimum 1 KiB) |
+| Decoded camera area | 2073600pixels | 16777216pixels |
+| Native prediction regressions | 1 | 1 |
+| Tracker positions | 478 | 478 |
+| Native click log | 50 | 50 |
+| Pending native operation / inference backlog | 1 / 0 | 1 / 0 |
 
 Result limits include copied eye pixels and bounded structure accounting, not
 JSON/base64 transport expansion, total SDK/WASM/GPU heap, browser capture buffers, or
-readings the application keeps. Eye dimensions are bounded to 8192 each;pixel span
+readings the application keeps. Eye dimensions are bounded to 8192 each; pixel span
 must exactly match RGBA geometry. Calibration requests, SDK outputs and constraints
 reject unknown fields, sparse arrays, accessors, shared buffers and invalid ownership
 spans as appropriate. Chromium's memoized native `ImageData.data` data property is
@@ -277,13 +295,13 @@ The asset root has `package/dist` from the pinned tarball and adjacent
 `../mediapipe-audit/portrait.jpg` from the existing dev-only portrait fixture.
 These commands do not download/install optional tools/models. Static source facts
 can be reproduced with
-`python scripts/audit-webgazer-sdk.py <audit-folder> <report.json>`;the audit folder
+`python scripts/audit-webgazer-sdk.py <audit-folder> <report.json>`; the audit folder
 contains the public registry JSON, tarball and extracted package. The static audit
 does not execute the SDK or distribute its source/runtime bodies.
 
 Upstream [WebGazer licensing](https://github.com/brownhci/WebGazer/blob/b12701dd7b6d7b00d4b8dbebf87fdec840c24999/LICENSE.md)
-is GPL-3.0-or-later;the host must follow the terms applicable to its optional SDK
+is GPL-3.0-or-later; the host must follow the terms applicable to its optional SDK
 deployment. SDK/WASM/weights and vendor source are not redistributed in this API.
 [The project README](https://github.com/brownhci/WebGazer/tree/b12701dd7b6d7b00d4b8dbebf87fdec840c24999)
-states official maintenance ended in February 2026;the selected, verified contract is
+states official maintenance ended in February 2026; the selected, verified contract is
 explicit rather than an automatic future-release compatibility promise.

@@ -1,8 +1,26 @@
 # Haply server,sharing and ownership
 
+<!-- guide navigation -->
+[All guides](../README.md) · [Drivers](../../src/integrations/README.md) · [Examples](../../examples/README.md) · [API reference](../api/API.md)
+
+**Driver setup** · [Haply Inverse3.5 selected monitoring and native protocols](../../src/integrations/haply/README.md)
+
+**External resources** · [Haply protocol](https://docs.haply.co/specs/asyncapi/service_ws.yaml)
+
+<details>
+<summary>On this page</summary>
+
+- [Minimal HTTP demo](#minimal-http-demo)
+- [Audience and native data scope](#audience-and-native-data-scope)
+- [Canonical API and extension hooks](#canonical-api-and-extension-hooks)
+- [Resources,threads and cleanup](#resourcesthreads-and-cleanup)
+
+</details>
+<!-- end guide navigation -->
+
 ![Haply monitoring](../../assets/icons/haply.svg)
 
-The selected Haply monitoring software baseline is **4/4 stages complete**:native protocol tools,selected connections,common handles and authenticated server review. Managed force/position output remains source-gated;actual vendor service,model/firmware,OS/browser-origin and throughput acceptance stays priority1,last. The new optional registry uses the existing worker/HTTP/socket service and canonical wire format. It does not start/install Haply Hub,the vendor service,an SDK or another native backend.
+The selected Haply monitoring software baseline is **4/4 stages complete**:native protocol tools, selected connections, common handles and authenticated server review. Managed force/position output remains source-gated; actual vendor service, model/firmware, OS/browser-origin and throughput acceptance stays priority 1, last. The new optional registry uses the existing worker/HTTP/socket service and canonical wire format. It does not start/install Haply Hub, the vendor service, an SDK or another native backend.
 
 ## Minimal HTTP demo
 
@@ -40,29 +58,29 @@ try {
 }
 ```
 
-The demo binds loopback and generates an ephemeral token. It is a single-owner demo,not an account/consent/sharing database. Its `ownerId` becomes both subject and target,so that exact pair must appear in the registry. No data is acquired until setup/start. Pass all returned registry options intact,including native-close grace and operation timeout. HTTP needs only the core and optional Node server package;`sockets:true` explicitly selects the existing optional WebSocket hosting backend.
+The demo binds loopback and generates an ephemeral token. It is a single-owner demo, not an account/consent/sharing database. Its `ownerId` becomes both subject and target, so that exact pair must appear in the registry. No data is acquired until setup/start. Pass all returned registry options intact, including native-close grace and operation timeout. HTTP needs only the core and optional Node server package; `sockets:true` explicitly selects the existing optional WebSocket hosting backend.
 
-The [CLI](../../../health-codec-node/examples/haply-server.mjs) reads at most64KiB of trusted JSON and accepts an owner ID:
+The [CLI](../../../health-codec-node/examples/haply-server.mjs) reads at most 64 KiB of trusted JSON and accepts an owner ID:
 
 ```text
 node examples/haply-server.mjs /absolute/trusted-haply.json owner-id
 ```
 
-Add `--sockets` only when desired. It prints the local URL/token once,does not save credentials,and awaits owned cleanup on SIGINT/SIGTERM. Forced cleanup yields a failing exit code.
+Add `--sockets` only when desired. It prints the local URL/token once, does not save credentials, and awaits owned cleanup on SIGINT/SIGTERM. Forced cleanup yields a failing exit code.
 
 ## Audience and native data scope
 
 | Configuration/grant | Meaning |
 | --- | --- |
-| `device` | Pinned [selected monitoring options](HAPLY-MONITORING.md),without injected functions,signals or callbacks. |
-| `events` | Optional independent service-event options,including its own explicit socket and HTTP service root. |
-| audience `endpointAccess:true` | Whole-endpoint inventory/raw response access,including other detected devices. This is broader than a single selected device's projected activity. |
-| audience `serviceWideEvents:true` | Independent global event access,including other sessions/devices. Device access alone does not grant it. |
-| `resourceIds` | Optional host-selected application exclusivity;omitting it allows independent concurrent read-only monitors. |
+| `device` | Pinned [selected monitoring options](HAPLY-MONITORING.md), without injected functions, signals or callbacks. |
+| `events` | Optional independent service-event options, including its own explicit socket and HTTP service root. |
+| audience `endpointAccess:true` | Whole-endpoint inventory/raw response access, including other detected devices. This is broader than a single selected device's projected activity. |
+| audience `serviceWideEvents:true` | Independent global event access, including other sessions/devices. Device access alone does not grant it. |
+| `resourceIds` | Optional host-selected application exclusivity; omitting it allows independent concurrent read-only monitors. |
 
-The audience is1..64 unique exact `{subject,targetUserId}` pairs. Labels are not authenticated identities by themselves. The outer service must authenticate the caller and choose the allowed target/device IDs. Registry admission then checks both labels before any upstream version request/socket. A principal receives only the granted registrations:`device`,`events`,both or neither. The corresponding channel must be configured before a grant can enable it.
+The audience is 1..64 unique exact `{subject,targetUserId}` pairs. Labels are not authenticated identities by themselves. The outer service must authenticate the caller and choose the allowed target/device IDs. Registry admission then checks both labels before any upstream version request/socket. A principal receives only the granted registrations:`device`, `events`, both or neither. The corresponding channel must be configured before a grant can enable it.
 
-For a shared/LAN service,use your application's authorization:
+For a shared/LAN service, use your application's authorization:
 
 ```js
 import { createHealthService } from 'health-codec-node/server';
@@ -83,22 +101,22 @@ const service = createHealthService({
 // Your HTTP/socket/framework handler forwards service.request(auth,sessionId,command).
 ```
 
-Authorization runs before each operation and again before response delivery. Revocation during an awaited event/state read prevents that response from leaving and closes the session's owned sockets. Native frame contents are not relabelled as belonging to a patient;the authenticated client/session supplies subject/target attribution while the profile declares the actual whole-endpoint/global raw scope. There is no inferred consent,Drive permission,persistence or upload.
+Authorization runs before each operation and again before response delivery. Revocation during an awaited event/state read prevents that response from leaving and closes the session's owned sockets. Native frame contents are not relabelled as belonging to a patient; the authenticated client/session supplies subject/target attribution while the profile declares the actual whole-endpoint/global raw scope. There is no inferred consent, Drive permission, persistence or upload.
 
 ## Canonical API and extension hooks
 
-Remote clients use the same `start/getActivity/getEvents/getProfile/getDevices/stream/disconnect` vocabulary for their available registrations. `getDevices()` is the native **startup** inventory. `status` is the only allowlisted command and uses the reserved local-status lane. Native `.api`,arbitrary writes,control encoders,SDK paths,callbacks and provider modules stay on the host. Remote setup payloads are never forwarded to native configuration;they cannot retarget,change permissions or enable output.
+Remote clients use the same `start/getActivity/getEvents/getProfile/getDevices/stream/disconnect` vocabulary for their available registrations. `getDevices()` is the native **startup** inventory. `status` is the only allowlisted command and uses the reserved local-status lane. Native `.api`, arbitrary writes, control encoders, SDK paths, callbacks and provider modules stay on the host. Remote setup payloads are never forwarded to native configuration; they cannot retarget, change permissions or enable output.
 
-For concrete editor hints,pass `HaplyServerDefinitions<'inverse3'>` from `health-codec-node/haply/server` as the definitions type to `connectHealthServer`. The server still filters unavailable registrations at runtime;types do not grant access. Original UTF-8 bytes,negative zero,unknown native fields and clock strings survive the canonical wire. No second JSON response format is introduced.
+For concrete editor hints, pass `HaplyServerDefinitions<'inverse3'>` from `health-codec-node/haply/server` as the definitions type to `connectHealthServer`. The server still filters unavailable registrations at runtime; types do not grant access. Original UTF-8 bytes, negative zero, unknown native fields and clock strings survive the canonical wire. No second JSON response format is introduced.
 
-Business logic remains an existing trusted registry hook. Import the returned local `moduleUrl` in your own host registry,call its `createDevices(context)`,and add the existing registration `onReading`,`mapRead` or `mapControl` hooks where appropriate. `onReading` is awaited for successful reads/batch members/stream items and receives authenticated context. It does not imply persistence or exactly-once delivery. This JSON-only shortcut deliberately does not accept executable callbacks from clients or configuration files.
+Business logic remains an existing trusted registry hook. Import the returned local `moduleUrl` in your own host registry, call its `createDevices(context)`, and add the existing registration `onReading`, `mapRead` or `mapControl` hooks where appropriate. `onReading` is awaited for successful reads/batch members/stream items and receives authenticated context. It does not imply persistence or exactly-once delivery. This JSON-only shortcut deliberately does not accept executable callbacks from clients or configuration files.
 
 ## Resources,threads and cleanup
 
-The optional server already runs acquisition/decoding in per-session workers;the dedicated demo worker can also own HTTP/socket hosting. Upstream standard WebSocket/fetch implementations come from Node22. No extra Haply child process,SDK/native loader,thread per read or background probe timer is added. Quiet native event waits have no idle timer;remote calls retain the host's finite operation deadline(default30s,configurable up to300s),and client deadlines must exceed it. This is request/response supervision,not a realtime servo loop.
+The optional server already runs acquisition/decoding in per-session workers; the dedicated demo worker can also own HTTP/socket hosting. Upstream standard WebSocket/fetch implementations come from Node 22. No extra Haply child process, SDK/native loader, thread per read or background probe timer is added. Quiet native event waits have no idle timer; remote calls retain the host's finite operation deadline (default 30s, configurable up to 300s), and client deadlines must exceed it. This is request/response supervision, not a realtime servo loop.
 
-Haply permits independent monitoring sessions. No exclusive physical-resource key is invented by default. To impose application exclusivity,set stable `resourceIds.device` and/or `.events`. The returned keys apply within one service. Reusing an ID for aliases keeps it reserved until **every** aliased handle confirms disconnect. The shared server now snapshots resource maps and tracks per-handle reservation generations,so one disconnect or a mutated caller object cannot release another handle's reservation. Missing/forced startup or cleanup retains the optional resource quarantine even after worker termination. A new user or elapsed time is not a release acknowledgement.
+Haply permits independent monitoring sessions. No exclusive physical-resource key is invented by default. To impose application exclusivity, set stable `resourceIds.device` and/or `.events`. The returned keys apply within one service. Reusing an ID for aliases keeps it reserved until **every** aliased handle confirms disconnect. The shared server now snapshots resource maps and tracks per-handle reservation generations, so one disconnect or a mutated caller object cannot release another handle's reservation. Missing/forced startup or cleanup retains the optional resource quarantine even after worker termination. A new user or elapsed time is not a release acknowledgement.
 
-These leases are not vendor controller ownership,OS/distributed locks or proof of physical stop. Host applications coordinate independent services and aliases. Native monitoring sends no actuator commands;the existing [control-contract conflicts](HAPLY.md) still prevent a managed force/position executor claim.
+These leases are not vendor controller ownership, OS/distributed locks or proof of physical stop. Host applications coordinate independent services and aliases. Native monitoring sends no actuator commands; the existing [control-contract conflicts](HAPLY.md) still prevent a managed force/position executor claim.
 
-Validation covers exact audience/target admission,independent scope grants,parallel monitoring,pinned setup,HTTP/socket workers,native-only API exclusion,authorization before egress,shared aliases and real unacknowledged native-socket cleanup. The separate offline HTTP proof installs only `health-codec` and `health-codec-node`,with no workspace links or optional backends. Source-specific runtime and physical acceptance remain explicit gates in `haply-audit.json`.
+Validation covers exact audience/target admission, independent scope grants, parallel monitoring, pinned setup, HTTP/socket workers, native-only API exclusion, authorization before egress, shared aliases and real unacknowledged native-socket cleanup. The separate offline HTTP proof installs only `health-codec` and `health-codec-node`, with no workspace links or optional backends. Source-specific runtime and physical acceptance remain explicit gates in `haply-audit.json`.

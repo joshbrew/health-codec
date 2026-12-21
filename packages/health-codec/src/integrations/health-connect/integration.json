@@ -5,6 +5,10 @@
   "kind": "integration",
   "guide": "../../../docs/health-services/HEALTH-HISTORY.md",
   "quickStart": {"task":"Read a day of Android health data and pick up later changes","needs":"Ask for the specific records on the phone and choose which source apps to include."},
+  "resources": {
+    "Health Connect records": "https://developer.android.com/health-and-fitness/health-connect/data-types",
+    "Sync changes": "https://developer.android.com/health-and-fitness/health-connect/sync-data"
+  },
   "routes": [
     {
       "kind": "native",

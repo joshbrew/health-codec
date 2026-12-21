@@ -2,9 +2,11 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#clinical-and-laboratory) · [Guide](../../../docs/clinical/MINDRAY.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
+[All drivers](../README.md) / [Clinical and laboratory](../README.md#clinical-and-laboratory) · [Detailed guide](../../../docs/clinical/MINDRAY.md)
 
 **Check the connection options for a Mindray bedside system.** The general bedside reader needs approved model and site documentation. A-Series machines have a separate page.
+
+**External resources** · [Mindray documentation](https://www.mindray.com/content/dam/xpace/en_gb/resources/downloads/education/education-nseries/operators-manual/BeneVision-N-Series-Operators-Manual.pdf)
 
 <details>
 <summary>Supported formats and testing limits</summary>
@@ -12,6 +14,8 @@
 General bedside/CMS/eGateway/BeneLink access inventory
 
 Approved model/release/transport/semantic/export contract required. General Mindray adapter deferred.
+
+[Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 </details>
 
@@ -180,7 +184,7 @@ separate imports. The guide body is pinned to 03.03.00; the broader download
 filename does not establish other firmware compatibility. Typed Ethernet R01/R40,
 source-owned opaque serial events and common/native device access remain separate
 from the access-gated bedside-monitor profiles above. Physical/site acceptance
-is deferred to priority1,last.
+is deferred to priority 1, last.
 
 Validation: 12 new core checks plus one real TCP/MLLP check; 137 focused checks
 pass including shared HL7/PCD regressions and mutual TLS. Public core/Node type

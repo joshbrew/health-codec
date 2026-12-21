@@ -2,9 +2,11 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#optical-sensors-and-nirs) · [API reference and types](#api-reference-and-types) · [Guide](../../../docs/sensors/DEVICE-PROFILES.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
+[All drivers](../README.md) / [Optical sensors and NIRS](../README.md#optical-sensors-and-nirs) · [Detailed guide](../../../docs/sensors/DEVICE-PROFILES.md) · [API reference and types](#api-reference-and-types)
 
 **Read red and infrared signals together.** Choose Bluetooth or serial and match the packet format sent by your device.
+
+**External resources** · [State Changer](https://brain-trainer.com/about/state-changer/) · [Packet examples](https://github.com/joshbrew/device-decoder)
 
 <details>
 <summary>Supported formats and testing limits</summary>
@@ -12,6 +14,8 @@
 Selected BLE/serial red/IR/HEG records
 
 Independent native layout/profile workflow. Physical firmware, clocks and optical calibration pending.
+
+[Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 </details>
 
@@ -471,3 +475,5 @@ type Listener = ReturnType<Device['subscribe']>;
 ~~~
 
 </details>
+
+[Back to Optical sensors and NIRS](../README.md#optical-sensors-and-nirs) · [Device API](../../../docs/api/API.md) · [All guides](../../../docs/README.md)

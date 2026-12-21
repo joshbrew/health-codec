@@ -5,6 +5,10 @@
   "kind": "integration",
   "guide": "../../../docs/sensors/DEVICE-PROFILES.md",
   "quickStart": {"task":"Read a headset electrode and collect EEG in batches","needs":"Use the direct Bluetooth example for classic Muse models. Muse S Athena uses the BrainFlow option."},
+  "resources": {
+    "Muse protocol example": "https://github.com/urish/muse-js/blob/master/src/muse.ts",
+    "Packet parsing": "https://github.com/urish/muse-js/blob/master/src/lib/muse-parse.ts"
+  },
   "routes": [
     {
       "kind": "bluetooth",

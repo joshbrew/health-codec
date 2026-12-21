@@ -5,6 +5,9 @@
   "kind": "integration",
   "guide": "../../../docs/home-health/OMRON.md",
   "quickStart": {"task":"Look up uploaded blood pressure, weight or activity records","needs":"Use the approved US partner app and the account that shared the readings."},
+  "resources": {
+    "OMRON developer guide": "https://omron-connect-create.readme.io/docs/omron-partner-api"
+  },
   "routes": [{
     "kind": "cloud",
     "status": "implemented",

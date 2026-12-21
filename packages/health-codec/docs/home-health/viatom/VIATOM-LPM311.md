@@ -1,5 +1,20 @@
 # LPM311 local lipid panels
 
+<!-- guide navigation -->
+[All guides](../../README.md) · [Drivers](../../../src/integrations/README.md) · [Examples](../../../examples/README.md) · [API reference](../../api/API.md)
+
+<details>
+<summary>On this page</summary>
+
+- [Compact use](#compact-use)
+- [Exact report layout](#exact-report-layout)
+- [Reported values and SDK behavior](#reported-values-and-sdk-behavior)
+- [Data requests, common getters and native batches](#data-requests-common-getters-and-native-batches)
+- [Bounds, threads and evidence](#bounds-threads-and-evidence)
+
+</details>
+<!-- end guide navigation -->
+
 <img src="../../../assets/icons/viatom.svg" width="24" height="24" alt="LPM311 lipid analyzer"> Selected **LPM311 / SDK model 78**, profile `lpm311-sdk139`. Independent BLE receiver for complete 44-byte lipid reports: reported total cholesterol, HDL and triglycerides, separate SDK-calculated LDL/ratio, date, unit and user bytes. Typed common `getLipids()` and native tools preserve the original source alongside parsed values. No vendor SDK/backend runtime is installed or bundled. Physical/current-firmware/mobile acceptance remains priority 1, last.
 
 ## Compact use

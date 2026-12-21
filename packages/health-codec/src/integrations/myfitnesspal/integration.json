@@ -5,6 +5,10 @@
   "kind": "integration",
   "guide": "../../../docs/health-services/MYFITNESSPAL.md",
   "quickStart": {"task":"Read a food diary, water intake or recorded weight","needs":"Use a CSV or JSON export. The cloud reader requires an existing partner account."},
+  "resources": {
+    "API docs": "https://myfitnesspalapi.com/docs/",
+    "Authentication": "https://myfitnesspalapi.com/docs/user-authentication/"
+  },
   "routes": [
     {
       "kind": "cloud",

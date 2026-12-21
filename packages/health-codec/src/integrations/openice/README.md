@@ -2,9 +2,11 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#clinical-and-laboratory) · [API reference and types](#api-reference-and-types) · [Guide](../../../docs/clinical/OPENICE.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
+[All drivers](../README.md) / [Clinical and laboratory](../README.md#clinical-and-laboratory) · [Detailed guide](../../../docs/clinical/OPENICE.md) · [API reference and types](#api-reference-and-types)
 
 **Follow measurements that an OpenICE system publishes.** Select the topics and supply a compatible reader or the optional RTI Connector process.
+
+**External resources** · [OpenICE source](https://github.com/mdpnp/mdpnp/blob/ea30b5d9ea91292353c36e87852dff84c32a3e23/data-types/x73-idl/src/main/idl/ice/ice.idl)
 
 <details>
 <summary>Supported formats and testing limits</summary>
@@ -12,6 +14,8 @@
 Pinned read-only DDS topics and optional RTI Connector process
 
 IDL/source/queue and synthetic process/HTTP checks. Actual DDS/vendor/clinical-site acceptance and runtime selection required.
+
+[Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 </details>
 
@@ -485,7 +489,7 @@ await connection.close();
 
 `take(reader, {waitMs?, signal?})` removes currently available samples from that reader. Wait expiry returns an empty batch; it is not a transport failure. Reader names are type checked against the declared object. `matchedPublications(reader)` returns the connector's available `{name: string | null}` metadata, not an authenticated device roster. `.readers`, `.selection`, `.backend`, `.closed` and `.close()` expose the selected configuration, runtime version and ownership state. Common handles expose this same concrete connection through **`.api.connection()`**. Raw SDK pointers, arbitrary XML, controller calls and publication are not exposed.
 
-For a backend collecting several metrics together, `connection.takeAll({waitMs: 1000})` uses one native wait and one bounded process reply, returning an object keyed by every configured reader. Each value keeps its own topic,batch and clocks;this is not a synchronized acquisition. It explicitly drains those readers' caches,so choose one owner for that capture rather than mixing it with concurrent getters. Empty reader groups remain present. Separate getter calls share the one-pending-operation limit and return `busy` when another wait is active.
+For a backend collecting several metrics together, `connection.takeAll({waitMs: 1000})` uses one native wait and one bounded process reply, returning an object keyed by every configured reader. Each value keeps its own topic, batch and clocks; this is not a synchronized acquisition. It explicitly drains those readers' caches, so choose one owner for that capture rather than mixing it with concurrent getters. Empty reader groups remain present. Separate getter calls share the one-pending-operation limit and return `busy` when another wait is active.
 
 For another approved DDS runtime, implement `OpenIceConnection<YourReaders>` and inject it into the core `openIceDevice({readers, connect})` factory. Its `connect(input, readers, signal)` retains the host's exact setup types. The core does not depend on RTI and does not implement DDS discovery, RTPS or CDR in browser JavaScript. Modern full Connext, Cyclone DDS, OpenDDS, OpenSplice and other native bindings are not claimed as implemented backends.
 
@@ -496,10 +500,10 @@ All **39 definitions** in the pinned IDL have generated types and native field h
 | Topic | Native result |
 | --- | --- |
 | `Numeric` | Five native key fields, float32 value, device/presentation clocks |
-| `SampleArray` | UDI/metric/vendor/instance/unit/frequency keys, up to1024 float32 values, device/presentation clocks |
+| `SampleArray` | UDI/metric/vendor/instance/unit/frequency keys, up to 1024 float32 values, device/presentation clocks |
 | `DeviceIdentity` | Manufacturer/model/serial/build/OS, opaque MIME/icon bytes |
 | `DeviceConnectivity` | Native connection-state/type enums, informational text, valid targets and port |
-| `MDSConnectivity` | Published partition text;does not change this connection |
+| `MDSConnectivity` | Published partition text; does not change this connection |
 | `HeartBeat` | Device/supervisor heartbeat type and UDI |
 | `TimeSync` | Native heartbeat-source/recipient identifiers and two timestamp structures |
 | `InfusionStatus` | Original deprecated/speculative OpenICE pump-status structure, including program/progress fields |
@@ -519,11 +523,11 @@ Patient readers additionally require `patientMrn`. No UDI→MRN relationship is 
 
 - `valid_data`, `instance_state`, `view_state`, `sample_state`;
 - exact bigint `source_timestamp` and `reception_timestamp` nanoseconds;
-- optional sample/related identity with16-byte writer GUID and bigint sequence number.
+- optional sample/related identity with 16-byte writer GUID and bigint sequence number.
 
 `NOT_ALIVE_DISPOSED` keys are read only when the connector permits it. `NOT_ALIVE_NO_WRITERS` carries metadata without inventing keys or reusing a previous valid measurement. Consumers must inspect `valid_data`/`data` instead of drawing an old value as a new observation. DDS instance state is not physiological quality or an authenticated patient/device association.
 
-Native `Time_t` remains two signed int32 fields, including noncanonical values. Device time, presentation time, DDS source time, DDS receipt time and the common API's host receipt time remain separate. No clock alignment, UTC assertion or timezone conversion occurs. `openIceTimeNs(time)` explicitly checks canonical nanoseconds before exact conversion; it does not establish clock validity or repair the source's signed32-bit seconds range. OpenICE specifies SampleArray source/device timestamps at the **end** of the array. The library does not silently treat them as a first-sample timestamp or interpolate through gaps.
+Native `Time_t` remains two signed int32 fields, including noncanonical values. Device time, presentation time, DDS source time, DDS receipt time and the common API's host receipt time remain separate. No clock alignment, UTC assertion or timezone conversion occurs. `openIceTimeNs(time)` explicitly checks canonical nanoseconds before exact conversion; it does not establish clock validity or repair the source's signed 32-bit seconds range. OpenICE specifies SampleArray source/device timestamps at the **end** of the array. The library does not silently treat them as a first-sample timestamp or interpolate through gaps.
 
 Waveforms use owned `Float32Array`; icons use owned `Uint8Array`. Scalars retain native float32 values, including NaN, infinities and signed zero. Floats and byte arrays travel in bounded little-endian binary frame sections rather than lossy JSON numbers. Metadata clocks/sequence integers travel as exact decimal strings inside the private process frame and become bigint in JavaScript. The shared server wire format retains these native values.
 
@@ -550,7 +554,7 @@ Select an existing Python>=3.11 environment explicitly and install the backend t
 
 `openIceRequirements` provides this informational requirement without inspecting or starting a runtime. The adapter never searches PATH for Python, installs packages, downloads libraries or accepts a custom SDK/module/XML path. Imports and factories do not create a participant. The exact package version is checked in the isolated child; absent/incompatible runtimes fail with fixed `backend-missing`/`backend-version` codes. An SDK DLL/platform failure produces a sanitized backend error.
 
-RTI **deprecated Connector for Python upstream**, and the current full Connext Python API is a different product. This route is an explicit compatibility backend using the released1.2.4 binding and its RTI6.1.2.21 native runtime. RTI licensing and supported-platform terms remain the host's responsibility; no RTI binary or binding source is redistributed by health-codec. Validation here used Windows x64 and Python3.11.0. Linux/macOS/ARM and other Python/RTI versions remain unaccepted.
+RTI **deprecated Connector for Python upstream**, and the current full Connext Python API is a different product. This route is an explicit compatibility backend using the released1.2.4 binding and its RTI6.1.2.21 native runtime. RTI licensing and supported-platform terms remain the host's responsibility; no RTI binary or binding source is redistributed by health-codec. Validation here used Windows x64 and Python 3.11.0. Linux/macOS/ARM and other Python/RTI versions remain unaccepted.
 
 Two actual connector quirks are handled: its boolean getters return0/1 integers, and its ordinary string getter treats UTF-32 as narrow bytes. The bridge uses typed boolean flags and the connector's whole-sample JSON formatter for UTF-32 fields, preserving Unicode. Ordinary float arrays use a bulk read; zero and exceptional entries use numeric accessors to preserve signed zero/nonfinite values. Calls stay on one Python main thread; native DDS maintains its own middleware threads. There are no concurrent Connector calls from JavaScript.
 
@@ -570,12 +574,12 @@ Each reader has explicit `best-effort`/`reliable` and `volatile`/`transient-loca
 | DDS keyed instances per reader (`maxInstances`) | 16 /64 |
 | Native waveform values | 1024 per sample |
 | Native icon bytes | 65530 per identity sample |
-| Native valid targets | 128 strings of128 UTF-32 codepoints |
+| Native valid targets | 128 strings of 128 UTF-32 codepoints |
 | Private reply JSON | 1 MiB |
 | Binary reply (`maxReadBytes`) | 8 MiB /16 MiB |
 | Open/read deadline (`timeoutMs`) | 35000 /120000 ms |
 | Per-reader wait (`waitMs`) | 0..30000 ms and strictly below the deadline |
-| Pending process request | One;another rejects `busy` |
+| Pending process request | One; another rejects `busy` |
 
 DDS uses bounded KEEP_ALL/resource limits; cache exhaustion can reject samples, and best-effort transport may lose data. The connector does not expose all lost/rejected/QoS diagnostics, so no complete loss counter or lossless-acquisition claim is made. Native caches keep receiving during consumer pauses. DDS cache limits are independent of process-frame byte limits; aggregate memory also includes per-reader native types/history, JSON strings and decoded results, not just binary payload bytes. Scope readers/caches to the data your application needs.
 
@@ -590,13 +594,13 @@ The Node [structural CLI example](../../../../health-codec-node/examples/openice
 ## Sources and acceptance evidence
 
 - [OpenICE IDL](https://github.com/mdpnp/mdpnp/blob/ea30b5d9ea91292353c36e87852dff84c32a3e23/data-types/x73-idl/src/main/idl/ice/ice.idl), [independent published XML](https://github.com/mdpnp/mdpnp/blob/ea30b5d9ea91292353c36e87852dff84c32a3e23/wis-docker/web_integration_service/ice.xml) and [source QoS profiles](https://github.com/mdpnp/mdpnp/blob/ea30b5d9ea91292353c36e87852dff84c32a3e23/data-types/x73-idl-rti-dds/src/main/resources/META-INF/ice_library.xml), pinned to `ea30b5d9ea91292353c36e87852dff84c32a3e23`.
-- Source model material: MD PnP Program,[BSD2-clause license](schema/LICENSE). The icon is original representative artwork,not an OpenICE/RTI logo.
-- [Released RTI Python1.2.4 package](https://pypi.org/project/rticonnextdds-connector/1.2.4/), [input/lifecycle reference](https://community.rti.com/static/documentation/connector/current/api/python/input.html), [feature limits](https://community.rti.com/static/documentation/connector/current/api/python/features.html) and [upstream deprecation statement](https://github.com/rticommunity/rticonnextdds-connector).
-- [Machine evidence](../../../evidence/coverage/openice-coverage.json) records source/implementation digests, independent XML checks, focused tests, native publisher/reader profiles and isolated package checks. `scripts/generate-openice.mjs --check` and `scripts/check-openice-xml.py` are offline development checks,not runtime dependencies.
+- Source model material: MD PnP Program, [BSD2-clause license](schema/LICENSE). The icon is original representative artwork, not an OpenICE/RTI logo.
+- [Released RTI Python 1.2.4 package](https://pypi.org/project/rticonnextdds-connector/1.2.4/), [input/lifecycle reference](https://community.rti.com/static/documentation/connector/current/api/python/input.html), [feature limits](https://community.rti.com/static/documentation/connector/current/api/python/features.html) and [upstream deprecation statement](https://github.com/rticommunity/rticonnextdds-connector).
+- [Machine evidence](../../../evidence/coverage/openice-coverage.json) records source/implementation digests, independent XML checks, focused tests, native publisher/reader profiles and isolated package checks. `scripts/generate-openice.mjs --check` and `scripts/check-openice-xml.py` are offline development checks, not runtime dependencies.
 
-Synthetic checks include all13 read topics, both timestamp profiles, explicit wrong-device/metric/instance exclusion, native timestamps beyond JavaScript's safe integer range, float32 NaN/Inf/-0/subnormals, Unicode identity/patient fields, icon bytes, disposed keys, waits, abort/close/deadline behavior and the complete native-process→worker-HTTP pipeline. They do not establish actual Java OpenICE simulator acceptance, physical Philips/Dräger/other device compatibility, a hospital/site authorization workflow, clinical correctness or support for every DDS implementation.
+Synthetic checks include all 13 read topics, both timestamp profiles, explicit wrong-device/metric/instance exclusion, native timestamps beyond JavaScript's safe integer range, float32 NaN/Inf/-0/subnormals, Unicode identity/patient fields, icon bytes, disposed keys, waits, abort/close/deadline behavior and the complete native-process→worker-HTTP pipeline. They do not establish actual Java OpenICE simulator acceptance, physical Philips/Dräger/other device compatibility, a hospital/site authorization workflow, clinical correctness or support for every DDS implementation.
 
-Validation for this increment:80 focused checks passed (50 new/30 affected),including both real DDS wire profiles,grouped reads and native-process→worker HTTP. Strict local/remote/Node consumers passed,including exact disposed-key hints. A fresh offline install checked130 isolated imports with zero optional npm backends and seven explicit missing-backend gates. No SDK/interpreter download occurred during consumer import/setup.
+Validation for this increment:80 focused checks passed (50 new/30 affected), including both real DDS wire profiles, grouped reads and native-process→worker HTTP. Strict local/remote/Node consumers passed, including exact disposed-key hints. A fresh offline install checked130 isolated imports with zero optional npm backends and seven explicit missing-backend gates. No SDK/interpreter download occurred during consumer import/setup.
 
 <!-- generated API reference -->
 
@@ -702,3 +706,5 @@ type Listener = ReturnType<Device['subscribe']>;
 ~~~
 
 </details>
+
+[Back to Clinical and laboratory](../README.md#clinical-and-laboratory) · [Device API](../../../docs/api/API.md) · [All guides](../../../docs/README.md)

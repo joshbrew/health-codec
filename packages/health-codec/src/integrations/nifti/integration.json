@@ -5,6 +5,9 @@
   "kind": "integration",
   "guide": "../../../docs/imaging/NIFTI.md",
   "quickStart": {"task":"Inspect image dimensions and read part of an MRI volume","needs":"Open a NIfTI file and choose how many image values to load. A Node reader can handle compressed files."},
+  "resources": {
+    "NIfTI reference library": "https://github.com/NIFTI-Imaging/nifti_clib"
+  },
   "routes": [
     {
       "kind": "file",

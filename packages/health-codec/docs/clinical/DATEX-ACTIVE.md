@@ -1,5 +1,22 @@
 # Datex: explicit active observation sessions
 
+<!-- guide navigation -->
+[All guides](../README.md) · [Drivers](../../src/integrations/README.md) · [Examples](../../examples/README.md) · [API reference](../api/API.md)
+
+<details>
+<summary>On this page</summary>
+
+- [Minimal host setup](#minimal-host-setup)
+- [Reviewed startup and shutdown plans](#reviewed-startup-and-shutdown-plans)
+- [Port, identity and readiness contracts](#port-identity-and-readiness-contracts)
+- [Data, callbacks and native access](#data-callbacks-and-native-access)
+- [Deadlines, cancellation and cleanup](#deadlines-cancellation-and-cleanup)
+- [Demo server and application backends](#demo-server-and-application-backends)
+- [Evidence and remaining work](#evidence-and-remaining-work)
+
+</details>
+<!-- end guide navigation -->
+
 Priority 9 → bedside monitors → GE/Datex: the selected earlier software baseline
 is **3/3 complete**, including the [final model/resource audit](DATEX-AUDIT.md).
 This route uses the independent DRI codecs, the existing common device

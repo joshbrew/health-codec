@@ -1,5 +1,7 @@
 # health-codec-capacitor-ble
 
+[All packages](../README.md) · [Device API](../health-codec/docs/api/API.md) · [Setup guide](../health-codec/docs/start/RECIPES.md#capacitor-bluetooth-on-a-phone) · [Capacitor](https://capacitorjs.com/docs/getting-started) · [Bluetooth plugin](https://github.com/capacitor-community/bluetooth-le)
+
 <img src="../health-codec/assets/icons/capacitor.svg" width="30" alt="Capacitor"> <img src="../health-codec/assets/icons/bluetooth.svg" width="30" alt="Bluetooth">
 
 Optional native BLE central binding for independent health-codec acquisition.

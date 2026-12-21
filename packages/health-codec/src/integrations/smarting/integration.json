@@ -5,6 +5,9 @@
   "kind": "integration",
   "guide": "../../../docs/eeg/SMARTING-AUDIT.md",
   "quickStart": {"task":"Collect numeric samples and experiment markers","needs":"Use the LSL streams published by the recording software. Select sample and marker streams separately."},
+  "resources": {
+    "SMARTING product page": "https://mbraintrain.com/smarting-s/"
+  },
   "routes": [
     {
       "kind": "codec",

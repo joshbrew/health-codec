@@ -1,5 +1,23 @@
 # Polar AccessLink cloud
 
+<!-- guide navigation -->
+[All guides](../README.md) · [Drivers](../../src/integrations/README.md) · [Examples](../../examples/README.md) · [API reference](../api/API.md)
+
+<details>
+<summary>On this page</summary>
+
+- [Setup and account ownership](#setup-and-account-ownership)
+- [OAuth details and current validation limit](#oauth-details-and-current-validation-limit)
+- [Automatic polling is explicit](#automatic-polling-is-explicit)
+- [Data branches and preserved fields](#data-branches-and-preserved-fields)
+- [History, dates, identities and updates](#history-dates-identities-and-updates)
+- [Explicit client, exports and earlier transactions](#explicit-client-exports-and-earlier-transactions)
+- [Client-wide notifications and webhook administration](#client-wide-notifications-and-webhook-administration)
+- [Logs, tests and next validation](#logs-tests-and-next-validation)
+
+</details>
+<!-- end guide navigation -->
+
 <img src="../../assets/icons/polar-cloud.svg" width="30" alt="Polar cloud acquisition"> <img src="../../assets/icons/nodedotjs.svg" width="30" alt="Node.js">
 
 Independent, dependency-free **Polar AccessLink V3** integration at

@@ -2,9 +2,11 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#imaging-and-ultrasound) · [API reference and types](#api-reference-and-types) · [Guide](../../../docs/imaging/CLARIUS-NATIVE.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
+[All drivers](../README.md) / [Imaging and ultrasound](../README.md#imaging-and-ultrasound) · [Detailed guide](../../../docs/imaging/CLARIUS-NATIVE.md) · [API reference and types](#api-reference-and-types)
 
 **Review saved ultrasound data or receive frames from a running scan.** Choose a research recording or connect through an authorized Clarius Cast host.
+
+**External resources** · [Cast SDK release](https://github.com/clariusdev/cast/releases/tag/v13.1.0)
 
 <details>
 <summary>Supported formats and testing limits</summary>
@@ -12,6 +14,8 @@
 Research recordings, supplied Cast callbacks, optional Cast13.1 native receive
 
 Compiled peer and actual Windows SDK init/destroy checked. Physical probe, endpoint and current firmware acceptance pending.
+
+[Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 </details>
 
@@ -902,7 +906,7 @@ console.log(native.stats()); // Local pipe/process counters, no SDK request.
 | Native method / field | Expected result |
 | --- | --- |
 | `read()` | One complete `ClariusCastEvent`, or null after a bounded empty queue wait. Null is not EOF. No background drain or JS frame history. |
-| `probeInfo()` | All native signed-int fields: `version` (1 original,2HD,3HD3), `elements`, `pitch` (unit unspecified by header), `radius` (mm), `frequency` (Hz). Explicit query only. |
+| `probeInfo()` | All native signed-int fields: `version` (1 original, 2HD, 3HD3), `elements`, `pitch` (unit unspecified by header), `radius` (mm), `frequency` (Hz). Explicit query only. |
 | `status()` | `received`, `delivered`, `retainedReadings/Bytes`, `reservedReadings/Bytes`, `highReadings/Bytes`, native integer `connected`. One explicit native connection/queue observation. |
 | `stats()` | Local `pending`, `pendingOperation`, `stderrBytes`, `processExited`, `receiveBufferBytes`; no clinical data, credential or raw exception text. |
 | `runtime` | Header version, trusted library hash, actual platform, pointer width, byte order, seven selected exports and all size/alignment/offset facts for eight structs; `runtimeVersion:null`, `vendorPythonImported:false`. |
@@ -920,23 +924,23 @@ SDK callbacks run on SDK threads. They validate shapes/counts/byte products befo
 
 One requested `read` removes one queued event. While waiting for data, it sleeps on a condition variable. The shared pull bridge adds no prefetch or callback ring; paused consumers send no requests. The native SDK may continue receiving into the explicitly bounded queue, so slow/paused consumers can overflow and fail. The idle lease stops an abandoned process without a hidden keepalive.
 
-The existing health-wire v1 is the only process/application format. Python writes frames only on demand, preserving bigint, exceptional doubles and typed bytes. This wire uses base64 for byte payloads: it is not shared-memory or zero-copy RF transport. Native pointer snapshot, wire encoding/decoding and JavaScript validation require ownership/serialization copies; no decoded recording-sized tensor is retained. Use raw-file range playback for large recordings or an explicit specialized host/transport when your continuous RF rate exceeds this contract. The browser-only source wrapper selected bundle is about10KiB and does not include the native backend.
+The existing health-wire v1 is the only process/application format. Python writes frames only on demand, preserving bigint, exceptional doubles and typed bytes. This wire uses base64 for byte payloads: it is not shared-memory or zero-copy RF transport. Native pointer snapshot, wire encoding/decoding and JavaScript validation require ownership/serialization copies; no decoded recording-sized tensor is retained. Use raw-file range playback for large recordings or an explicit specialized host/transport when your continuous RF rate exceeds this contract. The browser-only source wrapper selected bundle is about 10 KiB and does not include the native backend.
 
 | Option | Default | Bound / relationship |
 | --- | --- | --- |
-| `width`, `height` |640×480 | Each1..8192; ARGB output width×height×4 must fit frame cap before initialization |
-| `maxFrameBytes` |4MiB |32MiB, checked before pointer copy |
-| `maxPositions` |256 |1024 per frame; bounds pointer traversal and canonical wire nodes |
-| `maxTextBytes` |16KiB |64KiB diagnostic UTF-8 bytes; invalid UTF-8 fails visibly |
-| `maxBufferedReadings` |4 |64, including in-flight callback reservations |
-| `maxBufferedBytes` |32MiB |1KiB..64MiB, payload plus metadata accounting |
-| `readWaitMs` |100ms |1..1000ms; must be below request deadline |
-| `connectionTimeoutMs` |10s |1ms..60s; below request deadline |
-| `timeoutMs` |30s |1ms..120s per process request; timeout closes owned process |
-| `disconnectTimeoutMs` |1s |1ms..10s; below close budget |
-| `closeTimeoutMs` |5s |100ms..30s; kills a stalled native teardown |
-| `leaseMs` |30s |1..60s idle; no implicit keepalive |
-| Wire response |48MiB | Independent canonical wire budget, including encoding overhead |
+| `width`, `height` | 640×480 | Each 1..8192; ARGB output width×height×4 must fit frame cap before initialization |
+| `maxFrameBytes` | 4 MiB | 32 MiB, checked before pointer copy |
+| `maxPositions` | 256 | 1024 per frame; bounds pointer traversal and canonical wire nodes |
+| `maxTextBytes` | 16 KiB | 64 KiB diagnostic UTF-8 bytes; invalid UTF-8 fails visibly |
+| `maxBufferedReadings` | 4 | 64, including in-flight callback reservations |
+| `maxBufferedBytes` | 32 MiB | 1 KiB..64 MiB, payload plus metadata accounting |
+| `readWaitMs` | 100 ms | 1..1000 ms; must be below request deadline |
+| `connectionTimeoutMs` | 10s | 1 ms..60s; below request deadline |
+| `timeoutMs` | 30s | 1 ms..120s per process request; timeout closes owned process |
+| `disconnectTimeoutMs` | 1s | 1 ms..10s; below close budget |
+| `closeTimeoutMs` | 5s | 100 ms..30s; kills a stalled native teardown |
+| `leaseMs` | 30s | 1..60s idle; no implicit keepalive |
+| Wire response | 48 MiB | Independent canonical wire budget, including encoding overhead |
 
 Image queue accounting uses payload+1024 bytes+128 per tagged position; fixed events256 bytes, diagnostic text128+four bytes per Unicode scalar as a conservative estimate. These are accounting bounds, not exact interpreter heap measurements. Callback metadata is bounded independently of frame payload. Frame limits do not enlarge queue/HTTP budgets. The generic HTTP/server limits remain independently enforced.
 
@@ -944,11 +948,11 @@ Close marks the session closed, releases queued events, requests disconnect and 
 
 ## Evidence and remaining boundaries
 
-The Windows13.1 SDK release archive was checked against its published SHA256. Its three installed headers match the independently pinned source hashes. A real library inspection and explicit **init/destroy without any endpoint** succeeded with both statuses0. No probe was opened and no vendor Python module was imported.
+The Windows 13.1 SDK release archive was checked against its published SHA256. Its three installed headers match the independently pinned source hashes. A real library inspection and explicit **init/destroy without any endpoint** succeeded with both statuses0. No probe was opened and no vendor Python module was imported.
 
-An original C++ test library compiled against those actual headers emits all nine initialization callback kinds from a real native thread, mutates borrowed buffers after return and exercises failures. All eight struct sizes/alignments and all69 field offsets (85 layout facts) agree with the Python ABI. Fifteen native-host checks plus seven shared wire/process checks and fourteen Cast regressions pass, including overflow, bad counts/pointers/layouts, revision mismatch, accepted-but-unfinished connections, partial-init cleanup, busy leases, abort/late data, idle expiry, failed disconnect and hung destroy termination. Browser source/callback handles, authenticated native worker HTTP, strict hints and an isolated offline two-package install also pass. No SDK binary or optional backend ships in either package.
+An original C++ test library compiled against those actual headers emits all nine initialization callback kinds from a real native thread, mutates borrowed buffers after return and exercises failures. All eight struct sizes/alignments and all 69 field offsets (85 layout facts) agree with the Python ABI. Fifteen native-host checks plus seven shared wire/process checks and fourteen Cast regressions pass, including overflow, bad counts/pointers/layouts, revision mismatch, accepted-but-unfinished connections, partial-init cleanup, busy leases, abort/late data, idle expiry, failed disconnect and hung destroy termination. Browser source/callback handles, authenticated native worker HTTP, strict hints and an isolated offline two-package install also pass. No SDK binary or optional backend ships in either package.
 
-This completes the selected **recording + metadata/IMU/TGC + Cast receive/native host** baseline. Actual probe/App/firmware/OS/device-mode/rate/geometry acceptance remains priority1,last. Solum is a separate access-gated OEM partnership/per-probe-certificate workflow; no Cast/Solum ABI equivalence is assumed. Archive decompression remains caller-selected. Cast raw-buffer availability/download, parameter queries/writes, control commands, capture authoring and direct image-ready buffer retrieval are not implemented by this receive-only host; ready notifications are preserved without inventing a pull function absent from the pinned header. The supplied-host callback route can retain additional host-native tools on `.api.connection()` without replacing its common getters. These boundaries remain recorded rather than being advertised as complete brand-wide coverage.
+This completes the selected **recording + metadata/IMU/TGC + Cast receive/native host** baseline. Actual probe/App/firmware/OS/device-mode/rate/geometry acceptance remains priority 1, last. Solum is a separate access-gated OEM partnership/per-probe-certificate workflow; no Cast/Solum ABI equivalence is assumed. Archive decompression remains caller-selected. Cast raw-buffer availability/download, parameter queries/writes, control commands, capture authoring and direct image-ready buffer retrieval are not implemented by this receive-only host; ready notifications are preserved without inventing a pull function absent from the pinned header. The supplied-host callback route can retain additional host-native tools on `.api.connection()` without replacing its common getters. These boundaries remain recorded rather than being advertised as complete brand-wide coverage.
 
 <!-- generated API reference -->
 
@@ -1265,3 +1269,5 @@ type Listener = ReturnType<Device['subscribe']>;
 ~~~
 
 </details>
+
+[Back to Imaging and ultrasound](../README.md#imaging-and-ultrasound) · [Device API](../../../docs/api/API.md) · [All guides](../../../docs/README.md)

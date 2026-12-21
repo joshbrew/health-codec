@@ -1,5 +1,19 @@
 # Haptics: common workflows and native access
 
+<!-- guide navigation -->
+[All guides](../README.md) · [Drivers](../../src/integrations/README.md) · [Examples](../../examples/README.md) · [API reference](../api/API.md)
+
+<details>
+<summary>On this page</summary>
+
+- [Minimal application workflow](#minimal-application-workflow)
+- [Ownership and uncertain cleanup](#ownership-and-uncertain-cleanup)
+- [Worker/HTTP/socket hosting](#workerhttpsocket-hosting)
+- [Review evidence and remaining acceptance](#review-evidence-and-remaining-acceptance)
+
+</details>
+<!-- end guide navigation -->
+
 The selected browser/mobile/platform source baseline covers eight routes. Each provides inert registration, explicit setup, a typed profile, source-specific commands, terminal disconnect and native tools on .api. Import only the route you need. Native runtimes, plugins, SDKs, compiled backends and operating-system permissions remain explicit application choices. Physical/live-runtime acceptance is priority 1; this guide describes implemented source contracts.
 
 | Route | Setup and source data | Output and cleanup boundary |

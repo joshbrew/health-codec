@@ -1,5 +1,24 @@
 # bHaptics Player
 
+<!-- guide navigation -->
+[All guides](../README.md) · [Drivers](../../src/integrations/README.md) · [Examples](../../examples/README.md) · [API reference](../api/API.md)
+
+**Driver setup** · [bHaptics Player](../../src/integrations/bhaptics/README.md)
+
+**External resources** · [bHaptics SDK](https://docs.bhaptics.com/sdk/js/references/)
+
+<details>
+<summary>On this page</summary>
+
+- [Minimal application setup](#minimal-application-setup)
+- [Input and result contracts](#input-and-result-contracts)
+- [Native access, callbacks and integration](#native-access-callbacks-and-integration)
+- [Cancellation and cleanup](#cancellation-and-cleanup)
+- [Audited primary sources and licensing](#audited-primary-sources-and-licensing)
+
+</details>
+<!-- end guide navigation -->
+
 Selected source adapter for an application-owned, initialized bHaptics JS/WASM namespace. Import only `health-codec/local/bhaptics`; it does not install, download, launch or import bHaptics Player, the vendor SDK, WASM, Bluetooth drivers, other device backends or a server. Source/fixture acceptance is recorded in [bhaptics-audit.json](../../evidence/audits/bhaptics-audit.json). Actual Player/browser/model/firmware and physical output acceptance remain priority 1.
 
 ## Minimal application setup
@@ -43,7 +62,7 @@ Direct applications can instead use `await connectBhaptics(options, {appId, apiK
 | --- | --- | --- |
 | `dot` | target key, duration integer ms, integer motorValues 0..100; exact configured motor count | Int32Array, position enum, explicit device index |
 | `path` | target, duration integer ms; equal dense x/y/intensity arrays of 1..256 entries; x/y 0..1, integer intensity 0..100 | Simultaneous spatial points, not a time sequence; explicit Float32 x/y and Int32 intensity |
-| `glove` | GloveL/R target with verified 8-motor layout; 8 motors 0..100, 8 playtimes in {1,2,4,6,8}, 8 shapes in {0,1,2}, positive repeatCount | playtimes represent 5/10/20/30/40 ms; shapes constant/decay-to-half/rise-from-half; repeatCount is total plays. Wrapper budgets max playtime × repeats |
+| `glove` | GloveL/R target with verified 8-motor layout; 8 motors 0..100, 8 playtimes in {1, 2, 4, 6, 8}, 8 shapes in {0, 1, 2}, positive repeatCount | playtimes represent 5/10/20/30/40 ms; shapes constant/decay-to-half/rise-from-half; repeatCount is total plays. Wrapper budgets max playtime × repeats |
 | `event` | allowlisted eventKey, nonnegative deviceIndex; optional startTime ms, intensityRatio 0..2, positive durationRatio, offsetX 0..360 degrees, offsetY -0.5..0.5 | startTime is playback offset, **not future scheduling delay**; native argument order and request ID preserved |
 | `loop` | same ratios/offsets; positive integer maxCount and nonnegative interval ms | interval is pause between plays; total duration includes every repeated event and all inter-play gaps |
 | `stop` | optional owned signed 32-bit requestId; omit to stop all IDs owned by this connection | request-specific stop, followed by connected-state and native playing queries; never Player-wide `stop_all` |

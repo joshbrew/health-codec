@@ -2,9 +2,11 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#bluetooth-and-sensor-boards) · [API reference and types](#api-reference-and-types) · [Guide](../../../docs/sensors/DEVICE-PROFILES.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
+[All drivers](../README.md) / [Bluetooth and sensor boards](../README.md#bluetooth-and-sensor-boards) · [Detailed guide](../../../docs/sensors/DEVICE-PROFILES.md) · [API reference and types](#api-reference-and-types)
 
 **Read brain, pulse or motion samples from a custom board.** Choose Bluetooth or serial and check that the firmware sends the expected packet format.
+
+**External resources** · [Nordic nRF52840](https://www.nordicsemi.com/Products/nRF52840) · [Packet examples](https://github.com/joshbrew/device-decoder)
 
 <details>
 <summary>Supported formats and testing limits</summary>
@@ -12,6 +14,8 @@
 Selected BLE/serial EEG, PPG, IMU and environment packets
 
 Independent frame/profile/worker implementation. Exact custom firmware, radio and calibration acceptance pending.
+
+[Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 </details>
 
@@ -666,3 +670,5 @@ type NextBatch = Awaited<ReturnType<Recorder['getBatch']>>;
 ~~~
 
 </details>
+
+[Back to Bluetooth and sensor boards](../README.md#bluetooth-and-sensor-boards) · [Device API](../../../docs/api/API.md) · [All guides](../../../docs/README.md)

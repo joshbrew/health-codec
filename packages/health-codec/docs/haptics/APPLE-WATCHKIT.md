@@ -1,8 +1,23 @@
 # WatchKit feedback
 
+<!-- guide navigation -->
+[All guides](../README.md) · [Drivers](../../src/integrations/README.md) · [Examples](../../examples/README.md) · [API reference](../api/API.md)
+
+<details>
+<summary>On this page</summary>
+
+- [Native cue coverage](#native-cue-coverage)
+- [App and acquisition policy](#app-and-acquisition-policy)
+- [Clocks, expiry and receipts](#clocks-expiry-and-receipts)
+- [Common device handle](#common-device-handle)
+- [Delivery and ownership](#delivery-and-ownership)
+
+</details>
+<!-- end guide navigation -->
+
 ![Apple feedback](../../assets/icons/apple-haptics.svg)
 
-Priority 10, Apple haptics **selected source baseline complete;native acceptance pending**. Typed JavaScript contracts, a watchOS-native endpoint and an optional iOS WatchConnectivity/WebKit relay are source-implemented. Actual watchOS/iOS SDK compilation, pairing and physical output are unverified. These native checks remain priority 1, last.
+Priority 10, Apple haptics **selected source baseline complete; native acceptance pending**. Typed JavaScript contracts, a watchOS-native endpoint and an optional iOS WatchConnectivity/WebKit relay are source-implemented. Actual watchOS/iOS SDK compilation, pairing and physical output are unverified. These native checks remain priority 1, last.
 
 ```ts
 import {
@@ -38,7 +53,7 @@ Navigation cases require watchOS 7 and depth cases watchOS 9, within this target
 
 ## App and acquisition policy
 
-Apple documents that haptics temporarily interrupt HealthKit heart-rate collection, and background feedback requires an appropriate active workout context. The watch endpoint requires the host's `isCollectingHeartRate` callback and blocks cues during known app acquisition by default. An explicit native-only `allowHeartRateInterruption` policy can permit the interruption; JavaScript cannot change it. This is host-declared acquisition state,not a system-wide sensor detector. The module does not import HealthKit or request permissions. See [WatchKit playback](https://developer.apple.com/documentation/watchkit/wkinterfacedevice/play(_:)).
+Apple documents that haptics temporarily interrupt HealthKit heart-rate collection, and background feedback requires an appropriate active workout context. The watch endpoint requires the host's `isCollectingHeartRate` callback and blocks cues during known app acquisition by default. An explicit native-only `allowHeartRateInterruption` policy can permit the interruption; JavaScript cannot change it. This is host-declared acquisition state, not a system-wide sensor detector. The module does not import HealthKit or request permissions. See [WatchKit playback](https://developer.apple.com/documentation/watchkit/wkinterfacedevice/play(_:)).
 
 Every native play rechecks the current `WKApplication` state and both host callbacks. Inactive/unknown state rejects. Background only permits output when `backgroundWorkoutHapticsAllowed` confirms the app's real workout entitlement/session context. The host remains responsible for the required background modes. No workout is started to keep an app alive. See [Apple's workout background requirements](https://developer.apple.com/documentation/healthkit/running-workout-sessions).
 
@@ -46,9 +61,9 @@ Native pacing uses watch `ProcessInfo.systemUptime`, default minimum 100 ms betw
 
 ## Clocks, expiry and receipts
 
-`play({type})` snapshots the selected cue and forwards `expiresAtMs = clock() + requestTimeoutMs`. `clock` defaults to `Date.now` and must return safe nonnegative integer Unix milliseconds. The watch compares the deadline to its own `Date` clock before policy checks and again immediately before calling `WKInterfaceDevice.play`. Past deadlines and deadlines more than 60000 ms ahead fail. Clock skew/jumps can cause early rejection or delayed validity; this is **not** synchronized or hard-real-time cancellation. Sender timeouts bound waiting,not physical delivery or an already-dispatched request.
+`play({type})` snapshots the selected cue and forwards `expiresAtMs = clock() + requestTimeoutMs`. `clock` defaults to `Date.now` and must return safe nonnegative integer Unix milliseconds. The watch compares the deadline to its own `Date` clock before policy checks and again immediately before calling `WKInterfaceDevice.play`. Past deadlines and deadlines more than 60000 ms ahead fail. Clock skew/jumps can cause early rejection or delayed validity; this is **not** synchronized or hard-real-time cancellation. Sender timeouts bound waiting, not physical delivery or an already-dispatched request.
 
-Receipts retain session ID, exact cue name, accepted method, host/app-state snapshot and the receiver's `nativeTimeMs`. `snapshot` additionally retains native `uptimeMs` and optional `lastCueUptimeMs`. Wall-clock and monotonic fields stay distinct; no cross-device or sensor-clock mapping is inferred. Original native error domain/code/description/recovery fields remain in `WatchKitFeedbackError.native`. Native watch codes cover input1,ownership2,app state3,heart-rate policy4,busy5,pacing6 and expiry7. Phone relay errors retain their own domain; WatchConnectivity NSError values are preserved.
+Receipts retain session ID, exact cue name, accepted method, host/app-state snapshot and the receiver's `nativeTimeMs`. `snapshot` additionally retains native `uptimeMs` and optional `lastCueUptimeMs`. Wall-clock and monotonic fields stay distinct; no cross-device or sensor-clock mapping is inferred. Original native error domain/code/description/recovery fields remain in `WatchKitFeedbackError.native`. Native watch codes cover input1, ownership2, app state3, heart-rate policy4, busy5, pacing6 and expiry7. Phone relay errors retain their own domain; WatchConnectivity NSError values are preserved.
 
 ## Common device handle
 
@@ -82,4 +97,4 @@ The watch receiver accepts at most eight messages awaiting its main actor and re
 
 Validation uses labeled protocol/policy fixtures, actual browser-worker execution, strict consumer declarations and an offline core-only installation. These checks do not run WatchKit or simulate Apple hardware. Native SDK builds, actual pairing/reachability changes, permissions/workout modes, settings, heart-rate interruption, clock skew and physical latency/output remain unverified.
 
-[Apple source review](APPLE-FINAL.md) is complete. Native SDK builds and physical acceptance remain priority1,last.
+[Apple source review](APPLE-FINAL.md) is complete. Native SDK builds and physical acceptance remain priority 1, last.

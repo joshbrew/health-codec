@@ -8,4 +8,4 @@
 
 The byte port and decoded stream run in a secure browser context with Web Serial. USB serial and paired Bluetooth Classic RFCOMM can use this transport. For BLE GATT, select the device’s Bluetooth route. Device-specific packet decoding and commands live in the [integration folders](../../integrations/).
 
-The default [browser worker](../../workers/serial-browser.ts) loads the same worker module used by custom workers. The browser waits for `onBlock` to finish before acknowledging a batch, keeping worker reads bounded even when the callback writes to storage. See [Threaded serial](../../../README.md#threaded-serial) for setup examples.
+The default [browser worker](../../workers/serial-browser.ts) loads the same worker module used by custom workers. The browser waits for `onBlock` to finish before acknowledging a batch, keeping worker reads bounded even when the callback writes to storage. See [Threaded serial](../../../docs/start/RECIPES.md#threaded-serial) for setup examples.

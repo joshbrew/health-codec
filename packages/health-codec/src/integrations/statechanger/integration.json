@@ -5,6 +5,10 @@
   "kind": "integration",
   "guide": "../../../docs/sensors/DEVICE-PROFILES.md",
   "quickStart": {"task":"Read red and infrared signals together","needs":"Choose Bluetooth or serial and match the packet format sent by your device."},
+  "resources": {
+    "State Changer": "https://brain-trainer.com/about/state-changer/",
+    "Packet examples": "https://github.com/joshbrew/device-decoder"
+  },
   "routes": [
     {
       "kind": "bluetooth",

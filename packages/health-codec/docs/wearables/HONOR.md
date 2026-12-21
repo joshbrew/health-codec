@@ -1,5 +1,23 @@
 # HONOR Health Kit
 
+<!-- guide navigation -->
+[All guides](../README.md) · [Drivers](../../src/integrations/README.md) · [Examples](../../examples/README.md) · [API reference](../api/API.md)
+
+**Driver setup** · [HONOR Health Kit](../../src/integrations/honor/README.md)
+
+**External resources** · [HONOR Health API](https://developer.honor.com/cn/docs/11005/guides/code-guide/web/request-sampleData)
+
+<details>
+<summary>On this page</summary>
+
+- [Minimal host use](#minimal-host-use)
+- [Read coverage and native shapes](#read-coverage-and-native-shapes)
+- [Request bounds, failures and permissions](#request-bounds-failures-and-permissions)
+- [Sources and acceptance](#sources-and-acceptance)
+
+</details>
+<!-- end guide navigation -->
+
 Selected public software review **3/3 complete**, overall partial/gated: four signed cloud reads, concrete public output types and a common handle, the separately selected [account login/refresh and polling pipeline](HONOR-ACCOUNT.md), and [published row projections/model/access matrix](HONOR-FINAL.md). Production entitlement, native acquisition and physical/account validation remain separate.
 
 Import only `health-codec/cloud/honor`. It exports `createHonorClient`, `honorDevice`, request/response types and selector/scope tables. No Huawei package, HTTP server, database, scheduler, native SDK or other device is required or downloaded. The implementation lives in [its own folder](../../src/integrations/honor/integration.json).
@@ -64,4 +82,4 @@ Runtime checks validate the successful envelope and documented field/container k
 
 [Samples](https://developer.honor.com/cn/docs/11005/guides/code-guide/web/request-sampleData), [statistics](https://developer.honor.com/cn/docs/11005/guides/code-guide/web/request-statisticdata), [health records](https://developer.honor.com/cn/docs/11005/guides/code-guide/web/request-health-record), [workouts](https://developer.honor.com/cn/docs/11005/guides/code-guide/web/request-sports-record), [permissions](https://developer.honor.com/cn/docs/11005/guides/scope), [app availability](https://www.honor.com/uk/support/content/en-us15824237/), [cloud-sync settings](https://www.honor.com/uk/support/content/en-us15824238/). Review date: 2026-11-02; machine-readable notes are in [source.json](../../src/integrations/honor/source.json).
 
-Focused synthetic tests cover requests/signatures, native response shapes, identity/scope/window gates, malformed payloads, budgets, cancellation, errors and common getters; strict positive/negative TypeScript consumers cover editor hints. Browser-worker, isolated install and selected bundle proofs do not claim a real account, model, phone app, GATT protocol or SDK build. [Account login/verification/refresh and scheduler integration](HONOR-ACCOUNT.md) is implemented separately. [Final native/model/store/export/push review](HONOR-FINAL.md) records enterprise/mainland-China/native SDK and other unresolved access contracts. Physical/live accounts remain priority1,last.
+Focused synthetic tests cover requests/signatures, native response shapes, identity/scope/window gates, malformed payloads, budgets, cancellation, errors and common getters; strict positive/negative TypeScript consumers cover editor hints. Browser-worker, isolated install and selected bundle proofs do not claim a real account, model, phone app, GATT protocol or SDK build. [Account login/verification/refresh and scheduler integration](HONOR-ACCOUNT.md) is implemented separately. [Final native/model/store/export/push review](HONOR-FINAL.md) records enterprise/mainland-China/native SDK and other unresolved access contracts. Physical/live accounts remain priority 1, last.

@@ -1,14 +1,19 @@
 # Epic standards-facing integration
 
+<!-- guide navigation -->
+[All guides](../README.md) · [Drivers](../../src/integrations/README.md) · [Examples](../../examples/README.md) · [API reference](../api/API.md)
+
+**Driver setup** · [Epic standards-facing FHIR R4 route](../../src/integrations/epic/README.md)
+
+**External resources** · [Epic Bulk Data](https://fhir.epic.com/Documentation?docId=fhir_bulk_data&section=Using_the_Bulk_Data_APIs) · [FHIR R4](https://hl7.org/fhir/R4/)
+<!-- end guide navigation -->
+
 ![Representative clinical record glyph](../../assets/icons/epic.svg)
 
 `health-codec/clinical/epic` exposes `createEpicFhirClient(options)` and the common `fhirDevice` workflow. The factory deliberately delegates to the canonical independent [FHIR R4 client](FHIR.md), rather than creating a second HTTP/type implementation. Supply the actual authorized organization's service base and host token provider. The optional [SMART client](SMART.md) handles standards-based app launch/refresh/backend assertions where that site's registration/configuration permits them.
 
 ```js
-import {
-  createEpicFhirClient,
-  fhirDevice,
-} from 'health-codec/clinical/epic';
+import { createEpicFhirClient, fhirDevice } from 'health-codec/clinical/epic';
 
 const client = createEpicFhirClient({
   baseUrl: approvedSiteFhirUrl,
@@ -18,7 +23,7 @@ const report = await client.read('DiagnosticReport', selectedReportId);
 // Or register fhirDevice(client,{patientId,metrics}) in the common coordinator.
 ```
 
-This is implemented **standards-client reuse with an Epic-facing entry point**, not a claim that every Epic organization/resource/search is supported, an Epic proprietary API, a live sandbox acceptance result or a purchased/registered application. Site configuration, granted scopes, application registration and API/resource support remain external. No endpoint guess, patient discovery, account sign-in, hospital connection or chart write was performed during development. Schema types cover all146 R4 resources; that count must not be presented as146 available Epic APIs.
+This is implemented **standards-client reuse with an Epic-facing entry point**, not a claim that every Epic organization/resource/search is supported, an Epic proprietary API, a live sandbox acceptance result or a purchased/registered application. Site configuration, granted scopes, application registration and API/resource support remain external. No endpoint guess, patient discovery, account sign-in, hospital connection or chart write was performed during development. Schema types cover all 146 R4 resources; that count must not be presented as146 available Epic APIs.
 
 Read/search/version/history retain native resource fields, full Bundles, included resources/outcomes, extensions, report links, device/capture context and exact JSON text. A tenant's CapabilityStatement and actual permitted request determine availability. The common patient-bound observation getters require explicit codes and validate patient references; they do not transform clinical records into presumed live sensor streams or resolve MRNs automatically. [.api and limits](FHIR.md).
 

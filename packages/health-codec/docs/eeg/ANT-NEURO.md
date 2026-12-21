@@ -1,5 +1,13 @@
 # ANT Neuro amplifier profiles
 
+<!-- guide navigation -->
+[All guides](../README.md) · [Drivers](../../src/integrations/README.md) · [Examples](../../examples/README.md) · [API reference](../api/API.md)
+
+**Driver setup** · [ANT Neuro EE-series](../../src/integrations/ant-neuro/README.md)
+
+**External resources** · [BrainFlow boards](https://brainflow.readthedocs.io/en/stable/SupportedBoards.html) · [Board implementation](https://github.com/brainflow-dev/brainflow/blob/5.23.0/src/board_controller/ant_neuro/ant_neuro.cpp)
+<!-- end guide navigation -->
+
 Fourteen explicit EE-series models use `health-codec-node/profiles`, the
 independent BoardController ABI and an isolated native process. Each profile
 exposes only EEG/EMG fields present in that model's actual descriptor; additional
@@ -28,7 +36,7 @@ try {
 }
 ```
 
-The audited native version is5.23, required by these new profiles. A live
+The audited native version is 5.23, required by these new profiles. A live
 serial selector is required unless the host explicitly opts into
 `allowDiscovery:true`. The SDK matches the model's amplifier name and optional
 serial; no generic amplifier substitution is added. Host source IDs remain
@@ -36,20 +44,20 @@ routing/authorization context, not authenticated amplifier identity.
 
 | Profile suffix (`ant-neuro-ee-…`) | Board ID | Default SDK rate | Common readings |
 | --- | --- | --- | --- |
-|410|24|2000Hz|EMG only|
-|411|25|2000Hz|EEG only|
-|430|26|512Hz|EEG only|
-|211|27|2000Hz|EEG only|
-|212|28|2000Hz|EEG only|
-|213|29|2000Hz|EEG only|
-|214|30|2000Hz|EEG and EMG|
-|215|31|2000Hz|EEG and EMG|
-|221|32|16000Hz|EEG only|
-|222|33|16000Hz|EEG only|
-|223|34|16000Hz|EEG and EMG|
-|224|35|16000Hz|EEG only|
-|225|36|16000Hz|EEG and EMG|
-|511|51|4096Hz|EEG and EMG|
+| 410 | 24 | 2000 Hz | EMG only |
+| 411 | 25 | 2000 Hz | EEG only |
+| 430 | 26 | 512 Hz | EEG only |
+| 211 | 27 | 2000 Hz | EEG only |
+| 212 | 28 | 2000 Hz | EEG only |
+| 213 | 29 | 2000 Hz | EEG only |
+| 214 | 30 | 2000 Hz | EEG and EMG |
+| 215 | 31 | 2000 Hz | EEG and EMG |
+| 221 | 32 | 16000 Hz | EEG only |
+| 222 | 33 | 16000 Hz | EEG only |
+| 223 | 34 | 16000 Hz | EEG and EMG |
+| 224 | 35 | 16000 Hz | EEG only |
+| 225 | 36 | 16000 Hz | EEG and EMG |
+| 511 | 51 | 4096 Hz | EEG and EMG |
 
 Complete row counts, channel indices and additional native fields are recorded
 per model in the [machine inventory](../../evidence/coverage/medical-profiles-coverage.json); they are

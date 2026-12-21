@@ -2,9 +2,11 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#biosignals-and-biofeedback) · [API reference and types](#api-reference-and-types) · [Guide](../../../docs/biofeedback/SHIMMER.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
+[All drivers](../README.md) / [Biosignals and biofeedback](../README.md#biosignals-and-biofeedback) · [Detailed guide](../../../docs/biofeedback/SHIMMER.md) · [API reference and types](#api-reference-and-types)
 
 **Collect heart, motion or skin conductance samples.** Use BrainFlow for Shimmer3 or supply a compatible SDK connection for your model.
+
+**External resources** · [BrainFlow boards](https://brainflow.readthedocs.io/en/stable/SupportedBoards.html) · [Board implementation](https://github.com/brainflow-dev/brainflow/blob/5.23.0/src/board_controller/shimmer/shimmer3.cpp)
 
 <details>
 <summary>Supported formats and testing limits</summary>
@@ -12,6 +14,8 @@
 Shimmer3 BrainFlow or supplied3/3R SDK over Bluetooth/serial
 
 Actual native playback and host adapter checked. Physical3/3R, Verisense, dock and independent wire acceptance remain separate.
+
+[Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 </details>
 
@@ -800,3 +804,5 @@ type Listener = ReturnType<Device['subscribe']>;
 ~~~
 
 </details>
+
+[Back to Biosignals and biofeedback](../README.md#biosignals-and-biofeedback) · [Device API](../../../docs/api/API.md) · [All guides](../../../docs/README.md)

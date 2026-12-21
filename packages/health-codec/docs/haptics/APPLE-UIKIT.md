@@ -1,8 +1,12 @@
 # UIKit feedback
 
+<!-- guide navigation -->
+[All guides](../README.md) · [Drivers](../../src/integrations/README.md) · [Examples](../../examples/README.md) · [API reference](../api/API.md)
+<!-- end guide navigation -->
+
 ![Apple feedback](../../assets/icons/apple-haptics.svg)
 
-Priority 10, Apple haptics **selected source baseline complete;native acceptance pending**. This independently selected route provides typed impact, notification, selection and canvas feedback through an optional native host. JavaScript contracts and Swift source are implemented; actual UIKit SDK compilation and physical output remain unverified. Native build/device acceptance is priority 1, last.
+Priority 10, Apple haptics **selected source baseline complete; native acceptance pending**. This independently selected route provides typed impact, notification, selection and canvas feedback through an optional native host. JavaScript contracts and Swift source are implemented; actual UIKit SDK compilation and physical output remain unverified. Native build/device acceptance is priority 1, last.
 
 ```ts
 import {
@@ -74,4 +78,4 @@ The host restricts exact allowed main-frame origins, checks the visible active U
 
 Validation uses labeled protocol fixtures, strict consumer declarations, actual browser module-worker execution and an offline core-only package installation. These checks establish JavaScript contracts and packaging, not a UIKit simulator or native hardware result. UIKit build, UIView/scene interaction, user settings, latency and physical/Pencil output remain unverified.
 
-[Apple source review](APPLE-FINAL.md) is complete. Native SDK builds and physical acceptance remain priority1,last.
+[Apple source review](APPLE-FINAL.md) is complete. Native SDK builds and physical acceptance remain priority 1, last.

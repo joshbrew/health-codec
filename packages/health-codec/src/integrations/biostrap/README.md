@@ -2,9 +2,11 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#watches-and-rings) · [API reference and types](#api-reference-and-types) · [Guide](../../../docs/wearables/BIOSTRAP.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
+[All drivers](../README.md) / [Watches and rings](../README.md#watches-and-rings) · [Detailed guide](../../../docs/wearables/BIOSTRAP.md) · [API reference and types](#api-reference-and-types)
 
 **Review sleep, activity and heart rate from synced sessions.** Use a permitted Biostrap account or a supported export. Access to raw signals depends on your plan.
+
+**External resources** · [Sensor Bio developer portal](https://developers.sensorbio.com/) · [Partnerships](https://biostrap.com/partnerships/)
 
 <details>
 <summary>Supported formats and testing limits</summary>
@@ -12,6 +14,8 @@
 Biostrap/Sensor Bio REST, OAuth/org access and selected exports
 
 Synthetic/SQLite and actual HTTP/2 loopback evidence. Current account entitlements and newer raw-device exports pending.
+
+[Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 </details>
 
@@ -238,7 +242,7 @@ Refresh supports rotating or omitted refresh tokens. The core persists a replace
 [biostrap-coverage.json](../../../evidence/coverage/biostrap-coverage.json) accounts for all **33 current operations / 33 paths**, **97 current schemas / 344 property entries**, the historical **25 paths / 90 schemas**, source checksums, date/device restrictions, source conflicts and excluded writes. `biostrapReads` exports fixed metadata; `api.read(operation, parameters)` provides all **21 JSON reads**, including two explicitly gated retired reads. Parameter names, scalar enums, bounds and declarations are available without a runtime schema compiler.
 
 | Area | Client tree / data preserved |
-|---|---|
+| --- | --- |
 | User | `user()` / `identity()`: native profile, goals, exact ID, centimetres/kilograms and future fields |
 | Devices | `devices()`: device type, battery, last upload/battery timestamps and source offset |
 | Biometrics | `biometrics(lastTimestamp,limit)`: HR, rMSSD HRV, SpO₂, respiration, source state and optional licensed arterial/peripheral metrics |
@@ -414,3 +418,5 @@ type Readings = import('health-codec/api').HealthBatchResult<
 
 type Native = Device['api'];
 ~~~
+
+[Back to Watches and rings](../README.md#watches-and-rings) · [Device API](../../../docs/api/API.md) · [All guides](../../../docs/README.md)

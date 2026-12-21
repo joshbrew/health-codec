@@ -1,5 +1,23 @@
 # GE / Datex selected baseline: final audit
 
+<!-- guide navigation -->
+[All guides](../README.md) · [Drivers](../../src/integrations/README.md) · [Examples](../../examples/README.md) · [API reference](../api/API.md)
+
+**Driver setup** · [GE / Datex native observations and reviewed serial sessions](../../src/integrations/ge-datex/README.md)
+
+**External resources** · [GE patient monitoring](https://www.gehealthcare.com/en-us/products/patient-monitoring/patient-monitors/carescape-platform) · [Interface reference](https://documents.cdn.ifixit.com/hjJOlVXkL1qSMdTU.pdf)
+
+<details>
+<summary>On this page</summary>
+
+- [Model and source disposition](#model-and-source-disposition)
+- [Native data and long-window behavior](#native-data-and-long-window-behavior)
+- [Cleanup and supervision changes](#cleanup-and-supervision-changes)
+- [Validation and follow-ups](#validation-and-follow-ups)
+
+</details>
+<!-- end guide navigation -->
+
 The selected **earlier DRI software baseline is 3/3 complete**: passive wire
 decoding, typed common/native access, and explicit reviewed active request/stop
 sessions with the final resource audit. This completion describes the library's

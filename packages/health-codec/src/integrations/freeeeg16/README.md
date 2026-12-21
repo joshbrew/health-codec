@@ -2,9 +2,11 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#eeg-and-brain-interfaces) · [API reference and types](#api-reference-and-types) · [Guide](../../../docs/sensors/DEVICE-PROFILES.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
+[All drivers](../README.md) / [EEG and brain interfaces](../README.md#eeg-and-brain-interfaces) · [Detailed guide](../../../docs/sensors/DEVICE-PROFILES.md) · [API reference and types](#api-reference-and-types)
 
 **Collect 16 EEG channels over Bluetooth or serial.** Choose the connection the board is using and match the 16-channel packet layout.
+
+**External resources** · [Packet examples](https://github.com/joshbrew/device-decoder)
 
 <details>
 <summary>Supported formats and testing limits</summary>
@@ -12,6 +14,8 @@
 16-channel BLE or serial worker
 
 Independent frame/profile implementation. Physical transport, firmware and calibration pending.
+
+[Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 </details>
 
@@ -667,3 +671,5 @@ type NextBatch = Awaited<ReturnType<Recorder['getBatch']>>;
 ~~~
 
 </details>
+
+[Back to EEG and brain interfaces](../README.md#eeg-and-brain-interfaces) · [Device API](../../../docs/api/API.md) · [All guides](../../../docs/README.md)

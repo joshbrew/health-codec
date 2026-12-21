@@ -1,5 +1,22 @@
 # Garmin Business: account linking and controls
 
+<!-- guide navigation -->
+[All guides](../README.md) · [Drivers](../../src/integrations/README.md) · [Examples](../../examples/README.md) · [API reference](../api/API.md)
+
+<details>
+<summary>On this page</summary>
+
+- [Setup](#setup)
+- [Public wire contract](#public-wire-contract)
+- [Expiry and durable rotation](#expiry-and-durable-rotation)
+- [Permissions and records](#permissions-and-records)
+- [Explicit upstream disconnect](#explicit-upstream-disconnect)
+- [Coverage gates and remaining work](#coverage-gates-and-remaining-work)
+- [Validation](#validation)
+
+</details>
+<!-- end guide navigation -->
+
 Independent module: `health-codec/cloud/garmin/business`. This increment implements
 the public OAuth/account-control contract, not Garmin Business sensor ingestion.
 There are two stored metrics: `account` and `permissions`. Full health/activity

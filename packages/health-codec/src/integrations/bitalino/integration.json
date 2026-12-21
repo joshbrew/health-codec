@@ -5,6 +5,10 @@
   "kind": "integration",
   "guide": "../../../docs/biofeedback/BITALINO.md",
   "quickStart": {"task":"Compare heart and muscle signals from two inputs","needs":"Open the serial connection and match the sensor sockets to the channels in the example."},
+  "resources": {
+    "BITalino implementation": "https://github.com/BITalinoWorld/revolution-python-api/tree/7128b3bab800e1143991679b57a0b4fe74fea0ba",
+    "Bluetooth serial": "https://developer.chrome.com/docs/capabilities/serial/bluetooth-serial"
+  },
   "routes": [
     {
       "kind": "serial",

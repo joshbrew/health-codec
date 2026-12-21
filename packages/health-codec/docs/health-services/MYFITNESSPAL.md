@@ -1,5 +1,26 @@
 # MyFitnessPal v2
 
+<!-- guide navigation -->
+[All guides](../README.md) · [Drivers](../../src/integrations/README.md) · [Examples](../../examples/README.md) · [API reference](../api/API.md)
+
+**Driver setup** · [myfitnesspal](../../src/integrations/myfitnesspal/README.md)
+
+**External resources** · [API docs](https://myfitnesspalapi.com/docs/) · [Authentication](https://myfitnesspalapi.com/docs/user-authentication/)
+
+<details>
+<summary>On this page</summary>
+
+- [Access](#access)
+- [Typed expected outputs](#typed-expected-outputs)
+- [Complete read surface](#complete-read-surface)
+- [Efficient polling and raw storage](#efficient-polling-and-raw-storage)
+- [Explicit controls and unverified callbacks](#explicit-controls-and-unverified-callbacks)
+- [Premium file exports](#premium-file-exports)
+- [Validation](#validation)
+
+</details>
+<!-- end guide navigation -->
+
 Independent existing-partner client/provider in `health-codec/cloud/myfitnesspal`, explicit account/subscription helpers in `health-codec/cloud/myfitnesspal-admin`, and local export readers/workers in `health-codec/files/myfitnesspal`. Reviewed 2026-10-21. [Audit](../../evidence/coverage/myfitnesspal-coverage.json): 77 indexed reference pages, 19 method/path operations, 20 logical operations, nine reads, five polling branches, 13 published models/80 fields, and three CSV categories.
 
 ## Access

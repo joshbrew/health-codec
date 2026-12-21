@@ -2,9 +2,11 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#gaze-and-motion) · [API reference and types](#api-reference-and-types) · [Guide](../../../docs/motion/XSENS.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
+[All drivers](../README.md) / [Gaze and motion](../README.md#gaze-and-motion) · [Detailed guide](../../../docs/motion/XSENS.md) · [API reference and types](#api-reference-and-types)
 
 **Read motion frames from an MVN session.** Enable the supported MXTP12 output and choose the receiving network port.
+
+**External resources** · [Xsens network protocol](https://www.xsens.com/hubfs/Downloads/Manuals/MVN_real-time_network_streaming_protocol_specification.pdf)
 
 <details>
 <summary>Supported formats and testing limits</summary>
@@ -12,6 +14,8 @@
 Selected MVN MXTP12 UDP stream
 
 Independent fragments, native clocks and passive worker/HTTP proof. Actual MVN/runtime/hardware acceptance pending.
+
+[Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 </details>
 
@@ -488,7 +492,7 @@ Only the explicitly selected getters appear in completion/capabilities. Every re
 
 Motion batches retain time code, sample counter, fragment index/final flag and `completeness:'datagram-only'`. Each vector retains XYZ order, segment ID, `finite` flag, `unit:'native-unspecified'` and sensor-local versus segment-global frame. These are different measurements: segment-global acceleration is not automatically equated to local sensor acceleration or free acceleration. The entire tracker data, including free acceleration and orientation, remains accessible in `raw.packet.data` and activity.
 
-Native quaternions retain real,i,j,k order and original magnitudes/signs. No quaternion normalization, radian/degree conversion, coordinate rotation, parent/child transform, skeleton solving, anthropometric calibration or Unity retargeting is performed. The older protocol PDF and newer manual disagree on position units and some record layouts. This boundary leaves physical units unspecified and preserves the exact source values. Header body/prop/finger counts are retained as declarations; no segment name, prop/finger mapping or anatomical topology is inferred from them. Unity's relative positions/order/handedness remain separate from ordinary quaternion pose.
+Native quaternions retain real, i, j, k order and original magnitudes/signs. No quaternion normalization, radian/degree conversion, coordinate rotation, parent/child transform, skeleton solving, anthropometric calibration or Unity retargeting is performed. The older protocol PDF and newer manual disagree on position units and some record layouts. This boundary leaves physical units unspecified and preserves the exact source values. Header body/prop/finger counts are retained as declarations; no segment name, prop/finger mapping or anatomical topology is inferred from them. Unity's relative positions/order/handedness remain separate from ordinary quaternion pose.
 
 Native nonfinite float values and signed zero survive with `finite:false` on their affected record. They are not replaced with zero, interpolated or hidden. Native raw bytes preserve IEEE32 payload bits even when JavaScript represents several native NaN encodings as NaN. Parsed headers, records, vectors and containers are frozen. `raw.packet.raw` is a newly owned byte snapshot, including reserved/unknown bytes; callers should treat that byte array as read-only when sharing it.
 
@@ -500,18 +504,18 @@ The single checked input profile is `mvn2019-cpp68`: modern24-byte MXTP headers 
 
 | Type | Native layout | Bytes per item / payload |
 | --- | --- | --- |
-|01|Segment ID,position XYZ,Euler XYZ|28/item|
-|02|Segment ID,position XYZ,quaternion real/i/j/k|32/item|
-|03|Point ID,position XYZ|16/item|
-|05|Unity segment ID,position XYZ,quaternion|32/item|
-|12|Signed32 byte length followed by UTF8 tag text|Variable|
-|13|Segment count,names/origins,point count,IDs/names/flags/positions|Variable|
-|20|Parent/child point IDs,joint XYZ rotations|20/item|
-|21|Segment ID,position,velocity,acceleration XYZ|40/item|
-|22|Segment ID,quaternion,angular velocity/acceleration XYZ|44/item|
-|23|Segment ID,quaternion,free/local acceleration,local gyro,local magnetic XYZ|68/item|
-|24|Center-of-mass position XYZ|12/payload|
-|25|Signed32 byte length and `HH:MM:SS.mmm` string|16/payload|
+| 01 | Segment ID, position XYZ, Euler XYZ | 28/item |
+| 02 | Segment ID, position XYZ, quaternion real/i/j/k | 32/item |
+| 03 | Point ID, position XYZ | 16/item |
+| 05 | Unity segment ID, position XYZ, quaternion | 32/item |
+| 12 | Signed 32 byte length followed by UTF8 tag text | Variable |
+| 13 | Segment count, names/origins, point count, IDs/names/flags/positions | Variable |
+| 20 | Parent/child point IDs, joint XYZ rotations | 20/item |
+| 21 | Segment ID, position, velocity, acceleration XYZ | 40/item |
+| 22 | Segment ID, quaternion, angular velocity/acceleration XYZ | 44/item |
+| 23 | Segment ID, quaternion, free/local acceleration, local gyro, local magnetic XYZ | 68/item |
+| 24 | Center-of-mass position XYZ | 12/payload |
+| 25 | Signed 32 byte length and `HH:MM:SS.mmm` string | 16/payload |
 
 The PDF's older44-byte type23 and the pinned C++68-byte type23 are incompatible. The selected profile implements the latter, with no automatic fallback. Type13 follows the PDF's full segment-count/point-count structure; undocumented signed sentinel/omitted-count variants fail rather than being guessed. Type24 accepts only the audited12-byte form; newer extended payloads need their own verified contract. Raw type05 IDs remain original; no ordinary-pose segment map is reused. These limitations are tracked in [coverage](../../../evidence/coverage/xsens-coverage.json).
 
@@ -537,23 +541,23 @@ Native tools use only `.api`: common handles expose `suit.api.connection().read(
 
 ## Clocks, fragments and resource bounds
 
-Header time codes remain unsigned32 elapsed recording milliseconds, tagged `mvn-recording-milliseconds-no-utc`. A clock ID includes the explicit host connection/device and native character. Repeated,backwards,wrapped/reset time codes and sample counters remain original. The sample counter is not a sample time or proof of missing network data: the sender may deliberately skip frames. Host receipt time remains separate. No UTC/drift/transport-delay correction, inferred sample rate or reset epoch is added.
+Header time codes remain unsigned 32 elapsed recording milliseconds, tagged `mvn-recording-milliseconds-no-utc`. A clock ID includes the explicit host connection/device and native character. Repeated, backwards, wrapped/reset time codes and sample counters remain original. The sample counter is not a sample time or proof of missing network data: the sender may deliberately skip frames. Host receipt time remains separate. No UTC/drift/transport-delay correction, inferred sample rate or reset epoch is added.
 
-The datagram-counter high bit is the final-fragment flag; the lower7bits are the index. Each decoded reading is **one datagram**. Receiving a final fragment does not prove earlier fragments arrived. There is no implicit frame assembly,deduplication,reordering,loss interpolation or cross-type synchronization. Do not treat successive getter results as a simultaneous pose/IMU sample; use a native packet's complete fields for measurements it actually contains.
+The datagram-counter high bit is the final-fragment flag; the lower7 bits are the index. Each decoded reading is **one datagram**. Receiving a final fragment does not prove earlier fragments arrived. There is no implicit frame assembly, deduplication, reordering, loss interpolation or cross-type synchronization. Do not treat successive getter results as a simultaneous pose/IMU sample; use a native packet's complete fields for measurements it actually contains.
 
-Defaults: one datagram65,507bytes maximum; string8,192bytes; scaling4,096items; native whole-open/read deadline15seconds (maximum300seconds); close deadline2seconds (maximum30seconds). Limits are validated before acquisition. Packet size/count,UTF8,field boundaries and exact payload consumption are checked. Strings/counts cannot trigger unbounded allocation. The shared feed owns one reader, tracks pending native operations, closes late arrivals after cancellation, and fences an unsettled transport from reuse.
+Defaults: one datagram65,507 bytes maximum; string8,192 bytes; scaling4,096items; native whole-open/read deadline15 seconds (maximum 300 seconds); close deadline2 seconds (maximum 30 seconds). Limits are validated before acquisition. Packet size/count, UTF8, field boundaries and exact payload consumption are checked. Strings/counts cannot trigger unbounded allocation. The shared feed owns one reader, tracks pending native operations, closes late arrivals after cancellation, and fences an unsettled transport from reuse.
 
-The Node receiver defaults to a256-datagram/1MiB fixed-capacity ring (max4,096/16MiB). Enqueue/dequeue are constant time and released slots lose their payload references. A selected-peer oversized packet or ring overflow closes visibly, clears retained bytes and returns a capacity failure. No silent eviction or network backpressure claim is made. UDP kernel/network loss remains outside this application bound. Unrelated peers are counted and filtered before parsing. Disconnect clears read deadlines,rings and the owned socket; its report separates socket acknowledgment from upstream acquisition. `nativeAcquisitionStopped:false` remains explicit because closing a passive listener cannot stop the suit/application.
+The Node receiver defaults to a256-datagram/1 MiB fixed-capacity ring (max 4,096/16 MiB). Enqueue/dequeue are constant time and released slots lose their payload references. A selected-peer oversized packet or ring overflow closes visibly, clears retained bytes and returns a capacity failure. No silent eviction or network backpressure claim is made. UDP kernel/network loss remains outside this application bound. Unrelated peers are counted and filtered before parsing. Disconnect clears read deadlines, rings and the owned socket; its report separates socket acknowledgment from upstream acquisition. `nativeAcquisitionStopped:false` remains explicit because closing a passive listener cannot stop the suit/application.
 
-RPC/HTTP/socket applications reuse the existing [server](../../../docs/api/SERVER.md), request handlers and authorization/source ownership. Register `mvnUdpDevice` in a host device-module and use `startHealthDemoWorker`; UDP receipt,decoding and common reads then run in that acquisition worker. Browsers have no native UDP socket in this implementation; use an explicitly supplied host feed or the existing authenticated browser client. No parallel gateway or MVN-specific HTTP server is shipped.
+RPC/HTTP/socket applications reuse the existing [server](../../../docs/api/SERVER.md), request handlers and authorization/source ownership. Register `mvnUdpDevice` in a host device-module and use `startHealthDemoWorker`; UDP receipt, decoding and common reads then run in that acquisition worker. Browsers have no native UDP socket in this implementation; use an explicitly supplied host feed or the existing authenticated browser client. No parallel gateway or MVN-specific HTTP server is shipped.
 
 ## Sources and validation
 
-Primary references: [MV0305P Revision N protocol specification](https://www.xsens.com/hubfs/Downloads/Manuals/MVN_real-time_network_streaming_protocol_specification.pdf), [2025 vendor manual](https://www.movella.com/hubfs/User_Manual_Xsens%202025.pdf), and [vendor-owned ROS2 SDK source](https://github.com/xsens/xsens_mvn_ros2/tree/eaddae59d4a37a9e6a4dc4788bfd9336af2637b4/src/deps/xsens_mvn_sdk). Exact source blobs are listed in the coverage report. The implementation is original; no vendor SDK,PDF,ROS implementation or binary is redistributed. In particular,the parser preserves quaternion floats rather than adopting the reference parser's degree-conversion step.
+Primary references: [MV0305P Revision N protocol specification](https://www.xsens.com/hubfs/Downloads/Manuals/MVN_real-time_network_streaming_protocol_specification.pdf), [2025 vendor manual](https://www.movella.com/hubfs/User_Manual_Xsens%202025.pdf), and [vendor-owned ROS2 SDK source](https://github.com/xsens/xsens_mvn_ros2/tree/eaddae59d4a37a9e6a4dc4788bfd9336af2637b4/src/deps/xsens_mvn_sdk). Exact source blobs are listed in the coverage report. The implementation is original; no vendor SDK, PDF, ROS implementation or binary is redistributed. In particular, the parser preserves quaternion floats rather than adopting the reference parser's degree-conversion step.
 
-The28 new focused tests cover all12 layouts,38 independently generated Python struct vectors,ownership across the EmotiBit/MVN boundary,malformed/truncated/oversized packets,raw float bits,metadata,partial counters,late opening/forced cleanup and the selected common types. Actual loopback UDP,ring wrapping/overflow and authenticated worker HTTP are exercised,including NaN payload bits,signed zero,infinity and partial fragments through the wire codec. An actual browser module worker decodes all38 vectors and runs the common getters. Public consumer type checks and dependency-isolated installed-package proofs cover both imports and cross-vendor feed ownership. Another79 existing EmotiBit native/OSC/UDP/Wi-Fi/server checks pass after the lifecycle/transport extraction;the full suite was not rerun.
+The 28 new focused tests cover all 12 layouts, 38 independently generated Python struct vectors, ownership across the EmotiBit/MVN boundary, malformed/truncated/oversized packets, raw float bits, metadata, partial counters, late opening/forced cleanup and the selected common types. Actual loopback UDP, ring wrapping/overflow and authenticated worker HTTP are exercised, including NaN payload bits, signed zero, infinity and partial fragments through the wire codec. An actual browser module worker decodes all 38 vectors and runs the common getters. Public consumer type checks and dependency-isolated installed-package proofs cover both imports and cross-vendor feed ownership. Another 79 existing EmotiBit native/OSC/UDP/Wi-Fi/server checks pass after the lifecycle/transport extraction; the full suite was not rerun.
 
-Physical suits,current sender versions/network configurations,licensed live/playback behavior and sustained acquisition acceptance remain untested. Direct XME/MTi/DOT access,TCP framing,MVNX/MVNB exports,complete skeleton assembly and additional control/log formats need separate verified implementations.
+Physical suits, current sender versions/network configurations, licensed live/playback behavior and sustained acquisition acceptance remain untested. Direct XME/MTi/DOT access, TCP framing, MVNX/MVNB exports, complete skeleton assembly and additional control/log formats need separate verified implementations.
 
 <!-- generated API reference -->
 
@@ -655,3 +659,5 @@ type Listener = ReturnType<Device['subscribe']>;
 ~~~
 
 </details>
+
+[Back to Gaze and motion](../README.md#gaze-and-motion) · [Device API](../../../docs/api/API.md) · [All guides](../../../docs/README.md)

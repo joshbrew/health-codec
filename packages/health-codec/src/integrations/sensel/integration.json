@@ -5,6 +5,9 @@
   "kind": "integration",
   "guide": "../../../docs/motion/SENSEL.md",
   "quickStart": {"task":"Read touch positions and pressure across a Morph surface","needs":"Select its serial port and choose contact data or complete force frames."},
+  "resources": {
+    "Sensel API": "https://github.com/sensel/sensel-api/tree/ad66eab0abff1e64cf334f4bf62b87750edf0dd8"
+  },
   "routes": [
     {
       "kind": "serial",

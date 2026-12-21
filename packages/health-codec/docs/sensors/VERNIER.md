@@ -1,5 +1,28 @@
 # Vernier Go Direct
 
+<!-- guide navigation -->
+[All guides](../README.md) · [Drivers](../../src/integrations/README.md) · [Examples](../../examples/README.md) · [API reference](../api/API.md)
+
+**Driver setup** · [Vernier Go Direct](../../src/integrations/vernier/README.md)
+
+**External resources** · [Go Direct JavaScript](https://github.com/VernierST/godirect-js/tree/800400ad0beddc567ce3686db70db13e9afddad5) · [Python library](https://github.com/VernierST/godirect-py/tree/08752828a243984442c3ae6a545fd4d6e4f0b2b3)
+
+<details>
+<summary>On this page</summary>
+
+- [Sources and implementation boundary](#sources-and-implementation-boundary)
+- [Minimal common workflow](#minimal-common-workflow)
+- [Inspect first or manage acquisition directly](#inspect-first-or-manage-acquisition-directly)
+- [Native commands and expected replies](#native-commands-and-expected-replies)
+- [Sensor metadata](#sensor-metadata)
+- [Measurements, clocks, events and raw data](#measurements-clocks-events-and-raw-data)
+- [Transport and compute](#transport-and-compute)
+- [Cleanup and hosting](#cleanup-and-hosting)
+- [Validation and remaining coverage](#validation-and-remaining-coverage)
+
+</details>
+<!-- end guide navigation -->
+
 Import `health-codec/local/vernier`. This independent JavaScript implementation covers the ten commands and six numeric measurement layouts exposed by the audited Go Direct libraries. It discovers all available channel numbers, preserves native metadata and protocol packets, and supplies familiar typed getters through an explicit application channel map. Bluetooth uses structural Web Bluetooth or the existing Capacitor BLE adapter. USB uses **WebHID**, not WebUSB. No Vernier SDK, Python, HID native binding or Bluetooth backend is imported or downloaded.
 
 This is a selected protocol implementation, not physical acceptance of every Go Direct model. The manufacturer excludes Go Direct spectrometers from its public coding library. Vernier describes these products as educational instruments; this integration does not establish diagnostic device compatibility. Radio/USB permissions, model/firmware behavior, actual report descriptors, source timing and sustained throughput still need hardware validation.
@@ -153,7 +176,7 @@ The shared HID port handles opening, owned buffers, queueing, deadlines and quar
 
 Native decoding uses a fixed 255-byte scratch buffer and linear copying, with at most 65536 input bytes accepted per callback. It never concatenates the entire growing stream per fragment. A single event-driven waiter wakes on a notification/report; no write-queue interval, empty-read timer, per-sample worker or unbounded sample history is created. Existing acquisition/server workers can isolate host transport and backend work; the browser worker proof validates the codec/common workflow without claiming permission to pair from a worker.
 
-Options bound native queue count (`maxQueuedPackets`, default 128, 1–4096), estimated retained bytes (`maxQueuedBytes`, default 1MiB, 1024–64MiB), whole setup/native-operation deadline (`timeoutMs`, default 15000, 1–300000) and cleanup wait (`closeTimeoutMs`, default 2000, 1–30000). Queued bytes conservatively include raw/decoded objects rather than an exact VM heap measurement. Exceeding a bound closes visibly; there is no silent drop, automatic reconnect or fabricated recovery sample. Configure common API/server read deadlines separately for slow sensors.
+Options bound native queue count (`maxQueuedPackets`, default 128, 1–4096), estimated retained bytes (`maxQueuedBytes`, default 1 MiB, 1024–64 MiB), whole setup/native-operation deadline (`timeoutMs`, default 15000, 1–300000) and cleanup wait (`closeTimeoutMs`, default 2000, 1–30000). Queued bytes conservatively include raw/decoded objects rather than an exact VM heap measurement. Exceeding a bound closes visibly; there is no silent drop, automatic reconnect or fabricated recovery sample. Configure common API/server read deadlines separately for slow sensors.
 
 ## Cleanup and hosting
 

@@ -1,5 +1,21 @@
 # Open-LIFU read-only serial access
 
+<!-- guide navigation -->
+[All guides](../README.md) · [Drivers](../../src/integrations/README.md) · [Examples](../../examples/README.md) · [API reference](../api/API.md)
+
+<details>
+<summary>On this page</summary>
+
+- [Browser setup and common getters](#browser-setup-and-common-getters)
+- [Native queries and callbacks](#native-queries-and-callbacks)
+- [Selected read surface](#selected-read-surface)
+- [Correlation, limits and lifetime](#correlation-limits-and-lifetime)
+- [Workers and optional gateway](#workers-and-optional-gateway)
+- [Evidence and next work](#evidence-and-next-work)
+
+</details>
+<!-- end guide navigation -->
+
 <img src="../../assets/icons/serial.svg" width="28" height="28" alt="Serial protocol">
 
 **Priority 9 / ultrasound / Open-LIFU: selected baseline 3/3 complete.** Native queries, common getters, awaited callbacks, browser-worker and optional authenticated HTTP composition are implemented. [Packet layouts](OPENLIFU.md) · [owned folder](../../src/integrations/openlifu/README.md) · [source pins](../../src/integrations/openlifu/source.json) · [receipt](../../evidence/audits/openlifu-step2-audit.json).
@@ -155,4 +171,4 @@ Twenty new session tests cover every query combination, selectors, common/native
 
 Browser-worker, authenticated worker HTTP/TCP and offline core-only install proofs pass. Another 120 focused shared-owner regressions cover Nonin, Masimo, Moxy, Moticon and Neuroelectrics. Physical USB/UART, firmware, routing and operator/site acceptance remain priority 1, last.
 
-**Step 3/3 is complete:** see [native exports](OPENLIFU-EXPORTS.md) and [final scope/evidence](OPENLIFU-AUDIT.md). Planning/simulation runtimes,unparsed binary payloads and unreviewed actuation remain separate.
+**Step 3/3 is complete:** see [native exports](OPENLIFU-EXPORTS.md) and [final scope/evidence](OPENLIFU-AUDIT.md). Planning/simulation runtimes, unparsed binary payloads and unreviewed actuation remain separate.

@@ -1,6 +1,21 @@
 # ER3 / Lepod direct monitor sessions
 
-[Concrete ECG/monitor model bindings](../ecg/VIATOM-ECG-MODELS.md) add required serial/branch/firmware identity pins and literal17-model native/common hints over this same canonical engine. Group13 remains in progress for Pulsebit/HHM4 and the remaining audit.
+<!-- guide navigation -->
+[All guides](../../../README.md) · [Drivers](../../../../src/integrations/README.md) · [Examples](../../../../examples/README.md) · [API reference](../../../api/API.md)
+
+<details>
+<summary>On this page</summary>
+
+- [Minimal common handle](#minimal-common-handle)
+- [Explicit waveform interpretation](#explicit-waveform-interpretation)
+- [Native commands and downloads](#native-commands-and-downloads)
+- [Browser, mobile and server](#browser-mobile-and-server)
+- [Evidence and remaining scope](#evidence-and-remaining-scope)
+
+</details>
+<!-- end guide navigation -->
+
+[Concrete ECG/monitor model bindings](../ecg/VIATOM-ECG-MODELS.md) add required serial/branch/firmware identity pins and literal17-model native/common hints over this same canonical engine. Group 13 remains in progress for Pulsebit/HHM4 and the remaining audit.
 
 `health-codec/local/viatom` supports explicitly selected modern ER3/M12 and Lepod profiles through the same `viatomEcgDevice` / `createViatomEcg` used for [ER1/ER2](../ecg/VIATOM-ECG.md). No new factory, backend or SDK dependency is required. A granted Web Bluetooth/Capacitor-compatible facade or a trusted host byte-link supplies the transport. Marketing names never select a packet layout.
 
@@ -68,7 +83,7 @@ For ER3, omit `expectedCompressionType`; ER3 rejects that field. Lepod rejects a
 
 `wave.decoded` is null in preservation mode. Explicit decoding returns interleaved `Int16Array` native counts, `Uint8Array` invalid masks and native channel labels. `0x7fff` remains the original sentinel. Optional `documented-0.00244` or `sdk-0.00244140625` calibration produces separately tagged `Float64Array` millivolts; invalid/uncalibrated lanes become NaN. Four-lane auxiliary channels have no inferred ECG gain. There is no derived-lead expansion, smoothing or diagnostic interpretation.
 
-The documented nominal rate is 250Hz. Metadata `sampleRateHz` is null: Lepod's raw rate code has no inferred mapping and neither native index nor host receipt proves an acquisition clock. Raw indices, length words and sampling codes remain unchanged. Live outer timestamps are host receipt, never fabricated sensor UTC. Temperature retains source insertion state/raw hundredths; SpO2 retains native sensor status; respiration retains native unsigned rate. No physiological clamping or inferred validity is applied. Heart rate's common mask only marks native 0/65535, matching the existing family convention.
+The documented nominal rate is 250 Hz. Metadata `sampleRateHz` is null: Lepod's raw rate code has no inferred mapping and neither native index nor host receipt proves an acquisition clock. Raw indices, length words and sampling codes remain unchanged. Live outer timestamps are host receipt, never fabricated sensor UTC. Temperature retains source insertion state/raw hundredths; SpO2 retains native sensor status; respiration retains native unsigned rate. No physiological clamping or inferred validity is applied. Heart rate's common mask only marks native 0/65535, matching the existing family convention.
 
 ## Native commands and downloads
 
@@ -89,11 +104,11 @@ const file = await native.readFile(knownNativeFilename, { signal });
 | Read configuration | 09 | 09 |
 | Known-name file start/data/end | F2 / F3 / F4 | F2 / F3 / F4 |
 
-Startup subscribes and requests INFO only. The declared shared INFO layout uses packet length at31..32, serial length at37 and serial bytes at38, plus branch/firmware pins. Every explicit `getInfo()` refresh rechecks identity/pins. There is no older-layout fallback, serial-tail repair or cross-family autodetection. Mode accepts 1..4 bytes as one unsigned little-endian integer and retains the full frame; unknown numeric modes remain visible. Configuration remains raw because its stable field schema has not been established. Requests use normal modulo255 sequences starting at0; ER2's special fixed file sequence0 does not apply here.
+Startup subscribes and requests INFO only. The declared shared INFO layout uses packet length at 31..32, serial length at 37 and serial bytes at 38, plus branch/firmware pins. Every explicit `getInfo()` refresh rechecks identity/pins. There is no older-layout fallback, serial-tail repair or cross-family autodetection. Mode accepts 1..4 bytes as one unsigned little-endian integer and retains the full frame; unknown numeric modes remain visible. Configuration remains raw because its stable field schema has not been established. Requests use normal modulo255 sequences starting at 0; ER2's special fixed file sequence0 does not apply here.
 
 There is deliberately **no `listFiles()` on monitor handles**. The audited SDK contains an ER3 F1 response parser, but its file-list method does nothing and no supported request workflow is established. Supply an exact filename obtained from an authorized, documented source. Do not guess filenames or enumerate a device.
 
-F2 sends the strict native ASCII name (1..16 bytes, padded to16) plus zero u32 offset; its reply declares file length. F3 requests absolute u32 offsets and retains exact response bytes. F4 acknowledgement is required before returning a successful completed download. Shared defaults are 4MiB, 8192 chunks and120s, with hard limits64MiB, 65536 chunks and3600s. Awaited `onChunk` callbacks provide backpressure, native offsets and full frames; file storage does not retain a redundant chunk history. No padding removal, recording-header interpretation or decompression is inferred.
+F2 sends the strict native ASCII name (1..16 bytes, padded to 16) plus zero u32 offset; its reply declares file length. F3 requests absolute u32 offsets and retains exact response bytes. F4 acknowledgement is required before returning a successful completed download. Shared defaults are 4 MiB, 8192 chunks and 120s, with hard limits64 MiB, 65536 chunks and 3600s. Awaited `onChunk` callbacks provide backpressure, native offsets and full frames; file storage does not retain a redundant chunk history. No padding removal, recording-header interpretation or decompression is inferred.
 
 Known usable-link failures attempt END for the owned transfer. Transport errors, abort or deadlines can prevent acknowledgement. `close().fileReadClosed` is null without a file attempt, true only after acknowledged END and false when uncertain. Cleanup uses the existing cross-family ownership and stable reentrant close lifecycle. Closing the data connection does not claim that physical measurement stopped. The [ER1/ER2 file/lifecycle guide](../ecg/VIATOM-ECG.md) describes the shared bounds and cleanup semantics.
 
@@ -107,8 +122,8 @@ Register the same `viatomEcgDevice(mapping, trustedOptions)` in `createDevices()
 
 Protocol facts were checked against the pinned [manufacturer demo and SDK archive](https://github.com/viatom-develop/LepuDemo/tree/c6b54051b44bf4cbc106d03477f252e7964a0b5c), including ER3/Lepod request builders, response dispatch and shared INFO parser. SDK1.3.9 SHA256: `a578425905179cf5433aa6c9323b77fe8b809e7ecd5acf91a13c81711f7cf966`. Bytecode was inspected with javap only in the excluded development folder. No SDK/vendor source or bytecode is installed, executed or redistributed.
 
-Fifteen new session tests cover commands, exact pins before acquisition, raw mode/config, common getters, preserved unknown waveform profiles, GATT facades, known-name file/END, policy snapshots, shared ownership, malformed replies and cancellation. Strict browser/Node type consumers, actual browser-module workers and authenticated acquisition-worker HTTP use synthetic peers. The codec's separate independent full-range signed16 vectors remain recorded in [coverage](../../../../evidence/coverage/viatom-coverage.json). These checks do not establish physical model/firmware, calibration, mobile permissions, native driver or sustained recovery acceptance.
+Fifteen new session tests cover commands, exact pins before acquisition, raw mode/config, common getters, preserved unknown waveform profiles, GATT facades, known-name file/END, policy snapshots, shared ownership, malformed replies and cancellation. Strict browser/Node type consumers, actual browser-module workers and authenticated acquisition-worker HTTP use synthetic peers. The codec's separate independent full-range signed 16 vectors remain recorded in [coverage](../../../../evidence/coverage/viatom-coverage.json). These checks do not establish physical model/firmware, calibration, mobile permissions, native driver or sustained recovery acceptance.
 
-Remaining: additional exact firmware/layouts and configuration fields, monitor file-list specifications, modern monitor/other ECG recording dialects, Checkme/PC-80B/other ECG routes, and physical/platform acceptance. Explicit [ER1/ER2 recording decoding](../ecg/VIATOM-ECG-RECORDINGS.md) is separate from these modern monitor profiles. The Wellue/Viatom target remains in progress in priority2; real-device/account acceptance stays priority1, last.
+Remaining: additional exact firmware/layouts and configuration fields, monitor file-list specifications, modern monitor/other ECG recording dialects, Checkme/PC-80B/other ECG routes, and physical/platform acceptance. Explicit [ER1/ER2 recording decoding](../ecg/VIATOM-ECG-RECORDINGS.md) is separate from these modern monitor profiles. The Wellue/Viatom target remains in progress in priority 2; real-device/account acceptance stays priority 1, last.
 
-ER3/Lepod now delegate A5 request/lifecycle to canonical `request-session.ts`,shared with ER1/ER2/BP2;monitor payload/INFO/compression/file policies remain here. Focused monitor/session/browser/HTTP regressions passed after extraction.
+ER3/Lepod now delegate A5 request/lifecycle to canonical `request-session.ts`, shared with ER1/ER2/BP2; monitor payload/INFO/compression/file policies remain here. Focused monitor/session/browser/HTTP regressions passed after extraction.

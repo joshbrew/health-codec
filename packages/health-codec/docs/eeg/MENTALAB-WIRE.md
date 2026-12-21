@@ -1,5 +1,19 @@
 # Mentalab raw packets and recordings
 
+<!-- guide navigation -->
+[All guides](../README.md) · [Drivers](../../src/integrations/README.md) · [Examples](../../examples/README.md) · [API reference](../api/API.md)
+
+<details>
+<summary>On this page</summary>
+
+- [A few lines to read a recording](#a-few-lines-to-read-a-recording)
+- [Passive host feeds](#passive-host-feeds)
+- [Expected packet and data shapes](#expected-packet-and-data-shapes)
+- [Bounds, resources and verification](#bounds-resources-and-verification)
+
+</details>
+<!-- end guide navigation -->
+
 `health-codec/local/mentalab/wire` adds an independent JavaScript decoder for the
 29 packet IDs in Mentalab's public ExplorePy source at
 [e0263d7](https://github.com/Mentalab-hub/explorepy/tree/e0263d7af468c85e9661d337a82b03a2a1646835).
@@ -140,23 +154,23 @@ The length field is little-endian and includes timestamp, body and trailer. Tota
 frame size is `4 + declaredPayloadBytes`; header size is `4 + timestampBytes`.
 The counter is a raw byte, not a reconstructed sample/loss sequence.
 
-| Packet IDs    | Kind and expected data                                                                                                                                      |
+| Packet IDs | Kind and expected data |
 | ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 144, 208      | ExG:4 channels ×33 samples, little-endian24-bit, status lane, 2.4V reference                                                                                |
-| 146, 150, 210 | ExG:8 ×16, little-endian24-bit, status lane, 2.4V                                                                                                           |
-| 62            | ExG:8 ×16, little-endian24-bit, status lane, 4.5V                                                                                                           |
-| 148           | ExG:32 ×4, little-endian24-bit, status lane, 2.4V                                                                                                           |
-| 151, 153, 152 | ExG:8/16/32 ×1, big-endian24-bit, no status lane, 2.4V                                                                                                      |
-| 13, 14        | Orientation:9 original signed 16-bit counts; scaled mg/mdps/mgauss axes; ID14 also float32 quaternion w/x/y/z                                               |
-| 19            | Environment:unsigned native temperature byte, light/battery counts, public lux/voltage formulas and empirical battery estimate                              |
-| 27            | Timestamp:original unsigned 64-bit host word; no time unit/UTC assertion is added                                                                           |
-| 96–100        | INFO:firmware word/source version text, exponent/rate, ADC mask; variant board/reserved/memory/speed/impedance/hypersync/time-command fields and extensions |
-| 192, 193      | Acknowledgment/status:opcode, original status byte, reserved and extension bytes; no command success interpretation yet                                     |
-| 195–197       | Calibration:every original slope/offset word pair, source factors and explicitly separate four-channel expansion                                            |
-| 194           | Button:original unsigned 16-bit code                                                                                                                        |
-| 177, 178      | Output/input trigger:original code, four prefix bytes and a 16-bit address word; that word is not a full MAC address                                        |
-| 199           | Version:exact bytes, nullable UTF8 text and explicit valid/invalid status                                                                                   |
-| Other IDs     | Opaque owned body bytes, header and trailer; no guessed schema                                                                                              |
+| 144, 208 | ExG:4 channels ×33 samples, little-endian24-bit, status lane, 2.4V reference |
+| 146, 150, 210 | ExG:8 ×16, little-endian24-bit, status lane, 2.4V |
+| 62 | ExG:8 ×16, little-endian24-bit, status lane, 4.5V |
+| 148 | ExG:32 ×4, little-endian24-bit, status lane, 2.4V |
+| 151, 153, 152 | ExG:8/16/32 ×1, big-endian24-bit, no status lane, 2.4V |
+| 13, 14 | Orientation:9 original signed 16-bit counts; scaled mg/mdps/mgauss axes; ID14 also float32 quaternion w/x/y/z |
+| 19 | Environment:unsigned native temperature byte, light/battery counts, public lux/voltage formulas and empirical battery estimate |
+| 27 | Timestamp:original unsigned 64-bit host word; no time unit/UTC assertion is added |
+| 96–100 | INFO:firmware word/source version text, exponent/rate, ADC mask; variant board/reserved/memory/speed/impedance/hypersync/time-command fields and extensions |
+| 192, 193 | Acknowledgment/status:opcode, original status byte, reserved and extension bytes; no command success interpretation yet |
+| 195–197 | Calibration:every original slope/offset word pair, source factors and explicitly separate four-channel expansion |
+| 194 | Button:original unsigned 16-bit code |
+| 177, 178 | Output/input trigger:original code, four prefix bytes and a 16-bit address word; that word is not a full MAC address |
+| 199 | Version:exact bytes, nullable UTF8 text and explicit valid/invalid status |
+| Other IDs | Opaque owned body bytes, header and trailer; no guessed schema |
 
 All signed ADC words are retained in `wireCounts:Int32Array` in original sample
 and lane order. `counts:Int32Array[]` and `microvolts:Float64Array[]` are
@@ -208,7 +222,7 @@ callbacks, reentrant feeds, invalid lengths/layouts/trailers and partial
 `finish()` are rejected. Corruption is terminal; no silent resynchronization or
 dropped-record recovery is attempted.
 
-Recordings default to an 8MiB copied span, configurable up to 64MiB, with at most
+Recordings default to an 8 MiB copied span, configurable up to 64 MiB, with at most
 65536 indexed packets. Header/trailer preflight rejects partial tails before
 publication; semantic packet validation remains demand-driven. One frame is
 decoded on each read, not the entire expanded signal matrix. `done:true` requires
@@ -217,8 +231,8 @@ registered caller's input allocation are outside the copied-span bound. Standard
 input subviews are copied only for their exact span; shared memory and shadowed
 buffer accessors reject.
 
-Host feeds reuse the existing byte owner:default 65536/max1048576-byte chunks,
-default 15000ms operation and 2000ms cleanup deadlines, maximum300000/30000ms.
+Host feeds reuse the existing byte owner:default 65536/max 1048576-byte chunks,
+default 15000 ms operation and 2000 ms cleanup deadlines, maximum 300000/30000 ms.
 There is one exclusive demand reader and no background drain or prefetch. Abort,
 transport, decoding and deadline faults close the owned port. Late opens are
 released; abandoned cleanup remains leased. Close receipts retain forced status,

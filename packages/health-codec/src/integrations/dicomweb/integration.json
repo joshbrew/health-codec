@@ -5,6 +5,10 @@
   "kind": "integration",
   "guide": "../../../docs/imaging/DICOMWEB.md",
   "quickStart": {"task":"Find imaging studies and retrieve metadata, images or frames","needs":"Use an authorized imaging archive that offers DICOMweb and start with a selected test study."},
+  "resources": {
+    "DICOM web services": "https://dicom.nema.org/medical/dicom/current/output/chtml/part18/chapter_10.html",
+    "Orthanc plugin": "https://orthanc.uclouvain.be/book/plugins/dicomweb.html"
+  },
   "routes": [
     {
       "kind": "cloud",

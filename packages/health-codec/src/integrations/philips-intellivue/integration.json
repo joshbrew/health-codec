@@ -5,6 +5,9 @@
   "kind": "integration",
   "guide": "../../../docs/clinical/INTELLIVUE.md",
   "quickStart": {"task":"Request and read supported monitor measurements","needs":"Use an approved network connection and confirm which measurements the monitor advertises."},
+  "resources": {
+    "Philips manual": "https://www.documents.philips.com/doclib/enc/fetch/2000/4504/577242/577243/577247/582636/582882/X2%2C_MP%2C_MX_%26_FM_Series_Rel._L.0_Data_Export_Interface_Program._Guide_4535_645_88011_%28ENG%29.pdf"
+  },
   "routes": [
     {
       "kind": "codec",

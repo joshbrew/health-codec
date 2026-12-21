@@ -5,6 +5,11 @@
   "kind": "integration",
   "guide": "../../../docs/health-services/GOOGLE-HEALTH.md",
   "quickStart": {"task":"Read sleep, steps and heart rate after Fitbit syncs","needs":"Connect the wearer’s Google Health account and request permission for each record type."},
+  "resources": {
+    "Google Health overview": "https://developers.google.com/health/about",
+    "REST reference": "https://developers.google.com/health/reference/rest",
+    "Data types": "https://developers.google.com/health/data-types"
+  },
   "routes": [
     {
       "kind": "cloud",

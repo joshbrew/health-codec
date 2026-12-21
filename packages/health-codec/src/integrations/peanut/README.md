@@ -2,9 +2,11 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#biosignals-and-biofeedback) · [API reference and types](#api-reference-and-types) · [Guide](../../../docs/sensors/DEVICE-PROFILES.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
+[All drivers](../README.md) / [Biosignals and biofeedback](../README.md#biosignals-and-biofeedback) · [Detailed guide](../../../docs/sensors/DEVICE-PROFILES.md) · [API reference and types](#api-reference-and-types)
 
 **Read the optical signal from a Peanut HEG sensor.** Choose the serial port and verify that the device uses protocol 3.
+
+**External resources** · [Packet examples](https://github.com/joshbrew/device-decoder)
 
 <details>
 <summary>Supported formats and testing limits</summary>
@@ -12,6 +14,8 @@
 Selected HEG serial protocol3 and native logs
 
 Independent decoder/profile workflow implemented. Physical firmware, timing and optical calibration pending.
+
+[Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 </details>
 
@@ -249,3 +253,5 @@ type Native = Device['api'];
 type Connection = ReturnType<Native['connection']>;
 type Listener = ReturnType<Device['subscribe']>;
 ~~~
+
+[Back to Biosignals and biofeedback](../README.md#biosignals-and-biofeedback) · [Device API](../../../docs/api/API.md) · [All guides](../../../docs/README.md)

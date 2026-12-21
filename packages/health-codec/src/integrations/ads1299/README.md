@@ -2,9 +2,11 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#bluetooth-and-sensor-boards) · [API reference and types](#api-reference-and-types) · [Guide](../../../docs/sensors/ADS1299.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
+[All drivers](../README.md) / [Bluetooth and sensor boards](../README.md#bluetooth-and-sensor-boards) · [Detailed guide](../../../docs/sensors/ADS1299.md) · [API reference and types](#api-reference-and-types)
 
 **Turn board measurements into signed EEG channel values.** Your hardware must collect complete ADS1299 transactions and pass the bytes to the decoder.
+
+**External resources** · [TI ADS1299](https://www.ti.com/product/ADS1299) · [Datasheet](https://www.ti.com/lit/ds/symlink/ads1299.pdf)
 
 <details>
 <summary>Supported formats and testing limits</summary>
@@ -12,6 +14,8 @@
 Host SPI/GPIO frames → signed ADC decoder/common handle
 
 Frame/bulk decoding implemented. Host supplies acquisition and transport.
+
+[Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 </details>
 
@@ -195,7 +199,7 @@ frame.status; // raw word, positive/negative lead-off masks, GPIO data
 frame.raw; // owned unchanged27-byte conversion transaction
 ```
 
-Channel count is explicit; transaction sizes are15,21 and27 bytes. The status
+Channel count is explicit; transaction sizes are 15, 21 and 27 bytes. The status
 prefix must match the chip's native conversion format. Truncated, oversized,
 shared-buffer and misframed input fails; there is no guessed resynchronization.
 No sample counter or clock exists in this frame, so `nativeClock` is null.
@@ -227,7 +231,7 @@ this data frame. Recreate the decoder when those settings change.
 
 ## Batches and the common workflow
 
-`adc.decodeBatch(transactions)` accepts up to256 whole conversions from the
+`adc.decodeBatch(transactions)` accepts up to 256 whole conversions from the
 same configured ADC. It allocates typed arrays per batch instead of per sample:
 
 ```js
@@ -274,8 +278,8 @@ and can provide native `start()`/`stop()` controls. Feed a bounded capture objec
 to `callbacks.push({ transactions: [rawFrame, ...], timing })`.
 Await its promise where the source can honor producer credit, and forward
 source errors to `callbacks.fail`. Batch64 is the default maximum per push,
-configurable up to256; common buffers independently default to four batches/
-1MiB. Overflow or malformed data closes the owner without returning a partial
+configurable up to 256; common buffers independently default to four batches/
+1 MiB. Overflow or malformed data closes the owner without returning a partial
 batch. No timer or idle polling is introduced.
 
 Optional `timing` contains `clockId`, `basis`, `unit` and one `timestamps` value
@@ -370,3 +374,5 @@ type Native = Device['api'];
 type Connection = ReturnType<Native['connection']>;
 type Listener = ReturnType<Device['subscribe']>;
 ~~~
+
+[Back to Bluetooth and sensor boards](../README.md#bluetooth-and-sensor-boards) · [Device API](../../../docs/api/API.md) · [All guides](../../../docs/README.md)

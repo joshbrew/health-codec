@@ -5,6 +5,10 @@
   "kind": "integration",
   "guide": "../../../docs/sensors/DEVICE-PROFILES.md",
   "quickStart": {"task":"Read EEG packets from an OpenBCI Cyton","needs":"Use the board’s serial port and start streaming if the board is idle."},
+  "resources": {
+    "Cyton packet format": "https://docs.openbci.com/Cyton/CytonDataFormat/",
+    "OpenBCI products": "https://openbci.com/"
+  },
   "routes": [
     {
       "kind": "serial",

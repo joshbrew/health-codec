@@ -5,6 +5,10 @@
   "kind": "integration",
   "guide": "../../../docs/wearables/POLAR.md",
   "quickStart": {"task":"Read saved workouts or stream live signals such as ECG","needs":"Choose AccessLink for synced history. For live readings, pair a compatible sensor and enable its signals."},
+  "resources": {
+    "Polar BLE SDK": "https://github.com/polarofficial/polar-ble-sdk/tree/166122155cd5011783e884de28933c073d799dc8",
+    "AccessLink API": "https://www.polar.com/accesslink-api/"
+  },
   "routes": [
     {
       "kind": "cloud",

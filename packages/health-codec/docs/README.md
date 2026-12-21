@@ -1,32 +1,39 @@
 # Guides
 
-[Quick start](start/QUICKSTART.md) · [Application examples](../examples/README.md) · [Driver directory](../src/integrations/README.md) · [Installation](start/BACKENDS.md)
+**New here?** [Read three heart rate samples](start/QUICKSTART.md) with [Node.js](https://nodejs.org/en/download). No device or account needed.
 
-Open a topic to see its guides. For a specific model, start with the driver directory. Each driver page lists the inputs it needs and the calls it supports.
+| What are you trying to do? | Where to go |
+| --- | --- |
+| Find a product, driver or SDK | [Browse by device](../src/integrations/README.md) · [Check support](reference/SUPPORT.md) |
+| Set up an app | [Install packages](start/BACKENDS.md) · [Connect a device](api/DEVICE-ACCESS.md) |
+| Subscribe, collect batches or save readings | [Live data](api/RECORDING.md) · [Examples](../examples/README.md) |
+| Read synced data | [Cloud accounts](api/CLOUD.md) · [Phone records](api/HEALTH-ORIGINS.md) |
+| Connect a board or server | [LSL and BrainFlow](api/BRIDGES.md) · [Server demo](api/SERVER.md) |
+| Look up a method or type | [API reference](api/API.md) · [Driver imports](reference/DEVICE-ACCESS-COVERAGE.md) · [Recipes](start/RECIPES.md) |
 
-[Shared API](api/DEVICE-ACCESS.md) · [Callbacks and batches](api/RECORDING.md) · [Recipes](start/RECIPES.md) · [Supported pathways](reference/SUPPORT.md)
+## All topics
 
 <details>
 <summary>Getting started (3)</summary>
 
-- [Optional pipelines and installation boundaries](start/BACKENDS.md)
-- [Start here](start/QUICKSTART.md)
-- [Start-to-finish recipes](start/RECIPES.md)
+- [Install only what you need](start/BACKENDS.md)
+- [Read your first heart rate recording](start/QUICKSTART.md)
+- [Examples by task](start/RECIPES.md)
 
 </details>
 
 <details>
 <summary>Device API, streaming and servers (9)</summary>
 
-- [Typed source handles](api/API.md)
-- [BrainFlow, LSL and browser gateways](api/BRIDGES.md)
-- [Cloud acquisition foundation](api/CLOUD.md)
-- [Device setup, customization and selective loading](api/DEVICE-ACCESS.md)
-- [Health-store source selection](api/HEALTH-ORIGINS.md)
-- [Common local device handles](api/LOCAL-API.md)
+- [Device API reference](api/API.md)
+- [Connect LSL or BrainFlow](api/BRIDGES.md)
+- [Read and sync a cloud account](api/CLOUD.md)
+- [Connect a device](api/DEVICE-ACCESS.md)
+- [Choose which phone app supplied a reading](api/HEALTH-ORIGINS.md)
+- [Read a local device](api/LOCAL-API.md)
 - [Read and record a stream](api/RECORDING.md)
-- [Device server and remote handles](api/SERVER.md)
-- [Local transports and native hosts](api/TRANSPORTS.md)
+- [Read a device through a server](api/SERVER.md)
+- [Connect a port or network stream](api/TRANSPORTS.md)
 
 </details>
 

@@ -1,26 +1,44 @@
-# Start-to-finish recipes
+# Examples by task
 
-[Application examples](../../examples/README.md) · [Driver setup](../../src/integrations/README.md) · [All guides](../README.md)
+<!-- guide navigation -->
+[All guides](../README.md) · [Drivers](../../src/integrations/README.md) · [Examples](../../examples/README.md) · [API reference](../api/API.md)
 
-These recipes select one acquisition path and keep its setup and cleanup explicit. Examples run inside an application with the built local packages installed. Browser modules use your bundler and distributed worker assets. Call device choosers directly from the user's Connect action. The app supplies its authorized participant, callbacks and abort signal.
+<details>
+<summary>On this page</summary>
 
-For a connected device, start with [a callback](../api/RECORDING.md#show-each-reading) or [a batch of samples](../api/RECORDING.md#collect-samples-in-batches). Check `(await device.capabilities()).stream` for available metrics.
+- [Plain object branches](#plain-object-branches)
+- [Cloud accounts](#cloud-accounts)
+- [Local health stores](#local-health-stores)
+- [Streaming signals](#streaming-signals)
+- [Filter set](#filter-set)
+- [Workers](#workers)
+- [Supporting tools and heart rate](#supporting-tools-and-heart-rate)
+- [Threaded serial](#threaded-serial)
+- [Evidence and coverage](#evidence-and-coverage)
 
-The longer examples use `consumeHealthStream` when you want to inspect the full result of each read, including failures. The next read waits for your callback. Return `false` to finish or abort the stream signal to cancel. Each driver retains its own setup, getters, commands and native `.api` types. [Typed factory index](../reference/DEVICE-ACCESS-COVERAGE.md)
+</details>
+<!-- end guide navigation -->
+
+Each example is independent. Start with one source, copy its imports and supply the values described above the code. For a complete first run with sample data, use the [offline quick start](QUICKSTART.md).
+
+| What you want to do | Examples |
+| --- | --- |
+| Connect in a browser | [Heart rate strap](#browser-bluetooth-heart-rate-strap) · [Optical packets](#device-specific-bluetooth-optical-packets) · [USB serial](#usb-serial-with-worker-decoding) |
+| Use a phone or watch | [Capacitor Bluetooth](#capacitor-bluetooth-on-a-phone) · [Wear OS](#wear-os-and-optional-samsung-sensors) · [Phone history](#healthkit-or-health-connect-history) · [Zepp and Sheets](#zepp-watch-to-google-drive-and-sheets) |
+| Read a signal | [LSL](#native-lsl-inlet) · [BrainFlow](#native-brainflow-board) · [File playback](#recording-workers-and-finite-playback) |
+| Connect across a network | [Browser gateway](#browser-binary-gateway-to-lsl-or-brainflow) · [Device server](#worker-hosted-http-or-websocket-api) · [TCP](#existing-tcp-hardware-feed) |
+| Read synced records | [Cloud accounts](#cloud-oauth-refresh-polling-and-reads) · [FHIR](#clinic-or-hospital-fhir-records) |
+| Work with samples | [Callbacks](../api/RECORDING.md#show-each-reading) · [Batches](../api/RECORDING.md#wait-for-a-batch) · [Filters and charts](#filters-processing-workers-and-charting) |
 
 ### Install selected packages
 
-From the repository root with workspace development dependencies installed, build and pack the core. Select the Node package for a native acquisition host or server.
+Use the [install command for your device](../../src/integrations/README.md). For native libraries and optional host packages, see [installation](BACKENDS.md).
 
-~~~powershell
-npm run setup
-npm run build
-npm run release:local
-~~~
-
-In a separate app, install the generated core tarball from release/. For a Node host, install both tarballs together. The packages are private local packages. Select native libraries and runtime dependencies separately. The Node cloud store requires Node 22.18 or newer. [Backend installation map](BACKENDS.md)
+In browser examples, use a bundler and open a device picker from a button click. Your app supplies the authorized user ID. Examples that use `consumeHealthStream` pass each complete result to your callback. Return `false` to stop.
 
 ### Browser Bluetooth heart-rate strap
+
+[Web Bluetooth](https://developer.mozilla.org/en-US/docs/Web/API/Web_Bluetooth_API)
 
 With a [connected strap](QUICKSTART.md#a-local-browser-device), pass your callback directly.
 
@@ -51,10 +69,7 @@ export async function readStrap({ targetUserId, signal, onReading }) {
       connectionId: crypto.randomUUID(),
     });
 
-    await consumeHealthStream(
-      strap.stream('heartRate', { signal }),
-      onReading,
-    );
+    await consumeHealthStream(strap.stream('heartRate', { signal }), onReading);
   } finally {
     await health.close();
   }
@@ -92,6 +107,8 @@ export async function readOptical({ targetUserId, signal, onReading }) {
 
 ### USB serial with worker decoding
 
+[Web Serial API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Serial_API)
+
 The serial worker owns acquisition and decoding. This explicitly opts into the Cyton profile's start command. Close the handle when acquisition is finished.
 
 ~~~js
@@ -119,6 +136,8 @@ For custom firmware, serialDevice accepts an explicit baud rate, framing, channe
 
 ### Capacitor Bluetooth on a phone
 
+[Capacitor](https://capacitorjs.com/docs/getting-started) · [Bluetooth plugin](https://github.com/capacitor-community/bluetooth-le)
+
 Install and sync health-codec-capacitor-ble and its @capacitor-community/bluetooth-le peer in the native app. Initialize the transport, inject it into the selected device, then close acquisition before the native adapter.
 
 ~~~js
@@ -136,10 +155,7 @@ export async function readPhoneStrap({ targetUserId, signal, onReading }) {
       targetUserId,
       connectionId: crypto.randomUUID(),
     });
-    await consumeHealthStream(
-      strap.stream('heartRate', { signal }),
-      onReading,
-    );
+    await consumeHealthStream(strap.stream('heartRate', { signal }), onReading);
   } finally {
     try {
       await health.close();
@@ -153,6 +169,8 @@ export async function readPhoneStrap({ targetUserId, signal, onReading }) {
 [Native installation, permissions and platform limits](../sensors/CAPACITOR-BLE.md)
 
 ### Native LSL inlet
+
+[Download liblsl](https://github.com/sccn/liblsl/releases) · [LSL quick start](https://labstreaminglayer.readthedocs.io/info/getting_started.html)
 
 Install koffi@3.3.3 on the Node acquisition host. Supply the absolute liblsl path and intended publisher source ID. Select one exact stream. This example labels a host-verified EEG publisher as EEG.
 
@@ -171,8 +189,7 @@ export async function readLsl({
     libraryPath,
     selector: { property: 'source_id', value: publisherSourceId },
   });
-  if (matches.length !== 1)
-    throw new Error('Select one exact LSL publisher');
+  if (matches.length !== 1) throw new Error('Select one exact LSL publisher');
   const uid = matches[0].id;
   const health = createHealthApi({
     inlet: lslDevice(['eeg'], { preserveRaw: true }),
@@ -197,9 +214,13 @@ export async function readLsl({
 }
 ~~~
 
-Native inlets, clock correction and createLslOutlet are available from the same selected import. Outlet pushes use an explicit channel layout and timestamps from the outlet clock. The application chooses its clock-correction policy. Native acquisition executes in an isolated host. [LSL inlet/outlet and clock contract](../api/BRIDGES.md)
+Native inlets, clock correction and createLslOutlet are available from the same selected import. Outlet pushes use an explicit channel layout and timestamps from the outlet clock. The application chooses its clock-correction policy. Native acquisition executes in an isolated host.
+
+[LSL inlet/outlet and clock contract](../api/BRIDGES.md)
 
 ### Native BrainFlow board
+
+[Download BrainFlow](https://github.com/brainflow-dev/brainflow/releases/tag/5.23.0) · [Board settings](https://brainflow.readthedocs.io/en/stable/SupportedBoards.html)
 
 Install koffi@3.3.3 and supply the BoardController library path. Board -1 is synthetic. Hardware requires its exact board ID and documented transport params. Map verified EEG channels using row:N keys, or choose a named brainFlowProfileDevice that binds the actual native descriptors.
 
@@ -250,7 +271,9 @@ The example's default mapping retains the whole synthetic preset. For hardware E
 
 ### Browser binary gateway to LSL or BrainFlow
 
-Install koffi@3.3.3 and ws@8.22.0 on the acquisition host. Set HEALTH_CODEC_GATEWAY_TOKEN to a random secret of at least 32 characters and HEALTH_CODEC_GATEWAY_ORIGIN to the exact browser origin. LSL additionally requires HEALTH_CODEC_TARGET_USER. Set the selected library paths and LSL UID in the host environment.
+Install koffi@3.3.3 and ws@8.22.0 on the acquisition host. Set HEALTH_CODEC_GATEWAY_TOKEN to a random secret of at least 32 characters and HEALTH_CODEC_GATEWAY_ORIGIN to the exact browser origin. LSL additionally requires HEALTH_CODEC_TARGET_USER.
+
+Set the selected library paths and LSL UID in the host environment.
 
 ~~~powershell
 # Choose one command. The BrainFlow form uses its synthetic board.
@@ -282,6 +305,8 @@ export async function readGateway({ url, token, signal, onReading }) {
 Use the EEG label with the synthetic board or a host-verified EEG publisher. The fixed demo serves native reads. Register your own board with the worker server for device-specific setup and command grants.
 
 ### Worker-hosted HTTP or WebSocket API
+
+[Run the server demo](../api/SERVER.md#run-the-included-demo) · [WebSocket package](https://github.com/websockets/ws)
 
 Install the core and Node packages on the host. Select koffi@3.3.3 for this native BrainFlow example. Save this trusted registration as devices.mjs in your Node app.
 
@@ -341,7 +366,9 @@ export async function readRemote({ url, token, signal, onReading }) {
 }
 ~~~
 
-For persistent WebSocket, install ws@8.22.0 on the host, set sockets:true on the worker, and pass the ws:/wss: server address with /socket appended. For a ready-made synthetic heart-rate server, run node packages/health-codec-node/examples/server.mjs from this repository and connect to demo with metric heartRate. Task Manager uses the active profile's user_pid as owner. [Registration, HTTP/socket embedding and grants](../api/SERVER.md)
+For persistent WebSocket, install ws@8.22.0 on the host, set sockets:true on the worker, and pass the ws:/wss: server address with /socket appended.
+
+For a ready-made synthetic heart-rate server, run node packages/health-codec-node/examples/server.mjs from this repository and connect to demo with metric heartRate. Task Manager uses the active profile's user_pid as owner. [Registration, HTTP/socket embedding and grants](../api/SERVER.md)
 
 ### Existing TCP hardware feed
 
@@ -352,13 +379,7 @@ import { createHealthApi, consumeHealthStream } from 'health-codec/api';
 import { noninDevice } from 'health-codec/local/nonin';
 import { openTcpPort } from 'health-codec-node/ports';
 
-export async function readNonin({
-  host,
-  port,
-  targetUserId,
-  signal,
-  onReading,
-}) {
+export async function readNonin({ host, port, targetUserId, signal, onReading }) {
   const health = createHealthApi({
     pulse: noninDevice(7, {
       source: {
@@ -383,7 +404,11 @@ UDP, OSC, native callback and file integrations keep their own source setup and 
 
 ### Wear OS and optional Samsung sensors
 
-Install/sync health-codec-wear in the phone app and install/open the watch companion. Discover nodes with wear.devices(), let the user select one and inspect wear.capabilities(nodeId). This example requests Android SensorManager acceleration. Samsung's selected tracker routes also require the approved AAR, supported watch and grants.
+[Wear OS Health Services](https://developer.android.com/health-and-fitness/guides/health-services) · [Samsung permissions](https://developer.samsung.com/health/sensor/guide/permission-request.html)
+
+Install/sync health-codec-wear in the phone app and install/open the watch companion. Discover nodes with wear.devices(), let the user select one and inspect wear.capabilities(nodeId). This example requests Android SensorManager acceleration.
+
+Samsung's selected tracker routes also require the approved AAR, supported watch and grants.
 
 ~~~js
 import { createWearClient } from 'health-codec/local/wear';
@@ -414,18 +439,19 @@ export async function readWatch({ nodeId, targetUserId, signal, onBatch }) {
 }
 ~~~
 
-Use one native reader and dispatch by stream when retaining every selected batch. The common wearDevice exposes selected getters and skipped-batch evidence. Keep original timestamps, presence masks and dropped-sample counters. [Installation and sensor contracts](../wearables/WEAR.md) · [Samsung setup](../wearables/SAMSUNG-LIVE.md)
+Use one native reader and dispatch by stream when retaining every selected batch. The common wearDevice exposes selected getters and skipped-batch evidence. Keep original timestamps, presence masks and dropped-sample counters.
+
+[Installation and sensor contracts](../wearables/WEAR.md) · [Samsung setup](../wearables/SAMSUNG-LIVE.md)
 
 ### HealthKit or Health Connect history
+
+[Apple HealthKit](https://developer.apple.com/documentation/healthkit) · [Android Health Connect](https://developer.android.com/health-and-fitness/guides/health-connect)
 
 Install/sync health-codec-native in your Capacitor app. Configure its HealthKit entitlement or Android metric-specific read permissions. Invoke the permission request from the user's access flow.
 
 ~~~js
 import { Capacitor } from '@capacitor/core';
-import {
-  createHealthKit,
-  createHealthConnect,
-} from 'health-codec/local/health';
+import { createHealthKit, createHealthConnect } from 'health-codec/local/health';
 import { createCapacitorHealthBridge } from 'health-codec-native';
 
 export async function importSteps({
@@ -439,8 +465,7 @@ export async function importSteps({
   const platform = Capacitor.getPlatform();
   if (!['ios', 'android'].includes(platform))
     throw new Error('Open the native app');
-  const createStore =
-    platform === 'ios' ? createHealthKit : createHealthConnect;
+  const createStore = platform === 'ios' ? createHealthKit : createHealthConnect;
   const store = createStore({
     bridge: createCapacitorHealthBridge(),
     targetUserId,
@@ -463,7 +488,9 @@ export async function importSteps({
 }
 ~~~
 
-Keep the logical storeId stable. For Android, save beginChanges(metric) before backfill and later drain changes({metric,cursor}). For iOS, start changes({metric,fromTimeMs}) and retain the cursor with that predicate. Commit records, deletions and checkpoint together. Apple Swift/Xcode acceptance remains pending. [Native setup and checkpoints](../../../health-codec-native/README.md)
+Keep the logical storeId stable. For Android, save beginChanges(metric) before backfill and later drain changes({metric, cursor}). For iOS, start changes({metric, fromTimeMs}) and retain the cursor with that predicate. Commit records, deletions and checkpoint together.
+
+Apple Swift/Xcode acceptance remains pending. [Native setup and checkpoints](../../../health-codec-native/README.md)
 
 ### Recording workers and finite playback
 
@@ -481,11 +508,17 @@ export function importRecording(file, saveBatch, signal) {
 }
 ~~~
 
-Select each documented format for EDF/BDF, Apple Health XML, GPX, TCX, Avro or other files. edfDevice provides the common getter/stream workflow for an explicitly selected signal. Node readHealthFile exposes the format-selected iterator for your own worker/file owner. Playback pacing remains source-specific. [Formats and workers](../files/FILES.md) · [Complete EDF recipe](../../examples/one-edf-recording.mjs)
+Select each documented format for EDF/BDF, Apple Health XML, GPX, TCX, Avro or other files. edfDevice provides the common getter/stream workflow for an explicitly selected signal. Node readHealthFile exposes the format-selected iterator for your own worker/file owner.
+
+Playback pacing remains source-specific. [Formats and workers](../files/FILES.md) · [Complete EDF recipe](../../examples/one-edf-recording.mjs)
 
 ### Cloud OAuth, refresh, polling and reads
 
-Run this in Node 22.18+ with a dedicated SQLite path and stable 32-byte encryption key. Supply your host's authorization policy for the authenticated principal, account and target participant. Scheduled sync also checks the durable grant while no interactive principal is present. The provider example selects Google Health steps.
+[Google Health API](https://developers.google.com/health) · [Account setup and polling](../api/CLOUD.md)
+
+Run this in Node 22.18+ with a dedicated SQLite path and stable 32-byte encryption key. Supply your host's authorization policy for the authenticated principal, account and target participant. Scheduled sync also checks the durable grant while no interactive principal is present.
+
+The provider example selects Google Health steps.
 
 ~~~js
 import { createCloudEngine } from 'health-codec/cloud';
@@ -575,13 +608,21 @@ export async function createCloudService({
 }
 ~~~
 
-The app supplies historyStart as YYYY-MM-DD and registers the exact redirect URI. Its HTTP routes derive principalId from authenticated sessions. For API-key providers, cloud.link({principalId,target,credential}) takes that provider's documented credential shape. A host scheduler can call enqueue() and bounded runDue() explicitly. Drain host operations before closing.
+The app supplies historyStart as YYYY-MM-DD and registers the exact redirect URI. Its HTTP routes derive principalId from authenticated sessions. For API-key providers, cloud.link({principalId, target, credential}) takes that provider's documented credential shape.
 
-Other implemented cloud providers use the same engine with their own scopes, metric names, credentials and quota policy. Their source-specific clients stay available. Strava retains its transient own-account workflow. [Cloud authorization and operations](../api/CLOUD.md) · [Google Health](../health-services/GOOGLE-HEALTH.md) · [Oura](../wearables/OURA.md)
+A host scheduler can call enqueue() and bounded runDue() explicitly. Drain host operations before closing.
+
+Other implemented cloud providers use the same engine with their own scopes, metric names, credentials and quota policy. Their source-specific clients stay available. Strava retains its transient own-account workflow.
+
+[Cloud authorization and operations](../api/CLOUD.md) · [Google Health](../health-services/GOOGLE-HEALTH.md) · [Oura](../wearables/OURA.md)
 
 ### Zepp watch to Google Drive and Sheets
 
-Configure the host's Google web OAuth client and exact redirect http://127.0.0.1:8789/oauth/callback. Supply HC_GOOGLE_CLIENT_ID, HC_GOOGLE_CLIENT_SECRET and stable base64-encoded 32-byte HC_STORE_KEY through the host environment. Select google-auth-library@11.3.1 for the login/refresh host route and enable the APIs used by your Drive/Sheets flow.
+[Zepp OS](https://docs.zepp.com/) · [Drive setup](https://developers.google.com/drive/api/quickstart/nodejs) · [Sheets setup](https://developers.google.com/sheets/api/quickstart/nodejs)
+
+Configure the host's Google web OAuth client and exact redirect http://127.0.0.1:8789/oauth/callback. Supply HC_GOOGLE_CLIENT_ID, HC_GOOGLE_CLIENT_SECRET and stable base64-encoded 32-byte HC_STORE_KEY through the host environment.
+
+Select google-auth-library@11.3.1 for the login/refresh host route and enable the APIs used by your Drive/Sheets flow.
 
 ~~~powershell
 npm --prefix packages/health-codec-zepp install
@@ -592,7 +633,9 @@ npm run zepp:google
 npm run zepp:preview
 ~~~
 
-Open the printed local dashboard, sign in and create/select a dataset. Pair the physical phone's Zepp settings with your authenticated HTTPS /snapshots ingress and install the app on the selected watch. Select sensors and start collection. Foreground delivery defaults to 60-second batches. Opt-in background App Service uses passive snapshots at its selected minute interval. The phone companion carries watch Bluetooth to the host. [Physical setup and sharing](../../../health-codec-zepp/GOOGLE.md)
+Open the printed local dashboard, sign in and create/select a dataset. Pair the physical phone's Zepp settings with your authenticated HTTPS /snapshots ingress and install the app on the selected watch. Select sensors and start collection. Foreground delivery defaults to 60-second batches.
+
+Opt-in background App Service uses passive snapshots at its selected minute interval. The phone companion carries watch Bluetooth to the host. [Physical setup and sharing](../../../health-codec-zepp/GOOGLE.md)
 
 Read sparse rows using the recipient's authorized Google token. This bounded example requires a complete result window. Split a busy window or filter it before committing.
 
@@ -629,9 +672,13 @@ export async function importSheetWindow({
 }
 ~~~
 
-Use windows up to seven days with inclusive start and exclusive end. Upsert by spreadsheet plus provider/deviceId/id. Store importer progress separately and revisit earlier observation windows for late uploads. Google Health's createGoogleHealthSheetPublisher can publish into the same row format with its own durable publisher state. [Sheet and state contract](../../../health-codec-zepp/GOOGLE.md#spreadsheet-rows-and-import-state)
+Use windows up to seven days with inclusive start and exclusive end. Upsert by spreadsheet plus provider/deviceId/id. Store importer progress separately and revisit earlier observation windows for late uploads.
+
+Google Health's createGoogleHealthSheetPublisher can publish into the same row format with its own durable publisher state. [Sheet and state contract](../../../health-codec-zepp/GOOGLE.md#spreadsheet-rows-and-import-state)
 
 ### Clinic or hospital FHIR records
+
+[HL7 FHIR R4 specification](https://hl7.org/fhir/R4/)
 
 Supply the site's approved FHIR R4 URL, authorized patient ID, source identity and token callback backed by your SMART flow. This reads one observation page. Native pagination and Bulk Data are explicit choices for larger authorized reads.
 
@@ -657,8 +704,7 @@ export async function readClinic({
   try {
     const clinic = await health.start('clinic', { source });
     const result = await clinic.getHeartRate({ date });
-    if (result.status !== 'ok')
-      throw new Error(result.code ?? result.status);
+    if (result.status !== 'ok') throw new Error(result.code ?? result.status);
     await onPage(result.data.heartRate, result.raw);
   } finally {
     try {
@@ -674,7 +720,9 @@ The code is an explicit site mapping. .api retains the native resource tools. Ot
 
 ### Filters, processing workers and charting
 
-The [signal example](#streaming-signals), [filter catalog](#filter-set) and [processing workers](#workers) below show the explicit DSP path. Convert dense quality-approved channels to a timed signal block while retaining source clocks, original irregular readings and loss evidence. Charting examples select uplot-webgpu separately.
+The [signal example](#streaming-signals), [filter catalog](#filter-set) and [processing workers](#workers) below show the explicit DSP path. Convert dense quality-approved channels to a timed signal block while retaining source clocks, original irregular readings and loss evidence.
+
+Charting examples select uplot-webgpu separately.
 
 ## Plain object branches
 
@@ -690,7 +738,9 @@ const health = createHealthCodec({
 // health.local.bluetooth.heartRate.connect(options)
 ```
 
-Optional branches: `cloud`, `local.bluetooth`, `local.serial`, `local.native`, `bridges.lsl`, `bridges.brainflow`, `processing`. Supply only the modules you use, or import functions directly. The helper returns the same typed tree with its top level frozen. It does not eagerly load vendors, infer permissions or force unrelated APIs into a common transport protocol.
+Optional branches: `cloud`, `local.bluetooth`, `local.serial`, `local.native`, `bridges.lsl`, `bridges.brainflow`, `processing`. Supply only the modules you use, or import functions directly. The helper returns the same typed tree with its top level frozen.
+
+It does not eagerly load vendors, infer permissions or force unrelated APIs into a common transport protocol.
 
 | Entry | Implemented |
 | --- | --- |
@@ -713,7 +763,7 @@ Optional branches: `cloud`, `local.bluetooth`, `local.serial`, `local.native`, `
 | `health-codec/cloud/google-health` | Google Health v4 OAuth/polling, raw/reconciled/rollup windows and explicit TCX; opt-in beta temperature |
 | `health-codec/cloud/google-health-webhooks` | Bounded built-in Tink-prefix/ECDSA signature verification and source-bound notification hints; host range queue required |
 | `health-codec/cloud/google-health-admin` | Separate project credential for explicit subscriber/subscription provisioning and reads |
-| `health-codec/cloud/suunto` | Suunto current/explicit earlier data reads,37 selectors, bounded history/sample snapshots, explicit exports and deauthorization |
+| `health-codec/cloud/suunto` | Suunto current/explicit earlier data reads, 37 selectors, bounded history/sample snapshots, explicit exports and deauthorization |
 | `health-codec/cloud/trainingpeaks` | TrainingPeaks pinned athlete/coach reads, 14 polling branches, sensor details, structured files, windows and explicit unlink |
 | `health-codec/cloud/biostrap` | Current Sensor Bio raw data clients, selected-member OAuth/organization polling, native clocks/units and completed windows |
 | `health-codec/cloud/biostrap-admin` | Explicit host-authorized earlier EVO export requests/status and backend-only single-use native SDK token issuance |
@@ -724,8 +774,8 @@ Optional branches: `cloud`, `local.bluetooth`, `local.serial`, `local.native`, `
 | `health-codec/files/cronometer-worker` | Dedicated worker facade/runtime with transferred owned bytes, one acknowledged batch and deadlines |
 | `health-codec/cloud/myfitnesspal` | Typed approved-partner profile/diary/measurements/water/exercise/subscriptions and calendar polling |
 | `health-codec/cloud/myfitnesspal-admin` | Explicit token/subscription controls and unverified typed callback hints |
-| `health-codec/files/myfitnesspal` | Three user-export CSV categories,streaming/authorized staging and typed ownership |
-| `health-codec/files/myfitnesspal-worker` | Optional worker transfer,acknowledged batches,deadlines and branded errors |
+| `health-codec/files/myfitnesspal` | Three user-export CSV categories, streaming/authorized staging and typed ownership |
+| `health-codec/files/myfitnesspal-worker` | Optional worker transfer, acknowledged batches, deadlines and branded errors |
 | `health-codec/workers/cronometer-browser` | Browser module-worker entry for explicit local export imports |
 | `health-codec/cloud/trainingpeaks-admin` | Explicit subscription administration and existing upload status/logs with host permission callbacks |
 | `health-codec/cloud/suunto-webhooks` | Built-in HMAC verification for five current notification types and signed earlier forms; hints require host authorization/re-query |
@@ -750,27 +800,61 @@ Optional branches: `cloud`, `local.bluetooth`, `local.serial`, `local.native`, `
 | `health-codec/bridges/browser` | Worker-owned local gateway socket, decoding and optional DSP |
 | `health-codec/bridges/gateway` | Direct configured-stream listing/socket client for host-owned workers |
 
-The cloud foundation plus [Withings](../health-services/WITHINGS.md), [Oura](../wearables/OURA.md), [WHOOP](../wearables/WHOOP.md) and [Polar AccessLink](../wearables/POLAR-ACCESSLINK.md) adapters are implemented with explicit validation limits; real provider credentials and access tiers still need validation. The dated [cloud integration inventory](../../../../docs/cloud-integration-inventory.json) separates official APIs, access gates, native stores and research candidates. HealthKit/Health Connect implementations are in `health-codec-native`; foreground Wear OS/Android sensors and an optional Samsung SDK adapter are in `health-codec-wear`. The optional `health-codec-node` package adds independent native BrainFlow/liblsl acquisition, LSL outlets and a local browser gateway. A tree branch does not imply physical compatibility. Acquisition, storage and cloud schedules require explicit host calls; importing modules does not upload/share health data or create task-manager check-ins.
+The cloud foundation plus [Withings](../health-services/WITHINGS.md), [Oura](../wearables/OURA.md), [WHOOP](../wearables/WHOOP.md) and [Polar AccessLink](../wearables/POLAR-ACCESSLINK.md) adapters are implemented with explicit validation limits; real provider credentials and access tiers still need validation.
 
-Polar's browser/local API and exact format/clock/queue limits are documented in [POLAR.md](../wearables/POLAR.md). The [Polar lab](../../examples/polar.html) adds explicit connection controls and an independently labeled synthetic replay through the processing worker and uplot-webgpu chart. Bangle's independent [companion/API](../wearables/BANGLE.md) and [lab](../../examples/bangle.html) preserve timestamped events through bounded, credited UART transport. [Wear OS/Samsung](../wearables/WEAR.md) has a separate foreground watch/phone bridge; native sources compile and phone-emulator tests exercise the open route, while Samsung AAR/runtime and paired watch validation remain pending. Physical Polar and Bangle compatibility remains untested.
+The dated [cloud integration inventory](../../../../docs/cloud-integration-inventory.json) separates official APIs, access gates, native stores and research candidates.
 
-Native BrainFlow/LSL streams, clock/format limits and browser setup are documented in [BRIDGES.md](../api/BRIDGES.md), with an executable [native lab](../../examples/native.html). Actual native SDK tests use synthetic signals; the browser lab uses real liblsl transport and a real browser processing worker. Physical device validation remains separate.
+HealthKit/Health Connect implementations are in `health-codec-native`; foreground Wear OS/Android sensors and an optional Samsung SDK adapter are in `health-codec-wear`.
 
-Standard blood pressure/cuff, scale, spot/continuous oximetry and six fitness-machine formats are documented in [STANDARD-BLE.md](../sensors/STANDARD-BLE.md). The [Bluetooth lab](../../examples/standard.html) has an explicit device path and synthetic eleven-profile replay. Current and older vendor wire layouts are selected explicitly; no packet-length guessing, machine control or cloud calls. Physical BLE validation remains pending.
+The optional `health-codec-node` package adds independent native BrainFlow/liblsl acquisition, LSL outlets and a local browser gateway. A tree branch does not imply physical compatibility.
 
-The [device migration guide](../sensors/DEVICE-PROFILES.md) covers every rebuilt earlier family, exact fields/units/clocks, explicit firmware choices, native/browser/worker setup and validation limits. The [Capacitor BLE guide](../sensors/CAPACITOR-BLE.md) covers native permissions, discovery, MTU and ownership. Run `node examples/devices.mjs` for a fully synthetic packet/framing/DSP-conversion replay.
+Acquisition, storage and cloud schedules require explicit host calls; importing modules does not upload/share health data or create task-manager check-ins.
+
+Polar's browser/local API and exact format/clock/queue limits are documented in [POLAR.md](../wearables/POLAR.md). The [Polar lab](../../examples/polar.html) adds explicit connection controls and an independently labeled synthetic replay through the processing worker and uplot-webgpu chart.
+
+Bangle's independent [companion/API](../wearables/BANGLE.md) and [lab](../../examples/bangle.html) preserve timestamped events through bounded, credited UART transport.
+
+[Wear OS/Samsung](../wearables/WEAR.md) has a separate foreground watch/phone bridge; native sources compile and phone-emulator tests exercise the open route, while Samsung AAR/runtime and paired watch validation remain pending. Physical Polar and Bangle compatibility remains untested.
+
+Native BrainFlow/LSL streams, clock/format limits and browser setup are documented in [BRIDGES.md](../api/BRIDGES.md), with an executable [native lab](../../examples/native.html).
+
+Actual native SDK tests use synthetic signals; the browser lab uses real liblsl transport and a real browser processing worker. Physical device validation remains separate.
+
+Standard blood pressure/cuff, scale, spot/continuous oximetry and six fitness-machine formats are documented in [STANDARD-BLE.md](../sensors/STANDARD-BLE.md). The [Bluetooth lab](../../examples/standard.html) has an explicit device path and synthetic eleven-profile replay.
+
+Current and older vendor wire layouts are selected explicitly; no packet-length guessing, machine control or cloud calls. Physical BLE validation remains pending.
+
+The [device migration guide](../sensors/DEVICE-PROFILES.md) covers every rebuilt earlier family, exact fields/units/clocks, explicit firmware choices, native/browser/worker setup and validation limits.
+
+The [Capacitor BLE guide](../sensors/CAPACITOR-BLE.md) covers native permissions, discovery, MTU and ownership. Run `node examples/devices.mjs` for a fully synthetic packet/framing/DSP-conversion replay.
 
 ## Cloud accounts
 
-See [CLOUD.md](../api/CLOUD.md) for engine/provider/storage contracts and the [Withings](../health-services/WITHINGS.md), [Oura](../wearables/OURA.md), [WHOOP](../wearables/WHOOP.md) and [Polar AccessLink](../wearables/POLAR-ACCESSLINK.md) guides for complete data/log surfaces, OAuth, access gates and notification security. Run `node examples/cloud.mjs`, `node examples/withings.mjs`, `node examples/oura.mjs`, `node examples/whoop.mjs` or `node examples/polar-accesslink.mjs` after building for synthetic examples. Oura's explicit `--public-sandbox` option tests generated service data and records current upstream by-ID failures. JSON/object APIs remain independent of storage; a future MongoDB adapter can replace SQLite. Authenticated provider validation remains pending; Garmin [Personal cloud](../wearables/GARMIN-PERSONAL.md) now implements all 27 declared operations and 23 polling branches; live authentication/settings/numeric-subject smoke passed. [FIT wire/worker imports](../files/FIT.md) remain separate. Business [account controls](../wearables/GARMIN-BUSINESS.md) follow its public OAuth reference; sensor feeds still need the approved portal reference.
+See [CLOUD.md](../api/CLOUD.md) for engine/provider/storage contracts and the [Withings](../health-services/WITHINGS.md), [Oura](../wearables/OURA.md), [WHOOP](../wearables/WHOOP.md) and [Polar AccessLink](../wearables/POLAR-ACCESSLINK.md) guides for complete data/log surfaces, OAuth, access gates and notification security.
 
-Every subsequent integration must account for its whole documented sensor/history/log surface, permissions and limits before advancing; use the [coverage completion template](../../evidence/reports/cloud-provider-completion-template.json). Tests must distinguish synthetic fixtures, authenticated service reads and physical hardware validation.
+Run `node examples/cloud.mjs`, `node examples/withings.mjs`, `node examples/oura.mjs`, `node examples/whoop.mjs` or `node examples/polar-accesslink.mjs` after building for synthetic examples.
+
+Oura's explicit `--public-sandbox` option tests generated service data and records current upstream by-ID failures. JSON/object APIs remain independent of storage; a future MongoDB adapter can replace SQLite.
+
+Authenticated provider validation remains pending; Garmin [Personal cloud](../wearables/GARMIN-PERSONAL.md) now implements all 27 declared operations and 23 polling branches; live authentication/settings/numeric-subject smoke passed.
+
+[FIT wire/worker imports](../files/FIT.md) remain separate. Business [account controls](../wearables/GARMIN-BUSINESS.md) follow its public OAuth reference; sensor feeds still need the approved portal reference.
+
+Every subsequent integration must account for its whole documented sensor/history/log surface, permissions and limits before advancing; use the [coverage completion template](../../evidence/reports/cloud-provider-completion-template.json).
+
+Tests must distinguish synthetic fixtures, authenticated service reads and physical hardware validation.
 
 ## Local health stores
 
-Import `createHealthKit` or `createHealthConnect` from `health-codec/local/health` and inject a `NativeHealthBridge`. The client has no mobile SDK runtime dependency; an optional Capacitor implementation is in [health-codec-native](../../../health-codec-native/README.md). Native mobile permissions stay explicit, and plain browsers report unsupported. Source identity, metric-specific units, irregular samples, native IDs, deletions, timezone metadata and provider-specific cursors stay intact.
+Import `createHealthKit` or `createHealthConnect` from `health-codec/local/health` and inject a `NativeHealthBridge`. The client has no mobile SDK runtime dependency; an optional Capacitor implementation is in [health-codec-native](../../../health-codec-native/README.md).
 
-Use `availability`, `readAccess`, `requestReadAccess`, `historyPage`/`history`, `changesPage`/`changes` and `close`. Health Connect also has `beginChanges`, obtained before historical backfill. HealthKit read permission remains unknown; its anchors have a fixed time predicate. SDNN and RMSSD are distinct metrics. These are history/event records, not uniformly sampled `SignalBlock`s: do not waveform-filter stored BPM, steps or sleep records. See the native package README for setup, checkpoint transactions, response budgets, cancellation and Android/Xcode validation limits.
+Native mobile permissions stay explicit, and plain browsers report unsupported. Source identity, metric-specific units, irregular samples, native IDs, deletions, timezone metadata and provider-specific cursors stay intact.
+
+Use `availability`, `readAccess`, `requestReadAccess`, `historyPage`/`history`, `changesPage`/`changes` and `close`. Health Connect also has `beginChanges`, obtained before historical backfill. HealthKit read permission remains unknown; its anchors have a fixed time predicate.
+
+SDNN and RMSSD are distinct metrics. These are history/event records, not uniformly sampled `SignalBlock`s: do not waveform-filter stored BPM, steps or sleep records.
+
+See the native package README for setup, checkpoint transactions, response budgets, cancellation and Android/Xcode validation limits.
 
 ## Streaming signals
 
@@ -814,13 +898,21 @@ const result = processor.process({
 // processor.release(source, 'eeg') or processor.reset() frees state.
 ```
 
-One block contains equally sized Float32/Float64 channels at one sample rate/clock. Different-rate IMU/PPG/EEG groups use separate streams. RR intervals remain irregular events; do not waveform-filter them. Device times are not assumed to be Unix. Host receipt times do not recover missing samples or synchronize devices.
+One block contains equally sized Float32/Float64 channels at one sample rate/clock. Different-rate IMU/PPG/EEG groups use separate streams. RR intervals remain irregular events; do not waveform-filter them. Device times are not assumed to be Unix.
 
-State is isolated by participant/connection/device/transport/stream. Duplicate or reordered sequences are rejected. Sequence gaps, timestamp gaps and changes to clock/rate/channel order/unit/precision reset state with a reported reason. Default clock tolerance is half a sample interval. A new source creates new state; release finished streams. The host authorizes participant access; source identity alone is routing metadata.
+Host receipt times do not recover missing samples or synchronize devices.
 
-`process()` copies raw arrays by default. `{ inPlace: true }` explicitly permits overwriting them. Nonfinite input becomes NaN, increments `invalidSamples`, and resets channel filters; arithmetic/Float32 overflow similarly increments `overflowSamples`. The next finite sample starts fresh. Units change only through explicit affine calibration. No hidden clipping, interpolation or outlier replacement occurs.
+State is isolated by participant/connection/device/transport/stream. Duplicate or reordered sequences are rejected. Sequence gaps, timestamp gaps and changes to clock/rate/channel order/unit/precision reset state with a reported reason. Default clock tolerance is half a sample interval.
 
-Defaults: 32 live streams, 256 channels, 1,048,576 total samples per block, 32 stages per configured channel and 1,048,576 float64 state slots across streams (about 8 MiB, excluding object/config/input/output overhead). Configurable limits fail explicitly. Shared buffers and overlapping channel views are rejected. Configuration is cloned; construct a new processor to change filters.
+A new source creates new state; release finished streams. The host authorizes participant access; source identity alone is routing metadata.
+
+`process()` copies raw arrays by default. `{ inPlace: true }` explicitly permits overwriting them. Nonfinite input becomes NaN, increments `invalidSamples`, and resets channel filters; arithmetic/Float32 overflow similarly increments `overflowSamples`. The next finite sample starts fresh.
+
+Units change only through explicit affine calibration. No hidden clipping, interpolation or outlier replacement occurs.
+
+Defaults: 32 live streams, 256 channels, 1,048,576 total samples per block, 32 stages per configured channel and 1,048,576 float64 state slots across streams (about 8 MiB, excluding object/config/input/output overhead). Configurable limits fail explicitly.
+
+Shared buffers and overlapping channel views are rejected. Configuration is cloned; construct a new processor to change filters.
 
 ## Filter set
 
@@ -843,11 +935,17 @@ All stages are ordered, serializable objects. Frequencies use Hz, Q is dimension
 | `affine` | `scale`, optional `offset`, required `outputUnit`; zero scale is valid |
 | `fir` | Explicit `coefficients`, 1â€“4096 taps; zero initial history |
 
-`designFIRLowpass(cutoffHz, sampleRateHz, taps=63)` produces a normalized Hamming-windowed sinc. `designBiquad` returns normalized coefficients; `biquadResponse` reports magnitude/phase. `createFilter(spec, rate)` exposes lower-level `step`/`reset`; invalid-data/lifecycle handling belongs to `SignalProcessor`.
+`designFIRLowpass(cutoffHz, sampleRateHz, taps=63)` produces a normalized Hamming-windowed sinc. `designBiquad` returns normalized coefficients; `biquadResponse` reports magnitude/phase.
 
-Cutoffs must lie strictly between DC and Nyquist; unstable/numerically degenerate biquads are rejected. Invalid mains fundamentals fail; out-of-range harmonics are omitted. These are causal filters with delay and startup transients. Symmetric lowpass FIR delay is `(taps-1)/2` samples. Other filters have their respective phase/window delays. `bandpass-range` is explicitly an edge cascade, not a transformed Butterworth bandpass.
+`createFilter(spec, rate)` exposes lower-level `step`/`reset`; invalid-data/lifecycle handling belongs to `SignalProcessor`.
 
-`filterPresets` offers inspectable EEG, PPG, EMG, EMG RMS-envelope and accelerometer starting configurations. Tune to hardware/rate/analysis; they are not validated clinical pipelines. Accelerometer smoothing retains gravity/DC. Offline zero-phase filters, anti-aliased resampling, spectral/coherence analysis, artifact classification, pulse detection and HRV are separate future processors.
+Cutoffs must lie strictly between DC and Nyquist; unstable/numerically degenerate biquads are rejected. Invalid mains fundamentals fail; out-of-range harmonics are omitted. These are causal filters with delay and startup transients. Symmetric lowpass FIR delay is `(taps-1)/2` samples.
+
+Other filters have their respective phase/window delays. `bandpass-range` is explicitly an edge cascade, not a transformed Butterworth bandpass.
+
+`filterPresets` offers inspectable EEG, PPG, EMG, EMG RMS-envelope and accelerometer starting configurations. Tune to hardware/rate/analysis; they are not validated clinical pipelines. Accelerometer smoothing retains gravity/DC.
+
+Offline zero-phase filters, anti-aliased resampling, spectral/coherence analysis, artifact classification, pulse detection and HRV are separate future processors.
 
 ## Workers
 
@@ -865,19 +963,31 @@ try {
 }
 ```
 
-Node uses `createNodeSignalProcessor` from `health-codec/node` with the same methods. Browser builds never import Node modules. Preserve the worker files' relative paths when copying `dist`; browser bundlers can supply `workerUrl`. CSP must permit the module worker. No Blob worker, eval or code serialization is used.
+Node uses `createNodeSignalProcessor` from `health-codec/node` with the same methods. Browser builds never import Node modules. Preserve the worker files' relative paths when copying `dist`; browser bundlers can supply `workerUrl`. CSP must permit the module worker.
 
-Await `ready` first. One message contains one block. Default maximum outstanding work is two requests (1â€“32 configurable); excess requests reject with `BackpressureError` without detaching their input. The producer chooses to wait, reduce work, or explicitly drop/record gaps. There is no unbounded queue. Default deadline is 30 seconds per outstanding request. Failure, timeout or `close()` rejects pending promises, removes listeners and terminates the worker. No idle timers run.
+No Blob worker, eval or code serialization is used.
 
-Transfer mode requires full, exclusively owned ArrayBuffers and detaches every alias. Partial views/shared buffers are rejected. Results transfer back from in-place worker processing. Low-rate BPM generally benefits from direct parsing; worker message costs can exceed the computation. Serial acquisition should keep reads/decoding/DSP together where supported.
+Await `ready` first. One message contains one block. Default maximum outstanding work is two requests (1â€“32 configurable); excess requests reject with `BackpressureError` without detaching their input. The producer chooses to wait, reduce work, or explicitly drop/record gaps.
+
+There is no unbounded queue. Default deadline is 30 seconds per outstanding request. Failure, timeout or `close()` rejects pending promises, removes listeners and terminates the worker. No idle timers run.
+
+Transfer mode requires full, exclusively owned ArrayBuffers and detaches every alias. Partial views/shared buffers are rejected. Results transfer back from in-place worker processing. Low-rate BPM generally benefits from direct parsing; worker message costs can exceed the computation.
+
+Serial acquisition should keep reads/decoding/DSP together where supported.
 
 ## Supporting tools and heart rate
 
-`SampleRing`: fixed-capacity FIFO, overflow throws without dropping unread values. `FixedFrameDecoder`: fixed-size framing across arbitrary byte splits; at most one partial frame retained, no synchronization/checksum discovery. `readInt24`: slice-safe ADC decoding with explicit endianness. `sampleTime`: clock-domain arithmetic. `signalStats`: mean/population variance/RMS/range/invalid count. `vectorMagnitude`: three same-unit axes.
+`SampleRing`: fixed-capacity FIFO, overflow throws without dropping unread values. `FixedFrameDecoder`: fixed-size framing across arbitrary byte splits; at most one partial frame retained, no synchronization/checksum discovery. `readInt24`: slice-safe ADC decoding with explicit endianness.
 
-Call `connectHeartRate` directly from a user gesture on a Web Bluetooth browser over HTTPS/localhost, supplying `targetUserId`, `connectionId`, `onMeasurement`, optional `signal`, `onError`, `onDisconnect`. It returns idempotent `close()`, immutable source metadata and connection state. Chooser/GATT races and late resources are cleaned up. Notification shutdown has a 1000 ms default deadline (1â€“5000 configurable). An existing GATT session is rejected rather than taken over. AbortSignal cannot dismiss the chooser; a device returned after cancellation is not connected.
+`sampleTime`: clock-domain arithmetic. `signalStats`: mean/population variance/RMS/range/invalid count. `vectorMagnitude`: three same-unit axes.
 
-The decoder preserves unsigned UINT8/UINT16 BPM, contact flags, optional accumulated kJ, every RR interval in packet order (exact conversion from 1/1024 s to ms) and DataView offsets. `timestamp` is host Unix-ms receipt time. Zero/implausible intervals remain visible for later quality analysis; RR is never fabricated from BPM.
+Call `connectHeartRate` directly from a user gesture on a Web Bluetooth browser over HTTPS/localhost, supplying `targetUserId`, `connectionId`, `onMeasurement`, optional `signal`, `onError`, `onDisconnect`. It returns idempotent `close()`, immutable source metadata and connection state.
+
+Chooser/GATT races and late resources are cleaned up. Notification shutdown has a 1000 ms default deadline (1â€“5000 configurable). An existing GATT session is rejected rather than taken over. AbortSignal cannot dismiss the chooser; a device returned after cancellation is not connected.
+
+The decoder preserves unsigned UINT8/UINT16 BPM, contact flags, optional accumulated kJ, every RR interval in packet order (exact conversion from 1/1024 s to ms) and DataView offsets. `timestamp` is host Unix-ms receipt time.
+
+Zero/implausible intervals remain visible for later quality analysis; RR is never fabricated from BPM.
 
 ## Threaded serial
 
@@ -911,13 +1021,25 @@ connectButton.onclick = async () => {
 // await connection.close(); an AbortSignal is also supported.
 ```
 
-The chooser stays on the UI thread; the selected port is opened/read/framed/decoded/filtered/closed inside a dedicated worker. `interleaved` means one headerless fixed-width sample per channel per frame, explicitly configured as int16/int24/float32 and endian order. It does not decode arbitrary vendor devices. Arbitrary read splits and DataView offsets are supported; partial frames are bounded. End-of-stream flushes a partial sample batch, but a truncated byte frame is an error. No device commands or auto-reconnects run.
+The chooser stays on the UI thread; the selected port is opened/read/framed/decoded/filtered/closed inside a dedicated worker. `interleaved` means one headerless fixed-width sample per channel per frame, explicitly configured as int16/int24/float32 and endian order.
 
-USB vendor/product IDs are not unique physical identities. The worker uses `getPorts()` and requires exactly one authorized port matching the selection; ambiguity/unavailability fails without opening anything. Already-open ports are rejected. `deviceId` is an application-assigned logical identity, not a discovered serial number. Web Serial requires a supported secure-context browser with dedicated-worker support. Node serial/Capacitor adapters remain separate work. [Web Serial worker availability](https://developer.mozilla.org/en-US/docs/Web/API/Web_Serial_API).
+It does not decode arbitrary vendor devices. Arbitrary read splits and DataView offsets are supported; partial frames are bounded. End-of-stream flushes a partial sample batch, but a truncated byte frame is an error. No device commands or auto-reconnects run.
 
-The session retains at most one input chunk (default maximum 1 MiB), one partial frame, one assembling batch and a bounded number of transferred batches (default two). Acknowledgments are sent after `onBlock` resolves; acquisition pauses when capacity is exhausted. This bounds application queues but cannot stop every physical sensor or prevent OS/device buffer overflow. No dropped hardware samples can be detected from headerless data without device counters. Sequence numbers count emitted blocks. The `host-estimated:<connectionId>` clock anchors the first complete frame to host time and extrapolates from the configured rate; it is not a device clock or clock synchronization.
+USB vendor/product IDs are not unique physical identities. The worker uses `getPorts()` and requires exactly one authorized port matching the selection; ambiguity/unavailability fails without opening anything. Already-open ports are rejected.
 
-Setup has a default 10-second worker deadline; close has a default 1-second deadline, then terminates the worker and reports a timeout. Close cancels blocked reads, releases the reader lock, and closes only a port opened by this session. Late opens are cleaned up. As with Bluetooth, AbortSignal cannot dismiss the browser chooser. Async consumer failures stop acquisition. Already-running consumer work is owned by the host and must handle its own cancellation.
+`deviceId` is an application-assigned logical identity, not a discovered serial number. Web Serial requires a supported secure-context browser with dedicated-worker support. Node serial/Capacitor adapters remain separate work.
+
+[Web Serial worker availability](https://developer.mozilla.org/en-US/docs/Web/API/Web_Serial_API).
+
+The session retains at most one input chunk (default maximum 1 MiB), one partial frame, one assembling batch and a bounded number of transferred batches (default two). Acknowledgments are sent after `onBlock` resolves; acquisition pauses when capacity is exhausted.
+
+This bounds application queues but cannot stop every physical sensor or prevent OS/device buffer overflow. No dropped hardware samples can be detected from headerless data without device counters. Sequence numbers count emitted blocks.
+
+The `host-estimated:<connectionId>` clock anchors the first complete frame to host time and extrapolates from the configured rate; it is not a device clock or clock synchronization.
+
+Setup has a default 10-second worker deadline; close has a default 1-second deadline, then terminates the worker and reports a timeout. Close cancels blocked reads, releases the reader lock, and closes only a port opened by this session. Late opens are cleaned up.
+
+As with Bluetooth, AbortSignal cannot dismiss the browser chooser. Async consumer failures stop acquisition. Already-running consumer work is owned by the host and must handle its own cancellation.
 
 Custom codecs are ordinary imported object modules in an application-built worker:
 
@@ -936,13 +1058,21 @@ startSerialWorker({
 // Host: profile:'mySensor', settings:{...}, workerUrl:new URL('./my-serial-worker.js', import.meta.url)
 ```
 
-A raw interleaved profile has `create(settings)` returning `frameBytes`, `sampleRateHz`, channel key/unit definitions, and `decodeFrame(view, offset, outputChannels, sampleIndex)`. Decode directly into the provided batch; do not retain buffers. Header/CRC validation can throw. This seam supports fixed-size frames at one sample rate. The separate [device-profile worker API](../sensors/DEVICE-PROFILES.md) supplies declared vendor framing, variable payloads, sparse multi-rate fields and original counters/clocks. Code stays in modules; no functions are shipped as strings. Physical serial hardware/driver behavior remains unverified.
+A raw interleaved profile has `create(settings)` returning `frameBytes`, `sampleRateHz`, channel key/unit definitions, and `decodeFrame(view, offset, outputChannels, sampleIndex)`. Decode directly into the provided batch; do not retain buffers. Header/CRC validation can throw.
+
+This seam supports fixed-size frames at one sample rate. The separate [device-profile worker API](../sensors/DEVICE-PROFILES.md) supplies declared vendor framing, variable payloads, sparse multi-rate fields and original counters/clocks.
+
+Code stays in modules; no functions are shipped as strings. Physical serial hardware/driver behavior remains unverified.
 
 ## Evidence and coverage
 
-Serve `examples/signals.html` and `examples/heart-rate.html` over localhost. Samples are labeled synthetic and neither saved nor uploaded. The signal example uses an actual browser module worker. Android SDK/bridge emulator checks are recorded separately; physical sensors, iOS builds and authenticated partner APIs remain untested. Benchmarks state copy mode and startup policy; CPU/worker timings do not establish hardware throughput, battery use or network latency.
+Serve `examples/signals.html` and `examples/heart-rate.html` over localhost. Samples are labeled synthetic and neither saved nor uploaded. The signal example uses an actual browser module worker.
 
-Signal plots use `uplot-webgpu` 0.2.0 with typed arrays, shared scales, native cursor/zoom, resize handling and explicit chart destruction. The chart bundle loads on the first plotted sample, separately from the API; there is no continuous animation loop. A browser without WebGPU reports chart unavailability while processing can still complete. This version's npm tarball contains source entries rather than its advertised `dist` entry/CSS, so the example imports its published `index.js` and `scripts/uPlot.css` explicitly.
+Android SDK/bridge emulator checks are recorded separately; physical sensors, iOS builds and authenticated partner APIs remain untested. Benchmarks state copy mode and startup policy; CPU/worker timings do not establish hardware throughput, battery use or network latency.
+
+Signal plots use `uplot-webgpu` 0.2.0 with typed arrays, shared scales, native cursor/zoom, resize handling and explicit chart destruction. The chart bundle loads on the first plotted sample, separately from the API; there is no continuous animation loop.
+
+A browser without WebGPU reports chart unavailability while processing can still complete. This version's npm tarball contains source entries rather than its advertised `dist` entry/CSS, so the example imports its published `index.js` and `scripts/uPlot.css` explicitly.
 
 The detailed reference-tool audit and deferred capability map are in [reference-audit.json](../../evidence/audits/reference-audit.json). Market candidates are tracked separately in the workspace's `docs/device-coverage-inventory.json`.
 

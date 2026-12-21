@@ -5,6 +5,10 @@
   "kind": "integration",
   "guide": "../../../docs/eeg/ENOPHONE.md",
   "quickStart": {"task":"Read EEG from paired Enophone headphones","needs":"Use BrainFlow on the computer that knows the headphones’ Bluetooth address."},
+  "resources": {
+    "BrainFlow boards": "https://brainflow.readthedocs.io/en/stable/SupportedBoards.html",
+    "Board implementation": "https://github.com/brainflow-dev/brainflow/blob/7994b54b4ee23898456d96446dc7e51ebfa18840/src/board_controller/enophone/enophone.cpp"
+  },
   "routes": [
     {
       "kind": "native",

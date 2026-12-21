@@ -5,6 +5,11 @@
   "kind": "integration",
   "guide": "../../../docs/home-health/DEXCOM.md",
   "quickStart": {"task":"Read uploaded glucose values and logged events","needs":"Connect the wearer’s Dexcom account for the correct region. Available times depend on uploads."},
+  "resources": {
+    "Developer setup": "https://developer.dexcom.com/docs/dexcom/getting-started",
+    "Access scopes": "https://developer.dexcom.com/docs/dexcom/scopes-access",
+    "Sandbox": "https://developer.dexcom.com/docs/dexcom/sandbox-data"
+  },
   "routes": [
     {
       "kind": "cloud",

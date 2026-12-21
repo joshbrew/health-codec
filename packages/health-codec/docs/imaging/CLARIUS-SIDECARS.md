@@ -1,5 +1,21 @@
 # Clarius metadata, IMU and per-frame gain
 
+<!-- guide navigation -->
+[All guides](../README.md) · [Drivers](../../src/integrations/README.md) · [Examples](../../examples/README.md) · [API reference](../api/API.md)
+
+<details>
+<summary>On this page</summary>
+
+- [Native metadata fields](#native-metadata-fields)
+- [IMU: all fields, one record per demand](#imu-all-fields-one-record-per-demand)
+- [Familiar device handles](#familiar-device-handles)
+- [Per-frame TGC](#per-frame-tgc)
+- [Streaming, callbacks and limits](#streaming-callbacks-and-limits)
+- [Validation and next work](#validation-and-next-work)
+
+</details>
+<!-- end guide navigation -->
+
 **Sidecar increment 2 complete; Clarius selected baseline 3/3 complete.** These readers complement [raw recording playback](CLARIUS.md). They use the same `health-codec/files/clarius` entry without loading YAML packages, Python, a Clarius SDK or a device connection. The [Cast callback adapter](CLARIUS-CAST.md) and [optional native SDK host](CLARIUS-NATIVE.md) are separate selections. [Source pins](../../src/integrations/clarius/sidecar-source.json) · [sidecar increment audit](../../evidence/audits/clarius-step2-audit.json).
 
 ```js
@@ -12,11 +28,7 @@ import {
 const metadata = parseClariusMetadata(selectedMetadataText);
 const recording = await openClariusRaw(selectedRawFile, { kind: 'rf' });
 checkClariusMetadata(recording.header, metadata); // Explicit same-capture structural check.
-console.log(
-  metadata.native.probe,
-  metadata.native.lines,
-  metadata.native.roi,
-);
+console.log(metadata.native.probe, metadata.native.lines, metadata.native.roi);
 console.log(metadata.quantities['sampling rate']); // E.g. {value:60,unit:'MHz',raw:'60 MHz'}.
 await recording.close();
 ```

@@ -1,6 +1,10 @@
 # Xiaomi local access and exports
 
-The selected Xiaomi review is now **3/3 complete**,overall partial/gated;[final model/access matrix](XIAOMI-FINAL.md). Local access includes isolated `xiaomiHeartRateDevice` at `health-codec/local/xiaomi/heart-rate` and the small `wearDevice` entry for the existing companion runtime. Phone history remains separately imported from `health-codec/local/xiaomi`. [Local source observations](../../src/integrations/xiaomi/local-source.json) record exact model/settings;the [TCX guide](../files/TCX.md) covers the current isolated canonical replay route. These are software routes with synthetic checks,not physical model/firmware acceptance.
+<!-- guide navigation -->
+[All guides](../README.md) · [Drivers](../../src/integrations/README.md) · [Examples](../../examples/README.md) · [API reference](../api/API.md)
+<!-- end guide navigation -->
+
+The selected Xiaomi review is now **3/3 complete**, overall partial/gated; [final model/access matrix](XIAOMI-FINAL.md). Local access includes isolated `xiaomiHeartRateDevice` at `health-codec/local/xiaomi/heart-rate` and the small `wearDevice` entry for the existing companion runtime. Phone history remains separately imported from `health-codec/local/xiaomi`. [Local source observations](../../src/integrations/xiaomi/local-source.json) record exact model/settings; the [TCX guide](../files/TCX.md) covers the current isolated canonical replay route. These are software routes with synthetic checks, not physical model/firmware acceptance.
 
 ## Bluetooth heart-rate broadcast
 
@@ -94,6 +98,6 @@ One common reader owns a Wear session. A getter filters for its requested stream
 
 ## Export contracts
 
-The [S5 46mm FAQ](https://www.mi.com/global/support/faq/details/KA-703529/) names **TCX** for Mi Fitness → Profile → My route → Export. Use [the existing canonical TCX parser and new finite common replay](../files/TCX.md),isolated at `health-codec/files/tcx`. Its synthetic activity/course fixture passes the public Garmin schemas;the runtime remains a bounded projection reader rather than a full XSD validator. This is not a full health-history archive or an actual captured Xiaomi file. Do not infer absent HR/sleep samples from a route extension.
+The [S5 46mm FAQ](https://www.mi.com/global/support/faq/details/KA-703529/) names **TCX** for Mi Fitness → Profile → My route → Export. Use [the existing canonical TCX parser and new finite common replay](../files/TCX.md), isolated at `health-codec/files/tcx`. Its synthetic activity/course fixture passes the public Garmin schemas; the runtime remains a bounded projection reader rather than a full XSD validator. This is not a full health-history archive or an actual captured Xiaomi file. Do not infer absent HR/sleep samples from a route extension.
 
 The separate [account download flow](https://www.mi.com/sg/support/article/KA-11566/) still has no established member/column/unit/clock schema here. [Redmi Band2 support](https://www.mi.com/sg/support/faq/details/KA-229079/) distinguishes app and device export, but general CSV prose is insufficient for a parser. Apple XML, Strava records and FIT readers remain their own existing actual-format routes. No account login automation or speculative CSV/JSON decoder is added. Actual Xiaomi file/schema/firmware acceptance and physical/paired native operation remain deferred.

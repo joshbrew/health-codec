@@ -5,6 +5,9 @@
   "kind": "integration",
   "guide": "../../../docs/imaging/ISMRMRD.md",
   "quickStart": {"task":"Read raw MRI acquisition data and experiment settings","needs":"Provide an ISMRMRD file or compatible stream. The HDF5 option uses a separate reader."},
+  "resources": {
+    "ISMRMRD docs": "https://ismrmrd.readthedocs.io/en/stable/overview.html"
+  },
   "routes": [
     {
       "kind": "codec",

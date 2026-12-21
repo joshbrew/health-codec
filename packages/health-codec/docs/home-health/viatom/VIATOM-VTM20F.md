@@ -1,5 +1,20 @@
 # VTM 20F local oximetry and PPG
 
+<!-- guide navigation -->
+[All guides](../../README.md) · [Drivers](../../../src/integrations/README.md) · [Examples](../../../examples/README.md) · [API reference](../../api/API.md)
+
+<details>
+<summary>On this page</summary>
+
+- [Compact use](#compact-use)
+- [Complete native formats](#complete-native-formats)
+- [Common getters, native batches and clocks](#common-getters-native-batches-and-clocks)
+- [Bounds, threading and server use](#bounds-threading-and-server-use)
+- [Evidence and remaining acceptance](#evidence-and-remaining-acceptance)
+
+</details>
+<!-- end guide navigation -->
+
 <img src="../../../assets/icons/viatom.svg" width="24" height="24" alt="VTM 20F pulse monitor"> Selected **VTM 20F / SDK model 15**, profile `vtm20f-sdk139`. Independent passive BLE acquisition of SpO₂, pulse, perfusion index and one-point PPG reports. Typed common getters retain the complete native data beside the common projection. No vendor SDK or backend is installed, executed or bundled. Physical/current-firmware/mobile acceptance remains priority 1, last.
 
 ## Compact use

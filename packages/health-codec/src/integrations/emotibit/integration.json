@@ -5,6 +5,9 @@
   "kind": "integration",
   "guide": "../../../docs/biofeedback/EMOTIBIT.md",
   "quickStart": {"task":"Compare pulse, movement, skin conductance and temperature","needs":"Choose BrainFlow or the supported Wi-Fi data feed. You can also work from recorded packets."},
+  "resources": {
+    "EmotiBit tools": "https://github.com/EmotiBit/EmotiBit_XPlat_Utils/tree/0312eaa57a61ba0ae0185cdea2b4bb851f948713"
+  },
   "routes": [
     {
       "kind": "native",

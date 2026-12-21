@@ -2,9 +2,11 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#health-records-and-fitness-services) · [API reference and types](#api-reference-and-types) · [Guide](../../../docs/health-services/TRAININGPEAKS.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
+[All drivers](../README.md) / [Health records and fitness services](../README.md#health-records-and-fitness-services) · [Detailed guide](../../../docs/health-services/TRAININGPEAKS.md) · [API reference and types](#api-reference-and-types)
 
 **Review workouts and nutrition for an authorized athlete.** Use an approved partner app and identify the athlete the account may access.
+
+**External resources** · [TrainingPeaks partner API](https://github.com/TrainingPeaks/PartnersAPI/wiki/Frequently-Asked-Questions)
 
 <details>
 <summary>Supported formats and testing limits</summary>
@@ -12,6 +14,8 @@
 Approved-partner REST, recorded streams and polling
 
 Typed read/OAuth/export/subscription fixtures checked. Partner onboarding, coach targets and live account acceptance pending.
+
+[Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 </details>
 
@@ -212,7 +216,7 @@ OAuth uses confidential form `client_id`/`client_secret`, authorization-code and
 The [machine audit](../../../evidence/coverage/trainingpeaks-coverage.json) records all **51 active endpoint-index operations**, two extra documented upload-status GETs, OAuth, all 83 retrieved wiki pages with checksums, 237 table field entries, 683 per-page example-key entries and 43 example sensor channel names. Table entries are facts extracted from wiki tables, not a formal vendor JSON Schema. Historical/obsolete pages are audited separately from current supported routes.
 
 | Area | Reads and data preserved |
-|---|---|
+| --- | --- |
 | Service | Version/build metadata |
 | Athlete | Profile, all zones, zones by heart rate/speed/power |
 | Coach | Coach profile, athletes, athlete zones/all or selected type, assistants, one assistant and their athlete directory |
@@ -378,3 +382,5 @@ type Readings = import('health-codec/api').HealthBatchResult<
 
 type Native = Device['api'];
 ~~~
+
+[Back to Health records and fitness services](../README.md#health-records-and-fitness-services) · [Device API](../../../docs/api/API.md) · [All guides](../../../docs/README.md)

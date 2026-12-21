@@ -5,6 +5,9 @@
   "kind": "integration",
   "guide": "../../../docs/haptics/CAPACITOR-HAPTICS.md",
   "quickStart": {"task":"Add feedback to a button in a mobile app","needs":"Install the Capacitor Haptics plugin, sync the native app and pass the plugin instance."},
+  "resources": {
+    "Capacitor Haptics plugin": "https://github.com/ionic-team/capacitor-haptics/blob/bfa03b7169071242875fff188866c6d7aa7dc32b/src/definitions.ts"
+  },
   "routes": [
     {
       "kind": "native",

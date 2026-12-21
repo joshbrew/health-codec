@@ -5,6 +5,9 @@
   "kind": "integration",
   "guide": "../../../docs/environment/ARANET.md",
   "quickStart": {"task":"Read current conditions or stored sensor history","needs":"Pair a supported model and check which measurements and settings it exposes."},
+  "resources": {
+    "Aranet support": "https://forum.aranet.com/aranet-home-devices-aranet4-aranet2-aranet-radiation-aranet-radon/is-there-any-kind-of-developer-specification-available-which-explains-how-to-interact-with-the-aranet4-via-bluetooth/"
+  },
   "routes": [
     {
       "kind": "bluetooth",

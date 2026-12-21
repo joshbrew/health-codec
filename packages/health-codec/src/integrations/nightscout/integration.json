@@ -5,6 +5,9 @@
   "kind": "integration",
   "guide": "../../../docs/home-health/NIGHTSCOUT.md",
   "quickStart": {"task":"Review glucose readings and events from a Nightscout site","needs":"Use the site address and authorized session. Optional change notices tell your app when to refresh."},
+  "resources": {
+    "Nightscout server": "https://github.com/nightscout/cgm-remote-monitor/tree/c6a0d8ed65637bc90d3090e6e7a0f752041c57fd"
+  },
   "routes": [
     {
       "kind": "cloud",

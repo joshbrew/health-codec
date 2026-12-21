@@ -2,9 +2,11 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#watches-and-rings) · [API reference and types](#api-reference-and-types) · [Guide](../../../docs/health-services/GOOGLE-HEALTH.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
+[All drivers](../README.md) / [Watches and rings](../README.md#watches-and-rings) · [Detailed guide](../../../docs/health-services/GOOGLE-HEALTH.md) · [API reference and types](#api-reference-and-types)
 
 **Read sleep, steps and heart rate after Fitbit syncs.** Connect the wearer’s Google Health account and request permission for each record type.
+
+**External resources** · [Google Health overview](https://developers.google.com/health/about) · [REST reference](https://developers.google.com/health/reference/rest) · [Data types](https://developers.google.com/health/data-types)
 
 <details>
 <summary>Supported formats and testing limits</summary>
@@ -12,6 +14,8 @@
 Google Health REST through the shared Google Health provider
 
 Synthetic OAuth, storage, window and signature checks. Live Google project/user/data acceptance pending.
+
+[Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 </details>
 
@@ -244,3 +248,5 @@ type Readings = import('health-codec/api').HealthBatchResult<
 
 type Native = Device['api'];
 ~~~
+
+[Back to Watches and rings](../README.md#watches-and-rings) · [Device API](../../../docs/api/API.md) · [All guides](../../../docs/README.md)

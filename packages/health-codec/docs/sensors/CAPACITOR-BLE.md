@@ -1,5 +1,19 @@
 # Native Capacitor Bluetooth
 
+<!-- guide navigation -->
+[All guides](../README.md) · [Drivers](../../src/integrations/README.md) · [Examples](../../examples/README.md) · [API reference](../api/API.md)
+
+<details>
+<summary>On this page</summary>
+
+- [Install and configure](#install-and-configure)
+- [One native transport, existing acquisition APIs](#one-native-transport-existing-acquisition-apis)
+- [Connection, packets and cleanup](#connection-packets-and-cleanup)
+- [Validation](#validation)
+
+</details>
+<!-- end guide navigation -->
+
 <img src="../../assets/icons/capacitor.svg" width="30" alt="Capacitor"> <img src="../../assets/icons/bluetooth.svg" width="30" alt="Bluetooth">
 
 The optional `health-codec-capacitor-ble` package binds the maintained
@@ -23,7 +37,7 @@ the JavaScript binding is not another native plugin.
 Follow the [plugin's official native setup](https://github.com/capacitor-community/bluetooth-le#configuration):
 
 - iOS: provide an accurate `NSBluetoothAlwaysUsageDescription`. Enable
-  `bluetooth-central` background mode only when the host implements and needs it.
+ `bluetooth-central` background mode only when the host implements and needs it.
   iOS Simulator does not validate Bluetooth radio acquisition.
 - Android: the plugin declares Bluetooth permissions and earlier location
   permissions. `initialize()` explicitly requests the permissions its configuration

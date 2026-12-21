@@ -1,8 +1,31 @@
-# Health-store source selection
+# Choose which phone app supplied a reading
 
-`health-codec/local/health` now selects **exact publisher app IDs inside the native store query**. Source selection is fixed when creating the client and applies to history, updates and deletions. It does not infer a wearable's identity from a manufacturer name, and it does not expose all proprietary data held by that manufacturer's app.
+<!-- guide navigation -->
+[All guides](../README.md) · [Drivers](../../src/integrations/README.md) · [Examples](../../examples/README.md) · [API reference](API.md)
 
-The same API works with the existing HealthKit and Health Connect clients. Health Connect Kotlin is compiled/tested on the installed Android emulator. HealthKit Swift source is implemented against public Apple APIs but remains **uncompiled and untested on Apple platforms** in this Windows workspace.
+<details>
+<summary>On this page</summary>
+
+- [Small workflow](#small-workflow)
+- [Capabilities and provenance](#capabilities-and-provenance)
+- [Native predicates and checkpoints](#native-predicates-and-checkpoints)
+- [Apple devices and consumer coverage](#apple-devices-and-consumer-coverage)
+- [Validation](#validation)
+
+</details>
+<!-- end guide navigation -->
+
+A phone can hold records from several apps. Use this guide when you want, for example, the steps written by a watch app instead of all step records on the phone.
+
+1. Connect [Apple HealthKit](../../src/integrations/apple-health/README.md) or [Android Health Connect](../../src/integrations/health-connect/README.md).
+2. Use `observeHealthOrigins` to see which apps supplied the records you can read.
+3. Select the exact app ID when creating your client. The same selection applies to history, changes and deletions.
+
+An app ID identifies the publisher. One app can write records from several devices. Only data the app sent to the phone store can appear here.
+
+[Apple HealthKit documentation](https://developer.apple.com/documentation/healthkit) · [Android Health Connect documentation](https://developer.android.com/health-and-fitness/guides/health-connect)
+
+**Testing** · The Android bridge ran on an emulator. The Swift bridge still needs compilation and testing on Apple hardware.
 
 ## Small workflow
 
@@ -41,11 +64,15 @@ try {
 }
 ```
 
-`choosePublisher`, `consume`, time window and `storeOptions` belong to the application. `observeHealthOrigins(page).origins` entries contain an `origin` object plus counts/window information; return the chosen entry's **`.origin`** from your selection UI. For Apple, use `createHealthKit` with the same options and platform bridge. Select the publisher from actual records instead of hard-coding guessed brand/package aliases. No vendor-specific login is introduced for store access.
+Supply your own selection screen, storage function, time window and connection settings. Each entry in `observeHealthOrigins(page).origins` includes an app ID and a count. Return the chosen entry’s `.origin` from `choosePublisher`. For Apple, use `createHealthKit` with the Apple bridge.
 
-Selection is an OR across1–32 publisher IDs, using case-sensitive ASCII letters,digits,period,underscore and hyphen,up to1024 characters each. Duplicate IDs are removed and the selection is sorted/frozen. Omit `originAppIds` to read all permitted origins. An explicitly empty configuration array fails to prevent an accidentally empty selection from broadening access. Native requests/page/cursor envelopes use `[]` to represent the deliberate all-origin scope.
+Choose 1 to 32 publisher IDs. A record can come from any selected publisher. IDs are case sensitive and can contain up to 1,024 ASCII letters, digits, periods, underscores or hyphens. The client removes duplicates, sorts the IDs and freezes the list.
 
-`store.originAppIds` and each page's `originAppIds` show that exact scope. Getters remain familiar (`getSleep`, `getHeartRate`, `getHrv`, etc.); their payload remains the provider's actual typed page. `.api` retains native history/change methods. The existing [history guide](../health-services/HEALTH-HISTORY.md) describes all32 Health Connect and66 cataloged HealthKit record families and platform differences.
+Omit `originAppIds` to read all permitted sources. An empty list produces an error. Native requests/page/cursor envelopes use `[]` to represent the deliberate all-origin scope.
+
+`store.originAppIds` and each page's `originAppIds` show that exact scope. Getters remain familiar (`getSleep`, `getHeartRate`, `getHrv`, etc.); their payload remains the provider's actual typed page. `.api` retains native history/change methods.
+
+The existing [history guide](../health-services/HEALTH-HISTORY.md) describes all 32 Health Connect and 66 cataloged HealthKit record families and platform differences.
 
 ## Capabilities and provenance
 
@@ -53,40 +80,78 @@ Selection is an OR across1–32 publisher IDs, using case-sensitive ASCII letter
 
 - `originAppIds`: this client's immutable selection.
 - `originFilterAvailability`: `supported`, `unsupported` or `unconfirmed`.
-- `originFiltering`, when the bridge explicitly confirms version1 app-ID predicates for **both history and changes**.
+- `originFiltering`, when the bridge explicitly confirms version 1 app-ID predicates for **both history and changes**.
 
-Missing flags from an older bridge mean unconfirmed; an unavailable platform reports unsupported. A filtered standalone read first checks the native capability before any health-data operation and caches only that capability. Explicit common setup already checks availability and reuses that result. An incapable common bridge returns an actionable update state before permission requests or records. Every filtered page and initial Health Connect change token must also echo its canonical native selection; any out-of-scope upsert or missing/mismatched acknowledgement rejects the whole result without delivering a cursor. A host that lies about predicates is outside the trusted native-bridge contract; the echo is not a cryptographic attestation.
+Missing flags from an older bridge mean unconfirmed; an unavailable platform reports unsupported. A filtered standalone read first checks the native capability before any health-data operation and caches only that capability.
+
+Explicit common setup already checks availability and reuses that result. An incapable common bridge returns an actionable update state before permission requests or records.
+
+Every filtered page and initial Health Connect change token must also echo its canonical native selection; any out-of-scope upsert or missing/mismatched acknowledgement rejects the whole result without delivering a cursor.
+
+A host that lies about predicates is outside the trusted native-bridge contract; the echo is not a cryptographic attestation.
 
 Record attribution remains separate:
 
-- `record.source` identifies the authorized participant,logical **phone health store**,connection and provider transport.
+- `record.source` identifies the authorized participant, logical **phone health store**, connection and provider transport.
 - `record.origin.appId` identifies the native publisher package/bundle. `sourceVersion`, `manufacturer`, `model` and `recordingMethod` remain optional, exact native metadata.
 - Source apps may publish for several physical devices, and metadata may be absent. This API does not authenticate a physical serial or deduce a model from the package ID.
 
-`observeHealthOrigins(page, {maxOrigins:128})` inspects one already-read page without scanning history or retaining an ID index. It groups exact app/version/manufacturer/model/recording-method tuples, counts **upsert changes**, and reports the first record start/last record end. Repeated upserts are counted repeatedly; these are not unique-device/record counts or physiological totals. Group overflow fails explicitly rather than truncating a source list. `scope: 'page-upserts-only'`, `hasMore` and `unattributedDeletionCount` make its limits explicit. Empty pages do not establish denied access,absent devices,missing history or unsupported brands.
+`observeHealthOrigins(page, {maxOrigins: 128})` inspects one already-read page without scanning history or retaining an ID index. It groups exact app/version/manufacturer/model/recording-method tuples, counts **upsert changes**, and reports the first record start/last record end.
+
+Repeated upserts are counted repeatedly; these are not unique-device/record counts or physiological totals. Group overflow fails explicitly rather than truncating a source list. `scope: 'page-upserts-only'`, `hasMore` and `unattributedDeletionCount` make its limits explicit.
+
+Empty pages do not establish denied access, absent devices, missing history or unsupported brands.
 
 ## Native predicates and checkpoints
 
-Android uses the actual Health Connect1.1.0 `ReadRecordsRequest.dataOriginFilter` **before native paging** and `ChangesTokenRequest.dataOriginFilters` when establishing the change log. Deletion-only replies retain their native IDs and the scoped token; no record-ID-to-device index or inferred publisher is required. Permissions remain OS grants for record types,not per-app authentication.
+Android uses the actual Health Connect 1.1.0 `ReadRecordsRequest.dataOriginFilter` **before native paging** and `ChangesTokenRequest.dataOriginFilters` when establishing the change log.
 
-Swift resolves public `HKSource` objects through a bounded `HKSourceQuery`, then combines the date predicate with `HKQuery.predicateForObjects(from: selectedSources)` in the anchored query. Source discovery covers that sample type without a time-window restriction. Filtered checkpoints retain a secure archive of the selected source objects and merge them with newly discovered matching sources on resumption. This preserves the source predicate when a publisher's last sample disappears, while allowing newly observed matching publishers into subsequent queries. Restored source IDs must match the configured selection; the combined set is capped at 1024 and shares the checkpoint's encoded-size limit. If no selected source is known, the query uses a false predicate and never falls back to all sources. Source resolution and anchored reads are tracked under the same cancellable native operation. Apple's anchored-query API documents predicate filtering for both additions and deleted objects. Actual archive round trips, source-set changes and deletion behavior still require Apple-platform validation.
+Deletion-only replies retain their native IDs and the scoped token; no record-ID-to-device index or inferred publisher is required. Permissions remain OS grants for record types, not per-app authentication.
 
-Public cursors are **version2** and bind provider,metric,participant,logical store,time predicate and canonical publisher selection. Connection IDs may change across foreground sessions. Native checkpoints also wrap the SDK token/anchor with exact kind,metric,publisher IDs and history window; they reject changed predicates before invoking the native data read. These envelopes provide scope validation,not authentication,encryption or tamper-proof authorization. Protect checkpoints with the local dataset and commit data/deletions and cursor atomically.
+Swift resolves public `HKSource` objects through a bounded `HKSourceQuery`, then combines the date predicate with `HKQuery.predicateForObjects(from: selectedSources)` in the anchored query. Source discovery covers that sample type without a time-window restriction.
 
-Rebuild the client and native host together. Old unscoped checkpoints require explicit reconciliation; do not relabel or edit an old cursor to reuse it for a new publisher selection. Each native checkpoint is capped at131072 encoded characters. The stable record identity from `healthRecordKey` remains unchanged: selecting the same native record through two views does not create a second record identity.
+Filtered checkpoints retain a secure archive of the selected source objects and merge them with newly discovered matching sources on resumption.
+
+This preserves the source predicate when a publisher's last sample disappears, while allowing newly observed matching publishers into subsequent queries.
+
+Restored source IDs must match the configured selection; the combined set is capped at 1024 and shares the checkpoint's encoded-size limit. If no selected source is known, the query uses a false predicate and never falls back to all sources.
+
+Source resolution and anchored reads are tracked under the same cancellable native operation. Apple's anchored-query API documents predicate filtering for both additions and deleted objects.
+
+Actual archive round trips, source-set changes and deletion behavior still require Apple-platform validation.
+
+Public cursors are **version 2** and bind provider, metric, participant, logical store, time predicate and canonical publisher selection. Connection IDs may change across foreground sessions.
+
+Native checkpoints also wrap the SDK token/anchor with exact kind, metric, publisher IDs and history window; they reject changed predicates before invoking the native data read. These envelopes provide scope validation, not authentication, encryption or tamper-proof authorization.
+
+Protect checkpoints with the local dataset and commit data/deletions and cursor atomically.
+
+Rebuild the client and native host together. Old unscoped checkpoints require explicit reconciliation; do not relabel or edit an old cursor to reuse it for a new publisher selection. Each native checkpoint is capped at 131072 encoded characters.
+
+The stable record identity from `healthRecordKey` remains unchanged: selecting the same native record through two views does not create a second record identity.
 
 ## Apple devices and consumer coverage
 
-HealthKit is Apple's on-device framework. The implemented bridge can read the supported stored record families that Apple Watch or other apps have written into Apple Health,subject to native availability and read authorization. [Apple XML export import](../files/FILES.md) is a separate existing route. The Swift bridge still needs Xcode/device testing; direct live watchOS raw-sensor streaming is not implemented by this history API. HealthKit deliberately does not reveal read-grant state,so read access remains `unknown` even after a completed prompt.
+HealthKit is Apple's on-device framework. The implemented bridge can read the supported stored record families that Apple Watch or other apps have written into Apple Health, subject to native availability and read authorization.
 
-For RingConn,Xiaomi/OHealth,Samsung and similar ecosystems,this improvement identifies/selects records **actually shared into the phone store**. It does not add direct proprietary BLE/cloud adapters,raw PPG,missing HRV,proprietary scores or full manufacturer account history. The [consumer inventory](../reference/CONSUMER-COVERAGE.md) retains those gaps and physical/account/approval gates.
+[Apple XML export import](../files/FILES.md) is a separate existing route. The Swift bridge still needs Xcode/device testing; direct live watchOS raw-sensor streaming is not implemented by this history API.
+
+HealthKit deliberately does not reveal read-grant state, so read access remains `unknown` even after a completed prompt.
+
+For RingConn, Xiaomi/OHealth, Samsung and similar ecosystems, this improvement identifies/selects records **actually shared into the phone store**. It does not add direct proprietary BLE/cloud adapters, raw PPG, missing HRV, proprietary scores or full manufacturer account history.
+
+The [consumer inventory](../reference/CONSUMER-COVERAGE.md) retains those gaps and physical/account/approval gates.
 
 ## Validation
 
-52 focused JavaScript/common/wire/store checks pass,including15 new origin checks and37 affected regressions.16 Android native record tests (four new) and three actual app bridge smoke tests pass on the installed Android17/API37 emulator. No permission prompts,real health records,physical wearable or cloud credentials were used by these automated checks.
+52 focused JavaScript/common/wire/store checks pass, including 15 new origin checks and 37 affected regressions. 16 Android native record tests (four new) and three actual app bridge smoke tests pass on the installed Android 17/API37 emulator. No permission prompts, real health records, physical wearable or cloud credentials were used by these automated checks.
 
-Android tests validate actual SDK history filtering/paging across synthetic publishers,empty selections,canonical IDs,native checkpoint predicate binding and serialization. The official `FakeHealthConnectClient` alpha03 **does not implement origin-filtered change tokens**. That test uses its documented override to inspect the actual `ChangesTokenRequest` and return a native-shaped deletion-only response; it establishes our request/response/scope handling,not actual framework filtered-deletion acceptance. Existing unfiltered insertion/deletion/expiry tests still run. Strict public hints and invalid-input/type consumers pass.
+Android tests validate actual SDK history filtering/paging across synthetic publishers, empty selections, canonical IDs, native checkpoint predicate binding and serialization. The official `FakeHealthConnectClient` alpha03 **does not implement origin-filtered change tokens**.
 
-Physical store ingestion,real granted SDK filtered-change behavior,Apple compilation/source queries/deletions and cross-device/model provenance remain separate acceptance work. No all-repository test run or automatic background collection is installed.
+That test uses its documented override to inspect the actual `ChangesTokenRequest` and return a native-shaped deletion-only response; it establishes our request/response/scope handling, not actual framework filtered-deletion acceptance.
+
+Existing unfiltered insertion/deletion/expiry tests still run. Strict public hints and invalid-input/type consumers pass.
+
+Physical store ingestion, real granted SDK filtered-change behavior, Apple compilation/source queries/deletions and cross-device/model provenance remain separate acceptance work. No all-repository test run or automatic background collection is installed.
 
 Primary references: [Android raw reads](https://developer.android.com/health-and-fitness/health-connect/read-data), [Android changes](https://developer.android.com/health-and-fitness/health-connect/sync-data), [Apple source predicates](https://developer.apple.com/documentation/healthkit/hkquery/predicateforobjects%28from%3A%29-89b4t), [Apple anchored-query predicate](https://developer.apple.com/documentation/healthkit/hkanchoredobjectquery/init%28type%3Apredicate%3Aanchor%3Alimit%3Aresultshandler%3A%29), [Apple authorization](https://developer.apple.com/documentation/healthkit/authorizing-access-to-health-data).

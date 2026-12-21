@@ -1,5 +1,13 @@
 # Meta haptic assets and rendering
 
+<!-- guide navigation -->
+[All guides](../README.md) · [Drivers](../../src/integrations/README.md) · [Examples](../../examples/README.md) · [API reference](../api/API.md)
+
+**Driver setup** · [Meta haptic assets and rendering](../../src/integrations/meta-haptics/README.md)
+
+**External resources** · [Meta Haptics SDK](https://github.com/meta/meta-haptics-sdk/tree/41c9dcbe86faafd993244d63510c856b7345e20a)
+<!-- end guide navigation -->
+
 <img src="../../assets/icons/meta-haptics.svg" width="36" height="36" alt="Haptic waveform">
 
 Selected stage 1: bounded .haptic 1.0.0 assets, actuator settings and pull-based browser/worker/Node DSP. The separate [OpenXR native host and common device route](OPENXR-PCM.md) implements selected stage 2. This renderer remains usable independently of any device handle. No Meta, Unity, Unreal, OpenXR, WASM or native backend is downloaded, imported or installed by this entry.

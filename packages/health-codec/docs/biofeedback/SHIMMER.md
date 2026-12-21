@@ -1,5 +1,26 @@
 # Shimmer devices
 
+<!-- guide navigation -->
+[All guides](../README.md) · [Drivers](../../src/integrations/README.md) · [Examples](../../examples/README.md) · [API reference](../api/API.md)
+
+**Driver setup** · [Shimmer3/3R SDK interoperability and native Shimmer3](../../src/integrations/shimmer/README.md)
+
+**External resources** · [BrainFlow boards](https://brainflow.readthedocs.io/en/stable/SupportedBoards.html) · [Board implementation](https://github.com/brainflow-dev/brainflow/blob/5.23.0/src/board_controller/shimmer/shimmer3.cpp)
+
+<details>
+<summary>On this page</summary>
+
+- [Minimal native setup](#minimal-native-setup)
+- [Data offerings and limits](#data-offerings-and-limits)
+- [Configured rate versus static metadata](#configured-rate-versus-static-metadata)
+- [BrainFlow ABI compatibility](#brainflow-abi-compatibility)
+- [Playback, native tools and sharing](#playback-native-tools-and-sharing)
+- [Other Shimmer routes under review](#other-shimmer-routes-under-review)
+- [Validation and references](#validation-and-references)
+
+</details>
+<!-- end guide navigation -->
+
 The implemented route is **Shimmer3 through BrainFlow 5.23**, using the OS-paired
 Bluetooth SPP serial port. It runs in the existing isolated native host and
 uses the same common getters, raw matrix, processing and authenticated browser

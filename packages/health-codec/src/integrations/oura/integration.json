@@ -5,6 +5,10 @@
   "kind": "integration",
   "guide": "../../../docs/wearables/OURA.md",
   "quickStart": {"task":"Review last night’s sleep or a day of heart-rate readings","needs":"Use an authorized Oura account on your server, or run the sample below without a ring."},
+  "resources": {
+    "Oura API": "https://cloud.ouraring.com/v2/docs",
+    "Authentication": "https://cloud.ouraring.com/docs/authentication"
+  },
   "routes": [
     {
       "kind": "cloud",

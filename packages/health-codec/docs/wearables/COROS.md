@@ -1,5 +1,23 @@
 # COROS MCP
 
+<!-- guide navigation -->
+[All guides](../README.md) · [Drivers](../../src/integrations/README.md) · [Examples](../../examples/README.md) · [API reference](../api/API.md)
+
+**Driver setup** · [COROS](../../src/integrations/coros/README.md)
+
+**External resources** · [COROS MCP server](https://github.com/coroslab/COROS-MCP)
+
+<details>
+<summary>On this page</summary>
+
+- [Native tools and types](#native-tools-and-types)
+- [Transport, ownership and efficiency](#transport-ownership-and-efficiency)
+- [OAuth lifecycle](#oauth-lifecycle)
+- [Sources and audit](#sources-and-audit)
+
+</details>
+<!-- end guide navigation -->
+
 Independent typed read integration for COROS's official OAuth/MCP service. This is distinct from the Partner REST API. The self-service route requires each user to authorize their own account; it does not grant arbitrary-user access, webhook subscription, or partner activity sync. No COROS SDK/MCP SDK/old package is required at runtime.
 
 ```ts

@@ -1,5 +1,26 @@
 # DICOMweb imaging and waveform data
 
+<!-- guide navigation -->
+[All guides](../README.md) · [Drivers](../../src/integrations/README.md) · [Examples](../../examples/README.md) · [API reference](../api/API.md)
+
+**Driver setup** · [DICOMweb / PACS imaging and waveform bytes](../../src/integrations/dicomweb/README.md)
+
+**External resources** · [DICOM web services](https://dicom.nema.org/medical/dicom/current/output/chtml/part18/chapter_10.html) · [Orthanc plugin](https://orthanc.uclouvain.be/book/plugins/dicomweb.html)
+
+<details>
+<summary>On this page</summary>
+
+- [Minimal native workflow](#minimal-native-workflow)
+- [Orthanc software preflight](#orthanc-software-preflight)
+- [Complete shipped method tree](#complete-shipped-method-tree)
+- [Native JSON output and hints](#native-json-output-and-hints)
+- [Native instance/frame/bulk retrieval](#native-instanceframebulk-retrieval)
+- [Multipart and compute limits](#multipart-and-compute-limits)
+- [Validation and remaining scope](#validation-and-remaining-scope)
+
+</details>
+<!-- end guide navigation -->
+
 `health-codec/clinical/dicomweb` supplies a dependency-free, read-only QIDO-RS/WADO-RS client and reusable native DICOM JSON/multipart tools. The first implementation covers search, UID-scoped metadata, original DICOM instance representations, selected frame representations and explicitly authorized BulkDataURI reads. It runs in browsers, Node and workers; no PACS SDK, Java service or image renderer is required to retrieve native data.
 
 ## Minimal native workflow
@@ -138,7 +159,7 @@ The supported MIME subset uses CRLF delimiters, quoted or token boundary values,
 | Bound | Default | Maximum / behavior |
 | --- | --- | --- |
 | Active HTTP operations | 4 | 32; no hidden queue; paused readers retain their slot |
-| Token/header/metadata I/O deadline | 15s | Configurable 100ms–120s; metadata body shares the deadline |
+| Token/header/metadata I/O deadline | 15s | Configurable 100 ms–120s; metadata body shares the deadline |
 | Binary read inactivity deadline | 15s | Same setting, runs during network I/O rather than consumer processing pauses |
 | DICOM JSON response bytes | 1 MiB | 64 MiB |
 | Datasets per JSON response | 10000 | 100000 |

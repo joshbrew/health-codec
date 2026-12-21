@@ -1,10 +1,29 @@
 # Dräger bedside interfaces: source audit and access requirements
 
+<!-- guide navigation -->
+[All guides](../README.md) · [Drivers](../../src/integrations/README.md) · [Examples](../../examples/README.md) · [API reference](../api/API.md)
+
+**Driver setup** · [Dräger Infinity bedside interface audit](../../src/integrations/draeger-infinity/README.md)
+
+**External resources** · [Dräger product information](https://www.draeger.com/en-us_us/Products/Infinity-Gateway-Suite)
+
+<details>
+<summary>On this page</summary>
+
+- [Distinct interfaces and model boundaries](#distinct-interfaces-and-model-boundaries)
+- [Source availability](#source-availability)
+- [What can be reused today](#what-can-be-reused-today)
+- [Implementation plan when a route's contract is available](#implementation-plan-when-a-routes-contract-is-available)
+- [Checklist](#checklist)
+
+</details>
+<!-- end guide navigation -->
+
 Priority 9 → bedside monitors → Dräger: **source/interface audit 1/3 complete**.
 Vendor-specific implementation and final validation are access-gated. This folder
 records the exact routes and prerequisites; it does not add a working Dräger
 device handle. Mindray is also reviewed with explicit gaps; the current actionable
-queue is ventilator/anesthesia observation sources,with these bedside requirements
+queue is ventilator/anesthesia observation sources, with these bedside requirements
 retained as follow-ups.
 
 ## Distinct interfaces and model boundaries

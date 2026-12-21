@@ -2,9 +2,11 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#haptics-and-input-devices) · [API reference and types](#api-reference-and-types) · [Guide](../../../docs/haptics/BHAPTICS.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
+[All drivers](../README.md) / [Haptics and input devices](../README.md#haptics-and-input-devices) · [Detailed guide](../../../docs/haptics/BHAPTICS.md) · [API reference and types](#api-reference-and-types)
 
 **List connected devices and play a supported effect.** Start bHaptics Player and pass the initialized client from your app.
+
+**External resources** · [bHaptics SDK](https://docs.bhaptics.com/sdk/js/references/)
 
 <details>
 <summary>Supported formats and testing limits</summary>
@@ -12,6 +14,8 @@
 App-owned initialized bHaptics Player JS/WASM
 
 Typed inventory and selected finite output implemented. Host supplies SDK. Runtime/model/output acceptance pending.
+
+[Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 </details>
 
@@ -186,7 +190,7 @@ Direct applications can instead use `await connectBhaptics(options, {appId, apiK
 | --- | --- | --- |
 | `dot` | target key, duration integer ms, integer motorValues 0..100; exact configured motor count | Int32Array, position enum, explicit device index |
 | `path` | target, duration integer ms; equal dense x/y/intensity arrays of 1..256 entries; x/y 0..1, integer intensity 0..100 | Simultaneous spatial points, not a time sequence; explicit Float32 x/y and Int32 intensity |
-| `glove` | GloveL/R target with verified 8-motor layout; 8 motors 0..100, 8 playtimes in {1,2,4,6,8}, 8 shapes in {0,1,2}, positive repeatCount | playtimes represent 5/10/20/30/40 ms; shapes constant/decay-to-half/rise-from-half; repeatCount is total plays. Wrapper budgets max playtime × repeats |
+| `glove` | GloveL/R target with verified 8-motor layout; 8 motors 0..100, 8 playtimes in {1, 2, 4, 6, 8}, 8 shapes in {0, 1, 2}, positive repeatCount | playtimes represent 5/10/20/30/40 ms; shapes constant/decay-to-half/rise-from-half; repeatCount is total plays. Wrapper budgets max playtime × repeats |
 | `event` | allowlisted eventKey, nonnegative deviceIndex; optional startTime ms, intensityRatio 0..2, positive durationRatio, offsetX 0..360 degrees, offsetY -0.5..0.5 | startTime is playback offset, **not future scheduling delay**; native argument order and request ID preserved |
 | `loop` | same ratios/offsets; positive integer maxCount and nonnegative interval ms | interval is pause between plays; total duration includes every repeated event and all inter-play gaps |
 | `stop` | optional owned signed 32-bit requestId; omit to stop all IDs owned by this connection | request-specific stop, followed by connected-state and native playing queries; never Player-wide `stop_all` |
@@ -287,3 +291,5 @@ type Readings = import('health-codec/api').HealthBatchResult<
 type Native = Device['api'];
 type Connection = ReturnType<Native['connection']>;
 ~~~
+
+[Back to Haptics and input devices](../README.md#haptics-and-input-devices) · [Device API](../../../docs/api/API.md) · [All guides](../../../docs/README.md)

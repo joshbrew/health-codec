@@ -2,9 +2,11 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#watches-and-rings) · [API reference and types](#api-reference-and-types) · [Guide](../../../docs/wearables/BANGLE.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
+[All drivers](../README.md) / [Watches and rings](../README.md#watches-and-rings) · [Detailed guide](../../../docs/wearables/BANGLE.md) · [API reference and types](#api-reference-and-types)
 
 **Plot a live pulse signal and compare it with wrist motion.** Open the companion app on the watch and connect over Bluetooth.
+
+**External resources** · [Espruino IDE](https://www.espruino.com/ide/) · [Bangle.js reference](https://www.espruino.com/ReferenceBANGLEJS) · [Bluetooth UART](https://www.espruino.com/BLE%20UART)
 
 <details>
 <summary>Supported formats and testing limits</summary>
@@ -12,6 +14,8 @@
 Bangle.js foreground app → BLE UART batches
 
 Companion, timestamps and credited transport implemented. Real watch/firmware acceptance pending.
+
+[Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 </details>
 
@@ -435,3 +439,5 @@ type Listener = ReturnType<Device['subscribe']>;
 type Recorder = ReturnType<Device['record']>;
 type NextBatch = Awaited<ReturnType<Recorder['getBatch']>>;
 ~~~
+
+[Back to Watches and rings](../README.md#watches-and-rings) · [Device API](../../../docs/api/API.md) · [All guides](../../../docs/README.md)

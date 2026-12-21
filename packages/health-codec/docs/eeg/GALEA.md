@@ -1,5 +1,13 @@
 # OpenBCI Galea native profile
 
+<!-- guide navigation -->
+[All guides](../README.md) · [Drivers](../../src/integrations/README.md) · [Examples](../../examples/README.md) · [API reference](../api/API.md)
+
+**Driver setup** · [OpenBCI Galea](../../src/integrations/galea/README.md)
+
+**External resources** · [BrainFlow boards](https://brainflow.readthedocs.io/en/stable/SupportedBoards.html) · [Board implementation](https://github.com/brainflow-dev/brainflow/blob/5.23.0/src/board_controller/openbci/galea.cpp)
+<!-- end guide navigation -->
+
 `brainFlowProfileDevice('galea')` supplies typed EEG, EMG, electrical EOG,
 PPG, EDA, temperature and motion getters through the pinned BrainFlow native
 driver. It uses the existing isolated native process, bounded binary batches,
@@ -50,18 +58,18 @@ uses SSDP and can optionally filter by `serial_number`; a host source ID is not
 a device attestation. Discovery, pairing and device/network permissions remain
 native/host responsibilities. The native device connection is UDP port2390.
 
-**Native preparation writes device defaults** and forces its default250Hz
+**Native preparation writes device defaults** and forces its default 250 Hz
 electrical rate. Use an exclusively owned device. Normal prepare/start/stop
 behavior belongs to the SDK, not a read-only claim by health-codec. No additional
 gain/rate/calibration/configuration writes are introduced by this profile.
 
 | Preset | Common groups | Native contents |
 | --- | --- | --- |
-| default0,250Hz | `getEeg`16 rows, `getEmg`6 rows, `getEog`2 rows |29 total rows, including two native clock/host-time diagnostics, packet counter, adjusted timestamp and marker |
-| auxiliary1,50Hz | `getPpg`2 rows, `getEda`2 rows, `getTemperature`1 row, three axes each for accelerometer/gyro/magnetometer |20 total rows, including battery and native timing diagnostics |
+| default 0,250 Hz | `getEeg`16 rows, `getEmg`6 rows, `getEog`2 rows | 29 total rows, including two native clock/host-time diagnostics, packet counter, adjusted timestamp and marker |
+| auxiliary1, 50 Hz | `getPpg`2 rows, `getEda`2 rows, `getTemperature`1 row, three axes each for accelerometer/gyro/magnetometer | 20 total rows, including battery and native timing diagnostics |
 
 EOG is electrical eye-movement data; it does not imply optical gaze coordinates,
-pupil measurements or camera data. The driver converts signed24-bit ExG using
+pupil measurements or camera data. The driver converts signed 24-bit ExG using
 its current gain tracker. `raw` retains the entire converted SDK matrix, not
 original UDP/ADC bytes. PPG red/IR channels retain native counts; no wavelength,
 SpO2, HRV or cerebral NIRS inference is added.

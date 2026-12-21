@@ -2,9 +2,11 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#optical-sensors-and-nirs) · [API reference and types](#api-reference-and-types) · [Guide](../../../docs/optical/NIRX-AUDIT.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
+[All drivers](../README.md) / [Optical sensors and NIRS](../README.md#optical-sensors-and-nirs) · [Detailed guide](../../../docs/optical/NIRX-AUDIT.md) · [API reference and types](#api-reference-and-types)
 
 **Read near-infrared samples from NIRStar or Aurora.** Choose the published LSL stream or a compatible SNIRF file.
+
+**External resources** · [NIRx file formats](https://nirx.net/file-formats)
 
 <details>
 <summary>Supported formats and testing limits</summary>
@@ -12,6 +14,8 @@
 Observed NIRStar/Aurora LSL and scoped standard SNIRF
 
 Actual native/browser proofs and selected baseline checked. Proprietary folders/.nirs, controls and current hardware remain limited/gated.
+
+[Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 </details>
 
@@ -1439,3 +1443,5 @@ type NextBatch = Awaited<ReturnType<Recorder['getBatch']>>;
 ~~~
 
 </details>
+
+[Back to Optical sensors and NIRS](../README.md#optical-sensors-and-nirs) · [Device API](../../../docs/api/API.md) · [All guides](../../../docs/README.md)

@@ -5,6 +5,9 @@
   "kind": "integration",
   "guide": "../../../docs/motion/NEON.md",
   "quickStart": {"task":"Collect gaze, head movement and camera data","needs":"Connect to the Neon companion on the network and choose the streams you need."},
+  "resources": {
+    "Neon real-time API": "https://docs.pupil-labs.com/neon/real-time-api/"
+  },
   "routes": [
     {
       "kind": "native",

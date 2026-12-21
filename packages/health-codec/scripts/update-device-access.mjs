@@ -40,10 +40,11 @@ for (const e of (await readdir(base, { withFileTypes: true }))
     handles.set(key, h);
   }
   const md = (p) => relative(resolve(core, "docs/reference"), p).replaceAll("\\", "/");
-  const line = (s) => String(s).replaceAll("|", "\\|").replaceAll("\n", " ");
-  rows.push(
-    `| [${line(m.name)}](../../src/integrations/${m.id}/README.md) | ${kind} | ${common.map((h) => "`" + h.name + "` from `" + h.import + "`").join("<br>") || line(m.access.description)} | [setup](${md(resolve(folder, m.guide))}) |`,
-  );
+  const line = (s) => String(s).replace(/([,;])(?=[a-zA-Z])/g, "$1 ").replaceAll("|", "\\|").replaceAll("\n", " ");
+  rows.push({
+    id: m.id,
+    row: `| [${line(m.name)}](../../src/integrations/${m.id}/README.md) | ${kind} | ${common.length > 5 ? "[" + common.length + " setups and imports](../../src/integrations/" + m.id + "/README.md#quick-start)" : common.map((h) => "`" + h.name + "` from `" + h.import + "`").join("<br>") || line(m.access.description)} | [setup](${md(resolve(folder, m.guide))}) |`,
+  });
 }
 const imports = [],
   assertions = [];
@@ -69,14 +70,28 @@ type CheckDelivery<D extends HealthDeviceDefinition> =
     Parameters<RemoteHealthDevice<D>['record']>[0] &
     Parameters<RemoteHealthDevice<D>['subscribe']>[0]
   ] ? true : false;\ntype Assert<T extends true>=T;\ntype IsAny<T>=0 extends (1 & T)?true:false;\n${imports.join("\n")}\n${assertions.join("\n")}\n`;
-const report = `# Device access coverage\n\nThis directory covers ${rows.length} integrations. ${kinds.device} register device factories with ${handles.size} distinct imports. The type check covers every factory and the local and remote callback methods for its declared streams. See [hardware and access limits](SUPPORT.md) for testing status.\n\n[Start a device](../api/DEVICE-ACCESS.md), then check the stream list with (await device.capabilities()).stream. [Receive individual readings or batches](../api/RECORDING.md) on any listed route. Use select for custom numeric formats. Each driver keeps its own setup options, data and native methods.\n\nOther entries include ${Object.entries(
-  kinds,
-)
-  .filter(([k]) => k !== "device")
-  .map(([k, v]) => v + " " + k)
-  .join(
-    ", ",
-  )}. A codec,job/import pipeline,protocol toolbox or access gate is not a working device handle. Shared-family/standards entries point to their concrete adapters.\n\n| Integration | Access kind | Common factory or required workflow | Guide |\n| --- | --- | --- | --- |\n${rows.join("\n")}\n`;
+const groups = new Map();
+for (const { id, row } of rows) {
+  const letter = id[0].toUpperCase();
+  if (!groups.has(letter)) groups.set(letter, []);
+  groups.get(letter).push(row);
+}
+const report = [
+  "# Device access coverage",
+  "[All guides](../README.md) · [Browse by category](../../src/integrations/README.md) · [API reference](../api/API.md)",
+  "Find a driver by its ID. Click its name for the install command, setup, external links and examples. A factory is the function you import to create the driver.",
+  `Of ${rows.length} entries, ${kinds.device} use the shared device API, with ${handles.size} different factory imports. The remaining entries cover file readers, protocols, related models and access requirements. Check [support and testing limits](SUPPORT.md) before choosing a device.`,
+  [...groups.keys()].map(letter => "[" + letter + "](#" + letter.toLowerCase() + ")").join(" · "),
+  ...[...groups].map(([letter, entries]) => [
+    "## " + letter,
+    "",
+    "| Integration | Access | Import or setup | Guide |",
+    "| --- | --- | --- | --- |",
+    ...entries,
+    "",
+    "[Back to index](#device-access-coverage)",
+  ].join("\n")),
+].join("\n\n") + "\n";
 for (const [path, contents] of [
   [resolve(core, "docs/reference/DEVICE-ACCESS-COVERAGE.md"), report],
   [

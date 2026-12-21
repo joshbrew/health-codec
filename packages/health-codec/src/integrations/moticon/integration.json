@@ -5,6 +5,9 @@
   "kind": "integration",
   "guide": "../../../docs/motion/MOTICON.md",
   "quickStart": {"task":"Read pressure and movement from OpenGo insoles","needs":"Start with a supported export or enable the desktop data feed. The endpoint reader can also retain raw messages."},
+  "resources": {
+    "Moticon OpenGo tools": "https://github.com/moticon-rego/moticon-opengo/tree/086e04585f59caa4a12e1f7959a5a8a1a09c6f30"
+  },
   "routes": [
     {
       "kind": "file",

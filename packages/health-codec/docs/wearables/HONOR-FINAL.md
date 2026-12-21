@@ -1,5 +1,19 @@
 # HONOR selected review and access matrix
 
+<!-- guide navigation -->
+[All guides](../README.md) · [Drivers](../../src/integrations/README.md) · [Examples](../../examples/README.md) · [API reference](../api/API.md)
+
+<details>
+<summary>On this page</summary>
+
+- [Typed data without guessed collection names](#typed-data-without-guessed-collection-names)
+- [Native SDK is a separate access route](#native-sdk-is-a-separate-access-route)
+- [Models, phone stores, exports and notification gates](#models-phone-stores-exports-and-notification-gates)
+- [Selected review closure](#selected-review-closure)
+
+</details>
+<!-- end guide navigation -->
+
 Selected public software review **3/3 complete**; overall **partial/gated**. Signed cloud reads, account/refresh/polling and all separately documented sample/statistic row projections are implemented. A compiled native Android SDK acquisition backend, authenticated vendor push, actual archive grammar, phone-store sharing contracts and physical/live-account acceptance are not claimed. The next queue target is OnePlus.
 
 ## Typed data without guessed collection names
@@ -97,4 +111,4 @@ The public [workout push page](https://developer.honor.com/cn/docs/11005/guides/
 
 ## Selected review closure
 
-Steps1–3 are reviewed and the selected public cloud software paths are implemented. Native SDK, model/region/app entitlement, phone-store/export/push contracts and real data remain explicit gates. Focused typed projection/getter checks, original read/auth/cloud checks, strict editor hints, module-worker, isolated install and selected bundle proofs cover software only. Physical accounts/phones/watches/firmware remain priority1,last. Authoritative queue advances to OnePlus; [final source matrix](../../src/integrations/honor/final-source.json) and [audit](../../evidence/audits/honor-final-audit.json).
+Steps1–3 are reviewed and the selected public cloud software paths are implemented. Native SDK, model/region/app entitlement, phone-store/export/push contracts and real data remain explicit gates. Focused typed projection/getter checks, original read/auth/cloud checks, strict editor hints, module-worker, isolated install and selected bundle proofs cover software only. Physical accounts/phones/watches/firmware remain priority 1, last. Authoritative queue advances to OnePlus; [final source matrix](../../src/integrations/honor/final-source.json) and [audit](../../evidence/audits/honor-final-audit.json).

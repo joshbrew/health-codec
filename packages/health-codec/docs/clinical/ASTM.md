@@ -1,16 +1,37 @@
 # Laboratory ASTM boundary codecs
 
+<!-- guide navigation -->
+[All guides](../README.md) · [Drivers](../../src/integrations/README.md) · [Examples](../../examples/README.md) · [API reference](../api/API.md)
+
+**Driver setup** · [Laboratory ASTM link and application records](../../src/integrations/astm/README.md)
+
+**External resources** · [Siemens interface manual](https://doclib.siemens-healthineers.com/rest/v1/view?document-id=1086358)
+
+<details>
+<summary>On this page</summary>
+
+- [Three independent boundaries](#three-independent-boundaries)
+- [Byte correctness](#byte-correctness)
+- [Records, delimiters and empty fields](#records-delimiters-and-empty-fields)
+- [Owned source, passive or receiver](#owned-source-passive-or-receiver)
+- [Demand, workers and limits](#demand-workers-and-limits)
+- [Validation boundary](#validation-boundary)
+- [Shared complete-message acquisition](#shared-complete-message-acquisition)
+
+</details>
+<!-- end guide navigation -->
+
 <img src="../../assets/icons/astm.svg" width="28" height="28" alt="Laboratory data"> Independent byte framing, receive-side state, application-record parsing and optional owned-port acquisition. Public import: `health-codec/clinical/astm`. [Atellica's source-specific fields and familiar device handle](ATELLICA.md) build on this same runtime. [Scope and source pins](../../evidence/coverage/astm-coverage.json).
 
 The audited vendor reference is Siemens **Atellica Solution LIS Interface Guide, 11312743 Rev.12, 2024-11**, particularly pages 21, 32–49 and 55–56. [Manufacturer document](https://doclib.siemens-healthineers.com/rest/v1/view?document-id=1086358). This is a protocol foundation based on published wire facts, not a claim of universal ASTM/LIS01/LIS02 conformance or compatibility with every laboratory analyzer. Normative standards, the vendor PDF and reference software are not redistributed.
 
 ## Three independent boundaries
 
-| Boundary               | API                                                           | Completion                                                                              |
+| Boundary | API | Completion |
 | ---------------------- | ------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
 | Raw wire frame/control | `createAstmWireDecoder`, `decodeAstmFrame`, `encodeAstmFrame` | Checked STX/sequence/text/ETB-or-ETX/checksum/CR/LF, or a visible control/invalid event |
-| Receive-side link      | `createAstmReceiver`, `connectAstmStream`                     | ENQ grants a session; EOT releases it; new frame sequence starts at 1 and wraps 7→0     |
-| Application message    | `createAstmMessageDecoder`, `parseAstmMessage`                | H header through L termination, each record ending in CR                                |
+| Receive-side link | `createAstmReceiver`, `connectAstmStream` | ENQ grants a session; EOT releases it; new frame sequence starts at 1 and wraps 7→0 |
+| Application message | `createAstmMessageDecoder`, `parseAstmMessage` | H header through L termination, each record ending in CR |
 
 **EOT and ETX are not application-message terminators.** A vendor link can release midway through an application message, and one link/frame can carry multiple application messages. The application assembler carries incomplete records across link releases and resets only on a checked H…L boundary. Frame retransmission handling is separate from repeated/corrected result records.
 
@@ -41,7 +62,7 @@ For live receivers, use the bounded client below instead of acknowledging frames
 
 A frame is `[STX, ASCII sequence0..7, nonempty text, ETB/ETX, two hex digits, CR, LF]`. The checksum is the modulo-256 sum from the sequence digit through ETB/ETX inclusive. Both hex cases are accepted without altering source bytes. Control events identify ENQ, ACK, NAK and EOT. Invalid framing/checksums are visible events; capacity violations are terminal. An STX interrupting unfinished text reports that partial frame before starting the replacement frame. There is no silent corruption-to-measurement conversion.
 
-`maxFrameTextBytes` explicitly budgets **text bytes**, excluding the seven framing bytes. Default 240, maximum 64000. The vendor guide's older diagram says 240 while newer configuration sections allow larger frames and use ambiguous total/text size wording. Select a budget compatible with the actual host/analyzer configuration; the library does not guess it. Parser assembly is bounded by `maxFrameTextBytes + 7`, with at most 1MiB in a `feed` call. Returning `false` from a callback stops at that event/message, and `feed` returns the exact consumed input count for suffix backpressure. No packet array or input queue is accumulated by the pure decoders.
+`maxFrameTextBytes` explicitly budgets **text bytes**, excluding the seven framing bytes. Default 240, maximum 64000. The vendor guide's older diagram says 240 while newer configuration sections allow larger frames and use ambiguous total/text size wording. Select a budget compatible with the actual host/analyzer configuration; the library does not guess it. Parser assembly is bounded by `maxFrameTextBytes + 7`, with at most 1 MiB in a `feed` call. Returning `false` from a callback stops at that event/message, and `feed` returns the exact consumed input count for suffix backpressure. No packet array or input queue is accumulated by the pure decoders.
 
 The codec preserves every byte. `astmByteText` maps byte values directly to equal Unicode code points; unlike `TextDecoder('latin1')`, it does not substitute Windows-1252 glyphs in bytes 128–159. `astmTextBytes` refuses characters above 255 instead of truncating them. Neither function infers UTF-8 or emulates the analyzer's database character substitutions. Null bytes and the documented restricted transport controls are rejected in frame text. CR is an application record boundary; LF belongs to the frame trailer, not a record.
 
@@ -63,7 +84,7 @@ const text = decodeAstmEscapes(value.repetitions[0][0], record.delimiters, {
 
 Missing trailing fields, a present empty field and the whole-field literal `""` remain distinct. Quote pairs in a component do not mean whole-field deletion. This is descriptive metadata; the library performs no database deletion or update.
 
-Escape decoding is opt-in. F/S/R/E expand to the declared delimiters; X expands hexadecimal byte pairs. Atellica's odd final hex nibble requires explicit `oddHex: 'last-nibble'`: `&XABC&` yields AB,0C. Unknown escapes default to literal preservation; `unknown: 'reject'` makes them errors. Unbalanced escapes fail structurally. Unsupported highlight/local sequences are not silently removed, and a decoded delimiter is never reinterpreted as structure. Native encoded fields remain unchanged alongside any caller-created display text.
+Escape decoding is opt-in. F/S/R/E expand to the declared delimiters; X expands hexadecimal byte pairs. Atellica's odd final hex nibble requires explicit `oddHex: 'last-nibble'`: `&XABC&` yields AB, 0C. Unknown escapes default to literal preservation; `unknown: 'reject'` makes them errors. Unbalanced escapes fail structurally. Unsupported highlight/local sequences are not silently removed, and a decoded delimiter is never reinterpreted as structure. Native encoded fields remain unchanged alongside any caller-created display text.
 
 ## Owned source, passive or receiver
 
@@ -104,9 +125,9 @@ In `mode: 'receiver'`, only ACK/NAK bytes can be sent. ENQ is ACKed when the hos
 
 Reads, journals, replies and handshakes happen only during demanded reads. There is no background drain or keepalive. In receiver mode, a consumer paused between frames/messages may exceed the peer's timeout and trigger retries/standby; continuously advance a worker-owned stream within site-configured protocol budgets. The caller owns this operational policy. Callback/consumer latency limits must match the actual analyzer settings. The library timeout is not a declaration of normative ASTM timing.
 
-One reader owns one port object; no unbounded request or packet queue exists. Host remainder defaults to 64KiB (`maxChunkBytes`, maximum 1MiB). A frame read/open has a whole-operation `timeoutMs` of 15s by default (maximum 5min); fragments do not reset it. Rejected/invalid events per read default to 6 (`maxRejectedEvents`, maximum 256). Hot immediate sources yield periodically while active, not on a per-sample timer. No timers remain while idle except those the host transport itself requires.
+One reader owns one port object; no unbounded request or packet queue exists. Host remainder defaults to 64 KiB (`maxChunkBytes`, maximum 1 MiB). A frame read/open has a whole-operation `timeoutMs` of 15s by default (maximum 5min); fragments do not reset it. Rejected/invalid events per read default to 6 (`maxRejectedEvents`, maximum 256). Hot immediate sources yield periodically while active, not on a per-sample timer. No timers remain while idle except those the host transport itself requires.
 
-Application assembly defaults: 64KiB per record, 4MiB wire bytes per message, 8192 records including null records, 256 fields per record. Explicit maxima are 1MiB/16MiB/65536/4096. These bound source bytes/objects; they are not total JavaScript heap or HTTP reply-size guarantees. Application strings, field projections and downstream wire transport have their own overhead/budgets. No partial H-without-L becomes a report.
+Application assembly defaults: 64 KiB per record, 4 MiB wire bytes per message, 8192 records including null records, 256 fields per record. Explicit maxima are 1 MiB/16 MiB/65536/4096. These bound source bytes/objects; they are not total JavaScript heap or HTTP reply-size guarantees. Application strings, field projections and downstream wire transport have their own overhead/budgets. No partial H-without-L becomes a report.
 
 Abort/deadline/fault closes the owned link. Close defaults to a 2s cleanup budget (maximum 30s), reports `forced`, `portClosed`, `partialBytes`, `nativeAcquisitionStopped: false`, and releases only settled clean ownership. Forced or unsettled native closes quarantine the object. Late-opening owned ports are closed on arrival. Incomplete buffers and previous-frame copies are released/cleared on close; previously returned messages are untouched. Closing sends no analyzer stop command.
 
@@ -120,4 +141,4 @@ Focused tests cover full split boundaries, corruption, case-equivalent hex check
 
 ## Shared complete-message acquisition
 
-`connectAstmMessages(options)` reads one bounded H-through-L application report and retains exact native frames,source and receipt diagnostics. It owns the same port lease and acceptance policy as `connectAstmStream`,with a whole-message deadline that intermediate frames cannot reset,explicit retained-frame/byte budgets and no background reads. Returned full frames have independent byte copies so consumers cannot alter an unread suffix. [Atellica](ATELLICA.md) and [cobas c311](COBAS-C311.md) use this single lifecycle and keep their vendor field projections in their own folders.
+`connectAstmMessages(options)` reads one bounded H-through-L application report and retains exact native frames, source and receipt diagnostics. It owns the same port lease and acceptance policy as `connectAstmStream`, with a whole-message deadline that intermediate frames cannot reset, explicit retained-frame/byte budgets and no background reads. Returned full frames have independent byte copies so consumers cannot alter an unread suffix. [Atellica](ATELLICA.md) and [cobas c311](COBAS-C311.md) use this single lifecycle and keep their vendor field projections in their own folders.

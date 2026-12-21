@@ -1,5 +1,20 @@
 # FIT file imports
 
+<!-- guide navigation -->
+[All guides](../README.md) · [Drivers](../../src/integrations/README.md) · [Examples](../../examples/README.md) · [API reference](../api/API.md)
+
+<details>
+<summary>On this page</summary>
+
+- [API and preserved data](#api-and-preserved-data)
+- [Clocks and interpretation](#clocks-and-interpretation)
+- [Integrity and transactional imports](#integrity-and-transactional-imports)
+- [Worker imports and backpressure](#worker-imports-and-backpressure)
+- [Validation and references](#validation-and-references)
+
+</details>
+<!-- end guide navigation -->
+
 Independent, dependency-free FIT **wire** decoding for browser and Node. This
 branch reads files already provided by the host. It makes no network requests,
 connects no account and writes to no device. Garmin cloud access and native SDKs

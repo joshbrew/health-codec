@@ -5,6 +5,9 @@
   "kind": "integration",
   "guide": "../../../docs/haptics/BHAPTICS.md",
   "quickStart": {"task":"List connected devices and play a supported effect","needs":"Start bHaptics Player and pass the initialized client from your app."},
+  "resources": {
+    "bHaptics SDK": "https://docs.bhaptics.com/sdk/js/references/"
+  },
   "routes": [
     {
       "kind": "native",

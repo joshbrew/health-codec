@@ -1,5 +1,24 @@
 # SenseGlove SGCore
 
+<!-- guide navigation -->
+[All guides](../README.md) · [Drivers](../../src/integrations/README.md) · [Examples](../../examples/README.md) · [API reference](../api/API.md)
+
+**Driver setup** · [SenseGlove SGCore native gloves](../../src/integrations/senseglove/README.md)
+
+**External resources** · [SenseGlove API](https://github.com/Adjuvo/SenseGlove-API/tree/31900b320aa0e84cb976ebef976dac6330f73fac)
+
+<details>
+<summary>On this page</summary>
+
+- [Setup and minimal workflow](#setup-and-minimal-workflow)
+- [Typed data, raw results and model distinctions](#typed-data-raw-results-and-model-distinctions)
+- [Streaming, callbacks and concurrency](#streaming-callbacks-and-concurrency)
+- [Output, duration, stop and ownership contracts](#output-duration-stop-and-ownership-contracts)
+- [Source and acceptance](#source-and-acceptance)
+
+</details>
+<!-- end guide navigation -->
+
 Selected source support for the published DK1, Nova and Nova 2 SDK classes. Core import: health-codec/local/senseglove. Optional C++ source: packages/health-codec-senseglove. No native SDK, SenseCom, SGConnect, driver, binary, server, worker or package download is triggered by importing or constructing a definition. The app supplies a matching native runtime and an authenticated transport to the source binding. This is native SDK interop, not a browser BLE decoder or a stock Node addon.
 
 ## Setup and minimal workflow
@@ -53,7 +72,7 @@ Concrete model literals retain their sensor output types in getters, commands an
 | HandPose | isRight, joint positions, XYZW joint rotations, hand-angle vectors, uncapped native normalized-flexion values, original SDK serialization. Normally positions/rotations are 5x4 and hand angles 5x3, ordered thumb to pinky and proximal to distal |
 | DK1 sensor data | Every public sensor-data getter: nested sensorAngles, flattened angleSequence, parsed count, IMU quaternion/parsed flag, SDK text and serialization |
 | Nova sensor data | Native vector sensorValues, sensorState, parsed count, IMU/parsed flag, battery level/charging, SDK text and serialization |
-| Nova 2 sensor data | Nested vector sensorValues, sensorState, parsed count, IMU/parsed flag, battery/charging and SDK text. It has no public SensorData.Serialize in the pinned header, so none is fabricated |
+| Nova 2 sensor data | Nested vector sensorValues, sensorState, parsed count, IMU/parsed flag, battery/charging and SDK text. It has no public SensorData. Serialize in the pinned header, so none is fabricated |
 | DK1 GlovePose | Separate exoskeleton joint positions/rotations, gloveAngles, thimble positions/rotations, totalGloveAngles and serialization; not merged with anatomical HandPose |
 | Normalized input | Actual Nova/Nova2 GetNormalizedInput result. DK1 returns unavailable; this library does not synthesize or normalize it |
 | Runtime status | Connectivity, packets received/sent per second, native calibration state/instruction, battery getter result, charging and the latest owned watchdog/explicit stop receipt/reason |
@@ -65,7 +84,7 @@ Positions in HandPose follow the native wrist-relative millimeter coordinate sys
 
 hostTimeMs is the native host steady clock at completion of the read. It is not UTC, hardware sample time, sample index, or a guarantee of fresh data. The common coordinator separately supplies its receipt time. Repeated latest values and missed intermediate samples are possible. No sample rate, dropped-packet total, accelerometer, world pose, patient identity or activity classification is inferred. The activity metric is this native hand/sensor frame.
 
-The bridge snapshots replies and retains additional plain DTO fields. It rejects accessors/unsupported objects and malformed structural contracts. Reply limits: 100,000 values, depth16, array length4,096, each string/byte block at most1Mi units, aggregate strings/bytes4Mi units. Float NaN/Infinity remain floats where the native fields are floats. An HTTP/JSON transport must use a lossless typed-number/byte encoding, such as the existing health-codec wire contract; ordinary JSON.stringify changes nonfinite values and typed bytes. The C++ DTO-to-wire mapper is part of your chosen transport.
+The bridge snapshots replies and retains additional plain DTO fields. It rejects accessors/unsupported objects and malformed structural contracts. Reply limits: 100,000 values, depth 16, array length 4,096, each string/byte block at most 1Mi units, aggregate strings/bytes 4Mi units. Float NaN/Infinity remain floats where the native fields are floats. An HTTP/JSON transport must use a lossless typed-number/byte encoding, such as the existing health-codec wire contract; ordinary JSON.stringify changes nonfinite values and typed bytes. The C++ DTO-to-wire mapper is part of your chosen transport.
 
 ## Streaming, callbacks and concurrency
 
@@ -77,23 +96,23 @@ for await (const result of right.stream('activity', { intervalMs: 20 })) {
 }
 ~~~
 
-The interval is explicitly selected, 1..60,000ms; SDK latency and consumer work add to it. There is no polling before a stream is requested and no prefetch or timer while a result is yielded. Waiting for your callback provides backpressure. Abort cancels a pending cadence wait immediately. Stream cancellation does not extend output holds. This is a pull of latest SDK values, not a lossless hardware event subscription. The app may instead publish selected native reads from its own gateway callbacks.
+The interval is explicitly selected, 1..60,000 ms; SDK latency and consumer work add to it. There is no polling before a stream is requested and no prefetch or timer while a result is yielded. Waiting for your callback provides backpressure. Abort cancels a pending cadence wait immediately. Stream cancellation does not extend output holds. This is a pull of latest SDK values, not a lossless hardware event subscription. The app may instead publish selected native reads from its own gateway callbacks.
 
-Default maximum in-flight operations per selected glove is4, configurable1..16 through maxPendingRequests. This allows feedback alongside tracking; the native worker serializes SDK calls. The canonical haptics owner retains its default of one for other protocols. There is no unbounded JS queue. Different exact gloves can share one canonical host/dispatcher and native worker. Reuse createSenseGloveHost with the same RPC object; creating facades does not establish independent physical ownership.
+Default maximum in-flight operations per selected glove is 4, configurable 1..16 through maxPendingRequests. This allows feedback alongside tracking; the native worker serializes SDK calls. The canonical haptics owner retains its default of one for other protocols. There is no unbounded JS queue. Different exact gloves can share one canonical host/dispatcher and native worker. Reuse createSenseGloveHost with the same RPC object; creating facades does not establish independent physical ownership.
 
-Direct use is connectSenseGlove(options,{deviceId,hand},signal), then read/output/stop/devices/calibration/sensorMode/close. The common definition's api.connection() returns it. connection.api.host retains the concrete host and, with createSenseGloveHost, its full typed rpc extensions. A custom native feature can use Service.withNative on the same owner thread; examples are in the native README. Native SDK functions remain available to the embedding application, without a second alias.
+Direct use is connectSenseGlove(options,{deviceId, hand}, signal), then read/output/stop/devices/calibration/sensorMode/close. The common definition's api.connection() returns it. connection.api.host retains the concrete host and, with createSenseGloveHost, its full typed rpc extensions. A custom native feature can use Service.withNative on the same owner thread; examples are in the native README. Native SDK functions remain available to the embedding application, without a second alias.
 
 ## Output, duration, stop and ownership contracts
 
 An output contains holdMs plus forceLevels, vibrationLevels, Nova2 squeezeLevel and/or up to eight unique-location custom waveforms. Logical finger arrays have exactly five finite 0..1 values. They do not imply equal hardware resolution; the SDK can implement on/off force and return false for unsupported requests.
 
-Waveforms retain amplitude, EWaveformType1..6, attack/sustain/decay seconds, start/end Hz, frequency-switch time/factor and positive repeatAmount. Published Nova limits are enforced before I/O: amplitude0..1; attack/decay0 or0.01..1s; sustain0.01..1s; frequencies10..500Hz; switch fraction0..1; factor1..3 with switched frequency within500Hz. Repeats1..10,000; total requested time must fit holdMs. Managed infinite/zero-repeat effects are rejected. SDK per-motor validation can change a waveform: every sent waveform returns its actual effective getters, infinite flag, effect time, total time, frequency-jump flag and native send boolean. No common intensity-unit conversion is applied.
+Waveforms retain amplitude, EWaveformType1..6, attack/sustain/decay seconds, start/end Hz, frequency-switch time/factor and positive repeatAmount. Published Nova limits are enforced before I/O: amplitude0..1; attack/decay0 or 0.01..1s; sustain0.01..1s; frequencies10..500 Hz; switch fraction0..1; factor1..3 with switched frequency within500 Hz. Repeats1..10,000; total requested time must fit holdMs. Managed infinite/zero-repeat effects are rejected. SDK per-motor validation can change a waveform: every sent waveform returns its actual effective getters, infinite flag, effect time, total time, frequency-jump flag and native send boolean. No common intensity-unit conversion is applied.
 
 Receipts retain replacement-stop, each queue result, send result, per-waveform effective data and rollback-stop. accepted:true means the selected SDK operations reported success; physicalOutput remains unknown. An unsuccessful stage stops further wave dispatch and requests rollback on that glove. It is not retried. stop reports StopHaptics invocation, actual SendHaptics result and connected-state observations. sdk-stop-dispatched means software submission to SenseCom, not hardware acknowledgement.
 
-Defaults: request timeout5,000ms, close timeout2,000ms, maxHoldMs5,000ms and idleTimeoutMs15,000ms; configurable1..60,000ms. The host must enforce equal or stricter hold/idle bounds and report nativeWatchdog:true. The native worker waits until work or a deadline; it does not spin or poll idle devices. Hold expiry stops owned output independently of JavaScript and keeps a clean session available. Reads renew only idle lifetime, never output lifetime. Idle expiry, receiver revocation and shutdown end sessions. A paused consumer can therefore outlive its native idle lease: explicitly disconnect then start fresh when resuming; start alone reuses common readiness.
+Defaults: request timeout5,000 ms, close timeout2,000 ms, maxHoldMs5,000 ms and idleTimeoutMs15,000 ms; configurable 1..60,000 ms. The host must enforce equal or stricter hold/idle bounds and report nativeWatchdog:true. The native worker waits until work or a deadline; it does not spin or poll idle devices. Hold expiry stops owned output independently of JavaScript and keeps a clean session available. Reads renew only idle lifetime, never output lifetime. Idle expiry, receiver revocation and shutdown end sessions. A paused consumer can therefore outlive its native idle lease: explicitly disconnect then start fresh when resuming; start alone reuses common readiness.
 
-One native SDK owner worker serves up to16 sessions, with64 ordinary jobs and reserved close/revocation. An SDK provider is owned by one service; device-ID leases span services in the same linked module. Native output validates inputs again, rechecks identity/connectivity/expiry and guards each queue/send. Close revokes admission immediately, even when an ordinary request is blocked or the queue is full, and stops dirty output before releasing its resource. A failed or disconnected stop retains a resource quarantine with no timed unlock. Recent128 native close receipts are retained; the JS connection caches its own close result indefinitely. Each JS host retains at most128 active or unconfirmed device scopes. Confirmed cleanup retires a scope only after all earlier native work settles; a late acknowledgement can retire it later. Cleanly closed IDs do not consume a lifetime quota, and stale close calls cannot release a newer owner. This bookkeeping limit is separate from the native worker's16-session limit.
+One native SDK owner worker serves up to 16 sessions, with 64 ordinary jobs and reserved close/revocation. An SDK provider is owned by one service; device-ID leases span services in the same linked module. Native output validates inputs again, rechecks identity/connectivity/expiry and guards each queue/send. Close revokes admission immediately, even when an ordinary request is blocked or the queue is full, and stops dirty output before releasing its resource. A failed or disconnected stop retains a resource quarantine with no timed unlock. Recent128 native close receipts are retained; the JS connection caches its own close result indefinitely. Each JS host retains at most 128 active or unconfirmed device scopes. Confirmed cleanup retires a scope only after all earlier native work settles; a late acknowledgement can retire it later. Cleanly closed IDs do not consume a lifetime quota, and stale close calls cannot release a newer owner. This bookkeeping limit is separate from the native worker's16-session limit.
 
 Aborting or timing out an in-flight managed native operation closes that device scope, including other pending operations. Ending a stream at a yielded frame leaves the device open; abort during its cadence wait ends only the stream. Inspect closeResult and disconnect/start after a scope closes.
 

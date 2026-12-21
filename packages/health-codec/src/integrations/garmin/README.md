@@ -2,9 +2,11 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#watches-and-rings) · [API reference and types](#api-reference-and-types) · [Guide](../../../docs/wearables/GARMIN-PERSONAL.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
+[All drivers](../README.md) / [Watches and rings](../README.md#watches-and-rings) · [Detailed guide](../../../docs/wearables/GARMIN-PERSONAL.md) · [API reference and types](#api-reference-and-types)
 
 **Review personal health logs or import a recorded activity.** Use an authorized Garmin Personal account or a FIT file. Business sensor feeds require separate approval.
+
+**External resources** · [Garmin Personal API](https://developer.garmin.com/gc-developer-program/personal/personal-api) · [API explorer](https://developer.garmin.com/gc-developer-program/personal/swagger-docs/) · [FAQ](https://developer.garmin.com/gc-developer-program/personal/personal-faq/)
 
 <details>
 <summary>Supported formats and testing limits</summary>
@@ -12,6 +14,8 @@
 Garmin Personal cloud, Business account controls and FIT files
 
 Live auth/settings/subject preflight and official FIT sample checked. Other live data and Business sensor feeds remain pending/gated.
+
+[Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 </details>
 
@@ -513,3 +517,5 @@ type Readings = import('health-codec/api').HealthBatchResult<
 
 type Native = Device['api'];
 ~~~
+
+[Back to Watches and rings](../README.md#watches-and-rings) · [Device API](../../../docs/api/API.md) · [All guides](../../../docs/README.md)

@@ -5,6 +5,10 @@
   "kind": "integration",
   "guide": "../../../docs/wearables/SAMSUNG-HISTORY.md",
   "quickStart": {"task":"Read synced Samsung Health records or collect a watch exercise result","needs":"Use Health Connect for phone history. The separate watch example needs a paired app and Samsung sensor access."},
+  "resources": {
+    "Samsung Health Data SDK": "https://developer.samsung.com/health/data/overview.html",
+    "Release notes": "https://developer.samsung.com/health/data/release-note.html"
+  },
   "routes": [
     {
       "kind": "native-history",

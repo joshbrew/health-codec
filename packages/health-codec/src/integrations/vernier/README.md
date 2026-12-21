@@ -2,9 +2,11 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#bluetooth-and-sensor-boards) · [API reference and types](#api-reference-and-types) · [Guide](../../../docs/sensors/VERNIER.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
+[All drivers](../README.md) / [Bluetooth and sensor boards](../README.md#bluetooth-and-sensor-boards) · [Detailed guide](../../../docs/sensors/VERNIER.md) · [API reference and types](#api-reference-and-types)
 
 **Read numeric measurements from a Go Direct sensor.** Choose a supported Bluetooth or USB HID connection and select the channels for the experiment.
+
+**External resources** · [Go Direct JavaScript](https://github.com/VernierST/godirect-js/tree/800400ad0beddc567ce3686db70db13e9afddad5) · [Python library](https://github.com/VernierST/godirect-py/tree/08752828a243984442c3ae6a545fd4d6e4f0b2b3)
 
 <details>
 <summary>Supported formats and testing limits</summary>
@@ -12,6 +14,8 @@
 Selected Go Direct BLE or explicit browser/host HID
 
 Independent commands/numeric layouts and synthetic transport checks. Physical model, HID reports and sensor timing acceptance pending.
+
+[Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 </details>
 
@@ -376,7 +380,7 @@ The shared HID port handles opening, owned buffers, queueing, deadlines and quar
 
 Native decoding uses a fixed 255-byte scratch buffer and linear copying, with at most 65536 input bytes accepted per callback. It never concatenates the entire growing stream per fragment. A single event-driven waiter wakes on a notification/report; no write-queue interval, empty-read timer, per-sample worker or unbounded sample history is created. Existing acquisition/server workers can isolate host transport and backend work; the browser worker proof validates the codec/common workflow without claiming permission to pair from a worker.
 
-Options bound native queue count (`maxQueuedPackets`, default 128, 1–4096), estimated retained bytes (`maxQueuedBytes`, default 1MiB, 1024–64MiB), whole setup/native-operation deadline (`timeoutMs`, default 15000, 1–300000) and cleanup wait (`closeTimeoutMs`, default 2000, 1–30000). Queued bytes conservatively include raw/decoded objects rather than an exact VM heap measurement. Exceeding a bound closes visibly; there is no silent drop, automatic reconnect or fabricated recovery sample. Configure common API/server read deadlines separately for slow sensors.
+Options bound native queue count (`maxQueuedPackets`, default 128, 1–4096), estimated retained bytes (`maxQueuedBytes`, default 1 MiB, 1024–64 MiB), whole setup/native-operation deadline (`timeoutMs`, default 15000, 1–300000) and cleanup wait (`closeTimeoutMs`, default 2000, 1–30000). Queued bytes conservatively include raw/decoded objects rather than an exact VM heap measurement. Exceeding a bound closes visibly; there is no silent drop, automatic reconnect or fabricated recovery sample. Configure common API/server read deadlines separately for slow sensors.
 
 ## Cleanup and hosting
 
@@ -445,3 +449,5 @@ type Native = Device['api'];
 type Connection = ReturnType<Native['connection']>;
 type Listener = ReturnType<Device['subscribe']>;
 ~~~
+
+[Back to Bluetooth and sensor boards](../README.md#bluetooth-and-sensor-boards) · [Device API](../../../docs/api/API.md) · [All guides](../../../docs/README.md)

@@ -2,9 +2,11 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#health-records-and-fitness-services) · [API reference and types](#api-reference-and-types) · [Guide](../../../docs/health-services/WAHOO.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
+[All drivers](../README.md) / [Health records and fitness services](../README.md#health-records-and-fitness-services) · [Detailed guide](../../../docs/health-services/WAHOO.md) · [API reference and types](#api-reference-and-types)
 
 **List finished workouts and retrieve their recorded files.** Connect the user’s Wahoo account and check that the app can access the requested files.
+
+**External resources** · [Wahoo Cloud API](https://developers.wahooligan.com/cloud)
 
 <details>
 <summary>Supported formats and testing limits</summary>
@@ -12,6 +14,8 @@
 Cloud REST, recorded files, OAuth and polling
 
 Typed reads, callback/export and storage fixtures checked. Approved app/plan entitlements and physical/live data pending.
+
+[Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 </details>
 
@@ -527,3 +531,5 @@ type Readings = import('health-codec/api').HealthBatchResult<
 
 type Native = Device['api'];
 ~~~
+
+[Back to Health records and fitness services](../README.md#health-records-and-fitness-services) · [Device API](../../../docs/api/API.md) · [All guides](../../../docs/README.md)

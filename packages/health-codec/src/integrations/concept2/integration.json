@@ -5,6 +5,9 @@
   "kind": "integration",
   "guide": "../../../docs/health-services/CONCEPT2.md",
   "quickStart": {"task":"List recorded rowing workouts and inspect a result","needs":"Use a connected Logbook account or the supported workout exports."},
+  "resources": {
+    "Developer portal": "https://log.concept2.com/developers/home"
+  },
   "routes": [
     {
       "kind": "cloud",

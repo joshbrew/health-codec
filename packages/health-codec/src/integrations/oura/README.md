@@ -2,9 +2,11 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#watches-and-rings) · [API reference and types](#api-reference-and-types) · [Guide](../../../docs/wearables/OURA.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
+[All drivers](../README.md) / [Watches and rings](../README.md#watches-and-rings) · [Detailed guide](../../../docs/wearables/OURA.md) · [API reference and types](#api-reference-and-types)
 
 **Review last night’s sleep or a day of heart-rate readings.** Use an authorized Oura account on your server, or run the sample below without a ring.
+
+**External resources** · [Oura API](https://cloud.ouraring.com/v2/docs) · [Authentication](https://cloud.ouraring.com/docs/authentication)
 
 <details>
 <summary>Supported formats and testing limits</summary>
@@ -12,6 +14,8 @@
 Oura V2 OAuth/REST, logs and explicit subscriptions
 
 All 18 public sandbox collections exercised. Sandbox by-ID failures recorded. Real OAuth/ring/account acceptance pending.
+
+[Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 </details>
 
@@ -613,3 +617,5 @@ type Readings = import('health-codec/api').HealthBatchResult<
 
 type Native = Device['api'];
 ~~~
+
+[Back to Watches and rings](../README.md#watches-and-rings) · [Device API](../../../docs/api/API.md) · [All guides](../../../docs/README.md)

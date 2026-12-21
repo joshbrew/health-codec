@@ -2,9 +2,11 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#watches-and-rings) · [API reference and types](#api-reference-and-types) · [Guide](../../../docs/wearables/ULTRAHUMAN.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
+[All drivers](../README.md) / [Watches and rings](../README.md#watches-and-rings) · [Detailed guide](../../../docs/wearables/ULTRAHUMAN.md) · [API reference and types](#api-reference-and-types)
 
 **Compare sleep, activity and ring readings for a day.** Use the authorized cloud connector. Check which measurements the account can return.
+
+**External resources** · [Developer guide](https://vision.ultrahuman.com/developer-docs) · [OAuth](https://vision.ultrahuman.com/developer-docs?type=oauth)
 
 <details>
 <summary>Supported formats and testing limits</summary>
@@ -12,6 +14,8 @@
 Authorized cloud connector
 
 Typed adapter and fixtures implemented. Live account, entitlements, ring and data acceptance pending.
+
+[Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 </details>
 
@@ -287,3 +291,5 @@ type Readings = import('health-codec/api').HealthBatchResult<
 
 type Native = Device['api'];
 ~~~
+
+[Back to Watches and rings](../README.md#watches-and-rings) · [Device API](../../../docs/api/API.md) · [All guides](../../../docs/README.md)

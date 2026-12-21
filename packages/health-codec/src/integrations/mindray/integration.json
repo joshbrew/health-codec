@@ -5,6 +5,9 @@
   "kind": "integration",
   "guide": "../../../docs/clinical/MINDRAY.md",
   "quickStart": {"task":"Check the connection options for a Mindray bedside system","needs":"The general bedside reader needs approved model and site documentation. A-Series machines have a separate page."},
+  "resources": {
+    "Mindray documentation": "https://www.mindray.com/content/dam/xpace/en_gb/resources/downloads/education/education-nseries/operators-manual/BeneVision-N-Series-Operators-Manual.pdf"
+  },
   "access": {
     "kind": "access-gated",
     "description": "Source audit plus shared exact HL7 ISO-8859-1 support. Matching deployed vendor/site schemas and native contracts remain required; no Mindray-specific device factory or waveform compatibility is implied."

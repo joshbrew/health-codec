@@ -2,9 +2,11 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#watches-and-rings) · [API reference and types](#api-reference-and-types) · [Guide](../../../docs/wearables/XIAOMI.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
+[All drivers](../README.md) / [Watches and rings](../README.md#watches-and-rings) · [Detailed guide](../../../docs/wearables/XIAOMI.md) · [API reference and types](#api-reference-and-types)
 
 **Read synced phone records or listen for live heart rate.** Choose a phone health store for history. Live heart rate requires a model with Bluetooth broadcast enabled.
+
+**External resources** · [Xiaomi support](https://www.mi.com/global/support/faq/details/KA-243012/)
 
 <details>
 <summary>Supported formats and testing limits</summary>
@@ -12,6 +14,8 @@
 Observed phone stores, selected HR broadcast/Wear and TCX route
 
 Shared software/profile checks. Exact model/firmware, private BLE/cloud/export and actual device acceptance remain.
+
+[Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 </details>
 
@@ -370,7 +374,7 @@ Mi Fitness, Zepp Life imports, model, phone platform, app version and region are
 
 ## Xiaomi / Redmi
 
-Selected review **3/3 complete**,overall partial/gated:[model/access matrix](../../../docs/wearables/XIAOMI-FINAL.md). `xiaomiHealthDevice` provides typed publisher-scoped phone history with observed native mappings. The separate [local guide](../../../docs/wearables/XIAOMI-LOCAL.md) covers selected-model HR broadcast and the isolated existing Wear common entry. [TCX replay](../../../docs/files/TCX.md) reuses the existing canonical parser with a finite common handle. [Owned routes](integration.json), [history sources](source.json), [local sources](local-source.json).
+Selected review **3/3 complete**, overall partial/gated:[model/access matrix](../../../docs/wearables/XIAOMI-FINAL.md). `xiaomiHealthDevice` provides typed publisher-scoped phone history with observed native mappings. The separate [local guide](../../../docs/wearables/XIAOMI-LOCAL.md) covers selected-model HR broadcast and the isolated existing Wear common entry. [TCX replay](../../../docs/files/TCX.md) reuses the existing canonical parser with a finite common handle. [Owned routes](integration.json), [history sources](source.json), [local sources](local-source.json).
 
 Xiaomi documents Mi Fitness → Apple Health sharing and, for selected current models, Health Connect sharing. Those instructions do not specify a complete native field matrix for every app/version/region/model. Select the publisher from real authorized records and configure only native types you actually observe. This library checks that scope and type; it cannot certify the host's observation or identify a physical watch from a publisher name. [iOS sharing](https://www.mi.com/global/support/faq/details/KA-243012/), [Smart Band11 Active sharing](https://www.mi.com/global/support/faq/details/KA-728033/).
 
@@ -407,7 +411,7 @@ Only configured keys generate getters and editor hints. `{steps:'steps'}` expose
 
 ## Typed output and native access
 
-Each getter returns `status:'ok'`, `data.<metric>` and `raw` pointing to the same typed canonical `HealthHistoryPage<selectedNativeType>`. It retains upserts/deletions, exact publisher metadata, native type, native units, record/sample clocks and offsets, `hasMore` and the scoped version2 `nextCursor`. It does not return an unbounded original SDK object or reshape records into a new Xiaomi schema. Empty data cannot establish a denied read grant, unsupported wearable or absent account history. Apple read access remains `unknown` even after a successful permission prompt.
+Each getter returns `status:'ok'`, `data.<metric>` and `raw` pointing to the same typed canonical `HealthHistoryPage<selectedNativeType>`. It retains upserts/deletions, exact publisher metadata, native type, native units, record/sample clocks and offsets, `hasMore` and the scoped version 2 `nextCursor`. It does not return an unbounded original SDK object or reshape records into a new Xiaomi schema. Empty data cannot establish a denied read grant, unsupported wearable or absent account history. Apple read access remains `unknown` even after a successful permission prompt.
 
 | Configured key / generated getter | Explicit observed native choice | Shape/meaning |
 | --- | --- | --- |
@@ -434,9 +438,9 @@ Xiaomi documents a user-owned [account download](https://www.mi.com/sg/support/a
 
 The [older Health Cloud SDK page](https://dev.mi.com/docs/micloud/health/android_sdk/) describes partner/ecosystem access and app registration, not unrestricted current Mi Fitness access. Current entitlement, API/auth/refresh/scopes/subject routing, delivery/polling limits and actual expected responses must be established before a cloud client is implemented. No token extraction, login automation or universal polling is added. [Zepp Life transfer](https://www.mi.com/uk/support/faq/details/KA-231328/) can bring historical categories into Mi Fitness; keep source provenance rather than authenticating a physical model from the app.
 
-All three selected review increments are complete. The [final matrix](../../../docs/wearables/XIAOMI-FINAL.md) keeps exact-model and approved-access gates explicit;TCX route replay remains separate from the still-unspecified account archive. Physical devices,real native-store ingestion and live accounts remain priority1,last. Xiaomi fixtures are synthetic,not Mi Fitness captures. HealthKit Swift still needs Apple compilation/device acceptance. Next queued target:HONOR.
+All three selected review increments are complete. The [final matrix](../../../docs/wearables/XIAOMI-FINAL.md) keeps exact-model and approved-access gates explicit; TCX route replay remains separate from the still-unspecified account archive. Physical devices, real native-store ingestion and live accounts remain priority 1, last. Xiaomi fixtures are synthetic, not Mi Fitness captures. HealthKit Swift still needs Apple compilation/device acceptance. Next queued target:HONOR.
 
-Validation: 50 focused JavaScript checks (11 new and 39 affected),strict concrete positive/negative consumer hints,core build,real browser module-worker,authenticated acquisition-worker HTTP and isolated offline core-only install pass. The selected browser graph is43,200 bytes across the Xiaomi entry,canonical store client,common API and shared profile coordinator. It contains no other device,cloud client,native SDK or Capacitor runtime.
+Validation: 50 focused JavaScript checks (11 new and 39 affected), strict concrete positive/negative consumer hints, core build, real browser module-worker, authenticated acquisition-worker HTTP and isolated offline core-only install pass. The selected browser graph is 43,200 bytes across the Xiaomi entry, canonical store client, common API and shared profile coordinator. It contains no other device, cloud client, native SDK or Capacitor runtime.
 
 <!-- generated API reference -->
 
@@ -566,3 +570,5 @@ type NextBatch = Awaited<ReturnType<Recorder['getBatch']>>;
 ~~~
 
 </details>
+
+[Back to Watches and rings](../README.md#watches-and-rings) · [Device API](../../../docs/api/API.md) · [All guides](../../../docs/README.md)

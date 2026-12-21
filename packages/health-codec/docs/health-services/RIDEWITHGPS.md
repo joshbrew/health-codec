@@ -1,5 +1,26 @@
 # Ride with GPS
 
+<!-- guide navigation -->
+[All guides](../README.md) · [Drivers](../../src/integrations/README.md) · [Examples](../../examples/README.md) · [API reference](../api/API.md)
+
+**Driver setup** · [ridewithgps](../../src/integrations/ridewithgps/README.md)
+
+**External resources** · [Ride with GPS API](https://ridewithgps.com/api/v1/openapi.yaml)
+
+<details>
+<summary>On this page</summary>
+
+- [Coverage and reference audit](#coverage-and-reference-audit)
+- [Authentication, identity and permissions](#authentication-identity-and-permissions)
+- [Direct object-tree client](#direct-object-tree-client)
+- [Polling and efficient synchronization](#polling-and-efficient-synchronization)
+- [Sensor fields, native units, clocks and limits](#sensor-fields-native-units-clocks-and-limits)
+- [Files, webhook security, quotas and lifecycle](#files-webhook-security-quotas-and-lifecycle)
+- [Validation](#validation)
+
+</details>
+<!-- end guide navigation -->
+
 Independent module: `health-codec/cloud/ridewithgps`. Zero third-party runtime
 dependencies; no imports or wrappers from the earlier acquisition packages. JSON,
 OAuth and HMAC primitives work in browser-capable runtimes; durable polling uses

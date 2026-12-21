@@ -1,9 +1,24 @@
 # Neuroelectrics native NEDF recordings
 
+<!-- guide navigation -->
+[All guides](../README.md) · [Drivers](../../src/integrations/README.md) · [Examples](../../examples/README.md) · [API reference](../api/API.md)
+
+<details>
+<summary>On this page</summary>
+
+- [Minimal common workflow](#minimal-common-workflow)
+- [Exact data and metadata](#exact-data-and-metadata)
+- [Framing, limits and validation](#framing-limits-and-validation)
+- [Ownership, Node and server integration](#ownership-node-and-server-integration)
+- [Evidence and remaining scope](#evidence-and-remaining-scope)
+
+</details>
+<!-- end guide navigation -->
+
 The selected Neuroelectrics native-format baseline is implemented: NEDF **1.2
-and 1.4 EEG recordings at 500Hz**, including native motion and optional combined
+and 1.4 EEG recordings at 500 Hz**, including native motion and optional combined
 EEG/stimulation tracks in 1.4. Together with [LSL](NEUROELECTRICS-LSL.md), this
-completes direct step2. The selected direct baseline is **3/3 complete**;the
+completes direct step 2. The selected direct baseline is **3/3 complete**; the
 [final scope audit](NEUROELECTRICS-AUDIT.md) records SDK/control and variant requirements. SDEEG remains specification-required, and
 stimulation-only/other NEDF variants remain explicitly unsupported.
 
@@ -62,13 +77,13 @@ Both admitted native versions use one canonical API/output structure.
 | `header.startTimestampMs` | Original integer header declaration as bigint or null if absent. Original spelling remains in XML/fields. No epoch-zero default. |
 | Header native context | Optional device class/ID, software/firmware/communication/step name; declared EEG unit, loss/duration text, filter declarations and typed trigger descriptions. They do not authenticate the wearer or establish applied host processing. |
 | `raw.block.bytes` | Owned original complete group bytes for this block; every EEG/motion/stimulation/marker word remains present. |
-| `raw.block.eeg` | Ordered signed24-bit big-endian source words in Int32 arrays, including -8388608/-1/8388607. No automatic calibration or clipping. |
-| `raw.block.accelerometer` | Optional original signed16 triplets in Int16 arrays: one record per5EEG samples,100Hz, explicit first EEG index/stride5. No upsampling, repetition, physical-unit or orientation inference. |
-| `raw.block.stimulation` | Optional original signed24 recorded words, two native records per EEG sample,1000Hz. Full channel arrays retained; no inferred current units and no device control. |
-| `raw.block.markers` | Original four-byte big-endian words in Uint32 arrays, preserving all32bits as in the pinned vendor readers. No signed reinterpretation or float32 rounding. |
-| `getEeg()` | `unit: 'adc-count'`, original Int32 rows shared with raw, declared500Hz, block position/count, clock ID and finite `done`. |
+| `raw.block.eeg` | Ordered signed 24-bit big-endian source words in Int32 arrays, including -8388608/-1/8388607. No automatic calibration or clipping. |
+| `raw.block.accelerometer` | Optional original signed 16 triplets in Int16 arrays: one record per 5EEG samples, 100 Hz, explicit first EEG index/stride5. No upsampling, repetition, physical-unit or orientation inference. |
+| `raw.block.stimulation` | Optional original signed 24 recorded words, two native records per EEG sample, 1000 Hz. Full channel arrays retained; no inferred current units and no device control. |
+| `raw.block.markers` | Original four-byte big-endian words in Uint32 arrays, preserving all 32 bits as in the pinned vendor readers. No signed reinterpretation or float32 rounding. |
+| `getEeg()` | `unit: 'adc-count'`, original Int32 rows shared with raw, declared500 Hz, block position/count, clock ID and finite `done`. |
 | `getEvents()` / helper | Each nonzero marker word becomes a canonical sample-index event; held codes remain repeated. Zero remains in raw. Trigger descriptions never replace original codes. |
-| `getAccelerometer()` | Available only with `accelerometer: true`; positional native channels with `unit: 'device-native-count'`,100Hz, first EEG index and stride5. |
+| `getAccelerometer()` | Available only with `accelerometer: true`; positional native channels with `unit: 'device-native-count'`, 100 Hz, first EEG index and stride5. |
 | `.api.connection()` | Concrete `ready`, `metadata`, `headerBytes`, `read`, `closed`, `close`. Native header/raw stimulation logs are accessible without invented generic stimulation getters. |
 
 Native physical scales are deliberately distinct from encoded words. Even if
@@ -83,15 +98,15 @@ conversion is assumed.
 
 There are no stored per-sample timestamps in the admitted binary loop. The API
 retains counted sample positions and the original header start declaration.
-Canonical events use `kind: 'sample'`, the source's nominal500Hz and a clock ID
+Canonical events use `kind: 'sample'`, the source's nominal 500 Hz and a clock ID
 scoped to target user, connection and device. No fabricated UTC array,
 resynchronization, clock correction or measured-loss count is produced.
 
 ## Framing, limits and validation
 
-The first10240 bytes contain the XML header. NEDF1.2 uses flat EEG settings;
+The first 10240 bytes contain the XML header. NEDF1.2 uses flat EEG settings;
 1.4 uses EEGSettings/StepDetails and optional STIMSettings. Motion prefixes
-each group of up to5EEG samples; each EEG sample then contains its EEG words,
+each group of up to 5EEG samples; each EEG sample then contains its EEG words,
 optional two stimulation records and one unsigned marker word. Partial final
 groups are retained, including their motion triplet.
 
@@ -111,15 +126,15 @@ content.
 
 | Bound | Default / maximum |
 | --- | --- |
-| Source size | 256MiB / 8GiB |
+| Source size | 256 MiB / 8 GiB |
 | EEG records | 1million / 1billion |
-| In-memory backing allocation | 64MiB / 256MiB, checked before snapshotting |
+| In-memory backing allocation | 64 MiB / 256 MiB, checked before snapshotting |
 | Native EEG channels | 1..256 parser bound; no model inference |
 | Requested batch samples | 1000 / 65535, multiple5; final block may be shorter |
-| Raw block plus decoded native arrays | 8MiB / 64MiB; physical projections charged additionally against the same cap |
-| Source-read retained backing buffer | Checked separately against block cap; at least10240 for header |
+| Raw block plus decoded native arrays | 8 MiB / 64 MiB; physical projections charged additionally against the same cap |
+| Source-read retained backing buffer | Checked separately against block cap; at least 10240 for header |
 | Canonical events per request | 4096 / 65535; overflow fails visibly |
-| Header grammar | 10240bytes; depth16,4096events,16attributes per element |
+| Header grammar | 10240 bytes; depth 16, 4096 events, 16attributes per element |
 | Owned open/read deadline | 5s / 300s |
 | Owned close wait | 2s / 30s; unconfirmed cleanup stays `forced: true` |
 
@@ -127,7 +142,7 @@ Blob/custom inputs stay lazy; only bounded ranges are copied. Input arrays are
 snapshotted once. Raw blocks/decoded arrays are owned snapshots, never reused
 for later blocks; common projections share those arrays. The parser holds no
 decoded history or prefetch queue. Large requested blocks yield to cancellation
-every4096samples, rather than sending per-sample worker messages. Caller
+every 4096 samples, rather than sending per-sample worker messages. Caller
 history, input kept by host callbacks and OS filesystem caches are outside the
 listed budgets. This is not a precise total-JavaScript-heap guarantee.
 
@@ -177,5 +192,5 @@ implicit decompression occurs. Existing generic EDF parsing remains separate
 from lossless NEDF; [the format audit](../../evidence/audits/neuroelectrics-format-audit.json) records
 the vendor's preprocessing/export boundary and SDEEG specification requirement.
 Actual model/firmware/calibration/clock/throughput and device acceptance remain
-priority1,last. [Step3](NEUROELECTRICS-AUDIT.md) records remaining SDK/NIC/control/export
+priority 1, last. [Step 3](NEUROELECTRICS-AUDIT.md) records remaining SDK/NIC/control/export
 requirements and the final cross-route resource/model audit.

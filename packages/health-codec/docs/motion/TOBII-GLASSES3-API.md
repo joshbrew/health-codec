@@ -1,8 +1,12 @@
 # Glasses3 native API signatures
 
-Independent wire-signature inventory from the pinned2.2.4 API snapshot. All calls are explicit; no vendor prose,SDK implementation,observed device IDs or recording lists are redistributed. Object/array contents remain JSON where the source supplies no deeper schema; known gaze/IMU/event records have separate precise types. See [the workflow guide](TOBII-GLASSES3.md).
+<!-- guide navigation -->
+[All guides](../README.md) · [Drivers](../../src/integrations/README.md) · [Examples](../../examples/README.md) · [API reference](../api/API.md)
+<!-- end guide navigation -->
 
-Use `client.get(property)`, `client.set(writableProperty,value)`, `client.call(action,args)` and `client.subscribe(signal,callback)`. Each RPC result includes `data`, original parsed `raw`, and exact `text`. Action arguments are a positional array;property writes are a scalar body;subscription/unsubscription use null/numeric ID. `<UUID>` and `<SerialNumber>` are validated dynamic path segments.
+Independent wire-signature inventory from the pinned2.2.4 API snapshot. All calls are explicit; no vendor prose, SDK implementation, observed device IDs or recording lists are redistributed. Object/array contents remain JSON where the source supplies no deeper schema; known gaze/IMU/event records have separate precise types. See [the workflow guide](TOBII-GLASSES3.md).
+
+Use `client.get(property)`, `client.set(writableProperty,value)`, `client.call(action,args)` and `client.subscribe(signal,callback)`. Each RPC result includes `data`, original parsed `raw`, and exact `text`. Action arguments are a positional array; property writes are a scalar body; subscription/unsubscription use null/numeric ID. `<UUID>` and `<SerialNumber>` are validated dynamic path segments.
 
 ## Properties
 

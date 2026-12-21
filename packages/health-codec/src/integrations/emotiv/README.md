@@ -2,9 +2,11 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#eeg-and-brain-interfaces) · [API reference and types](#api-reference-and-types) · [Guide](../../../docs/eeg/EMOTIV.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
+[All drivers](../README.md) / [EEG and brain interfaces](../README.md#eeg-and-brain-interfaces) · [Detailed guide](../../../docs/eeg/EMOTIV.md) · [API reference and types](#api-reference-and-types)
 
 **Subscribe to headset readings and status events.** Sign in through EMOTIV Launcher, approve the app and select a headset and licensed streams.
+
+**External resources** · [Cortex authentication](https://emotiv.gitbook.io/cortex-api/authentication) · [Sessions](https://emotiv.gitbook.io/cortex-api/session) · [Subscriptions](https://emotiv.gitbook.io/cortex-api/data-subscription) · [Sample apps](https://github.com/Emotiv/cortex-example)
 
 <details>
 <summary>Supported formats and testing limits</summary>
@@ -12,6 +14,8 @@
 Authorized Cortex WebSocket service
 
 Typed requests/subscriptions/common handles implemented. Host Cortex license, grants and headset acceptance pending.
+
+[Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 </details>
 
@@ -318,9 +322,9 @@ try {
 }
 ```
 
-Without `ca`, Node uses its normal trust roots. An explicit CA is copied from host input; no certificate or key is bundled/read automatically. Verification of both certificate chain and hostname is always enabled. TLS >=1.2, no redirects/compression and a 1MiB native payload ceiling are defaults. Never use global TLS environment bypasses.
+Without `ca`, Node uses its normal trust roots. An explicit CA is copied from host input; no certificate or key is bundled/read automatically. Verification of both certificate chain and hostname is always enabled. TLS >=1.2, no redirects/compression and a 1 MiB native payload ceiling are defaults. Never use global TLS environment bypasses.
 
-Setup checks the exact Launcher username and matching OS account, requests app access, authorizes or uses an explicitly provided token, checks account information/EULA, selects the exact connected headset and creates a **new owned session**. It never adopts an existing session, picks the first headset or logs in with an account password. A disconnected selected headset can be connected only with `connectHeadset:true`; bounded 500ms setup checks then wait for that selection. Continuous scanning is never started implicitly. USB-cable-only connections are rejected for acquisition.
+Setup checks the exact Launcher username and matching OS account, requests app access, authorizes or uses an explicitly provided token, checks account information/EULA, selects the exact connected headset and creates a **new owned session**. It never adopts an existing session, picks the first headset or logs in with an account password. A disconnected selected headset can be connected only with `connectHeadset:true`; bounded 500 ms setup checks then wait for that selection. Continuous scanning is never started implicitly. USB-cable-only connections are rejected for acquisition.
 
 Missing login, approval, EULA or headset connection yields an explicit `action-required` common setup result or `CortexWorkflowError` at the coordinator. EEG without explicit activation yields a license workflow error at the coordinator and an unsuccessful common read. Complete the requested vendor workflow, then explicitly retry. An unexpected user/OS identity change fails closed. Cortex is a single-user service, so a multiuser server needs explicitly isolated, correctly authorized service ownership rather than routing arbitrary requested usernames into one Launcher instance.
 
@@ -357,7 +361,7 @@ const block = cortexBatchToSignalBlock(eegBatch, {
 });
 ```
 
-Select channels actually present in this descriptor. Only EEG/motion time-domain batches are supported. New Float64 channel buffers are allocated; raw objects remain intact. Counter/quality/marker columns cannot become amplitudes. Mixed-unit motion groups need separate projections with correct per-group units. Within-batch timestamps must match the native rate (default tolerance 1.01ms), and interpolation flags reject conversion unless `allowInterpolated:true`. This helper does not resample, remove DC offsets, enforce cross-batch continuity or convert to an LSL acquisition clock. Reset downstream filter state at discontinuities. Existing [processing tools](../../../docs/start/RECIPES.md#streaming-signals) and workers accept the resulting SignalBlock.
+Select channels actually present in this descriptor. Only EEG/motion time-domain batches are supported. New Float64 channel buffers are allocated; raw objects remain intact. Counter/quality/marker columns cannot become amplitudes. Mixed-unit motion groups need separate projections with correct per-group units. Within-batch timestamps must match the native rate (default tolerance 1.01 ms), and interpolation flags reject conversion unless `allowInterpolated:true`. This helper does not resample, remove DC offsets, enforce cross-batch continuity or convert to an LSL acquisition clock. Reset downstream filter state at discontinuities. Existing [processing tools](../../../docs/start/RECIPES.md#streaming-signals) and workers accept the resulting SignalBlock.
 
 ## Complete native methods
 
@@ -385,9 +389,9 @@ Native optional profile/session alternatives are preserved. Configuration, scan 
 
 ## Efficiency, workers and cleanup
 
-The RPC client uses one message listener with up to eight pending requests, monotonic request IDs, 10s operation/open deadlines, 2s graceful close and 1MiB message/outbound budgets by default. JSON depth/node/array/key bounds reject malformed trees, accessors, sparse arrays, nonfinite or unsafe integral values. A request deadline or cancellation closes the uncertain socket; mutations are not replayed.
+The RPC client uses one message listener with up to eight pending requests, monotonic request IDs, 10s operation/open deadlines, 2s graceful close and 1 MiB message/outbound budgets by default. JSON depth/node/array/key bounds reject malformed trees, accessors, sparse arrays, nonfinite or unsafe integral values. A request deadline or cancellation closes the uncertain socket; mutations are not replayed.
 
-EEG defaults to 32 samples/batch, motion to 16; other streams deliver one native event per batch. One serialized async callback queue defaults to four pending batches and a 1MiB retained raw-byte budget (including an allowance per frame). These are explicit queue/wire limits, not a total JavaScript heap guarantee. Batches are never timed/resampled into invented chunks. Smaller `batchSamples` reduce latency; larger values reduce callback/worker overhead. Consumer stalls beyond the operation bound and queue overflow fail visibly and close the owned session. Producer WebSocket messages have no credit/ACK mechanism; downstream bounds cannot prevent native radio/source loss.
+EEG defaults to 32 samples/batch, motion to 16; other streams deliver one native event per batch. One serialized async callback queue defaults to four pending batches and a 1 MiB retained raw-byte budget (including an allowance per frame). These are explicit queue/wire limits, not a total JavaScript heap guarantee. Batches are never timed/resampled into invented chunks. Smaller `batchSamples` reduce latency; larger values reduce callback/worker overhead. Consumer stalls beyond the operation bound and queue overflow fail visibly and close the owned session. Producer WebSocket messages have no credit/ACK mechanism; downstream bounds cannot prevent native radio/source loss.
 
 The coordinator, JSON parsing and DSP projection can share a Node worker, transferring only newly allocated signal buffers to a consumer. The real worker test exercises this path over verified local TLS. In browsers use a dedicated worker only where the platform exposes WebSocket and permits the connection. Credentials/host access policy stay inside the appropriate authorized boundary. Do not detach buffers that another component still owns.
 
@@ -460,3 +464,5 @@ type Native = Device['api'];
 type Connection = ReturnType<Native['connection']>;
 type Listener = ReturnType<Device['subscribe']>;
 ~~~
+
+[Back to EEG and brain interfaces](../README.md#eeg-and-brain-interfaces) · [Device API](../../../docs/api/API.md) · [All guides](../../../docs/README.md)

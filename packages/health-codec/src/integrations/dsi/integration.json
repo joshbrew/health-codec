@@ -5,6 +5,9 @@
   "kind": "integration",
   "guide": "../../../docs/eeg/DSI.md",
   "quickStart": {"task":"Read electrical signals from a DSI system","needs":"Use an LSL publisher or a compatible DSI SDK on the host. Select the channels for this session."},
+  "resources": {
+    "Wearable Sensing downloads": "https://support.wearablesensing.com/help/downloads/index.html"
+  },
   "routes": [
     {
       "kind": "codec",

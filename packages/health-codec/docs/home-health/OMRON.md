@@ -1,5 +1,24 @@
 # Omron — US Partner API
 
+<!-- guide navigation -->
+[All guides](../README.md) · [Drivers](../../src/integrations/README.md) · [Examples](../../examples/README.md) · [API reference](../api/API.md)
+
+**Driver setup** · [Omron US Partner API](../../src/integrations/omron/README.md)
+
+**External resources** · [OMRON developer guide](https://omron-connect-create.readme.io/docs/omron-partner-api)
+
+<details>
+<summary>On this page</summary>
+
+- [Minimal device use](#minimal-device-use)
+- [Typed native access](#typed-native-access)
+- [Login, refresh and notifications](#login-refresh-and-notifications)
+- [Coverage and access limits](#coverage-and-access-limits)
+- [Sources and checks](#sources-and-checks)
+
+</details>
+<!-- end guide navigation -->
+
 Server-side, notification-triggered blood-pressure, activity and weight access. The implementation is independent JavaScript with typed native records, OAuth helpers and common device getters. It installs no SDK, starts no scheduler and makes no requests on import or construction. Real staging/production access requires registered application credentials and user consent; no account or physical monitor was used for the focused checks.
 
 ## Minimal device use

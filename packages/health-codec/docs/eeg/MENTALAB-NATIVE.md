@@ -1,5 +1,21 @@
 # Mentalab BLE, USB and explicit controls
 
+<!-- guide navigation -->
+[All guides](../README.md) · [Drivers](../../src/integrations/README.md) · [Examples](../../examples/README.md) · [API reference](../api/API.md)
+
+<details>
+<summary>On this page</summary>
+
+- [Common workflow](#common-workflow)
+- [Transports and setup](#transports-and-setup)
+- [Explicit native methods and expected I/O](#explicit-native-methods-and-expected-io)
+- [Queues, timing and cleanup](#queues-timing-and-cleanup)
+- [Selected coverage and remaining contracts](#selected-coverage-and-remaining-contracts)
+- [Application servers and evidence](#application-servers-and-evidence)
+
+</details>
+<!-- end guide navigation -->
+
 The native functions in `health-codec/local/mentalab/wire` open one selected BLE,
 USB serial or host-provided duplex connection. They use the same independent
 [29-ID decoder and common packet projections](MENTALAB-WIRE.md) as recordings
@@ -83,11 +99,11 @@ which native setter methods exist in both TypeScript and runtime.
 
 ## Transports and setup
 
-| Transport                                           | Required host capability                                       | Behavior                                                                                                                                         |
+| Transport | Required host capability | Behavior |
 | --------------------------------------------------- | -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `kind:'bluetooth'`                                  | Already-authorized `DeviceHandle`, exact `expectedDeviceId`    | Existing selected-device GATT owner;fixed source service/notify/write characteristics. No setting writes on startup.                             |
-| `kind:'usb'`                                        | Already-authorized Web Serial compatible port with `getInfo()` | Verify0483:5740, open115200/8N1/no flow control, explicit source stream stop/drain/start.                                                        |
-| `kind:'host'`, `protocol:'ble'` or `protocol:'usb'` | Factory returning a newly owned `MentalabNativePort`           | Same parser/lifecycle/controls;host chooses its separately installed platform/Node transport. USB protocol includes the same stream preparation. |
+| `kind:'bluetooth'` | Already-authorized `DeviceHandle`, exact `expectedDeviceId` | Existing selected-device GATT owner; fixed source service/notify/write characteristics. No setting writes on startup. |
+| `kind:'usb'` | Already-authorized Web Serial compatible port with `getInfo()` | Verify0483:5740, open115200/8N1/no flow control, explicit source stream stop/drain/start. |
+| `kind:'host'`, `protocol:'ble'` or `protocol:'usb'` | Factory returning a newly owned `MentalabNativePort` | Same parser/lifecycle/controls; host chooses its separately installed platform/Node transport. USB protocol includes the same stream preparation. |
 
 The public BLE service is `fffe0001-b5a3-f393-e0a9-e50e24dcca9e`, command RX is
 `fffe0002-...`, notification TX is `fffe0003-...`, with the same full suffix. The
@@ -115,7 +131,7 @@ const usb = mentalabNativeDevice(selection, {
 0483:5740 is the public source's USB filter, not unique hardware attestation. The
 caller selects the intended port; optional INFO pins can further check observations.
 USB preparation writes ten E5 bytes plus AFBEADDE, drains bytes without parsing for
-at least 1000ms after that write completes, and waits for 100ms of observed quiet.
+at least 1000 ms after that write completes, and waits for 100 ms of observed quiet.
 It then switches the same parser to capture and writes ten E4 bytes plus AFBEADDE.
 The background read already owns the port while draining; no competing reader,
 flush race, port reopen or arbitrary device-name query is introduced. The normal
@@ -149,13 +165,13 @@ Default `controls` is empty. Grant only the methods your application intends to
 expose. No configuration, test signal, memory format, reset or time-setting command
 runs during startup. USB stream preparation is the transport workflow above.
 
-| Grant           | Native method                   | Source opcode and parameter                                       |
+| Grant | Native method | Source opcode and parameter |
 | --------------- | ------------------------------- | ----------------------------------------------------------------- |
-| `samplingRate`  | `setSamplingRate(sampleRateHz)` | A1, rate code 1–7; values 250, 500, 1000, 2000, 4000, 8000, 16000 |
-| `impedance`     | `setImpedanceMode(boolean)`     | A7 enable / A6 disable, parameter 0                               |
-| `testSignal`    | `setTestSignal(channelMask)`    | AA, unsigned byte 0–255                                           |
-| `formatMemory`  | `formatMemory()`                | A3, parameter 0;erases device memory                              |
-| `resetSettings` | `resetSettings()`               | A8, parameter 0;restores settings and may disconnect the device   |
+| `samplingRate` | `setSamplingRate(sampleRateHz)` | A1, rate code 1–7; values 250, 500, 1000, 2000, 4000, 8000, 16000 |
+| `impedance` | `setImpedanceMode(boolean)` | A7 enable / A6 disable, parameter 0 |
+| `testSignal` | `setTestSignal(channelMask)` | AA, unsigned byte 0–255 |
+| `formatMemory` | `formatMemory()` | A3, parameter 0; erases device memory |
+| `resetSettings` | `resetSettings()` | A8, parameter 0; restores settings and may disconnect the device |
 
 These are the selected source's commands, not promises that each model accepts
 every value. The test-signal mask is one native byte; it is not expanded into a
@@ -180,7 +196,7 @@ const commandResult = {
 };
 ```
 
-One serialized command waits for matching opcode ACK192 then status193 **and**
+One serialized command waits for matching opcode ACK192 then status 193 **and**
 native write completion. Matching status before ACK fails closed. Unrelated
 replies remain in the raw FIFO. Missing replies, malformed data, transport failure
 and deadlines close the owned session; there is no retry or resending after an
@@ -231,17 +247,17 @@ cross-source fusion or unbounded backlog is added.
 Source reads/writes retain their operation deadlines as well as the command
 deadline; extending the command deadline alone does not keep an idle port open.
 
-| Limit                                                |           Default |                Hard bound |
+| Limit | Default | Hard bound |
 | ---------------------------------------------------- | ----------------: | ------------------------: |
-| Decoded queued packets                               |               512 |                     65536 |
-| Queued retained storage accounting                   |              8MiB |                     64MiB |
-| Command deadline                                     |            5000ms |                  120000ms |
-| Source operation/startup deadline                    |           15000ms |                  300000ms |
-| Cleanup grace                                        |            2000ms |                   30000ms |
-| Input chunk                                          |        65536bytes |              1048576bytes |
-| GATT notification staging                            | 64 chunks /256KiB |                     fixed |
-| Parser scratch                                       |          554bytes | fixed by selected grammar |
-| Simultaneous physical parser / command / data cursor |           1 /1 /1 |                     fixed |
+| Decoded queued packets | 512 | 65536 |
+| Queued retained storage accounting | 8 MiB | 64 MiB |
+| Command deadline | 5000 ms | 120000 ms |
+| Source operation/startup deadline | 15000 ms | 300000 ms |
+| Cleanup grace | 2000 ms | 30000 ms |
+| Input chunk | 65536 bytes | 1048576 bytes |
+| GATT notification staging | 64 chunks /256 KiB | fixed |
+| Parser scratch | 554 bytes | fixed by selected grammar |
+| Simultaneous physical parser / command / data cursor | 1 /1 /1 | fixed |
 
 Retained accounting charges backing allocations once per decoded observation,
 conservative scalar/object/UTF16 storage and a 512-byte native provenance allowance.
@@ -284,16 +300,16 @@ calibration, firmware/version bytes, reserved fields and extensions remain
 available through native `.read()` alongside motion, environment and event data.
 Common channel selections do not reconfigure a headset's active ADC layout.
 
-| Route or feature                     | Declared coverage                                                                                        | Remaining requirement                                                                                |
+| Route or feature | Declared coverage | Remaining requirement |
 | ------------------------------------ | -------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
-| Raw BIN bytes and passive byte feeds | Independent full named packet layouts, exact counts/ticks, bounded finite/live cursors                   | Caller supplies the actual recording/byte source and known grammar                                   |
-| Selected BLE and USB                 | Pinned public GATT service or 0483:5740 serial workflow, owned acquisition and explicit control receipts | Physical model/firmware/driver/platform acceptance in priority 1                                     |
-| LSL and BrainFlow                    | Existing checked publisher and optional Explore4/8 profile routes; distinct publisher/native clocks      | Explicit separately installed runtime, exact source/model profile; not a browser-native liblsl claim |
-| Sampling rates                       | Seven values in the pinned serializer; no model-based fallback                                           | Actual model/firmware acceptance; the public usage page lists only 250/500/1000                      |
-| Impedance                            | Native mode control, tone-bearing ExG and calibration packets                                            | Verified computed electrode-ohm pipeline and clinical interpretation                                 |
-| Native time/marker writes            | No automatic clock setting or guessed marker-port workflow                                               | Verified firmware grammar, including the documented binary-time length mismatch                      |
-| Reduced/active-channel frames        | Strict full named layouts only                                                                           | Exact packet dimensions/mask/order contract and independent vectors                                  |
-| Device memory and application logs   | Supplied raw BIN data and incoming native diagnostics/metadata                                           | Versioned memory enumeration/download or application-log schema; no inferred file-transfer command   |
+| Raw BIN bytes and passive byte feeds | Independent full named packet layouts, exact counts/ticks, bounded finite/live cursors | Caller supplies the actual recording/byte source and known grammar |
+| Selected BLE and USB | Pinned public GATT service or 0483:5740 serial workflow, owned acquisition and explicit control receipts | Physical model/firmware/driver/platform acceptance in priority 1 |
+| LSL and BrainFlow | Existing checked publisher and optional Explore4/8 profile routes; distinct publisher/native clocks | Explicit separately installed runtime, exact source/model profile; not a browser-native liblsl claim |
+| Sampling rates | Seven values in the pinned serializer; no model-based fallback | Actual model/firmware acceptance; the public usage page lists only 250/500/1000 |
+| Impedance | Native mode control, tone-bearing ExG and calibration packets | Verified computed electrode-ohm pipeline and clinical interpretation |
+| Native time/marker writes | No automatic clock setting or guessed marker-port workflow | Verified firmware grammar, including the documented binary-time length mismatch |
+| Reduced/active-channel frames | Strict full named layouts only | Exact packet dimensions/mask/order contract and independent vectors |
+| Device memory and application logs | Supplied raw BIN data and incoming native diagnostics/metadata | Versioned memory enumeration/download or application-log schema; no inferred file-transfer command |
 
 The source/transport audit does not enable software markers, automatic DSP,
 publisher launching, CSV/BDF export or other ExplorePy application behavior by

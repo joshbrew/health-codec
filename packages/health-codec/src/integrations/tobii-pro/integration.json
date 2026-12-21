@@ -5,6 +5,9 @@
   "kind": "integration",
   "guide": "../../../docs/motion/TOBII-PRO.md",
   "quickStart": {"task":"Read gaze and pupil measurements from a screen tracker","needs":"Choose the tracker in the Tobii Pro SDK or use the Python host with the matching SDK."},
+  "resources": {
+    "Tobii Pro SDK": "https://developer.tobiipro.com/tobiiprosdk/eyetrackercompatibility.html"
+  },
   "routes": [
     {
       "kind": "codec",

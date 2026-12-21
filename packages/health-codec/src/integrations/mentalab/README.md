@@ -2,9 +2,11 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#eeg-and-brain-interfaces) · [API reference and types](#api-reference-and-types) · [Guide](../../../docs/eeg/MENTALAB.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
+[All drivers](../README.md) / [EEG and brain interfaces](../README.md#eeg-and-brain-interfaces) · [Detailed guide](../../../docs/eeg/MENTALAB.md) · [API reference and types](#api-reference-and-types)
 
 **Stream Explore signals or replay a saved recording.** Choose the direct Bluetooth or USB connection, a recording, an LSL feed or a BrainFlow profile.
+
+**External resources** · [ExplorePy](https://github.com/Mentalab-hub/explorepy/tree/e0263d7af468c85e9661d337a82b03a2a1646835)
 
 <details>
 <summary>Supported formats and testing limits</summary>
@@ -12,6 +14,8 @@
 Explore direct BLE/USB, raw files, LSL and BrainFlow
 
 Independent 29-ID packet/control baseline, native liblsl and worker proofs. Actual model/current firmware/radio acceptance pending.
+
+[Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 </details>
 
@@ -1190,22 +1194,22 @@ Profile `mentalab-explorepy-e0263d7` is pinned to vendor explorepy commit [`e026
 | Configuration | Exact name / source_id suffix | Type / format / rate | Output |
 | --- | --- | --- | --- |
 | `kind:'exg'` | `_ExG` / `_ExG` | `ExG` / float32 / configured positive Hz | Assigned EEG/EMG/ECG/EOG, native `uV` |
-| `kind:'orientation',channelCount:9` | `_ORN` / `_ORN` | `ORN` / float32 /20Hz | Accelerometer, gyroscope, magnetometer; quaternion absent |
-| `kind:'orientation',channelCount:13` | `_ORN` / `_ORN` | `ORN` / float32 /20Hz | Same motion plus quaternion `w,x,y,z` |
-| `kind:'markers'` | **`_Marker` / `_Markers`** | `Markers` / string /0Hz irregular | Canonical events with every original string |
+| `kind:'orientation',channelCount:9` | `_ORN` / `_ORN` | `ORN` / float32 /20 Hz | Accelerometer, gyroscope, magnetometer; quaternion absent |
+| `kind:'orientation',channelCount:13` | `_ORN` / `_ORN` | `ORN` / float32 /20 Hz | Same motion plus quaternion `w,x,y,z` |
+| `kind:'markers'` | **`_Marker` / `_Markers`** | `Markers` / string /0 Hz irregular | Canonical events with every original string |
 
 `deviceName` is the publisher's `device_info.device_name`, with no suffix. The source version stores an optional `stream_name` argument but constructs outlets from `device_name`; a caller's friendly alias cannot substitute for the observed name. Exact UID/name/source_id/type/format/rate and XML envelope are checked. Publisher metadata is a claim, not authenticated hardware identity.
 
 ExG/motion XML stores channel names in **`name`**, rather than `label`. The shared native LSL reader now uses `label`, then `name`, then its existing fallback; full original XML remains intact. Publisher manufacturer must be `Mentalab`. ExG rows must have type `ExG` and unit `uV`. These are **publisher-converted, rounded voltages**, not original24-bit samples; the receiver does not undo ADC scaling, remove a reference, apply filters or restore discarded status packets.
 
-Orientation XML always describes13 rows, even on a9-channel data outlet. The profile validates all13 descriptions and marks each as `transmitted` according to the explicitly pinned native count. It retains the extra descriptions in `raw.mentalab.channels` and the full XML. It never reads nonexistent quaternion samples or infers a model/firmware from this discrepancy.
+Orientation XML always describes13 rows, even on a9-channel data outlet. The profile validates all 13 descriptions and marks each as `transmitted` according to the explicitly pinned native count. It retains the extra descriptions in `raw.mentalab.channels` and the full XML. It never reads nonexistent quaternion samples or infers a model/firmware from this discrepancy.
 
 | Rows | Names | Native unit | Getter / property |
 | --- | --- | --- | --- |
-|0–2|`ax,ay,az`|`mg`|`getAccelerometer()` → `x,y,z`|
-|3–5|`gx,gy,gz`|`mdps`|`getGyroscope()` → `x,y,z`|
-|6–8|`mx,my,mz`|`mgauss`|`getMagnetometer()` → `x,y,z`|
-|9–12|`quat_w,quat_x,quat_y,quat_z`|`1`|`quaternion.w/x/y/z` on each13-row motion result|
+| 0–2 | `ax,ay,az` | `mg` | `getAccelerometer()` → `x,y,z` |
+| 3–5 | `gx,gy,gz` | `mdps` | `getGyroscope()` → `x,y,z` |
+| 6–8 | `mx,my,mz` | `mgauss` | `getMagnetometer()` → `x,y,z` |
+| 9–12 | `quat_w,quat_x,quat_y,quat_z` | `1` | `quaternion.w/x/y/z` on each 13-row motion result |
 
 Motion values have already been scaled upstream. In both audited packet versions explorepy flips the magnetometer X sign. The receiver preserves those values; it makes no coordinate-frame, handedness, quaternion normalization or clinical interpretation claim. A9-row configuration's quaternion property is typed `undefined`; a13-row configuration's quaternion is fully typed with Float32Array components.
 
@@ -1234,7 +1238,7 @@ Use a distinct connectionId for each host registration. Each definition owns **o
 
 ## Marker events and original timing
 
-Marker outlets have no manufacturer/channel description, one string channel and nominal rate0. The original native fallback label/unit (`Channel 1`, `unknown`) are checked. String values, empty strings, Unicode and repeated marker codes survive unchanged. The API does not parse marker prefixes as integers or treat a held/repeated code as a duplicate edge.
+Marker outlets have no manufacturer/channel description, one string channel and nominal rate 0. The original native fallback label/unit (`Channel 1`, `unknown`) are checked. String values, empty strings, Unicode and repeated marker codes survive unchanged. The API does not parse marker prefixes as integers or treat a held/repeated code as a duplicate edge.
 
 `getEvents()` returns the same canonical batch used by other integrations:
 
@@ -1258,13 +1262,13 @@ In a browser, use `mentalabLslDevice(config,{connect:(input,signal)=>ownedLslCon
 
 For remote applications, export `createDevices()` from a host module returning `{board:{device:mentalabDevice(config,hostOptions),setup:{}}}`, then use the existing `startHealthDemoWorker` and authenticated `connectHealthServer` workflow in [SERVER.md](../../../docs/api/SERVER.md). The host pins UID/device name/source ownership; client setup cannot replace them. No separate Mentalab server or wire format is necessary.
 
-Imports/registration are inert. Acquisition runs in the existing isolated native backend after explicit setup. The shared reader adds no prefetch/background drain or keepalive; empty reads use demand-driven10–250ms backoff. Getters/streams share the existing consumer lease and support its cancellation/deadline cleanup. A single-use inlet cannot be borrowed across profiles.
+Imports/registration are inert. Acquisition runs in the existing isolated native backend after explicit setup. The shared reader adds no prefetch/background drain or keepalive; empty reads use demand-driven10–250 ms backoff. Getters/streams share the existing consumer lease and support its cancellation/deadline cleanup. A single-use inlet cannot be borrowed across profiles.
 
-Default pull limits:4096 samples,262144 values and8MiB retained/owned storage; configurable upper limits65536 samples,1048576 values and64MiB. Whole backing buffers are counted, including oversized buffers behind small views. String arrays count8bytes per slot plus2bytes per UTF16 code unit, excluding engine-specific object overhead. Arrays are copied once before publication; raw and projections share owned numeric storage. Source identity, row/type/rate/clock, increasing batch sequence and native queue diagnostics are checked on every nonempty pull. Signal NaN/Infinity is retained; nonfinite timestamps, shared memory, receiver DSP, partial/sparse rows and source drift fail visibly. Queue saturation is preserved; liblsl does not provide an exact dropped-sample count here.
+Default pull limits:4096 samples, 262144 values and 8 MiB retained/owned storage; configurable upper limits65536 samples, 1048576 values and 64 MiB. Whole backing buffers are counted, including oversized buffers behind small views. String arrays count 8 bytes per slot plus 2 bytes per UTF16 code unit, excluding engine-specific object overhead. Arrays are copied once before publication; raw and projections share owned numeric storage. Source identity, row/type/rate/clock, increasing batch sequence and native queue diagnostics are checked on every nonempty pull. Signal NaN/Infinity is retained; nonfinite timestamps, shared memory, receiver DSP, partial/sparse rows and source drift fail visibly. Queue saturation is preserved; liblsl does not provide an exact dropped-sample count here.
 
 ## Verification and remaining work
 
-19 new core tests,2 Node tests and4 actual liblsl outlet/inlet tests pass.45 existing DSI/TMSi/BrainAccess core tests plus the actual BrainAccess native test pass after the shared metadata/batch changes. Strict public compiler consumers verify exact getters, native tools, string markers and quaternion presence. Actual browser module workers exercise all four layouts; authenticated worker HTTP preserves all three outlet kinds without optional backends. A development-only probe executes the pinned vendor LslServer definitions against synthetic settings/pylsl sinks:36 configurations confirm masked/custom channel names,9/13-row motion and omitted push timestamps. It imports no vendor SDK and performs no hardware acquisition. Installed-archive evidence is tracked in [mentalab-coverage.json](../../../evidence/coverage/mentalab-coverage.json).
+19 new core tests, 2 Node tests and 4 actual liblsl outlet/inlet tests pass.45 existing DSI/TMSi/BrainAccess core tests plus the actual BrainAccess native test pass after the shared metadata/batch changes. Strict public compiler consumers verify exact getters, native tools, string markers and quaternion presence. Actual browser module workers exercise all four layouts; authenticated worker HTTP preserves all three outlet kinds without optional backends. A development-only probe executes the pinned vendor LslServer definitions against synthetic settings/pylsl sinks:36 configurations confirm masked/custom channel names, 9/13-row motion and omitted push timestamps. It imports no vendor SDK and performs no hardware acquisition. Installed-archive evidence is tracked in [mentalab-coverage.json](../../../evidence/coverage/mentalab-coverage.json).
 
 Physical headsets, current application/firmware variations, sustained throughput, Bluetooth/USB/platform behavior and device-level timing remain unverified. Independent raw packet decoding, finite binary recordings and passive host feeds are now implemented in [MENTALAB-WIRE.md](../../../docs/eeg/MENTALAB-WIRE.md). Selected [owned BLE/USB acquisition and explicit controls](../../../docs/eeg/MENTALAB-NATIVE.md) are now implemented. Full physical pairing/firmware/platform acceptance, computed impedance, remaining device storage/SDK/clock/marker contracts and publisher launch/stop remain separate work. No blanket Explore/Explore+/ExplorePro model support or medical validation is asserted. [SMARTING's separate access audit](../../../docs/eeg/SMARTING.md) records why it has no guessed vendor profile.
 
@@ -1643,3 +1647,5 @@ type Listener = ReturnType<Device['subscribe']>;
 ~~~
 
 </details>
+
+[Back to EEG and brain interfaces](../README.md#eeg-and-brain-interfaces) · [Device API](../../../docs/api/API.md) · [All guides](../../../docs/README.md)

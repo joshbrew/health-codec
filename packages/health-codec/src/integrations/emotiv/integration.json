@@ -5,6 +5,12 @@
   "kind": "integration",
   "guide": "../../../docs/eeg/EMOTIV.md",
   "quickStart": {"task":"Subscribe to headset readings and status events","needs":"Sign in through EMOTIV Launcher, approve the app and select a headset and licensed streams."},
+  "resources": {
+    "Cortex authentication": "https://emotiv.gitbook.io/cortex-api/authentication",
+    "Sessions": "https://emotiv.gitbook.io/cortex-api/session",
+    "Subscriptions": "https://emotiv.gitbook.io/cortex-api/data-subscription",
+    "Sample apps": "https://github.com/Emotiv/cortex-example"
+  },
   "routes": [
     {
       "kind": "native",

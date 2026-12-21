@@ -5,6 +5,9 @@
   "kind": "integration",
   "guide": "../../../docs/motion/TEKSCAN-AUDIT.md",
   "quickStart": {"task":"Replay a sequence of pressure maps","needs":"Supply a supported movie file and check the sensor grid dimensions and units."},
+  "resources": {
+    "Tekscan SDK": "https://www.tekscan.com/products-solutions/software/pressure-mapping-software-development-kit-sdk"
+  },
   "routes": [
     {
       "kind": "file",

@@ -1,25 +1,60 @@
-# Cloud acquisition foundation
+# Read and sync a cloud account
 
-[Huawei Health Service Kit](../wearables/HUAWEI.md) adds public v2 native reads,exact timestamp preservation,confidential identity-bound OAuth,typed window snapshots and enterprise subscription helpers through this same engine.
+<!-- guide navigation -->
+[All guides](../README.md) · [Drivers](../../src/integrations/README.md) · [Examples](../../examples/README.md) · [API reference](API.md)
 
-`health-codec/cloud` coordinates provider object trees, account ownership, grants,
-bounded network reads, durable incremental jobs and provider-preserving JSON records.
-`health-codec/cloud/node` supplies a worker-owned encrypted SQLite store. Both entries
-have zero third-party runtime dependencies. [Withings](../health-services/WITHINGS.md),
-[Oura](../wearables/OURA.md) and [WHOOP](../wearables/WHOOP.md) have implemented adapters, complete sensor/log audits and
-their validation limits. Remaining providers are in the dated
-[cloud integration inventory](../../../../docs/cloud-integration-inventory.json).
+<details>
+<summary>On this page</summary>
 
-Run the synthetic example from this directory after building:
+- [Try a sync without an account](#try-a-sync-without-an-account)
+- [Connect a real account](#connect-a-real-account)
+- [Runtime and composition](#runtime-and-composition)
+- [Public operations](#public-operations)
+- [Provider object contract](#provider-object-contract)
+- [Raw data, timestamps, updates and logs](#raw-data-timestamps-updates-and-logs)
+- [Polling, quotas, refresh and failure behavior](#polling-quotas-refresh-and-failure-behavior)
+- [Bounds and storage lifecycle](#bounds-and-storage-lifecycle)
+- [Implementing another store, including MongoDB](#implementing-another-store-including-mongodb)
+- [Completion gate for every integration](#completion-gate-for-every-integration)
+- [Validation and references](#validation-and-references)
+- [Provider notes](#provider-notes)
 
-```sh
-node examples/cloud.mjs
-```
+</details>
+<!-- end guide navigation -->
 
-It uses a real SQLite worker with an in-memory database, generated ephemeral key,
-synthetic account and synthetic records. It does not contact a health service.
+If you already have an authorized client and just need one reading, start with the [Oura sleep example](../../src/integrations/oura/README.md). For other providers, [find your account](../../src/integrations/README.md#health-records-and-fitness-services).
+
+Use the cloud engine when your server needs to link accounts, refresh tokens or check for new records on a schedule.
+
+## Try a sync without an account
+
+From the repository root, use [Node.js](https://nodejs.org/en/download) 22.18 or newer.
+
+~~~sh
+node packages/health-codec/examples/cloud.mjs
+~~~
+
+The example links a simulated account, reads activity and device logs, then shuts down. Look for the records and a final line ending in `shutdown passed.` The database lives in memory and the example makes no network calls.
+
+## Connect a real account
+
+**Provider documentation** · [Oura](https://cloud.ouraring.com/v2/docs) · [Google Health](https://developers.google.com/health) · [Withings](https://developer.withings.com/api-reference/) · [Garmin](https://developer.garmin.com/gc-developer-program/personal/personal-api/)
+
+| Step | What your server does |
+| --- | --- |
+| 1. Choose a provider | Check its supported readings, permissions and [minimum polling interval](#polling-quotas-refresh-and-failure-behavior). |
+| 2. Link the account | Use `beginAuthorization` and `completeAuthorization` for browser sign-in, or `link` for a credential the provider accepts. |
+| 3. Get records | Use `enqueue` and `runDue` for a single sync. Use `schedule` and `start` to repeat it. |
+| 4. Read saved data | `read` returns stored records. Use `status` to check pending jobs and errors. |
+| 5. Shut down | Stop new requests, wait for current work, then call `cloud.stop()` and `store.close()`. |
+
+Keep credentials on the server. The signed-in person and the person whose records you fetch may be different. Your app must check access to that account.
+
+[Operation reference](#public-operations) · [Storage options](#implementing-another-store-including-mongodb) · [Provider list](../../../../docs/cloud-integration-inventory.json) · [Huawei](../wearables/HUAWEI.md) · [Withings](../../src/integrations/withings/README.md) · [WHOOP](../../src/integrations/whoop/README.md)
 
 ## Runtime and composition
+
+[Provider settings](#provider-object-contract) · [Polling](#polling-quotas-refresh-and-failure-behavior) · [Store and limits](#bounds-and-storage-lifecycle)
 
 The engine is platform-independent ESM using Web Crypto, fetch, AbortController and
 structuredClone. Run credential-bearing cloud operations in a trusted backend.
@@ -484,7 +519,13 @@ Primary protocol references: [OAuth security BCP, RFC 9700](https://www.rfc-edit
 These references inform the implementation; no code or runtime dependency from the
 earlier Fitbit/device-decoder packages is imported.
 
-## Intervals.icu
+## Provider notes
+
+[Intervals.icu](#intervalsicu) · [Ride with GPS](#ride-with-gps) · [Nightscout](#user-owned-nightscout) · [Google Health and Fitbit](#google-health--fitbit-migration) · [Suunto](#suunto-cloud) · [TrainingPeaks](#trainingpeaks) · [Biostrap](#biostrap--sensor-bio) · [Dexcom](#dexcom) · [Cronometer](#cronometer-explicit-file-ingestion) · [MyFitnessPal](#myfitnesspal) · [Empatica](#empatica-approved-study-objects)
+
+These notes describe provider-specific limits. Use the linked guides for setup and example requests.
+
+### Intervals.icu
 
 The separate [Intervals.icu adapter](../health-services/INTERVALS.md) supplies 70 fixed read routes,
 14 default acquisition branches and optional recorded activity streams. It uses
@@ -501,7 +542,7 @@ audit document all 149 reference operations/111 schemas and live-validation gaps
 This increment ran 37 focused checks, strict build/public consumers and an offline
 15-branch example; the prior 553-test full suite was not rerun.
 
-## Ride with GPS
+### Ride with GPS
 
 The independent [Ride with GPS adapter](../health-services/RIDEWITHGPS.md) adds 24 read operations,
 recorded trip sensors, route geometry/cues, collections/pins/events, task
@@ -517,50 +558,98 @@ documents long-track/unpaginated-backlog limits, all 61 schema operations/41
 schemas, and live validation gaps. This increment ran 29 focused checks, strict
 build/public consumers and an offline example; the full suite was not rerun.
 
-## User-owned Nightscout
+### User-owned Nightscout
 
-[Nightscout](../home-health/NIGHTSCOUT.md) adds five raw v3 collection branches with bounded baseline/history polling, same-millisecond tie handling and authenticated exact-object deletion checks. Installation identity stays separate from the host-authorized patient/participant. Subject-token to JWT exchange is Nightscout-specific, not OAuth; host logging must redact the credential-bearing exchange path. Ten explicit v1 reads, two derived v2 helpers and bounded CSV/XML downloads remain opt-in.
+[Nightscout](../home-health/NIGHTSCOUT.md) adds five raw v3 collection branches with bounded baseline/history polling, same-millisecond tie handling and authenticated exact-object deletion checks. Installation identity stays separate from the host-authorized patient/participant.
 
-The separate `health-codec/cloud/nightscout-storage` import accepts an optional Socket.IO client factory, has no bundled transport dependency and emits bounded source-bound hints or transient previews. Every subscription/reconnect requires REST catch-up; socket deletes never directly remove stored data. All 29 declared v1/v3 operations and 52 schemas are inventoried with exclusions. 34 focused checks and actual Socket.IO 4.8.3 loopback passed; production Nightscout/CGM/credentials remain unvalidated.
+Subject-token to JWT exchange is Nightscout-specific, not OAuth; host logging must redact the credential-bearing exchange path. Ten explicit v1 reads, two derived v2 helpers and bounded CSV/XML downloads remain opt-in.
 
-## Google Health / Fitbit migration
+The separate `health-codec/cloud/nightscout-storage` import accepts an optional Socket.IO client factory, has no bundled transport dependency and emits bounded source-bound hints or transient previews.
 
-[Google Health](../health-services/GOOGLE-HEALTH.md) implements the v4 own-account data surface:39 stable readable types, explicit beta temperature, raw source/quality/clocks, ECG waveforms, HRV/sleep/nutrition, rollups, devices and TCX. Confidential OAuth/S256, granular grants, identity verification and sealed on-demand refresh use the existing coordinator. Unnamed samples are retained in complete window pages/manifests, not assigned fabricated sample IDs; use `assembleGoogleHealthWindows` rather than summing every stored page.
+Every subscription/reconnect requires REST catch-up; socket deletes never directly remove stored data.
 
-Separate imports provide eight explicit project-admin calls and built-in Web Crypto verification for the documented Tink/ECDSA webhook protocol. Verified callbacks are hints; arbitrary historic interval re-query/durable queue integration belongs to the host and is not claimed by a generic recent-history enqueue. All27 v4 methods/151 schemas/601 fields and44 guide types plus beta differences are audited, including scope discrepancies and SMART Health Links exclusions.32 focused checks and the offline real-SQLite example pass; actual public Google signing keys imported, authenticated user/OAuth/data/webhook delivery remain unvalidated.
+All 29 declared v1/v3 operations and 52 schemas are inventoried with exclusions. 34 focused checks and actual Socket.IO 4.8.3 loopback passed; production Nightscout/CGM/credentials remain unvalidated.
 
-## Suunto Cloud
+### Google Health / Fitbit migration
 
-[Suunto](../wearables/SUUNTO.md) adds20 read operations,37 workout extension selectors,five default/eight optional-selection polling branches and explicit FIT/GPX/ZIP exports. Current workouts use modification anchors and durable exact-key reads;24/7 samples use bounded adaptive parts/completion manifests,retaining duplicates/null/source groups and a fixed history floor. Use `assembleSuuntoSampleWindows` to select active parts.
+[Google Health](../health-services/GOOGLE-HEALTH.md) implements the v4 own-account data surface. It includes 39 stable readable types, explicit beta temperature, raw source/quality/clocks, ECG waveforms, HRV/sleep/nutrition, rollups, devices and TCX.
 
-Confidential Basic OAuth/state uses the documented coarse workout grant and sealed token-response identity; no undocumented PKCE enforcement or profile endpoint is claimed. Default public Developer quota is10/minute and200/week; no Production quota is guessed. Separate HMAC verification supplies authenticated hints for five current event types and signed earlier forms; host authorization/durable range re-query remains required. All32 public operations/110 schema entries audited,including older FAQ conflicts and two detail-service HTTP400 resources.34 focused checks and the offline actual-SQLite example pass; real partner app/keys/tokens,data/extensions/files/callback/device validation pending.
+Confidential OAuth/S256, granular grants, identity verification and sealed on-demand refresh use the existing coordinator.
 
-## TrainingPeaks
+Unnamed samples are retained in complete window pages/manifests, not assigned fabricated sample IDs; use `assembleGoogleHealthWindows` rather than summing every stored page.
 
-[TrainingPeaks](../health-services/TRAININGPEAKS.md) adds 35 JSON reads, two explicit existing-upload status reads, five structured-workout formats and 14 selectable polling branches. Sensor channel order, relative clocks, raw units, strength prescriptions, wellness/nutrition logs and exact int64 workout IDs are preserved. Athlete and coach grants are separate; coach selection requires a fresh roster proof plus host permission. Default six-hour polling uses bounded change feeds/exact reads or calendar-window manifests, with no guessed upstream quota.
+Separate imports provide eight explicit project-admin calls and built-in Web Crypto verification for the documented Tink/ECDSA webhook protocol.
 
-Public partner documentation requires approval and excludes personal-use API access. All 51 active indexed operations and 83 wiki pages are audited, including path/scope/shape conflicts. Subscription management is explicit; public docs do not specify sufficient delivery authentication/replay details for a built-in callback verifier. 36 focused checks, public declarations and the offline real-SQLite example pass; live scopes/Premium behavior/route conflicts/files/OAuth/partner delivery remain unvalidated. No health writes or original completed-file download is assumed.
+Verified callbacks are hints; arbitrary historic interval re-query/durable queue integration belongs to the host and is not claimed by a generic recent-history enqueue.
 
-## Biostrap / Sensor Bio
+All 27 v4 methods/151 schemas/601 fields and 44 guide types plus beta differences are audited, including scope discrepancies and SMART Health Links exclusions. 32 focused checks and the offline real-SQLite example pass; actual public Google signing keys imported, authenticated user/OAuth/data/webhook delivery remain unvalidated.
 
-[Biostrap / Sensor Bio](../wearables/BIOSTRAP.md) uses current sensorbio.com API/auth hosts, selected-member organization keys or documented coarse individual OAuth, and 14 current polling branches. All 33 current operations/97 schemas/344 property entries and the historical 25 paths/90 schemas are audited. The optional Node transport uses built-in HTTP/2 with pooled verified-TLS sessions and bounded queues/bytes/deadlines; Node default fetch must not be assumed to negotiate HTTP/2. Both public hosts negotiated h2 in credential-free handshakes, with zero account HTTP requests.
+### Suunto Cloud
+
+[Suunto](../wearables/SUUNTO.md) adds 20 read operations, 37 workout extension selectors, five default/eight optional-selection polling branches and explicit FIT/GPX/ZIP exports.
+
+Current workouts use modification anchors and durable exact-key reads; 24/7 samples use bounded adaptive parts/completion manifests, retaining duplicates/null/source groups and a fixed history floor. Use `assembleSuuntoSampleWindows` to select active parts.
+
+Confidential Basic OAuth/state uses the documented coarse workout grant and sealed token-response identity; no undocumented PKCE enforcement or profile endpoint is claimed. Default public Developer quota is 10/minute and 200/week; no Production quota is guessed.
+
+Separate HMAC verification supplies authenticated hints for five current event types and signed earlier forms; host authorization/durable range re-query remains required.
+
+All 32 public operations/110 schema entries audited, including older FAQ conflicts and two detail-service HTTP400 resources.34 focused checks and the offline actual-SQLite example pass; real partner app/keys/tokens, data/extensions/files/callback/device validation pending.
+
+### TrainingPeaks
+
+[TrainingPeaks](../health-services/TRAININGPEAKS.md) adds 35 JSON reads, two explicit existing-upload status reads, five structured-workout formats and 14 selectable polling branches.
+
+Sensor channel order, relative clocks, raw units, strength prescriptions, wellness/nutrition logs and exact int64 workout IDs are preserved. Athlete and coach grants are separate; coach selection requires a fresh roster proof plus host permission.
+
+Default six-hour polling uses bounded change feeds/exact reads or calendar-window manifests, with no guessed upstream quota.
+
+Public partner documentation requires approval and excludes personal-use API access. All 51 active indexed operations and 83 wiki pages are audited, including path/scope/shape conflicts.
+
+Subscription management is explicit; public docs do not specify sufficient delivery authentication/replay details for a built-in callback verifier. 36 focused checks, public declarations and the offline real-SQLite example pass; live scopes/Premium behavior/route conflicts/files/OAuth/partner delivery remain unvalidated.
+
+No health writes or original completed-file download is assumed.
+
+### Biostrap / Sensor Bio
+
+[Biostrap / Sensor Bio](../wearables/BIOSTRAP.md) uses current sensorbio.com API/auth hosts, selected-member organization keys or documented coarse individual OAuth, and 14 current polling branches.
+
+All 33 current operations/97 schemas/344 property entries and the historical 25 paths/90 schemas are audited. The optional Node transport uses built-in HTTP/2 with pooled verified-TLS sessions and bounded queues/bytes/deadlines; Node default fetch must not be assumed to negotiate HTTP/2.
+
+Both public hosts negotiated h2 in credential-free handshakes, with zero account HTTP requests.
 
 21 JSON reads include two retired timeseries routes gated behind explicit direct-client opt-in. No automatic retired-stream polling or newer-device raw-export claim: the documented async PPG/accel/gyro export is deprecated and EVO-only. Export/email requests and single-use native SDK token minting are explicit host-authorized helpers; none ran against the live service. 44 focused checks (35 API/real encrypted SQLite plus nine real TLS HTTP/2) and the offline example pass. Native SDK/radio, live credentials/scopes/entitlements, OAuth-documentation conflicts and physical data remain unvalidated.
 
-## Dexcom
+### Dexcom
 
-[Dexcom v3](../home-health/DEXCOM.md) adds six region-bound read branches, confidential rotating OAuth and upload-watermark dataRange discovery for late history. Every envelope proves the client-scoped subject. Nominal device clocks, glucose status/units, source event logs and nested schedules remain raw; no synthetic observed UTC timestamp is assigned. Default hourly cycles use bounded complete-day manifests, adaptive dense-response parts and periodic full reconciliation.
+[Dexcom v3](../home-health/DEXCOM.md) adds six region-bound read branches, confidential rotating OAuth and upload-watermark dataRange discovery for late history. Every envelope proves the client-scoped subject.
 
-The optional `health-codec/cloud/dexcom-node` transport enforces verified TLS1.3 using built-in Node HTTPS with pooled sockets and explicit concurrency/queue/byte/deadline bounds. Server secrets stay on the host. No unpublished Share/Follow login, write, webhook, arbitrary-user, export or remote revoke endpoint is inferred. Sandbox/approved production credentials and actual CGM data remain untested. Eight operations/21 schemas/128 property entries are audited;40 focused API/SQLite/TLS checks pass.
+Nominal device clocks, glucose status/units, source event logs and nested schedules remain raw; no synthetic observed UTC timestamp is assigned. Default hourly cycles use bounded complete-day manifests, adaptive dense-response parts and periodic full reconciliation.
 
-## Cronometer: explicit file ingestion
+The optional `health-codec/cloud/dexcom-node` transport enforces verified TLS1.3 using built-in Node HTTPS with pooled sockets and explicit concurrency/queue/byte/deadline bounds. Server secrets stay on the host.
 
-[Cronometer](../health-services/CRONOMETER.md) now has independent user-export readers under `health-codec/files/cronometer`, not a fictitious cloud provider. The current official partnership route evaluates API access for selected organizations; no public routes/auth/scopes/quotas/polling contract was established. Local CSV/recipe JSON, owner-bound staged imports, incremental backpressure and optional browser/Node workers are implemented and pass32 focused checks. Eight CSV categories mean schema-neutral structural coverage, not verified current vendor export layouts. Native nutrition, reports/attachments and actual partner schemas remain incomplete. No login scraping,automatic export/download or Drive sharing occurs.
+No unpublished Share/Follow login, write, webhook, arbitrary-user, export or remote revoke endpoint is inferred. Sandbox/approved production credentials and actual CGM data remain untested. Eight operations/21 schemas/128 property entries are audited; 40 focused API/SQLite/TLS checks pass.
 
-## MyFitnessPal
+### Cronometer: explicit file ingestion
 
-[MyFitnessPal](../health-services/MYFITNESSPAL.md) adds nine typed approved-partner reads/five polling branches,13published expected models/80fields,and explicit revoke/subscription controls. Current portal access is closed to new clients. Fixed client/user grants,complex-field inclusion,calendar manifests and validated Link pagination preserve native data. Callback hints remain unverified;no automatic callback mutation. Three explicit user-export CSV/worker categories reuse a shared parser with provider-specific ownership/errors.27new tests and32changed shared-CSV regressions pass;live existing-partner/current export validation pending.
+[Cronometer](../health-services/CRONOMETER.md) now has independent user-export readers under `health-codec/files/cronometer`, not a fictitious cloud provider.
 
-## Empatica approved study objects
+The current official partnership route evaluates API access for selected organizations; no public routes/auth/scopes/quotas/polling contract was established.
 
-`health-codec/cloud/empatica` is a read-only owner/user/prefix-bound object driver with exact conditional ranges and explicit checkpoint polling. Host credentials remain in the host AWS SDK/private transport; it does not implement undocumented vendor REST login or study administration. [Empatica guide](../biofeedback/EMPATICA.md) covers raw Avro,30 biomarker formats,reports,typed common file handles,workers and access gates.
+Local CSV/recipe JSON, owner-bound staged imports, incremental backpressure and optional browser/Node workers are implemented and pass 32 focused checks. Eight CSV categories mean schema-neutral structural coverage, not verified current vendor export layouts.
+
+Native nutrition, reports/attachments and actual partner schemas remain incomplete. No login scraping, automatic export/download or Drive sharing occurs.
+
+### MyFitnessPal
+
+[MyFitnessPal](../health-services/MYFITNESSPAL.md) adds nine typed approved-partner reads/five polling branches, 13published expected models/80 fields, and explicit revoke/subscription controls. Current portal access is closed to new clients.
+
+Fixed client/user grants, complex-field inclusion, calendar manifests and validated Link pagination preserve native data. Callback hints remain unverified; no automatic callback mutation.
+
+Three explicit user-export CSV/worker categories reuse a shared parser with provider-specific ownership/errors. 27 new tests and 32 changed shared-CSV regressions pass; live existing-partner/current export validation pending.
+
+### Empatica approved study objects
+
+`health-codec/cloud/empatica` is a read-only owner/user/prefix-bound object driver with exact conditional ranges and explicit checkpoint polling. Host credentials remain in the host AWS SDK/private transport; it does not implement undocumented vendor REST login or study administration.
+
+[Empatica guide](../biofeedback/EMPATICA.md) covers raw Avro, 30 biomarker formats, reports, typed common file handles, workers and access gates.

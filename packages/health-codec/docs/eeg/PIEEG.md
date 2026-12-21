@@ -1,5 +1,13 @@
 # PiEEG native SDK profile
 
+<!-- guide navigation -->
+[All guides](../README.md) · [Drivers](../../src/integrations/README.md) · [Examples](../../examples/README.md) · [API reference](../api/API.md)
+
+**Driver setup** · [PiEEG](../../src/integrations/pieeg/README.md)
+
+**External resources** · [BrainFlow boards](https://brainflow.readthedocs.io/en/stable/SupportedBoards.html) · [Board implementation](https://github.com/brainflow-dev/brainflow/blob/5.23.0/src/board_controller/pieeg/pieeg_board.cpp)
+<!-- end guide navigation -->
+
 `brainFlowProfileDevice('pieeg')` uses the existing isolated BoardController
 host for board56 and its eight native EEG rows. This is the SDK's transformed
 matrix route; **it does not provide the original signed ADC samples**.
@@ -37,7 +45,7 @@ Playback instead requires `playback:true` and an explicit native file.
 The live driver requires a compatible Linux/Raspberry Pi build compiled with
 `USE_PERIPHERY`, accessible SPI and GPIO, correct board wiring/configuration,
 and host permissions. The pinned implementation opens the selected SPI path
-in mode1,1MHz,MSB-first,8-bit transfers and GPIO `/dev/gpiochip0`, line26,
+in mode 1, 1MHz, MSB-first, 8-bit transfers and GPIO `/dev/gpiochip0`, line26,
 falling-edge input. Startup writes ADC configuration. These are real hardware
 resources, so use an exclusively owned board. No host permission/root grant,
 SPI enablement, GPIO remapping or electrical setup is silently performed.
@@ -46,11 +54,11 @@ does not establish Windows live support or support for every Pi generation.
 
 ## SDK transformation limit
 
-The static descriptor exposes eight EEG rows at250Hz, within an11-row matrix
+The static descriptor exposes eight EEG rows at 250 Hz, within an11-row matrix
 including software counter, SDK host timestamp and marker. The actual pinned
-driver reads27 SPI bytes on a GPIO event. It assembles each24-bit sample into
+driver reads27 SPI bytes on a GPIO event. It assembles each 24-bit sample into
 an **unsigned** value, applies its existing conditional magnitude transform,
-then multiplies by0.27. A conventional signed ADC conversion is not what this
+then multiplies by 0.27. A conventional signed ADC conversion is not what this
 implementation returns; the separate signed microvolt scale in the source is
 unused. Health-codec preserves these SDK outputs without claiming that they
 are original counts, signed microvolts or calibrated physical measurements.

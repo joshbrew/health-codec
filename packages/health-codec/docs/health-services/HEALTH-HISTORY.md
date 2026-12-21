@@ -1,6 +1,25 @@
 # Native health history
 
-[Source selection](../api/HEALTH-ORIGINS.md) now binds native publisher IDs across history,changes and scoped cursors. Android predicates and actual bridge capabilities are tested; Apple source queries remain platform-validation pending.
+<!-- guide navigation -->
+[All guides](../README.md) · [Drivers](../../src/integrations/README.md) · [Examples](../../examples/README.md) · [API reference](../api/API.md)
+
+**Driver setup** · [Apple Health / HealthKit](../../src/integrations/apple-health/README.md) · [Android Health Connect](../../src/integrations/health-connect/README.md)
+
+**External resources** · [HealthKit permissions](https://developer.apple.com/documentation/healthkit/authorizing-access-to-health-data) · [HealthKit data types](https://developer.apple.com/documentation/healthkit/data-types) · [Health Connect records](https://developer.android.com/health-and-fitness/health-connect/data-types) · [Sync changes](https://developer.android.com/health-and-fitness/health-connect/sync-data)
+
+<details>
+<summary>On this page</summary>
+
+- [Record coverage](#record-coverage)
+- [Structured output and loss boundaries](#structured-output-and-loss-boundaries)
+- [Bounded reads and checkpoints](#bounded-reads-and-checkpoints)
+- [Validation and platform limits](#validation-and-platform-limits)
+- [Feature-gated skin temperature](#feature-gated-skin-temperature)
+
+</details>
+<!-- end guide navigation -->
+
+[Source selection](../api/HEALTH-ORIGINS.md) now binds native publisher IDs across history, changes and scoped cursors. Android predicates and actual bridge capabilities are tested; Apple source queries remain platform-validation pending.
 
 `health-codec/local/health` reads local HealthKit or Health Connect through the optional [Capacitor native host](../../../health-codec-native/README.md). Imports and construction are inert. Setup, read authorization, history and incremental changes are separate operations. The common [device API](../api/LOCAL-API.md) exposes this store through `nativeHealthDevice` in `health-codec/api/sources`.
 
@@ -61,7 +80,7 @@ Series use owned Float64 value/timestamp arrays, retain duplicate times and orig
 
 History is pulled page by page, only when the consumer advances. Record and point budgets reject an entire oversized response before accepting its cursor. Points include nutrient components, paired pressure, workout nested structures/routes/events, series samples and sleep stages. Native calls run off the UI thread and support cancellation with reserved capacity until native acknowledgement. No background polling is installed.
 
-Use one version2 cursor per participant, logical store, provider, metric, canonical origin-app selection and query. Old unscoped checkpoints require explicit reconciliation. Commit ordered changes and checkpoints atomically. Health Connect: begin a changes token before backfill, then drain changes after history. HealthKit: keep the anchored predicate fixed. Expired native cursors require explicit reconciliation. See the [native host guide](../../../health-codec-native/README.md) for full lifecycle and permission setup.
+Use one version 2 cursor per participant, logical store, provider, metric, canonical origin-app selection and query. Old unscoped checkpoints require explicit reconciliation. Commit ordered changes and checkpoints atomically. Health Connect: begin a changes token before backfill, then drain changes after history. HealthKit: keep the anchored predicate fixed. Expired native cursors require explicit reconciliation. See the [native host guide](../../../health-codec-native/README.md) for full lifecycle and permission setup.
 
 ## Validation and platform limits
 
@@ -73,4 +92,4 @@ References: [Android data types](https://developer.android.com/health-and-fitnes
 
 ## Feature-gated skin temperature
 
-The current Health Connect catalog has33 record families. SkinTemperatureRecord is a separate structured shape:optional baselineCelsius,native measurementLocation,and owned timestampsMs/deltasCelsius arrays. No absolute/core temperature is synthesized. Android feature availability is checked before permission/history/change operations;every delta counts toward whole-page limits. The earlier32-family SDK fixture stays intact and a separate new SDK fixture covers skin records. Two new SDK-fake emulator tests and three actual app bridge smoke checks pass without personal records or health prompts. Rebuild/sync the native and JavaScript pieces together. See [RingConn](../wearables/RINGCONN.md) for the selected source workflow and documented app4.5.0 additions.
+The current Health Connect catalog has 33 record families. SkinTemperatureRecord is a separate structured shape:optional baselineCelsius, native measurementLocation, and owned timestampsMs/deltasCelsius arrays. No absolute/core temperature is synthesized. Android feature availability is checked before permission/history/change operations; every delta counts toward whole-page limits. The earlier 32-family SDK fixture stays intact and a separate new SDK fixture covers skin records. Two new SDK-fake emulator tests and three actual app bridge smoke checks pass without personal records or health prompts. Rebuild/sync the native and JavaScript pieces together. See [RingConn](../wearables/RINGCONN.md) for the selected source workflow and documented app4.5.0 additions.

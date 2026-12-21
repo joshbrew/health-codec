@@ -5,6 +5,9 @@
   "kind": "integration",
   "guide": "../../../docs/clinical/ASTM.md",
   "quickStart": {"task":"Decode messages exchanged by a laboratory instrument","needs":"Start with captured frames. For a live connection, supply a serial or network reader and the site’s reply rules."},
+  "resources": {
+    "Siemens interface manual": "https://doclib.siemens-healthineers.com/rest/v1/view?document-id=1086358"
+  },
   "routes": [
     {
       "kind": "codec",

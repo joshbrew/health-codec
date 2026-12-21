@@ -2,9 +2,11 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#eeg-and-brain-interfaces) · [API reference and types](#api-reference-and-types) · [Guide](../../../docs/sensors/DEVICE-PROFILES.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
+[All drivers](../README.md) / [EEG and brain interfaces](../README.md#eeg-and-brain-interfaces) · [Detailed guide](../../../docs/sensors/DEVICE-PROFILES.md) · [API reference and types](#api-reference-and-types)
 
 **Read a headset electrode and collect EEG in batches.** Use the direct Bluetooth example for classic Muse models. Muse S Athena uses the BrainFlow option.
+
+**External resources** · [Muse protocol example](https://github.com/urish/muse-js/blob/master/src/muse.ts) · [Packet parsing](https://github.com/urish/muse-js/blob/master/src/lib/muse-parse.ts)
 
 <details>
 <summary>Supported formats and testing limits</summary>
@@ -12,6 +14,8 @@
 Earlier Muse BLE plus Athena BrainFlow native profile
 
 Independent earlier formats and actual Athena SDK playback. Newer direct BLE, firmware and physical/platform acceptance pending.
+
+[Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 </details>
 
@@ -682,3 +686,5 @@ type NextBatch = Awaited<ReturnType<Recorder['getBatch']>>;
 ~~~
 
 </details>
+
+[Back to EEG and brain interfaces](../README.md#eeg-and-brain-interfaces) · [Device API](../../../docs/api/API.md) · [All guides](../../../docs/README.md)

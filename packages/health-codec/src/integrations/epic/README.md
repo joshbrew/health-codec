@@ -2,9 +2,11 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#clinical-and-laboratory) · [API reference and types](#api-reference-and-types) · [Guide](../../../docs/clinical/EPIC.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
+[All drivers](../README.md) / [Clinical and laboratory](../README.md#clinical-and-laboratory) · [Detailed guide](../../../docs/clinical/EPIC.md) · [API reference and types](#api-reference-and-types)
 
 **Retrieve a report from an Epic site or request an approved group export.** Use the site’s FHIR address, an authorized app and a test record or group ID.
+
+**External resources** · [Epic Bulk Data](https://fhir.epic.com/Documentation?docId=fhir_bulk_data&section=Using_the_Bulk_Data_APIs) · [FHIR R4](https://hl7.org/fhir/R4/)
 
 <details>
 <summary>Supported formats and testing limits</summary>
@@ -12,6 +14,8 @@
 Site-authorized FHIR/SMART and explicit Group Bulk Data
 
 Standards clients and synthetic site workflow. Epic tenant, scopes, resource and live-site acceptance required.
+
+[Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 </details>
 
@@ -53,10 +57,7 @@ No hospital, patient account or public sandbox was connected. Native resource da
 `health-codec/clinical/epic` exposes `createEpicFhirClient(options)` and the common `fhirDevice` workflow. The factory deliberately delegates to the canonical independent [FHIR R4 client](../../../docs/clinical/FHIR.md), rather than creating a second HTTP/type implementation. Supply the actual authorized organization's service base and host token provider. The optional [SMART client](../../../docs/clinical/SMART.md) handles standards-based app launch/refresh/backend assertions where that site's registration/configuration permits them.
 
 ```js
-import {
-  createEpicFhirClient,
-  fhirDevice,
-} from 'health-codec/clinical/epic';
+import { createEpicFhirClient, fhirDevice } from 'health-codec/clinical/epic';
 
 const client = createEpicFhirClient({
   baseUrl: approvedSiteFhirUrl,
@@ -66,7 +67,7 @@ const report = await client.read('DiagnosticReport', selectedReportId);
 // Or register fhirDevice(client,{patientId,metrics}) in the common coordinator.
 ```
 
-This is implemented **standards-client reuse with an Epic-facing entry point**, not a claim that every Epic organization/resource/search is supported, an Epic proprietary API, a live sandbox acceptance result or a purchased/registered application. Site configuration, granted scopes, application registration and API/resource support remain external. No endpoint guess, patient discovery, account sign-in, hospital connection or chart write was performed during development. Schema types cover all146 R4 resources; that count must not be presented as146 available Epic APIs.
+This is implemented **standards-client reuse with an Epic-facing entry point**, not a claim that every Epic organization/resource/search is supported, an Epic proprietary API, a live sandbox acceptance result or a purchased/registered application. Site configuration, granted scopes, application registration and API/resource support remain external. No endpoint guess, patient discovery, account sign-in, hospital connection or chart write was performed during development. Schema types cover all 146 R4 resources; that count must not be presented as146 available Epic APIs.
 
 Read/search/version/history retain native resource fields, full Bundles, included resources/outcomes, extensions, report links, device/capture context and exact JSON text. A tenant's CapabilityStatement and actual permitted request determine availability. The common patient-bound observation getters require explicit codes and validate patient references; they do not transform clinical records into presumed live sensor streams or resolve MRNs automatically. [.api and limits](../../../docs/clinical/FHIR.md).
 
@@ -105,3 +106,5 @@ type Driver = Awaited<ReturnType<typeof fhirDevice>>;
 
 type ResourceReply = Awaited<ReturnType<Client['read']>>;
 ~~~
+
+[Back to Clinical and laboratory](../README.md#clinical-and-laboratory) · [Device API](../../../docs/api/API.md) · [All guides](../../../docs/README.md)

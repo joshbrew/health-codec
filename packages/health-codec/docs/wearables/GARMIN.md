@@ -1,5 +1,19 @@
 # Garmin coverage and access
 
+<!-- guide navigation -->
+[All guides](../README.md) · [Drivers](../../src/integrations/README.md) · [Examples](../../examples/README.md) · [API reference](../api/API.md)
+
+<details>
+<summary>On this page</summary>
+
+- [Personal is available now](#personal-is-available-now)
+- [Business account controls and remaining feed access](#business-account-controls-and-remaining-feed-access)
+- [Device boundaries](#device-boundaries)
+- [Validation](#validation)
+
+</details>
+<!-- end guide navigation -->
+
 Updated 2026-10-21. Requested order: **Personal, then Business**.
 The independent [Personal cloud provider](GARMIN-PERSONAL.md) and [FIT wire reader](../files/FIT.md)
 are implemented. [Business OAuth/account controls](GARMIN-BUSINESS.md) are now implemented from the public specification; Business sensor feeds and Garmin native bindings remain gated/unimplemented.

@@ -5,6 +5,10 @@
   "kind": "integration",
   "guide": "../../../docs/sensors/DEVICE-PROFILES.md",
   "quickStart": {"task":"Read an HEGduino running the first firmware format","needs":"Choose this profile for version 1 packets and select Bluetooth or serial."},
+  "resources": {
+    "HEGduino firmware": "https://github.com/joshbrew/HEG_ESP32",
+    "Original board": "https://github.com/joshbrew/hegduino_v0"
+  },
   "routes": [
     {
       "kind": "bluetooth",

@@ -5,6 +5,9 @@
   "kind": "integration",
   "guide": "../../../docs/clinical/DRAEGER.md",
   "quickStart": {"task":"Check which Infinity interface your site would need","needs":"Obtain the exact interface and release documentation from the site and vendor. Direct access is still pending."},
+  "resources": {
+    "Dräger product information": "https://www.draeger.com/en-us_us/Products/Infinity-Gateway-Suite"
+  },
   "access": {
     "kind": "access-gated",
     "description": "Source/interface audit only. Matching approved vendor/site specifications and any licensed SDK/runtime are required; no Dräger device factory or native protocol implementation is implied."

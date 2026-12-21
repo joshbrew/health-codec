@@ -5,6 +5,9 @@
   "kind": "integration",
   "guide": "../../../docs/home-health/RESMED.md",
   "quickStart": {"task":"Inspect recorded breathing, pressure and session details","needs":"Open the supported files from a copied data card. Check the signal labels in the recording."},
+  "resources": {
+    "OSCAR downloads": "https://www.sleepfiles.com/OSCAR/"
+  },
   "routes": [
     {
       "kind": "file",

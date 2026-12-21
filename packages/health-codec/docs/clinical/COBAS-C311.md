@@ -1,5 +1,23 @@
 # Roche/Hitachi cobas c 311 — New Mode ASTM reports
 
+<!-- guide navigation -->
+[All guides](../README.md) · [Drivers](../../src/integrations/README.md) · [Examples](../../examples/README.md) · [API reference](../api/API.md)
+
+**Driver setup** · [Roche/Hitachi cobas c 311 New Mode v1.3 ASTM reports](../../src/integrations/cobas-c311/README.md)
+
+**External resources** · [Host interface manual](https://yoctobe.com/wp-content/uploads/2025/06/host-interface-manual-cobas-c-311.pdf)
+
+<details>
+<summary>On this page</summary>
+
+- [Common report workflow](#common-report-workflow)
+- [Direct receiver and serial configuration](#direct-receiver-and-serial-configuration)
+- [Native data and interpretation](#native-data-and-interpretation)
+- [Bounds, ownership and evidence](#bounds-ownership-and-evidence)
+
+</details>
+<!-- end guide navigation -->
+
 <img src="../../assets/icons/astm.svg" width="28" height="28" alt="ASTM laboratory protocol">
 
 `health-codec/clinical/cobas-c311` independently reads analyzer-to-host **New Mode v1.3** reports. It uses the shared [ASTM wire, receiver and application layers](ASTM.md), with no vendor runtime or mandatory dependency. It covers assay reports, QC, sample comments, result alarms, queries, photometric/ISE calibration and photometric absorbance data. Physical analyzer, cable, firmware, site and clinical acceptance remain pending.
@@ -111,8 +129,8 @@ Recognized results require message-local P→O→R hierarchy. A new patient, que
 
 ## Bounds, ownership and evidence
 
-Both c311 and Atellica use one `connectAstmMessages()` implementation. Its default whole-message deadline is15s, maximum5min; intermediate frames never renew it. Default frame text is240bytes plus7 framing bytes. Default retained frame references4096 (maximum65536), retained native bytes8MiB (maximum32MiB), record64KiB/message4MiB and8192 records; see [ASTM](ASTM.md) for remaining limits. Native full frames can include neighboring reports and must not be treated as a patient-filtered export. Each returned frame has owned byte copies so a caller cannot overwrite an unread suffix.
+Both c311 and Atellica use one `connectAstmMessages()` implementation. Its default whole-message deadline is 15s, maximum 5min; intermediate frames never renew it. Default frame text is 240 bytes plus 7 framing bytes. Default retained frame references4096 (maximum 65536), retained native bytes 8 MiB (maximum 32 MiB), record64 KiB/message4 MiB and 8192 records; see [ASTM](ASTM.md) for remaining limits. Native full frames can include neighboring reports and must not be treated as a patient-filtered export. Each returned frame has owned byte copies so a caller cannot overwrite an unread suffix.
 
 Reads are exclusive, source/port ownership is shared across ASTM/vendor readers, cancellation closes acquisition, hot input yields periodically, and unresolved close quarantines the port. There is no read-ahead/background queue. Canonical `data/raw` and `health-codec/rpc/wire` v1 carry typed reports and native bytes over existing worker HTTP, with no second internal format or alias.
 
-`tests/fixtures/cobas-c311-reference.py` independently creates five synthetic report categories and ten240-byte-bounded checksum frames using Python's standard library. Focused tests exercise every capture split, qualitative/blank/large values, all57 absorbance points, calibration details, custom delimiters, raw unknowns, direction/scope rejection, owner leases, deadline/abort/close, retained-byte limits and mutation isolation. Strict consumer tests check concrete native hints and reject invented getters/setup overrides. The actual Node worker/TCP/authenticated-HTTP proof reads all five reports and is repeated after an isolated offline archive installation. No real patient data, physical analyzer, firmware or hospital acceptance is implied.
+`tests/fixtures/cobas-c311-reference.py` independently creates five synthetic report categories and ten240-byte-bounded checksum frames using Python's standard library. Focused tests exercise every capture split, qualitative/blank/large values, all 57 absorbance points, calibration details, custom delimiters, raw unknowns, direction/scope rejection, owner leases, deadline/abort/close, retained-byte limits and mutation isolation. Strict consumer tests check concrete native hints and reject invented getters/setup overrides. The actual Node worker/TCP/authenticated-HTTP proof reads all five reports and is repeated after an isolated offline archive installation. No real patient data, physical analyzer, firmware or hospital acceptance is implied.

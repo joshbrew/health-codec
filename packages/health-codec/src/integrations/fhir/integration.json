@@ -5,6 +5,10 @@
   "kind": "integration",
   "guide": "../../../docs/clinical/FHIR.md",
   "quickStart": {"task":"Look up records or track a particular observation for one patient","needs":"Use an authorized FHIR R4 server. Choose the patient and the codes that identify each measurement."},
+  "resources": {
+    "FHIR R4 specification": "https://hl7.org/fhir/R4/",
+    "HAPI FHIR server": "https://hapifhir.io/hapi-fhir/docs/server_plain/introduction.html"
+  },
   "routes": [
     {
       "kind": "cloud",

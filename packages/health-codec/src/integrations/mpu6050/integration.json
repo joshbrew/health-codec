@@ -5,6 +5,9 @@
   "kind": "integration",
   "guide": "../../../docs/sensors/DEVICE-PROFILES.md",
   "quickStart": {"task":"Split motion packets into acceleration, rotation and temperature","needs":"Supply the firmware packets and the ranges used by the sensor."},
+  "resources": {
+    "Adafruit MPU-6050 board": "https://www.adafruit.com/product/3886"
+  },
   "routes": [
     {
       "kind": "codec",

@@ -1,5 +1,20 @@
 # TMSi selected SDK baseline audit
 
+<!-- guide navigation -->
+[All guides](../README.md) · [Drivers](../../src/integrations/README.md) · [Examples](../../examples/README.md) · [API reference](../api/API.md)
+
+<details>
+<summary>On this page</summary>
+
+- [Pick the source you actually have](#pick-the-source-you-actually-have)
+- [Declarations and source boundary](#declarations-and-source-boundary)
+- [Bounded recordings and resource ownership](#bounded-recordings-and-resource-ownership)
+- [Reproducible evidence](#reproducible-evidence)
+- [Explicit extensions and acceptance gates](#explicit-extensions-and-acceptance-gates)
+
+</details>
+<!-- end guide navigation -->
+
 The selected public Python Interface **5.3.0.0** baseline is complete: **3/3
 implementation steps**, covering the source contracts, SAGA/APEX acquisition,
 explicit management and card access, and this final audit. This is source and

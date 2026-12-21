@@ -5,6 +5,9 @@
   "kind": "integration",
   "guide": "../../../docs/sensors/DEVICE-PROFILES.md",
   "quickStart": {"task":"Separate red and infrared optical samples","needs":"Read the sensor buffer in firmware first. Supply the packed bytes and the matching bit depth."},
+  "resources": {
+    "MAX30102 datasheet": "https://www.analog.com/en/products/max30102.html"
+  },
   "routes": [
     {
       "kind": "codec",

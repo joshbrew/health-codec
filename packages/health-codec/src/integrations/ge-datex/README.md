@@ -2,9 +2,11 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#clinical-and-laboratory) · [API reference and types](#api-reference-and-types) · [Guide](../../../docs/clinical/DATEX-AUDIT.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
+[All drivers](../README.md) / [Clinical and laboratory](../README.md#clinical-and-laboratory) · [Detailed guide](../../../docs/clinical/DATEX-AUDIT.md) · [API reference and types](#api-reference-and-types)
 
 **Read observations and waveform packets from a Datex feed.** Use the supported DRI interface and provide its serial bytes and channel selections.
+
+**External resources** · [GE patient monitoring](https://www.gehealthcare.com/en-us/products/patient-monitoring/patient-monitors/carescape-platform) · [Interface reference](https://documents.cdn.ifixit.com/hjJOlVXkL1qSMdTU.pdf)
 
 <details>
 <summary>Supported formats and testing limits</summary>
@@ -12,6 +14,8 @@
 Selected earlier DRI serial observation/waveform feed
 
 Independent frames and passive/reviewed active session checked. Exact monitor/firmware/site and physical acceptance pending.
+
+[Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 </details>
 
@@ -420,3 +424,5 @@ type Native = Device['api'];
 type Connection = ReturnType<Native['connection']>;
 type Listener = ReturnType<Device['subscribe']>;
 ~~~
+
+[Back to Clinical and laboratory](../README.md#clinical-and-laboratory) · [Device API](../../../docs/api/API.md) · [All guides](../../../docs/README.md)

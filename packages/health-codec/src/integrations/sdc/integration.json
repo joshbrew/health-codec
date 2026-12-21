@@ -5,6 +5,9 @@
   "kind": "integration",
   "guide": "../../../docs/clinical/SDC.md",
   "quickStart": {"task":"Read device descriptions and follow changes to reported measurements","needs":"Provide a compatible SDC service or recorded messages. The optional Python host handles the network connection."},
+  "resources": {
+    "Python SDC implementation": "https://pypi.org/project/sdc11073/3.0.0/"
+  },
   "routes": [
     {
       "kind": "codec",

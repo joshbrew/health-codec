@@ -1,10 +1,26 @@
 # Selected Wellue / Viatom ECG and monitor models
 
+<!-- guide navigation -->
+[All guides](../../../README.md) · [Drivers](../../../../src/integrations/README.md) · [Examples](../../../../examples/README.md) · [API reference](../../../api/API.md)
+
+<details>
+<summary>On this page</summary>
+
+- [Model coverage](#model-coverage)
+- [Compact setup](#compact-setup)
+- [Expected setup and native I/O](#expected-setup-and-native-io)
+- [Common outputs and raw provenance](#common-outputs-and-raw-provenance)
+- [Bounds, workers and sharing](#bounds-workers-and-sharing)
+- [Evidence and current limits](#evidence-and-current-limits)
+
+</details>
+<!-- end guide navigation -->
+
 Public import: `health-codec/local/viatom/ecg-models`. The same exports are available from `health-codec/local/viatom`. No runtime dependency, SDK, automatic scan, cloud service or native backend is loaded on import.
 
-This is a selected **readonly demand** binding to the existing ECG engine. Choose a model and independently reviewed INFO identity; the binding supplies its family, GATT route, native methods and common data projection. Physical acceptance is still priority 1. Wellue group 13 remains in progress for the remaining ECG/monitor model and extra-data audit;selected Pulsebit/HHM4 native files are implemented separately.
+This is a selected **readonly demand** binding to the existing ECG engine. Choose a model and independently reviewed INFO identity; the binding supplies its family, GATT route, native methods and common data projection. Physical acceptance is still priority 1. Wellue group 13 remains in progress for the remaining ECG/monitor model and extra-data audit; selected Pulsebit/HHM4 native files are implemented separately.
 
-[ER1 axis data and six additional model policies](VIATOM-ECG-AXIS.md) expand this table to23 selections. ER1 common `accelerometer:true` uses native09 flat signed words with unknown XYZ order/calibration/source cadence;other families do not expose that getter.
+[ER1 axis data and six additional model policies](VIATOM-ECG-AXIS.md) expand this table to 23 selections. ER1 common `accelerometer:true` uses native 09 flat signed words with unknown XYZ order/calibration/source cadence; other families do not expose that getter.
 
 ## Model coverage
 
@@ -88,7 +104,7 @@ Get native tools through `board.api.connection()`, or use `createViatomEcgModel(
 | --- | --- |
 | `ready` | INFO-only setup promise; no time sync or measurement start |
 | `metadata()` | `ViatomEcgModelMetadata<Model>`: literal profile/model/SDK ID/family, pinned native INFO, raw INFO frame, calibration/decode policy, rate provenance and selected device ID |
-| `getAxis()` | ER1 only:readonly09/empty typed flat signed axis words,original header/rate/count and host-receipt reading;no XYZ/calibration assumption |
+| `getAxis()` | ER1 only:readonly09/empty typed flat signed axis words, original header/rate/count and host-receipt reading; no XYZ/calibration assumption |
 | `read()` | `ViatomEcgReading<Family>`: native parameters/wave, full A5 frame/status/counter, source, monotonically increasing demand index and final host receipt clock |
 | `getInfo()` | `ViatomEcgInfo<Family>` including serial, firmware/hardware/branch bytes, native calendar/reserved/trailing fields and original bytes; repeats all pins |
 | `getConfig()` | Full readonly native frame; ER1/ER2 command 00, modern ER3/Lepod command 09. Configuration payload remains raw |
@@ -110,7 +126,7 @@ Common results use the standard `{status:'ok', data:{ecg:...}, raw:...}` shape. 
 - ER3/Lepod ECG: raw compressed bytes and full native header/parameters by default; selected decoded editions expose typed multi-channel arrays and predictor/scale metadata. Native rate codes and documented nominal 250 Hz remain distinct from a negotiated/measured rate.
 - Heart rate: `Uint16Array`, source 0/65535 invalid mask, `bpm`, host receipt clock basis.
 - Modern monitor oxygen: `Uint8Array`, `%` and source sensor status. Temperature: `Float64Array` Celsius plus original `Uint16Array` words and presence flag. Respiration: `Uint16Array`, breaths/min. These preserve native values without clinical validity inference.
-- ER1 axis fields use native flat signed words,unknown source cadence/order and the shared data-poll index. Native clocks, flags, status bytes, reserved fields and original frames remain available. Host receipt time is never described as sensor acquisition time, recording UTC, a continuous sample clock or evidence of packet-loss rate.
+- ER1 axis fields use native flat signed words, unknown source cadence/order and the shared data-poll index. Native clocks, flags, status bytes, reserved fields and original frames remain available. Host receipt time is never described as sensor acquisition time, recording UTC, a continuous sample clock or evidence of packet-loss rate.
 
 Stored bytes are not automatically sent to an ER1/ER2 or monitor recording decoder solely because of the model label. The separately documented [ECG recording](VIATOM-ECG-RECORDINGS.md) and [log](VIATOM-ECG-LOGS.md) readers require their own explicit body/version/integrity policies. Other bodies stay opaque.
 
@@ -126,4 +142,4 @@ Pinned manufacturer source: [LepuDemo](https://github.com/viatom-develop/LepuDem
 
 Focused checks cover all 23 selectors, exact GATT selection, raw signed counts, four protocol families, metadata/getter hints, INFO refresh, native files/END, mutation isolation, shared ownership and cancellation. A six-source authenticated acquisition-worker HTTP check verifies typed arrays/model metadata/target ownership. These checks do not constitute physical firmware acceptance.
 
-Still open: the remaining relevant ECG/monitor label and extra-data-method audit (Pulsebit/HHM4 selected native files are implemented separately); unimplemented native controls, config interpretation or extra SDK data methods; other ER/monitor labels/firmware/auth/transport/recording editions. The table now includes23 selected models,including the six additional labels documented in the axis guide. It does not mark all of group 13, Wellue, or priority 2 complete.
+Still open: the remaining relevant ECG/monitor label and extra-data-method audit (Pulsebit/HHM4 selected native files are implemented separately); unimplemented native controls, config interpretation or extra SDK data methods; other ER/monitor labels/firmware/auth/transport/recording editions. The table now includes23 selected models, including the six additional labels documented in the axis guide. It does not mark all of group 13, Wellue, or priority 2 complete.

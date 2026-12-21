@@ -1,6 +1,25 @@
 # Near-infrared and fNIRS data
 
-[Muse S Athena raw optics](../eeg/MUSE-ATHENA.md) is available through a separate version-gated native profile. Sixteen canonical SDK optical rows do not supply verified wavelengths,optode geometry,active masks or hemoglobin conversion.
+<!-- guide navigation -->
+[All guides](../README.md) · [Drivers](../../src/integrations/README.md) · [Examples](../../examples/README.md) · [API reference](../api/API.md)
+
+**Driver setup** · [Near-infrared / fNIRS LSL](../../src/integrations/nirs/README.md)
+
+**External resources** · [NIRx file formats](https://nirx.net/file-formats)
+
+<details>
+<summary>On this page</summary>
+
+- [Discover, map, read](#discover-map-read)
+- [Browser and custom connections](#browser-and-custom-connections)
+- [Capacity, consistency and lifecycle](#capacity-consistency-and-lifecycle)
+- [Existing and pending optical routes](#existing-and-pending-optical-routes)
+- [Validation and sources](#validation-and-sources)
+
+</details>
+<!-- end guide navigation -->
+
+[Muse S Athena raw optics](../eeg/MUSE-ATHENA.md) is available through a separate version-gated native profile. Sixteen canonical SDK optical rows do not supply verified wavelengths, optode geometry, active masks or hemoglobin conversion.
 
 `health-codec/local/nirs` provides a typed `getNirs()` / `stream('nirs')`
 handle over an explicitly selected LSL source. `health-codec-node/nirs` supplies
@@ -184,4 +203,3 @@ implemented routes and remaining gates. Primary references:
 - [Artinis LSL and neurofeedback](https://artinis.com/blogpost-all/fnirs-in-brain-computer-interface-and-neurofeedback)
 - [LSL supported-device reference](https://github.com/sccn/labstreaminglayer/blob/master/docs/info/supported_devices.rst)
 - [SNIRF specification](https://github.com/fNIRS/snirf/blob/master/snirf_specification.md)
-

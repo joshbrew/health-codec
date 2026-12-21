@@ -1,5 +1,13 @@
 # Synchroni EEG / ECG models
 
+<!-- guide navigation -->
+[All guides](../README.md) · [Drivers](../../src/integrations/README.md) · [Examples](../../examples/README.md) · [API reference](../api/API.md)
+
+**Driver setup** · [Synchroni EEG / ECG models](../../src/integrations/synchroni/README.md)
+
+**External resources** · [BrainFlow boards](https://brainflow.readthedocs.io/en/stable/SupportedBoards.html) · [Board implementation](https://github.com/brainflow-dev/brainflow/blob/7994b54b4ee23898456d96446dc7e51ebfa18840/src/board_controller/synchroni/synchroni_board.cpp)
+<!-- end guide navigation -->
+
 ![Representative EEG/ECG glyph](../../assets/icons/synchroni.svg)
 
 Six typed native model profiles use the optional Node BoardController route. Each offers only the signals declared by that model; a one-channel EEG model does not gain a fabricated ECG/heart-rate getter. Actual Windows SDK5.23 synthetic playback covers all six complete matrices. Physical devices, their firmware, the live vendor helper and other OSes are unvalidated.
@@ -41,12 +49,12 @@ All profiles use default preset0. Every timestamp, counter, marker and unselecte
 
 | Profile | Board | EEG rows | ECG rows | Nominal Hz | Native rows / time / marker |
 | --- | --- | --- | --- | --- | --- |
-| `synchroni-trio` |58|1–2|3|250|6 /4 /5|
-| `synchroni-octo` |59|1–7|8|250|11 /9 /10|
-| `synchroni-ob5000max` |60|1–8|none|250|11 /9 /10|
-| `synchroni-neo` |61|1–8|none|250|11 /9 /10|
-| `synchroni-uno` |62|1|none|250|4 /2 /3|
-| `synchroni-ob3000` |63|1–23|24|500|27 /25 /26|
+| `synchroni-trio` | 58 | 1–2 | 3 | 250 | 6 /4 /5 |
+| `synchroni-octo` | 59 | 1–7 | 8 | 250 | 11 /9 /10 |
+| `synchroni-ob5000max` | 60 | 1–8 | none | 250 | 11 /9 /10 |
+| `synchroni-neo` | 61 | 1–8 | none | 250 | 11 /9 /10 |
+| `synchroni-uno` | 62 | 1 | none | 250 | 4 /2 /3 |
+| `synchroni-ob3000` | 63 | 1–23 | 24 | 500 | 27 /25 /26 |
 
 The registry validates those routes against descriptors from the **loaded** SDK: model, preset, electrical row field, complete row count, clock and sampling-rate provenance. SDK5.22+ integer session-rate readback is preserved beside its static descriptor. A nominal rate is not measured sample delivery. No common EMG, optical, motion, impedance or derived heart-rate method is inferred from these models.
 
@@ -62,8 +70,8 @@ Only a subset of SDK data is available through this route. `.api.connection()` e
 
 ## Runtime, limits and acceptance
 
-Install an architecture-compatible official BrainFlow5.23 SDK and its required vendor runtime yourself. The source loads `SynchroniLib.dll`/`SynchroniLib32.dll`, `libSynchroniLib_x64.so`/`libSynchroniLib_arm64.so`, or `libSynchroniLib.dylib`, plus the vendor sensor library as required by that SDK build. The presence of mobile framework files upstream does not make this Node desktop binding an iOS/Android/Capacitor implementation. No vendor binary is redistributed or fetched by this package.
+Install an architecture-compatible official BrainFlow 5.23 SDK and its required vendor runtime yourself. The source loads `SynchroniLib.dll`/`SynchroniLib32.dll`, `libSynchroniLib_x64.so`/`libSynchroniLib_arm64.so`, or `libSynchroniLib.dylib`, plus the vendor sensor library as required by that SDK build. The presence of mobile framework files upstream does not make this Node desktop binding an iOS/Android/Capacitor implementation. No vendor binary is redistributed or fetched by this package.
 
 Native acquisition runs in the existing isolated process with native threads, deadlines, watchdog, bounded JS rings and pipe frames, binary browser gateway and optional worker DSP. JS adds no per-channel timer, idle prefetch or automatic reconnect. The vendor helper has its own EEG/ECG queues with no demonstrated hard bound; isolation does not bound upstream allocation. Source callbacks have timeout/lifetime and error-reporting limitations, including a device-info callback capturing stack state. Live reliability and vendor callback cancellation require physical/runtime acceptance. A forced-close result reports uncertainty, not confirmed physical shutdown. [BRIDGES.md](../api/BRIDGES.md) documents shared limits.
 
-The [versioned source/metadata inventory](../../evidence/coverage/extended-medical-coverage.json), [unit tests](../../../health-codec-node/tests/extended-medical-profiles.test.mjs), [native synthetic playback](../../../health-codec-node/tests/extended-medical.native.integration.mjs), and [consumer type checks](../../../health-codec-node/tests/extended-medical-types.ts) cover all six model profiles. Source pins BrainFlow5.23 commit `7994b54b4ee23898456d96446dc7e51ebfa18840`: [BoardController driver](https://github.com/brainflow-dev/brainflow/blob/7994b54b4ee23898456d96446dc7e51ebfa18840/src/board_controller/synchroni/synchroni_board.cpp), [vendor wrapper](https://github.com/brainflow-dev/brainflow/blob/7994b54b4ee23898456d96446dc7e51ebfa18840/third_party/synchroni/src/synchroni_wrapper.cpp), and [native SensorData contract](https://github.com/brainflow-dev/brainflow/blob/7994b54b4ee23898456d96446dc7e51ebfa18840/third_party/synchroni/inc/SensorData.hpp). The minimum5.23 floor records an audit boundary, not when those devices were introduced. No regulatory or medical-grade suitability is asserted.
+The [versioned source/metadata inventory](../../evidence/coverage/extended-medical-coverage.json), [unit tests](../../../health-codec-node/tests/extended-medical-profiles.test.mjs), [native synthetic playback](../../../health-codec-node/tests/extended-medical.native.integration.mjs), and [consumer type checks](../../../health-codec-node/tests/extended-medical-types.ts) cover all six model profiles. Source pins BrainFlow 5.23 commit `7994b54b4ee23898456d96446dc7e51ebfa18840`: [BoardController driver](https://github.com/brainflow-dev/brainflow/blob/7994b54b4ee23898456d96446dc7e51ebfa18840/src/board_controller/synchroni/synchroni_board.cpp), [vendor wrapper](https://github.com/brainflow-dev/brainflow/blob/7994b54b4ee23898456d96446dc7e51ebfa18840/third_party/synchroni/src/synchroni_wrapper.cpp), and [native SensorData contract](https://github.com/brainflow-dev/brainflow/blob/7994b54b4ee23898456d96446dc7e51ebfa18840/third_party/synchroni/inc/SensorData.hpp). The minimum 5.23 floor records an audit boundary, not when those devices were introduced. No regulatory or medical-grade suitability is asserted.

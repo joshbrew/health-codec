@@ -1,8 +1,23 @@
 # Mendi V4: BLE and common device API
 
+<!-- guide navigation -->
+[All guides](../README.md) · [Drivers](../../src/integrations/README.md) · [Examples](../../examples/README.md) · [API reference](../api/API.md)
+
+<details>
+<summary>On this page</summary>
+
+- [Compact browser workflow](#compact-browser-workflow)
+- [Getters and raw results](#getters-and-raw-results)
+- [Native methods and command semantics](#native-methods-and-command-semantics)
+- [Capacitor and trusted host composition](#capacitor-and-trusted-host-composition)
+- [Bounds, lifetime and checks](#bounds-lifetime-and-checks)
+
+</details>
+<!-- end guide navigation -->
+
 <img src="../../assets/icons/mendi.svg" width="28" height="28" alt="Optical sensor protocol">
 
-The [selected Mendi baseline is3/3 complete](MENDI-AUDIT.md), overall partial/access-gated for official research API/SDK/JSON contracts. The [six-message codec](MENDI.md) has selected-device BLE ownership, explicit native controls, common getters and browser/Capacitor/server composition. Entry remains `health-codec/local/mendi`. No new backend dependency or download. [Step2 evidence](../../evidence/audits/mendi-step2-audit.json) remains historical; physical acceptance stays last.
+The [selected Mendi baseline is 3/3 complete](MENDI-AUDIT.md), overall partial/access-gated for official research API/SDK/JSON contracts. The [six-message codec](MENDI.md) has selected-device BLE ownership, explicit native controls, common getters and browser/Capacitor/server composition. Entry remains `health-codec/local/mendi`. No new backend dependency or download. [Step 2 evidence](../../evidence/audits/mendi-step2-audit.json) remains historical; physical acceptance stays last.
 
 ## Compact browser workflow
 
@@ -42,14 +57,14 @@ Construction is inert. `start({})` connects and checks identity. A common getter
 
 Literal `notifications` tuples determine getter hints. Default Frame offers NIRS, pulse optics, motion, temperature and events; ADC adds power. The generic runtime facade returns `unsupported` for a route absent from the factory.
 
-| Getter                              | Selected native data                                                                                                                                           |
+| Getter | Selected native data |
 | ----------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `getNirs`                           | Left/right/pulse `{ir,red,ambient}` raw counts, encoded presence, `unit:'native-count'` and host-receipt clock. No HbO/HbR, wavelength or geometry assumption. |
-| `getPpg`                            | Pulse IR/red/ambient counts; no ambient subtraction, BPM, saturation or calibrated amplitude.                                                                  |
-| `getAccelerometer` / `getGyroscope` | Signed `{x,y,z}` counts with encoded presence. No nominal range conversion.                                                                                    |
-| `getTemperature`                    | Encoded native float32 degrees Celsius. Original IEEE bits remain raw.                                                                                         |
-| `getPower`                          | Selected live ADC millivolts/charging/USB/presence; no guessed percentage. Diagnostics ADC remains a separate snapshot.                                        |
-| `getEvents`                         | Every selected native message, including register replies, diagnostics, calibration and unknown fields.                                                        |
+| `getNirs` | Left/right/pulse `{ir,red,ambient}` raw counts, encoded presence, `unit:'native-count'` and host-receipt clock. No HbO/HbR, wavelength or geometry assumption. |
+| `getPpg` | Pulse IR/red/ambient counts; no ambient subtraction, BPM, saturation or calibrated amplitude. |
+| `getAccelerometer` / `getGyroscope` | Signed `{x,y,z}` counts with encoded presence. No nominal range conversion. |
+| `getTemperature` | Encoded native float32 degrees Celsius. Original IEEE bits remain raw. |
+| `getPower` | Selected live ADC millivolts/charging/USB/presence; no guessed percentage. Diagnostics ADC remains a separate snapshot. |
+| `getEvents` | Every selected native message, including register replies, diagnostics, calibration and unknown fields. |
 
 Every result retains the original `MendiReading`: source, receipt sequence/time/clock, complete typed packet/raw bytes and memory accounting. Only relevant encoded fields project to a metric; unrelated/unknown-only messages cannot fabricate zero observations. Proto3 defaults remain distinguishable through `present`. Malformed messages close the source. No device timestamp, sample counter or sampling rate is invented.
 
@@ -62,17 +77,17 @@ const imu = await native.readMessage('imu'); // packet.value.data: Uint8Array
 const identity = native.identity; // exact strings and original revision bytes
 ```
 
-| Method                                                            | Input/output and boundary                                                                                                                                                                                                                                     |
+| Method | Input/output and boundary |
 | ----------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `start()` / `stop()`                                              | Selected notifications; awaited stop receipt separates notifications and disable-write completion. `nativeAcquisitionStopped:false` because no physical stop acknowledgment is established.                                                                   |
-| `readMessage(kind)`                                               | Bounded direct read of any of the six literal kinds, with inferred native type. No register-request correlation. Empty non-Frame proto3 values are allowed.                                                                                                   |
-| `sensor({read,address,data})`                                     | Requires `sensor`; command address0..255/data0..0xffffff. Zero address/data also require `optical`, because that envelope controls optics in the selected client. No register is declared universally harmless. Received full-width words remain untruncated. |
-| `imu({read,address,data})`                                        | Requires `imu`; read count0..10, address0..255, up to10native bytes. Nonzero read plus write bytes rejects. Obtain responses independently.                                                                                                                   |
-| `calibration({offset_l,offset_r,offset_p,enable,low_power_mode})` | Requires `calibration`; finite offsets−127..127mA and booleans. Explicit call only; no startup baseline/calibration/low-power change.                                                                                                                         |
-| `setOpticalEnabled(boolean)`                                      | Requires `optical`; selected V4 Sensor convention with explicit zeros. Does not confirm physical acquisition/app state.                                                                                                                                       |
-| `stats()` / `close()`                                             | Bounded credit/accounting and active/error counters; idempotent awaited close receipt, without sample history.                                                                                                                                                |
+| `start()` / `stop()` | Selected notifications; awaited stop receipt separates notifications and disable-write completion. `nativeAcquisitionStopped:false` because no physical stop acknowledgment is established. |
+| `readMessage(kind)` | Bounded direct read of any of the six literal kinds, with inferred native type. No register-request correlation. Empty non-Frame proto3 values are allowed. |
+| `sensor({read,address,data})` | Requires `sensor`; command address0..255/data0..0xffffff. Zero address/data also require `optical`, because that envelope controls optics in the selected client. No register is declared universally harmless. Received full-width words remain untruncated. |
+| `imu({read,address,data})` | Requires `imu`; read count 0..10, address0..255, up to 10native bytes. Nonzero read plus write bytes rejects. Obtain responses independently. |
+| `calibration({offset_l,offset_r,offset_p,enable,low_power_mode})` | Requires `calibration`; finite offsets−127..127mA and booleans. Explicit call only; no startup baseline/calibration/low-power change. |
+| `setOpticalEnabled(boolean)` | Requires `optical`; selected V4 Sensor convention with explicit zeros. Does not confirm physical acquisition/app state. |
+| `stats()` / `close()` | Bounded credit/accounting and active/error counters; idempotent awaited close receipt, without sample history. |
 
-Writes use GATT write-with-response under `maxWriteBytes` (default20), with no silent truncation, fragmentation or no-response fallback. Receipts are `{kind,transportWriteCompleted:true,deviceStateConfirmed:false}`. The schema has no request identifier here; subsequent notifications are not assumed to acknowledge a command. Grants authorize transport capability, not every firmware register's meaning. `encodeMendiCommand` exposes the same bounded encoder for trusted hosts. Accessors/extra fields and invalid shapes/ranges reject. Encoding and optical-disable bookkeeping snapshot inputs before asynchronous work.
+Writes use GATT write-with-response under `maxWriteBytes` (default 20), with no silent truncation, fragmentation or no-response fallback. Receipts are `{kind,transportWriteCompleted:true,deviceStateConfirmed:false}`. The schema has no request identifier here; subsequent notifications are not assumed to acknowledge a command. Grants authorize transport capability, not every firmware register's meaning. `encodeMendiCommand` exposes the same bounded encoder for trusted hosts. Accessors/extra fields and invalid shapes/ranges reject. Encoding and optical-disable bookkeeping snapshot inputs before asynchronous work.
 
 ## Capacitor and trusted host composition
 
@@ -110,7 +125,7 @@ Trusted settings contain the host adapter and exact pins. Remote setup cannot re
 
 ## Bounds, lifetime and checks
 
-One common reader owns a session. Native operations have a deadline (default10s), concurrent native calls reject `busy`, and no unlimited operation queue is added. Notification credit defaults to four outstanding readings and256KiB conservative accounting; common buffering adds its own bounded count/bytes including held readings. Overflow fails/closes rather than overwrites. Accounting covers the full raw backing buffer and a conservative field/metadata estimate, not total engine heap.
+One common reader owns a session. Native operations have a deadline (default 10s), concurrent native calls reject `busy`, and no unlimited operation queue is added. Notification credit defaults to four outstanding readings and 256 KiB conservative accounting; common buffering adds its own bounded count/bytes including held readings. Overflow fails/closes rather than overwrites. Accounting covers the full raw backing buffer and a conservative field/metadata estimate, not total engine heap.
 
 Normal stop removes listeners before sequentially awaiting stopNotifications. Close attempts owned disable/unsubscribe when no native operation is in flight, aborts the link and awaits closure. Abort, disconnect, malformed data, consumer failure and timeout fence future delivery. Shutdown and native closure share one total default 2 s budget; forced/unconfirmed cleanup stays visible. Native ownership remains quarantined until settlement and confirmed closure. A disable write/disconnect still does not prove physical acquisition shutdown. Consumer-owned unresolved promises may retain only the bounded readings already delivered; those promises cannot be canceled by native closure.
 

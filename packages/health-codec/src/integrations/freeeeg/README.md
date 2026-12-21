@@ -2,9 +2,11 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#eeg-and-brain-interfaces) · [API reference and types](#api-reference-and-types) · [Guide](../../../docs/sensors/DEVICE-PROFILES.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
+[All drivers](../README.md) / [EEG and brain interfaces](../README.md#eeg-and-brain-interfaces) · [Detailed guide](../../../docs/sensors/DEVICE-PROFILES.md) · [API reference and types](#api-reference-and-types)
 
 **Decode one FreeEEG packet from an existing capture.** Pick the channel count first. For a live connection, use the separate 16, 32 or 128 channel driver.
+
+**External resources** · [FreeEEG32 hardware](https://neuroidss.com/FreeEEG32) · [Packet examples](https://github.com/joshbrew/device-decoder)
 
 <details>
 <summary>Supported formats and testing limits</summary>
@@ -12,6 +14,8 @@
 Shared FreeEEG frame decoder
 
 Shared-family codec. Select the explicit 16/32/128-channel device profile for acquisition.
+
+[Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 </details>
 
@@ -84,3 +88,5 @@ import type {
 type PacketsArgs = Parameters<typeof decodeFreeEeg>;
 type Packets = Awaited<ReturnType<typeof decodeFreeEeg>>;
 ~~~
+
+[Back to EEG and brain interfaces](../README.md#eeg-and-brain-interfaces) · [Device API](../../../docs/api/API.md) · [All guides](../../../docs/README.md)

@@ -1,82 +1,214 @@
-# Typed source handles
+# Device API reference
 
-[Device setup and customization](DEVICE-ACCESS.md) covers selective backend loading,
-native feature access and `consumeHealthStream(stream,onReading)`: an awaited,
-typed callback loop with iterator cleanup and no additional queue or sample copy.
+<!-- guide navigation -->
+[All guides](../README.md) · [Drivers](../../src/integrations/README.md) · [Examples](../../examples/README.md)
+
+<details>
+<summary>On this page</summary>
+
+- [Read one value](#read-one-value)
+- [Choose a method](#choose-a-method)
+- [One authoritative data model](#one-authoritative-data-model)
+- [Data and streaming](#data-and-streaming)
+- [Bounds, failures and authorization](#bounds-failures-and-authorization)
+- [Included source bindings](#included-source-bindings)
+- [Finite Empatica file handles](#finite-empatica-file-handles)
+- [Lifecycle and plug-ins](#lifecycle-and-plug-ins)
+- [Terminal native commands](#terminal-native-commands)
+- [Output model evidence](#output-model-evidence)
+
+</details>
+<!-- end guide navigation -->
+
+[Quick start](../start/QUICKSTART.md) · [Connect a device](DEVICE-ACCESS.md)
+
+In these examples, `strap` is a Bluetooth heart rate strap and `ring` is an Oura account.
+
+## Read one value
+
+~~~js
+const result = await strap.getHeartRate();
+
+if (result.status === 'ok') {
+  console.log(result.data.heartRate.hr, 'beats per minute');
+} else {
+  console.log(result.status, result.code);
+}
+~~~
+
+`strap.read('heartRate')` makes the same request. Use the named method when you know which reading you want. Use `read` when someone picks a reading from a menu.
+
+## Choose a method
+
+| Goal | Call | Result |
+| --- | --- | --- |
+| Check what this device supports | `strap.capabilities()` | Names in `read`, `stream` and `commands` |
+| See every update | `strap.subscribe('heartRate', showPulse)` | A subscription you can stop |
+| Collect samples | `strap.record('heartRate')` | A recorder that keeps recent samples in memory |
+| Wait for ten samples | `await recording.getBatch(10)` | The next unread group, or `undefined` when finished |
+| Handle full messages yourself | `strap.stream('heartRate')` | A stream you can read with `for await` |
+| Ask for two readings | `await ring.getData(requests)` | The data and status of each request |
+| Run a device command | `await board.command('describe')` | A status and, on success, the board description |
+| Close one device | `await strap.disconnect()` | Other devices stay connected |
+| Close all devices | `await health.close()` | Releases the sessions opened by this API |
+
+See [callbacks and recording](RECORDING.md) for the full examples. A driver can offer a history query without offering a live stream.
+
+[Result fields](#one-authoritative-data-model) · [Several readings](#data-and-streaming) · [Errors](#bounds-failures-and-authorization) · [Driver imports](#included-source-bindings) · [Custom drivers](#lifecycle-and-plug-ins)
 
 ## One authoritative data model
 
-health-codec uses one current typed object model and the existing `health-codec/rpc/wire` codec for persistence/transport. We do not maintain parallel internal earlier formats,compatibility aliases or alternate schema versions. Device/cloud/file protocols are boundary adapters;their source formats do not become separate application models.
+Each successful read has the same outer fields. Open the [driver page](../../src/integrations/README.md) for the fields inside a measurement. The **API reference and types** section on that page includes examples for [TypeScript](https://www.typescriptlang.org/download/).
 
-The common envelope is `data` plus the complete `raw` source response,with optional `standard` projections. Metric contents remain explicitly typed per source when native APIs have different data offerings. We do not invent measurements,coerce units or discard native fields to make unlike data appear equivalent. `.api` remains the sole native-tools property.
+| Field | Meaning |
+| --- | --- |
+| `status` | `'ok'` means you can use the data. Otherwise, check the [failure table](#bounds-failures-and-authorization). |
+| `data` | Decoded data under the requested name, such as `data.heartRate` or `data.sleep` |
+| `raw` | The original response from the driver or client, which may already have removed sensitive fields |
+| `source` | The device and connection that supplied the result |
+| `receivedTimeMs` | When the API received it. Use the device clock to find when the sample was taken. |
+| `standard` | Optional quantities, channels or events with units and clock information |
 
-Events share `HealthEvent`: `{clock,code:{system,value},channel?}`. `HealthEventBatch<NativeRecord>` uses `{data:{events:[...]},raw:[...],done}`. Native EOF/metadata records stay under `raw`;checked EOF is reflected by `done`,not inserted as an application event. Clock positions may be exact bigint values. UTC,device ticks,sample indices and calendar dates remain distinct clock kinds;milliseconds from a segment's start do not become UTC. Code systems stay explicit,so AHA and WFDB numeric labels cannot be silently mistaken for one another. `HealthStandardProjection.events` uses this same event type.
+The API keeps native units and sampling rates. For example, a heart rate summary does not contain the optical signal used to calculate it. Check the driver before using a field for analysis.
 
-For example,`openWfdbAnnotations()` in `health-codec/files/wfdb` and a Node recording's `readAnnotations()` return the same batch regardless of whether source bytes were compact WFDB or AHA. External codecs can import/export those formats while applications and saved internal data use the common model. Persist an ordinary batch with `encodeHealthWire(batch)` and restore with `decodeHealthWire(bytes)`;there is no new annotation-specific storage format. Bigint positions,typed arrays and raw data survive that existing codec.
+<details>
+<summary>Shared buffers, timestamps and file annotations</summary>
 
+Local `data` and `raw` can point to the same typed array. Copy an array before changing it or transferring it to a worker if another reader still needs it. Sending a result over the network preserves values but creates new objects.
 
-[Trigno](../biofeedback/TRIGNO.md) supports simultaneous getters backed by independent native sockets;shared pull routes can declare `readerKey`,while default routes still share one exclusive reader.
+A `HealthEvent` has a clock, a code with a system and value, and an optional channel. A code can mean different things in AHA and WFDB files. Keep its system with it.
 
-[SNIRF recordings](../files/SNIRF.md) supply finite typed `nirs` handles;native auxiliary/event/extension reads remain on `.api.connection()`.
+- `data.events` contains the decoded events in a `HealthEventBatch`.
+- `raw` retains the native records, including metadata and end markers.
+- `done` signals the end of a recording. An end marker is not a new event.
 
-[NIRS/fNIRS](../optical/NIRS.md) adds the shared `nirs` / `getNirs()` lexicon with literal optical-quantity/wavelength hints and complete native raw data.
+`openWfdbAnnotations()` from `health-codec/files/wfdb` and the Node recording method `readAnnotations()` both return this structure. `standard.events` uses the same event type.
 
-[LPM311 lipid panels](../home-health/viatom/VIATOM-LPM311.md) use `lipids` / `getLipids()` with complete reported cholesterol/HDL/triglycerides, separate vendor-calculated LDL/ratios, explicit units, source local dates and raw records. The same selection works through `getData({lipids:{}})` and authorized worker-server routes; unsupported sources keep their own capabilities.
+Preserve the clock kind. Device ticks, sample indexes, calendar dates and UTC timestamps have different meanings. Some positions require `bigint`. To save a batch with typed arrays and large integers intact, use `encodeHealthWire(batch)` and `decodeHealthWire(bytes)` from `health-codec/rpc/wire`.
 
-[Huawei common handles](../wearables/HUAWEI.md) retain native cloud envelopes and concrete `.api` methods for health/medical records,with explicit approval and live-validation limits.
+</details>
 
-For the shortest workflow, see [QUICKSTART.md](../start/QUICKSTART.md): `await health.start(id, setup)` returns the exact local handle, and the remote API uses the same pattern. Typed `command(name, input)` operations preserve source-specific access alongside common getters. Startup challenges use `HealthStartError`; the original explicit `setup()` result/session API remains available.
+## Data and streaming
 
-`health-codec/api` provides the common workflow and vocabulary. Each source is a
-plain object that implements its supported functions. Selecting a literal source
-key preserves that source's setup arguments, native methods, request types and
-response models. Unsupported getters return an explicit `unsupported` result.
+### Ask for two readings
 
-`.api` is the sole native-tools property. It preserves the original client object,
-method binding and editor hints. Common `getSleep()`/`getEeg()`/`getData()` methods
-remain on the device handle; custom source operations using the common lifecycle
-go through `command(name, input)`. Remote handles expose only host-approved
-commands, while native SDK objects stay on the host.
+This example uses a [connected Oura client](../../src/integrations/oura/README.md). Each key in the request selects a reading. Pass `undefined` when that method takes no options.
 
-```ts
-import { createHealthApi } from 'health-codec/api';
-import { ouraDevice, whoopDevice } from 'health-codec/api/sources';
-
-// These are already configured clients from your authorized host/session.
-const health = createHealthApi({
-  ring: ouraDevice(ouraClient),
-  band: whoopDevice(whoopClient),
+~~~js
+const grouped = await ring.getData({
+  sleep: { start: '2026-10-01' },
+  heartRate: { start: '2026-10-01T00:00:00Z' },
 });
 
-const ring = await health.start('ring');
-const result = await ring.getSleep({ start: '2026-10-01' });
-if (result.status === 'ok') {
-  result.data.sleep.data; // Oura sleep documents, with native field hints
-  result.raw; // the original client response object
+if (grouped.results.sleep.status === 'ok') {
+  console.log(grouped.data.sleep);
 }
-ring.api.get('sleep', 'document-id'); // Oura-specific methods/types
-await (await health.start('band')).getSleep({ limit: 25 }); // WHOOP's own query type
-```
 
-The configured-client bindings **activate an existing client**. Their `setup()`
-does not perform login, verify identity, acquire extra scopes, start polling or
-refresh credentials. Use the existing cloud engine's host-owned OAuth/storage/
-scheduling flow, or implement the lifecycle functions below. Client requests keep
-their original quota, identity, ownership and transport checks. Calling `api`
-directly uses the native client's policy; it bypasses the facade's optional
-`authorize` callback, operation limits and readiness check.
+if (grouped.results.heartRate.status !== 'ok') {
+  console.log(grouped.results.heartRate.status);
+}
+~~~
+
+`getData` runs the requests in order. The overall status is `complete` or `partial`. Successful data stays available when another request fails. The original responses are under `grouped.raw`.
+
+This is useful for a dashboard. For a chart that needs the same time range from two sensors, use [time windows](RECORDING.md#compare-signals-with-different-sample-rates).
+
+Two keys can trigger two calls to the same provider. For example, WHOOP supplies heart rate and HRV in recovery summaries. Read that summary once through the provider client if you need both fields from one response.
+
+### Read a stream yourself
+
+Use this loop when you want to inspect the whole result or wait for a save to finish before reading again. Here `save` is your storage function.
+
+~~~js
+try {
+  for await (const reading of strap.stream('heartRate')) {
+    if (reading.status !== 'ok') {
+      console.error(reading.status);
+      break;
+    }
+
+    await save(reading.data.heartRate, reading.raw);
+  }
+} finally {
+  await health.close();
+}
+~~~
+
+The loop asks for one message at a time. A slow save can still let the device’s buffer fill. Check the driver’s dropped sample counters. Leaving the loop releases the reader. Closing the device also ends the session.
+
+## Bounds, failures and authorization
+
+When a read fails, check `status` and `operation`. Some drivers also supply a short `code`. Startup errors are handled [when connecting](DEVICE-ACCESS.md#when-setup-needs-help).
+
+| Status | What to check |
+| --- | --- |
+| `unsupported` | Look up the available names in `device.capabilities()`. |
+| `setup-required` | Start the device and complete the requested setup. |
+| `busy` | Wait for the current operation or stop the other reader. |
+| `aborted` | Check whether your app canceled the request. |
+| `deadline` | Check the connection, time limit and device response. |
+| `closed` | Check whether your app has already shut down the session. |
+| `source-error` | Inspect the driver’s error code and connection settings. |
+
+<details>
+<summary>Request limits, cancellation and host permissions</summary>
+
+| Limit per device | Default | Maximum |
+| --- | ---: | ---: |
+| Concurrent operations | 4 | 32 |
+| Read or command | 30 seconds | 5 minutes |
+| Setup or login | 2 minutes | 10 minutes |
+
+The API rejects excess work with `busy`. A timed-out operation occupies its slot until the underlying work ends. Streams allow one pending `next()` and apply the deadline to each pull.
+
+Drivers can listen to `context.signal` and a request’s `signal`. A configured client may use its own timeout. A remote group shares cancellation across its requests. Use separate calls for independent cancellation. A native data field named `signal` stays intact.
+
+A driver can reserve capacity for controls such as `reservedCommands: ['stop']`. These controls have a separate pool of `maxConcurrent` slots and still require authorization. The [server](SERVER.md) exposes only permitted names.
+
+HTTP, socket and worker services default to four requests in each pool, configurable with `maxPending` from 1 to 32. Disconnect uses reserved capacity. Terminal close remains independent.
+
+The host can supply `authorize({ source, operation })` before setup, control, reads and streams. Cleanup still runs if access changes. Registration names and source IDs identify routes. Your host must check the person’s identity and permission to read the data.
+
+Direct local `device.api` calls use the client’s own permissions and bypass shared readiness, authorization and concurrency checks. Remote users can only run commands the host allows.
+
+</details>
+
+## Included source bindings
+
+| Source | Where to start |
+| --- | --- |
+| Bluetooth, serial or a custom callback | [Local devices](LOCAL-API.md) |
+| Polar | [Live Bluetooth and cloud history](../wearables/POLAR.md) use different imports. |
+| LSL or BrainFlow | [Native sessions and browser gateways](BRIDGES.md) |
+| Cloud accounts | [Sign-in, token storage and polling](CLOUD.md) |
+| HealthKit or Health Connect | [Choose a source app](HEALTH-ORIGINS.md) and save the next cursor after each page. |
+| Playback | [Recording formats](../files/FILES.md) |
+
+A configured cloud driver uses the client you supply. Starting it does not log in, refresh credentials or schedule polling. Keep those tasks on your server. On phones, completing a permission prompt alone does not establish which records are readable.
+
+<details>
+<summary>Examples of fields that depend on the driver</summary>
+
+- [Trigno](../biofeedback/TRIGNO.md) can read independent sockets at the same time. Shared readers usually take turns.
+- [NIRS](../optical/NIRS.md) exposes optical quantities and wavelengths through `getNirs()`. [SNIRF](../files/SNIRF.md) also exposes file metadata through `api.connection()`.
+- [LPM311](../home-health/viatom/VIATOM-LPM311.md) keeps reported lipid measurements separate from calculated values.
+- [Bertec](../motion/BERTEC.md) keeps native force and torque channels, axes, units and counters.
+- [Huawei](../wearables/HUAWEI.md) retains its cloud response. Available records depend on approval.
+- Withings uses `WithingsRecordOutputs` for archive pages. Garmin Business account controls require separate approval for sensor feeds. Cronometer and MyFitnessPal also have manual file readers.
+
+</details>
+
+## Finite Empatica file handles
+
+[Empatica](../../src/integrations/empatica/README.md) reads E4 files and selected EmbracePlus data. A getter returns the first block. A stream reads through the file and then stops. Both preserve the original clock and native fields.
 
 ## Lifecycle and plug-ins
 
-Implement the functions your source supports; keep a source's native client in
-`api`. `defineHealthDevice()` checks expected reader/setup/stream return
-shapes and preserves the concrete object's inferred type.
+If you are adding a driver, implement only the operations your source supports. `defineHealthDevice` checks their TypeScript return types. The example below assumes you already have a connection function, commands and types named `Optical…` in your app.
 
 ```ts
 import {
-  createHealthApi,
   defineHealthDevice,
-  healthAction,
   healthReady,
   healthReading,
   type HealthOperationContext,
@@ -122,152 +254,28 @@ const optical = defineHealthDevice({
 });
 ```
 
-`Optical*` names represent your own adapter's real types, not package exports.
-Do not implement this example with invented device methods. Existing BLE/serial,
-Capacitor, Bangle, Polar, Wear, LSL and BrainFlow APIs remain available at their
-documented subpaths; their actual connection/stream types can be used here.
+| Driver function | What to return |
+| --- | --- |
+| `setup` | `healthReady(session)` or `healthAction({ kind })` if the user needs to take a step |
+| A getter | `healthReading(raw)` or `healthReading(decoded, raw, standard)` |
+| A stream | Yield one reading at a time. |
+| `disconnect` | Close the session and finish pending cleanup. |
 
-Setup/login controls use `(request, context)` and return
-`healthReady(session)` or `healthAction({kind, description?, authorizationUrl?})`.
-Action kinds are `login`, `token`, `bluetooth`, `serial`, `native-permission`,
-`bridge` and `file`. Optional `beginLogin`/`completeLogin` use the same outcomes;
-`refreshToken` keeps its source-specific return type and may return a new ready
-session. No generic provider revoke, sharing grant, credential storage or token
-rotation is invented. Zero-argument controls/getters are supported. A context
-parameter follows the request; a context-only callback should use an explicit
-`undefined` request parameter.
+For login flows, `beginLogin` and `completeLogin` use the same setup outcomes. Actions include `login`, `token`, `bluetooth`, `serial`, `native-permission`, `bridge` and `file`. An action can include a description or authorization URL. `refreshToken` may provide a new ready session.
 
-`disconnect()` invalidates the current session, aborts outstanding work and calls
-the adapter's close hook once for a ready session. It does not imply cloud
-revocation, store purge or shutdown of a shared host engine. A late successful
-setup is disposed through the adapter's disconnect hook.
+Functions accept `(request, context)`. If only the context is needed, declare the request as `undefined`. Zero-argument functions also work.
 
-## Data and streaming
+Disconnect cancels outstanding work and releases a ready session once. If setup finishes after cancellation, the driver closes that session too. The host still owns account revocation, storage and any shared cloud scheduler.
 
-Named getters cover sleep, heart rate, HRV, PPG, ECG, EEG, electrical EOG, EMG, accelerometer,
-gyroscope, magnetometer, barometric pressure, EDA, steps, activity, nutrition, hydration, glucose, weight,
-temperature, oxygen saturation, blood pressure, respiration, events, profile and
-devices. `read('sleep', query)` uses exactly the same request/result types as
-`getSleep(query)`. These labels do not claim that every source has those sensors.
+## Terminal native commands
 
-```ts
-const grouped = await ring.getData({
-  sleep: { start: '2026-10-01' },
-  heartRate: { start: '2026-10-01T00:00:00Z' },
-});
-grouped.data.sleep; // source-native sleep page, if successful
-grouped.data.heartRate; // source-native heart-rate page, if successful
-grouped.raw.sleep; // unchanged native client response
-grouped.results.sleep; // explicit per-metric success/failure
+Declare `terminalCommands: ['reset']` when a successful command ends the current session. Each name must be unique and match a registered command.
 
-for await (const result of opticalHandle.stream('ppg', streamRequest)) {
-  if (result.status !== 'ok') break;
-  consume(result.data.ppg, result.raw);
-}
-```
+1. The command succeeds and the API closes the session.
+2. The caller gets the original command result. A cleanup failure produces a source error.
+3. Call `start` again before the next read.
 
-A reading is `{status:'ok', source, receivedTimeMs, data:{[metric]:nativeData},
-raw, standard?}`. `healthReading(raw)` keeps the same object in data and raw;
-`healthReading(projected, raw, standard?)` permits an explicit separate projection.
-Objects/typed-array buffers are not cloned or frozen. Outer result/group objects
-are readonly. Mutating a native payload therefore affects every shared reference;
-copy it explicitly if ownership must transfer to another consumer.
-
-`raw` means the unchanged result returned by the supplied client/SDK. A provider
-that already redacts credentials or retains archive wrappers continues to do so.
-The facade does not recover removed secrets or promise HTTP text/bytes that the
-underlying adapter never exposed. Withings' archive types explicitly distinguish
-native records plus metadata from whole-window response snapshots.
-
-The optional `standard` projection supports quantities/channels/events and distinct UTC,
-device, sample and calendar clocks. No implicit resampling, filter, stage mapping,
-unit conversion, HRV equivalence or wall-clock alignment occurs. Signal processing
-and worker APIs remain separate explicit stages.
-
-`getData` reads only requested metrics, sequentially. A result can be `partial`;
-inspect each metric's result. It never joins readings from different connection
-generations. It does not deduplicate aliases: asking WHOOP for HR and HRV makes
-two requested recovery-summary reads. Read `api` once when both fields are
-needed from one native response.
-
-## Bounds, failures and authorization
-
-Defaults per source: four active operations (maximum 32), 30-second operation
-deadline (maximum300seconds),120-second setup/login deadline (maximum10minutes).
-There is no hidden request queue. A timed-out callback retains its capacity slot
-until its actual work settles, even if it ignores cancellation. A getter's
-`request.signal` and `context.signal` allow the real adapter to stop work; a
-preconfigured cloud client may instead expose only its own transport deadline.
-
-A device can declare `reservedCommands: ['stop']` for controls that must remain
-admissible while ordinary reads or streams fill this coordinator. These explicit
-commands share a separate lane of the same `maxConcurrent` size. Both lanes reject
-excess work with `busy`; neither queues it. Reserved calls still authorize, honor
-signals and deadlines, and retain capacity until the source promise settles.
-Authenticated remote listings include the filtered `reservedCommands` names.
-The HTTP/socket clients, socket listener and worker service use the same bounded
-RPC admission policy: ordinary and reserved lanes each have four slots by default,
-with an independent terminal close. The service can set `maxPending` from 1 to 32
-for each lane. Disconnect uses reserved admission. Request flags cannot claim
-priority, and authorization still runs for controls. Byte limits and native SDK
-blocking remain separate constraints.
-
-Streams are pull-based AsyncIterables: one pending `next()` at a time, a deadline
-per pull, and iterator cleanup on return/abort/disconnect. A callback-based device
-must supply its own bounded adapter; wrapping a callback in this API does not
-retroactively add hardware backpressure. Follow the existing credit/queue/worker
-rules for that device. LSL/BrainFlow native execution stays in its bridge/Node
-process; this facade does not move those SDKs into the browser.
-
-Failure states are `unsupported`, `setup-required`, `busy`, `aborted`, `deadline`,
-`closed` and `source-error`. Diagnostics retain only a bounded machine code;
-exception bodies/messages, tokens and native payloads are not logged. An optional
-host `authorize({source,operation})` runs before facade setup/control/read/stream
-work. Session cleanup always runs, including after host read authorization changes;
-the facade does not ask its policy hook to approve releasing an owned resource.
-Native clients still enforce their own authorization. Registration keys and
-source IDs are routing labels, not authenticated patient identity or sharing rights.
-
-## Included source bindings
-
-When you need one device, copy its import from the [driver directory](../../src/integrations/README.md).
-For example, `health-codec/api/sources/oura` loads the Oura adapter and shared helpers.
-Use `health-codec/api/local/polar` for live Polar Bluetooth and
-`health-codec/api/sources/polar` for the AccessLink account. The combined entry
-points below are convenient for apps that register multiple devices.
-
-`health-codec/api/local` adds `bangleDevice`, `heartRateDevice`, `serialDevice`
-and `callbackDevice` for owned physical sessions. Their `setup` performs the
-native connection, their getters consume one native reading/batch, and their
-streams preserve ACK/backpressure and complete a normal stop before releasing
-the consumer lease. See [LOCAL-API.md](LOCAL-API.md) for exact capabilities,
-setup options, worker/Capacitor injection, buffer bounds and recovery behavior.
-
-`health-codec/api/sources` exports `ouraDevice`, `whoopDevice`,
-`polarAccessLinkDevice`, `garminPersonalDevice`, `googleHealthDevice`,
-`dexcomDevice`, `myFitnessPalDevice`, `biostrapDevice`, `intervalsDevice`,
-`suuntoDevice`, `stravaDevice`, `concept2Device`, `wahooDevice`,
-`trainingPeaksDevice`, `nightscoutDevice` and `nativeHealthDevice`.
-
-These are deliberately small adapters around existing clients. Provider-specific
-routes/files/admin methods stay on `api`. No PPG capability is inferred from
-a provider's heart-rate summaries. WHOOP HR/HRV, Intervals wellness and Suunto
-activity aliases return the relevant complete native summary/page; inspect its
-typed fields rather than assuming a waveform. MyFitnessPal measurements may
-include other measurement types; no undocumented weight-only filter is added.
-
-For HealthKit/Health Connect, `nativeHealthDevice(client).setup({metrics,
-requestPermissions})` checks availability and optionally prompts. Prompt completion
-does not prove read permission, especially on HealthKit. Getters read one history
-page; preserve source attribution, deletion changes and nextCursor. Permission,
-anchor-reset and unsupported-platform behavior remains in the native client.
-
-Withings' scheduler-facing `fetchPage` has typed metric/archive overloads through
-`WithingsRecordOutputs`. Garmin Business is currently limited to its implemented
-account controls; contracted sensor-feed schemas are not fabricated. Cronometer
-and MyFitnessPal manual exports retain their separately documented file/worker
-APIs. These sources can be registered with `defineHealthDevice` when the host's
-actual account/file/stream lifecycle is available.
+A rejected command leaves the session unchanged. For an example, see [PLUX reset](../biofeedback/PLUX.md). If you reset a connection directly through `.api`, disconnect the shared handle yourself.
 
 ## Output model evidence
 
@@ -304,15 +312,3 @@ snapshots. Builds/imports never fetch schemas or execute source examples. No mod
 or facade runtime dependency was added. Validation uses synthetic/controlled
 responses and compile-time consumers; it does not certify live account, physical
 hardware or clinical compatibility.
-
-## Finite Empatica file handles
-
-[Empatica file factories](../biofeedback/EMPATICA.md) expose typed getters for supplied E4 files or explicitly selected EmbracePlus biomarkers/raw metrics. Getters replay the first bounded batch; streams replay the complete file and finish normally at EOF. Full native sensor clocks,fields and encoded blocks are retained; the common HTTP/socket wire format preserves bigint epochs. File access is host-authorized and independent from device discovery or approved cloud REST access.
-
-## Terminal native commands
-
-A source can declare `terminalCommands: ['reset']` alongside its typed command tree. After a declared command fulfills,the common coordinator disconnects the current session,invalidates outstanding work and returns the original command result. The handle then reports `setup-required`;the next `start()` performs fresh setup. A rejected command leaves this lifecycle unchanged. Names must exist in the command tree and must be unique. There is no new result format or compatibility alias.
-
-[PLUX reset](../biofeedback/PLUX.md) uses this declaration after its native reset/close receipt. The optional server filters terminal declarations with its explicit command allowlist,so hiding a control also hides its terminal lifecycle entry. Cleanup failure remains a source error. Direct calls through `.api` retain their native lifecycle policy;disconnect the common handle when manually closing/resetting its native connection.
-
-[Bertec force/torque](../motion/BERTEC.md) adds `force/getForce` and `torque/getTorque` to the common vocabulary. Each selected device retains its own typed payload and explicit channel/unit/axis bindings;no force/mass/pressure conversion is inferred. Native channels and UInt64 counters remain alongside the projection.

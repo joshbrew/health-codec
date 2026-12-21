@@ -2,9 +2,11 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#streams-and-recordings) · [API reference and types](#api-reference-and-types) · [Guide](../../../docs/files/BIDS.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
+[All drivers](../README.md) / [Streams and recordings](../README.md#streams-and-recordings) · [Detailed guide](../../../docs/files/BIDS.md) · [API reference and types](#api-reference-and-types)
 
 **Find research recordings and read their descriptive files.** Point the reader at a BIDS dataset and select a file and its accompanying metadata.
+
+**External resources** · [BIDS specification](https://github.com/bids-standard/bids-specification/tree/fbe1af9aa1fa1bb32811d0e5f4be4bee3130bc3b)
 
 <details>
 <summary>Supported formats and testing limits</summary>
@@ -12,6 +14,8 @@
 Explicit BIDS inventory, metadata and sidecars
 
 Bounded typed metadata reader. Full dataset-validator and actual producer acceptance remain.
+
+[Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 </details>
 
@@ -291,7 +295,7 @@ One explicit schema discrepancy is corrected: the compiled 1.11.2 `Container` pr
 
 Focused tests exercise the published inheritance example and synthetic edge cases, a synthetic NIfTI fixture, typed common handles and shared wire roundtrips. They establish this metadata boundary, not full validator agreement, producer-file acceptance, clinical validity or live hospital/scanner access. The README icon is original representative artwork, not an official BIDS logo.
 
-Validation for this increment:105 focused checks passed (53 new core,2 direct/worker HTTP,50 affected). Strict local and remote consumers passed;the offline install checked128 isolated imports with zero optional backends and zero implicit downloads. The validation-only runtime projection is about59 KB uncompressed;source descriptions remain in generated type hints and the licensed schema snapshot.
+Validation for this increment:105 focused checks passed (53 new core, 2 direct/worker HTTP, 50 affected). Strict local and remote consumers passed; the offline install checked128 isolated imports with zero optional backends and zero implicit downloads. The validation-only runtime projection is about 59 KB uncompressed; source descriptions remain in generated type hints and the licensed schema snapshot.
 
 <!-- generated API reference -->
 
@@ -348,3 +352,5 @@ type Original = typeof result.raw;
 type Native = Device['api'];
 type Listener = ReturnType<Device['subscribe']>;
 ~~~
+
+[Back to Streams and recordings](../README.md#streams-and-recordings) · [Device API](../../../docs/api/API.md) · [All guides](../../../docs/README.md)

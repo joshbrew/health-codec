@@ -2,9 +2,11 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#bluetooth-and-sensor-boards) · [API reference and types](#api-reference-and-types) · [Guide](../../../docs/sensors/DEVICE-PROFILES.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
+[All drivers](../README.md) / [Bluetooth and sensor boards](../README.md#bluetooth-and-sensor-boards) · [Detailed guide](../../../docs/sensors/DEVICE-PROFILES.md) · [API reference and types](#api-reference-and-types)
 
 **Split motion packets into acceleration, rotation and temperature.** Supply the firmware packets and the ranges used by the sensor.
+
+**External resources** · [Adafruit MPU-6050 board](https://www.adafruit.com/product/3886)
 
 <details>
 <summary>Supported formats and testing limits</summary>
@@ -12,6 +14,8 @@
 Host register bytes → raw IMU decoder
 
 Decoder only. Host supplies I2C transport, configuration and sampling.
+
+[Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 </details>
 
@@ -82,3 +86,5 @@ import type {
 type PacketsArgs = Parameters<typeof decodeMpu6050>;
 type Packets = Awaited<ReturnType<typeof decodeMpu6050>>;
 ~~~
+
+[Back to Bluetooth and sensor boards](../README.md#bluetooth-and-sensor-boards) · [Device API](../../../docs/api/API.md) · [All guides](../../../docs/README.md)

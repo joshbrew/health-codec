@@ -2,9 +2,11 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#eeg-and-brain-interfaces) · [API reference and types](#api-reference-and-types) · [Guide](../../../docs/sensors/DEVICE-PROFILES.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
+[All drivers](../README.md) / [EEG and brain interfaces](../README.md#eeg-and-brain-interfaces) · [Detailed guide](../../../docs/sensors/DEVICE-PROFILES.md) · [API reference and types](#api-reference-and-types)
 
 **Read EEG packets from an OpenBCI Cyton.** Use the board’s serial port and start streaming if the board is idle.
+
+**External resources** · [Cyton packet format](https://docs.openbci.com/Cyton/CytonDataFormat/) · [OpenBCI products](https://openbci.com/)
 
 <details>
 <summary>Supported formats and testing limits</summary>
@@ -12,6 +14,8 @@
 OpenBCI Cyton serial → worker decoder
 
 Native packets, start policy and common EEG implemented. Physical board/firmware acceptance pending.
+
+[Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 </details>
 
@@ -350,3 +354,5 @@ type Listener = ReturnType<Device['subscribe']>;
 type Recorder = ReturnType<Device['record']>;
 type NextBatch = Awaited<ReturnType<Recorder['getBatch']>>;
 ~~~
+
+[Back to EEG and brain interfaces](../README.md#eeg-and-brain-interfaces) · [Device API](../../../docs/api/API.md) · [All guides](../../../docs/README.md)

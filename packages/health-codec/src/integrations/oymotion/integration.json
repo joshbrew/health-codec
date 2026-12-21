@@ -5,6 +5,9 @@
   "kind": "integration",
   "guide": "../../../docs/motion/OYMOTION.md",
   "quickStart": {"task":"Collect muscle signals from a gForce armband","needs":"Use the matching BrainFlow profile. Its discovery mode chooses the first available device."},
+  "resources": {
+    "BrainFlow boards": "https://brainflow.readthedocs.io/en/stable/SupportedBoards.html#oymotion"
+  },
   "routes": [
     {
       "kind": "native",

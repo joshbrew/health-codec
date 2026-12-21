@@ -5,6 +5,9 @@
   "kind": "integration",
   "guide": "../../../docs/haptics/MANUS.md",
   "quickStart": {"task":"Inspect connected gloves and read hand movement","needs":"Start the MANUS runtime and choose the glove through its SDK or the companion host."},
+  "resources": {
+    "MANUS SDK": "https://docs.manus-meta.com/3.2.0/Plugins/SDK/getting%20started/"
+  },
   "routes": [
     {
       "kind": "codec",

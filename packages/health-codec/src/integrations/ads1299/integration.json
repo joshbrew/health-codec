@@ -5,6 +5,10 @@
   "kind": "integration",
   "guide": "../../../docs/sensors/ADS1299.md",
   "quickStart": {"task":"Turn board measurements into signed EEG channel values","needs":"Your hardware must collect complete ADS1299 transactions and pass the bytes to the decoder."},
+  "resources": {
+    "TI ADS1299": "https://www.ti.com/product/ADS1299",
+    "Datasheet": "https://www.ti.com/lit/ds/symlink/ads1299.pdf"
+  },
   "routes": [
     {
       "kind": "codec",

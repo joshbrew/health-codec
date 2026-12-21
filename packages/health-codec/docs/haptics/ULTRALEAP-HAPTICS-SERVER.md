@@ -1,5 +1,9 @@
 # Ultraleap HDK-REC192 server monitoring
 
+<!-- guide navigation -->
+[All guides](../README.md) · [Drivers](../../src/integrations/README.md) · [Examples](../../examples/README.md) · [API reference](../api/API.md)
+<!-- end guide navigation -->
+
 `ultraleapHapticsServerModule` registers one host-selected HDK-REC192 with the shared authenticated HTTP or WebSocket service. The registry pins SDK 4.1.1 for Windows x64, the interpreter and library paths, device identity, and read limits. Python and the vendor SDK remain host-supplied. An explicit SDK mock selection is also supported. STRATOS Explore and Inspire require separate SDK 2 access.
 
 ```js

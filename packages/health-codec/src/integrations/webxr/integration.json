@@ -5,6 +5,9 @@
   "kind": "integration",
   "guide": "../../../docs/haptics/WEBXR.md",
   "quickStart": {"task":"Check which feedback effects an XR controller offers","needs":"Start an XR session in the browser and pass the selected input source and its actuator."},
+  "resources": {
+    "WebXR gamepads": "https://github.com/immersive-web/webxr-gamepads-module/blob/f620e6c7b335ed9da2bf18735b0ff1b763752cf7/index.bs"
+  },
   "routes": [
     {
       "kind": "native",

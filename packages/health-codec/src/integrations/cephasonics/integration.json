@@ -5,6 +5,9 @@
   "kind": "integration",
   "guide": "../../../docs/imaging/CEPHASONICS.md",
   "quickStart": {"task":"Unpack ultrasound samples from a CHCAP12 capture","needs":"Supply a supported packed 12-bit payload. Direct scanner access requires a separate SDK."},
+  "resources": {
+    "SUPRA reader": "https://github.com/IFL-CAMP/supra/blob/d960f9d344a60430ef2c24e62f67ac7331e092e1/src/SupraLib/InputOutput/UsIntCephasonicsCc.cu"
+  },
   "access": {
     "kind": "decoder",
     "description": "Pure pinned SUPRA-observed64-channel CHCAP12 payload decode only. Direct CuSDK/US-Server connection requires exact approved SDK headers/server schema;no device lifecycle or network ABI is guessed."

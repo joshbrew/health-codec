@@ -5,6 +5,9 @@
   "kind": "integration",
   "guide": "../../../docs/health-services/WAHOO.md",
   "quickStart": {"task":"List finished workouts and retrieve their recorded files","needs":"Connect the user’s Wahoo account and check that the app can access the requested files."},
+  "resources": {
+    "Wahoo Cloud API": "https://developers.wahooligan.com/cloud"
+  },
   "routes": [
     {
       "kind": "cloud",

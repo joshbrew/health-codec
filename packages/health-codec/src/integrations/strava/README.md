@@ -2,9 +2,11 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#health-records-and-fitness-services) · [API reference and types](#api-reference-and-types) · [Guide](../../../docs/health-services/STRAVA.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
+[All drivers](../README.md) / [Health records and fitness services](../README.md#health-records-and-fitness-services) · [Detailed guide](../../../docs/health-services/STRAVA.md) · [API reference and types](#api-reference-and-types)
 
 **Inspect your own activity and its recorded samples.** Use a signed-in athlete’s account for the requested activity. The reader handles requests on demand.
+
+**External resources** · [Register an app](https://www.strava.com/settings/api) · [Authentication](https://developers.strava.com/docs/authentication/) · [Rate limits](https://developers.strava.com/docs/rate-limits/)
 
 <details>
 <summary>Supported formats and testing limits</summary>
@@ -12,6 +14,8 @@
 Transient own-account REST/streams and explicit events
 
 Typed native/OAuth/signature fixtures checked. Live app/policy acceptance required. Durable aggregator polling is excluded.
+
+[Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 </details>
 
@@ -468,3 +472,5 @@ type Readings = import('health-codec/api').HealthBatchResult<
 
 type Native = Device['api'];
 ~~~
+
+[Back to Health records and fitness services](../README.md#health-records-and-fitness-services) · [Device API](../../../docs/api/API.md) · [All guides](../../../docs/README.md)

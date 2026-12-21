@@ -5,6 +5,9 @@
   "kind": "integration",
   "guide": "../../../docs/health-services/RIDEWITHGPS.md",
   "quickStart": {"task":"Inspect a ride and its saved sensor readings","needs":"Use a permitted Ride with GPS account or a supported activity export."},
+  "resources": {
+    "Ride with GPS API": "https://ridewithgps.com/api/v1/openapi.yaml"
+  },
   "routes": [
     {
       "kind": "cloud",

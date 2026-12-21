@@ -1,8 +1,23 @@
 # CN9.03 common/native feed and result references
 
+<!-- guide navigation -->
+[All guides](../README.md) · [Drivers](../../src/integrations/README.md) · [Examples](../../examples/README.md) · [API reference](../api/API.md)
+
+<details>
+<summary>On this page</summary>
+
+- [Common workflow](#common-workflow)
+- [Authorized serial or direct receiver](#authorized-serial-or-direct-receiver)
+- [TCP and worker HTTP](#tcp-and-worker-http)
+- [Result-reference views](#result-reference-views)
+- [Source and focused verification](#source-and-focused-verification)
+
+</details>
+<!-- end guide navigation -->
+
 <img src="../../assets/icons/astm.svg" width="28" height="28" alt="ASTM laboratory protocol">
 
-Selected CN9.03 software **3/3 complete**; the step2 implementation adds familiar device handles, owned serial/accepted TCP reception and typed result-reference views. [Source/field guide](SYSMEX-CN.md) · [feed audit](../../evidence/audits/sysmex-cn-feed-audit.json) · [reference facts](../../src/integrations/sysmex-cn/references.json) · [shared ASTM lifecycle](ASTM.md). [Final model/resource review](SYSMEX-CN-AUDIT.md) is complete; physical/site acceptance remains priority1,last.
+Selected CN9.03 software **3/3 complete**; the step 2 implementation adds familiar device handles, owned serial/accepted TCP reception and typed result-reference views. [Source/field guide](SYSMEX-CN.md) · [feed audit](../../evidence/audits/sysmex-cn-feed-audit.json) · [reference facts](../../src/integrations/sysmex-cn/references.json) · [shared ASTM lifecycle](ASTM.md). [Final model/resource review](SYSMEX-CN-AUDIT.md) is complete; physical/site acceptance remains priority 1, last.
 
 ## Common workflow
 
@@ -66,9 +81,9 @@ import { openSerialBytePort } from 'health-codec/local/serial-port';
 
 The host obtains permissions and selects the port. Match actual site UART/IPU/cable settings; 9600/8N1 is one documented choice, not automatic discovery. A passive mirror never writes. A direct host receiver uses `mode: 'receiver'` and the required awaited `acceptFrame(frame, context)` callback. Returning true explicitly authorizes ACK after the host's chosen storage/capacity policy; it does not mean durable or clinical acceptance unless that policy establishes it. `allowSession` and `onProtocol` expose the canonical session decision and protocol observation callbacks. Frame duplication/rejection, raw bytes and cancellation stay on the shared ASTM engine.
 
-The selected frame-text ceiling is 63,993 bytes (64,000 including seven framing bytes), from PDF19. The IPU documents one record per final/intermediate frame series; the shared software parser also tolerates coalesced application records without inferring that they are device-conformant output. Whole setup/read time defaults to 15,000ms (maximum300,000); cleanup defaults to2,000ms (maximum30,000). These are bounded host-operation budgets, not an assertion of all native timing behavior. Shared frame/message/record/native-byte limits can be narrowed explicitly. No report or transport queue is created per assay.
+The selected frame-text ceiling is 63,993 bytes (64,000 including seven framing bytes), from PDF19. The IPU documents one record per final/intermediate frame series; the shared software parser also tolerates coalesced application records without inferring that they are device-conformant output. Whole setup/read time defaults to 15,000 ms (maximum 300,000); cleanup defaults to 2,000 ms (maximum 30,000). These are bounded host-operation budgets, not an assertion of all native timing behavior. Shared frame/message/record/native-byte limits can be narrowed explicitly. No report or transport queue is created per assay.
 
-Native unexpected octets and fields remain available. In particular, the source lists forbidden text octets, including0xFF; preserving an unexpected byte for inspection does not certify that a packet conforms to the manufacturer's specification. No encoding, unit, numeric or source-clock normalization is performed.
+Native unexpected octets and fields remain available. In particular, the source lists forbidden text octets, including 0xFF; preserving an unexpected byte for inspection does not certify that a packet conforms to the manufacturer's specification. No encoding, unit, numeric or source-clock normalization is performed.
 
 ## TCP and worker HTTP
 
@@ -114,7 +129,7 @@ This requires only core plus the optional Node package and built-in network/work
 
 | Kind | Coverage and selection |
 | --- | --- |
-| `default-assay` | 146 default code/name pairs:134 coagulation and12 immuno. **Both** code and name must match. Immuno references require CN-3500/CN-6500; concrete model types exclude these for CN-3000/CN-6000. |
+| `default-assay` | 146 default code/name pairs:134 coagulation and 12 immuno. **Both** code and name must match. Immuno references require CN-3500/CN-6500; concrete model types exclude these for CN-3000/CN-6000. |
 | `platelet-evaluation` | Twenty exact `~` labels, with literal unit/format/scope metadata. APAL/CPAL codes may be present or absent. |
 | `mda-reference` | `Testr`, `SCr`, `SR`. Native masks, validation/completion times remain unchanged. SR's US-destination omission is documented, not inferred or enforced from a header. |
 | `image-reference` | Normal, Average, MDA, Mixing, Delayed Mixing, Platelet, Superimpose. Exact escaped R4 string; no fetch or curve samples. |
@@ -139,6 +154,6 @@ These six-character formats preserve spaces and decimal position when masked. `~
 
 ## Source and focused verification
 
-The source pin is the [CN9.03 manual](SYSMEX-CN.md#source-and-checks), SHA256 `57675720a29025d367a4296998fd8c429bd4974e63d5c1960fe52279b74f904f`. Evaluation tables are PDF58–62; MDA56–58; image/mixing65–74; default result tables153–154/156. Ninety native-text assay rows and all twenty evaluation units are independently compared against PDF coordinates;56 scanned table rows were transcribed and visually reviewed. The factual JSON and generated literal types are shipped; the manufacturer PDF/vendor runtime is not.
+The source pin is the [CN9.03 manual](SYSMEX-CN.md#source-and-checks), SHA256 `57675720a29025d367a4296998fd8c429bd4974e63d5c1960fe52279b74f904f`. Evaluation tables are PDF58–62; MDA56–58; image/mixing65–74; default result tables153–154/156. Ninety native-text assay rows and all twenty evaluation units are independently compared against PDF coordinates; 56 scanned table rows were transcribed and visually reviewed. The factual JSON and generated literal types are shipped; the manufacturer PDF/vendor runtime is not.
 
-Focused validation covers14 new core tests,2 new Node tests, the previous133 core and24 Node checks, strict core/native socket types, authorized Web Serial simulation, actual stop-and-wait TCP/IPU→worker→authenticated HTTP, an actual browser module worker, and fresh offline core-only/core+Node installs. The parser-only browser bundle drops reference catalogs, live transports, other profiles and backends. The [final resource/long-window/model audit](SYSMEX-CN-AUDIT.md) is complete. Physical matching firmware, radio/serial/network/site and clinical acceptance remain deferred.
+Focused validation covers14 new core tests, 2 new Node tests, the previous133 core and 24 Node checks, strict core/native socket types, authorized Web Serial simulation, actual stop-and-wait TCP/IPU→worker→authenticated HTTP, an actual browser module worker, and fresh offline core-only/core+Node installs. The parser-only browser bundle drops reference catalogs, live transports, other profiles and backends. The [final resource/long-window/model audit](SYSMEX-CN-AUDIT.md) is complete. Physical matching firmware, radio/serial/network/site and clinical acceptance remain deferred.

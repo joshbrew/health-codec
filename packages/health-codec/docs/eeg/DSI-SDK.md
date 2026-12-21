@@ -1,7 +1,11 @@
 # Wearable Sensing DSI SDK: declarations and runtime probe
 
+<!-- guide navigation -->
+[All guides](../README.md) · [Drivers](../../src/integrations/README.md) · [Examples](../../examples/README.md) · [API reference](../api/API.md)
+<!-- end guide navigation -->
+
 The selected public C1.13.1 DSI baseline is **3/3 steps complete**. This guide covers the separate
-version/export inventory,which opens no serial port or headset.
+version/export inventory, which opens no serial port or headset.
 [Direct C acquisition](DSI-NATIVE.md) now supplies full native channel/source
 data and familiar typed electrical getters. [LSL](DSI.md) remains separate.
 
@@ -113,8 +117,8 @@ The selected direct baseline steps are:
    callback packet times and original doubles, bounded ownership, familiar
    selected electrical getters and concrete `.api.connection()` tools.
 3. **Done:** [idle native controls/impedance/status/logs and final audit](DSI-MANAGEMENT.md),
-   including recording/export boundaries and all115 declaration dispositions.
-   90effective bindings are selected;25 explicit exclusions remain outside this baseline.
+   including recording/export boundaries and all 115 declaration dispositions.
+   90effective bindings are selected; 25 explicit exclusions remain outside this baseline.
 
 TCP framing, current runtime headers/optional features, optical/fNIRS schemas,
 recording formats and any unspecified fields retain their own access or schema

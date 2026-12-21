@@ -1,6 +1,9 @@
 {
   "schemaVersion":1,"id":"oppo","name":"OPPO / OHealth / HeyTap Health","kind":"integration","guide":"../../../docs/wearables/OPPO.md",
   "quickStart": {"task":"Read sleep and activity that the watch app saved on the phone","needs":"Use the phone store and source app IDs for your OHealth installation. Available records vary by region."},
+  "resources": {
+    "OHealth app": "https://apps.apple.com/nz/app/ohealth/id1508479031"
+  },
   "routes":[
     {"kind":"native-history","status":"Explicit observed-publisher/type profile over canonical Health Connect/HealthKit pages. iOS developer listing describes steps written and calories read;other published native records require observation. No all-model sharing matrix or live acceptance.","sources":["device.ts","types.ts","source.json"],"entrypoints":["health-codec/local/oppo"]},
     {"kind":"native","status":"Selected documented global Wear OS Watch X/X2/X2 Mini/X3 models use the existing isolated foreground companion/SensorManager route. No inherited China/S/Free/Band/Wear OS2 or private tracker compatibility.","sources":["source.json","../wear-os/device.ts","../../../docs/wearables/OPPO.md"],"entrypoints":["health-codec/local/wear","health-codec/local/wear/device"]},

@@ -5,6 +5,9 @@
   "kind": "integration",
   "guide": "../../../docs/sensors/MOVESENSE.md",
   "quickStart": {"task":"Collect live measurements or open a saved sensor recording","needs":"Use a compatible Bluetooth sensor for live data or provide a supported recording for replay."},
+  "resources": {
+    "Movesense GATT guide": "https://www.movesense.com/docs/esw/gatt_sensordata_protocol/"
+  },
   "routes": [
     {
       "kind": "bluetooth",

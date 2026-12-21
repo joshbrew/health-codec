@@ -5,6 +5,9 @@
   "kind": "integration",
   "guide": "../../../docs/eeg/BRAINACCESS.md",
   "quickStart": {"task":"Read EEG and movement from a BrainAccess session","needs":"Use a running LSL publisher or supply the compatible BrainAccess SDK on the host."},
+  "resources": {
+    "BrainAccess docs": "https://www.brainaccess.ai/documentation/mobile-app-docs/1.0.0/lsl.html"
+  },
   "routes": [
     {
       "kind": "codec",

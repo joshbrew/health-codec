@@ -1,5 +1,9 @@
 # Zepp model and setup boundaries
 
+<!-- guide navigation -->
+[All guides](../README.md) · [Drivers](../../src/integrations/README.md) · [Examples](../../examples/README.md) · [API reference](../api/API.md)
+<!-- end guide navigation -->
+
 The selected public software review is complete at **3/3**. The family remains **partial/gated**: working watch/Google and standard Strap software do not establish every product's radio, sensor history, firmware or account compatibility. The [machine observations](../../src/integrations/zepp/final-source.json) record those boundaries; the [final audit](../../evidence/audits/zepp-final-audit.json) records checks and remaining gates.
 
 | Route | Implemented software | Remaining boundary |
@@ -28,4 +32,4 @@ The permission page handles both an immediate authorized result and the asynchro
 
 Zepp's public start/stop docs and installed SDK typedefs disagree about the immediate result type: their descriptions/error tables specify numeric zero success, while `Result` is typed boolean. The app follows the documented zero/error-code contract and uses the documented boolean `complete_func.result`; it does not silently reinterpret a boolean immediate result as success. Exact SDK/firmware behavior is a physical acceptance item. [Permission request](https://docs.zepp.com/docs/reference/device-app-api/newAPI/app/requestPermission/), [query](https://docs.zepp.com/docs/reference/device-app-api/newAPI/app/queryPermission/), [stop](https://docs.zepp.com/docs/reference/device-app-api/newAPI/app-service/stop/).
 
-Physical acceptance remains priority1, last: watch firmware/API and permissions, background/ordinary watch-face behavior, restart/service replacement, battery/delivery gaps, BLE/mobile reconnect, selected-field delivery, actual Google account/ACL/recipient/public access and real Strap GATT fields. The simulator remains paused. Research/access gates are recorded rather than treating absent protocols or approvals as implemented features.
+Physical acceptance remains priority 1, last: watch firmware/API and permissions, background/ordinary watch-face behavior, restart/service replacement, battery/delivery gaps, BLE/mobile reconnect, selected-field delivery, actual Google account/ACL/recipient/public access and real Strap GATT fields. The simulator remains paused. Research/access gates are recorded rather than treating absent protocols or approvals as implemented features.

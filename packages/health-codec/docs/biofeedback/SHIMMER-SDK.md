@@ -1,5 +1,19 @@
 # Shimmer3/3R direct SDK adapter
 
+<!-- guide navigation -->
+[All guides](../README.md) · [Drivers](../../src/integrations/README.md) · [Examples](../../examples/README.md) · [API reference](../api/API.md)
+
+<details>
+<summary>On this page</summary>
+
+- [Minimal setup](#minimal-setup)
+- [Data, types and native controls](#data-types-and-native-controls)
+- [Lifecycle and bounded work](#lifecycle-and-bounded-work)
+- [Validation and source pin](#validation-and-source-pin)
+
+</details>
+<!-- end guide navigation -->
+
 `health-codec/local/shimmer` interoperates with a host-supplied official Shimmer
 browser SDK and its selected transport. This preserves data that the separate
 [BrainFlow Shimmer3 route](SHIMMER.md) omits. It is a new adapter, with no vendor
@@ -127,7 +141,7 @@ and drain without a hardware ACK. Rejected stops record `failed` and disconnect.
 Each emitted frame is copied once because SDK buffers may be reused.
 `maxBatchBytes` defaults to 1 MiB (max 16 MiB), also bounding unresolved callback
 credit bytes; maximum 64 pending batches is an additional cap. Common buffers
-independently default to four batches/1MiB via `maxBufferedReadings` and
+independently default to four batches/1 MiB via `maxBufferedReadings` and
 `maxBufferedBytes`. Frame limits are 256 decoded fields, 4096 raw bytes,
 depth 12 / 16384 snapshot nodes; inquiry snapshots are bounded to 256 KiB.
 Overflow fails visibly and releases the client without silent ring replacement.

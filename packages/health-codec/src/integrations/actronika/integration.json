@@ -5,6 +5,9 @@
   "kind": "integration",
   "guide": "../../../docs/haptics/ACTRONIKA.md",
   "quickStart": {"task":"Check the vest status and receive playback events","needs":"Provide a connection to the Skinetic host that controls the vest."},
+  "resources": {
+    "Skinetic example": "https://gitlab.com/skinetic/examples/mod-template/-/blob/128ecff0e2437643dcf7293338ac7d73970f402e/Skinetic/SkineticSDK.cs"
+  },
   "routes": [
     {
       "kind": "codec",

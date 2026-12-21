@@ -5,6 +5,9 @@
   "kind": "integration",
   "guide": "../../../docs/eeg/NEUROSITY.md",
   "quickStart": {"task":"Collect EEG and headset events from a Crown or Notion","needs":"Sign in through the Neurosity SDK and select a headset. A separate BrainFlow example covers the Crown."},
+  "resources": {
+    "Neurosity streaming API": "https://docs.neurosity.co/docs/api/streaming/"
+  },
   "routes": [
     {
       "kind": "native",

@@ -5,6 +5,9 @@
   "kind": "integration",
   "guide": "../../../docs/haptics/GAMEPAD.md",
   "quickStart": {"task":"Check whether a controller can rumble","needs":"Connect a gamepad and press a button so the browser can see it. Choose an effect the controller reports."},
+  "resources": {
+    "Gamepad specification": "https://github.com/w3c/gamepad/blob/81ad0752c4dd06011722b158314eef68cbc2460d/index.html"
+  },
   "routes": [
     {
       "kind": "native",

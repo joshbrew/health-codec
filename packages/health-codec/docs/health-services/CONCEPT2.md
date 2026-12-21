@@ -1,5 +1,27 @@
 # Concept2 Logbook
 
+<!-- guide navigation -->
+[All guides](../README.md) · [Drivers](../../src/integrations/README.md) · [Examples](../../examples/README.md) · [API reference](../api/API.md)
+
+**Driver setup** · [concept2](../../src/integrations/concept2/README.md)
+
+**External resources** · [Developer portal](https://log.concept2.com/developers/home)
+
+<details>
+<summary>On this page</summary>
+
+- [Access and setup](#access-and-setup)
+- [OAuth, read capabilities and refresh](#oauth-read-capabilities-and-refresh)
+- [Every read method](#every-read-method)
+- [Scheduled branches and native data semantics](#scheduled-branches-and-native-data-semantics)
+- [Incremental polling, bounds and missing data](#incremental-polling-bounds-and-missing-data)
+- [Targeted rechecks and untrusted callbacks](#targeted-rechecks-and-untrusted-callbacks)
+- [Files and public catalogs](#files-and-public-catalogs)
+- [Disconnect, exclusions and validation](#disconnect-exclusions-and-validation)
+
+</details>
+<!-- end guide navigation -->
+
 Reviewed **2026-10-21**. Independent `health-codec/cloud/concept2` implementation,
 zero third-party runtime dependencies. All **11 published data GETs** are covered:
 four private JSON routes, one CSV/FIT/TCX export route and six public challenge/event

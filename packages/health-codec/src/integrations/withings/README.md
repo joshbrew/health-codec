@@ -2,9 +2,11 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#health-records-and-fitness-services) · [API reference and types](#api-reference-and-types) · [Guide](../../../docs/health-services/WITHINGS.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
+[All drivers](../README.md) / [Health records and fitness services](../README.md#health-records-and-fitness-services) · [Detailed guide](../../../docs/health-services/WITHINGS.md) · [API reference and types](#api-reference-and-types)
 
 **Sync scale, blood pressure and other account records.** Register the server app, connect a Withings account and choose where to save sync progress.
+
+**External resources** · [Withings API](https://developer.withings.com/api-reference/) · [Integration guide](https://developer.withings.com/developer-guide/v3/integration-guide/public-health-data-api/data-api/all-available-health-data/)
 
 <details>
 <summary>Supported formats and testing limits</summary>
@@ -12,6 +14,8 @@
 Cloud OAuth/REST, raw/history/log records and subscriptions
 
 Native read/poll/storage fixtures checked. Live account, scopes, subscription and device acceptance pending.
+
+[Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 </details>
 
@@ -446,10 +450,10 @@ but are data timestamps, not invented proof of delivery freshness.
 
 | Log metric | Categories and access |
 | --- | --- |
-| `events-metrics` | 1,2,4,54,55,58,61,62,63; `user.metrics` |
-| `events-activity` | 16,44; `user.activity` |
+| `events-metrics` | 1, 2, 4, 54, 55, 58, 61, 62, 63; `user.metrics` |
+| `events-activity` | 16, 44; `user.activity` |
 | `events-account` | 46 with update/delete/unlink action; `user.info` |
-| `events-sleep` | 50,51,52 bed/inflation events; 98,99,100 Live Sync events; `user.sleepevents` |
+| `events-sleep` | 50, 51, 52 bed/inflation events; 98, 99,100 Live Sync events; `user.sleepevents` |
 | `events-survey` | 60 answers event; `user.data`, partner answer route enabled |
 
 Read these with ordinary authorized `cloud.read({ ..., metric: 'events-sleep' })`.
@@ -563,3 +567,5 @@ type Store = Awaited<ReturnType<typeof createNodeCloudStore>>;
 
 type Page = Awaited<ReturnType<Cloud['read']>>;
 ~~~
+
+[Back to Health records and fitness services](../README.md#health-records-and-fitness-services) · [Device API](../../../docs/api/API.md) · [All guides](../../../docs/README.md)

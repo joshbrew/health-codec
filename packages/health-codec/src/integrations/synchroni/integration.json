@@ -5,6 +5,10 @@
   "kind": "integration",
   "guide": "../../../docs/eeg/SYNCHRONI.md",
   "quickStart": {"task":"Read electrical signals from a supported Synchroni board","needs":"Match the BrainFlow profile and Bluetooth identifier to your exact board."},
+  "resources": {
+    "BrainFlow boards": "https://brainflow.readthedocs.io/en/stable/SupportedBoards.html",
+    "Board implementation": "https://github.com/brainflow-dev/brainflow/blob/7994b54b4ee23898456d96446dc7e51ebfa18840/src/board_controller/synchroni/synchroni_board.cpp"
+  },
   "routes": [
     {
       "kind": "native",

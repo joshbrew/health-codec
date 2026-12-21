@@ -2,9 +2,11 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#haptics-and-input-devices) · [API reference and types](#api-reference-and-types) · [Guide](../../../docs/haptics/CAPACITOR-HAPTICS.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
+[All drivers](../README.md) / [Haptics and input devices](../README.md#haptics-and-input-devices) · [Detailed guide](../../../docs/haptics/CAPACITOR-HAPTICS.md) · [API reference and types](#api-reference-and-types)
 
 **Add feedback to a button in a mobile app.** Install the Capacitor Haptics plugin, sync the native app and pass the plugin instance.
+
+**External resources** · [Capacitor Haptics plugin](https://github.com/ionic-team/capacitor-haptics/blob/bfa03b7169071242875fff188866c6d7aa7dc32b/src/definitions.ts)
 
 <details>
 <summary>Supported formats and testing limits</summary>
@@ -12,6 +14,8 @@
 Explicit Capacitor plugin → six audited native APIs
 
 Published SDK/type and synthetic lifecycle checks. Host native build and physical output pending.
+
+[Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 </details>
 
@@ -137,24 +141,24 @@ if (r.status === 'ok') console.log(r.data.outcome, r.data.raw); // Native acknow
 await feedback.disconnect();
 ```
 
-In the host Capacitor app,install the plugin matching the host major version and run its usual native synchronization (`npm install @capacitor/haptics@8.0.2`,then `npx cap sync`). The reviewed package peers on Capacitor core8+,its Swift package declares iOS15+,and its Android manifest declares `android.permission.VIBRATE`. Native app builds/deployment remain the host's workflow. The development proof used core8.0.0 and haptics8.0.2;these are not health-codec dependencies or automatically downloaded components.
+In the host Capacitor app, install the plugin matching the host major version and run its usual native synchronization (`npm install @capacitor/haptics@8.0.2`, then `npx cap sync`). The reviewed package peers on Capacitor core8+, its Swift package declares iOS15+, and its Android manifest declares `android.permission.VIBRATE`. Native app builds/deployment remain the host's workflow. The development proof used core8.0.0 and haptics8.0.2; these are not health-codec dependencies or automatically downloaded components.
 
-An already imported plugin can be passed directly as `{plugin:Haptics,...}`. Alternatively omit both sources and use `start({plugin:Haptics})` after setup guidance. Exactly one configured/setup source is allowed. Registration performs no plugin import,enumeration,native method call or listener installation. Capture uses the original plugin receiver and tolerates Capacitor's dynamically generated method wrappers.
+An already imported plugin can be passed directly as `{plugin:Haptics,...}`. Alternatively omit both sources and use `start({plugin:Haptics})` after setup guidance. Exactly one configured/setup source is allowed. Registration performs no plugin import, enumeration, native method call or listener installation. Capture uses the original plugin receiver and tolerates Capacitor's dynamically generated method wrappers.
 
-**Lazy providers return the module object.** Capacitor core's proxy fabricates method wrappers even for `then`;returning `Haptics` directly from an async provider can make promise assimilation invoke a nonexistent plugin method and hang. Use `loadPlugin:()=>import('@capacitor/haptics')`,not an async function returning its `Haptics` export. The module-box signature is typed and the published-proxy browser proof covers this behavior. Loader abort/deadline fences late results before ownership or native commands.
+**Lazy providers return the module object.** Capacitor core's proxy fabricates method wrappers even for `then`; returning `Haptics` directly from an async provider can make promise assimilation invoke a nonexistent plugin method and hang. Use `loadPlugin:()=>import('@capacitor/haptics')`, not an async function returning its `Haptics` export. The module-box signature is typed and the published-proxy browser proof covers this behavior. Loader abort/deadline fences late results before ownership or native commands.
 
 ## All native methods and expected I/O
 
 | Owned workflow | Native method | Input/default | Expected output and meaning |
-|---|---|---|---|
-| `command('play',{kind:'impact',...})` | `impact(options?)` | Exact `HEAVY`,`MEDIUM`,`LIGHT`;omission keeps native HEAVY default | SDK declares `Promise<void>`;fulfilled acknowledgement is not physical completion |
-| `command('play',{kind:'notification',...})` | `notification(options?)` | Exact `SUCCESS`,`WARNING`,`ERROR`;omission keeps native SUCCESS default | Same acknowledgement semantics |
-| `command('play',{kind:'vibrate',...})` | `vibrate(options?)` | Positive integer `duration` milliseconds;omission keeps native300ms | Same acknowledgement semantics;native timing/fallbacks depend on platform |
-| `command('selectionStart')` | `selectionStart()` | No arguments;prepare selection interaction | Acknowledges preparation only |
-| `command('selectionChanged')` | `selectionChanged()` | Requires an acknowledged owned start | Requests selection feedback;not an arbitrary waveform API |
-| `command('selectionEnd')` | `selectionEnd()` | No arguments | Ends selection state/generator;does not cancel other output |
+| --- | --- | --- | --- |
+| `command('play',{kind:'impact',...})` | `impact(options?)` | Exact `HEAVY`, `MEDIUM`, `LIGHT`; omission keeps native HEAVY default | SDK declares `Promise<void>`; fulfilled acknowledgement is not physical completion |
+| `command('play',{kind:'notification',...})` | `notification(options?)` | Exact `SUCCESS`, `WARNING`, `ERROR`; omission keeps native SUCCESS default | Same acknowledgement semantics |
+| `command('play',{kind:'vibrate',...})` | `vibrate(options?)` | Positive integer `duration` milliseconds; omission keeps native 300 ms | Same acknowledgement semantics; native timing/fallbacks depend on platform |
+| `command('selectionStart')` | `selectionStart()` | No arguments; prepare selection interaction | Acknowledges preparation only |
+| `command('selectionChanged')` | `selectionChanged()` | Requires an acknowledged owned start | Requests selection feedback; not an arbitrary waveform API |
+| `command('selectionEnd')` | `selectionEnd()` | No arguments | Ends selection state/generator; does not cancel other output |
 
-Options and acknowledgements are retained without enum/unit conversion or JSON cloning. An omitted options field stays absent in the owned request. Supplied option objects are immutable own-data copies;unknown fields,accessors,invalid enums,noninteger durations and budget violations reject before dispatch. Zero duration is rejected on the owned route. Requests do not acquire extra amplitude,pattern,frequency or physical-dose fields that the plugin does not expose.
+Options and acknowledgements are retained without enum/unit conversion or JSON cloning. An omitted options field stays absent in the owned request. Supplied option objects are immutable own-data copies; unknown fields, accessors, invalid enums, noninteger durations and budget violations reject before dispatch. Zero duration is rejected on the owned route. Requests do not acquire extra amplitude, pattern, frequency or physical-dose fields that the plugin does not expose.
 
 ```ts
 await feedback.command('selectionStart');
@@ -170,37 +174,37 @@ await feedback.command('play', {
 });
 ```
 
-SDK typings declare void. Native bridge paths can deliver empty acknowledgement objects/null;`raw` keeps the actual fulfilled payload and the concrete plugin method's expected return type remains available in hints. `outcome:'resolved'` describes promise fulfillment only. The web SDK discards the underlying `navigator.vibrate` boolean;the adapter cannot recover it or infer hardware/enabled state. Native iOS methods queue UI work and resolve before that queued work necessarily executes.
+SDK typings declare void. Native bridge paths can deliver empty acknowledgement objects/null; `raw` keeps the actual fulfilled payload and the concrete plugin method's expected return type remains available in hints. `outcome:'resolved'` describes promise fulfillment only. The web SDK discards the underlying `navigator.vibrate` boolean; the adapter cannot recover it or infer hardware/enabled state. Native iOS methods queue UI work and resolve before that queued work necessarily executes.
 
 ## Physical stop and platform differences
 
-The plugin has **no physical-stop API**. There is no owned `.stop()` or common `command('stop')` alias. Selection end is a resource/control operation,not cancellation of impact,notification or vibration. Closing an adapter fences future library commands and cleans owned selection;it does not claim to stop output already requested.
+The plugin has **no physical-stop API**. There is no owned `.stop()` or common `command('stop')` alias. Selection end is a resource/control operation, not cancellation of impact, notification or vibration. Closing an adapter fences future library commands and cleans owned selection; it does not claim to stop output already requested.
 
-Never use `vibrate({duration:0})` as cancellation through this plugin. The pinned web code uses `duration || 300`,so zero requests300ms. Android's one-shot API requires a positive duration;the iOS implementation may fall back to system vibration. The actual published web proof records the300ms request under interception. For browser-native cancellation with different semantics,use the separately selected [Web Vibration route](../../../docs/haptics/WEB-VIBRATION.md).
+Never use `vibrate({duration:0})` as cancellation through this plugin. The pinned web code uses `duration || 300`, so zero requests300 ms. Android's one-shot API requires a positive duration; the iOS implementation may fall back to system vibration. The actual published web proof records the 300 ms request under interception. For browser-native cancellation with different semantics, use the separately selected [Web Vibration route](../../../docs/haptics/WEB-VIBRATION.md).
 
-The pinned web mappings are impact LIGHT20/MEDIUM43/HEAVY61ms;notification SUCCESS[35,65,21],WARNING[30,40,30,50,60],ERROR[27,45,50];selectionChanged[70] only while selection is started. These are implementation requests,not measured output or a cross-platform stimulus definition. The iOS/Android native implementations render through their platform primitives and can have different timing/fallbacks. Source links are in [source.json](source.json).
+The pinned web mappings are impact LIGHT20/MEDIUM43/HEAVY61 ms; notification SUCCESS[35, 65, 21], WARNING[30, 40, 30, 50, 60], ERROR[27, 45, 50]; selectionChanged[70] only while selection is started. These are implementation requests, not measured output or a cross-platform stimulus definition. The iOS/Android native implementations render through their platform primitives and can have different timing/fallbacks. Source links are in [source.json](source.json).
 
-The pinned iOS custom-duration path creates a Core Haptics engine for each vibration call. The adapter adds no loop,engine,worker or replay queue. Use the native UI/selection primitives for UI feedback and configure host pacing if appropriate. Direct Apple engine ownership/reuse is separate queued work,not an undocumented change to this plugin.
+The pinned iOS custom-duration path creates a Core Haptics engine for each vibration call. The adapter adds no loop, engine, worker or replay queue. Use the native UI/selection primitives for UI feedback and configure host pacing if appropriate. Direct Apple engine ownership/reuse is separate queued work, not an undocumented change to this plugin.
 
 ## Ownership,lifecycle and cleanup
 
-One library owner reserves the original plugin object through the shared haptics lease pool. The complete original plugin remains at `feedback.api.connection().api.plugin`;generic types preserve its extra native methods and exact I/O. `getProfile().raw` is that object,not a wire/JSON representation. Profile capability data reports unknown hardware,unsupported physical stop and no duration-completion signal. `auditedPluginVersion` records the source contract,not runtime version detection. Optional `platform` is a host label,not hardware attestation.
+One library owner reserves the original plugin object through the shared haptics lease pool. The complete original plugin remains at `feedback.api.connection().api.plugin`; generic types preserve its extra native methods and exact I/O. `getProfile().raw` is that object, not a wire/JSON representation. Profile capability data reports unknown hardware, unsupported physical stop and no duration-completion signal. `auditedPluginVersion` records the source contract, not runtime version detection. Optional `platform` is a host label, not hardware attestation.
 
-All owned native calls are serialized with busy rejection and no queue. Selection changed requires a settled owned start;repeated start is rejected until selection ends. Native dispatch reserves its slot before synchronous reentry. Optional `minOutputIntervalMs` defaults0 and rejects rapid output instead of delaying/replaying it. `maxDurationMs` defaults5000,max60000;an omitted300ms vibration also has to fit that budget. Operation/loader acknowledgements default5000ms,max60000;close/drain defaults1000ms,max10000. Timers exist only while operations,loading or cleanup are pending.
+All owned native calls are serialized with busy rejection and no queue. Selection changed requires a settled owned start; repeated start is rejected until selection ends. Native dispatch reserves its slot before synchronous reentry. Optional `minOutputIntervalMs` defaults 0 and rejects rapid output instead of delaying/replaying it. `maxDurationMs` defaults 5000, max 60000; an omitted300 ms vibration also has to fit that budget. Operation/loader acknowledgements default 5000 ms, max 60000; close/drain defaults 1000 ms, max 10000. Timers exist only while operations, loading or cleanup are pending.
 
-Available Window/document visibility and pagehide events close ownership by default. A host `lifecycle` can supply its own event targets. On mobile,also forward app-state loss using a host AbortController,for example from the independently chosen Capacitor App plugin's app-state callback. That plugin is not pulled in here. No positive output or probing pulse is used for readiness.
+Available Window/document visibility and pagehide events close ownership by default. A host `lifecycle` can supply its own event targets. On mobile, also forward app-state loss using a host AbortController, for example from the independently chosen Capacitor App plugin's app-state callback. That plugin is not pulled in here. No positive output or probing pulse is used for readiness.
 
-Close publishes one idempotent promise,removes listeners and rejects waiting wrappers. It waits for in-flight native acknowledgements before ending owned selection. A late selectionStart therefore cannot be followed by an earlier selectionEnd that already finished. If the budget expires,the plugin lease remains quarantined through late acknowledgement and selection cleanup. Failed selectionEnd or listener cleanup also retains the lease,even after its promise settles;there is no automatic retry loop. See [the shared cleanup review](../../../docs/haptics/HAPTICS.md).
+Close publishes one idempotent promise, removes listeners and rejects waiting wrappers. It waits for in-flight native acknowledgements before ending owned selection. A late selectionStart therefore cannot be followed by an earlier selectionEnd that already finished. If the budget expires, the plugin lease remains quarantined through late acknowledgement and selection cleanup. Failed selectionEnd or listener cleanup also retains the lease, even after its promise settles; there is no automatic retry loop. See [the shared cleanup review](../../../docs/haptics/HAPTICS.md).
 
-`{forced,pendingRequests,selectionEnd,selectionEndRaw,outputStop}` distinguishes software cleanup and native output. `outputStop` is `unsupported` after output was requested,otherwise `not-requested`;it never says stopped. A non-forced software close still does not cancel physical output. Native/UI queues remain owned by the SDK;draining JS acknowledgements is not a native scheduling barrier. The immutable close receipt records the deadline snapshot. `stats()` exposes live selection-end status/raw acknowledgement and lease release if cleanup finishes later. Common `.api.lastCloseResult` retains the original receipt.
+`{forced,pendingRequests,selectionEnd,selectionEndRaw,outputStop}` distinguishes software cleanup and native output. `outputStop` is `unsupported` after output was requested, otherwise `not-requested`; it never says stopped. A non-forced software close still does not cancel physical output. Native/UI queues remain owned by the SDK; draining JS acknowledgements is not a native scheduling barrier. The immutable close receipt records the deadline snapshot. `stats()` exposes live selection-end status/raw acknowledgement and lease release if cleanup finishes later. Common `.api.lastCloseResult` retains the original receipt.
 
-Direct `.api.plugin` calls bypass the adapter's lifecycle,selection bookkeeping,budgets and common command authorization. Applications own those calls and any coordination across other plugin proxies,apps or underlying physical actuators. One plugin-object lease is not global hardware exclusion. Setup/profile/output use the existing common coordinator vocabulary;no remote endpoint or alternate transport format is created. Parent haptics work retains the final server/policy audit.
+Direct `.api.plugin` calls bypass the adapter's lifecycle, selection bookkeeping, budgets and common command authorization. Applications own those calls and any coordination across other plugin proxies, apps or underlying physical actuators. One plugin-object lease is not global hardware exclusion. Setup/profile/output use the existing common coordinator vocabulary; no remote endpoint or alternate transport format is created. Parent haptics work retains the final server/policy audit.
 
 ## Verification and remaining acceptance
 
-37 focused Capacitor checks plus93 affected Gamepad/WebXR/Web Vibration regressions pass,including module boxing,all six methods,raw acknowledgements,zero rejection,serialization,late selection cleanup,quarantine,visibility/abort and authorization. Strict consumers include the actual published SDK declarations. An actual browser runs published haptics8.0.2/core8.0.0 with every vibration intercepted;native boolean false remains SDK void,and zero's300ms behavior is reproduced. Offline core-only installation verifies operation/types without an installed SDK. [Audit](../../../evidence/audits/capacitor-haptics-audit.json) records proof outputs and source/runtime hashes.
+37 focused Capacitor checks plus 93 affected Gamepad/WebXR/Web Vibration regressions pass, including module boxing, all six methods, raw acknowledgements, zero rejection, serialization, late selection cleanup, quarantine, visibility/abort and authorization. Strict consumers include the actual published SDK declarations. An actual browser runs published haptics8.0.2/core8.0.0 with every vibration intercepted; native boolean false remains SDK void, and zero's300 ms behavior is reproduced. Offline core-only installation verifies operation/types without an installed SDK. [Audit](../../../evidence/audits/capacitor-haptics-audit.json) records proof outputs and source/runtime hashes.
 
-No phone simulator,Android/iOS native build,hardware output or physical cancellation is verified by these software tests. Native build,app-state,device/platform settings,latency and output behavior remain priority1,last. Apple,Android/Wear,Windows and Meta/OpenXR remain separately queued routes.
+No phone simulator, Android/iOS native build, hardware output or physical cancellation is verified by these software tests. Native build, app-state, device/platform settings, latency and output behavior remain priority 1, last. Apple, Android/Wear, Windows and Meta/OpenXR remain separately queued routes.
 
 [Integration ownership](integration.json) · [Queue](../../../../../docs/health-codec-priority-queue.md)
 
@@ -260,3 +264,5 @@ type Original = typeof result.raw;
 type Native = Device['api'];
 type Connection = ReturnType<Native['connection']>;
 ~~~
+
+[Back to Haptics and input devices](../README.md#haptics-and-input-devices) · [Device API](../../../docs/api/API.md) · [All guides](../../../docs/README.md)

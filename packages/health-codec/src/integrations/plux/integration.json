@@ -5,6 +5,9 @@
   "kind": "integration",
   "guide": "../../../docs/biofeedback/PLUX.md",
   "quickStart": {"task":"Read a live PLUX session or replay a recording","needs":"Set up the supported PLUX SDK on the host and choose the sensors attached to each channel."},
+  "resources": {
+    "PLUX API": "https://www.downloads.plux.info/apis/PLUX-API-Python-Docs/classplux_1_1_signals_dev.html"
+  },
   "routes": [
     {
       "kind": "native",

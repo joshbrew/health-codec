@@ -2,9 +2,11 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#imaging-and-ultrasound) · [API reference and types](#api-reference-and-types) · [Guide](../../../docs/imaging/DICOMWEB.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
+[All drivers](../README.md) / [Imaging and ultrasound](../README.md#imaging-and-ultrasound) · [Detailed guide](../../../docs/imaging/DICOMWEB.md) · [API reference and types](#api-reference-and-types)
 
 **Find imaging studies and retrieve metadata, images or frames.** Use an authorized imaging archive that offers DICOMweb and start with a selected test study.
+
+**External resources** · [DICOM web services](https://dicom.nema.org/medical/dicom/current/output/chtml/part18/chapter_10.html) · [Orthanc plugin](https://orthanc.uclouvain.be/book/plugins/dicomweb.html)
 
 <details>
 <summary>Supported formats and testing limits</summary>
@@ -12,6 +14,8 @@
 QIDO/WADO metadata, instances, frames and bulk bytes
 
 Read-only protocol client and multipart/VR checks. PACS/site/vendor acceptance pending.
+
+[Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 </details>
 
@@ -188,7 +192,7 @@ The supported MIME subset uses CRLF delimiters, quoted or token boundary values,
 | Bound | Default | Maximum / behavior |
 | --- | --- | --- |
 | Active HTTP operations | 4 | 32; no hidden queue; paused readers retain their slot |
-| Token/header/metadata I/O deadline | 15s | Configurable 100ms–120s; metadata body shares the deadline |
+| Token/header/metadata I/O deadline | 15s | Configurable 100 ms–120s; metadata body shares the deadline |
 | Binary read inactivity deadline | 15s | Same setting, runs during network I/O rather than consumer processing pauses |
 | DICOM JSON response bytes | 1 MiB | 64 MiB |
 | Datasets per JSON response | 10000 | 100000 |
@@ -249,3 +253,5 @@ type Attribute = Awaited<ReturnType<typeof dicomAttribute>>;
 
 type Metadata = Awaited<ReturnType<Client['metadata']['instance']>>;
 ~~~
+
+[Back to Imaging and ultrasound](../README.md#imaging-and-ultrasound) · [Device API](../../../docs/api/API.md) · [All guides](../../../docs/README.md)

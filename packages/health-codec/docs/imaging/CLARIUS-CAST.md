@@ -1,5 +1,20 @@
 # Clarius Cast 13.1 callback acquisition
 
+<!-- guide navigation -->
+[All guides](../README.md) · [Drivers](../../src/integrations/README.md) · [Examples](../../examples/README.md) · [API reference](../api/API.md)
+
+<details>
+<summary>On this page</summary>
+
+- [Exact source/version boundary](#exact-sourceversion-boundary)
+- [Native host contract](#native-host-contract)
+- [Complete receive data](#complete-receive-data)
+- [Common methods, callbacks and flow](#common-methods-callbacks-and-flow)
+- [Validation and next work](#validation-and-next-work)
+
+</details>
+<!-- end guide navigation -->
+
 **Priority 9 / ultrasound / Clarius: selected receive/playback baseline 3/3 complete.** This route adapts a **caller-supplied native Cast 13.1 host** to familiar event, imaging and IMU getters/streams. The [optional direct SDK host](CLARIUS-NATIVE.md) is a separate Node entry with bounded native acquisition and process cleanup. No probe, SDK, Qt runtime, FFI backend, Python wrapper or network connection is opened by import or construction. [Recording reader](CLARIUS.md) · [metadata/IMU/TGC files](CLARIUS-SIDECARS.md) · [receive increment audit](../../evidence/audits/clarius-cast-receive-audit.json) · [final audit](../../evidence/audits/clarius-final-audit.json).
 
 ```js
@@ -81,11 +96,11 @@ The SDK callback never waits for that asynchronous consumer. Native pointers are
 
 | Bound | Default | Maximum / behavior |
 | --- | --- | --- |
-| Frame payload | 16MiB | 64MiB; checked before copying |
+| Frame payload | 16 MiB | 64 MiB; checked before copying |
 | Positions per image | 256 | 8192 |
-| Error UTF-8 text | 16KiB | 1MiB |
+| Error UTF-8 text | 16 KiB | 1 MiB |
 | Buffered callbacks | 4 including consumer-held | 64; overflow fails/closes |
-| Retained callback bytes | 32MiB | 64MiB; full owned payload plus conservative metadata estimate |
+| Retained callback bytes | 32 MiB | 64 MiB; full owned payload plus conservative metadata estimate |
 | Idle buffering | true | false ignores/counts data without an active reader |
 
 Image metadata is budgeted at 1024 bytes plus 128 per tagged position; other fixed events use 256 bytes and diagnostic strings use 128 plus two bytes per code unit. These are conservative accounting estimates, not exact engine heap measurements. Configuring the frame cap above the queue byte budget does not enlarge the queue. Bytes are copied only for ownership, not repeatedly transformed. Large-frame throughput still depends on the chosen native host and transport. The generic authenticated HTTP transport has independent payload limits/serialization costs; it is an integration option rather than a claim of high-throughput RF streaming.

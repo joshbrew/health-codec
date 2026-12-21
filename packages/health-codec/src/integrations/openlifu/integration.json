@@ -5,6 +5,9 @@
   "kind": "integration",
   "guide": "../../../docs/imaging/OPENLIFU-AUDIT.md",
   "quickStart": {"task":"Review focused ultrasound settings or query device status","needs":"Open a supported JSON export or supply the read-only serial connection. This integration cannot operate the emitter."},
+  "resources": {
+    "OpenLIFU SDK": "https://github.com/OpenwaterHealth/openlifu-sdk/tree/85240fce9d9712a5510423ceca77741481758295"
+  },
   "routes": [
     {
       "kind": "codec",

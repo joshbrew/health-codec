@@ -5,6 +5,10 @@
   "kind": "integration",
   "guide": "../../../docs/health-services/HEALTH-HISTORY.md",
   "quickStart": {"task":"Read sleep or other health records stored on an iPhone","needs":"Ask for HealthKit access in an iOS app. For offline use, open an Apple Health XML export."},
+  "resources": {
+    "HealthKit permissions": "https://developer.apple.com/documentation/healthkit/authorizing-access-to-health-data",
+    "HealthKit data types": "https://developer.apple.com/documentation/healthkit/data-types"
+  },
   "routes": [
     {
       "kind": "native",

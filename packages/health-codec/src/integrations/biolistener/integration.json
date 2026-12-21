@@ -5,6 +5,10 @@
   "kind": "integration",
   "guide": "../../../docs/biofeedback/BIOLISTENER.md",
   "quickStart": {"task":"Collect electrical signals and movement on a local network","needs":"Choose the local address and starting port in BrainFlow. This connection accepts the first incoming device."},
+  "resources": {
+    "BrainFlow boards": "https://brainflow.readthedocs.io/en/stable/SupportedBoards.html",
+    "Board implementation": "https://github.com/brainflow-dev/brainflow/blob/7994b54b4ee23898456d96446dc7e51ebfa18840/src/board_controller/biolistener/biolistener.cpp"
+  },
   "routes": [
     {
       "kind": "native",

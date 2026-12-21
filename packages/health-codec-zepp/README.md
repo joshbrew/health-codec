@@ -1,5 +1,7 @@
 # Health Codec · Zepp OS
 
+[All packages](../README.md) · [Device API](../health-codec/docs/api/API.md) · [Setup guide](../health-codec/src/integrations/zepp/README.md) · [Zepp OS](https://docs.zepp.com/) · [Google Drive API](https://developers.google.com/drive/api/quickstart/nodejs)
+
 Independent watch app, companion outbox and Google Drive sensor archive. **Watch → Bluetooth → Zepp phone side service → your host → Google Drive.** This data path bypasses Zepp Cloud; the Zepp companion still provides the watch transport. Google authorization and refresh tokens stay on your host.
 
 The selected software review is **3/3 complete**, with model/approval/physical limits recorded in the [setup and model matrix](../health-codec/docs/wearables/ZEPP-MODELS.md). Harvesting readiness **steps 1–5 are implemented**: durable receipts, archive/workbook rotation, persistent hosting, freshness diagnostics and Calendar reminders/reviewer notices. [Service setup, recipes and step 6 physical acceptance checklist](SERVICE.md). Ring, Strap Pro motion and another watch's API/layout are separate cases. This app does not promise automatic restart across firmware/reboot/service replacement.

@@ -5,6 +5,9 @@
   "kind": "integration",
   "guide": "../../../docs/clinical/ATELLICA.md",
   "quickStart": {"task":"Read analyzer reports from an Atellica feed","needs":"Pass incoming bytes from the supported ASTM report interface to the reader."},
+  "resources": {
+    "Siemens interface manual": "https://doclib.siemens-healthineers.com/rest/v1/view?document-id=1086358"
+  },
   "routes": [
     {
       "kind": "codec",

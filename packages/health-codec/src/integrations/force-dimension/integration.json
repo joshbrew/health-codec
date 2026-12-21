@@ -5,6 +5,9 @@
   "kind": "integration",
   "guide": "../../../docs/haptics/FORCE-DIMENSION-SERVER.md",
   "quickStart": {"task":"Read the handle’s motion, force and torque","needs":"Connect the host to the DHD runtime and select a device. This example monitors the handle."},
+  "resources": {
+    "Force Dimension SDK": "https://www.forcedimension.com/software/sdk"
+  },
   "routes": [
     {
       "kind": "native",

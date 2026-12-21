@@ -5,6 +5,9 @@
   "kind": "integration",
   "guide": "../../../docs/motion/REALSENSE.md",
   "quickStart": {"task":"Record depth, video and movement or replay a session","needs":"Run the supported RealSense SDK on the camera host and choose a camera or file."},
+  "resources": {
+    "RealSense SDK releases": "https://github.com/realsenseai/librealsense/wiki/Release-Notes"
+  },
   "routes": [
     {
       "kind": "codec",

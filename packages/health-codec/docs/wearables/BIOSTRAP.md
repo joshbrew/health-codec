@@ -1,5 +1,28 @@
 # Biostrap / Sensor Bio
 
+<!-- guide navigation -->
+[All guides](../README.md) · [Drivers](../../src/integrations/README.md) · [Examples](../../examples/README.md) · [API reference](../api/API.md)
+
+**Driver setup** · [biostrap](../../src/integrations/biostrap/README.md)
+
+**External resources** · [Sensor Bio developer portal](https://developers.sensorbio.com/) · [Partnerships](https://biostrap.com/partnerships/)
+
+<details>
+<summary>On this page</summary>
+
+- [Current access and migration](#current-access-and-migration)
+- [HTTP/2 and efficient Node transport](#http2-and-efficient-node-transport)
+- [Linking, ownership and OAuth](#linking-ownership-and-oauth)
+- [Complete read coverage](#complete-read-coverage)
+- [Raw values, clocks and device restrictions](#raw-values-clocks-and-device-restrictions)
+- [Polling and snapshots](#polling-and-snapshots)
+- [Earlier EVO raw export and job diagnostics](#earlier-evo-raw-export-and-job-diagnostics)
+- [Backend bridge for the native SDK](#backend-bridge-for-the-native-sdk)
+- [Evidence and remaining requirements](#evidence-and-remaining-requirements)
+
+</details>
+<!-- end guide navigation -->
+
 Independent current Sensor Bio cloud acquisition, including older Biostrap/EVO data where the current API permits it. No Biostrap SDK, MCP server, earlier decoder, HTTP client dependency or background collection is imported. The browser-compatible data client uses a host transport; organization credentials and confidential OAuth remain on the server.
 
 ```js
@@ -96,7 +119,7 @@ Refresh supports rotating or omitted refresh tokens. The core persists a replace
 [biostrap-coverage.json](../../evidence/coverage/biostrap-coverage.json) accounts for all **33 current operations / 33 paths**, **97 current schemas / 344 property entries**, the historical **25 paths / 90 schemas**, source checksums, date/device restrictions, source conflicts and excluded writes. `biostrapReads` exports fixed metadata; `api.read(operation, parameters)` provides all **21 JSON reads**, including two explicitly gated retired reads. Parameter names, scalar enums, bounds and declarations are available without a runtime schema compiler.
 
 | Area | Client tree / data preserved |
-|---|---|
+| --- | --- |
 | User | `user()` / `identity()`: native profile, goals, exact ID, centimetres/kilograms and future fields |
 | Devices | `devices()`: device type, battery, last upload/battery timestamps and source offset |
 | Biometrics | `biometrics(lastTimestamp,limit)`: HR, rMSSD HRV, SpO₂, respiration, source state and optional licensed arterial/peripheral metrics |

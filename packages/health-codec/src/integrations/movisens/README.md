@@ -2,9 +2,11 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#biosignals-and-biofeedback) · [API reference and types](#api-reference-and-types) · [Guide](../../../docs/biofeedback/MOVISENS.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
+[All drivers](../README.md) / [Biosignals and biofeedback](../README.md#biosignals-and-biofeedback) · [Detailed guide](../../../docs/biofeedback/MOVISENS.md) · [API reference and types](#api-reference-and-types)
 
 **Read selected sensor attributes or replay exported measurements.** Have your app supply the Bluetooth data or open the corresponding Unisens files.
+
+**External resources** · [Bluetooth protocol](https://docs.movisens.com/BluetoothLowEnergy/) · [GATT library](https://github.com/movisens/MovisensGattLib/tree/9a681e01287133bbfaba545ba5cb95269ffeec1b)
 
 <details>
 <summary>Supported formats and testing limits</summary>
@@ -12,6 +14,8 @@
 Selected BLE attribute profiles and Unisens exports
 
 Typed layouts, synthetic GATT/worker and canonical export reader. SDK5 security/plaintext host, model and actual exports need acceptance.
+
+[Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 </details>
 
@@ -321,9 +325,9 @@ Native UTC is the sensor's declared clock, whose correctness depends on host/dev
 
 The common route uses `connection.next()`: one event-driven waiter wakes when a notification/indication arrives. There is no empty-data polling timer or background read/refresh loop. Native `.pull()` remains an explicit nonblocking queue operation returning null when idle. A second waiter or a native pull while a waiter exists rejects busy.
 
-Some published summary signals can take 68–84 seconds to appear and then update once per minute. Configure the common API read/stream deadline accordingly; the example uses 120000ms instead of its default 30000ms. The existing server's `timeoutMs` must also allow the intended interval when using HTTP/worker hosting. Native ATT/setup deadlines are separate and do not need to become 84-second polling intervals. A source that is not recording can remain silent; there is no fabricated ready sample.
+Some published summary signals can take 68–84 seconds to appear and then update once per minute. Configure the common API read/stream deadline accordingly; the example uses 120000 ms instead of its default 30000 ms. The existing server's `timeoutMs` must also allow the intended interval when using HTTP/worker hosting. Native ATT/setup deadlines are separate and do not need to become 84-second polling intervals. A source that is not recording can remain silent; there is no fabricated ready sample.
 
-Bounds default to 256 queued attributes,8MiB estimated retained output and 4096 bytes per native attribute. Options are `maxQueuedReadings` (1–1024), `maxQueuedBytes` (1024–64MiB), `maxPacketBytes` (1–65536), `timeoutMs` (default 10000,1–300000) and `closeTimeoutMs` (default 2000,1–30000). Up to 32 unique subscribed keys are accepted. The byte budget conservatively includes decoded per-row objects; it is not a precise VM heap measurement. A replay burst or slow consumer that exceeds a bound fails and disconnects rather than silently discarding data. Choose capacity from the expected history/backlog and consume immediately.
+Bounds default to 256 queued attributes, 8 MiB estimated retained output and 4096 bytes per native attribute. Options are `maxQueuedReadings` (1–1024), `maxQueuedBytes` (1024–64 MiB), `maxPacketBytes` (1–65536), `timeoutMs` (default 10000, 1–300000) and `closeTimeoutMs` (default 2000, 1–30000). Up to 32 unique subscribed keys are accepted. The byte budget conservatively includes decoded per-row objects; it is not a precise VM heap measurement. A replay burst or slow consumer that exceeds a bound fails and disconnects rather than silently discarding data. Choose capacity from the expected history/backlog and consume immediately.
 
 Packets are small, bounded synchronous work; no per-notification worker or SDK is started. Existing host acquisition/server workers can isolate the application from transport/business logic. Readiness, native reads and writes share one operation slot and whole-operation deadline; GATT operations are not queued/retried indefinitely. Signals continue to arrive into the bounded queue during a native command. Cancellation/deadline closes the owned link and fences late results; ownership remains quarantined if cleanup cannot be confirmed. Close invokes the owned link's close once and reports `{forced,failure?}`; it cannot forcibly terminate arbitrary host JavaScript or a stalled native driver.
 
@@ -392,7 +396,7 @@ The [trusted server example](../../../../health-codec-node/examples/movisens-dev
 
 ## Coverage and remaining work
 
-The published documentation discusses Move/EcgMove/EdaMove/LightMove generations and firmware-dependent signal availability. Support here means an audited selected attribute contract; it does not attest every model/firmware. In particular, internally logged raw ECG, raw accelerometer/gyroscope, pressure, light and other high-rate recordings are not automatically available through these BLE summary characteristics. The [shared Unisens recording API](../../../docs/files/UNISENS.md) now supplies that separate file boundary;actual Movisens/current-exporter acceptance remains. The SCL mean is not raw EDA; derived movement acceleration is not XYZ accelerometry; RMSSD is not raw inter-beat interval data.
+The published documentation discusses Move/EcgMove/EdaMove/LightMove generations and firmware-dependent signal availability. Support here means an audited selected attribute contract; it does not attest every model/firmware. In particular, internally logged raw ECG, raw accelerometer/gyroscope, pressure, light and other high-rate recordings are not automatically available through these BLE summary characteristics. The [shared Unisens recording API](../../../docs/files/UNISENS.md) now supplies that separate file boundary; actual Movisens/current-exporter acceptance remains. The SCL mean is not raw EDA; derived movement acceleration is not XYZ accelerometry; RMSSD is not raw inter-beat interval data.
 
 Remaining work includes the end-to-end PAKE/sealing/encryption backend and lockout behavior; verified service placement of SDK additions; actual Movisens Unisens exporter/model/calibration acceptance and custom log contracts; standard device-information fields and actual model/firmware/phone/radio/throughput/resume acceptance. The source SDK's 89 characteristic identifiers include 12 PAKE/sealing/security operations excluded here; our 78 layouts cover 77 source classes plus the distinct older measurement-enabled contract. This is not a claim of complete secure-device control.
 
@@ -451,3 +455,5 @@ type Native = Device['api'];
 type Connection = ReturnType<Native['connection']>;
 type Listener = ReturnType<Device['subscribe']>;
 ~~~
+
+[Back to Biosignals and biofeedback](../README.md#biosignals-and-biofeedback) · [Device API](../../../docs/api/API.md) · [All guides](../../../docs/README.md)

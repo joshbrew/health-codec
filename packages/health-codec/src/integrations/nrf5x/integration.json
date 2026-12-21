@@ -5,6 +5,10 @@
   "kind": "integration",
   "guide": "../../../docs/sensors/DEVICE-PROFILES.md",
   "quickStart": {"task":"Read brain, pulse or motion samples from a custom board","needs":"Choose Bluetooth or serial and check that the firmware sends the expected packet format."},
+  "resources": {
+    "Nordic nRF52840": "https://www.nordicsemi.com/Products/nRF52840",
+    "Packet examples": "https://github.com/joshbrew/device-decoder"
+  },
   "routes": [
     {
       "kind": "bluetooth",

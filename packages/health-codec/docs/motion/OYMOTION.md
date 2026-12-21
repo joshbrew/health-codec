@@ -1,8 +1,16 @@
 # OYMotion gForcePro / gForceDual
 
+<!-- guide navigation -->
+[All guides](../README.md) · [Drivers](../../src/integrations/README.md) · [Examples](../../examples/README.md) · [API reference](../api/API.md)
+
+**Driver setup** · [OYMotion gForce armbands](../../src/integrations/oymotion/README.md)
+
+**External resources** · [BrainFlow boards](https://brainflow.readthedocs.io/en/stable/SupportedBoards.html#oymotion)
+<!-- end guide navigation -->
+
 ![Representative EMG armband glyph](../../assets/icons/oymotion.svg)
 
-`brainFlowProfileDevice('oymotion-gforce-pro')` and `brainFlowProfileDevice('oymotion-gforce-dual')` add typed EMG reads through the optional, isolated Node BoardController route. These are native SDK bindings, not independent radio decoders. The main package gains no runtime dependency. Both models were validated using the actual Windows BrainFlow5.23 library with synthetic playback, not physical armbands or the vendor radio helper.
+`brainFlowProfileDevice('oymotion-gforce-pro')` and `brainFlowProfileDevice('oymotion-gforce-dual')` add typed EMG reads through the optional, isolated Node BoardController route. These are native SDK bindings, not independent radio decoders. The main package gains no runtime dependency. Both models were validated using the actual Windows BrainFlow 5.23 library with synthetic playback, not physical armbands or the vendor radio helper.
 
 ## Start with an explicitly owned device environment
 
@@ -32,8 +40,8 @@ The audited helper chooses the first discovered device. It does **not** apply `m
 
 | Profile | Board / preset | EMG descriptor rows | Nominal rate | Full native matrix |
 | --- | --- | --- | --- | --- |
-| `oymotion-gforce-pro` |16 /0|1–8|500Hz|11 rows: helper counter0, EMG1–8, receive time9, marker10|
-| `oymotion-gforce-dual` |19 /0|1–2|500Hz|5 rows: helper counter0, EMG1–2, receive time3, marker4|
+| `oymotion-gforce-pro` | 16 /0 | 1–8 | 500 Hz | 11 rows: helper counter0, EMG1–8, receive time9, marker10 |
+| `oymotion-gforce-dual` | 19 /0 | 1–2 | 500 Hz | 5 rows: helper counter0, EMG1–2, receive time3, marker4 |
 
 Getters return the existing `BrainFlowBatch`: Float64 channel arrays, the native receive timestamps, the original native matrix as `raw`, and bounded-ring evidence. `groupBrainFlowProfileBatch(raw, arm.api.profile())` projects the same arrays without copying samples. Units remain `unknown` unless the host explicitly supplies accurate channel metadata; the helper's EMG outputs are unsigned ADC codes, **not microvolts**. It configures12-bit acquisition and reads16-bit native containers without an added mask, rectification, reference subtraction, filter or calibration.
 
@@ -41,7 +49,7 @@ The helper assigns a software counter and one host receive timestamp to each not
 
 ### Important gForceDual limitation in the audited helper
 
-SDK5.23 configures32-byte transactions but computes emitted samples as integer `32 / 12`, yielding **two** two-channel samples and reading only8 payload bytes. The helper also increments its software counter outside that sample loop. We preserve its outputs and do not fill, rescale, extrapolate or claim complete transactions. Physical effective rate, missing payload contents and correct complete-packet decoding remain unvalidated. This route is unsuitable for lossless raw acquisition until the helper is fixed or a separately audited direct decoder is supplied. Synthetic playback validates the API/model boundary, not this live helper behavior.
+SDK5.23 configures32-byte transactions but computes emitted samples as integer `32 / 12`, yielding **two** two-channel samples and reading only 8 payload bytes. The helper also increments its software counter outside that sample loop. We preserve its outputs and do not fill, rescale, extrapolate or claim complete transactions. Physical effective rate, missing payload contents and correct complete-packet decoding remain unvalidated. This route is unsuitable for lossless raw acquisition until the helper is fixed or a separately audited direct decoder is supplied. Synthetic playback validates the API/model boundary, not this live helper behavior.
 
 The Pro helper emits8 samples from a128-byte transaction. Neither profile forwards the helper's available orientation, gesture or device-status callbacks. No common motion, battery, gesture or diagnostic getter is fabricated. Original radio bytes, device-native counters, device firmware/identity reports and arbitrary vendor logs are unavailable through this route. `.api.connection()` exposes the typed session's `ready`, `read(preset)`, `insertMarker` and `close`; it does not expose the proprietary SDK itself. No new board configuration commands are added.
 
@@ -51,4 +59,4 @@ Live acquisition requires Windows, a matching architecture's `gForceSDKWrapper.d
 
 The shared native child process owns acquisition, deadlines and cleanup. Reads are demand-driven, with no extra JS polling loop per channel, no idle prefetch and one pending native request. Typed arrays use the existing binary gateway and optional worker pipeline. The JS rings and pipe frames are bounded; upstream vendor queues are not established to be bounded. A deadline/forced-close report is not proof that the device stopped physically. Configure host batch/ring limits using [BRIDGES.md](../api/BRIDGES.md).
 
-The [versioned source/descriptor audit](../../evidence/coverage/extended-medical-coverage.json), [unit tests](../../../health-codec-node/tests/extended-medical-profiles.test.mjs), [actual native playback](../../../health-codec-node/tests/extended-medical.native.integration.mjs), and [strict consumer hints](../../../health-codec-node/tests/extended-medical-types.ts) cover both profiles. Source review pins BrainFlow5.23.0 commit `7994b54b4ee23898456d96446dc7e51ebfa18840`, including `gforce_pro.cpp`, `gforce_dual.cpp` and `gforce_handle.h`. The floor is an audited boundary, not a claim that the hardware was introduced in5.23. See the [official board documentation](https://brainflow.readthedocs.io/en/stable/SupportedBoards.html#oymotion) and [pinned helper source](https://github.com/brainflow-dev/brainflow/blob/7994b54b4ee23898456d96446dc7e51ebfa18840/third_party/gForceSDKCXX/src/inc/gforce_handle.h).
+The [versioned source/descriptor audit](../../evidence/coverage/extended-medical-coverage.json), [unit tests](../../../health-codec-node/tests/extended-medical-profiles.test.mjs), [actual native playback](../../../health-codec-node/tests/extended-medical.native.integration.mjs), and [strict consumer hints](../../../health-codec-node/tests/extended-medical-types.ts) cover both profiles. Source review pins BrainFlow 5.23.0 commit `7994b54b4ee23898456d96446dc7e51ebfa18840`, including `gforce_pro.cpp`, `gforce_dual.cpp` and `gforce_handle.h`. The floor is an audited boundary, not a claim that the hardware was introduced in 5.23. See the [official board documentation](https://brainflow.readthedocs.io/en/stable/SupportedBoards.html#oymotion) and [pinned helper source](https://github.com/brainflow-dev/brainflow/blob/7994b54b4ee23898456d96446dc7e51ebfa18840/third_party/gForceSDKCXX/src/inc/gforce_handle.h).

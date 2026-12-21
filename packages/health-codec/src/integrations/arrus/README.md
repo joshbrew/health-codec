@@ -2,9 +2,11 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#imaging-and-ultrasound) · [API reference and types](#api-reference-and-types) · [Guide](../../../docs/imaging/ARRUS.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
+[All drivers](../README.md) / [Imaging and ultrasound](../README.md#imaging-and-ultrasound) · [Detailed guide](../../../docs/imaging/ARRUS.md) · [API reference and types](#api-reference-and-types)
 
 **Read ultrasound samples from a research system.** Supply radio-frequency or paired I/Q data from your ARRUS application or the optional Python exporter.
+
+**External resources** · [ARRUS source](https://github.com/us4useu/arrus/tree/09799e6bd2155e4d1c6e44e7db51bc974f5772f8)
 
 <details>
 <summary>Supported formats and testing limits</summary>
@@ -12,6 +14,8 @@
 Explicit RF/IQ host envelopes, TCP/TLS, optional Python exporter
 
 Synthetic NumPy, framing and worker proof. Actual ARRUS runtime, GPU and scanner acceptance pending.
+
+[Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 </details>
 
@@ -462,7 +466,7 @@ Reviewed 2026-10-24 against ARRUS branch `v0.14.x`, immutable commit [`09799e6bd
 
 Validation uses original synthetic metadata, independent CPU NumPy output, loopback TCP/mutual TLS and the worker-to-browser-compatible client. No actual ARRUS runtime, us4R/us4OEM hardware, GPU/CUDA session, clinical scanner, patient data, physical probe calibration or sustained device throughput was validated. Other ARRUS versions, compressed/packed hardware encodings, direct unremapped us4OEM interpretation, per-frame hardware trigger clocks, changing pipelines, full native object serialization and direct vendor scanner controls remain explicit follow-up work.
 
-Final verification: **74 focused checks passed** (62 JavaScript and12 Python), with strict core/Node consumer declarations. A fresh offline archive installation verified **136 public imports**, only three selected packages, zero optional backends/implicit downloads and packaged RF/IQ decoding/reading/exporter availability. All six package archive audits were free of bundled SDK/native libraries or mandatory third-party dependencies. [Evidence inventory](../../../evidence/coverage/arrus-coverage.json).
+Final verification: **74 focused checks passed** (62 JavaScript and 12 Python), with strict core/Node consumer declarations. A fresh offline archive installation verified **136 public imports**, only three selected packages, zero optional backends/implicit downloads and packaged RF/IQ decoding/reading/exporter availability. All six package archive audits were free of bundled SDK/native libraries or mandatory third-party dependencies. [Evidence inventory](../../../evidence/coverage/arrus-coverage.json).
 
 <!-- generated API reference -->
 
@@ -567,3 +571,5 @@ type Listener = ReturnType<Device['subscribe']>;
 ~~~
 
 </details>
+
+[Back to Imaging and ultrasound](../README.md#imaging-and-ultrasound) · [Device API](../../../docs/api/API.md) · [All guides](../../../docs/README.md)

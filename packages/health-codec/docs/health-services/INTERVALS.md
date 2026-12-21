@@ -1,5 +1,26 @@
 # Intervals.icu
 
+<!-- guide navigation -->
+[All guides](../README.md) · [Drivers](../../src/integrations/README.md) · [Examples](../../examples/README.md) · [API reference](../api/API.md)
+
+**Driver setup** · [intervals](../../src/integrations/intervals/README.md)
+
+**External resources** · [Intervals.icu API](https://intervals.icu/api/v1/docs)
+
+<details>
+<summary>On this page</summary>
+
+- [Coverage and source audit](#coverage-and-source-audit)
+- [Authentication and ownership](#authentication-and-ownership)
+- [Direct object-tree API](#direct-object-tree-api)
+- [Durable polling](#durable-polling)
+- [Native data, clocks, units and sensitive fields](#native-data-clocks-units-and-sensitive-fields)
+- [Exports, quotas, callbacks and disconnection](#exports-quotas-callbacks-and-disconnection)
+- [Source restrictions and validation](#source-restrictions-and-validation)
+
+</details>
+<!-- end guide navigation -->
+
 Independent own-account cloud acquisition through `health-codec/cloud/intervals`.
 Zero third-party runtime dependencies. Browser-compatible JSON/OAuth primitives;
 the shared host coordinator and encrypted SQLite worker supply durable polling.

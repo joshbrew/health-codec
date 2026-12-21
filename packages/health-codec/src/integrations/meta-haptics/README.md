@@ -2,9 +2,11 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#haptics-and-input-devices) · [API reference and types](#api-reference-and-types) · [Guide](../../../docs/haptics/META-HAPTICS.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
+[All drivers](../README.md) / [Haptics and input devices](../README.md#haptics-and-input-devices) · [Detailed guide](../../../docs/haptics/META-HAPTICS.md) · [API reference and types](#api-reference-and-types)
 
 **Read a haptic clip and prepare it for a controller.** Supply a supported effect file. Playback needs a compatible OpenXR host and controller.
+
+**External resources** · [Meta Haptics SDK](https://github.com/meta/meta-haptics-sdk/tree/41c9dcbe86faafd993244d63510c856b7345e20a)
 
 <details>
 <summary>Supported formats and testing limits</summary>
@@ -12,6 +14,8 @@
 .haptic/ACF files, worker rendering and supplied OpenXR PCM host
 
 Pinned native-C renderer comparison and synthetic host checks. Actual headset/runtime/output acceptance pending.
+
+[Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 </details>
 
@@ -236,3 +240,5 @@ type Original = typeof result.raw;
 type Native = Device['api'];
 type Connection = ReturnType<Native['connection']>;
 ~~~
+
+[Back to Haptics and input devices](../README.md#haptics-and-input-devices) · [Device API](../../../docs/api/API.md) · [All guides](../../../docs/README.md)

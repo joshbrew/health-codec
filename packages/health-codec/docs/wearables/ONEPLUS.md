@@ -1,5 +1,24 @@
 # OnePlus / OHealth
 
+<!-- guide navigation -->
+[All guides](../README.md) · [Drivers](../../src/integrations/README.md) · [Examples](../../examples/README.md) · [API reference](../api/API.md)
+
+**Driver setup** · [OnePlus / OHealth](../../src/integrations/oneplus/README.md)
+
+**External resources** · [OnePlus watch](https://www.oneplus.com/us/oneplus-watch-2/specs)
+
+<details>
+<summary>On this page</summary>
+
+- [Minimal observed phone-history setup](#minimal-observed-phone-history-setup)
+- [Typed common getters and full native tools](#typed-common-getters-and-full-native-tools)
+- [Existing live Wear OS route](#existing-live-wear-os-route)
+- [Model, region and indirect-cloud boundaries](#model-region-and-indirect-cloud-boundaries)
+- [Evidence and next work](#evidence-and-next-work)
+
+</details>
+<!-- end guide navigation -->
+
 Selected public software/source review **3/3 complete**, overall **partial/gated**. The new `oneplusHealthDevice` profile reads actually published OHealth records through Health Connect. Selected Wear OS watches use the existing foreground companion and canonical `wearDevice`; user-enabled Strava transfer can use the existing Strava integration. Direct OHealth cloud, private radio/raw sensors, unestablished archives and physical/account/model acceptance remain separate.
 
 ## Minimal observed phone-history setup
@@ -59,7 +78,7 @@ Only keys explicitly present in `records` generate common getters. An empty mapp
 
 The table describes selectable **native-store contracts**, not a promise OHealth exports all ten groups. Weight/body composition/HRV/temperature/other selected records need actual publisher observation; sensor presence and in-app scores do not establish sharing. OHealth/OnePlus does not become a glucose/ECG/raw-PPG provider by virtue of a generic store API. The common profile's `getProfile()` states selected publisher/type contracts without reading data, and the entire source-scoped client remains on `.api` for history, updates/deletions/change tokens and other actual native record types.
 
-Each getter returns the canonical `HealthHistoryPage<selected-native-type>` as the same object in the metric data and raw payload. Units, source intervals, supplied zone offsets, optional metadata, source IDs and native types remain intact. Irregular/repeated times and zero survive; native series use their existing typed arrays. Source scope is native-filtered and bound into version2 cursors; incompatible cursors or out-of-scope native pages fail without exposing a partial result/cursor. An old bridge that cannot confirm source filtering returns setup guidance before prompting/reading. Existing record/point/response/concurrency/deadline bounds and acknowledged cancellation remain authoritative. Disconnect fences late native replies and closes the same client.
+Each getter returns the canonical `HealthHistoryPage<selected-native-type>` as the same object in the metric data and raw payload. Units, source intervals, supplied zone offsets, optional metadata, source IDs and native types remain intact. Irregular/repeated times and zero survive; native series use their existing typed arrays. Source scope is native-filtered and bound into version 2 cursors; incompatible cursors or out-of-scope native pages fail without exposing a partial result/cursor. An old bridge that cannot confirm source filtering returns setup guidance before prompting/reading. Existing record/point/response/concurrency/deadline bounds and acknowledged cancellation remain authoritative. Disconnect fences late native replies and closes the same client.
 
 Read the existing [history](../health-services/HEALTH-HISTORY.md), [publisher scopes](../api/HEALTH-ORIGINS.md) and [native host](../../../health-codec-native/README.md) guides for OS/app declarations, feature support and limits. Health Connect history/background/route permissions remain separate from ordinary type grants. Empty records do not establish denied permission or absent health events. Host sharing/storage/Google Drive/backend authorization is a later host action using these typed pages, not an expansion of local device ownership.
 
@@ -106,7 +125,7 @@ For stream consumption see [the common API](../api/API.md); a native `session.re
 
 Wear batch clocks remain exact `android-elapsed-realtime-ns` bigint ticks with native channel units, validity masks, extras/accuracy, sequence/drop counters and original stop reports. They are not wall-clock Health Connect timestamps. The shared pull coordinator supports awaited callbacks/backpressure and owns stop/cleanup. Normal stream return does not itself stop an otherwise live native session; disconnect explicitly. For simultaneous streams where every batch matters, use **one** `.api.connection().read()` dispatch loop: common metric filtering consumes/skips unrelated batches and exposes the count in `.api.stats().ignored`. Do not start competing native readers. Rates are requested periods, not a guaranteed firmware sampling rate.
 
-This is a foreground, selected companion route. No inference about RTOS/power-saver execution, background/reboot continuity, vendor's own monitoring, raw PPG/SpO2/temperature/ECG or all-model compatibility is made. Samsung-only tracker IDs and SDK do not apply to OnePlus. Paired watch/signing/permissions/firmware/drop/battery/stop acceptance remains priority1,last. Existing native permission logic and sensor code were reviewed, not rebuilt or validated on a physical OnePlus in this increment.
+This is a foreground, selected companion route. No inference about RTOS/power-saver execution, background/reboot continuity, vendor's own monitoring, raw PPG/SpO2/temperature/ECG or all-model compatibility is made. Samsung-only tracker IDs and SDK do not apply to OnePlus. Paired watch/signing/permissions/firmware/drop/battery/stop acceptance remains priority 1, last. Existing native permission logic and sensor code were reviewed, not rebuilt or validated on a physical OnePlus in this increment.
 
 ## Model, region and indirect-cloud boundaries
 
@@ -115,9 +134,9 @@ This is a foreground, selected companion route. No inference about RTOS/power-sa
 | Watch2 | Wear OS4+RTOS/third-party apps and OHealth Health Connect documented; use actual store records or selected companion capabilities |
 | Watch2R | Health Connect and Strava documented; Strava footnote requires OHealth4.23.8+. The standalone seven-day display note is not a store/API retention contract |
 | Watch3 | Wear OS+RTOS, Health Connect/Strava documented; in-app ECG/vascular/sleep/temperature features do not provide a raw acquisition API |
-| Watch3 43mm | Separate sensor/features; Health Connect note requires OHealth4.20.23+. Android9+/GMS23.45.23+, no iOS/Go. Do not inherit larger-model ECG/temperature claims |
-| Watch4 | Regional spec lists Wear OS6.0/OxygenOSWatch8; global page requires OHealth/Android9+/GMS23.45.23+, no iOS/Go. Exact regional sharing/native record behavior still needs observation; API36 permission logic already exists |
-| Watch Lite | Regional product page explicitly documents Health Connect/Strava and Android9+/iOS14+pairing; spec lists OxygenOSWatch7.1/MCU. No Wear OS companion or Apple Health sharing is inferred from those names/pairing features |
+| Watch3 43mm | Separate sensor/features; Health Connect note requires OHealth4.20.23+. Android 9+/GMS23.45.23+, no iOS/Go. Do not inherit larger-model ECG/temperature claims |
+| Watch4 | Regional spec lists Wear OS6.0/OxygenOSWatch8; global page requires OHealth/Android 9+/GMS23.45.23+, no iOS/Go. Exact regional sharing/native record behavior still needs observation; API36 permission logic already exists |
+| Watch Lite | Regional product page explicitly documents Health Connect/Strava and Android 9+/iOS14+pairing; spec lists OxygenOSWatch7.1/MCU. No Wear OS companion or Apple Health sharing is inferred from those names/pairing features |
 | Original Watch / OnePlus Band / other models/regions/OEM partners | Original watch used RTOS. No inherited Wear/OHealth/store/Apple support. OPPO hardware/app/region contracts are the next separate review |
 
 Regional ECG/Health Check-In activation/approval differs; old launch timelines are not proof of current enabled firmware or public data access. Product pages' sensor and workout values are model-specific and can differ even within a similarly named family. Existing core code does not authenticate watch identity from a Bluetooth name, nearby-node display name or app publisher.
@@ -130,4 +149,4 @@ No exact private GATT/history/raw optical/RR/ECG wire or versioned account archi
 
 Synthetic profile checks cover explicit setup/source/type mapping, concrete pages and metadata, RMSSD/skin delta distinctions, scope/cursor fences, permission prompts, bounds, deletion tools and cancellation. Existing selected profile/Wear regression checks cover the reused runtime. Strict positive/negative consumers validate hints. Module-worker, authenticated worker-HTTP, core-only offline install and selected bundle evidence establish software composition, not actual OnePlus phone/watch/firmware/data acceptance. No phone/Zepp simulator was launched and no native SDK/backend was downloaded.
 
-[Owned source/model matrix](../../src/integrations/oneplus/source.json), [audit](../../evidence/audits/oneplus-audit.json). Primary sources: [Watch2](https://www.oneplus.com/us/oneplus-watch-2/specs), [Watch2R sharing](https://www.oneplus.com/us/oneplus-watch-2r/specs), [Watch3](https://www.oneplus.com/us/oneplus-watch-3/specs), [43mm](https://www.oneplus.com/us/oneplus-watch-3-43mm), [Watch4 Wear OS6](https://www.oneplus.com/mm/oneplus-watch-4/specs), [Watch4 pairing](https://www.oneplus.com/global/oneplus-watch-4), [ECG region matrix](https://www.oneplus.com/eg/oneplus-watch-3-key-features-available-time), [Wear permission guide](https://developer.android.com/health-and-fitness/health-services/permissions), [Health Connect types](https://developer.android.com/health-and-fitness/health-connect/data-types). Reviewed2026-11-02. Selected public review closes partial/gated;next is OPPO. Physical/accounts remain priority1,last.
+[Owned source/model matrix](../../src/integrations/oneplus/source.json), [audit](../../evidence/audits/oneplus-audit.json). Primary sources: [Watch2](https://www.oneplus.com/us/oneplus-watch-2/specs), [Watch2R sharing](https://www.oneplus.com/us/oneplus-watch-2r/specs), [Watch3](https://www.oneplus.com/us/oneplus-watch-3/specs), [43mm](https://www.oneplus.com/us/oneplus-watch-3-43mm), [Watch4 Wear OS6](https://www.oneplus.com/mm/oneplus-watch-4/specs), [Watch4 pairing](https://www.oneplus.com/global/oneplus-watch-4), [ECG region matrix](https://www.oneplus.com/eg/oneplus-watch-3-key-features-available-time), [Wear permission guide](https://developer.android.com/health-and-fitness/health-services/permissions), [Health Connect types](https://developer.android.com/health-and-fitness/health-connect/data-types). Reviewed2026-11-02. Selected public review closes partial/gated; next is OPPO. Physical/accounts remain priority 1, last.

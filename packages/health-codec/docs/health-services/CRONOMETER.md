@@ -1,5 +1,25 @@
 # Cronometer: exports now, partner API gated
 
+<!-- guide navigation -->
+[All guides](../README.md) · [Drivers](../../src/integrations/README.md) · [Examples](../../examples/README.md) · [API reference](../api/API.md)
+
+**Driver setup** · [cronometer](../../src/integrations/cronometer/README.md)
+
+**External resources** · [Cronometer partner program](https://cronometer.com/blog/partner-with-us/) · [Cronometer Pro FAQ](https://cronometer.com/blog/cronometer-pro-faq/)
+
+<details>
+<summary>On this page</summary>
+
+- [Current access audit](#current-access-audit)
+- [CSV API and data preservation](#csv-api-and-data-preservation)
+- [Streams and workers](#streams-and-workers)
+- [JSON recipes](#json-recipes)
+- [Ownership and staged imports](#ownership-and-staged-imports)
+- [Validation and remaining work](#validation-and-remaining-work)
+
+</details>
+<!-- end guide navigation -->
+
 Independent, dependency-free local readers are implemented in `health-codec/files/cronometer`, with optional browser/Node worker processing in `health-codec/files/cronometer-worker`. This increment does **not** claim an implemented Cronometer cloud provider. Reviewed 2026-10-21; see [coverage/access audit](../../evidence/coverage/cronometer-coverage.json).
 
 ## Current access audit

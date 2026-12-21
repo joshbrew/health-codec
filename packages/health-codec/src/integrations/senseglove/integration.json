@@ -5,6 +5,9 @@
   "kind": "integration",
   "guide": "../../../docs/haptics/SENSEGLOVE.md",
   "quickStart": {"task":"Read hand pose and movement from a supported glove","needs":"Connect the vendor runtime and choose the exact glove before reading or requesting feedback."},
+  "resources": {
+    "SenseGlove API": "https://github.com/Adjuvo/SenseGlove-API/tree/31900b320aa0e84cb976ebef976dac6330f73fac"
+  },
   "routes": [
     {
       "kind": "native",

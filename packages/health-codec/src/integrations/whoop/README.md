@@ -2,9 +2,11 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#watches-and-rings) · [API reference and types](#api-reference-and-types) · [Guide](../../../docs/wearables/WHOOP.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
+[All drivers](../README.md) / [Watches and rings](../README.md#watches-and-rings) · [Detailed guide](../../../docs/wearables/WHOOP.md) · [API reference and types](#api-reference-and-types)
 
 **Review sleep, workouts and heart-rate variability.** Authorize the wearer’s WHOOP account. Partner data needs a separate contract.
+
+**External resources** · [WHOOP developer guide](https://developer.whoop.com/docs/developing/oauth/)
 
 <details>
 <summary>Supported formats and testing limits</summary>
@@ -12,6 +14,8 @@
 Consumer OAuth/REST and separate contracted partner reads
 
 Typed read/event/storage fixtures checked. Approved app, account, partner scope and hardware acceptance pending.
+
+[Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 </details>
 
@@ -599,3 +603,5 @@ type Readings = import('health-codec/api').HealthBatchResult<
 
 type Native = Device['api'];
 ~~~
+
+[Back to Watches and rings](../README.md#watches-and-rings) · [Device API](../../../docs/api/API.md) · [All guides](../../../docs/README.md)

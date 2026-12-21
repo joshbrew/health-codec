@@ -1,5 +1,25 @@
 # Garmin Connect Personal API
 
+<!-- guide navigation -->
+[All guides](../README.md) · [Drivers](../../src/integrations/README.md) · [Examples](../../examples/README.md) · [API reference](../api/API.md)
+
+**Driver setup** · [garmin](../../src/integrations/garmin/README.md)
+
+**External resources** · [Garmin Personal API](https://developer.garmin.com/gc-developer-program/personal/personal-api) · [API explorer](https://developer.garmin.com/gc-developer-program/personal/swagger-docs/) · [FAQ](https://developer.garmin.com/gc-developer-program/personal/personal-faq/)
+
+<details>
+<summary>On this page</summary>
+
+- [Authentication and ownership](#authentication-and-ownership)
+- [Host setup and polling](#host-setup-and-polling)
+- [Complete read surface](#complete-read-surface)
+- [Cursors, corrections and data shape](#cursors-corrections-and-data-shape)
+- [Activity files](#activity-files)
+- [Validation and reproducibility](#validation-and-reproducibility)
+
+</details>
+<!-- end guide navigation -->
+
 Independent implementation of Garmin's public Personal API 1.0.0. Direct import:
 `health-codec/cloud/garmin/personal`. No Garmin Python package, old decoder or
 unofficial Connect password/session library is used at runtime.

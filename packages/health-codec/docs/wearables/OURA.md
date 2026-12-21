@@ -1,5 +1,26 @@
 # Oura cloud data
 
+<!-- guide navigation -->
+[All guides](../README.md) · [Drivers](../../src/integrations/README.md) · [Examples](../../examples/README.md) · [API reference](../api/API.md)
+
+**Driver setup** · [oura](../../src/integrations/oura/README.md)
+
+**External resources** · [Oura API](https://cloud.ouraring.com/v2/docs) · [Authentication](https://cloud.ouraring.com/docs/authentication)
+
+<details>
+<summary>On this page</summary>
+
+- [Data surface](#data-surface)
+- [Units, clocks and missing samples](#units-clocks-and-missing-samples)
+- [Server setup and ownership](#server-setup-and-ownership)
+- [History, reconciliation and polling](#history-reconciliation-and-polling)
+- [Webhooks, exact object reads and deletion logs](#webhooks-exact-object-reads-and-deletion-logs)
+- [Explicit data and subscription clients](#explicit-data-and-subscription-clients)
+- [Validation and runnable examples](#validation-and-runnable-examples)
+
+</details>
+<!-- end guide navigation -->
+
 Independent, server-hosted Oura V2 adapter, audited against the official OpenAPI
 asset `openapi-1.42.json` on **2026-10-21**. No Oura SDK, old device-decoder code,
 old Fitbit package or third-party runtime dependency is used. Import separately:

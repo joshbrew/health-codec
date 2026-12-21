@@ -1,8 +1,28 @@
 # MRD2.2.1: Yardl binary and NDJSON
 
-`health-codec/clinical/mrd` independently reads the newer [MR Raw Data format](https://github.com/ismrmrd/mrd/tree/5ca61525e776a2b374c0350ac4a5f2fd46ccb827). It covers both Yardl binary1 and NDJSON1,all83 reachable schema definitions,all22 mixed stream variants,and the separate `MrdNoiseCovariance` protocol. Core imports have no runtime dependencies. `health-codec-node/mrd` adds owned file/read-only TCP workers using Node built-ins.
+<!-- guide navigation -->
+[All guides](../README.md) · [Drivers](../../src/integrations/README.md) · [Examples](../../examples/README.md) · [API reference](../api/API.md)
 
-This is a distinct protocol from established [ISMRMRD fixed messages](ISMRMRD.md),[HDF5 containers](ISMRMRD-HDF5.md) and [XML metadata](ISMRMRD-XML.md). The format cannot be inferred from a `.mrd` suffix. Callers explicitly select `format:'binary'|'ndjson'` and optionally `protocol:'Mrd'|'MrdNoiseCovariance'`. No earlier fallback,automatic schema migration or timestamp conversion occurs.
+**Driver setup** · [MRD2.2.1 Yardl MRI streams](../../src/integrations/mrd/README.md)
+
+**External resources** · [MRD format](https://github.com/ismrmrd/mrd/tree/5ca61525e776a2b374c0350ac4a5f2fd46ccb827)
+
+<details>
+<summary>On this page</summary>
+
+- [Few-line setup](#few-line-setup)
+- [Native records and formats](#native-records-and-formats)
+- [All22 stream variants](#all22-stream-variants)
+- [Thorough types and array access](#thorough-types-and-array-access)
+- [Bounds,ownership and threading](#boundsownership-and-threading)
+- [Source audit and validation limits](#source-audit-and-validation-limits)
+
+</details>
+<!-- end guide navigation -->
+
+`health-codec/clinical/mrd` independently reads the newer [MR Raw Data format](https://github.com/ismrmrd/mrd/tree/5ca61525e776a2b374c0350ac4a5f2fd46ccb827). It covers both Yardl binary1 and NDJSON1, all 83 reachable schema definitions, all 22 mixed stream variants, and the separate `MrdNoiseCovariance` protocol. Core imports have no runtime dependencies. `health-codec-node/mrd` adds owned file/read-only TCP workers using Node built-ins.
+
+This is a distinct protocol from established [ISMRMRD fixed messages](ISMRMRD.md), [HDF5 containers](ISMRMRD-HDF5.md) and [XML metadata](ISMRMRD-XML.md). The format cannot be inferred from a `.mrd` suffix. Callers explicitly select `format:'binary'|'ndjson'` and optionally `protocol:'Mrd'|'MrdNoiseCovariance'`. No earlier fallback, automatic schema migration or timestamp conversion occurs.
 
 ## Few-line setup
 
@@ -32,9 +52,9 @@ try {
 }
 ```
 
-Use `mrdTcpDevice()` with `{host:'127.0.0.1',port:9002,format:'binary'}` for a host-authorized native stream. The TCP endpoint must be an explicit IPv4/IPv6 literal. Plain read-only TCP has no discovery,login,commands,TLS,reconnect,replay or reconstruction job submission. Configure access and any secure tunnel in the host application. Schema and record reads begin only on the first getter/stream demand; setup opens the source without prefetching it.
+Use `mrdTcpDevice()` with `{host:'127.0.0.1',port:9002,format:'binary'}` for a host-authorized native stream. The TCP endpoint must be an explicit IPv4/IPv6 literal. Plain read-only TCP has no discovery, login, commands, TLS, reconnect, replay or reconstruction job submission. Configure access and any secure tunnel in the host application. Schema and record reads begin only on the first getter/stream demand; setup opens the source without prefetching it.
 
-`scan.getImaging()` reads one next native record. `stream('imaging')` preserves every record,including schema/header/intermediate/Pulseq records;it does not filter or normalize these into reconstructed images. `.api.connection()` exposes the exact `MrdRecording` with `messages`, `stats()`, `closed` and `close()`. The common envelope's raw value is the native record,which retains serialized bytes. No `.specific` alias exists.
+`scan.getImaging()` reads one next native record. `stream('imaging')` preserves every record, including schema/header/intermediate/Pulseq records; it does not filter or normalize these into reconstructed images. `.api.connection()` exposes the exact `MrdRecording` with `messages`, `stats()`, `closed` and `close()`. The common envelope's raw value is the native record, which retains serialized bytes. No `.specific` alias exists.
 
 Browser/File and host-owned sources use the same core parser:
 
@@ -47,9 +67,9 @@ for await (const record of recording.messages) {
 }
 ```
 
-`mrdDevice({open})` adapts a host's source/workflow into the same lifecycle. A source implements `read(maxBytes,signal)` returning1..maxBytes owned or safely snapshot-able bytes,or `null` at EOF,and `close()`. Core snapshots each packet;source implementations must honor cancellation/close and impose their own I/O deadlines. No filesystem path,WebSocket,native Bluetooth or SDK is accessed by a browser import. Use your existing application worker for large browser parses;the module does not launch a worker for every metadata/sample object.
+`mrdDevice({open})` adapts a host's source/workflow into the same lifecycle. A source implements `read(maxBytes,signal)` returning1..maxBytes owned or safely snapshot-able bytes, or `null` at EOF, and `close()`. Core snapshots each packet; source implementations must honor cancellation/close and impose their own I/O deadlines. No filesystem path, WebSocket, native Bluetooth or SDK is accessed by a browser import. Use your existing application worker for large browser parses; the module does not launch a worker for every metadata/sample object.
 
-For an existing backend,use `exposeHealthDevice(mrdFileDevice(),{path:authorizedPath,format:'binary'})` in its trusted `createDevices` registration,and the normal `connectHealthServer()` / `start()` / `stream('imaging')` remote workflow. [HTTP/socket adapters](../api/SERVER.md) and worker hosts retain native metadata Maps,exact bigints and typed arrays through the bounded shared wire format. Client/server builds must both support its Map node tag. Server authorization,source ownership and request/path mapping remain host-controlled;no raw capture path or executable module is accepted automatically from a remote request. The network wire adds JSON/base64 overhead;use suitably bounded batches or a purpose-built binary transport for sustained large-volume acquisition.
+For an existing backend, use `exposeHealthDevice(mrdFileDevice(),{path:authorizedPath,format:'binary'})` in its trusted `createDevices` registration, and the normal `connectHealthServer()` / `start()` / `stream('imaging')` remote workflow. [HTTP/socket adapters](../api/SERVER.md) and worker hosts retain native metadata Maps, exact bigints and typed arrays through the bounded shared wire format. Client/server builds must both support its Map node tag. Server authorization, source ownership and request/path mapping remain host-controlled; no raw capture path or executable module is accepted automatically from a remote request. The network wire adds JSON/base64 overhead; use suitably bounded batches or a purpose-built binary transport for sustained large-volume acquisition.
 
 ## Native records and formats
 
@@ -57,44 +77,44 @@ The iterator emits a discriminated `MrdRecord`:
 
 | `kind` | Typed contents |
 | --- | --- |
-| `schema` | Exact expected protocol/schema identity,selected format and raw serialized preamble |
-| `header` | `MrdHeader | null`;experiment metadata is native typed data,not XML |
+| `schema` | Exact expected protocol/schema identity, selected format and raw serialized preamble |
+| `header` | `MrdHeader | null`; experiment metadata is native typed data, not XML |
 | `data` | Exact bigint `index` and `MrdStreamItem` `{kind,value}` union |
-| `noiseCovariance` | `MrdNoiseCovariance`;only in the explicitly selected separate protocol |
-| `end` | Binary stream terminator bytes,or empty bytes after clean NDJSON EOF / fixed noise record completion |
+| `noiseCovariance` | `MrdNoiseCovariance`; only in the explicitly selected separate protocol |
+| `end` | Binary stream terminator bytes, or empty bytes after clean NDJSON EOF / fixed noise record completion |
 
-Every record includes an owned exact `raw:Uint8Array`. Concatenating emitted raw portions reconstructs all consumed input. In binary streams,a block-count varint belongs to the first data record in that block;later records in the same block omit it. Individual `raw` records are therefore byte-preserving portions of a protocol,not independently framed files. The full schema preamble and null/non-null header are never silently dropped.
+Every record includes an owned exact `raw:Uint8Array`. Concatenating emitted raw portions reconstructs all consumed input. In binary streams, a block-count varint belongs to the first data record in that block; later records in the same block omit it. Individual `raw` records are therefore byte-preserving portions of a protocol, not independently framed files. The full schema preamble and null/non-null header are never silently dropped.
 
-Binary uses `yardl` magic,a fixed little-endian int32 version1,an unsigned-varint UTF8 schema string,then the protocol steps. Schema text must match the pinned writer byte-for-byte. Integers use unsigned varints or signed ZigZag as specified;unions use byte tags;floats/complex components use LE fixed-width bytes. Optional0/1 markers are checked. Stream blocks can contain multiple values or one value at a time,and terminate with a zero block count. Unknown schema/version/tag fails rather than guessing a record length or skipping bytes. Payload widths do not use C `size_t` or host padding.
+Binary uses `yardl` magic, a fixed little-endian int32 version 1, an unsigned-varint UTF8 schema string, then the protocol steps. Schema text must match the pinned writer byte-for-byte. Integers use unsigned varints or signed ZigZag as specified; unions use byte tags; floats/complex components use LE fixed-width bytes. Optional0/1 markers are checked. Stream blocks can contain multiple values or one value at a time, and terminate with a zero block count. Unknown schema/version/tag fails rather than guessing a record length or skipping bytes. Payload widths do not use C `size_t` or host padding.
 
-The noise protocol has its own schema and single record,with no mixed-stream count/terminator. After a binary terminator/fixed protocol completes,already-buffered trailing bytes reject;the parser closes its owned source without probing future TCP bytes. For complete external captures,the host must enforce message/session boundaries. A protocol without its required binary terminator is truncated. Core has no implicit EOF-acceptance switch.
+The noise protocol has its own schema and single record, with no mixed-stream count/terminator. After a binary terminator/fixed protocol completes, already-buffered trailing bytes reject; the parser closes its owned source without probing future TCP bytes. For complete external captures, the host must enforce message/session boundaries. A protocol without its required binary terminator is truncated. Core has no implicit EOF-acceptance switch.
 
-NDJSON contains a `yardl` schema/version line,then `header` and repeated `data` lines,or one `noiseCovariance` line. Object-key order is irrelevant to schema matching,array order is significant,and all expected schema definitions must agree. Data records use schema camelCase names rather than Python's snake_case attribute names. Required fields must be present;missing optional fields become null. Unknown fields,duplicate object keys,extra union members,incorrect shapes and coercions reject. This is a strict receiver profile for pinned writer output;it does not reproduce every permissive Python `from_json` behavior or accept arbitrary older schemas/default omissions.
+NDJSON contains a `yardl` schema/version line, then `header` and repeated `data` lines, or one `noiseCovariance` line. Object-key order is irrelevant to schema matching, array order is significant, and all expected schema definitions must agree. Data records use schema camelCase names rather than Python's snake_case attribute names. Required fields must be present; missing optional fields become null. Unknown fields, duplicate object keys, extra union members, incorrect shapes and coercions reject. This is a strict receiver profile for pinned writer output; it does not reproduce every permissive Python `from_json` behavior or accept arbitrary older schemas/default omissions.
 
-Each NDJSON line must end with LF;CRLF works and remains exact in raw bytes. Blank lines,trailing partial lines,BOM,other encodings and invalid UTF8 reject. A clean EOF after the required header is a valid empty mixed stream;NDJSON has no count/checksum proving that future complete records were not lost. The pinned Python writers emit `NaN`, `Infinity` and `-Infinity` as JSON numeric tokens;the reader explicitly supports this Yardl dialect for float fields. Ordinary `JSON.parse` alone cannot safely read it. Integer lexemes are parsed directly to bigint when required,without first rounding through a JavaScript number;fractional/exponent/string spellings for integer fields reject. No executable code,entity/schema resolver or dynamic model evaluation is used.
+Each NDJSON line must end with LF; CRLF works and remains exact in raw bytes. Blank lines, trailing partial lines, BOM, other encodings and invalid UTF8 reject. A clean EOF after the required header is a valid empty mixed stream; NDJSON has no count/checksum proving that future complete records were not lost. The pinned Python writers emit `NaN`, `Infinity` and `-Infinity` as JSON numeric tokens; the reader explicitly supports this Yardl dialect for float fields. Ordinary `JSON.parse` alone cannot safely read it. Integer lexemes are parsed directly to bigint when required, without first rounding through a JavaScript number; fractional/exponent/string spellings for integer fields reject. No executable code, entity/schema resolver or dynamic model evaluation is used.
 
 ## All22 stream variants
 
 | Native union tag | Data boundary |
 | --- | --- |
-| `acquisition` | Full acquisition header,complexfloat32 coil/sample data,optional phase and trajectory |
-| `acquisitionPrototype` | Header template and shaped per-coil sample counts;no fabricated acquired samples |
-| `waveformUint32` | Native waveform flags,IDs,ns clocks/interval and channel/sample uint32 array |
-| `imageUint16`, `imageInt16`, `imageUint32`, `imageInt32` | Corresponding typed image samples,header and typed metadata map |
+| `acquisition` | Full acquisition header, complexfloat32 coil/sample data, optional phase and trajectory |
+| `acquisitionPrototype` | Header template and shaped per-coil sample counts; no fabricated acquired samples |
+| `waveformUint32` | Native waveform flags, IDs, ns clocks/interval and channel/sample uint32 array |
+| `imageUint16`, `imageInt16`, `imageUint32`, `imageInt32` | Corresponding typed image samples, header and typed metadata map |
 | `imageFloat`, `imageDouble` | Float32/64 image arrays |
 | `imageComplexFloat`, `imageComplexDouble` | Interleaved complexfloat32/64 images |
-| `acquisitionBucket` | Native data/reference acquisition lists,encoding statistics and waveforms |
-| `reconData` | Recon assemblies with data/reference buffers,density,trajectory,shaped acquisition headers and sampling descriptions |
-| `arrayComplexFloat` | Dynamic-rank complexfloat32 array;scalar/empty shapes preserved |
-| `imageArray` | Seven-dimensional complex image data,structured image-header/metadata arrays and waveforms |
+| `acquisitionBucket` | Native data/reference acquisition lists, encoding statistics and waveforms |
+| `reconData` | Recon assemblies with data/reference buffers, density, trajectory, shaped acquisition headers and sampling descriptions |
+| `arrayComplexFloat` | Dynamic-rank complexfloat32 array; scalar/empty shapes preserved |
+| `imageArray` | Seven-dimensional complex image data, structured image-header/metadata arrays and waveforms |
 | `pulseqDefinitions`, `pulseqBlocks` | Sequence definition data/custom map and ordered block vector |
-| `pulseqRfEvent`, `pulseqArbitraryGradient`, `pulseqTrapezoidalGradient`, `pulseqAdcEvent`, `pulseqShape` | Full pinned event fields/units and shaped sample arrays;all are inert data |
+| `pulseqRfEvent`, `pulseqArbitraryGradient`, `pulseqTrapezoidalGradient`, `pulseqAdcEvent`, `pulseqShape` | Full pinned event fields/units and shaped sample arrays; all are inert data |
 
-Pulseq support means decoding sequence descriptions. It does not upload,validate for hardware safety,execute sequences or control MRI hardware. Reconstruction intermediates remain intermediate data;no reconstruction engine,coil combination,beamforming or clinical result is implied.
+Pulseq support means decoding sequence descriptions. It does not upload, validate for hardware safety, execute sequences or control MRI hardware. Reconstruction intermediates remain intermediate data; no reconstruction engine, coil combination, beamforming or clinical result is implied.
 
 ## Thorough types and array access
 
-Generated `MrdHeader`, `MrdAcquisition`, `MrdImageFloat`, `MrdWaveformUint32`, `MrdReconData`, `MrdNoiseCovariance` and all other reachable schema definitions have concrete fields and JSDoc derived from the pinned source. Public generic aliases such as `MrdImage<'float32'>` use numeric datatype tokens. Concrete stream unions narrow their shapes,sample typed arrays and complex component counts. No catch-all `any` payload is substituted for reconstruction or Pulseq variants.
+Generated `MrdHeader`, `MrdAcquisition`, `MrdImageFloat`, `MrdWaveformUint32`, `MrdReconData`, `MrdNoiseCovariance` and all other reachable schema definitions have concrete fields and JSDoc derived from the pinned source. Public generic aliases such as `MrdImage<'float32'>` use numeric datatype tokens. Concrete stream unions narrow their shapes, sample typed arrays and complex component counts. No catch-all `any` payload is substituted for reconstruction or Pulseq variants.
 
 ```ts
 if (record.kind === 'data' && record.data.kind === 'imageComplexDouble') {
@@ -106,50 +126,50 @@ if (record.kind === 'data' && record.data.kind === 'imageComplexDouble') {
 }
 ```
 
-`MrdNumericArray<K,Shape>` is `{kind:'numeric',type,shape,data,components}`. Shapes are exact bigint dimensions in native C order;the last axis varies fastest. Float/complex payloads are bulk decoded;integers are decoded from native varints before placement in the matching typed array. Complex data is interleaved real,imaginary,real,imaginary;shape element counts exclude that component factor. Rank0 means one scalar;zero dimensions preserve empty arrays,including large unused dimensions without unsafe narrowing. No automatic axis transpose,coil/channel mapping,calibration or geometric transformation occurs.
+`MrdNumericArray<K,Shape>` is `{kind:'numeric',type,shape,data,components}`. Shapes are exact bigint dimensions in native C order; the last axis varies fastest. Float/complex payloads are bulk decoded; integers are decoded from native varints before placement in the matching typed array. Complex data is interleaved real, imaginary, real, imaginary; shape element counts exclude that component factor. Rank0 means one scalar; zero dimensions preserve empty arrays, including large unused dimensions without unsafe narrowing. No automatic axis transpose, coil/channel mapping, calibration or geometric transformation occurs.
 
-`MrdObjectArray<T,Shape>` is `{kind:'objects',shape,data:readonly T[]}` in the same flat order. It covers native acquisition/image headers and metadata maps in reconstruction arrays. Binary decoding follows field serialization,not NumPy/C++ ABI memory offsets. `ImageMeta` values retain tagged `string`, `int64` or `float64` unions;maps avoid `__proto__` collisions and preserve entry order. Duplicate serialized map keys reject because projecting them into a Map would lose values;raw bytes remain authoritative for accepted records.
+`MrdObjectArray<T,Shape>` is `{kind:'objects',shape,data:readonly T[]}` in the same flat order. It covers native acquisition/image headers and metadata maps in reconstruction arrays. Binary decoding follows field serialization, not NumPy/C++ ABI memory offsets. `ImageMeta` values retain tagged `string`, `int64` or `float64` unions; maps avoid `__proto__` collisions and preserve entry order. Duplicate serialized map keys reject because projecting them into a Map would lose values; raw bytes remain authoritative for accepted records.
 
-All native64-bit integers and flags are bigint;32-bit integers remain range-checked numbers. Flag constants such as `mrdAcquisitionFlags.isNoiseMeasurement` are **bit masks**,unlike the earlier API's one-based positions. Unknown numeric enum values/flag bits remain numeric/bigint;unknown NDJSON symbolic names reject. `null` stays distinct from zero. Float32 rounding,non-finite values and signed zero are retained;binary raw/typed bulk floating data retain the original component bits,while NDJSON has no NaN payload-bit representation.
+All native 64-bit integers and flags are bigint; 32-bit integers remain range-checked numbers. Flag constants such as `mrdAcquisitionFlags.isNoiseMeasurement` are **bit masks**, unlike the earlier API's one-based positions. Unknown numeric enum values/flag bits remain numeric/bigint; unknown NDJSON symbolic names reject. `null` stays distinct from zero. Float32 rounding, non-finite values and signed zero are retained; binary raw/typed bulk floating data retain the original component bits, while NDJSON has no NaN payload-bit representation.
 
-Acquisition/image/waveform nanosecond fields remain the producer's clock domain. A field name ending in `Ns` does not establish Unix/UTC time or synchronization. `time` is exact wall-clock nanoseconds since midnight within one day;NDJSON accepts the reference writer's HH:MM:SS[.1..9digits] spelling without silently truncating extra precision. `date` returns `{daysSinceEpoch:bigint,lexical?:string}`;NDJSON also retains its original spelling. There is no JS Date/timezone conversion. Binary dates are retained as native signed day counts;NDJSON calendar values are checked before conversion. Identity,matching experiment/encoding references and cross-array shape relationships remain host decisions,not inferred clinical associations.
+Acquisition/image/waveform nanosecond fields remain the producer's clock domain. A field name ending in `Ns` does not establish Unix/UTC time or synchronization. `time` is exact wall-clock nanoseconds since midnight within one day; NDJSON accepts the reference writer's HH:MM:SS[.1..9digits] spelling without silently truncating extra precision. `date` returns `{daysSinceEpoch:bigint,lexical?:string}`; NDJSON also retains its original spelling. There is no JS Date/timezone conversion. Binary dates are retained as native signed day counts; NDJSON calendar values are checked before conversion. Identity, matching experiment/encoding references and cross-array shape relationships remain host decisions, not inferred clinical associations.
 
 ## Bounds,ownership and threading
 
 | Option / resource | Default / maximum |
 | --- | --- |
-| `maxRecordBytes` | 16MiB /256MiB,per emitted raw record or NDJSON line |
-| `maxDecodedBytes` | 64MiB /256MiB,typed allocations plus conservative object/token charges per record |
-| `maxSchemaBytes` | 1MiB /16MiB;NDJSON limit includes the schema-line envelope |
-| `maxStringBytes` | 1MiB /16MiB per decoded UTF8 string |
-| `maxValues` | 1,048,576 /8,388,608 aggregate container entries,elements and JSON tokens per record |
-| `maxChunkBytes` | 64KiB /16MiB per source packet |
+| `maxRecordBytes` | 16 MiB /256 MiB, per emitted raw record or NDJSON line |
+| `maxDecodedBytes` | 64 MiB /256 MiB, typed allocations plus conservative object/token charges per record |
+| `maxSchemaBytes` | 1 MiB /16 MiB; NDJSON limit includes the schema-line envelope |
+| `maxStringBytes` | 1 MiB /16 MiB per decoded UTF8 string |
+| `maxValues` | 1,048,576 /8,388,608 aggregate container entries, elements and JSON tokens per record |
+| `maxChunkBytes` | 64 KiB /16 MiB per source packet |
 | `maxDimensions` | 16 /32 |
 | `maxDepth` | 64 /128 for model/JSON nesting |
-| Native `maxFileBytes` | 32GiB /1TiB |
+| Native `maxFileBytes` | 32 GiB /1TiB |
 | Native initialization/per-complete-record `timeoutMs` | 30s /120s |
 | TCP `connectTimeoutMs` | 10s /120s |
-| TCP `maxBufferedBytes` | 1MiB /16MiB,minimum64KiB |
+| TCP `maxBufferedBytes` | 1 MiB /16 MiB, minimum 64 KiB |
 | Pending reads / prefetch / SDK downloads | One /none /none |
 
-Binary shapes/products,string lengths,varints and sample allocations are checked before narrowing/allocating payload arrays. The raw capture buffer grows geometrically and coalesces primitive bytes;it does not retain one object/view per varint byte. Reads span only bounded packets and one in-progress record. A record has owned raw bytes plus separate typed/native data;bulk float reads may also temporarily hold a contiguous payload and a growing raw scratch buffer. Byte/element budgets bound these components,not universal process RSS or allocator/JavaScript overhead. NDJSON additionally holds a bounded text/token tree before projection,and conservative charges may reject it sooner than binary for the same logical data. Raise explicit budgets only when that workload is intended.
+Binary shapes/products, string lengths, varints and sample allocations are checked before narrowing/allocating payload arrays. The raw capture buffer grows geometrically and coalesces primitive bytes; it does not retain one object/view per varint byte. Reads span only bounded packets and one in-progress record. A record has owned raw bytes plus separate typed/native data; bulk float reads may also temporarily hold a contiguous payload and a growing raw scratch buffer. Byte/element budgets bound these components, not universal process RSS or allocator/JavaScript overhead. NDJSON additionally holds a bounded text/token tree before projection, and conservative charges may reject it sooner than binary for the same logical data. Raise explicit budgets only when that workload is intended.
 
-Native routes own one worker,transfer each distinct raw/numeric ArrayBuffer once,and retain Maps/bigints through structured clone. They use no HDF5,Python,FFI,GPU or third-party transport runtime. The parent checks initialization/complete-record deadlines on response delivery as well as timers;consumer pauses are excluded. Slow/dribbling input cannot indefinitely reset a record deadline. A custom core source must cooperate with its signal/close;the Node routes terminate their owned worker on close/abort/error/timeout to release files/sockets.
+Native routes own one worker, transfer each distinct raw/numeric ArrayBuffer once, and retain Maps/bigints through structured clone. They use no HDF5, Python, FFI, GPU or third-party transport runtime. The parent checks initialization/complete-record deadlines on response delivery as well as timers; consumer pauses are excluded. Slow/dribbling input cannot indefinitely reset a record deadline. A custom core source must cooperate with its signal/close; the Node routes terminate their owned worker on close/abort/error/timeout to release files/sockets.
 
-The generic demo server retains its existing8MiB encoded-result ceiling,including JSON/base64 overhead;direct file/TCP APIs use the independently configurable record limits above. Metadata support does not imply that an arbitrarily large MRI volume fits in one demo-server reply. Existing custom HTTP/socket hosts can choose their own bounded response/binary pipeline around the direct reader without reducing local device/data access.
+The generic demo server retains its existing8 MiB encoded-result ceiling, including JSON/base64 overhead; direct file/TCP APIs use the independently configurable record limits above. Metadata support does not imply that an arbitrarily large MRI volume fits in one demo-server reply. Existing custom HTTP/socket hosts can choose their own bounded response/binary pipeline around the direct reader without reducing local device/data access.
 
-Breaking a direct `messages` loop closes its source. Common streaming follows the normal shared lifecycle:stop/disconnect the handle when the session is no longer needed. Close is idempotent;one outstanding next is enforced instead of queuing requests. Final protocol completion releases owned state. Fixed errors are `MrdError` with `input`, `format`, `version`, `schema`, `value`, `bounds`, `truncated`, `busy`, `closed`, `aborted`, `io`, `timeout`;source/participant/file diagnostics are not included in messages. The host must keep opened files unchanged and enforce path,source ownership,permissions and retention.
+Breaking a direct `messages` loop closes its source. Common streaming follows the normal shared lifecycle:stop/disconnect the handle when the session is no longer needed. Close is idempotent; one outstanding next is enforced instead of queuing requests. Final protocol completion releases owned state. Fixed errors are `MrdError` with `input`, `format`, `version`, `schema`, `value`, `bounds`, `truncated`, `busy`, `closed`, `aborted`, `io`, `timeout`; source/participant/file diagnostics are not included in messages. The host must keep opened files unchanged and enforce path, source ownership, permissions and retention.
 
 ## Source audit and validation limits
 
-The schema/source pin is `ismrmrd/mrd@5ca61525e776a2b374c0350ac4a5f2fd46ccb827`,version2.2.1. Inert protocol JSON was extracted by Python AST literal parsing,without importing downloaded source. The repository development generator `scripts/generate-mrd.py --check` verifies the checked-in descriptor/type generation. Pinned protocol JSON,field documentation and upstream MIT license are bundled in `src/integrations/mrd/schema/`. Browser/Node runtime parsing uses only generated JS,not Python,YAML or upstream SDKs.
+The schema/source pin is `ismrmrd/mrd@5ca61525e776a2b374c0350ac4a5f2fd46ccb827`, version 2.2.1. Inert protocol JSON was extracted by Python AST literal parsing, without importing downloaded source. The repository development generator `scripts/generate-mrd.py --check` verifies the checked-in descriptor/type generation. Pinned protocol JSON, field documentation and upstream MIT license are bundled in `src/integrations/mrd/schema/`. Browser/Node runtime parsing uses only generated JS, not Python, YAML or upstream SDKs.
 
-`scripts/import-mrd-schema.py CHECKOUT --check` reproducibly checks the bundled schema/docs/license against an explicit upstream checkout,verifying three fixed source digests before AST extraction. It never imports the checkout or downloads tools. Yardl's nonserialized computed helpers such as rows/coils/sample counts are represented by native array shapes rather than duplicate state or fabricated serialized fields.
+`scripts/import-mrd-schema.py CHECKOUT --check` reproducibly checks the bundled schema/docs/license against an explicit upstream checkout, verifying three fixed source digests before AST extraction. It never imports the checkout or downloads tools. Yardl's nonserialized computed helpers such as rows/coils/sample counts are represented by native array shapes rather than duplicate state or fabricated serialized fields.
 
-Independent compatibility fixtures use the pinned unmodified official Python binary/NDJSON writers and readers with an already-installed development NumPy. Eight full protocol captures cover all22 variants,both protocols,block-list versus iterator framing,all8 image datatypes,exact integer/date/time/complex/non-finite values and structured NDJSON arrays. This Python code is a test oracle,not a runtime dependency or implicit installer.
+Independent compatibility fixtures use the pinned unmodified official Python binary/NDJSON writers and readers with an already-installed development NumPy. Eight full protocol captures cover all 22 variants, both protocols, block-list versus iterator framing, all 8 image datatypes, exact integer/date/time/complex/non-finite values and structured NDJSON arrays. This Python code is a test oracle, not a runtime dependency or implicit installer.
 
-The pinned Python binary writer fails on nonempty structured acquisition/image-header arrays:generated model/serializer nested optional layouts differ,and its NumPy record writer invokes object enum writers on NumPy scalar fields. The fixture generator leaves those binary arrays explicitly empty instead of patching upstream code;the NDJSON fixtures populate them. A ninth binary capture independently assembles the documented reconstruction framing with unmodified reference scalar/header field writers to test a populated acquisition-header array. That supplemental capture is explicitly identified;it is not presented as an accepted unmodified complete-writer roundtrip. No native ABI layout is copied into this JS implementation.
+The pinned Python binary writer fails on nonempty structured acquisition/image-header arrays:generated model/serializer nested optional layouts differ, and its NumPy record writer invokes object enum writers on NumPy scalar fields. The fixture generator leaves those binary arrays explicitly empty instead of patching upstream code; the NDJSON fixtures populate them. A ninth binary capture independently assembles the documented reconstruction framing with unmodified reference scalar/header field writers to test a populated acquisition-header array. That supplemental capture is explicitly identified; it is not presented as an accepted unmodified complete-writer roundtrip. No native ABI layout is copied into this JS implementation.
 
-Focused tests cover those fixtures,malformed input,bounds,raw preservation,browser Blob boundaries,strict public consumers,common handles,actual file/TCP workers,deadlines,cancellation,buffer transfers and absence of command writes. [Machine evidence](../../evidence/coverage/mrd-coverage.json) records source/implementation digests and final counts. The Node add-on includes `examples/mrd-read.mjs FILE binary|ndjson [Mrd|MrdNoiseCovariance]`,which logs structural counts only.
+Focused tests cover those fixtures, malformed input, bounds, raw preservation, browser Blob boundaries, strict public consumers, common handles, actual file/TCP workers, deadlines, cancellation, buffer transfers and absence of command writes. [Machine evidence](../../evidence/coverage/mrd-coverage.json) records source/implementation digests and final counts. The Node add-on includes `examples/mrd-read.mjs FILE binary|ndjson [Mrd|MrdNoiseCovariance]`, which logs structural counts only.
 
-Actual scanner/vendor/C++/MATLAB capture acceptance,older schemas/upgrade registries,newer MRD HDF5,writing/reconstruction,site identity/calibration and clinical use remain separate work. No patient files,real scanner or reconstruction backend were used. Continue with BIDS provenance,approved ultrasound RF/IQ and medical gateways in [the imaging roadmap](IMAGING.md).
+Actual scanner/vendor/C++/MATLAB capture acceptance, older schemas/upgrade registries, newer MRD HDF5, writing/reconstruction, site identity/calibration and clinical use remain separate work. No patient files, real scanner or reconstruction backend were used. Continue with BIDS provenance, approved ultrasound RF/IQ and medical gateways in [the imaging roadmap](IMAGING.md).

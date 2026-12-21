@@ -5,6 +5,10 @@
   "kind": "integration",
   "guide": "../../../docs/clinical/EPIC.md",
   "quickStart": {"task":"Retrieve a report from an Epic site or request an approved group export","needs":"Use the site’s FHIR address, an authorized app and a test record or group ID."},
+  "resources": {
+    "Epic Bulk Data": "https://fhir.epic.com/Documentation?docId=fhir_bulk_data&section=Using_the_Bulk_Data_APIs",
+    "FHIR R4": "https://hl7.org/fhir/R4/"
+  },
   "routes": [
     {
       "kind": "cloud",

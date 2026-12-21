@@ -5,6 +5,10 @@
   "kind": "integration",
   "guide": "../../../docs/motion/PUPIL-CORE.md",
   "quickStart": {"task":"Receive gaze, pupil or camera messages by topic","needs":"Start Pupil Capture and enable its remote interface. Select just the topics you need."},
+  "resources": {
+    "Core network API": "https://docs.pupil-labs.com/core/developer/network-api/",
+    "Developer guide": "https://docs.pupil-labs.com/core/developer/"
+  },
   "routes": [
     {
       "kind": "native",

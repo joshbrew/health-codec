@@ -2,9 +2,11 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#gaze-and-motion) · [API reference and types](#api-reference-and-types) · [Guide](../../../docs/motion/GAZEPOINT.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
+[All drivers](../README.md) / [Gaze and motion](../README.md#gaze-and-motion) · [Detailed guide](../../../docs/motion/GAZEPOINT.md) · [API reference and types](#api-reference-and-types)
 
 **Receive gaze points and selected biometric measurements.** Enable the Open Gaze service and select the fields it should send over the network.
+
+**External resources** · [Gazepoint interface](https://www.gazept.com/dl/Gazepoint_API_v2.0.pdf)
 
 <details>
 <summary>Supported formats and testing limits</summary>
@@ -12,6 +14,8 @@
 Open Gaze XML/TCP with selected gaze and biometrics
 
 Synthetic command/ACK, timing and worker/HTTP proof. Licensed runtime, tracker identity and physical acceptance pending.
+
+[Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 </details>
 
@@ -281,20 +285,20 @@ The application uses the existing `{data, raw}` envelope. `data.gaze`/`data.pupi
 
 Every native scalar is optional because server field selection/availability varies. Absent fields stay absent; zero and validity 0 are retained. Numeric data must be finite; flags must be 0/1. Offscreen coordinates and values reported invalid are retained without clamping, filtering or clinical interpretation. Unknown attributes remain in `message.attributes`, as XML-decoded strings, and exact spelling/escaping remains in `message.raw`.
 
-| Fields                                               | Meaning retained                                                                                                                     |
+| Fields | Meaning retained |
 | ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| CNT                                                  | Native record counter; no undocumented wrap/reset or gap-free inference                                                              |
-| TIME                                                 | Seconds since initialization/calibration; can reset; camera image transmission timing, not UTC                                       |
-| TIME_TICK                                            | Exact signed 64 CPU ticks as bigint; not Unix time or browser monotonic time                                                         |
-| FPOGX, FPOGY, FPOGV                                  | Fixation-filtered screen fractions and validity; top-left(0,0), bottom-right(1,1)                                                    |
-| FPOGS, FPOGD, FPOGID                                 | Native fixation start seconds, duration seconds and ID                                                                               |
-| LPOGX, LPOGY, LPOGV; RPOGX, RPOGY, RPOGV             | Each eye’s screen fraction and independent validity                                                                                  |
-| BPOGX, BPOGY, BPOGV                                  | Vendor-best POG: binocular average when both valid, otherwise a valid eye; no client recomputation                                   |
-| LPCX, LPCY, LPD, LPS, LPV; RPCX, RPCY, RPD, RPS, RPV | Pupil centers in camera-image fractions, diameters in pixels, unitless depth scale and validity; scale 1 at calibration depth        |
-| LEYEX, LEYEY, LEYEZ; REYEX, REYEY, REYEZ             | Computed eye XYZ meters relative to camera focal point                                                                               |
-| LPUPILD, LPUPILV; RPUPILD, RPUPILV                   | Computed pupil diameter meters and validity; distinct from pixel diameters                                                           |
-| CX, CY, CS                                           | Cursor screen fractions and integer state; 2021 CS:0 idle,1 left down,2 right down,3 left up,4 right up; integer extensions retained |
-| USER                                                 | XML-decoded custom string/marker; not participant authentication or permission metadata                                              |
+| CNT | Native record counter; no undocumented wrap/reset or gap-free inference |
+| TIME | Seconds since initialization/calibration; can reset; camera image transmission timing, not UTC |
+| TIME_TICK | Exact signed 64 CPU ticks as bigint; not Unix time or browser monotonic time |
+| FPOGX, FPOGY, FPOGV | Fixation-filtered screen fractions and validity; top-left(0, 0), bottom-right(1, 1) |
+| FPOGS, FPOGD, FPOGID | Native fixation start seconds, duration seconds and ID |
+| LPOGX, LPOGY, LPOGV; RPOGX, RPOGY, RPOGV | Each eye’s screen fraction and independent validity |
+| BPOGX, BPOGY, BPOGV | Vendor-best POG: binocular average when both valid, otherwise a valid eye; no client recomputation |
+| LPCX, LPCY, LPD, LPS, LPV; RPCX, RPCY, RPD, RPS, RPV | Pupil centers in camera-image fractions, diameters in pixels, unitless depth scale and validity; scale 1 at calibration depth |
+| LEYEX, LEYEY, LEYEZ; REYEX, REYEY, REYEZ | Computed eye XYZ meters relative to camera focal point |
+| LPUPILD, LPUPILV; RPUPILD, RPUPILV | Computed pupil diameter meters and validity; distinct from pixel diameters |
+| CX, CY, CS | Cursor screen fractions and integer state; 2021 CS:0 idle, 1 left down, 2 right down, 3 left up, 4 right up; integer extensions retained |
+| USER | XML-decoded custom string/marker; not participant authentication or permission metadata |
 
 Host receipt time is carried separately as `receivedTimeMs`; this adapter does not assert that the host timestamp is a synchronized acquisition time. Message indices count this connection’s received messages, including ACKs. TIME_TICK_FREQUENCY stays bigint; applications must explicitly determine synchronization/clock epochs. No preceding gaze timestamp is attached to calibration or tracker-switch events. The 2021 calibration-summary table specifies AVE_ERROR in pixels; the 2013 table omits that unit. Native values are retained without automatic conversion.
 
@@ -314,20 +318,20 @@ await native.set('CALIBRATE_START', { STATE: 1 });
 
 `get(id)` and `set(id, parameters)` are fully keyed by their specific native input/output types. Invalid parameters are rejected before writing or taking a command lease. Replies carry their exact ACK on `raw`; newer attributes remain there. Without an identity pin, the low-level `connectGazepoint(options)` only opens the selected port and sends no commands. An explicit `expectedTrackerId` adds the read-only TRACKER_ID handshake described below. This is the route for applications that own field selection/calibration completely.
 
-| IDs                                                                                                                                                                                                                                | GET output                                                           | SET parameters                                                       |
+| IDs | GET output | SET parameters |
 | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- | -------------------------------------------------------------------- |
 | ENABLE_SEND_DATA and ENABLE_SEND_COUNTER, TIME, TIME_TICK, POG_FIX, POG_LEFT, POG_RIGHT, POG_BEST, PUPIL_LEFT, PUPIL_RIGHT, EYE_LEFT, EYE_RIGHT, CURSOR, USER_DATA plus POG_AAC, BLINK, PUPILMM, DIAL, GSR, HR, HR_PULSE, TTL, PIX | STATE0/1                                                             | `{STATE:0\|1}`                                                       |
 | CALIBRATE_START, CALIBRATE_SHOW, TRACKER_DISPLAY                                                                                                                                                                                   | STATE or VALUE0/1                                                    | `{STATE:0\|1}`                                                       |
-| CALIBRATE_TIMEOUT                                                                                                                                                                                                                  | VALUE seconds                                                        | `{VALUE:positiveSeconds}`                                            |
-| CALIBRATE_DELAY                                                                                                                                                                                                                    | VALUE animation seconds                                              | `{VALUE:nonnegativeSeconds}`                                         |
-| CALIBRATE_RESULT_SUMMARY                                                                                                                                                                                                           | AVE_ERROR, VALID_POINTS;2021 table specifies pixels                  | Read-only                                                            |
-| CALIBRATE_CLEAR, CALIBRATE_RESET                                                                                                                                                                                                   | PTS                                                                  | `{}`; explicit mutation only                                         |
-| CALIBRATE_ADDPOINT                                                                                                                                                                                                                 | PTS, ordered `{index, X, Y}` points, exact indexed attributes on raw | `{X, Y}` screen fractions                                            |
+| CALIBRATE_TIMEOUT | VALUE seconds | `{VALUE:positiveSeconds}` |
+| CALIBRATE_DELAY | VALUE animation seconds | `{VALUE:nonnegativeSeconds}` |
+| CALIBRATE_RESULT_SUMMARY | AVE_ERROR, VALID_POINTS; 2021 table specifies pixels | Read-only |
+| CALIBRATE_CLEAR, CALIBRATE_RESET | PTS | `{}`; explicit mutation only |
+| CALIBRATE_ADDPOINT | PTS, ordered `{index, X, Y}` points, exact indexed attributes on raw | `{X, Y}` screen fractions |
 | USER_DATA                                                                                                                                                                                                                          | VALUE string, optional DUR flag                                      | `{VALUE:string,DUR?:0\|1}`                                           |
-| TIME_TICK_FREQUENCY                                                                                                                                                                                                                | FREQ signed 64 positive bigint                                       | Read-only                                                            |
-| SCREEN_SIZE                                                                                                                                                                                                                        | X, Y, WIDTH, HEIGHT pixels                                           | Same geometry; positive dimensions, negative monitor origins allowed |
-| CAMERA_SIZE                                                                                                                                                                                                                        | WIDTH, HEIGHT pixels                                                 | Read-only                                                            |
-| PRODUCT_ID, SERIAL_ID, COMPANY_ID, API_ID                                                                                                                                                                                          | VALUE string (PRODUCT_ID also preserves optional BUS/RATE strings)   | Read-only                                                            |
+| TIME_TICK_FREQUENCY | FREQ signed 64 positive bigint | Read-only |
+| SCREEN_SIZE | X, Y, WIDTH, HEIGHT pixels | Same geometry; positive dimensions, negative monitor origins allowed |
+| CAMERA_SIZE | WIDTH, HEIGHT pixels | Read-only |
+| PRODUCT_ID, SERIAL_ID, COMPANY_ID, API_ID | VALUE string (PRODUCT_ID also preserves optional BUS/RATE strings) | Read-only |
 
 New native controls include `TRACKER_ID` (SET `{ACTIVE_ID}`; GET `{ACTIVE_ID,MAX_ID,SEARCH}`), `MARKER_PIX` (`{VALUE:positiveMillimeters,STATE:0|1}`) and `AAC_FILTER` (`{VALUE:nonnegativeIntegerWindowLength}`). `USER_DATA` accepts optional `DUR:0|1` (continuous/default or single-record update). `TRACKER_DISPLAY` accepts optional `TRAY:0|1`; optional DUR/TRAY fields are retained if returned, and ACKs need not echo them. A returned ACK is not independent physical verification of an omitted field. SEARCH and MAX_ID are read-only in their parameter tables; the contradictory switching prose does not create a writable SEARCH API. TTL is documented as input/output hardware, but this manual specifies only REC channel reporting: no TTL output command is invented.
 
@@ -368,17 +372,17 @@ const pupil = await body.getPupil(); // pixels, older meters and newer mm remain
 // while no common getter/stream is active.
 ```
 
-| Native fields          | Type, meaning and limits retained                                                                                                                                                                                                         |
+| Native fields | Type, meaning and limits retained |
 | ---------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| APOGX/APOGY/APOGV      | Native AAC-filtered fixation screen fractions/validity; separate from best/fixation POG. Request POG_AAC explicitly; filter settings are untouched.                                                                                       |
-| BKID/BKDUR/BKPMIN      | Integer last-blink ID, preceding blink seconds and integer trailing 60-second count. Repeated last-blink IDs are snapshots, not newly detected events.                                                                                    |
-| LPMM/LPMMV; RPMM/RPMMV | Pupil diameters in millimeters and independent flags. Older LPUPILD/RPUPILD remain native meter fields; LPD/RPD remain pixels. The vendor recommends mm fields; no alias/conversion replaces native fields.                               |
-| DIAL/DIALV             | Self-report fraction 0..1 and native validity; no engagement score is inferred. The manual’s overview says percent, while its field definition/example use fractions; preserve fractions.                                                 |
-| GSR/GSRV               | Integer skin **resistance in ohms**, with native validity. No inversion to conductance/microsiemens. A disconnected block may still report internal resistance; the native flag is not an independent electrode-contact test.             |
-| HR/HRV                 | Integer beats/minute and 0/1 validity. **HRV is validity, not heart-rate variability**; no getHrv is offered.                                                                                                                             |
-| HRP                    | Integer, unitless native cardiac pulse waveform. No electrical voltage, calibrated ECG/PPG source, sampling rate, interbeat intervals or variability are inferred. Available under the heartRate subset only when supplied by the server. |
-| TTL0/TTL1/TTLV         | Integer analog count 0..1023, digital integer 0..1 and cable-validity flag. Native integers outside documented nominal ranges remain inspectable; no output write or inferred edge event.                                                 |
-| PIXX/PIXY/PIXS/PIXV    | Marker camera fractions, native mm/pixel scale and validity. Applying scale or enabling/configuring physical marker tracking is explicit host work.                                                                                       |
+| APOGX/APOGY/APOGV | Native AAC-filtered fixation screen fractions/validity; separate from best/fixation POG. Request POG_AAC explicitly; filter settings are untouched. |
+| BKID/BKDUR/BKPMIN | Integer last-blink ID, preceding blink seconds and integer trailing 60-second count. Repeated last-blink IDs are snapshots, not newly detected events. |
+| LPMM/LPMMV; RPMM/RPMMV | Pupil diameters in millimeters and independent flags. Older LPUPILD/RPUPILD remain native meter fields; LPD/RPD remain pixels. The vendor recommends mm fields; no alias/conversion replaces native fields. |
+| DIAL/DIALV | Self-report fraction 0..1 and native validity; no engagement score is inferred. The manual’s overview says percent, while its field definition/example use fractions; preserve fractions. |
+| GSR/GSRV | Integer skin **resistance in ohms**, with native validity. No inversion to conductance/microsiemens. A disconnected block may still report internal resistance; the native flag is not an independent electrode-contact test. |
+| HR/HRV | Integer beats/minute and 0/1 validity. **HRV is validity, not heart-rate variability**; no getHrv is offered. |
+| HRP | Integer, unitless native cardiac pulse waveform. No electrical voltage, calibrated ECG/PPG source, sampling rate, interbeat intervals or variability are inferred. Available under the heartRate subset only when supplied by the server. |
+| TTL0/TTL1/TTLV | Integer analog count 0..1023, digital integer 0..1 and cable-validity flag. Native integers outside documented nominal ranges remain inspectable; no output write or inferred edge event. |
+| PIXX/PIXY/PIXS/PIXV | Marker camera fractions, native mm/pixel scale and validity. Applying scale or enabling/configuring physical marker tracking is explicit host work. |
 
 All 66 native fields remain optional, finite/safe-integer checked by type, with exact native flags. No physiological-range clamping suppresses invalid data. This preserves a native zero separately from an absent field. All fields remain available in each complete raw REC even when the selected common getter returns a smaller typed subset. Dial, blink, TTL and marker records do not acquire fabricated common getters. Neither the data model nor the coordinator adds another internal JSON format. Every byte/message is carried through the existing canonical wire.
 
@@ -394,14 +398,14 @@ UPDATE parses ACTIVE_ID/MAX_ID and current screen X/Y/WIDTH/HEIGHT. Native numer
 
 The restricted self-closing XML codec is browser/worker-compatible. Browsers have no standard arbitrary TCP API; use a host-owned byte transport or the existing optional Node worker/server. The default vendor endpoint is 127.0.0.1:4242; this package does not discover or authenticate that vendor service. The built-in Node port requires an IP literal and does not add TLS to this vendor TCP protocol. Bind the service to a trusted machine/network and expose only authorized source handles through the existing server policy. Product/serial queries and USER tags do not establish a patient identity.
 
-| Budget                                            | Default / permitted range |
+| Budget | Default / permitted range |
 | ------------------------------------------------- | ------------------------- |
-| One framed message, including CRLF                | 64 KiB /32 bytes–1 MiB    |
-| One owned host chunk/remainder                    | 64 KiB /32 bytes–1 MiB    |
-| REC/CAL/UPDATE queued while awaiting matching ACK | 64 messages /1–4096       |
-| Queued native raw bytes                           | 1 MiB /32 bytes–16 MiB    |
-| Whole command/read/open deadline                  | 15 s /1 ms–5 min          |
-| Close deadline                                    | 2 s /1 ms–30 s            |
+| One framed message, including CRLF | 64 KiB /32 bytes–1 MiB |
+| One owned host chunk/remainder | 64 KiB /32 bytes–1 MiB |
+| REC/CAL/UPDATE queued while awaiting matching ACK | 64 messages /1–4096 |
+| Queued native raw bytes | 1 MiB /32 bytes–16 MiB |
+| Whole command/read/open deadline | 15 s /1 ms–5 min |
+| Close deadline | 2 s /1 ms–30 s |
 
 One socket owner, one active operation, one fixed message assembly and one bounded chunk remainder. No idle timer/background drain is installed. Interleaved REC/CAL/UPDATE are queued in exact wire order while waiting for the expected ACK, then delivered before subsequent socket data. Queue limits count raw bytes and messages; unknown attributes additionally have a 4096-per-message bound. Parsed-object overhead is finite but exceeds raw byte counts. The application must consume frequently enough for vendor/socket buffering; no lossless/latency claim is made.
 
@@ -415,13 +419,13 @@ The trusted registration example is [`gazepoint-devices.mjs`](../../../../health
 
 ## Validation and remaining work
 
-44 focused checks pass: 28 existing native lifecycle/protocol checks, 14 new 2021 field/control/pinning/snapshot checks and 2 actual synthetic TCP/worker/HTTP proofs. Strict core and Node consumers pass. Checks cover all 66 native fields and 43 GET/36 SET shapes, every byte split of an independent Python XML fixture, UTF-8/entities,64-bit edges, malformed XML, raw/quality retention, calibration projections, ACK interleaving/refusal, memory budgets, leases, abort/deadline/late-open/close behavior and strict public consumer types. Actual synthetic TCP→module-worker→authenticated HTTP tests exercise control setup, interleaved gaze, paired units, canonical events and exact bigint/raw wire transport. Fresh offline archives pass 145 public imports and 12 HTTP hosts, including both Gazepoint routes and native tracker-pin fencing, with zero optional backends. All six archives are free of vendor binaries/runtimes/caches; credential and 80 icon hash checks pass.
+44 focused checks pass: 28 existing native lifecycle/protocol checks, 14 new 2021 field/control/pinning/snapshot checks and 2 actual synthetic TCP/worker/HTTP proofs. Strict core and Node consumers pass. Checks cover all 66 native fields and 43 GET/36 SET shapes, every byte split of an independent Python XML fixture, UTF-8/entities, 64-bit edges, malformed XML, raw/quality retention, calibration projections, ACK interleaving/refusal, memory budgets, leases, abort/deadline/late-open/close behavior and strict public consumer types. Actual synthetic TCP→module-worker→authenticated HTTP tests exercise control setup, interleaved gaze, paired units, canonical events and exact bigint/raw wire transport. Fresh offline archives pass 145 public imports and 12 HTTP hosts, including both Gazepoint routes and native tracker-pin fencing, with zero optional backends. All six archives are free of vendor binaries/runtimes/caches; credential and 80 icon hash checks pass.
 
 These are synthetic/protocol checks. Physical tracker/firmware, vendor Control versions, global versus per-client setting behavior, real calibration quality, counter wrap/reset, persistent logging/sustained throughput, platform acceptance and actual newer biometric/control/UPDATE framing acceptance remain unvalidated. Vendor binaries/manual PDFs are not included in the package.
 
 The development-only `tests/fixtures/gazepoint-2021-reference.py` uses Python’s standard XML serializer to generate independent synthetic vectors for all 66 native fields and an UPDATE record. No manufacturer code, proprietary recording or participant data is used. Package-installed checks repeat both the original and biometric HTTP routes with no optional backends installed; no full 500+suite rerun is required for this increment.
 
-Reproduce the PDF table audit with `python scripts/audit-gazepoint-reference.py <exact-manual.pdf> <report.json>` using separately available pypdf. It requires the pinned source hash and extracts every REC field/type and all 43 command IDs;compare its output with the public `gazepointRecordFields` and `gazepointCommandIds`. The data/type sets match exactly. The audited PDF and rendered table images remain temporary research material.
+Reproduce the PDF table audit with `python scripts/audit-gazepoint-reference.py <exact-manual.pdf> <report.json>` using separately available pypdf. It requires the pinned source hash and extracts every REC field/type and all 43 command IDs; compare its output with the public `gazepointRecordFields` and `gazepointCommandIds`. The data/type sets match exactly. The audited PDF and rendered table images remain temporary research material.
 
 <!-- generated API reference -->
 
@@ -476,3 +480,5 @@ type Native = Device['api'];
 type Connection = ReturnType<Native['connection']>;
 type Listener = ReturnType<Device['subscribe']>;
 ~~~
+
+[Back to Gaze and motion](../README.md#gaze-and-motion) · [Device API](../../../docs/api/API.md) · [All guides](../../../docs/README.md)

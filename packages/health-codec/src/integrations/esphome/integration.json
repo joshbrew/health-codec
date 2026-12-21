@@ -5,6 +5,9 @@
   "kind": "integration",
   "guide": "../../../docs/environment/ESPHOME.md",
   "quickStart": {"task":"Check a home sensor or listen for changes","needs":"Select the device address and entities. Choose its web interface or the compatible native connection."},
+  "resources": {
+    "Native API definition": "https://github.com/esphome/esphome/blob/2026.10.1/esphome/components/api/api.proto"
+  },
   "routes": [
     {
       "kind": "native",

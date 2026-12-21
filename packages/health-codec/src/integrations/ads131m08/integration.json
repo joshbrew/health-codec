@@ -5,6 +5,9 @@
   "kind": "integration",
   "guide": "../../../docs/sensors/DEVICE-PROFILES.md",
   "quickStart": {"task":"Unpack eight channels of voltage measurements","needs":"Supply complete frames from your board. Your firmware controls the sensor and timing."},
+  "resources": {
+    "TI ADS131M08": "https://www.ti.com/product/ADS131M08"
+  },
   "routes": [
     {
       "kind": "codec",

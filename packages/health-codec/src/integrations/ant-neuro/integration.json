@@ -5,6 +5,10 @@
   "kind": "integration",
   "guide": "../../../docs/eeg/ANT-NEURO.md",
   "quickStart": {"task":"Record EEG from a supported EE-series amplifier","needs":"Select the exact amplifier in BrainFlow and install its driver on the computer."},
+  "resources": {
+    "BrainFlow boards": "https://brainflow.readthedocs.io/en/stable/SupportedBoards.html",
+    "Board implementation": "https://github.com/brainflow-dev/brainflow/blob/5.23.0/src/board_controller/ant_neuro/ant_neuro.cpp"
+  },
   "routes": [
     {
       "kind": "native",

@@ -1,5 +1,24 @@
 # Ultrahuman
 
+<!-- guide navigation -->
+[All guides](../README.md) · [Drivers](../../src/integrations/README.md) · [Examples](../../examples/README.md) · [API reference](../api/API.md)
+
+**Driver setup** · [Ultrahuman](../../src/integrations/ultrahuman/README.md)
+
+**External resources** · [Developer guide](https://vision.ultrahuman.com/developer-docs) · [OAuth](https://vision.ultrahuman.com/developer-docs?type=oauth)
+
+<details>
+<summary>On this page</summary>
+
+- [Personal-token reads](#personal-token-reads)
+- [PPG recordings and files](#ppg-recordings-and-files)
+- [OAuth](#oauth)
+- [Durable daily polling](#durable-daily-polling)
+- [Audit and validation](#audit-and-validation)
+
+</details>
+<!-- end guide navigation -->
+
 Independent access to the published Vision/UltraSignal APIs. No vendor SDK or old health-codec/device-decoder package is loaded. Import `health-codec/cloud/ultrahuman`; the common factory is `ultrahumanDevice` from `health-codec/api/sources`. The package remains private/unpublished.
 
 ```ts

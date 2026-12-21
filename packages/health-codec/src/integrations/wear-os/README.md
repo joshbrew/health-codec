@@ -2,9 +2,11 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#watches-and-rings) · [API reference and types](#api-reference-and-types) · [Guide](../../../docs/wearables/WEAR.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md) · [Example](../../../docs/start/RECIPES.md#wear-os-and-optional-samsung-sensors)
+[All drivers](../README.md) / [Watches and rings](../README.md#watches-and-rings) · [Detailed guide](../../../docs/wearables/WEAR.md) · [API reference and types](#api-reference-and-types) · [Example](../../../docs/start/RECIPES.md#wear-os-and-optional-samsung-sensors)
 
 **Collect movement samples from a paired watch.** Run the companion on the watch and use the Android phone bridge to choose an available sensor.
+
+**External resources** · [Wear OS Health Services](https://developer.android.com/health-and-fitness/guides/health-services) · [Samsung ECG sample](https://developer.samsung.com/health/sensor/sample/ecg-monitor.html) · [Sensor permissions](https://developer.samsung.com/health/sensor/guide/permission-request.html)
 
 <details>
 <summary>Supported formats and testing limits</summary>
@@ -12,6 +14,8 @@
 Foreground watch companion → Android Data Layer/phone bridge
 
 Native/emulator and timestamp/queue checks. Actual watch/sensor/permissions and platform acceptance pending.
+
+[Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 </details>
 
@@ -284,9 +288,9 @@ Imports remain inert. Real account access, hardware support and validation limit
 
 ## Wear OS and Samsung sensors
 
-The existing common `wearDevice` is also available through the isolated `health-codec/local/wear/device` entry. It delegates to the same implementation/pull coordinator and does not load another profile or native SDK. [Xiaomi Watch2/2 Pro route guidance](../../../docs/wearables/XIAOMI-LOCAL.md) demonstrates explicit nearby selection,capability/permission checks and typed callbacks;it does not establish physical model acceptance. Multi-stream callers should read one native session and dispatch by stream when they must retain every batch;common filtering reports skipped batches in `.api.stats().ignored`.
+The existing common `wearDevice` is also available through the isolated `health-codec/local/wear/device` entry. It delegates to the same implementation/pull coordinator and does not load another profile or native SDK. [Xiaomi Watch2/2 Pro route guidance](../../../docs/wearables/XIAOMI-LOCAL.md) demonstrates explicit nearby selection, capability/permission checks and typed callbacks; it does not establish physical model acceptance. Multi-stream callers should read one native session and dispatch by stream when they must retain every batch; common filtering reports skipped batches in `.api.stats().ignored`.
 
-[Samsung selected software review3/3](../../../docs/wearables/SAMSUNG-RUNNING.md) covers12 configured tracker routes,including on-demand SpO₂,skin temperature,BIA/MF-BIA and an explicit host-fed running/final-result workflow. [Live profile inputs](../../../docs/wearables/SAMSUNG-LIVE.md),bounded cancellation/cleanup and original fields remain intact. Direct phone SDK and actual proprietary SDK/watch acceptance are still separate gates.
+[Samsung selected software review 3/3](../../../docs/wearables/SAMSUNG-RUNNING.md) covers12 configured tracker routes, including on-demand SpO₂, skin temperature, BIA/MF-BIA and an explicit host-fed running/final-result workflow. [Live profile inputs](../../../docs/wearables/SAMSUNG-LIVE.md), bounded cancellation/cleanup and original fields remain intact. Direct phone SDK and actual proprietary SDK/watch acceptance are still separate gates.
 
 `health-codec/local/wear` is a dependency-free JavaScript client and exact timestamp decoder. The optional sibling [health-codec-wear](../../../../health-codec-wear/README.md) supplies a native Android phone plugin, a foreground Wear OS watch app and separate Android/Samsung acquisition providers. The browser never attempts to call a phone SDK directly. No previous device-decoder package is imported.
 
@@ -295,13 +299,13 @@ The existing common `wearDevice` is also available through the isolated `health-
 | Provider | Streams in this implementation | Requirements |
 | --- | --- | --- |
 | Android SensorManager | Accelerometer including gravity; separate linear acceleration; gyroscope; magnetometer; pressure; heart-rate estimates | Runtime sensor discovery. Health permission for heart rate. Actual model may omit sensors. |
-| Samsung Health Sensor SDK | Continuous accelerometer,heart rate/IBI,three-color PPG,EDA and temperature;exclusive on-demand ECG,PPG,SpO₂,temperature,BIA/MF-BIA;separate exclusive RUNNING sweat prediction | Optional AAR,actual tracker and grants;composition/running need explicit profile. Running also needs host-owned cadence/clock mapping and finish-before-final-read. |
+| Samsung Health Sensor SDK | Continuous accelerometer, heart rate/IBI, three-color PPG, EDA and temperature; exclusive on-demand ECG, PPG, SpO₂, temperature, BIA/MF-BIA; separate exclusive RUNNING sweat prediction | Optional AAR, actual tracker and grants; composition/running need explicit profile. Running also needs host-owned cadence/clock mapping and finish-before-final-read. |
 
 This is **implementation coverage, not a physical-device compatibility claim**. The watch app, phone plugin and native adapter sources compile without Samsung's proprietary AAR. The optional Samsung adapter caches reflected public SDK symbols at subscription startup, keeping vendor classes and binaries out of the base build; no reflective discovery runs per sample. Its runtime contract still requires validation with the real AAR and Galaxy Watch. Missing SDK/service/policy errors are explicit. Nothing substitutes synthetic signals when a provider is unavailable.
 
 Samsung's official download requires a Samsung sign-in. The binary is not included here. Public SDK documentation and Samsung's [ECG sample](https://developer.samsung.com/health/sensor/sample/ecg-monitor.html) and [phone transfer code lab](https://developer.samsung.com/codelab/health/heart-rate-data-transfer.html) informed the independent adapter. Samsung says its sensor SDK does not support emulators and publicly distributed apps require partner registration. These are watch sensor APIs, separate from Samsung Health history and Health Connect.
 
-Permissions follow both OS and target SDK versions. Samsung accelerometer access uses activity recognition. On Android16+ with target36+,heart rate uses `READ_HEART_RATE`,both temperature modes use `READ_SKIN_TEMPERATURE`,SpO₂ uses `READ_OXYGEN_SATURATION`,and ECG/PPG/EDA/BIA/MF-BIA use Samsung's additional-health-data permission. Earlier targets/platforms use `BODY_SENSORS` for biometric trackers. Permission grants remain separate from sensor support. See Samsung's [permission table](https://developer.samsung.com/health/sensor/guide/permission-request.html).
+Permissions follow both OS and target SDK versions. Samsung accelerometer access uses activity recognition. On Android 16+ with target36+, heart rate uses `READ_HEART_RATE`, both temperature modes use `READ_SKIN_TEMPERATURE`, SpO₂ uses `READ_OXYGEN_SATURATION`, and ECG/PPG/EDA/BIA/MF-BIA use Samsung's additional-health-data permission. Earlier targets/platforms use `BODY_SENSORS` for biometric trackers. Permission grants remain separate from sensor support. See Samsung's [permission table](https://developer.samsung.com/health/sensor/guide/permission-request.html).
 
 ## JavaScript
 
@@ -365,8 +369,8 @@ To enter uniform-rate processing, call `wearBatchToSignalBlock(batch, { sequence
 - Five-second read lease, checked at most one second later by the foreground watch app. Continuous foreground sessions have a ten-minute ceiling. On-demand sessions are exclusive and capped at 30 seconds; the client never automatically chains them into continuous tracking. Samsung warns that on-demand tracking can invalidate concurrent continuous data.
 - Disarming, leaving the watch activity, expiry or provider failure releases subscriptions and clears queued data. Stale callbacks carry an internal generation fence, including when an application reuses a session ID. Stop reports queued/unacknowledged tails when reachable. Receipt timeout can be ambiguous: the watch lease remains the final cleanup bound.
 - Phone plugin allows one operation at a time, with three-second node lookup and three-second RPC waits. A stop attempted during an outstanding native call can fail busy; stop closes JavaScript delivery immediately and the read lease still stops the unreachable watch. There is no per-sample JS bridge traffic or always-running phone timer.
-- Phone/watch requests are bounded16KB,exercise bodies14KB and cadence arrays200 native floats/exact epoch-ms values. Running is not a30-second on-demand tracker:it has an explicit lifecycle within the ten-minute foreground ceiling,with at most30 seconds for final result after finish. Its motion and health grants are both required.
-- JavaScript additionally enforces configurable per-call/cleanup deadlines,cooperative signals,one unsettled normal request and one independent stop slot. A bridge ignoring abort retains its slot until real settlement. Failed native unsets block restart,retain original phone/session ownership and expose an error for actual retry. See [the live guide](../../../docs/wearables/SAMSUNG-LIVE.md) for cancellation receipts and exact recovery limits.
+- Phone/watch requests are bounded 16 KB, exercise bodies14 KB and cadence arrays200 native floats/exact epoch-ms values. Running is not a30-second on-demand tracker:it has an explicit lifecycle within the ten-minute foreground ceiling, with at most 30 seconds for final result after finish. Its motion and health grants are both required.
+- JavaScript additionally enforces configurable per-call/cleanup deadlines, cooperative signals, one unsettled normal request and one independent stop slot. A bridge ignoring abort retains its slot until real settlement. Failed native unsets block restart, retain original phone/session ownership and expose an error for actual retry. See [the live guide](../../../docs/wearables/SAMSUNG-LIVE.md) for cancellation receipts and exact recovery limits.
 
 The Data Layer requires paired Android/Wear OS apps with matching package IDs and signing certificates. Selection is restricted to nearby connected nodes, and sessions are owned by the originating node and random session ID. Google Play services manages its transport; this implementation does not promise Bluetooth-only routing. No health-provider cloud account/API key is involved. iPhone pairing, standalone watch-to-browser networking and background collection are outside this increment.
 
@@ -438,3 +442,5 @@ type Listener = ReturnType<Device['subscribe']>;
 type Recorder = ReturnType<Device['record']>;
 type NextBatch = Awaited<ReturnType<Recorder['getBatch']>>;
 ~~~
+
+[Back to Watches and rings](../README.md#watches-and-rings) · [Device API](../../../docs/api/API.md) · [All guides](../../../docs/README.md)

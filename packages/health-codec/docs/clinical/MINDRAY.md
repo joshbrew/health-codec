@@ -1,5 +1,24 @@
 # Mindray bedside interfaces and explicit single-byte HL7
 
+<!-- guide navigation -->
+[All guides](../README.md) · [Drivers](../../src/integrations/README.md) · [Examples](../../examples/README.md) · [API reference](../api/API.md)
+
+**Driver setup** · [Mindray bedside interface audit](../../src/integrations/mindray/README.md)
+
+**External resources** · [Mindray documentation](https://www.mindray.com/content/dam/xpace/en_gb/resources/downloads/education/education-nseries/operators-manual/BeneVision-N-Series-Operators-Manual.pdf)
+
+<details>
+<summary>On this page</summary>
+
+- [Model/interface boundaries](#modelinterface-boundaries)
+- [Source disposition](#source-disposition)
+- [Shared HL7 improvement implemented now](#shared-hl7-improvement-implemented-now)
+- [Implementation and threading plan](#implementation-and-threading-plan)
+- [Separate A-Series anesthesia profile](#separate-a-series-anesthesia-profile)
+
+</details>
+<!-- end guide navigation -->
+
 Priority 9 → bedside monitors → Mindray: **source/interface audit 1/3 complete**.
 The shared HL7 transport now supports exact, explicit ISO-8859-1. A complete
 Mindray-specific device profile is not implemented: deployed message schemas,
@@ -138,7 +157,7 @@ separate imports. The guide body is pinned to 03.03.00; the broader download
 filename does not establish other firmware compatibility. Typed Ethernet R01/R40,
 source-owned opaque serial events and common/native device access remain separate
 from the access-gated bedside-monitor profiles above. Physical/site acceptance
-is deferred to priority1,last.
+is deferred to priority 1, last.
 
 Validation: 12 new core checks plus one real TCP/MLLP check; 137 focused checks
 pass including shared HL7/PCD regressions and mutual TLS. Public core/Node type

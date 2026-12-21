@@ -5,6 +5,9 @@
   "kind": "integration",
   "guide": "../../../docs/eeg/NEUROELECTRICS-AUDIT.md",
   "quickStart": {"task":"Inspect EEG and markers from Enobio or Starstim","needs":"Open an EASY or NEDF recording, or enable a supported network or LSL feed in the recording software."},
+  "resources": {
+    "Neuroelectrics products": "https://www.neuroelectrics.com/product-page-1/sdk"
+  },
   "routes": [
     {
       "kind": "file",

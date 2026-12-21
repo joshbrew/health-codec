@@ -5,6 +5,9 @@
   "kind": "integration",
   "guide": "../../../docs/eeg/BRAINPRODUCTS.md",
   "quickStart": {"task":"Read brain signals and event markers from BrainVision Recorder","needs":"Enable the Recorder data feed and pass the incoming RDA messages to the reader."},
+  "resources": {
+    "BrainVision RDA bridge": "https://github.com/brain-products/LSL-BrainVisionRDA"
+  },
   "routes": [
     {
       "kind": "codec",

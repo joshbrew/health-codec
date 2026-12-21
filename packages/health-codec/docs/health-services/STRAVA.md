@@ -1,5 +1,26 @@
 # Strava: direct, transient own-account client
 
+<!-- guide navigation -->
+[All guides](../README.md) · [Drivers](../../src/integrations/README.md) · [Examples](../../examples/README.md) · [API reference](../api/API.md)
+
+**Driver setup** · [strava](../../src/integrations/strava/README.md)
+
+**External resources** · [Register an app](https://www.strava.com/settings/api) · [Authentication](https://developers.strava.com/docs/authentication/) · [Rate limits](https://developers.strava.com/docs/rate-limits/)
+
+<details>
+<summary>On this page</summary>
+
+- [Product fit and retention](#product-fit-and-retention)
+- [Setup and object composition](#setup-and-object-composition)
+- [Authorization and credentials](#authorization-and-credentials)
+- [All implemented data operations](#all-implemented-data-operations)
+- [Pagination, limits and polling](#pagination-limits-and-polling)
+- [Webhooks, privacy and deletion](#webhooks-privacy-and-deletion)
+- [Validation and known gaps](#validation-and-known-gaps)
+
+</details>
+<!-- end guide navigation -->
+
 Reviewed **2026-10-21**. Import `health-codec/cloud/strava`. This is an independent,
 private implementation with no Strava SDK or other runtime dependencies. It is
 fixture-tested, not an approved production integration. No live account or keys

@@ -2,9 +2,11 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#bluetooth-and-sensor-boards) · [API reference and types](#api-reference-and-types) · [Guide](../../../docs/sensors/STANDARD-BLE.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md) · [Example](../../../docs/start/RECIPES.md#browser-bluetooth-heart-rate-strap)
+[All drivers](../README.md) / [Bluetooth and sensor boards](../README.md#bluetooth-and-sensor-boards) · [Detailed guide](../../../docs/sensors/STANDARD-BLE.md) · [API reference and types](#api-reference-and-types) · [Example](../../../docs/start/RECIPES.md#browser-bluetooth-heart-rate-strap)
 
 **Read a heart-rate strap or another standard Bluetooth health sensor.** Turn on the sensor and choose it in the browser or phone app. It must expose a supported Bluetooth service.
+
+**External resources** · [Heart Rate Service](https://www.bluetooth.com/wp-content/uploads/Files/Specification/HTML/HRS_v1.0/out/en/index-en.html) · [GATT supplement](https://btprodspecificationrefs.blob.core.windows.net/gatt-specification-supplement/GATT_Specification_Supplement.pdf) · [Fitness Machine Service](https://www.bluetooth.com/specifications/specs/fitness-machine-service-1-0/)
 
 <details>
 <summary>Supported formats and testing limits</summary>
@@ -12,6 +14,8 @@
 Standard BLE health/fitness GATT characteristics
 
 Selected codecs and shared browser/Capacitor acquisition checked. Product-specific firmware and proprietary extensions need acceptance.
+
+[Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 </details>
 
@@ -618,7 +622,7 @@ impedance remains null until the host explicitly chooses .01 or .1Ohm/count from
 its device documentation. Body-fat0xffff means unsuccessful, distinct from zero.
 Feature resolution codes do not override the fixed mass/height wire scales.
 
-Thermometer uses IEEE11073 signed24-bit decimal mantissa/signed8-bit decimal
+Thermometer uses IEEE11073 signed 24-bit decimal mantissa/signed 8-bit decimal
 exponent (`decodeMedFloat32`), not IEEE754 float32. NaN/NRes/infinities/reserved
 values retain raw uint32 and explicit status. Celsius/Fahrenheit, device calendar
 and optional location/type are preserved. No nonexistent feature characteristic
@@ -638,7 +642,7 @@ features are read before subscription and determine E2E CRC policy. A notificati
 may contain multiple size-delimited records; all are validated before the
 callback receives the envelope. Each retains mg/dL SFLOAT, session-relative
 minute offset, status/calibration-temperature/warning octets, optional trend and
-quality, extensions and CRC word. CRC uses reflected0x1021,seed0xffff,no final XOR;
+quality, extensions and CRC word. CRC uses reflected0x1021, seed0xffff, no final XOR;
 the published GSS sample verifies0x2f01. Invalid record lengths/CRC fail explicitly.
 `decodeCgmSessionStart`, `decodeCgmStatus` and `decodeCgmRunTime` handle native
 status attributes; the session calendar/timezone is not guessed from receipt time.
@@ -771,3 +775,5 @@ type Listener = ReturnType<Device['subscribe']>;
 ~~~
 
 </details>
+
+[Back to Bluetooth and sensor boards](../README.md#bluetooth-and-sensor-boards) · [Device API](../../../docs/api/API.md) · [All guides](../../../docs/README.md)

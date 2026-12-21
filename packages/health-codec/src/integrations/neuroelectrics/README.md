@@ -1,10 +1,12 @@
-# Neuroelectrics Enobio / Starstim EASY,NEDF,NIC TCP and LSL
+# Neuroelectrics Enobio / Starstim EASY, NEDF, NIC TCP and LSL
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#eeg-and-brain-interfaces) · [API reference and types](#api-reference-and-types) · [Guide](../../../docs/eeg/NEUROELECTRICS-AUDIT.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
+[All drivers](../README.md) / [EEG and brain interfaces](../README.md#eeg-and-brain-interfaces) · [Detailed guide](../../../docs/eeg/NEUROELECTRICS-AUDIT.md) · [API reference and types](#api-reference-and-types)
 
 **Inspect EEG and markers from Enobio or Starstim.** Open an EASY or NEDF recording, or enable a supported network or LSL feed in the recording software.
+
+**External resources** · [Neuroelectrics products](https://www.neuroelectrics.com/product-page-1/sdk)
 
 <details>
 <summary>Supported formats and testing limits</summary>
@@ -12,6 +14,8 @@
 Enobio/Starstim EASY/NEDF, selected NIC TCP and LSL
 
 Vendor recording references, actual C-outlet/inlet and browser/HTTP proofs. Physical/current NIC and vendor runtime acceptance pending.
+
+[Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 </details>
 
@@ -1700,14 +1704,14 @@ adding another backend or application wire format.
 
 The vendor's [format guide](https://supportne.freshdesk.com/support/solutions/articles/35000294937-nic2-data-formats)
 distinguishes native EASY/NEDF from postprocessed 16-bit EDF export. Its EDF
-description includes a 0.1Hz high-pass filter on EEG and possible clipping;
+description includes a 0.1 Hz high-pass filter on EEG and possible clipping;
 accelerometer channels are treated separately. Preserve those source header
 claims. No inverse filtering, regained bit depth or raw-data equivalence is claimed.
 
 | Format/mode | Disposition |
 | --- | --- |
 | EASY/INFO | Implemented finite import; explicit supplied layout, all original fields retained. |
-| NEDF 1.2 flat EEG / 1.4 EEG at 500Hz | Implemented, including 1.4 motion and combined EEG/stimulation logs. Raw ADC counts are separate from optional caller-supplied calibration. |
+| NEDF 1.2 flat EEG / 1.4 EEG at 500 Hz | Implemented, including 1.4 motion and combined EEG/stimulation logs. Raw ADC counts are separate from optional caller-supplied calibration. |
 | NEDF stimulation-only 1.4 | Present in pinned public NEPy source, but not implemented in this selected EEG baseline. This is a deliberate mode exclusion, not an access gate. It needs a separate non-EEG capability/clock contract and fixtures before admission. |
 | NEDF 1.3, additional sensors, other rates/encodings | Not implemented. Exact variant framing and fixtures need review; a header declaration alone cannot determine a new byte layout. |
 | Compressed input | Existing explicit bounded container decoding may be supplied by the host. The NEDF reader does not guess compression from an extension or decompress implicitly. |
@@ -2177,3 +2181,5 @@ type NextBatch = Awaited<ReturnType<Recorder['getBatch']>>;
 ~~~
 
 </details>
+
+[Back to EEG and brain interfaces](../README.md#eeg-and-brain-interfaces) · [Device API](../../../docs/api/API.md) · [All guides](../../../docs/README.md)

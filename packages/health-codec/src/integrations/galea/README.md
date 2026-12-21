@@ -2,9 +2,11 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#eeg-and-brain-interfaces) · [API reference and types](#api-reference-and-types) · [Guide](../../../docs/eeg/GALEA.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
+[All drivers](../README.md) / [EEG and brain interfaces](../README.md#eeg-and-brain-interfaces) · [Detailed guide](../../../docs/eeg/GALEA.md) · [API reference and types](#api-reference-and-types)
 
 **Compare brain, muscle, eye and motion signals.** Choose the Galea profile in BrainFlow. Use samples from the same packet when comparing channels.
+
+**External resources** · [BrainFlow boards](https://brainflow.readthedocs.io/en/stable/SupportedBoards.html) · [Board implementation](https://github.com/brainflow-dev/brainflow/blob/5.23.0/src/board_controller/openbci/galea.cpp)
 
 <details>
 <summary>Supported formats and testing limits</summary>
@@ -12,6 +14,8 @@
 OpenBCI Galea → BrainFlow
 
 Versioned multi-metric bindings and actual SDK playback checked. Physical/vendor runtime and direct wire acceptance pending.
+
+[Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 </details>
 
@@ -322,18 +326,18 @@ uses SSDP and can optionally filter by `serial_number`; a host source ID is not
 a device attestation. Discovery, pairing and device/network permissions remain
 native/host responsibilities. The native device connection is UDP port2390.
 
-**Native preparation writes device defaults** and forces its default250Hz
+**Native preparation writes device defaults** and forces its default 250 Hz
 electrical rate. Use an exclusively owned device. Normal prepare/start/stop
 behavior belongs to the SDK, not a read-only claim by health-codec. No additional
 gain/rate/calibration/configuration writes are introduced by this profile.
 
 | Preset | Common groups | Native contents |
 | --- | --- | --- |
-| default0,250Hz | `getEeg`16 rows, `getEmg`6 rows, `getEog`2 rows |29 total rows, including two native clock/host-time diagnostics, packet counter, adjusted timestamp and marker |
-| auxiliary1,50Hz | `getPpg`2 rows, `getEda`2 rows, `getTemperature`1 row, three axes each for accelerometer/gyro/magnetometer |20 total rows, including battery and native timing diagnostics |
+| default 0,250 Hz | `getEeg`16 rows, `getEmg`6 rows, `getEog`2 rows | 29 total rows, including two native clock/host-time diagnostics, packet counter, adjusted timestamp and marker |
+| auxiliary1, 50 Hz | `getPpg`2 rows, `getEda`2 rows, `getTemperature`1 row, three axes each for accelerometer/gyro/magnetometer | 20 total rows, including battery and native timing diagnostics |
 
 EOG is electrical eye-movement data; it does not imply optical gaze coordinates,
-pupil measurements or camera data. The driver converts signed24-bit ExG using
+pupil measurements or camera data. The driver converts signed 24-bit ExG using
 its current gain tracker. `raw` retains the entire converted SDK matrix, not
 original UDP/ADC bytes. PPG red/IR channels retain native counts; no wavelength,
 SpO2, HRV or cerebral NIRS inference is added.
@@ -456,3 +460,5 @@ type Listener = ReturnType<Device['subscribe']>;
 type Recorder = ReturnType<Device['record']>;
 type NextBatch = Awaited<ReturnType<Recorder['getBatch']>>;
 ~~~
+
+[Back to EEG and brain interfaces](../README.md#eeg-and-brain-interfaces) · [Device API](../../../docs/api/API.md) · [All guides](../../../docs/README.md)

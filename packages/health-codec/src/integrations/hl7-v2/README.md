@@ -2,9 +2,11 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#clinical-and-laboratory) · [API reference and types](#api-reference-and-types) · [Guide](../../../docs/clinical/HL7-V2.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
+[All drivers](../README.md) / [Clinical and laboratory](../README.md#clinical-and-laboratory) · [Detailed guide](../../../docs/clinical/HL7-V2.md) · [API reference and types](#api-reference-and-types)
 
 **Extract a value from a hospital or lab message.** Start with a test message. Use the network reader when the site sends a continuous stream of framed messages.
+
+**External resources** · [HL7 v2 reference](https://hl7.eu/HL7v2x/v251/std251/ch02.html)
 
 <details>
 <summary>Supported formats and testing limits</summary>
@@ -12,6 +14,8 @@
 ER7/MLLP with selected encodings and explicit ACK over TCP/TLS
 
 Independent bounded codecs and socket/worker proof. Vendor/site profiles and semantic conformance require acceptance.
+
+[Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 </details>
 
@@ -145,9 +149,9 @@ The framer grows one bounded reusable buffer geometrically and copies each compl
 | `{code:'CE'}` / `{code:'CR'}` | Host-selected commit error / reject outcome | Negative accept-stage result |
 | `{code:'AE'}` / `{code:'AR'}` | Host-selected application error / reject outcome | Negative application-stage result |
 
-These assertions are not a persistence implementation or proof that storage occurred. Successful parsing, receipt into RAM and a local socket write are insufficient reasons to send CA. No function sends an ACK automatically. The builder refuses a suppressed outcome, ACK-to-ACK generation, unreviewed generation versions, reused control ID and unsafe new fields. The supplied control ID is1–20 ASCII letters/digits/`._:-`, and the original ID must fit the v2.5.1 MSA-2 length20. The timestamp uses `YYYYMMDDHHmmss[.ffff]+/-HHmm`; it is a literal host clock value, not a calendar/clock-synchronization service.
+These assertions are not a persistence implementation or proof that storage occurred. Successful parsing, receipt into RAM and a local socket write are insufficient reasons to send CA. No function sends an ACK automatically. The builder refuses a suppressed outcome, ACK-to-ACK generation, unreviewed generation versions, reused control ID and unsafe new fields. The supplied control ID is 1–20 ASCII letters/digits/`._:-`, and the original ID must fit the v2.5.1 MSA-2 length 20. The timestamp uses `YYYYMMDDHHmmss[.ffff]+/-HHmm`; it is a literal host clock value, not a calendar/clock-synchronization service.
 
-Optional `errorSegments` contains up to16 complete serialized native `ERR` strings, each at most8192 characters, without CR terminators. Segment/escape/charset syntax is checked by the same parser. No error dictionary, severity mapping or free-text interpolation is invented. Site-specific required ERR fields and warnings remain the host's responsibility.
+Optional `errorSegments` contains up to 16 complete serialized native `ERR` strings, each at most 8192 characters, without CR terminators. Segment/escape/charset syntax is checked by the same parser. No error dictionary, severity mapping or free-text interpolation is invented. Site-specific required ERR fields and warnings remain the host's responsibility.
 
 `readHl7Ack(message)` requires a general ACK with exactly one MSA and returns `{code, stage, successful, controlId, msa, errors, message}`. All native MSA fields, including deprecated text/sequence/condition fields, and every ERR segment survive. Negative codes are returned as negative results, not discarded exceptions. `matchHl7Ack(original, ack)` additionally checks exact MSA-2, distinct ACK MSH-10, reciprocal routing, processing/version, trigger and the original policy. Routing aliases, semantically equivalent alternate escaping and message-specific responses need an approved profile rather than this exact matcher. Correlation does not establish peer identity, durable storage, deduplication or replay safety.
 
@@ -210,16 +214,16 @@ The connection exposes one owned `messages` async cursor, `send`, `stats`, `clos
 
 | Option | Default | Allowed range / boundary |
 | --- | --- | --- |
-| `maxMessageBytes` |1MiB|16bytes–16MiB; same ER7/MLLP/send ceiling |
-| `maxChunkBytes` |64KiB|1byte–1MiB; demand-driven Node reads |
-| `maxBufferedBytes` |256KiB|128KiB–16MiB; adopted readable high-water mark must leave64KiB headroom |
-| `maxFramesPerChunk` |64|1–4096; oversized coalesced bursts fail visibly |
-| `connectTimeoutMs` |10s|1ms–300s; connection/handshake only |
-| `readTimeoutMs` |30s|1ms–300s; active read inactivity |
-| `frameTimeoutMs` |30s|1ms–300s; cumulative active network wait for a partial frame |
-| `writeTimeoutMs` |10s|1ms–300s; local write completion |
-| `closeTimeoutMs` |2s|1ms–30s; confirmation of native socket close |
-| `parse` |strict ASCII/default codec limits|Explicit encoding and segment/field limits; top-level message ceiling wins |
+| `maxMessageBytes` | 1 MiB | 16 bytes–16 MiB; same ER7/MLLP/send ceiling |
+| `maxChunkBytes` | 64 KiB | 1 byte–1 MiB; demand-driven Node reads |
+| `maxBufferedBytes` | 256 KiB | 128 KiB–16 MiB; adopted readable high-water mark must leave64 KiB headroom |
+| `maxFramesPerChunk` | 64 | 1–4096; oversized coalesced bursts fail visibly |
+| `connectTimeoutMs` | 10s | 1 ms–300s; connection/handshake only |
+| `readTimeoutMs` | 30s | 1 ms–300s; active read inactivity |
+| `frameTimeoutMs` | 30s | 1 ms–300s; cumulative active network wait for a partial frame |
+| `writeTimeoutMs` | 10s | 1 ms–300s; local write completion |
+| `closeTimeoutMs` | 2s | 1 ms–30s; confirmation of native socket close |
+| `parse` | strict ASCII/default codec limits | Explicit encoding and segment/field limits; top-level message ceiling wins |
 
 Only one `next()` and one `send()` may be pending; concurrent attempts reject `busy` rather than building an unbounded queue. Reads stop at each yielded message; Node's bounded readable buffer supplies transport backpressure while downstream processing is awaited. Source overflow fails `capacity`. Consumer pauses do not run read/frame timers. A slowly trickling partial frame cannot reset its cumulative network-wait deadline. One framer, one read chunk and the bounded completed-frame batch are retained; parsed messages add their owned byte/string structures. Caller-retained outputs, kernel/TLS buffers and vendor-side queues are outside this bound.
 
@@ -235,11 +239,11 @@ Full version/message/profile/terminology validation; application-specific respon
 
 ## Evidence and sources
 
-The existing16 codec checks and11 new ACK checks cover raw/header preservation, original/enhanced condition combinations, explicit positive responsibility, suppression, native ERR retention, correlation, custom encodings and injection/ACK-loop rejection. The separate19 Node checks exercise actual TCP/TLS/mutual TLS, peer trust rejection, cancellation of pending/buffered results, ownership, active deadlines, bounded native buffering, explicit writes/unknown delivery and transferable worker results. Strict core/Node declaration consumers use `skipLibCheck: false`; the finite worker-hosted demo also passes. No real patient data, hospital connection, proprietary message dictionary or native SDK was used.
+The existing16 codec checks and 11 new ACK checks cover raw/header preservation, original/enhanced condition combinations, explicit positive responsibility, suppression, native ERR retention, correlation, custom encodings and injection/ACK-loop rejection. The separate19 Node checks exercise actual TCP/TLS/mutual TLS, peer trust rejection, cancellation of pending/buffered results, ownership, active deadlines, bounded native buffering, explicit writes/unknown delivery and transferable worker results. Strict core/Node declaration consumers use `skipLibCheck: false`; the finite worker-hosted demo also passes. No real patient data, hospital connection, proprietary message dictionary or native SDK was used.
 
-Reviewed 2026-10-23 against [HL7 v2.5.1 chapter2](https://hl7.eu/HL7v2x/v251/std251/ch02.html) sections2.9.2/2.9.3 and tables0008/0155, [Node22.18 TLS](https://nodejs.org/download/release/v22.18.0/docs/api/tls.html) / [net](https://nodejs.org/download/release/v22.18.0/docs/api/net.html), [HAPI's MLLP reference](https://hapifhir.github.io/hapi-hl7v2/xref/ca/uhn/hl7v2/llp/MinLowerLayerProtocol.html), [HL7 over HTTP background](https://hapifhir.github.io/hapi-hl7v2/hapi-hl7overhttp/specification.html), and public HL7 Germany [v2.4 chapter7](https://www.hl7.eu/HL7v2x/v24/std24/ch07.htm) / [v2.5.1 OBX reference](https://www.hl7.eu/HL7v2x/v251/hl7v251segmOBX.htm). These are references, not bundled conformance dictionaries or a claim to implement every v2 edition/profile. No HAPI runtime/source implementation was copied. [Machine evidence](../../../evidence/coverage/hl7-v2-coverage.json), [source manifest](integration.json) and [clinical inventory](../../../docs/clinical/CLINICAL.md) identify current boundaries and subsequent work.
+Reviewed 2026-10-23 against [HL7 v2.5.1 chapter2](https://hl7.eu/HL7v2x/v251/std251/ch02.html) sections2.9.2/2.9.3 and tables0008/0155, [Node 22.18 TLS](https://nodejs.org/download/release/v22.18.0/docs/api/tls.html) / [net](https://nodejs.org/download/release/v22.18.0/docs/api/net.html), [HAPI's MLLP reference](https://hapifhir.github.io/hapi-hl7v2/xref/ca/uhn/hl7v2/llp/MinLowerLayerProtocol.html), [HL7 over HTTP background](https://hapifhir.github.io/hapi-hl7v2/hapi-hl7overhttp/specification.html), and public HL7 Germany [v2.4 chapter7](https://www.hl7.eu/HL7v2x/v24/std24/ch07.htm) / [v2.5.1 OBX reference](https://www.hl7.eu/HL7v2x/v251/hl7v251segmOBX.htm). These are references, not bundled conformance dictionaries or a claim to implement every v2 edition/profile. No HAPI runtime/source implementation was copied. [Machine evidence](../../../evidence/coverage/hl7-v2-coverage.json), [source manifest](integration.json) and [clinical inventory](../../../docs/clinical/CLINICAL.md) identify current boundaries and subsequent work.
 
-The [IHE PCD/WCM decoder](../../../docs/clinical/IHE-PCD.md) adds explicit device/channel grouping and waveform metadata on this transport. General ACK generation now also accepts literal version2.6,source-audited against DEV TF10 Appendices B.1–B.3/G.1 and synthetically tested;application acceptance/durability and site-specific ERR/choreography remain explicit.
+The [IHE PCD/WCM decoder](../../../docs/clinical/IHE-PCD.md) adds explicit device/channel grouping and waveform metadata on this transport. General ACK generation now also accepts literal version 2.6, source-audited against DEV TF10 Appendices B.1–B.3/G.1 and synthetically tested; application acceptance/durability and site-specific ERR/choreography remain explicit.
 
 ## Cleanup
 
@@ -289,3 +293,5 @@ type Link = Awaited<ReturnType<typeof connectHl7V2>>;
 
 type Batch = ReturnType<Decoder['push']>;
 ~~~
+
+[Back to Clinical and laboratory](../README.md#clinical-and-laboratory) · [Device API](../../../docs/api/API.md) · [All guides](../../../docs/README.md)

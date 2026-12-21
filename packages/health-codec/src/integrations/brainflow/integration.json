@@ -5,6 +5,11 @@
   "kind": "integration",
   "guide": "../../../docs/api/BRIDGES.md",
   "quickStart": {"task":"Collect samples from a supported board or try generated EEG","needs":"Install BoardController on the computer. Start with the synthetic board, then select your own model and channels."},
+  "resources": {
+    "BrainFlow installation": "https://brainflow.readthedocs.io/en/stable/BuildBrainFlow.html",
+    "Supported boards": "https://brainflow.readthedocs.io/en/stable/SupportedBoards.html",
+    "Downloads": "https://github.com/brainflow-dev/brainflow/releases"
+  },
   "routes": [
     {
       "kind": "native",

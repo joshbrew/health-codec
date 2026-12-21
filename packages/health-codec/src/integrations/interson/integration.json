@@ -5,6 +5,9 @@
   "kind": "integration",
   "guide": "../../../docs/imaging/INTERSON.md",
   "quickStart": {"task":"Collect ultrasound signal samples","needs":"Supply data from the Interson SDK or select the supported 16-bit OpenIGTLink feed."},
+  "resources": {
+    "Interson OEM products": "https://interson.com/oem-products/"
+  },
   "routes": [
     {
       "kind": "codec",

@@ -1,11 +1,136 @@
-# Start here
+# Read your first heart rate recording
 
-[Run an offline example](../../examples/README.md) · [What changes by device](../../examples/README.md#what-changes-when-you-switch-devices) · [All guides](../README.md)
+<!-- guide navigation -->
+[All guides](../README.md) · [Drivers](../../src/integrations/README.md) · [Examples](../../examples/README.md) · [API reference](../api/API.md)
+
+<details>
+<summary>On this page</summary>
+
+- [1. Choose where to run it](#1-choose-where-to-run-it)
+- [2. Read three samples](#2-read-three-samples)
+- [3. Follow the code](#3-follow-the-code)
+- [Choose a device](#choose-a-device)
+- [A local browser device](#a-local-browser-device)
+- [Build the local packages](#build-the-local-packages)
+
+</details>
+<!-- end guide navigation -->
+
+You can run this example without a watch, account or internet connection. It reads three made-up heart rates from a short recording.
+
+## 1. Choose where to run it
+
+Use [Node.js](https://nodejs.org/en/download) 22.18 or newer.
+
+- **In this repository**, open a terminal in `packages/health-codec`. The built files are already included.
+- **In your own app**, copy the [release folder](#build-the-local-packages) into your app and run the install command below.
+
+~~~sh
+npm install ./release/health-codec-0.1.0.tgz
+~~~
+
+## 2. Read three samples
+
+Save this as `pulse.mjs` in the folder you chose. The first line in the sample file is its start time. The second line says there is one sample per second. The last three lines are heart rates in beats per minute.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { empaticaE4Device } from 'health-codec/files/empatica';
+
+const csv = '1700000000\n1\n70\n71\n72\n';
+const sensor = empaticaE4Device({ HR: () => csv });
+const health = createHealthApi({ sensor });
+
+try {
+  const device = await health.start('sensor', {});
+  const result = await device.getHeartRate();
+
+  if (result.status !== 'ok') {
+    throw new Error(result.status);
+  }
+
+  console.log(Array.from(result.data.heartRate.values));
+} finally {
+  await health.close();
+}
+~~~
+
+Run the file.
+
+~~~sh
+node pulse.mjs
+~~~
+
+You should see **`[ 70, 71, 72 ]`**. Change `72` to `85` in the sample file and run it again to see the last value change.
+
+One read returned three samples because this driver reads a block of the file at a time. A live strap usually sends one heart rate per update.
+
+## 3. Follow the code
+
+| Step | What happens |
+| --- | --- |
+| `empaticaE4Device({ HR: () => csv })` | The driver knows how to read this file format. It calls your function to get the heart rate file. |
+| `createHealthApi({ sensor })` | You choose the name `sensor`. You can register other devices under different names. |
+| `health.start('sensor', {})` | Open the source. This example needs no extra settings. |
+| `device.getHeartRate()` | Ask for a reading and check its status before using the data. |
+| `health.close()` | Release the resources, even if a step failed. |
+
+To read a longer file, use the [Empatica recording example](../../src/integrations/empatica/README.md#subscribe-to-readings). To try a live sensor, continue below.
+
+## Choose a device
+
+Find your model in the [driver directory](../../src/integrations/README.md). Its page tells you what to install, what to pass to `start` and which fields to expect.
+
+| I want to… | Start here |
+| --- | --- |
+| See every update from a Bluetooth strap | [Connect in the browser](#a-local-browser-device) |
+| Wait for a group of readings | [Collect one batch](../api/RECORDING.md#wait-for-a-batch) |
+| Keep a rolling history for a chart | [Record batches](../api/RECORDING.md#collect-samples-in-batches) |
+| Read sleep records from an account | [Try Oura with sample data](../../src/integrations/oura/README.md#try-it-without-a-device-or-account) |
+| Read an EEG stream | [LSL](../../src/integrations/lsl/README.md) or [BrainFlow](../../src/integrations/brainflow/README.md) |
+
+## A local browser device
+
+This example needs a heart rate strap and a browser that supports [Web Bluetooth](https://developer.mozilla.org/en-US/docs/Web/API/Web_Bluetooth_API). Use a secure page such as localhost or HTTPS. In your app’s browser module, use the imports below with your bundler.
+
+~~~js
+import { createHealthApi } from 'health-codec/api';
+import { heartRateDevice } from 'health-codec/api/local/heart-rate';
+
+export async function connectStrap(targetUserId) {
+  const health = createHealthApi({ strap: heartRateDevice() });
+
+  try {
+    const strap = await health.start('strap', {
+      targetUserId,
+      connectionId: crypto.randomUUID(),
+    });
+
+    let count = 0;
+
+    const live = strap.subscribe('heartRate', (reading) => {
+      console.log(reading.hr, 'beats per minute');
+      return ++count < 10;
+    });
+
+    const end = await live.done;
+
+    if (end.reason === 'error') {
+      throw end.error;
+    }
+  } finally {
+    await health.close();
+  }
+}
+~~~
+
+Call `connectStrap(userId)` from your Connect button. Pass the ID your app uses for the wearer. Choose the strap when prompted. The callback returns `false` on the tenth reading and the connection closes.
+
+For continuous readings and a Stop button, see [Show each reading](../api/RECORDING.md#show-each-reading).
 
 ## Build the local packages
 
-Use Node.js 22.18 or newer and npm. If you already have the release archives,
-skip the build. Otherwise run these commands once in the repository root.
+Skip this step if you already have the archives. To create them, run these commands once from the repository root.
 
 ~~~sh
 npm run setup
@@ -13,141 +138,6 @@ npm run build
 npm run release:local
 ~~~
 
-Open your [driver page](../../src/integrations/README.md) and run its install
-command in the app that will use it. The paths assume the app has a copy of
-the repository's `release/` folder. Use an ES module, such as a `.mjs` file
-for Node or a browser module with a bundler. Browser pairing requires a user
-action. A backend or phone bridge runs in its own host.
+Copy the resulting `release/` folder into your app. The [installation guide](BACKENDS.md) explains which additional packages you need for native hardware or a phone.
 
-## Choose a device
-
-Choose a [driver](../reference/DEVICE-ACCESS-COVERAGE.md), give it a name and start it.
-Once connected, choose how you want to receive data.
-
-| I want to… | Use |
-| --- | --- |
-| Get one reading | `await strap.getHeartRate()` |
-| Show each new reading | [`strap.subscribe('heartRate', showHeartRate)`](#a-local-browser-device) |
-| Wait for 100 samples per channel | [`await recording.getBatch(100)`](../api/RECORDING.md#wait-for-a-batch) |
-| Keep recent samples in memory | [`board.record('eeg')`](../api/RECORDING.md#read-without-opening-another-device-stream) |
-| Receive 100 samples at a time | [`board.record('eeg', { batchSize: 100, onBatch })`](../api/RECORDING.md#collect-samples-in-batches) |
-| Compare two signals over the same five seconds | [`readHealthWindow`](../api/RECORDING.md#compare-signals-with-different-sample-rates) |
-
-## A local browser device
-
-Call `startListening` from a Connect button in a browser with Web Bluetooth.
-Pass the current user's ID. The browser asks them to choose a strap.
-
-```js
-import { createHealthApi } from 'health-codec/api';
-import { heartRateDevice } from 'health-codec/api/local/heart-rate';
-
-const health = createHealthApi({ strap: heartRateDevice() });
-
-function showHeartRate(measurement) {
-  console.log(measurement.hr, 'beats per minute');
-}
-
-async function startListening(targetUserId) {
-  const strap = await health.start('strap', {
-    targetUserId,
-    connectionId: crypto.randomUUID(),
-  });
-
-  return strap.subscribe('heartRate', showHeartRate);
-}
-```
-
-Keep the subscription returned by `const live = await startListening(userId)`.
-When the user clicks Stop, call `await live.stop()`, then `await health.close()`.
-
-See [raw readings, errors and stop events](../api/RECORDING.md#handle-errors-and-stops)
-or [device setup and customization](../api/DEVICE-ACCESS.md) for more control.
-
-## A remote device or cloud service
-
-```js
-import { connectHealthServer } from 'health-codec/api/remote';
-
-const health = await connectHealthServer(serverUrl, { token });
-
-const device = await health.start('ring');
-
-try {
-  await consume(await device.getSleep(query));
-} finally {
-  await health.close();
-}
-```
-
-An `http:`/`https:` URL selects HTTP; `ws:`/`wss:` selects sockets. This does not probe alternate transports or reconnect silently. Existing custom transports still work: `connectHealthServer(yourTransport)`.
-
-Remote startup is **one request**. An already ready device is reused on the host without repeating setup or login mapping. Capability hints come from the authenticated handshake, without extra requests; actual reads/commands still check current authorization. The [server guide](../api/SERVER.md) shows the few-line host registry, worker-hosted demo and existing-server adapters. Account secrets, native SDK paths and physical-device selection stay in that registry.
-
-## Same stream loop, native data intact
-
-```js
-const device = await health.start('board');
-
-try {
-  for await (const reading of device.stream('eeg', nativeSettings)) {
-    await consume(reading);
-    if (finished) break;
-  }
-} finally {
-  await health.close();
-}
-```
-
-Each `next()` requests one batch; awaiting `consume` naturally slows demand. Stream settings cross the remote connection once when opening, rather than with every pull. Native acquisition rings may continue filling independently; their queue/overwrite diagnostics remain authoritative. Normal iterator return leaves the device ready until explicit disconnect or its native idle lease expires.
-
-Common readings preserve `{status, source, receivedTimeMs, data:{eeg:…}, raw, standard?}`. `raw` is the unchanged adapter response; `data` may be its native structure or a justified adapter projection. `standard` is optional. No universal PPG channel order, EEG unit, sleep stage model or timestamp meaning is invented. Use `getData({sleep:sleepQuery, heartRate:hrQuery})` for grouped native results with a separate result/failure per metric.
-
-## Full access without a giant common schema
-
-Local handles retain `.api`, with all the adapter's exact native methods and editor hints. For source-specific calls that should use the common authorization, deadlines and lifecycle, use typed commands:
-
-```js
-const board = await health.start('board', boardSetup); // boardSetup is local only.
-const described = await board.command('describe');
-const marked = await board.command('insertMarker', {
-  value: 12,
-  preset: 0,
-});
-```
-
-The native BrainFlow adapter supplies `describe` and `insertMarker`; LSL supplies `describe` and `clockCorrection`. Marker insertion is an explicit software marker, not a hardware trigger. Clock correction returns evidence and never changes original sample timestamps. Command results are `{status:'ok', source, receivedTimeMs, data:nativeResult}` or a common failure; native fields such as `status` remain inside `data` unchanged.
-
-Add your own operation with the same plain object pattern:
-
-```ts
-const definition = defineHealthDevice({
-  ...existingDevice,
-  commands: {
-    inspect: (
-      request: YourRequest,
-      context: HealthOperationContext<YourSession>,
-    ) => context.session.inspect(request),
-  },
-});
-```
-
-Local commands preserve method binding and exact request/output types. Direct `.api` access retains the native client's own policy and bypasses facade limits; commands use those limits. A remote host must explicitly allow each command in `exposeHealthDevice(device, setup, {commands:['inspect']})`. It does not expose SDK clients, arbitrary native paths or private commands. `capabilities().commands` reports the allowed names. Host-specific methods can therefore remain rich without being forced into a fake universal metric.
-
-## Setup and backend differences
-
-| Source | What `start` does | What remains source-specific |
-| --- | --- | --- |
-| Browser Bluetooth/serial | Runs its chooser/connection workflow | User gesture, selected device, GATT/serial settings, firmware |
-| Native/Capacitor history | Runs its configured native setup | Platform permissions, supported history types, OS limits |
-| Node BrainFlow/LSL | Opens the explicitly configured native session | Library path, board/presets, stream selector, native clocks |
-| Already configured cloud client | Activates the provided client | OAuth grants, token storage/refresh, account targeting, provider quotas |
-| Hosted source | Starts/reuses its configured host workflow | Host authorization, secret lookup, server command allowlist |
-
-`start()` returns the same usable handle; it does not sample data or schedule polling. Repeated starts with the same in-flight request object share setup. A conflicting in-flight request returns `busy`. Once ready, start reuses the session: change configuration through explicit source controls or disconnect before starting with new configuration. A device still closing cannot be reopened through start.
-
-For a login or chooser challenge, `HealthStartError` carries `result`, `code:'workflow'` and `action`. The explicit `device.setup()` API remains available when an application wants to handle readiness/challenges as values, or needs the native session locally. Complete the source's `beginLogin`/`completeLogin`/`refreshToken` workflow as appropriate; none of these are guessed or run as a side effect of a data read.
-
-`AbortSignal` stays a control handle rather than serialized sensor data. A remote batch combines its metric query cancellation signals into cancellation of the whole network request/session. This differs from independent local per-metric cancellation; call separate getters if you need separate remote requests. Ordinary native fields named `signal` remain untouched. Command/stream operations on one native SDK may be mutually exclusive: a pending SDK call returns a bounded busy failure rather than creating an unbounded queue.
-
-Exact native types and validation limits are in [API.md](../api/API.md), [LOCAL-API.md](../api/LOCAL-API.md), [BRIDGES.md](../api/BRIDGES.md) and each [integration folder](../reference/INTEGRATIONS.md). Choosing one source's typed handle does not grant another source's methods, data or permissions.
+[More runnable examples](../../examples/README.md) · [Device setup](../api/DEVICE-ACCESS.md) · [API reference](../api/API.md)

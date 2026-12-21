@@ -1,8 +1,16 @@
 # BioListener through BrainFlow
 
+<!-- guide navigation -->
+[All guides](../README.md) · [Drivers](../../src/integrations/README.md) · [Examples](../../examples/README.md) · [API reference](../api/API.md)
+
+**Driver setup** · [BioListener8](../../src/integrations/biolistener/README.md)
+
+**External resources** · [BrainFlow boards](https://brainflow.readthedocs.io/en/stable/SupportedBoards.html) · [Board implementation](https://github.com/brainflow-dev/brainflow/blob/7994b54b4ee23898456d96446dc7e51ebfa18840/src/board_controller/biolistener/biolistener.cpp)
+<!-- end guide navigation -->
+
 <img src="../../assets/icons/biolistener.svg" width="28" height="28" alt="BioListener electrical and motion streams">
 
-The `biolistener` profile in `health-codec-node/profiles` adds typed8-channel electrical and independent motion/chip-temperature reads using the existing isolated BrainFlow5.23 backend. Integration-owned policy lives in `health-codec-node/src/integrations/biolistener/brainflow.mjs`; the shared coordinator supplies setup, getters and streaming. [Coverage/evidence](../../evidence/coverage/eeg-expansion-coverage.json), [shared profile workflow](../eeg/SERIAL-EEG-PROFILES.md), [optional backend boundaries](../start/BACKENDS.md).
+The `biolistener` profile in `health-codec-node/profiles` adds typed8-channel electrical and independent motion/chip-temperature reads using the existing isolated BrainFlow 5.23 backend. Integration-owned policy lives in `health-codec-node/src/integrations/biolistener/brainflow.mjs`; the shared coordinator supplies setup, getters and streaming. [Coverage/evidence](../../evidence/coverage/eeg-expansion-coverage.json), [shared profile workflow](../eeg/SERIAL-EEG-PROFILES.md), [optional backend boundaries](../start/BACKENDS.md).
 
 ```js
 import { createHealthApi } from 'health-codec/api';
@@ -31,16 +39,16 @@ await board.disconnect();
 
 `ip_address` is the **local numeric IPv4 interface on the Node host**, not the device's address. Configure the device separately to connect to that host. The SDK opens a reverse TCP server and accepts its first inbound client; it offers no checked peer/MAC/serial selector or authentication. `allowDiscovery:true` explicitly selects this workflow. Source user/device IDs are application routing ownership, not authenticated patient/hardware identity. The profile rejects ignored identity selectors and requires a concrete bind address and starting port before loading the native process. `0.0.0.0` is supported only when explicitly supplied; there is no implicit all-interface listener.
 
-The SDK searches **up to200 consecutive local ports**, starting with `ip_port`; the first port is not a guaranteed bound port. The profile restricts it to1–65336 so the whole range fits valid ports. The actual chosen port is not exposed by the current BoardController descriptors. Use a known available port and configure your local network/device explicitly. Optional native timeout is restricted to2–60seconds to avoid the driver's hidden lower-value fallback.
+The SDK searches **up to 200 consecutive local ports**, starting with `ip_port`; the first port is not a guaranteed bound port. The profile restricts it to 1–65336 so the whole range fits valid ports. The actual chosen port is not exposed by the current BoardController descriptors. Use a known available port and configure your local network/device explicitly. Optional native timeout is restricted to 2–60 seconds to avoid the driver's hidden lower-value fallback.
 
-**Setup is active device control:** native prepare sends an ADC reset (`command:4`), waits500ms, and native start sends sampling start (`5`). Disconnect sends sampling stop (`6`) before releasing the socket. The profile does not claim passive monitoring or confirmed hardware receipts. Imports/registration are inert; this behavior begins only on explicit setup. Arbitrary data-rate/gain/channel commands and device management/log APIs are not exposed by this checked profile.
+**Setup is active device control:** native prepare sends an ADC reset (`command:4`), waits500 ms, and native start sends sampling start (`5`). Disconnect sends sampling stop (`6`) before releasing the socket. The profile does not claim passive monitoring or confirmed hardware receipts. Imports/registration are inert; this behavior begins only on explicit setup. Arbitrary data-rate/gain/channel commands and device management/log APIs are not exposed by this checked profile.
 
 ## Sensor data and native raw rows
 
 | Preset | Native nominal rate / rows | Common getters | Other data retained in raw |
 | --- | --- | --- | --- |
-|0 default|500Hz /13|EEG,EMG,ECG,EOG;8 electrical inputs each|Packet counter,timestamp,software marker and two other rows|
-|1 auxiliary|50Hz /13|Accelerometer XYZ,gyroscope XYZ,ESP32 chip temperature|Battery scalar,packet counter,timestamp,marker and other rows|
+| 0 default | 500 Hz /13 | EEG, EMG, ECG, EOG; 8 electrical inputs each | Packet counter, timestamp, software marker and two other rows |
+| 1 auxiliary | 50 Hz /13 | Accelerometer XYZ, gyroscope XYZ, ESP32 chip temperature | Battery scalar, packet counter, timestamp, marker and other rows |
 
 The four electrical descriptor fields all reference the same eight physical inputs. They are alternative sensor interpretations, not32 independent channels. Select the metrics appropriate to connected inputs; no physiology, heart rate, HRV, diagnosis or calibration is inferred. Auxiliary temperature is **chip temperature**, not body/skin temperature. Battery has no invented normalized percentage quantity/getter; its untouched native scalar remains in the raw row identified by the descriptor's `battery_channel`.
 
@@ -56,7 +64,7 @@ The driver estimates one initial offset as host arrival seconds minus the first 
 
 Source/SDK audit found limitations that remain visible:
 
-- The driver expects each TCP `recv` to return exactly one44-byte8-channel packet. TCP can fragment/coalesce frames; a nonmatching read is discarded. The profile cannot restore samples already lost inside the SDK. Our loopback simulator proves the tested whole-packet path, not robust physical/high-throughput framing. A future independent stream decoder must buffer arbitrary byte chunks before claiming that robustness.
+- The driver expects each TCP `recv` to return exactly one44-byte 8-channel packet. TCP can fragment/coalesce frames; a nonmatching read is discarded. The profile cannot restore samples already lost inside the SDK. Our loopback simulator proves the tested whole-packet path, not robust physical/high-throughput framing. A future independent stream decoder must buffer arbitrary byte chunks before claiming that robustness.
 - It accepts the first inbound client; no authentication or exact remote-device pin is implemented. Local listen parameters and host source ownership do not change this.
 - Counter gap messages are SDK log diagnostics, not an exact loss field. Native queue `droppedSamples:null` stays unknown. The source also reuses one native package buffer for both packet types, so unused rows may retain another type's previous values. Treat only the selected descriptor fields as the preset's measurements; raw still retains the full matrix.
 - Gain/rate/channel commands have no checked response/commit/readback workflow here. The SDK updates internal gain state when sending some commands; failed or mismatched hardware state could affect its conversion. No such controls or automatic retries are added by the profile.
@@ -70,6 +78,6 @@ For explicit file playback, pass `playback:true,params:{file:'signals.tsv',file_
 
 With only a motion/temperature metric selected, playback needs only file_aux. The typed setup follows the selected metrics and accepts that auxiliary-only configuration without a dummy default-preset file; actual native playback verifies this path. Selecting electrical and auxiliary metrics requires both files in TypeScript and runtime.
 
-Validation includes actual released5.23 read-only metadata, both native playback presets, an actual native reverse TCP listener connected to an original JavaScript simulator, and authenticated worker HTTP without optional backends. The simulator verifies ADC conversion, both motion axis groups, chip temperature/battery, original counters, the20ms device-stamp difference and graceful reset/start/stop lifecycle. All values are synthetic; no hospital/patient data or physical devices were used. [Combined test and package evidence](../../evidence/coverage/eeg-expansion-coverage.json).
+Validation includes actual released5.23 read-only metadata, both native playback presets, an actual native reverse TCP listener connected to an original JavaScript simulator, and authenticated worker HTTP without optional backends. The simulator verifies ADC conversion, both motion axis groups, chip temperature/battery, original counters, the 20 ms device-stamp difference and graceful reset/start/stop lifecycle. All values are synthetic; no hospital/patient data or physical devices were used. [Combined test and package evidence](../../evidence/coverage/eeg-expansion-coverage.json).
 
-The pinned [BrainFlow5.23 source](https://github.com/brainflow-dev/brainflow/blob/7994b54b4ee23898456d96446dc7e51ebfa18840/src/board_controller/biolistener/biolistener.cpp), [packed record definition](https://github.com/brainflow-dev/brainflow/blob/7994b54b4ee23898456d96446dc7e51ebfa18840/src/board_controller/biolistener/inc/biolistener.h) and [native command constants](https://github.com/brainflow-dev/brainflow/blob/7994b54b4ee23898456d96446dc7e51ebfa18840/src/board_controller/biolistener/inc/biolistener_defines.h) inform the profile/simulator. No vendor implementation/runtime was copied into the package. This route covers the SDK's8-channel board64; the source's16-channel template is not a separately registered/validated model. Physical hardware, current firmware, network/OS/throughput, native controls and an independent robust TCP decoder remain explicit work.
+The pinned [BrainFlow 5.23 source](https://github.com/brainflow-dev/brainflow/blob/7994b54b4ee23898456d96446dc7e51ebfa18840/src/board_controller/biolistener/biolistener.cpp), [packed record definition](https://github.com/brainflow-dev/brainflow/blob/7994b54b4ee23898456d96446dc7e51ebfa18840/src/board_controller/biolistener/inc/biolistener.h) and [native command constants](https://github.com/brainflow-dev/brainflow/blob/7994b54b4ee23898456d96446dc7e51ebfa18840/src/board_controller/biolistener/inc/biolistener_defines.h) inform the profile/simulator. No vendor implementation/runtime was copied into the package. This route covers the SDK's8-channel board64; the source's16-channel template is not a separately registered/validated model. Physical hardware, current firmware, network/OS/throughput, native controls and an independent robust TCP decoder remain explicit work.

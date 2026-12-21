@@ -1,5 +1,25 @@
 # SNIRF optical recordings
 
+<!-- guide navigation -->
+[All guides](../README.md) · [Drivers](../../src/integrations/README.md) · [Examples](../../examples/README.md) · [API reference](../api/API.md)
+
+**Driver setup** · [SNIRF optical recordings](../../src/integrations/snirf/README.md)
+
+**External resources** · [SNIRF specification](https://github.com/fNIRS/snirf/blob/v1.1/snirf_specification.md)
+
+<details>
+<summary>On this page</summary>
+
+- [A few lines in Node](#a-few-lines-in-node)
+- [Native tools and output shapes](#native-tools-and-output-shapes)
+- [File clocks](#file-clocks)
+- [Browser / custom HDF5 backend](#browser--custom-hdf5-backend)
+- [Threading, bounds and server use](#threading-bounds-and-server-use)
+- [Validation and coverage](#validation-and-coverage)
+
+</details>
+<!-- end guide navigation -->
+
 `health-codec/files/snirf` reads the stable SNIRF 1.0/1.1 hierarchy through an
 owned random-access HDF5 backend. `health-codec-node/snirf` supplies a ready-made
 file worker using the optional `h5wasm` peer. This extends the [live NIRS
@@ -50,7 +70,7 @@ and imports do no file I/O; setup opens/indexes the recording.
 
 ## Native tools and output shapes
 
-For subject-group isolation, `scopeSnirfRecording(recording,{subject,expected:{subjectId,metaDataTags}})` checks exact native identity and optional string tags,then returns the same native interface with a selected-subject manifest and method/path allowlist. Failure closes its owned recording;cleanup failure surfaces `backend`. `validateSnirfSelection` snapshots bounded host pins before opening. This optional shared scope also powers the [OBELAB recording route](../optical/OBELAB-SNIRF.md);ordinary unscoped SNIRF behavior is unchanged. The host must authorize the recording and map native SubjectID to its permitted user.
+For subject-group isolation, `scopeSnirfRecording(recording,{subject,expected:{subjectId,metaDataTags}})` checks exact native identity and optional string tags, then returns the same native interface with a selected-subject manifest and method/path allowlist. Failure closes its owned recording; cleanup failure surfaces `backend`. `validateSnirfSelection` snapshots bounded host pins before opening. This optional shared scope also powers the [OBELAB recording route](../optical/OBELAB-SNIRF.md); ordinary unscoped SNIRF behavior is unchanged. The host must authorize the recording and map native SubjectID to its permitted user.
 
 `head.api.connection()` exposes the complete typed `SnirfRecording`. Standalone
 use is available through `await openSnirfFile({ path })` from the Node entry.

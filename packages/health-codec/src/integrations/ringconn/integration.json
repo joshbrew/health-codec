@@ -5,6 +5,9 @@
   "kind": "integration",
   "guide": "../../../docs/wearables/RINGCONN.md",
   "quickStart": {"task":"Read the sleep, heart rate and oxygen records shared by RingConn","needs":"Sync to the phone and select the RingConn source in Health Connect or Apple Health."},
+  "resources": {
+    "RingConn support": "https://ringconn.com/blogs/guides/health-connect-sync"
+  },
   "routes": [
     {
       "kind": "native",

@@ -5,6 +5,9 @@
   "kind": "integration",
   "guide": "../../../docs/optical/OBELAB.md",
   "quickStart": {"task":"Read NIRSIT optical channels","needs":"Select the matching NIRSIT model and LSL stream or supply a compatible SNIRF recording."},
+  "resources": {
+    "OBELAB documentation": "https://www.obelab.com/upload_file/notice/editor/NIRSIT_LITE_Channel_Information%2812%29.pdf"
+  },
   "routes": [
     {
       "kind": "native",

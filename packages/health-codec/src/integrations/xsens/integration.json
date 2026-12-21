@@ -5,6 +5,9 @@
   "kind": "integration",
   "guide": "../../../docs/motion/XSENS.md",
   "quickStart": {"task":"Read motion frames from an MVN session","needs":"Enable the supported MXTP12 output and choose the receiving network port."},
+  "resources": {
+    "Xsens network protocol": "https://www.xsens.com/hubfs/Downloads/Manuals/MVN_real-time_network_streaming_protocol_specification.pdf"
+  },
   "routes": [
     {
       "kind": "codec",

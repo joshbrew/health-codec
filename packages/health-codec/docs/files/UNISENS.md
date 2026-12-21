@@ -1,5 +1,27 @@
 # Unisens recordings
 
+<!-- guide navigation -->
+[All guides](../README.md) · [Drivers](../../src/integrations/README.md) · [Examples](../../examples/README.md) · [API reference](../api/API.md)
+
+**Driver setup** · [Unisens 2.0 recordings](../../src/integrations/unisens/README.md)
+
+**External resources** · [Unisens format](https://docs.movisens.com/Unisens/UnisensFileFormat/)
+
+<details>
+<summary>On this page</summary>
+
+- [Minimal application use](#minimal-application-use)
+- [Native API and sources](#native-api-and-sources)
+- [Expected metadata](#expected-metadata)
+- [Data blocks](#data-blocks)
+- [Source clocks and events](#source-clocks-and-events)
+- [Bounds, ownership and compute](#bounds-ownership-and-compute)
+- [Native directory and server](#native-directory-and-server)
+- [Validation and remaining work](#validation-and-remaining-work)
+
+</details>
+<!-- end guide navigation -->
+
 Import `health-codec/files/unisens`; use `health-codec-node/unisens` for an explicitly selected local directory. This independent reader covers Unisens 2.0 manifests, continuous signals, timestamped values, events, binary/CSV/XML data and bounded raw access to declared custom files. It adds no Java, Python, native SDK, archive or database backend. A dataset's manifest remains the authority for data types, channel order, calibration and independent sample clocks.
 
 The [published format documentation](https://docs.movisens.com/Unisens/UnisensFileFormat/) and [reference source pinned at ffd4640a5db9dec236fd2eca82fe983456d923f4](https://github.com/Unisens/unisens4java/tree/ffd4640a5db9dec236fd2eca82fe983456d923f4) establish the contracts. The reference has LGPL-3.0-or-later licensing; no Java implementation/runtime or vendor sample recording is redistributed. New JavaScript code follows factual layouts/defaults, and development-only Python `struct` vectors independently exercise all ten declared numeric types. [Coverage evidence](../../evidence/coverage/unisens-coverage.json) records audited source blobs and remaining exporter/hardware gates.
@@ -140,17 +162,17 @@ Binary data uses bounded range reads and typed output blocks. CSV/XML stream thr
 
 | Option | Default / accepted limit |
 | --- | --- |
-| `maxHeaderBytes` | 4MiB / 1–16MiB |
+| `maxHeaderBytes` | 4 MiB / 1–16 MiB |
 | `maxEntries`, `maxChannels` | 1024, 256 / 1–4096 each |
-| `maxReadBytes` | 1MiB / 1024–16MiB; binary batch sizing also budgets decoded arrays |
+| `maxReadBytes` | 1 MiB / 1024–16 MiB; binary batch sizing also budgets decoded arrays |
 | `rowsPerBlock` | 1024 / 1–65536 |
-| `maxFileBytes` | 8GiB / safe integer; text parsers also retain their format-specific limits |
+| `maxFileBytes` | 8 GiB / safe integer; text parsers also retain their format-specific limits |
 | `maxTextRecordChars` | 1,048,576 / 64–16,777,216 UTF-16 code units |
 | `maxConcurrentReads` | 8 / 1–64 outstanding native read/setup operations |
 | `timeoutMs` | 30000 / 1–300000, per native setup/read operation |
 | `closeTimeoutMs` | 2000 / 1–30000, bounded cleanup wait |
 
-CSV supports at most 4096 columns, 100 million rows and 8GiB; values rows include their stamp column. XML has bounded depth/token/record/node/event counts. Text limits are separate from raw read-byte limits: one large permitted text row can exceed a batch's estimated target. These limits are resource budgets, not claims of exact VM heap usage.
+CSV supports at most 4096 columns, 100 million rows and 8 GiB; values rows include their stamp column. XML has bounded depth/token/record/node/event counts. Text limits are separate from raw read-byte limits: one large permitted text row can exceed a batch's estimated target. These limits are resource budgets, not claims of exact VM heap usage.
 
 Same-entry consumers and overlapping `next()` calls reject busy. Excess read concurrency also rejects busy rather than creating a hidden queue. Metadata snapshots are owned copies; block descriptors are frozen so a caller cannot change future decoding. Cancellation/deadline faults close the session, fence late results and retain ownership until outstanding I/O settles and dataset cleanup acknowledges. A host that still reports open, failed cleanup or a stalled source returns `{forced:true}`. `close()` is idempotent and calls the owned source close once. Unsupported custom decoders/unsafe physical projections can reject without closing unrelated entries. A source failure never triggers automatic reopen/reconnect.
 

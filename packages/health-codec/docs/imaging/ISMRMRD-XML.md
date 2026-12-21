@@ -1,5 +1,19 @@
 # Typed ISMRMRD experiment and image XML
 
+<!-- guide navigation -->
+[All guides](../README.md) · [Drivers](../../src/integrations/README.md) · [Examples](../../examples/README.md) · [API reference](../api/API.md)
+
+<details>
+<summary>On this page</summary>
+
+- [Expected output and preservation](#expected-output-and-preservation)
+- [Experiment profile and types](#experiment-profile-and-types)
+- [Image MetaAttributes](#image-metaattributes)
+- [Bounds, deployment and evidence](#bounds-deployment-and-evidence)
+
+</details>
+<!-- end guide navigation -->
+
 `health-codec/clinical/ismrmrd/xml` is an independent, browser-compatible UTF-8 metadata module with no runtime dependencies. It composes with the existing [binary stream](ISMRMRD.md) and [HDF5 container](ISMRMRD-HDF5.md) readers. XML parsing is explicit: opening a recording does not parse, reinterpret or attach experiment metadata to every sample.
 
 ```js
@@ -51,7 +65,7 @@ The profile checks required fields, multiplicity, sequence order versus unordere
 
 | Native XSD type | JavaScript representation |
 | --- | --- |
-| `long`, `unsignedLong` | Exact signed/unsigned64 `bigint`; overflow rejects |
+| `long`, `unsignedLong` | Exact signed/unsigned 64 `bigint`; overflow rejects |
 | `unsignedShort`, `unsignedInt` | Bounded integer `number` |
 | `float` | Float32-rounded `number`, including signed zero, INF, -INF and NaN |
 | `double` | Binary64 `number`, including XSD non-finite spellings |
@@ -82,31 +96,31 @@ The ordered entry array retains duplicate names and value order. `ismrmrdMetaVal
 | Name | Result / checks |
 | --- | --- |
 | DataRole, SeriesDescription, SeriesDescriptionAdditional, ImageComments, ImageType | String arrays, including values from duplicate entries |
-| ImageRowDir, ImageColumnDir, ImageSliceDir | Exactly3 double values; no normalization or rotation |
+| ImageRowDir, ImageColumnDir, ImageSliceDir | Exactly 3 double values; no normalization or rotation |
 | RescaleIntercept, RescaleSlope, EchoTime, InversionTime | One double; echo/inversion times documented in milliseconds |
-| WindowCenter, WindowWidth | One signed64 bigint projection; native C `long` width varies, so raw text remains authoritative |
+| WindowCenter, WindowWidth | One signed 64 bigint projection; native C `long` width varies, so raw text remains authoritative |
 | LUTFileName | One inert string; no file lookup |
-| ROI, `ROI_*` | Double array of6 display fields followed by row/column pairs; no inferred physical coordinates, polygon closure or rendering |
+| ROI, `ROI_*` | Double array of 6 display fields followed by row/column pairs; no inferred physical coordinates, polygon closure or rendering |
 
 An absent attribute returns `undefined`. Bad cardinality, invalid numbers and duplicate singleton attributes fail `value`, leaving native entries unchanged. Use `ismrmrdMetaValues` for arbitrary custom formats. Parsing the container does not require standard numeric values to be valid: an invalid known value remains readable as native text until a typed projection is requested.
 
-No rescale/window/ROI/LUT operation is applied. Image axis metadata can differ from acquisition read/phase/slice axes after reconstruction. Current image documentation lists RGB `image_type=6`, while the pinned older C header enum ends at5; native numeric image_type is retained without inventing RGB conversion or altering header geometry.
+No rescale/window/ROI/LUT operation is applied. Image axis metadata can differ from acquisition read/phase/slice axes after reconstruction. Current image documentation lists RGB `image_type=6`, while the pinned older C header enum ends at 5; native numeric image_type is retained without inventing RGB conversion or altering header geometry.
 
 ## Bounds, deployment and evidence
 
 | Option / resource | Default / ceiling |
 | --- | --- |
-| `maxBytes` | 1MiB /16MiB, checked before input copy/encoding |
+| `maxBytes` | 1 MiB /16 MiB, checked before input copy/encoding |
 | `maxNodes` | 10,000 /100,000, including preserved extensions |
 | `maxDepth` | 32 /64 |
 | Attributes per element | 256 |
-| Token characters | Input byte budget, minimum64 internally |
+| Token characters | Input byte budget, minimum 64 internally |
 | XML event count | `maxNodes * 8 + 256` |
 | Automatic I/O, backend installs, prefetch | None |
 
 DTD/internal/external entities and schema execution are disabled. Predefined XML/numeric character references remain supported. Trailing NUL bytes reject by default; `{stripFinalNuls:true}` only removes a final run for parsing and retains original `raw`/`rawXml`. AbortSignal is checked during asynchronous parsing. Projection is synchronous after the bounded tree exists; for an interactive application's larger metadata workloads, invoke the module in that application's existing worker. The module does not launch one worker per small XML record or load a native backend.
 
-Memory is bounded by input bytes plus tree/node/attribute limits, not a universal process RSS cap. The parser holds raw bytes, decoded text and a bounded tree; projection adds objects/arrays and scalar values. It is a complete small metadata read, not a whole-acquisition or whole-HDF5 read. Parse a shared experiment once and reuse it. Bigint conversion is limited to at most20 significant digits; large calendar years use the last four digits for the Gregorian leap cycle.
+Memory is bounded by input bytes plus tree/node/attribute limits, not a universal process RSS cap. The parser holds raw bytes, decoded text and a bounded tree; projection adds objects/arrays and scalar values. It is a complete small metadata read, not a whole-acquisition or whole-HDF5 read. Parse a shared experiment once and reuse it. Bigint conversion is limited to at most 20 significant digits; large calendar years use the last four digits for the Gregorian leap cycle.
 
 The repository's `scripts/generate-ismrmrd-xml.py` regenerates shapes/descriptors using Python stdlib only; `--check` detects drift without writing. Python is a development generator, not a JS runtime dependency. The original schema/license are included in `src/integrations/ismrmrd/schema/`; schema digest, source pins, implementation digests, strict consumer fixtures and focused validation are recorded in [ismrmrd-xml-coverage.json](../../evidence/coverage/ismrmrd-xml-coverage.json). The synthetic full header has an independent existing .NET XSD validation script; actual native HDF5-to-XML handoff is tested through the isolated backend.
 

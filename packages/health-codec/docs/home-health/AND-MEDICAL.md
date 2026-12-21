@@ -1,5 +1,25 @@
 # A&D Medical — selected standard Bluetooth devices
 
+<!-- guide navigation -->
+[All guides](../README.md) · [Drivers](../../src/integrations/README.md) · [Examples](../../examples/README.md) · [API reference](../api/API.md)
+
+**Driver setup** · [A&D Medical selected BLE models](../../src/integrations/and-medical/README.md)
+
+**External resources** · [A&D products](https://www.aandd.jp/products/medical/pdf/genmed_adcc_23.pdf)
+
+<details>
+<summary>On this page</summary>
+
+- [A few lines to receive a reading](#a-few-lines-to-receive-a-reading)
+- [Exact route matrix](#exact-route-matrix)
+- [Native data and type hints](#native-data-and-type-hints)
+- [Browser, Capacitor and host setup](#browser-capacitor-and-host-setup)
+- [Bounds, lifecycle and ownership](#bounds-lifecycle-and-ownership)
+- [Evidence and remaining access](#evidence-and-remaining-access)
+
+</details>
+<!-- end guide navigation -->
+
 Independent JavaScript acquisition for explicitly documented Bluetooth SIG measurement profiles. Browser Web Bluetooth and an initialized [Capacitor BLE facade](../sensors/CAPACITOR-BLE.md) use the same ownership, feature-read, indication, deadline and cleanup code. No A&D SDK, native backend, scanner or timer is downloaded or started on import.
 
 ## A few lines to receive a reading

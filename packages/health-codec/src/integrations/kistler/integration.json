@@ -5,6 +5,9 @@
   "kind": "integration",
   "guide": "../../../docs/motion/KISTLER.md",
   "quickStart": {"task":"Review force measurements from one recorded device","needs":"Provide a supported single-device BioWare DAT file and choose the columns to read."},
+  "resources": {
+    "BTK reference implementation": "https://github.com/Biomechanical-ToolKit/BTKCore/blob/d4c03aa9e354be16265d0efe0815c09b35abc642/Code/IO/btkKistlerDATFileIO.cpp"
+  },
   "routes": [
     {
       "kind": "file",

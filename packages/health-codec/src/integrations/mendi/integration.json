@@ -5,6 +5,9 @@
   "kind": "integration",
   "guide": "../../../docs/optical/MENDI-AUDIT.md",
   "quickStart": {"task":"Decode optical readings, movement and device status","needs":"Provide captured Mendi V4 notifications or use the supported phone connection."},
+  "resources": {
+    "Mendi product information": "https://www.mendi.io/pages/science"
+  },
   "routes": [
     {
       "kind": "codec",

@@ -5,6 +5,9 @@
   "kind": "integration",
   "guide": "../../../docs/motion/ORBBEC.md",
   "quickStart": {"task":"Capture depth, video and available motion readings","needs":"Choose a supported Orbbec SDK and camera, or open a recording for playback."},
+  "resources": {
+    "Orbbec SDK": "https://github.com/orbbec/OrbbecSDK_v2#readme"
+  },
   "routes": [
     {
       "kind": "codec",

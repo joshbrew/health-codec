@@ -1,5 +1,9 @@
 # Ultraleap common device workflow
 
+<!-- guide navigation -->
+[All guides](../README.md) · [Drivers](../../src/integrations/README.md) · [Examples](../../examples/README.md) · [API reference](../api/API.md)
+<!-- end guide navigation -->
+
 `health-codec-node/ultraleap-haptics/device` provides the canonical `ultraleapHapticsDevice` factory over the optional SDK 4.1.1 Windows x64 HDK-REC192 [native owner](../../../health-codec-node/ULTRALEAP-HAPTICS.md). Registration is inert: it validates and snapshots only this device's configuration. `start()` starts its isolated native process. Python, the trusted compatible SDK library, adjacent dependencies and device access remain explicit external requirements; nothing is installed or downloaded automatically. STRATOS SDK 2 access remains separately gated.
 
 ```js

@@ -2,9 +2,11 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#clinical-and-laboratory) · [API reference and types](#api-reference-and-types) · [Guide](../../../docs/clinical/SYSMEX-CN.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
+[All drivers](../README.md) / [Clinical and laboratory](../README.md#clinical-and-laboratory) · [Detailed guide](../../../docs/clinical/SYSMEX-CN.md) · [API reference and types](#api-reference-and-types)
 
 **Read analyzer results and quality-control reports.** Select the CN model and supported message version. Supply the serial or network receiver.
+
+**External resources** · [Analyzer manual](https://doclib.siemens-healthineers.com/rest/v1/view?document-id=1178778)
 
 <details>
 <summary>Supported formats and testing limits</summary>
@@ -12,6 +14,8 @@
 Selected CN9.03 analyzer reports via serial/TCP receiver
 
 Four model labels, native/QC/image fields and worker/HTTP source checks. Actual firmware/region/site acceptance pending.
+
+[Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 </details>
 
@@ -195,7 +199,7 @@ Selected CN9.03 analyzer-to-host **software3/3 complete**:source/typed applicati
 
 <img src="../../../assets/icons/astm.svg" width="28" height="28" alt="ASTM laboratory protocol">
 
-**Selected CN9.03 software contract: 3/3 complete**, covering source/typed application codec and [owned common/native feed plus result references](../../../docs/clinical/SYSMEX-CN-FEED.md). Import `health-codec/clinical/sysmex-cn`. [Owned folder](README.md) · [field inventory](fields.json) · [audit](../../../evidence/audits/sysmex-cn-audit.json) · [shared ASTM tools](../../../docs/clinical/ASTM.md). [Final model/resource audit](../../../docs/clinical/SYSMEX-CN-AUDIT.md) is complete;physical/site acceptance remains deferred.
+**Selected CN9.03 software contract: 3/3 complete**, covering source/typed application codec and [owned common/native feed plus result references](../../../docs/clinical/SYSMEX-CN-FEED.md). Import `health-codec/clinical/sysmex-cn`. [Owned folder](README.md) · [field inventory](fields.json) · [audit](../../../evidence/audits/sysmex-cn-audit.json) · [shared ASTM tools](../../../docs/clinical/ASTM.md). [Final model/resource audit](../../../docs/clinical/SYSMEX-CN-AUDIT.md) is complete; physical/site acceptance remains deferred.
 
 ## Decode one report
 
@@ -265,15 +269,15 @@ Empty slots and extra components remain. Reagent lots are not name/lot pairs. Im
 
 ## Live feed and remaining work
 
-The [step2 guide](../../../docs/clinical/SYSMEX-CN-FEED.md) covers common/native setup and callbacks,serial/accepted TCP,worker HTTP,146default code/name references,twenty platelet evaluations,MDA/cross-mixing and raw image references. All use the same original report. The [final model/resource audit](../../../docs/clinical/SYSMEX-CN-AUDIT.md) is complete;physical matching firmware and site acceptance remain priority1,last. No host ordering,re-analysis,dilution/IPU setting writes,calibration control,file acquisition,curve samples or clinical interpretation is implemented.
+The [step 2 guide](../../../docs/clinical/SYSMEX-CN-FEED.md) covers common/native setup and callbacks, serial/accepted TCP, worker HTTP, 146default code/name references, twenty platelet evaluations, MDA/cross-mixing and raw image references. All use the same original report. The [final model/resource audit](../../../docs/clinical/SYSMEX-CN-AUDIT.md) is complete; physical matching firmware and site acceptance remain priority 1, last. No host ordering, re-analysis, dilution/IPU setting writes, calibration control, file acquisition, curve samples or clinical interpretation is implemented.
 
 ## Source and checks
 
-Primary source: Sysmex, **CN-6000/CN-3000, CN-6500/CN-3500 ASTM Host Interface Specifications**, Revision9.03, revision-history date December8,2025, [manufacturer-hosted document](https://doclib.siemens-healthineers.com/rest/v1/view?document-id=1178778). The 171-page, 6,491,889-byte PDF SHA256 is `57675720a29025d367a4296998fd8c429bd4974e63d5c1960fe52279b74f904f`. Many tables are scanned; source checks included visual table review rather than assuming blank extraction meant absent content. The manufacturer PDF and vendor software are not redistributed. The owned JSON contains factual field positions and original documentation, independently generated into types.
+Primary source: Sysmex, **CN-6000/CN-3000, CN-6500/CN-3500 ASTM Host Interface Specifications**, Revision9.03, revision-history date December 8, 2025, [manufacturer-hosted document](https://doclib.siemens-healthineers.com/rest/v1/view?document-id=1178778). The 171-page, 6,491,889-byte PDF SHA256 is `57675720a29025d367a4296998fd8c429bd4974e63d5c1960fe52279b74f904f`. Many tables are scanned; source checks included visual table review rather than assuming blank extraction meant absent content. The manufacturer PDF and vendor software are not redistributed. The owned JSON contains factual field positions and original documentation, independently generated into types.
 
 The source specifies serial/Ethernet, ASTM E1381-02 framing and E1394-97 presentation. For TCP the IPU is the client and LIS host the server (PDF17/157). Serial parameters include selectable rates and UART formats (PDF16). The [common/native feed](../../../docs/clinical/SYSMEX-CN-FEED.md) implements the selected receive lifecycle using these source facts; parsing alone does not open a connection or acknowledge frames.
 
-Step1 verification: **16 new tests plus 117 focused ASTM/CS/Atellica/cobas regressions**, strict literal-model/native-output consumer types, an actual browser module worker and a fresh offline core-only install. An independent Python byte generator supplies 128 vectors covering every high ISO-8859-1 octet, four selected models, 256 repeated QC controls and 44,122 exact application bytes. Browser bundle checks include only CN and canonical ASTM code; no other device/transport/backend runtime. These checks establish the declared software boundary, not all-model/firmware or physical compatibility.
+Step 1 verification: **16 new tests plus 117 focused ASTM/CS/Atellica/cobas regressions**, strict literal-model/native-output consumer types, an actual browser module worker and a fresh offline core-only install. An independent Python byte generator supplies 128 vectors covering every high ISO-8859-1 octet, four selected models, 256 repeated QC controls and 44,122 exact application bytes. Browser bundle checks include only CN and canonical ASTM code; no other device/transport/backend runtime. These checks establish the declared software boundary, not all-model/firmware or physical compatibility.
 
 <!-- generated API reference -->
 
@@ -331,3 +335,5 @@ type Native = Device['api'];
 type Connection = ReturnType<Native['connection']>;
 type Listener = ReturnType<Device['subscribe']>;
 ~~~
+
+[Back to Clinical and laboratory](../README.md#clinical-and-laboratory) · [Device API](../../../docs/api/API.md) · [All guides](../../../docs/README.md)

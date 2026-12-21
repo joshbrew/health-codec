@@ -5,6 +5,10 @@
   "kind": "integration",
   "guide": "../../../docs/eeg/SERIAL-EEG-PROFILES.md",
   "quickStart": {"task":"Record EEG from a Knight board","needs":"Choose the Knight or Knight IMU profile and the serial port BrainFlow should open."},
+  "resources": {
+    "BrainFlow boards": "https://brainflow.readthedocs.io/en/stable/SupportedBoards.html",
+    "Board implementation": "https://github.com/brainflow-dev/brainflow/tree/7994b54b4ee23898456d96446dc7e51ebfa18840"
+  },
   "routes": [
     {
       "kind": "native",

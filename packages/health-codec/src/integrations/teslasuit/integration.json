@@ -5,6 +5,9 @@
   "kind": "integration",
   "guide": "../../../docs/haptics/TESLASUIT.md",
   "quickStart": {"task":"Read suit signals such as muscle activity and movement from your app","needs":"Provide an authorized host that supplies the samples. The direct vendor SDK connection remains unverified."},
+  "resources": {
+    "Teslasuit SDK": "https://documentation.teslasuit.io/docs/apis/c/introduction/getting-started"
+  },
   "routes": [
     {
       "kind": "codec",

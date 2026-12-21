@@ -5,6 +5,9 @@
   "kind": "integration",
   "guide": "../../../docs/biofeedback/PROCOMP-BIOGRAPH.md",
   "quickStart": {"task":"Review channels exported from BioGraph","needs":"Supply a supported text export and tell the reader which columns contain your signals."},
+  "resources": {
+    "PsPM reader": "https://github.com/bachlab/PsPM/blob/1739a7472e3284f58680f4401f340bdd3724a9c1/src/pspm_get_biograph.m"
+  },
   "routes": [
     {
       "kind": "file",

@@ -5,6 +5,12 @@
   "kind": "integration",
   "guide": "../../../docs/wearables/ZEPP.md",
   "quickStart": {"task":"Show the latest watch update, including heart rate, steps and sleep","needs":"Use a snapshot from the watch receiver or saved archive. The example also works with the sample below."},
+  "resources": {
+    "Supported watches": "https://docs.zepp.com/docs/reference/related-resources/device-list/",
+    "Compatibility": "https://docs.zepp.com/docs/guides/framework/device/compatibility/",
+    "Permissions": "https://docs.zepp.com/docs/reference/device-app-api/newAPI/app/requestPermission/",
+    "Google Sheets setup": "https://developers.google.com/sheets/api/quickstart/nodejs"
+  },
   "routes": [
     {
       "kind": "native",

@@ -1,5 +1,25 @@
 # BITalino: local biosignal acquisition
 
+<!-- guide navigation -->
+[All guides](../README.md) · [Drivers](../../src/integrations/README.md) · [Examples](../../examples/README.md) · [API reference](../api/API.md)
+
+**Driver setup** · [BITalino](../../src/integrations/bitalino/README.md)
+
+**External resources** · [BITalino implementation](https://github.com/BITalinoWorld/revolution-python-api/tree/7128b3bab800e1143991679b57a0b4fe74fea0ba) · [Bluetooth serial](https://developer.chrome.com/docs/capabilities/serial/bluetooth-serial)
+
+<details>
+<summary>On this page</summary>
+
+- [Common workflow](#common-workflow)
+- [Transports and threading](#transports-and-threading)
+- [Native methods and model hints](#native-methods-and-model-hints)
+- [Raw output, framing and time](#raw-output-framing-and-time)
+- [Processing, budgets and lifecycle](#processing-budgets-and-lifecycle)
+- [Validation and source audit](#validation-and-source-audit)
+
+</details>
+<!-- end guide navigation -->
+
 `health-codec/local/bitalino` provides an independent, dependency-free byte decoder, command coordinator, Web Serial/RFCOMM adapter and typed common device. Models are explicit: `bitalino-1`, `bitalino-2` or `bitalino-52`. Select the model using the actual hardware/firmware documentation; the library does not probe, reset or guess an occupied device's mode. The fresh port must connect to an **idle** device.
 
 ## Common workflow
@@ -60,7 +80,7 @@ import { openTcpPort } from 'health-codec-node/ports';
 const openPort = (signal) => openTcpPort({ host, port, signal });
 ```
 
-That is raw device bytes, **not OpenSignals TCP JSON**, TLS, cloud discovery or a native Node serial implementation. Custom `openPort(signal)` implementations use the small `BitalinoPort` interface: `ready`, `closed`, `read()`, `write(bytes)` and `close()`. Reads preserve packet receipt time, do not return empty packets, and close must wake pending I/O. Return owned, non-shared `Uint8Array` chunks of at most 64KiB. A structural adapter's own transport must implement its stated close/abort behavior.
+That is raw device bytes, **not OpenSignals TCP JSON**, TLS, cloud discovery or a native Node serial implementation. Custom `openPort(signal)` implementations use the small `BitalinoPort` interface: `ready`, `closed`, `read()`, `write(bytes)` and `close()`. Reads preserve packet receipt time, do not return empty packets, and close must wake pending I/O. Return owned, non-shared `Uint8Array` chunks of at most 64 KiB. A structural adapter's own transport must implement its stated close/abort behavior.
 
 Web Serial is exposed in supported dedicated workers. Run `openBitalinoSerialPort`, `connectBitalino`/the common factory, decoding and processing inside the worker; no DOM or Node imports are required. The main thread obtains permission first. Reopen an exactly identified authorized port in the worker; `getPorts()` order and common USB vendor/product IDs do not uniquely identify a participant's board. Reject ambiguous matches. Do not structured-clone a live `SerialPort` or send it over the generic JSON server. See [server ownership](../api/SERVER.md) for a host-owned device registry. The actual-worker test uses synthetic Web Streams, not a physical browser radio.
 
@@ -70,7 +90,7 @@ Web Serial is exposed in supported dedicated workers. Run `openBitalinoSerialPor
 
 | Method | Contract |
 | --- | --- |
-| `read()` | First call sends sample rate and channel mask, then returns one bounded native batch. Rates: 1, 10, 100, 1000Hz. |
+| `read()` | First call sends sample rate and channel mask, then returns one bounded native batch. Rates: 1, 10, 100, 1000 Hz. |
 | `version()` | Initial idle mode only; returns `{text,raw}` from a bounded BITalino version line ending in LF. Does not select a model automatically. |
 | `getState()` | Modern models only, initial idle mode; six ADC words, battery ADC word, threshold, four digital bits, original bytes and any 5.2 extra byte. |
 | `setBatteryThreshold(value)` | Initial idle mode; integer 0..63, native threshold register rather than a guessed battery percentage. |
@@ -79,7 +99,7 @@ Web Serial is exposed in supported dedicated workers. Run `openBitalinoSerialPor
 | `close()` | Best-effort stop if acquisition may have started, then transport close; returns `{forced,stopCommandSent}`. |
 | `port`, `state`, `closed` | Owned transport and current coordinator lifecycle. Direct port writes can violate framing and must not compete with managed acquisition. |
 
-Unsupported modern methods are absent from the original model at runtime and in declaration hints. Commands have at least 100ms spacing (default 100ms). `{sent:true}`/`stopCommandSent:true` means the local transport accepted bytes; firmware does not acknowledge those commands here. It is not proof that a device output changed or acquisition stopped. A forced close is visible; a port with uncertain cleanup stays quarantined rather than being reused.
+Unsupported modern methods are absent from the original model at runtime and in declaration hints. Commands have at least 100 ms spacing (default 100 ms). `{sent:true}`/`stopCommandSent:true` means the local transport accepted bytes; firmware does not acknowledge those commands here. It is not proof that a device output changed or acquisition stopped. A forced close is visible; a port with uncertain cleanup stays quarantined rather than being reused.
 
 ## Raw output, framing and time
 
@@ -104,9 +124,9 @@ Four-bit counters cannot detect loss in multiples of 16 or distinguish every dup
 
 `bitalinoBatchToSignalBlock(batch,{channels?,calibration?})` creates new Float64 buffers. Default unit is `adc-count`. Explicit per-channel affine calibration `{scale,offset?,unit}` computes `count*scale+offset`; supply verified model/sensor/reference-voltage calibration yourself. No ECG/EMG gain, voltage, placement or clinical meaning is inferred. Its clock ID explicitly names **nominal received samples**, starting at `firstReceivedSampleIndex*1000/rate`, not UTC or device acquisition time. Receipt time remains separately available. It cannot promise cross-device synchronization.
 
-Use the existing processing filters and browser/Node workers on those new buffers; transfer does not detach retained native ADC/wire arrays. Acquisition has no per-sample timers, background polling, duplicated history or unbounded callback queue. Frame CRC/decoding writes into batch arrays rather than creating an object for every sample. Default batch size is `min(32,rate)`; allowed 1..4096 samples. Default operation deadline is 15s, configurable 1..300000ms. At low rates, choose a batch size and deadline that permit acquisition of the entire batch.
+Use the existing processing filters and browser/Node workers on those new buffers; transfer does not detach retained native ADC/wire arrays. Acquisition has no per-sample timers, background polling, duplicated history or unbounded callback queue. Frame CRC/decoding writes into batch arrays rather than creating an object for every sample. Default batch size is `min(32,rate)`; allowed 1..4096 samples. Default operation deadline is 15s, configurable 1..300000 ms. At low rates, choose a batch size and deadline that permit acquisition of the entire batch.
 
-The deadline bounds the **whole** read/control operation, including fragmented/slow replies and pacing. Startup, reads and close honor cancellation; late opens/callbacks are fenced and cleaned up. Transport chunks are capped at 64KiB. Close waits at most the smaller of the operation deadline and 2s for each stop/transport phase. A custom adapter that ignores cancellation may need a host worker/process termination policy. No reconnect, mode sniffing, device reset, filter auto-selection, output action, persistent health log or network upload is enabled automatically.
+The deadline bounds the **whole** read/control operation, including fragmented/slow replies and pacing. Startup, reads and close honor cancellation; late opens/callbacks are fenced and cleaned up. Transport chunks are capped at 64 KiB. Close waits at most the smaller of the operation deadline and 2s for each stop/transport phase. A custom adapter that ignores cancellation may need a host worker/process termination policy. No reconnect, mode sniffing, device reset, filter auto-selection, output action, persistent health log or network upload is enabled automatically.
 
 ## Validation and source audit
 

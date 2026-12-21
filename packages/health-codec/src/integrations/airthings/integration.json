@@ -5,6 +5,9 @@
   "kind": "integration",
   "guide": "../../../docs/environment/AIRTHINGS.md",
   "quickStart": {"task":"Check room conditions locally or follow account updates","needs":"Choose a compatible Bluetooth sensor, a consumer or business account, or an existing message feed."},
+  "resources": {
+    "Airthings BLE": "https://github.com/Airthings/airthings-ble/tree/ab83bb2f7360d42343a22d3580ec04e3c75ae858"
+  },
   "routes": [
     {
       "kind": "bluetooth",

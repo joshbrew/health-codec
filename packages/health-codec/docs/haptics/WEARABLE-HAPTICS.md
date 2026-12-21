@@ -1,5 +1,19 @@
 # Wearable sensing and feedback: choose one route
 
+<!-- guide navigation -->
+[All guides](../README.md) · [Drivers](../../src/integrations/README.md) · [Examples](../../examples/README.md) · [API reference](../api/API.md)
+
+<details>
+<summary>On this page</summary>
+
+- [Shared workflow](#shared-workflow)
+- [Source and setup matrix](#source-and-setup-matrix)
+- [Existing server routes](#existing-server-routes)
+- [Review evidence and next work](#review-evidence-and-next-work)
+
+</details>
+<!-- end guide navigation -->
+
 The approved wearable source review is complete. Six routes have selected software baselines; Actronika's automatic native loader and Teslasuit's vendor ABI remain gated. This is source/simulator coverage, not physical-device acceptance. Import only the device and backend you choose. None of these imports installs a vendor SDK, driver, native binary, ROS, server or another device backend.
 
 ## Shared workflow
@@ -59,10 +73,10 @@ All routes use the existing [service/HTTP/socket coordinator](../api/SERVER.md) 
 
 Pass the registry's resource keys and cleanup budget intact. Server admission and authorization before response delivery do not replace physical-device or OS-wide ownership. Coordinate aliases and separate service instances in your host. Unconfirmed startup/stop/cleanup keeps the applicable resource reserved; reconnecting, waiting or changing users is not a release acknowledgement. Late validated cleanup can release a local owner where that route explicitly supports it.
 
-SenseGlove keeps at most128 active or unconfirmed JS scopes per canonical host. Confirmed cleanup retires an ID only after all earlier native work has settled. Cleanly closed IDs do not consume a lifetime quota. This bookkeeping cap is separate from the optional native worker's16 concurrent-session limit. Missing cleanup stays quarantined; historical close calls cannot release a newer owner.
+SenseGlove keeps at most 128 active or unconfirmed JS scopes per canonical host. Confirmed cleanup retires an ID only after all earlier native work has settled. Cleanly closed IDs do not consume a lifetime quota. This bookkeeping cap is separate from the optional native worker's16 concurrent-session limit. Missing cleanup stays quarantined; historical close calls cannot release a newer owner.
 
 ## Review evidence and next work
 
 [wearable-haptics-audit.json](../../evidence/audits/wearable-haptics-audit.json) records this parent review and its exact rerun checks. The new scope-retirement cases cover260 sequential IDs, bounded outstanding scopes, pre-open aborts, unconfirmed cleanup, late cleanup and an outstanding native read. Existing per-vendor audit files retain their separately dated source/runtime evidence; this review does not upgrade simulated providers into verified SDKs.
 
-Vendor-gated native details remain open. Physical/account/OS/model/firmware acceptance stays priority1, last. Priority10 next proceeds to force-feedback device access, then mid-air haptics, including focused ultrasound where an accessible implementation contract exists.
+Vendor-gated native details remain open. Physical/account/OS/model/firmware acceptance stays priority 1, last. Priority 10 next proceeds to force-feedback device access, then mid-air haptics, including focused ultrasound where an accessible implementation contract exists.

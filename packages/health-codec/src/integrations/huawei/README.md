@@ -2,9 +2,11 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#watches-and-rings) · [API reference and types](#api-reference-and-types) · [Guide](../../../docs/wearables/HUAWEI.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
+[All drivers](../README.md) / [Watches and rings](../README.md#watches-and-rings) · [Detailed guide](../../../docs/wearables/HUAWEI.md) · [API reference and types](#api-reference-and-types)
 
 **Review synced sleep, steps and other Health Kit records.** Authorize your app for the wearer’s region and the data types you want to read.
+
+**External resources** · [Huawei API](https://developer.huawei.com/consumer/en/doc/HMSCore-References/api_server-0000001050116803) · [Data models](https://developer.huawei.com/consumer/en/doc/HMSCore-References/data-model-0000001054556973) · [Authorization](https://developer.huawei.com/consumer/en/doc/HMSCore-Guides/auth-example-0000001054581058)
 
 <details>
 <summary>Supported formats and testing limits</summary>
@@ -12,6 +14,8 @@
 Health Service Kit REST, OAuth and subscriptions
 
 Public-spec read/poll implementation. Vendor approval, scopes, region and live-account acceptance pending.
+
+[Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 </details>
 
@@ -379,3 +383,5 @@ type Readings = import('health-codec/api').HealthBatchResult<
 
 type Native = Device['api'];
 ~~~
+
+[Back to Watches and rings](../README.md#watches-and-rings) · [Device API](../../../docs/api/API.md) · [All guides](../../../docs/README.md)

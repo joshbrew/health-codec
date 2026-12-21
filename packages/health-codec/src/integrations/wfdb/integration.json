@@ -5,6 +5,10 @@
   "kind": "integration",
   "guide": "../../../docs/files/WFDB.md",
   "quickStart": {"task":"Read waveform samples and the events marked in a recording","needs":"Keep the header, signal files and any annotations together. Pick the signal and number of frames to read."},
+  "resources": {
+    "PhysioNet WFDB guide": "https://physionet.org/physiotools/wpg/",
+    "WFDB source": "https://github.com/bemoody/wfdb/blob/de6b1d3981d69060e6a4d1b4e86375fb0d3ed2d1/lib/signal.c"
+  },
   "routes": [
     {
       "kind": "file",

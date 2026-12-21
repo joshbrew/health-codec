@@ -1,5 +1,24 @@
 # Viatom ventilator read-only data
 
+<!-- guide navigation -->
+[All guides](../../README.md) · [Drivers](../../../src/integrations/README.md) · [Examples](../../../examples/README.md) · [API reference](../../api/API.md)
+
+<details>
+<summary>On this page</summary>
+
+- [Compact use](#compact-use)
+- [Frame and query contract](#frame-and-query-contract)
+- [Every current telemetry field](#every-current-telemetry-field)
+- [Every metadata/settings field](#every-metadatasettings-field)
+- [Stored directories, files and statistics](#stored-directories-files-and-statistics)
+- [Encrypted-session audit and explicit gate](#encrypted-session-audit-and-explicit-gate)
+- [Final selected-baseline reconciliation](#final-selected-baseline-reconciliation)
+- [Familiar getters, batches and workers](#familiar-getters-batches-and-workers)
+- [Bounds, evidence and remaining work](#bounds-evidence-and-remaining-work)
+
+</details>
+<!-- end guide navigation -->
+
 <img src="../../../assets/icons/viatom.svg" width="24" height="24" alt="Viatom respiratory data"> Selected plaintext read-only telemetry **native metadata/settings and stored statistics/files** for R20/107, R21/115, R10/116, R11/117 and LERES/108, profile `ventilator-sdk139-plaintext-readonly`. The five SDK IDs share one reviewed handler. Ventilator branch8 is **Selected plaintext baseline complete:5/5 substeps resolved.** Telemetry, metadata/settings and stored statistics/files are implemented; the encrypted-access audit records an implementation gate, and final per-model reconciliation is complete. Native encrypted sessions remain unimplemented. Group15 now has9/9 branches reconciled,including BS1 live/stored/access and the original127-label inventory. All15 selected Wellue model groups are complete;native BS1/ventilator encryption remains gated and the active queue advances to priority3 ResMed. Physical/current-firmware/mobile acceptance remains priority1,last.
 
 ## Compact use
@@ -60,12 +79,12 @@ Frames use `A5 command ~command packageType counter lengthLE16 payload CRC8`. Ph
 
 | Selector/native method | Command | Request payload | Successful body |
 | --- | --- | --- | --- |
-| `info` / `getInfo()` | 0xE1 | Empty | At least38 bytes, with variable capped serial |
-| `version-info` / `getVersionInfo()` | 0x15 | Empty | At least17 bytes |
-| `system-setting` / `getSystemSetting()` | 0x16 | Empty | At least9 bytes |
-| `measure-setting` / `getMeasureSetting()` | 0x18 | Empty | At least10 bytes |
-| `ventilation-setting` / `getVentilationSetting()` | 0x20 | Empty | At least14 bytes |
-| `warning-setting` / `getWarningSetting()` | 0x22 | Empty | At least10 bytes |
+| `info` / `getInfo()` | 0xE1 | Empty | At least 38 bytes, with variable capped serial |
+| `version-info` / `getVersionInfo()` | 0x15 | Empty | At least 17 bytes |
+| `system-setting` / `getSystemSetting()` | 0x16 | Empty | At least 9 bytes |
+| `measure-setting` / `getMeasureSetting()` | 0x18 | Empty | At least 10 bytes |
+| `ventilation-setting` / `getVentilationSetting()` | 0x20 | Empty | At least 14 bytes |
+| `warning-setting` / `getWarningSetting()` | 0x22 | Empty | At least 10 bytes |
 | `rt-state` / `getRtState()` | 0x35 | Empty | At least four bytes |
 | `rt-param` / `getRtParam()` | 0x36 | Empty | At least 24 bytes |
 
@@ -109,7 +128,7 @@ Bytes 0–3 are `ventilationModeRaw`, `ventilatedRaw`, `deviceModeRaw` and `stan
 | 6–7 | `eventIdRaw`, unsigned LE16 |
 | 8 onward | `extensions` |
 
-The source SDK subtracts the **host's** timezone offset from the native seconds. This implementation preserves the original word with `clockBasis:'device-seconds-unspecified-epoch-zone'`; it does not apply a laptop timezone or assert UTC. The reading/event envelope uses host receipt time, with native event fields retained under raw data. Alarm level and event IDs are reported codes, not an inferred severity/action or an alarm-control API. The frozen `viatomVentilatorCodes` now exposes the exact52 event IDs,14 response types and5 alarm-level names from the audited source. All five alarm-level constants are **zero**, including their companion constants: they cannot establish an ordered severity scale. Native unknown event/response/level codes remain unmodified; this is not a clinical interpretation or alarm-control API.
+The source SDK subtracts the **host's** timezone offset from the native seconds. This implementation preserves the original word with `clockBasis:'device-seconds-unspecified-epoch-zone'`; it does not apply a laptop timezone or assert UTC. The reading/event envelope uses host receipt time, with native event fields retained under raw data. Alarm level and event IDs are reported codes, not an inferred severity/action or an alarm-control API. The frozen `viatomVentilatorCodes` now exposes the exact52 event IDs, 14 response types and 5 alarm-level names from the audited source. All five alarm-level constants are **zero**, including their companion constants: they cannot establish an ordered severity scale. Native unknown event/response/level codes remain unmodified; this is not a clinical interpretation or alarm-control API.
 
 ### 0x39 combined realtime body
 
@@ -146,25 +165,25 @@ All offsets below are body offsets, not frame offsets. Successful replies retain
 | 24–30 | `calendar`: unsignedLE16 year, then month/day/hour/minute/second and independent Gregorian `valid`; original invalid fields remain available, no timezone conversion |
 | 31–32 | UnsignedLE16 `protocolMaxLengthRaw`; informational, does not silently enlarge configured bounds |
 | 33–36 | Remaining four bytes of `reservedRaw` |
-| 37 | Unsigned `serialLengthRaw`; source caps to18 in `sdkSerialLength`; `serialLengthCapped` records this separately |
+| 37 | Unsigned `serialLengthRaw`; source caps to 18 in `sdkSerialLength`; `serialLengthCapped` records this separately |
 | 38 onward | Available capped serial bytes; `serialTruncated` if fewer than capped length, no zero padding; bytes after the capped serial survive as `extensions` |
 
 `serial`, `branchCode` and version reply `hardwareVersion` expose `{raw,value,sdk,replacementBasis}`. `value` is strict UTF8 or null. The source uses UTF8 replacement decoding; `sdk` is the web `TextDecoder` replacement view, explicitly marked `replacementBasis:'web-textdecoder'`. Malformed-byte replacement grouping may differ on vendor Android runtimes; raw bytes remain authoritative. BOM is preserved. Only serial and version reply hardware text trim source Java edge characters U+0000..U+0020; NBSP/BOM are not silently removed. Reported serial/device type/branch does not authenticate a device or establish model compatibility. `metadata().identity` continues to mean selected link, not a serial pin. INFO civil time has `clockBasis:'device-local-civil-unspecified-zone'`; its reading envelope still uses host receipt time.
 
 ### 0x15 version-info
 
-Byte0 is one UTF8 hardware-version byte with Java edge trim. Bytes1–4,5–8,9–12,13–16 are software, bootloader, Bluetooth and algorithm version respectively, each four reversed unsigned decimal components. Unlike INFO hardware, byte0 is **not** signed-byte-to-char. Bytes17 onward remain extensions.
+Byte 0 is one UTF8 hardware-version byte with Java edge trim. Bytes 1–4, 5–8, 9–12, 13–16 are software, bootloader, Bluetooth and algorithm version respectively, each four reversed unsigned decimal components. Unlike INFO hardware, byte 0 is **not** signed-byte-to-char. Bytes 17 onward remain extensions.
 
 ### 0x16 system-setting
 
 | Offset | Output |
 | --- | --- |
-| 0 | `pressureUnitRaw`; `pressureUnit` is0→`cmH2O`,1→`hPa`, otherwise null |
-| 1 | `languageRaw`: documented0 English,1 Chinese |
+| 0 | `pressureUnitRaw`; `pressureUnit` is 0→`cmH2O`, 1→`hPa`, otherwise null |
+| 1 | `languageRaw`: documented0 English, 1 Chinese |
 | 2 | `brightnessRaw`, documented5–100 percent |
 | 3 | `autoOffSecondsRaw`:0 always on, documented30/60/90/120 seconds |
-| 4–7 | `replacements.filter/mask/tube/tank`, documented0 off or1–12; no undocumented calendar interval assumed |
-| 8 | `volumeRaw`, documented0–100 percent, steps of5 |
+| 4–7 | `replacements.filter/mask/tube/tank`, documented0 off or 1–12; no undocumented calendar interval assumed |
+| 8 | `volumeRaw`, documented0–100 percent, steps of 5 |
 
 This explicit snapshot can accompany caller-selected data in storage. No cache silently relabels telemetry, and an old snapshot does not prove a later pressure unit.
 
@@ -172,32 +191,32 @@ This explicit snapshot can accompany caller-selected data in storage. No cache s
 
 | Offset | Output |
 | --- | --- |
-| 0 | `humidificationRaw`: documented0 off,1–5,255 auto |
+| 0 | `humidificationRaw`: documented0 off, 1–5,255 auto |
 | 1–2 | `pressureReduce.eprRaw/iprRaw`; the README omits IPR but the parser reads both bytes |
-| 3 | `autoSwitchRaw`; bit0 `autoStart`,bit1 `autoEnd`, all high bits retained in `unknownAutoSwitchBitsRaw` |
-| 4 | `preHeatRaw`; `preHeat` is true only for exactly1 |
+| 3 | `autoSwitchRaw`; bit0 `autoStart`, bit1 `autoEnd`, all high bits retained in `unknownAutoSwitchBitsRaw` |
+| 4 | `preHeatRaw`; `preHeat` is true only for exactly 1 |
 | 5 | `rampPressureRaw`, exact /10 `rampPressure` and float32 `sdkRampPressure` |
-| 6 | `rampTimeMinutesRaw`; documented255 auto or0–60 minutes in5-minute steps; auto is not255 elapsed minutes |
-| 7 | `tubeTypeRaw`: documented0 15mm,1 19mm |
-| 8 | `maskTypeRaw`: documented0 full face,1 nasal,2 pillow |
+| 6 | `rampTimeMinutesRaw`; documented255 auto or 0–60 minutes in 5-minute steps; auto is not255 elapsed minutes |
+| 7 | `tubeTypeRaw`: documented0 15mm, 1 19mm |
+| 8 | `maskTypeRaw`: documented0 full face, 1 nasal, 2 pillow |
 | 9 | `maskPressureRaw`, exact /10 `maskPressure` and float32 `sdkMaskPressure`; additional parser field absent from README |
 
 Pressures retain `pressureUnit:'device-setting-required'`. Unknown enums, off/auto sentinels and out-of-advertised-range values are preserved.
 
 ### 0x20 ventilation-setting
 
-**Minimum14 bytes.** The source dispatcher admits10 bytes, but its constructor reads14. Replies of10–13 bytes are therefore opaque or explicit-query format errors instead of out-of-bounds reads or default-filled settings. `prefixRaw` keeps all14 bytes, with complete body and suffix separately available.
+**Minimum 14 bytes.** The source dispatcher admits10 bytes, but its constructor reads14. Replies of 10–13 bytes are therefore opaque or explicit-query format errors instead of out-of-bounds reads or default-filled settings. `prefixRaw` keeps all 14 bytes, with complete body and suffix separately available.
 
 | Offset | `values` field | Scale |
 | --- | --- | --- |
-| 0 | `ventilationModeRaw` outside values | Documented0 CPAP,1 APAP,2 S,3 S/T,4 T |
+| 0 | `ventilationModeRaw` outside values | Documented0 CPAP, 1 APAP, 2 S, 3 S/T, 4 T |
 | 1 | `cpapPressure` | /10 |
 | 2–3 | `apapPressureMax`, `apapPressureMin` | Each byte /10 |
 | 4–5 | `pressureInhale`, `pressureExhale` | Each byte /10; inhale comes **before** exhale on wire |
 | 6 | `inhaleDuration` | /10 seconds |
 | 7 | `respiratoryRate` | Unscaled breaths/minute |
 | 8–9 | `pressureRaiseDurationMs` | Complete unsignedLE16 milliseconds |
-| 10–11 | `inhaleSensitive`, `exhaleSensitive` | Unscaled; documented0 auto,1–5 |
+| 10–11 | `inhaleSensitive`, `exhaleSensitive` | Unscaled; documented0 auto, 1–5 |
 | 12–13 | `inhaleDurationMax`, `inhaleDurationMin` | Each byte /10 seconds; parsed by SDK but omitted from ordinary public DTO |
 
 `values` uses exact JavaScript division; separate `sdkValues` uses float32 for scaled fields. Pressure unit requires a current explicit system snapshot. No range/inter-field dependency is enforced, and no setters exist.
@@ -206,13 +225,13 @@ Pressures retain `pressureUnit:'device-setting-required'`. Unknown enums, off/au
 
 | Offset | Output / documented quantity |
 | --- | --- |
-| 0 | `leakSecondsRaw`:0 off,15/30/45/60 seconds |
-| 1 | `minuteVentilationLowRaw`:0 off or1–25L/min, unscaled |
-| 2–3 | `tidalVolumeLowRaw`: unsignedLE16 mL, documented0 off or200–2000 |
+| 0 | `leakSecondsRaw`:0 off, 15/30/45/60 seconds |
+| 1 | `minuteVentilationLowRaw`:0 off or 1–25L/min, unscaled |
+| 2–3 | `tidalVolumeLowRaw`: unsignedLE16 mL, documented0 off or 200–2000 |
 | 4–5 | `respiratoryRateHighRaw/LowRaw`: each unsigned byte, breaths/minute |
 | 6 | `oxygenSaturationLowRaw`: source percent |
 | 7–8 | `heartRateHighRaw/LowRaw`: each unsigned byte, bpm |
-| 9 | `apneaSecondsRaw`: documented0 off,10/20/30 seconds |
+| 9 | `apneaSecondsRaw`: documented0 off, 10/20/30 seconds |
 
 Every threshold remains a raw setting; no automatic clinical alarm interpretation, range correction or write follows a read.
 
@@ -226,7 +245,7 @@ const { data, download } =
 saveSummary(data, download); // All15 summary words,12x5 native aggregate words and original file.
 ```
 
-`startTimeRaw` is explicitly an unsignedLE32 native word, not an implicit `Date`. The source `getFileList` request uses command0x31 and a10-byte body: start seconds0–3, type4, five zero reserved bytes5–9. Request type1 selects daily statistics, type2 single statistics (manufacturer documents it as temporarily unused). Response start/type are source fields, not verified request echoes or identity pins. No automatic directory paging is established.
+`startTimeRaw` is explicitly an unsignedLE32 native word, not an implicit `Date`. The source `getFileList` request uses command 0x31 and a10-byte body: start seconds0–3, type4, five zero reserved bytes 5–9. Request type1 selects daily statistics, type2 single statistics (manufacturer documents it as temporarily unused). Response start/type are source fields, not verified request echoes or identity pins. No automatic directory paging is established.
 
 ### 0x31 native directory
 
@@ -236,10 +255,10 @@ saveSummary(data, download); // All15 summary words,12x5 native aggregate words 
 | 4 | `recordTypeRaw`, complete unsigned byte including unknown types |
 | 5–9 | Complete `reservedRaw` header bytes |
 | 10–11 | `countRaw`, unsignedLE16 |
-| From12,10 bytes per row | `measureTimeRaw` unsignedLE32, `updateTimeRaw` unsignedLE32, two `reservedRaw` bytes; full row `raw` retained |
+| From 12, 10 bytes per row | `measureTimeRaw` unsignedLE32, `updateTimeRaw` unsignedLE32, two `reservedRaw` bytes; full row `raw` retained |
 | After declared rows | Exact `extensions` |
 
-`maxRecords` defaults4096/hard6553, checked before entries are allocated. The frame payload bound applies independently (default8192 bytes). All declared rows must fit: a truncated table remains opaque with `incomplete-record-list`, or causes an explicit query error. Zero rows is a valid directory. Repeated calls create fresh lists rather than accumulating SDK mutable-list state.
+`maxRecords` defaults 4096/hard 6553, checked before entries are allocated. The frame payload bound applies independently (default 8192 bytes). All declared rows must fit: a truncated table remains opaque with `incomplete-record-list`, or causes an explicit query error. Zero rows is a valid directory. Repeated calls create fresh lists rather than accumulating SDK mutable-list state.
 
 The SDK subtracts the **current host timezone** from each timestamp, then formats host dates into `yyyyMMdd_day.stat` or `yyyyMMdd_HHmmss.stat`. This reader keeps the original unsigned words, `clockBasis:'device-seconds-unspecified-epoch-zone'`, and does not generate filenames from a laptop timezone. Filenames are **computed by that SDK, not transmitted in list rows**. Supply an exact caller-established filename; any reconstruction needs an explicit device calendar/timezone policy. A directory entry is not authenticated file identity or a stable snapshot guarantee.
 
@@ -247,42 +266,42 @@ The SDK subtracts the **current host timezone** from each timestamp, then format
 
 | Stage | Request | Reply |
 | --- | --- | --- |
-| Start0x32 |36 bytes: UTF8 filename in0–31, zero-padded; unsignedLE32 initial offset32–35 =0 | At least4 bytes, unsignedLE32 declared file size plus retained source suffix |
-| Data0x33 |4-byte unsignedLE32 absolute byte offset | Raw file bytes, no reviewed echoed offset/header |
+| Start0x32 | 36 bytes: UTF8 filename in 0–31, zero-padded; unsignedLE32 initial offset 32–35 =0 | At least 4 bytes, unsignedLE32 declared file size plus retained source suffix |
+| Data0x33 | 4-byte unsignedLE32 absolute byte offset | Raw file bytes, no reviewed echoed offset/header |
 | END0x34 | Empty | Success `packageTypeRaw===1`; full native response body retained |
 
 `readFile(name, options?)` returns `{source,family:'ventilator',name,bytes,declaredBytes,chunks,start,end,complete:true}` only after exactly the declared byte count **and successful END**. The same canonical bounded A5 transfer engine used by other families owns allocation, chunk progress, deadlines and cleanup; only the ventilator command triplet/name body differ. `readStatisticsFile` uses that one transfer then returns `{download,data}` from the same canonical statistics decoder. Arbitrary filenames can be downloaded as raw bytes; statistics parsing is explicit and requires the reviewed layout.
 
-Names are1–32 UTF8 bytes, with no truncation, unpaired-surrogate replacement, NUL, control characters or filesystem path syntax. They are transport identifiers; the library does not write local files. Starting offset is always0. No cache, resume, deletion, file writing, checksum or response-offset echo verification is invented.
+Names are 1–32 UTF8 bytes, with no truncation, unpaired-surrogate replacement, NUL, control characters or filesystem path syntax. They are transport identifiers; the library does not write local files. Starting offset is always0. No cache, resume, deletion, file writing, checksum or response-offset echo verification is invented.
 
-Transfer options: `maxBytes` default4MiB/hard64MiB, `maxChunks` default8192/hard65536, total `timeoutMs` default120000/hard3600000, caller `signal` and awaited `onChunk`. Progress `done` means all declared data bytes have arrived; it is not an END or transfer-success receipt. Only the returned download has `complete:true` after successful END. Source size is checked before a single file allocation. Each successful data chunk copies once into that allocation; no chunk history or disposable decoded-reading copy is retained. Zero-sized/empty chunks, overrun, count overflow and malformed/error responses fail visibly. On recoverable transfer failure, END is attempted; a timeout/abort/closed link may prevent it. `metadata().fileReadClosed` is null before a transfer and true only after acknowledged END, independently of transport closure. A device error retains its original native response in `ViatomVentilatorQueryError`; no failed END is labeled complete. Source signed-int size projection is available on passive `file-start` data, separately from the unsigned declared size.
+Transfer options: `maxBytes` default 4 MiB/hard 64 MiB, `maxChunks` default 8192/hard 65536, total `timeoutMs` default 120000/hard 3600000, caller `signal` and awaited `onChunk`. Progress `done` means all declared data bytes have arrived; it is not an END or transfer-success receipt. Only the returned download has `complete:true` after successful END. Source size is checked before a single file allocation. Each successful data chunk copies once into that allocation; no chunk history or disposable decoded-reading copy is retained. Zero-sized/empty chunks, overrun, count overflow and malformed/error responses fail visibly. On recoverable transfer failure, END is attempted; a timeout/abort/closed link may prevent it. `metadata().fileReadClosed` is null before a transfer and true only after acknowledged END, independently of transport closure. A device error retains its original native response in `ViatomVentilatorQueryError`; no failed END is labeled complete. Source signed-int size projection is available on passive `file-start` data, separately from the unsigned declared size.
 
 ### SDK139 fixed314 statistics layout
 
-`decodeViatomVentilatorStatistics(bytes, maxBytes?)` is also available independently for saved bytes. Minimum314 bytes, default maximum4MiB/hard64MiB. File-version/type bytes are retained as raw source values; `layout:'sdk139-fixed314'` identifies the explicitly selected reviewed parser, not auto-detected compatibility with arbitrary future files. All suffix bytes survive. No file checksum has been established, so `integrity:'not-established'`.
+`decodeViatomVentilatorStatistics(bytes, maxBytes?)` is also available independently for saved bytes. Minimum 314 bytes, default maximum 4 MiB/hard 64 MiB. File-version/type bytes are retained as raw source values; `layout:'sdk139-fixed314'` identifies the explicitly selected reviewed parser, not auto-detected compatibility with arbitrary future files. All suffix bytes survive. No file checksum has been established, so `integrity:'not-established'`.
 
 | Offset | Native field |
 | --- | --- |
 | 0 /1 | `fileVersionRaw` / `fileTypeRaw` |
-| 2–9 | First8 reserved bytes |
-| 10–69 |15 completeLE32 words: duration,usageDays,moreThan4hDays,meanSecond,spont,ahiCount,aiCount,hiCount,oaiCount,caiCount,rearCount,sniCount,pbCount,takeOffCount,llTime |
-| 70–73 | Last4 reserved bytes |
-| 74–313 |12 metric arrays, each fiveLE32 words, in the order below |
-| From314 | `extensions`, a view of the owned raw suffix; no extra file-sized copy |
+| 2–9 | First 8 reserved bytes |
+| 10–69 | 15 completeLE32 words: duration, usageDays, moreThan4hDays, meanSecond, spont, ahiCount, aiCount, hiCount, oaiCount, caiCount, rearCount, sniCount, pbCount, takeOffCount, llTime |
+| 70–73 | Last 4 reserved bytes |
+| 74–313 | 12 metric arrays, each fiveLE32 words, in the order below |
+| From 314 | `extensions`, a view of the owned raw suffix; no extra file-sized copy |
 
-`summary` exposes all15 original unsigned32-bit values; `sdkSummary` preserves the SDK's signed-int interpretation. Duration/meanSecond/llTime are source seconds, spont is source percent and the other fields are native day/event counts. Source spellings such as `rearCount` are preserved. Counts are **not** per-hour indices; no division by duration, zero substitution, range clamp or treatment interpretation is applied.
+`summary` exposes all 15 original unsigned 32-bit values; `sdkSummary` preserves the SDK's signed-int interpretation. Duration/meanSecond/llTime are source seconds, spont is source percent and the other fields are native day/event counts. Source spellings such as `rearCount` are preserved. Counts are **not** per-hour indices; no division by duration, zero substitution, range clamp or treatment interpretation is applied.
 
 | Metric order | Divisor | Manufacturer selected report slot | Documented quantity |
 | --- | --- | --- | --- |
-| pressure,ipap,epap |10 each |4 each | Device-selected pressure unit |
-| vt |1 |3 | mL |
-| mv |10 |3 | L/min |
-| leak |10 |4 | L/min |
-| rr |1 |3 | Breaths/minute |
-| ti |10 |3 | Seconds |
-| ie |10000 |3 | Native ratio scalar |
-| spo2 |1 |0 | Percent |
-| pr,hr |1 each |2 each | bpm; separate source arrays |
+| pressure, ipap, epap | 10 each | 4 each | Device-selected pressure unit |
+| vt | 1 | 3 | mL |
+| mv | 10 | 3 | L/min |
+| leak | 10 | 4 | L/min |
+| rr | 1 | 3 | Breaths/minute |
+| ti | 10 | 3 | Seconds |
+| ie | 10000 | 3 | Native ratio scalar |
+| spo2 | 1 | 0 | Percent |
+| pr, hr | 1 each | 2 each | bpm; separate source arrays |
 
 Every metric exposes all five `raw:Uint32Array`, exact unsigned/divisor `values:Float64Array`, `divisor`, `reportIndex` and separate `sdkValues`. SDK integer metrics use `Int32Array`; scaled metrics use `Float32Array` and reproduce signed-int→float32 rounding **before** division, then float32 output rounding. For large32-bit words this differs from simply rounding the final unsigned division. No unreviewed percentile labels are assigned to the other aggregate slots. Pressure still requires a current explicit system-settings snapshot.
 
@@ -307,7 +326,7 @@ Saved files use the same factory with `{bytes,source}` instead of `native`; neve
 
 `getRespiration()` and selected `getProfile()` return the complete statistics object. Common `getHeartRate()` selects the SDK report HR slot2; `getOxygenSaturation()` selects SpO2 slot0. Both label `representation:'aggregate-report-slot'`, `clockBasis:'aggregate-no-timeline'`, keep the entire source metric and expose one exact unsigned value. These are aggregates, not waveform samples, durations or a fabricated sleep timeline. A common handle can be placed directly in the existing authenticated acquisition-worker HTTP/socket server; full typed arrays/source/raw/native values survive wire delivery. Backend imports remain optional.
 
-Native download plus owned parsed raw data retain about2*file bytes plus fixed aggregate arrays; suffix views share parsed raw storage. Progress observers can retain their own copies outside this bound. Unknown file formats remain available through raw `readFile`; no unreviewed clinical log/waveform parser is implied.
+Native download plus owned parsed raw data retain about 2*file bytes plus fixed aggregate arrays; suffix views share parsed raw storage. Progress observers can retain their own copies outside this bound. Unknown file formats remain available through raw `readFile`; no unreviewed clinical log/waveform parser is implied.
 
 ## Encrypted-session audit and explicit gate
 
@@ -328,9 +347,9 @@ if (!viatomVentilatorAccess.encryptedSession.implemented) {
 | Public protocol/API evidence | Established boundary |
 | --- | --- |
 | Manufacturer `ventilatorEncrypt(model,id)` plus global `setEncryptKey(key,token)` / `cleanEncryptKey()` APIs | SDK has an explicit bootstrap/configuration path and supports custom key/token configuration; this does not supply a caller's actual contract or material |
-| Base public `doa.doa.doac()` call structure | Builds a bootstrap value, XOR-wraps it through `doaj.doaf.doad`, sends command0xFF through `doad.ifgj.doad`; no bootstrap constants or material are copied |
+| Base public `doa.doa.doac()` call structure | Builds a bootstrap value, XOR-wraps it through `doaj.doaf.doad`, sends command 0xFF through `doad.ifgj.doad`; no bootstrap constants or material are copied |
 | `doaj.doaf.doad/doac` public methods | Byte-wise repeating XOR wrapper/unwrapper; this is not evidence that every product's credential/token policy is interchangeable |
-| Ventilator0xFF response dispatcher and `doad.ifgd` | XOR-unwrapped response has type byte0,length byte1,reserved bytes2–3,key slice from4; dispatcher installs that key and enables encrypted mode |
+| Ventilator0xFF response dispatcher and `doad.ifgd` | XOR-unwrapped response has type byte 0, length byte 1, reserved bytes 2–3, key slice from 4; dispatcher installs that key and enables encrypted mode |
 | `doaj.doaf.doab/doa` public crypto calls | Native helper selects `AES/ECB/PKCS5Padding`; padding/mode naming does not establish a ventilator key size, valid reply type or firmware-specific error policy |
 | `doad.P` request encoding and ventilator response branches | Requests can encode encrypted payload length/CRC and handlers can decrypt selected payloads after activation; ciphertext framing alone does not declare which firmware/profile the caller has |
 
@@ -342,11 +361,11 @@ A future encrypted profile needs an explicit contract for the exact model, branc
 
 Core currently accepts only the explicit plaintext profile. Unsupported security fields such as `authentication`, `createCipher`, `fileAccess`, `key`, `token`, `cipher` or `encryptedReplyCommands` are rejected **before link opening**, including own undefined/nonenumerable/symbol options. All unrecognized connection options reject rather than silently disappear. The statistics wrapper consumes only its declared root/native filename/download fields, validates them, and delegates remaining native connection fields to the same canonical validator. No compatibility alias or second option schema is introduced.
 
-Blocked access/control commands0x01,0x02,0xFF arriving in a live plaintext session erase their owned copied frame/payload and fail with `access-required` before retention, clear queued events, and cancel pending queries/transfers. Such errors carry no key-bearing native response. No handshake is sent, no END acknowledgement is invented after closure and no cipher provider is invoked. Input arrays owned by the caller are not modified. Normal source error/status replies to reviewed read commands remain fully available on native query errors.
+Blocked access/control commands0x01, 0x02, 0xFF arriving in a live plaintext session erase their owned copied frame/payload and fail with `access-required` before retention, clear queued events, and cancel pending queries/transfers. Such errors carry no key-bearing native response. No handshake is sent, no END acknowledgement is invented after closure and no cipher provider is invoked. Input arrays owned by the caller are not modified. Normal source error/status replies to reviewed read commands remain fully available on native query errors.
 
 A declaration of plaintext is a caller-selected contract. Arbitrary ciphertext can resemble a valid plaintext body: **the library cannot identify encryption from length, alignment or random bytes**. This audit adds no ciphertext heuristic, silent decryption or fallback. Use this profile only with an established plaintext source; an encrypted device needs the future explicit encrypted contract.
 
-Validation:7 new access-boundary tests +42 existing ventilator telemetry/metadata/stored regressions (49), strict literal gate/type hints and expanded authenticated worker/server checks. Coverage includes all five metadata bindings; rejected unknown/security/undefined/nonenumerable/symbol options through native/live/stored wrappers;60 protected command/header/body combinations; active query/file cancellation; and absence of auth writers. These are synthetic implementation checks, not encrypted firmware or physical key-exchange acceptance.
+Validation:7 new access-boundary tests +42 existing ventilator telemetry/metadata/stored regressions (49), strict literal gate/type hints and expanded authenticated worker/server checks. Coverage includes all five metadata bindings; rejected unknown/security/undefined/nonenumerable/symbol options through native/live/stored wrappers; 60 protected command/header/body combinations; active query/file cancellation; and absence of auth writers. These are synthetic implementation checks, not encrypted firmware or physical key-exchange acceptance.
 
 Static source audit: `viatom-coverage.json#sourcePins.ventilatorAccessAudit` pins7 public protocol/API class hashes to the verified SDK archive/classes chain. Only public method call structure, layout/opcode facts and the documented cipher algorithm name were examined; arbitrary bootstrap literals/private resources were not copied. [Manufacturer public SDK API](https://github.com/viatom-develop/LepuDemo) documents the configuration entry points; the exact SDK1.3.9 source pin below remains authoritative for this implementation.
 
@@ -356,22 +375,22 @@ The five exact model labels below all dispatch to the same source `doab.dogh` ha
 
 | Selected model | SDK ID | Plaintext telemetry | Metadata/settings | Directory/files/statistics | Native encryption |
 | --- | --- | --- | --- | --- | --- |
-| R20 |107 | Implemented | Implemented | Implemented | Gated; not implemented |
-| R21 |115 | Implemented | Implemented | Implemented | Gated; not implemented |
-| R10 |116 | Implemented | Implemented | Implemented | Gated; not implemented |
-| R11 |117 | Implemented | Implemented | Implemented | Gated; not implemented |
-| LERES |108 | Implemented | Implemented | Implemented | Gated; not implemented |
+| R20 | 107 | Implemented | Implemented | Implemented | Gated; not implemented |
+| R21 | 115 | Implemented | Implemented | Implemented | Gated; not implemented |
+| R10 | 116 | Implemented | Implemented | Implemented | Gated; not implemented |
+| R11 | 117 | Implemented | Implemented | Implemented | Gated; not implemented |
+| LERES | 108 | Implemented | Implemented | Implemented | Gated; not implemented |
 
 Final method/data reconciliation:
 
-- Native explicit reads: INFO,version,system,measurement,ventilation,warning,state,parameters,directory,raw known-name files and parsed statistics. Eight empty-body selectors plus the separate directory and bounded start/data/END exchange remain finite; no general command writer.
-- Passive native/batch data: full state/parameters/events/combined raw arrays,metadata/settings,directories/file replies,source errors and opaque unknown/truncated bodies. One bounded FIFO/source clock and shared command ownership; no invented sample clock, pressure unit, generic checksum or event severity.
-- Common live factory: selected respiration,HR,oxygen,events,profile. Common finite summary factory: saved bytes or one successful-END/clean-close transfer; selected respiration,HR,oxygen,profile,with exact aggregate semantics. `.api.connection()` remains the sole native property.
+- Native explicit reads: INFO, version, system, measurement, ventilation, warning, state, parameters, directory, raw known-name files and parsed statistics. Eight empty-body selectors plus the separate directory and bounded start/data/END exchange remain finite; no general command writer.
+- Passive native/batch data: full state/parameters/events/combined raw arrays, metadata/settings, directories/file replies, source errors and opaque unknown/truncated bodies. One bounded FIFO/source clock and shared command ownership; no invented sample clock, pressure unit, generic checksum or event severity.
+- Common live factory: selected respiration, HR, oxygen, events, profile. Common finite summary factory: saved bytes or one successful-END/clean-close transfer; selected respiration, HR, oxygen, profile, with exact aggregate semantics. `.api.connection()` remains the sole native property.
 - Shared transport/container/session/ring/file/worker engines remain canonical. Module imports are inert with no runtime dependency, SDK/native backend download, implicit connection, authentication, clock sync or polling.
 - Source access boundary is reconciled rather than guessed: caller-established plaintext only; unknown security options reject; native encrypted sessions require the explicit separate contract above. No firmware/branch/serial authenticity, encrypted compatibility or physical acceptance is inferred from selected model ID.
-- WiFi credentials/scanning/configuration,account binding,doctor mode/mask tests,therapy/alarm/settings controls,factory reset,clock writes and private/vendor-only formats remain outside this read-only health-data baseline. No unimplemented control endpoint is advertised as a data getter. Unreviewed known-name files can still be retained as raw downloads.
+- WiFi credentials/scanning/configuration, account binding, doctor mode/mask tests, therapy/alarm/settings controls, factory reset, clock writes and private/vendor-only formats remain outside this read-only health-data baseline. No unimplemented control endpoint is advertised as a data getter. Unreviewed known-name files can still be retained as raw downloads.
 
-Closing this finite branch means that the **selected documented plaintext baseline and its explicit gates/limits are reconciled**, not that every current device firmware or encryption variant is supported. The encrypted implementation gate remains in `docs/health-codec-integration-backlog.json#priority_plan.access_followups`; physical/current-firmware/browser/Capacitor/MTU/PHY/throughput/recovery acceptance remains priority1,last. Original127-label inventory closure remains group15 branch9. [Current support checklist](VIATOM-SUPPORT.md).
+Closing this finite branch means that the **selected documented plaintext baseline and its explicit gates/limits are reconciled**, not that every current device firmware or encryption variant is supported. The encrypted implementation gate remains in `docs/health-codec-integration-backlog.json#priority_plan.access_followups`; physical/current-firmware/browser/Capacitor/MTU/PHY/throughput/recovery acceptance remains priority 1, last. Original127-label inventory closure remains group 15 branch9. [Current support checklist](VIATOM-SUPPORT.md).
 
 ## Familiar getters, batches and workers
 
@@ -391,10 +410,10 @@ Host applications may own an injected link in the opt-in [acquisition-worker ser
 
 ## Bounds, evidence and remaining work
 
-Payload default 8192/hard 65535 bytes; at most 64 complete frames and 64 KiB input per decoder push. Standalone data decoding rechecks the frame header/inverse/length/CRC. Per-array sample default 4096/hard 16384; queued frames default 128/hard 4096 and retained arrays default 1 MiB/hard 64 MiB. The ring charges every retained frame/payload/data/nested parameter/word/wave/suffix array; dynamic metadata strings are also charged by2*UTF16 length (including strict/replacement/version projections). The24-byte parameter fixture still charges104 bytes. Every metadata field owns its retained byte slice; no discarded metadata copy is allocated on the telemetry path. Fixed scratch and a caller-owned active query are separately bounded. Object overhead is not included. Overflow/framing failure/abort clears retention; close reports discarded records and partial bytes. Shared ownership quarantine prevents reuse of a link whose closure is uncertain.
+Payload default 8192/hard 65535 bytes; at most 64 complete frames and 64 KiB input per decoder push. Standalone data decoding rechecks the frame header/inverse/length/CRC. Per-array sample default 4096/hard 16384; queued frames default 128/hard 4096 and retained arrays default 1 MiB/hard 64 MiB. The ring charges every retained frame/payload/data/nested parameter/word/wave/suffix array; dynamic metadata strings are also charged by 2*UTF16 length (including strict/replacement/version projections). The 24-byte parameter fixture still charges104 bytes. Every metadata field owns its retained byte slice; no discarded metadata copy is allocated on the telemetry path. Fixed scratch and a caller-owned active query are separately bounded. Object overhead is not included. Overflow/framing failure/abort clears retention; close reports discarded records and partial bytes. Shared ownership quarantine prevents reuse of a link whose closure is uncertain.
 
-Pinned [manufacturer example](https://github.com/viatom-develop/LepuDemo/blob/c6b54051b44bf4cbc106d03477f252e7964a0b5c/README.md) and [SDK 1.3.9 archive](https://github.com/viatom-develop/LepuDemo/blob/c6b54051b44bf4cbc106d03477f252e7964a0b5c/app/libs/lepu-blepro-1.3.9.aar), SHA256 `a578425905179cf5433aa6c9323b77fe8b809e7ecd5acf91a13c81711f7cf966`. `viatom-coverage.json#sourcePins.ventilatorTelemetry` records13 telemetry class hashes; `sourcePins.ventilatorMetadata` adds57 public metadata/request/DTO/constants/utility class hashes; `sourcePins.ventilatorRecords` adds12 public directory/row/statistics/request/utility class hashes and the same verified archive/classes chain. Static javap inspection only; no SDK execution/linking/redistribution or private-resource/key extraction.
+Pinned [manufacturer example](https://github.com/viatom-develop/LepuDemo/blob/c6b54051b44bf4cbc106d03477f252e7964a0b5c/README.md) and [SDK 1.3.9 archive](https://github.com/viatom-develop/LepuDemo/blob/c6b54051b44bf4cbc106d03477f252e7964a0b5c/app/libs/lepu-blepro-1.3.9.aar), SHA256 `a578425905179cf5433aa6c9323b77fe8b809e7ecd5acf91a13c81711f7cf966`. `viatom-coverage.json#sourcePins.ventilatorTelemetry` records13 telemetry class hashes; `sourcePins.ventilatorMetadata` adds 57 public metadata/request/DTO/constants/utility class hashes; `sourcePins.ventilatorRecords` adds 12 public directory/row/statistics/request/utility class hashes and the same verified archive/classes chain. Static javap inspection only; no SDK execution/linking/redistribution or private-resource/key extraction.
 
-Validation for stored records:14 new focused main checks +75 affected framing/metadata/file/native regressions (89), expanded authenticated worker HTTP check +two regressions (3), strict literal-model/aggregate-array hints,65536 independent statistics rows (4915200 scalar words) +65536 directory rows and2048 list request vectors. Metadata/settings validation:13 new checks +56 regressions (69), strict public hints,65536 independent settings rows +65536 INFO rows,2048 request vectors and71 public constants. Previous telemetry reference checks cover65536 parameter rows (786432 scalar-word decodes),65536 signed waveform rows and eight query vectors. These are synthetic/reference checks, not physical device or encrypted-session acceptance.
+Validation for stored records:14 new focused main checks +75 affected framing/metadata/file/native regressions (89), expanded authenticated worker HTTP check +two regressions (3), strict literal-model/aggregate-array hints, 65536 independent statistics rows (4915200 scalar words) +65536 directory rows and 2048 list request vectors. Metadata/settings validation:13 new checks +56 regressions (69), strict public hints, 65536 independent settings rows +65536 INFO rows, 2048 request vectors and 71 public constants. Previous telemetry reference checks cover65536 parameter rows (786432 scalar-word decodes), 65536 signed waveform rows and eight query vectors. These are synthetic/reference checks, not physical device or encrypted-session acceptance.
 
 The selected plaintext ventilator branch is reconciled and checked off. The explicit encrypted-session implementation gate remains open; native encrypted sessions remain unimplemented. Therapy, ventilation/alarm/settings actuation and reset remain outside this data baseline. Current state: [support audit](VIATOM-SUPPORT.md).

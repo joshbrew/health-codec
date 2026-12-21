@@ -1,5 +1,13 @@
 # NIRx: selected baseline 3/3
 
+<!-- guide navigation -->
+[All guides](../README.md) · [Drivers](../../src/integrations/README.md) · [Examples](../../examples/README.md) · [API reference](../api/API.md)
+
+**Driver setup** · [NIRx NIRStar / Aurora LSL](../../src/integrations/nirx/README.md)
+
+**External resources** · [NIRx file formats](https://nirx.net/file-formats)
+<!-- end guide navigation -->
+
 The selected observed-LSL, host-pinned native/browser gateway and subject-scoped standard recording baseline is complete. **Overall NIRx remains partial/contract-gated**, with additional native-file implementation work explicitly tracked. [NIRX.md](NIRX.md) contains the canonical workflows and expected I/O; [nirx-final-audit.json](../../evidence/audits/nirx-final-audit.json) records this audit. Current vendor recordings and physical/device/account acceptance remain priority 1, last.
 
 | Route or model context | Implemented boundary and remaining scope |

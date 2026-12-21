@@ -2,9 +2,11 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#streams-and-recordings) · [API reference and types](#api-reference-and-types) · [Guide](../../../docs/files/UNISENS.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
+[All drivers](../README.md) / [Streams and recordings](../README.md#streams-and-recordings) · [Detailed guide](../../../docs/files/UNISENS.md) · [API reference and types](#api-reference-and-types)
 
 **Replay several signals saved together in a study folder.** Open the Unisens description file with the data files it references. Select the entries to read.
+
+**External resources** · [Unisens format](https://docs.movisens.com/Unisens/UnisensFileFormat/)
 
 <details>
 <summary>Supported formats and testing limits</summary>
@@ -12,6 +14,8 @@
 Unisens2.0 manifest/binary/CSV/XML and Node directory reader
 
 Typed per-entry finite/common/worker and path checks. Actual exporter/model/calibration and throughput pending.
+
+[Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 </details>
 
@@ -568,17 +572,17 @@ Binary data uses bounded range reads and typed output blocks. CSV/XML stream thr
 
 | Option | Default / accepted limit |
 | --- | --- |
-| `maxHeaderBytes` | 4MiB / 1–16MiB |
+| `maxHeaderBytes` | 4 MiB / 1–16 MiB |
 | `maxEntries`, `maxChannels` | 1024, 256 / 1–4096 each |
-| `maxReadBytes` | 1MiB / 1024–16MiB; binary batch sizing also budgets decoded arrays |
+| `maxReadBytes` | 1 MiB / 1024–16 MiB; binary batch sizing also budgets decoded arrays |
 | `rowsPerBlock` | 1024 / 1–65536 |
-| `maxFileBytes` | 8GiB / safe integer; text parsers also retain their format-specific limits |
+| `maxFileBytes` | 8 GiB / safe integer; text parsers also retain their format-specific limits |
 | `maxTextRecordChars` | 1,048,576 / 64–16,777,216 UTF-16 code units |
 | `maxConcurrentReads` | 8 / 1–64 outstanding native read/setup operations |
 | `timeoutMs` | 30000 / 1–300000, per native setup/read operation |
 | `closeTimeoutMs` | 2000 / 1–30000, bounded cleanup wait |
 
-CSV supports at most 4096 columns, 100 million rows and 8GiB; values rows include their stamp column. XML has bounded depth/token/record/node/event counts. Text limits are separate from raw read-byte limits: one large permitted text row can exceed a batch's estimated target. These limits are resource budgets, not claims of exact VM heap usage.
+CSV supports at most 4096 columns, 100 million rows and 8 GiB; values rows include their stamp column. XML has bounded depth/token/record/node/event counts. Text limits are separate from raw read-byte limits: one large permitted text row can exceed a batch's estimated target. These limits are resource budgets, not claims of exact VM heap usage.
 
 Same-entry consumers and overlapping `next()` calls reject busy. Excess read concurrency also rejects busy rather than creating a hidden queue. Metadata snapshots are owned copies; block descriptors are frozen so a caller cannot change future decoding. Cancellation/deadline faults close the session, fence late results and retain ownership until outstanding I/O settles and dataset cleanup acknowledges. A host that still reports open, failed cleanup or a stalled source returns `{forced:true}`. `close()` is idempotent and calls the owned source close once. Unsupported custom decoders/unsafe physical projections can reject without closing unrelated entries. A source failure never triggers automatic reopen/reconnect.
 
@@ -709,3 +713,5 @@ type Listener = ReturnType<Device['subscribe']>;
 ~~~
 
 </details>
+
+[Back to Streams and recordings](../README.md#streams-and-recordings) · [Device API](../../../docs/api/API.md) · [All guides](../../../docs/README.md)

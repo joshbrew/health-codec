@@ -1,5 +1,26 @@
 # Withings cloud adapter
 
+<!-- guide navigation -->
+[All guides](../README.md) · [Drivers](../../src/integrations/README.md) · [Examples](../../examples/README.md) · [API reference](../api/API.md)
+
+**Driver setup** · [withings](../../src/integrations/withings/README.md)
+
+**External resources** · [Withings API](https://developer.withings.com/api-reference/) · [Integration guide](https://developer.withings.com/developer-guide/v3/integration-guide/public-health-data-api/data-api/all-available-health-data/)
+
+<details>
+<summary>On this page</summary>
+
+- [Access and setup](#access-and-setup)
+- [Identity, ownership and reconnect](#identity-ownership-and-reconnect)
+- [Data branches](#data-branches)
+- [Incremental reads and scheduling](#incremental-reads-and-scheduling)
+- [Optional contracted data](#optional-contracted-data)
+- [Notifications and logs](#notifications-and-logs)
+- [Coverage and validation checklist](#coverage-and-validation-checklist)
+
+</details>
+<!-- end guide navigation -->
+
 Import `createWithingsProvider` from `health-codec/cloud/withings` and pass the
 returned object to `createCloudEngine`. This is an independent implementation of
 the documented Withings Health Data API, with no Withings/earlier wrapper dependency.
@@ -392,10 +413,10 @@ but are data timestamps, not invented proof of delivery freshness.
 
 | Log metric | Categories and access |
 | --- | --- |
-| `events-metrics` | 1,2,4,54,55,58,61,62,63; `user.metrics` |
-| `events-activity` | 16,44; `user.activity` |
+| `events-metrics` | 1, 2, 4, 54, 55, 58, 61, 62, 63; `user.metrics` |
+| `events-activity` | 16, 44; `user.activity` |
 | `events-account` | 46 with update/delete/unlink action; `user.info` |
-| `events-sleep` | 50,51,52 bed/inflation events; 98,99,100 Live Sync events; `user.sleepevents` |
+| `events-sleep` | 50, 51, 52 bed/inflation events; 98, 99,100 Live Sync events; `user.sleepevents` |
 | `events-survey` | 60 answers event; `user.data`, partner answer route enabled |
 
 Read these with ordinary authorized `cloud.read({ ..., metric: 'events-sleep' })`.

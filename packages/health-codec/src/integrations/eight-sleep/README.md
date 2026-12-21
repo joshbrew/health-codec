@@ -2,9 +2,11 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#home-health-and-sleep) · [Guide](../../../docs/reference/GATED-INTEGRATIONS.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
+[All drivers](../README.md) / [Home health and sleep](../README.md#home-health-and-sleep) · [Detailed guide](../../../docs/reference/GATED-INTEGRATIONS.md)
 
 **Check what is needed to access Eight Sleep records.** A documented, approved integration is still needed. There is no direct account reader.
+
+**External resources** · [Eight Sleep products](https://www.eightsleep.com/)
 
 <details>
 <summary>Supported formats and testing limits</summary>
@@ -12,6 +14,8 @@
 Cloud access gate
 
 Approved integration contract required. Adapter deferred.
+
+[Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 </details>
 

@@ -1,5 +1,24 @@
 # Neuroelectrics selected direct baseline
 
+<!-- guide navigation -->
+[All guides](../README.md) · [Drivers](../../src/integrations/README.md) · [Examples](../../examples/README.md) · [API reference](../api/API.md)
+
+**Driver setup** · [Neuroelectrics Enobio / Starstim EASY, NEDF, NIC TCP and LSL](../../src/integrations/neuroelectrics/README.md)
+
+**External resources** · [Neuroelectrics products](https://www.neuroelectrics.com/product-page-1/sdk)
+
+<details>
+<summary>On this page</summary>
+
+- [Choose a route](#choose-a-route)
+- [Control and SDK scope](#control-and-sdk-scope)
+- [Export and file scope](#export-and-file-scope)
+- [Models, clocks and resources](#models-clocks-and-resources)
+- [Evidence and follow-ups](#evidence-and-follow-ups)
+
+</details>
+<!-- end guide navigation -->
+
 The selected direct baseline is complete, **3/3 steps**: NIC TCP acquisition and
 granted marker writes; exact historical NIC LSL offerings and selected NEDF
 recordings; and this final source, control, export, model and resource audit.
@@ -65,14 +84,14 @@ adding another backend or application wire format.
 
 The vendor's [format guide](https://supportne.freshdesk.com/support/solutions/articles/35000294937-nic2-data-formats)
 distinguishes native EASY/NEDF from postprocessed 16-bit EDF export. Its EDF
-description includes a 0.1Hz high-pass filter on EEG and possible clipping;
+description includes a 0.1 Hz high-pass filter on EEG and possible clipping;
 accelerometer channels are treated separately. Preserve those source header
 claims. No inverse filtering, regained bit depth or raw-data equivalence is claimed.
 
 | Format/mode | Disposition |
 | --- | --- |
 | EASY/INFO | Implemented finite import; explicit supplied layout, all original fields retained. |
-| NEDF 1.2 flat EEG / 1.4 EEG at 500Hz | Implemented, including 1.4 motion and combined EEG/stimulation logs. Raw ADC counts are separate from optional caller-supplied calibration. |
+| NEDF 1.2 flat EEG / 1.4 EEG at 500 Hz | Implemented, including 1.4 motion and combined EEG/stimulation logs. Raw ADC counts are separate from optional caller-supplied calibration. |
 | NEDF stimulation-only 1.4 | Present in pinned public NEPy source, but not implemented in this selected EEG baseline. This is a deliberate mode exclusion, not an access gate. It needs a separate non-EEG capability/clock contract and fixtures before admission. |
 | NEDF 1.3, additional sensors, other rates/encodings | Not implemented. Exact variant framing and fixtures need review; a header declaration alone cannot determine a new byte layout. |
 | Compressed input | Existing explicit bounded container decoding may be supplied by the host. The NEDF reader does not guess compression from an extension or decompress implicitly. |

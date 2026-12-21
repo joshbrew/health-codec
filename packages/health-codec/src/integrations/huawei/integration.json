@@ -5,6 +5,11 @@
   "kind": "integration",
   "guide": "../../../docs/wearables/HUAWEI.md",
   "quickStart": {"task":"Review synced sleep, steps and other Health Kit records","needs":"Authorize your app for the wearer’s region and the data types you want to read."},
+  "resources": {
+    "Huawei API": "https://developer.huawei.com/consumer/en/doc/HMSCore-References/api_server-0000001050116803",
+    "Data models": "https://developer.huawei.com/consumer/en/doc/HMSCore-References/data-model-0000001054556973",
+    "Authorization": "https://developer.huawei.com/consumer/en/doc/HMSCore-Guides/auth-example-0000001054581058"
+  },
   "routes": [
     {
       "kind": "cloud",

@@ -5,6 +5,9 @@
   "kind": "integration",
   "guide": "../../../docs/sensors/DEVICE-PROFILES.md",
   "quickStart": {"task":"Capture 128 EEG channels over serial","needs":"Select the board’s serial port and confirm the firmware sends 128 channels per frame."},
+  "resources": {
+    "Packet examples": "https://github.com/joshbrew/device-decoder"
+  },
   "routes": [
     {
       "kind": "serial",

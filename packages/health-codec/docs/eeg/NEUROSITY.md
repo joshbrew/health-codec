@@ -1,5 +1,25 @@
 # Neurosity Crown / Notion
 
+<!-- guide navigation -->
+[All guides](../README.md) · [Drivers](../../src/integrations/README.md) · [Examples](../../examples/README.md) · [API reference](../api/API.md)
+
+**Driver setup** · [Neurosity Crown / Notion](../../src/integrations/neurosity/README.md)
+
+**External resources** · [Neurosity streaming API](https://docs.neurosity.co/docs/api/streaming/)
+
+<details>
+<summary>On this page</summary>
+
+- [Common workflow](#common-workflow)
+- [Native data and clocks](#native-data-and-clocks)
+- [Owned SDK cleanup](#owned-sdk-cleanup)
+- [Independent Bluetooth payload decoder](#independent-bluetooth-payload-decoder)
+- [DSP and threading](#dsp-and-threading)
+- [BrainFlow / LSL and validation](#brainflow--lsl-and-validation)
+
+</details>
+<!-- end guide navigation -->
+
 Public import: `health-codec/local/neurosity`. Integration-owned [SDK boundary](../../src/integrations/neurosity/sdk/client.ts), [expected native models](../../src/integrations/neurosity/sdk/models.ts), [independent Bluetooth decoder](../../src/integrations/neurosity/bluetooth/codec.ts), [route metadata](../../src/integrations/neurosity/integration.json) and [coverage audit](../../evidence/coverage/neurosity-coverage.json).
 
 The implementation is an independent coordinator around an **explicitly supplied, owned official SDK**, plus an independent binary decoder. It does not import the SDK, rxjs, Firebase or old device-decoder packages. Importing this module performs no login, scan, network request or acquisition. The caller chooses and installs `@neurosity/sdk` separately.
@@ -59,7 +79,7 @@ Use `eeg: 'raw' | 'rawUnfiltered' | 'psd' | 'powerByBand'` in the factory. Defau
 
 Every acquisition envelope is `{kind,native,deviceId,receivedTimeMs,transport}`. The native object is retained by identity, with unknown finite JSON extension fields intact. Common `data.eeg` contains that epoch/PSD/band object; common `raw.native` is the exact SDK event, and `raw` adds context. Shape/size checks reject getters, cycles, malformed numeric arrays, channel/rate mismatches and oversized events. They do not rescale values or substitute unavailable readings with zero.
 
-`info.startTime` is the SDK's native epoch-start timestamp, not receipt time or an LSL clock. The selected device supplies rate/channels; Crown's typical 256Hz and Notion's 250Hz are not hard-coded into processing. Stream context includes the **latest observed transport state**, not an atomic per-packet attestation. Unknown state remains null. SDK time synchronization or firmware accuracy is not inferred.
+`info.startTime` is the SDK's native epoch-start timestamp, not receipt time or an LSL clock. The selected device supplies rate/channels; Crown's typical 256 Hz and Notion's 250 Hz are not hard-coded into processing. Stream context includes the **latest observed transport state**, not an atomic per-packet attestation. Unknown state remains null. SDK time synchronization or firmware accuracy is not inferred.
 
 The SDK's Wi-Fi path goes through Neurosity cloud; its documented Bluetooth modes include Wi-Fi fallback. This adapter does **not** promise an offline/private-only path or prevent upstream fallback already performed by the SDK. Browser Bluetooth pairing/auth support is platform/firmware dependent and must be configured explicitly in `createClient`, usually from a user gesture. Node SDK Wi-Fi and native BrainFlow networking are separate routes. [Official streaming guide](https://docs.neurosity.co/docs/api/streaming/), [Web Bluetooth guide](https://docs.neurosity.co/docs/api/bluetooth-web/).
 
@@ -73,15 +93,15 @@ No undocumented private SDK field is accessed. Full Firebase application lifetim
 
 `decodeNeurosityBluetooth(bytes, {channelNames,sampleRateHz})` decodes the published SDK layout of each complete sample: **uint64 big-endian timestamp, uint16 big-endian marker, N float64 big-endian channel values**. It honors view offsets and rejects partial payloads, shared buffers, unknown formats and nonfinite amplitudes. Output has `BigUint64Array timestampsMs`, `Uint16Array markers`, owned Float64 channel arrays, rate and count. Timestamp words beyond Number's safe range remain exact; marker words are not dropped or relabeled.
 
-This is a codec, not a Bluetooth login/GATT implementation. It assumes the correct characteristic and complete payload boundaries. There is no checksum or embedded rate/channel descriptor, so a byte-multiple alone cannot prove the chosen format. Maximum payload is 1MiB / 4,096 samples by default; an explicit sample limit can be raised within bounds.
+This is a codec, not a Bluetooth login/GATT implementation. It assumes the correct characteristic and complete payload boundaries. There is no checksum or embedded rate/channel descriptor, so a byte-multiple alone cannot prove the chosen format. Maximum payload is 1 MiB / 4,096 samples by default; an explicit sample limit can be raised within bounds.
 
-`neurosityBluetoothToSignalBlock` checks every native timestamp against the declared rate before producing an owned dense block. Default 1.01ms tolerance covers integer-millisecond quantization; gaps, reversed clocks and unsafe timestamps fail instead of being resampled. The original exact timestamps and marker words remain available separately. This wire codec has synthetic tests, not physical-firmware validation.
+`neurosityBluetoothToSignalBlock` checks every native timestamp against the declared rate before producing an owned dense block. Default 1.01 ms tolerance covers integer-millisecond quantization; gaps, reversed clocks and unsafe timestamps fail instead of being resampled. The original exact timestamps and marker words remain available separately. This wire codec has synthetic tests, not physical-firmware validation.
 
 ## DSP and threading
 
 `neurosityEpochToSignalBlock(reading, {source,sequence,unit})` copies only the selected raw/rawUnfiltered epoch into worker-owned Float64 arrays. The caller declares the verified unit; no physical scaling is assumed. PSD/band outputs are never treated as time-domain EEG. Use existing `health-codec/processing` filters and browser/Node signal workers; worker transfer detaches only the new buffers, preserving native SDK arrays. A dedicated-worker test exercises the actual output converter.
 
-SDK observable callbacks have no producer credit/ACK. The adapter allows four pending readings / 1MiB by default (bounded overrides); overflow closes collection visibly rather than dropping/replacing old EEG. Normal stream return/getter completion unsubscribes only selected acquisition, preserving account/device guard observers. There is no polling, background drain, reconnection or duplicated sample-history queue added by the adapter. Firmware/cloud acquisition already active outside these subscriptions remains vendor behavior.
+SDK observable callbacks have no producer credit/ACK. The adapter allows four pending readings / 1 MiB by default (bounded overrides); overflow closes collection visibly rather than dropping/replacing old EEG. Normal stream return/getter completion unsubscribes only selected acquisition, preserving account/device guard observers. There is no polling, background drain, reconnection or duplicated sample-history queue added by the adapter. Firmware/cloud acquisition already active outside these subscriptions remains vendor behavior.
 
 ## BrainFlow / LSL and validation
 

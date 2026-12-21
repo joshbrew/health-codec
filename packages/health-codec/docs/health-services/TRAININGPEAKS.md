@@ -1,5 +1,27 @@
 # TrainingPeaks
 
+<!-- guide navigation -->
+[All guides](../README.md) · [Drivers](../../src/integrations/README.md) · [Examples](../../examples/README.md) · [API reference](../api/API.md)
+
+**Driver setup** · [trainingpeaks](../../src/integrations/trainingpeaks/README.md)
+
+**External resources** · [TrainingPeaks partner API](https://github.com/TrainingPeaks/PartnersAPI/wiki/Frequently-Asked-Questions)
+
+<details>
+<summary>On this page</summary>
+
+- [Access and setup](#access-and-setup)
+- [Athlete and coach authorization](#athlete-and-coach-authorization)
+- [Complete read surface](#complete-read-surface)
+- [Sensor clocks, units and unavailable data](#sensor-clocks-units-and-unavailable-data)
+- [Polling and reconciliation](#polling-and-reconciliation)
+- [Files, upload diagnostics and subscription administration](#files-upload-diagnostics-and-subscription-administration)
+- [Reference conflicts and exclusions](#reference-conflicts-and-exclusions)
+- [Validation](#validation)
+
+</details>
+<!-- end guide navigation -->
+
 Independent, dependency-free TrainingPeaks Partners API acquisition. Browser-compatible clients use a host-provided bounded transport; confidential OAuth, automated polling, encrypted storage and subscription administration belong on the server. Importing a module starts no collection, scheduler, upload or sharing.
 
 ```js
@@ -69,7 +91,7 @@ OAuth uses confidential form `client_id`/`client_secret`, authorization-code and
 The [machine audit](../../evidence/coverage/trainingpeaks-coverage.json) records all **51 active endpoint-index operations**, two extra documented upload-status GETs, OAuth, all 83 retrieved wiki pages with checksums, 237 table field entries, 683 per-page example-key entries and 43 example sensor channel names. Table entries are facts extracted from wiki tables, not a formal vendor JSON Schema. Historical/obsolete pages are audited separately from current supported routes.
 
 | Area | Reads and data preserved |
-|---|---|
+| --- | --- |
 | Service | Version/build metadata |
 | Athlete | Profile, all zones, zones by heart rate/speed/power |
 | Coach | Coach profile, athletes, athlete zones/all or selected type, assistants, one assistant and their athlete directory |

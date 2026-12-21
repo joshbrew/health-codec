@@ -5,6 +5,9 @@
   "kind": "integration",
   "guide": "../../../docs/motion/TOBII-GLASSES3.md",
   "quickStart": {"task":"Follow gaze, pupil and motion data from the glasses","needs":"Connect to the glasses over the network and choose the measurements you want to receive."},
+  "resources": {
+    "Glasses 3 SDK": "https://github.com/tobii/tobii-glasses3-sdk/tree/37aa0a8831bd4fcef0980e400bfe4b02424fbe80"
+  },
   "routes": [
     {
       "kind": "native",

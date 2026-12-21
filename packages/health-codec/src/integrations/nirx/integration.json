@@ -5,6 +5,9 @@
   "kind": "integration",
   "guide": "../../../docs/optical/NIRX-AUDIT.md",
   "quickStart": {"task":"Read near-infrared samples from NIRStar or Aurora","needs":"Choose the published LSL stream or a compatible SNIRF file."},
+  "resources": {
+    "NIRx file formats": "https://nirx.net/file-formats"
+  },
   "routes": [
     {
       "kind": "native",

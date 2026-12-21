@@ -5,6 +5,10 @@
   "kind": "integration",
   "guide": "../../../docs/sensors/METAWEAR.md",
   "quickStart": {"task":"Read movement or orientation from a configured sensor","needs":"Pair the board and choose the modules and measurements your model supports."},
+  "resources": {
+    "MetaWear protocol": "https://docs.mbientlab.com/api-specification/",
+    "USB transport": "https://docs.mbientlab.com/usb-transport/"
+  },
   "routes": [
     {
       "kind": "bluetooth",

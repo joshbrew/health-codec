@@ -2,9 +2,11 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#imaging-and-ultrasound) · [API reference and types](#api-reference-and-types) · [Guide](../../../docs/imaging/NIFTI.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
+[All drivers](../README.md) / [Imaging and ultrasound](../README.md#imaging-and-ultrasound) · [Detailed guide](../../../docs/imaging/NIFTI.md) · [API reference and types](#api-reference-and-types)
 
 **Inspect image dimensions and read part of an MRI volume.** Open a NIfTI file and choose how many image values to load. A Node reader can handle compressed files.
+
+**External resources** · [NIfTI reference library](https://github.com/NIFTI-Imaging/nifti_clib)
 
 <details>
 <summary>Supported formats and testing limits</summary>
@@ -12,6 +14,8 @@
 NIfTI1/2 files and optional positioned/gzip Node worker
 
 All 16 native voxel types, metadata and finite reads. Actual producer/platform and clinical imaging acceptance pending.
+
+[Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 </details>
 
@@ -254,11 +258,11 @@ Fixed text fields stop at the first NUL and map bytes one-to-one to code points;
 | 2,256 | Uint8Array, Int8Array |
 | 4,512 | Int16Array, Uint16Array |
 | 8,768 | Int32Array, Uint32Array |
-| 16,64 | Float32Array, Float64Array |
-| 32,1792 | Complex64 Float32Array / Complex128 Float64Array; two components per voxel |
-| 128,2304 | RGB24 / RGBA32 Uint8Array; three/four components per voxel |
-| 1024,1280 | BigInt64Array / BigUint64Array, with no precision loss |
-| 1536,2048 | Float128 / Complex256 raw byte access; `niftiValues` throws `unsupported` because JS has no portable binary128 typed array |
+| 16, 64 | Float32Array, Float64Array |
+| 32, 1792 | Complex64 Float32Array / Complex128 Float64Array; two components per voxel |
+| 128, 2304 | RGB24 / RGBA32 Uint8Array; three/four components per voxel |
+| 1024, 1280 | BigInt64Array / BigUint64Array, with no precision loss |
+| 1536, 2048 | Float128 / Complex256 raw byte access; `niftiValues` throws `unsupported` because JS has no portable binary128 typed array |
 
 Obsolete packed-binary code 1, unknown datatypes, inconsistent bitpix and Analyze 7.5 headers are rejected. Intent/transform/slice/unit numeric codes are preserved without requiring a closed enumeration. Typed copies swap component bytes only when necessary, preserving NaN payload bits and signed zero. Complex values are not replaced by magnitudes or phases.
 
@@ -352,3 +356,5 @@ type Original = typeof result.raw;
 type Native = Device['api'];
 type Listener = ReturnType<Device['subscribe']>;
 ~~~
+
+[Back to Imaging and ultrasound](../README.md#imaging-and-ultrasound) · [Device API](../../../docs/api/API.md) · [All guides](../../../docs/README.md)

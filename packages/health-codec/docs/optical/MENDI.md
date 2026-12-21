@@ -1,5 +1,19 @@
 # Mendi V4 messages
 
+<!-- guide navigation -->
+[All guides](../README.md) · [Drivers](../../src/integrations/README.md) · [Examples](../../examples/README.md) · [API reference](../api/API.md)
+
+<details>
+<summary>On this page</summary>
+
+- [Checked source and conflicting interpretations](#checked-source-and-conflicting-interpretations)
+- [Complete selected message surface](#complete-selected-message-surface)
+- [Packet, presence and ownership](#packet-presence-and-ownership)
+- [Validation and remaining steps](#validation-and-remaining-steps)
+
+</details>
+<!-- end guide navigation -->
+
 <img src="../../assets/icons/mendi.svg" width="28" height="28" alt="Optical sensor protocol">
 
 Priority 7, Mendi **3/3 selected steps complete; overall partial/access-gated**. This guide documents the original independent six-message codec. See the [BLE/common/native workflow](MENDI-BLE.md) and [final model/resource/access audit](MENDI-AUDIT.md). Entry remains `health-codec/local/mendi`. The codec itself opens no radio. Official research/API/export access and physical acceptance remain separate.
@@ -27,14 +41,14 @@ The manufacturer's [Bluetooth help](https://help.mendi.io/hc/en-gb/articles/2340
 
 `mendiProtocol.service` and `.characteristics` expose the full UUIDs as frozen metadata. Pass the exact kind corresponding to the observed characteristic; payload shape is never used to guess its origin.
 
-| Kind / suffix        | Native fields                                                                                | Interpretation and limits                                                                                                                                                                                                                   |
+| Kind / suffix | Native fields | Interpretation and limits |
 | -------------------- | -------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `frame` / ABB1       | `acc_x/y/z`, `ang_x/y/z`, `temp`; `ir_l/red_l/amb_l`, `ir_r/red_r/amb_r`, `ir_p/red_p/amb_p` | Fifteen signed int32 words and one float32. Temperature is Celsius; motion and optical values remain counts. No nominal acceleration/gyro scaling, intensity subtraction, sampling rate, timestamp or hemoglobin concentration is invented. |
-| `sensor` / ABB2      | `read`, `address`, `data`                                                                    | Boolean, uint32 address and full fixed32 word. No eight-/24-bit truncation or register operation.                                                                                                                                           |
-| `imu` / ABB3         | `read`, `address`, `data`                                                                    | Uint32 requested byte count/address and owned native bytes. Values outside a nominal eight-bit/ten-byte convention are retained within the packet bound.                                                                                    |
-| `adc` / ABB4         | `voltage`, `charging`, `usb`                                                                 | Uint32 millivolts and booleans; no guessed percentage or battery-health model.                                                                                                                                                              |
-| `diagnostics` / ABB5 | optional `adc`, `imu_ok`, `sensor_ok`                                                        | Absent ADC remains absent. Self-test flags are not optical samples or a universal signal-quality score.                                                                                                                                     |
-| `calibration` / ABB6 | `offset_l/r/p`, `enable`, `low_power_mode`                                                   | Float32 offsets documented in mA and booleans, retained without clamping or enabling calibration.                                                                                                                                           |
+| `frame` / ABB1 | `acc_x/y/z`, `ang_x/y/z`, `temp`; `ir_l/red_l/amb_l`, `ir_r/red_r/amb_r`, `ir_p/red_p/amb_p` | Fifteen signed int32 words and one float32. Temperature is Celsius; motion and optical values remain counts. No nominal acceleration/gyro scaling, intensity subtraction, sampling rate, timestamp or hemoglobin concentration is invented. |
+| `sensor` / ABB2 | `read`, `address`, `data` | Boolean, uint32 address and full fixed 32 word. No eight-/24-bit truncation or register operation. |
+| `imu` / ABB3 | `read`, `address`, `data` | Uint32 requested byte count/address and owned native bytes. Values outside a nominal eight-bit/ten-byte convention are retained within the packet bound. |
+| `adc` / ABB4 | `voltage`, `charging`, `usb` | Uint32 millivolts and booleans; no guessed percentage or battery-health model. |
+| `diagnostics` / ABB5 | optional `adc`, `imu_ok`, `sensor_ok` | Absent ADC remains absent. Self-test flags are not optical samples or a universal signal-quality score. |
+| `calibration` / ABB6 | `offset_l/r/p`, `enable`, `low_power_mode` | Float32 offsets documented in mA and booleans, retained without clamping or enabling calibration. |
 
 The schema's 33 field declarations include all six messages; Diagnostics additionally preserves its nested ADC occurrences. Negative optical values, full signed ranges, high register bytes, nonfinite floats and signed zero are retained. Exact float payload bits remain in `raw`.
 
@@ -42,7 +56,7 @@ The schema's 33 field declarations include all six messages; Diagnostics additio
 
 Every packet has `schema`, `kind`, `value`, `present`, `fields`, `raw` and `nested`. `value` applies proto3 scalar defaults; `present` distinguishes encoded zero/false from omitted values. Scalar duplicates use the last value. Repeated Diagnostics ADC occurrences merge only their encoded fields. `nested` retains each individual ADC occurrence before merging.
 
-`fields` records every field's number, wire type and start/end offsets, including duplicates and unknowns. Offsets refer to that packet's `raw` bytes and include its tag and length prefix. A nested ADC's offsets refer to its own raw view. No unknown field or original encoding is silently discarded. Known fields with the wrong wire type reject. Supported wire types are varint, fixed64, length-delimited and fixed32; deprecated groups and reserved wire types reject explicitly. UInt32 values wider than 32 bits reject rather than truncate; int32 words use the protobuf low signed 32 bits. Boolean nonzero encodings retain their exact original bytes.
+`fields` records every field's number, wire type and start/end offsets, including duplicates and unknowns. Offsets refer to that packet's `raw` bytes and include its tag and length prefix. A nested ADC's offsets refer to its own raw view. No unknown field or original encoding is silently discarded. Known fields with the wrong wire type reject. Supported wire types are varint, fixed 64, length-delimited and fixed 32; deprecated groups and reserved wire types reject explicitly. UInt32 values wider than 32 bits reject rather than truncate; int32 words use the protobuf low signed 32 bits. Boolean nonzero encodings retain their exact original bytes.
 
 The decoder validates capacity before copying the input once. IMU data and nested raw packets are bounded views into this owned copy; modifying the caller's input afterward cannot alter the result. Returned metadata and scalar objects are frozen; typed arrays remain caller-owned mutable data, not immutable storage. Keep or transfer a packet only as long as needed. There is no internal waveform history, queue, native dependency or worker per value.
 
@@ -54,4 +68,4 @@ The caller provides exactly one complete characteristic value. This is not an ar
 
 Focused checks cover all six messages, full integer ranges, presence/defaults, duplicates, nested merging, unknown fields, input isolation, float bits and malformed/capacity boundaries. A separate Python standard-library `struct`/integer oracle generates original synthetic vectors; an actual browser module-worker proof and an offline package install verify the public import without backends. These are code/format checks, not a physical-headset or manufacturer-export acceptance claim.
 
-Step 2 is implemented in the [BLE/host common/native workflow](MENDI-BLE.md), reusing existing GATT/Capacitor/callback/wire/server owners. The [final audit](MENDI-AUDIT.md) completes selected step3 and records official research-access gates. Priority7 continues with Moxy; physical acceptance remains priority1,last. No backend is installed automatically.
+Step 2 is implemented in the [BLE/host common/native workflow](MENDI-BLE.md), reusing existing GATT/Capacitor/callback/wire/server owners. The [final audit](MENDI-AUDIT.md) completes selected step 3 and records official research-access gates. Priority 7 continues with Moxy; physical acceptance remains priority 1, last. No backend is installed automatically.

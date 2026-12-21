@@ -1,5 +1,26 @@
 # Local Bangle.js acquisition
 
+<!-- guide navigation -->
+[All guides](../README.md) · [Drivers](../../src/integrations/README.md) · [Examples](../../examples/README.md) · [API reference](../api/API.md)
+
+**Driver setup** · [Bangle.js](../../src/integrations/banglejs/README.md)
+
+**External resources** · [Espruino IDE](https://www.espruino.com/ide/) · [Bangle.js reference](https://www.espruino.com/ReferenceBANGLEJS) · [Bluetooth UART](https://www.espruino.com/BLE%20UART)
+
+<details>
+<summary>On this page</summary>
+
+- [Watch setup](#watch-setup)
+- [Direct JavaScript API](#direct-javascript-api)
+- [Sensor data and units](#sensor-data-and-units)
+- [Optional waveform processing](#optional-waveform-processing)
+- [Flow control, limits and cleanup](#flow-control-limits-and-cleanup)
+- [Validation and example](#validation-and-example)
+- [References reviewed](#references-reviewed)
+
+</details>
+<!-- end guide navigation -->
+
 `health-codec/local/bangle` is an independent client for the included foreground watch companion, `watch/healthcodec.app.js`. It uses the watch's existing Nordic UART service, with no runtime dependency on device-decoder, graphscript or a BLE package. The browser path uses Web Bluetooth; a `BangleTransport` can be injected for another runtime, but native/Node BLE transports are not bundled yet.
 
 This increment implements the client, wire protocol, watch app, timing conversion and development example. Tests run the **actual companion source** on synthetic Node/browser platforms. Physical watch compatibility, Espruino execution, radio throughput and battery use still need validation. A Node/browser platform simulation is not a Bangle firmware emulator.

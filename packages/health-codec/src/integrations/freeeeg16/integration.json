@@ -5,6 +5,9 @@
   "kind": "integration",
   "guide": "../../../docs/sensors/DEVICE-PROFILES.md",
   "quickStart": {"task":"Collect 16 EEG channels over Bluetooth or serial","needs":"Choose the connection the board is using and match the 16-channel packet layout."},
+  "resources": {
+    "Packet examples": "https://github.com/joshbrew/device-decoder"
+  },
   "routes": [
     {
       "kind": "bluetooth",

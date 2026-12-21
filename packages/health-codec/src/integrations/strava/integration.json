@@ -5,6 +5,11 @@
   "kind": "integration",
   "guide": "../../../docs/health-services/STRAVA.md",
   "quickStart": {"task":"Inspect your own activity and its recorded samples","needs":"Use a signed-in athlete’s account for the requested activity. The reader handles requests on demand."},
+  "resources": {
+    "Register an app": "https://www.strava.com/settings/api",
+    "Authentication": "https://developers.strava.com/docs/authentication/",
+    "Rate limits": "https://developers.strava.com/docs/rate-limits/"
+  },
   "routes": [
     {
       "kind": "cloud",

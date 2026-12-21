@@ -5,6 +5,9 @@
   "kind": "integration",
   "guide": "../../../docs/imaging/OPENIGTLINK.md",
   "quickStart": {"task":"Receive images and position updates from imaging software","needs":"Start the sender and give the Node reader its network address and port."},
+  "resources": {
+    "OpenIGTLink source": "https://github.com/openigtlink/OpenIGTLink/blob/94244fed7051e00cbcd4c341a7d7656be8ac404a/Documents/Protocol/header.md"
+  },
   "routes": [
     {
       "kind": "codec",

@@ -2,9 +2,11 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#clinical-and-laboratory) · [Guide](../../../docs/clinical/DRAEGER.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
+[All drivers](../README.md) / [Clinical and laboratory](../README.md#clinical-and-laboratory) · [Detailed guide](../../../docs/clinical/DRAEGER.md)
 
 **Check which Infinity interface your site would need.** Obtain the exact interface and release documentation from the site and vendor. Direct access is still pending.
+
+**External resources** · [Dräger product information](https://www.draeger.com/en-us_us/Products/Infinity-Gateway-Suite)
 
 <details>
 <summary>Supported formats and testing limits</summary>
@@ -12,6 +14,8 @@
 Infinity serial/network/Gateway/WinAccess/FileAccess/SDC inventory
 
 Exact approved interface, release and site contracts required. Dräger adapter deferred.
+
+[Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 </details>
 
@@ -45,7 +49,7 @@ Priority 9 → bedside monitors → Dräger: **source/interface audit 1/3 comple
 Vendor-specific implementation and final validation are access-gated. This folder
 records the exact routes and prerequisites; it does not add a working Dräger
 device handle. Mindray is also reviewed with explicit gaps; the current actionable
-queue is ventilator/anesthesia observation sources,with these bedside requirements
+queue is ventilator/anesthesia observation sources, with these bedside requirements
 retained as follow-ups.
 
 ## Distinct interfaces and model boundaries

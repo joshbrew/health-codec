@@ -1,5 +1,13 @@
 # Moticon OpenGo: recorded exports and desktop UDP
 
+<!-- guide navigation -->
+[All guides](../README.md) · [Drivers](../../src/integrations/README.md) · [Examples](../../examples/README.md) · [API reference](../api/API.md)
+
+**Driver setup** · [Moticon OpenGo exports, desktop UDP and opaque Endpoint framing](../../src/integrations/moticon/README.md)
+
+**External resources** · [Moticon OpenGo tools](https://github.com/moticon-rego/moticon-opengo/tree/086e04585f59caa4a12e1f7959a5a8a1a09c6f30)
+<!-- end guide navigation -->
+
 `health-codec/local/moticon` provides independent, browser-safe file and live-feed adapters. `health-codec-node/moticon` adds a passive UDP socket. Neither imports a vendor SDK or downloads a backend. See [coverage](../../evidence/coverage/moticon-coverage.json) and the [owned integration folder](../../src/integrations/moticon/README.md).
 
 ## Recorded files
@@ -61,7 +69,7 @@ No left/right averaging, summation, unit conversion, axis transform, COP reconst
 
 The parser accepts UTF-8 tab-separated OpenGo exports with English `time` and the required `Start time`, `Duration`, `Sensor insoles` header fields. It preserves other comments; an initial UTF-8 BOM and line terminators are removed from the text views. A nonnumeric cell outside a recognized event-label column, ragged row, repeated in-body header, invalid UTF-8 or nonfinite time fails with a code/position; source content is excluded from errors. Unknown numeric labels are retained without physiological classification. Translated headers and other file families need their own verified profile.
 
-`openMoticonText(input, options)` offers direct `metadata()`, bounded `read()`, `closed` and `close()` methods. A Uint8Array is copied once before parsing; Blob/File and custom random-access `BinaryFileSource` read bounded ranges. Defaults are 256MiB maximum file size, 64KiB line/header/read chunk, 512 columns and 128 rows per batch. Configurable hard maxima are 8GiB, 1MiB line/header/chunk, 4096 columns and 1024 rows/batch. Memory follows one chunk, header, lookahead row and bounded batch; no whole-file row index is built. Per-range timeout defaults to 15s, maximum 300s. Cancellation/deadline stops waiting and passes an aborted signal to the host. A custom source must honor cancellation; its external file handle remains host-owned and is **not** closed by this adapter. No timer runs while idle.
+`openMoticonText(input, options)` offers direct `metadata()`, bounded `read()`, `closed` and `close()` methods. A Uint8Array is copied once before parsing; Blob/File and custom random-access `BinaryFileSource` read bounded ranges. Defaults are 256 MiB maximum file size, 64 KiB line/header/read chunk, 512 columns and 128 rows per batch. Configurable hard maxima are 8 GiB, 1 MiB line/header/chunk, 4096 columns and 1024 rows/batch. Memory follows one chunk, header, lookahead row and bounded batch; no whole-file row index is built. Per-range timeout defaults to 15s, maximum 300s. Cancellation/deadline stops waiting and passes an aborted signal to the host. A custom source must honor cancellation; its external file handle remains host-owned and is **not** closed by this adapter. No timer runs while idle.
 
 ## Live desktop UDP
 
@@ -125,7 +133,7 @@ In OpenGo, turn UDP Output off, choose destination address/port and channel filt
 
 All configured columns, including timestamp index0, are required. The host explicitly assigns meaning, units and optional side. This is host configuration, not wire authentication. Equal-width channel reordering, changed units or a forged sender cannot be detected from numeric packets: disable/reconfigure the receiver whenever sender settings change. The socket filters literal selected peer IP and optional port before decoding. UDP delivery can lose/reorder/duplicate packets; the received datagram index is receiver-local and proves no acquisition continuity. Source timestamp remains native, separate from host `receivedTimeMs`. No UTC conversion or sample-rate assertion is made.
 
-Node uses only built-in datagram networking. A fixed ring defaults to 256 datagrams/1MiB and fails closed on overflow rather than silently evicting samples. One checked packet is one native row; count/ASCII/number validation happens before projection. Explicit NaN/infinities in sensor values and signed zero are retained; overflowing decimal literals and nonfinite timestamps fail. Raw datagram bytes are copied. There is no active discovery, retransmission, keepalive, sender start/stop command or background polling.
+Node uses only built-in datagram networking. A fixed ring defaults to 256 datagrams/1 MiB and fails closed on overflow rather than silently evicting samples. One checked packet is one native row; count/ASCII/number validation happens before projection. Explicit NaN/infinities in sensor values and signed zero are retained; overflowing decimal literals and nonfinite timestamps fail. Raw datagram bytes are copied. There is no active discovery, retransmission, keepalive, sender start/stop command or background polling.
 
 Browsers can use `moticonUdpDevice(mapping, {source, layout, openDatagrams})` with a host-granted `DatagramPort`, or `decodeMoticonUdp(bytes, layout)` independently. Browsers do not acquire native UDP permissions through this API. The common feed shares the existing cross-integration port ownership registry. `.api.connection()` exposes native read/metadata/stats/close; Node `.api.udp()` exposes socket address and ring/peer counters. Disconnect closes the receiver, reporting `nativeAcquisitionStopped:false`; the vendor application remains host-controlled.
 
@@ -139,6 +147,6 @@ Direct BLE, Endpoint SDK and their protobuf/calibration/control definitions requ
 
 Primary references: [public Python reader](https://github.com/moticon-rego/moticon-opengo/tree/086e04585f59caa4a12e1f7959a5a8a1a09c6f30), [software manual](https://moticon.com/wp-content/uploads/2025/06/OpenGo-Software-Documentation_A4_EN_03.06.pdf) (UDP output, pp25–27; footer says03.05 despite03.06 filename), [Programmer's Guide3.4](https://moticon.com/wp-content/uploads/2023/09/AN-002-OpenGo-Programmers-Guide-A4-EN-03.04.pdf), [software](https://moticon.com/opengo/software), [documentation index](https://moticon.com/opengo/docs).
 
-The separate [Endpoint framing guide](MOTICON-ENDPOINT.md) documents an independent bounded u16BE raw-envelope reader over an authorized byte source. It preserves all messages with typed activity/profile handles. Matching SDK protobuf sensor decoding,direct BLE and controls are still outside that reader.
+The separate [Endpoint framing guide](MOTICON-ENDPOINT.md) documents an independent bounded u16BE raw-envelope reader over an authorized byte source. It preserves all messages with typed activity/profile handles. Matching SDK protobuf sensor decoding, direct BLE and controls are still outside that reader.
 
-The optional [incoming Endpoint TCP route](MOTICON-ENDPOINT-TCP.md) is now implemented for opaque envelopes and typed activity/profile handles,including canonical worker/server/browser access. Sensor decoding still requires matching authorized protobuf definitions.
+The optional [incoming Endpoint TCP route](MOTICON-ENDPOINT-TCP.md) is now implemented for opaque envelopes and typed activity/profile handles, including canonical worker/server/browser access. Sensor decoding still requires matching authorized protobuf definitions.

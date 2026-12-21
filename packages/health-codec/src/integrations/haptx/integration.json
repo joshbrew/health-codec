@@ -5,6 +5,9 @@
   "kind": "integration",
   "guide": "../../../docs/haptics/HAPTX.md",
   "quickStart": {"task":"Read glove motion and events from a research setup","needs":"Supply the supported ROS 2 messages or use a host configured with the required message definitions."},
+  "resources": {
+    "ROS interfaces": "https://github.com/NU-Haptics-Lab/haptx_interfaces/tree/7b75c2d4a8bb7d4b0161f771124d390bf11e2731"
+  },
   "routes": [
     {
       "kind": "codec",

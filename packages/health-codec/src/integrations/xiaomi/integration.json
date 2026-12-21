@@ -5,6 +5,9 @@
   "kind": "integration",
   "guide": "../../../docs/wearables/XIAOMI.md",
   "quickStart": {"task":"Read synced phone records or listen for live heart rate","needs":"Choose a phone health store for history. Live heart rate requires a model with Bluetooth broadcast enabled."},
+  "resources": {
+    "Xiaomi support": "https://www.mi.com/global/support/faq/details/KA-243012/"
+  },
   "routes": [
     {
       "kind": "native-history",

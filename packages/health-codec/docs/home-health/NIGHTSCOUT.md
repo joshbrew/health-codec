@@ -1,5 +1,25 @@
 # User-owned Nightscout
 
+<!-- guide navigation -->
+[All guides](../README.md) · [Drivers](../../src/integrations/README.md) · [Examples](../../examples/README.md) · [API reference](../api/API.md)
+
+**Driver setup** · [nightscout](../../src/integrations/nightscout/README.md)
+
+**External resources** · [Nightscout server](https://github.com/nightscout/cgm-remote-monitor/tree/c6a0d8ed65637bc90d3090e6e7a0f752041c57fd)
+
+<details>
+<summary>On this page</summary>
+
+- [Reference and validation](#reference-and-validation)
+- [Credentials, identity and deployment](#credentials-identity-and-deployment)
+- [Data and units](#data-and-units)
+- [Polling, history and reconciliation](#polling-history-and-reconciliation)
+- [Explicit raw and earlier clients](#explicit-raw-and-earlier-clients)
+- [Optional live Socket.IO storage channel](#optional-live-socketio-storage-channel)
+
+</details>
+<!-- end guide navigation -->
+
 Independent read-only health acquisition for a host-approved Nightscout installation. Imports have no networking, timers or third-party runtime dependencies. Nothing uploads health data, edits treatments, changes a pump/loop or shares an account automatically.
 
 ```js

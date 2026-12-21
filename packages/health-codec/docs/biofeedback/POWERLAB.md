@@ -1,5 +1,27 @@
 # PowerLab data through LabChart 8 COM
 
+<!-- guide navigation -->
+[All guides](../README.md) · [Drivers](../../src/integrations/README.md) · [Examples](../../examples/README.md) · [API reference](../api/API.md)
+
+**Driver setup** · [ADInstruments PowerLab / LabChart 8 COM](../../src/integrations/powerlab/README.md)
+
+**External resources** · [LabChart support](https://www.adinstruments.com/support/knowledge-base/using-labchart-8-matlab-python-and-other-software)
+
+<details>
+<summary>On this page</summary>
+
+- [Minimal setup](#minimal-setup)
+- [Verified native method and property boundary](#verified-native-method-and-property-boundary)
+- [Exact common waveform and raw shapes](#exact-common-waveform-and-raw-shapes)
+- [Finite snapshots and appended data](#finite-snapshots-and-appended-data)
+- [Optional native callbacks](#optional-native-callbacks)
+- [Bounds, threading and cleanup](#bounds-threading-and-cleanup)
+- [Your server and business logic](#your-server-and-business-logic)
+- [Validation and remaining coverage](#validation-and-remaining-coverage)
+
+</details>
+<!-- end guide navigation -->
+
 `health-codec-node/powerlab` provides a read-only connection to an **already-running Windows LabChart 8 application and an explicitly selected, already-open saved document**. It reads source graph channels and optional basic callbacks. `health-codec/local/powerlab` contains the typed host-source/common getter layer for Node or a browser gateway, with no runtime dependency.
 
 This route does not implement a direct PowerLab USB driver, the Simple Data File SDK, a native ADICHT decoder or a LabChart Lightning data-output API. LabChart graph data can include calculations/processing; it is not labelled raw ADC data. The implementation follows the specific public vendor examples linked below. Actual licensed LabChart/version/PowerLab compatibility remains unverified.
@@ -59,18 +81,18 @@ Channel/record numbers in this example are host selections, not detected sensor 
 
 The vendor's examples mix **one-based numbers** with **zero-based indices**. This adapter keeps each verified convention explicit. It never sends arbitrary method names, macros, selections, settings, sampling commands or physical outputs.
 
-| Public native handle                                                  | Source call / expected I/O                                                                                                                                  |
+| Public native handle | Source call / expected I/O |
 | --------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `inspect()`                                                           | `{FullName:string, Name:string, NumberOfChannels:number, NumberOfRecords:number, IsSampling:boolean}` from original COM properties                          |
-| `getRecordLength(recordNumber)`                                       | `GetRecordLength(oneBasedRecordNumber)` → nonnegative integer tick length                                                                                   |
-| `getRecordSecsPerTick(recordIndex)`                                   | `GetRecordSecsPerTick(zeroBasedRecordIndex)` → positive finite seconds per tick                                                                             |
-| `getChannelData({channelNumber, recordNumber, startTick, tickCount})` | `GetChannelData(0, oneBasedChannel, oneBasedRecord, oneBasedStartTick, tickCount)` → `{request:{dataType:0,...}, result:number[]}`                          |
-| `read()`                                                              | One aggregate cursor page for all selected channels, or null for an idle follow-record source; finite exhaustion closes the helper and throws code `closed` |
-| `getEvents()`                                                         | `{kind:'events', source, enabled, events:[{name, sequence, args}]}`; disabled capture returns `enabled:false` and an empty queue                            |
-| `stats()`                                                             | Local `{calls, receivedBytes, stderrBytes, closed, processExited}` counters; no source values or diagnostic text                                            |
-| `close()`                                                             | `{forced, processExited, eventSinkClosed, applicationClosed:false, acquisitionStopped:false}`                                                               |
+| `inspect()` | `{FullName:string, Name:string, NumberOfChannels:number, NumberOfRecords:number, IsSampling:boolean}` from original COM properties |
+| `getRecordLength(recordNumber)` | `GetRecordLength(oneBasedRecordNumber)` → nonnegative integer tick length |
+| `getRecordSecsPerTick(recordIndex)` | `GetRecordSecsPerTick(zeroBasedRecordIndex)` → positive finite seconds per tick |
+| `getChannelData({channelNumber, recordNumber, startTick, tickCount})` | `GetChannelData(0, oneBasedChannel, oneBasedRecord, oneBasedStartTick, tickCount)` → `{request:{dataType:0,...}, result:number[]}` |
+| `read()` | One aggregate cursor page for all selected channels, or null for an idle follow-record source; finite exhaustion closes the helper and throws code `closed` |
+| `getEvents()` | `{kind:'events', source, enabled, events:[{name, sequence, args}]}`; disabled capture returns `enabled:false` and an empty queue |
+| `stats()` | Local `{calls, receivedBytes, stderrBytes, closed, processExited}` counters; no source values or diagnostic text |
+| `close()` | `{forced, processExited, eventSinkClosed, applicationClosed:false, acquisitionStopped:false}` |
 
-`.descriptor` holds the checked initial document properties, initial record length in `snapshotTicks`, Python version, pywin32 version and event-subscription flag. `.lastFailure` holds a sanitized `LabChartError`; an original numeric COM HRESULT is retained as `.hresult` when available. The final close report also retains optional `{failure:{code,hresult?}}`;after common teardown inspect `.api.lastCloseResult` for that diagnostic because the live `.api.connection()` guard rejects a closed session. No native exception message, path or participant text is copied into error messages. Incidental backend stdout is discarded; stderr is drained/count-only and not retained/logged.
+`.descriptor` holds the checked initial document properties, initial record length in `snapshotTicks`, Python version, pywin32 version and event-subscription flag. `.lastFailure` holds a sanitized `LabChartError`; an original numeric COM HRESULT is retained as `.hresult` when available. The final close report also retains optional `{failure:{code,hresult?}}`; after common teardown inspect `.api.lastCloseResult` for that diagnostic because the live `.api.connection()` guard rejects a closed session. No native exception message, path or participant text is copied into error messages. Incidental backend stdout is discarded; stderr is drained/count-only and not retained/logged.
 
 The fixed `GetChannelData` mode 0 is the exact call used in the official Python example. Those examples do not establish its complete unit/scaling/resampling semantics across all channel types. The original numeric return sequence is retained; it is not relabelled voltage, raw ADC counts, unfiltered samples or one value per base tick. Other data-mode values are not guessed.
 
@@ -137,7 +159,7 @@ The getter's `raw` is the complete native aggregate reading, including unselecte
 
 Default `mode:'record-snapshot'` fixes the selected record's length at attachment. `startTick` defaults to 1; `ticksPerRead` defaults to 256. Each page requests the next bounded tick interval from every configured channel, preserving the source's original numeric returns. The cursor advances by requested ticks, not returned array length. `done:true` marks the last page of that pinned extent; later source appends are outside that snapshot. A later native read closes/releases the helper and throws `closed`. The existing common API reports native failure status `source-error` with sanitized code `closed`; it does not invent a second EOF envelope in application data.
 
-`mode:'follow-record'` reads appended ticks from the same pinned record. With no new ticks, native `read()` returns null and the shared common pull mechanism backs off from 10ms to 250ms. There is no background data poll while the common reader is idle. A false `IsSampling` does not imply permanent exhaustion: the application may append later. Close explicitly when finished.
+`mode:'follow-record'` reads appended ticks from the same pinned record. With no new ticks, native `read()` returns null and the shared common pull mechanism backs off from 10 ms to 250 ms. There is no background data poll while the common reader is idle. A false `IsSampling` does not imply permanent exhaustion: the application may append later. Close explicitly when finished.
 
 Record/document replacement, shrinking record lengths and detected mid-page channel-count/record-count contraction fail the session. New records are not automatically followed. The source's `OnStartSamplingBlock` notification occurs before the new block is included in `NumberOfRecords`; do not infer a valid next-record cursor solely from that callback. A different target record or document requires fresh setup. Metadata checks do not detect every edit/rename/reprocessing operation or establish authenticated hardware/subject identity.
 
@@ -147,15 +169,15 @@ All metric getters/streams share one exclusive cursor, and native operations sha
 
 Pass literal `events:true` to subscribe and add the common `getEvents` handle. Without it, no event sink or message-pump timer runs. A dynamic boolean cannot statically promise that getter. The opt-in event owner services its COM apartment at bounded wait intervals while remaining the only thread that touches COM objects. The stdin thread reads only canonical framed commands.
 
-| Native callback         | Published args / treatment                                                                                            |
+| Native callback | Published args / treatment |
 | ----------------------- | --------------------------------------------------------------------------------------------------------------------- |
-| `OnStartSampling`       | normally no args; raw lifecycle notification                                                                          |
-| `OnStartSamplingBlock`  | normally no args; before the record-count update                                                                      |
-| `OnNewSamples`          | official examples differ: no args, or a native new-count value; retained verbatim, never used as a replacement cursor |
-| `OnFinishSamplingBlock` | normally no args; raw lifecycle notification                                                                          |
-| `OnFinishSampling`      | normally no args; does not automatically stop an adapter/graph                                                        |
-| `OnSelectionChange`     | normally no args; raw UI/source notification                                                                          |
-| `OnCommentAdded`        | `[text, channelIndex, blockIndex, tickIndex]`; original text and native coordinates retained                          |
+| `OnStartSampling` | normally no args; raw lifecycle notification |
+| `OnStartSamplingBlock` | normally no args; before the record-count update |
+| `OnNewSamples` | official examples differ: no args, or a native new-count value; retained verbatim, never used as a replacement cursor |
+| `OnFinishSamplingBlock` | normally no args; raw lifecycle notification |
+| `OnFinishSampling` | normally no args; does not automatically stop an adapter/graph |
+| `OnSelectionChange` | normally no args; raw UI/source notification |
+| `OnCommentAdded` | `[text, channelIndex, blockIndex, tickIndex]`; original text and native coordinates retained |
 
 The native queue retains original primitive args and a local monotonic callback sequence. This sequence is delivery order, not device time. Additional primitive args are retained rather than assigned a guessed meaning; unsupported object-valued args fail explicitly. Only a correctly shaped comment callback with integer native block/tick coordinates becomes a canonical `HealthEvent`:
 
@@ -177,22 +199,22 @@ No zero/one-based conversion is guessed for callback indices, and no UTC/receipt
 
 ## Bounds, threading and cleanup
 
-| Setting                                | Default / accepted bound                                                        |
+| Setting | Default / accepted bound |
 | -------------------------------------- | ------------------------------------------------------------------------------- |
-| selected channels                      | explicit,1..64 unique one-based channel numbers, each≤1024                      |
-| record number/start tick               | explicit record/default start 1; positive signed32-bit range                    |
-| ticks per page                         | 256,1..4096                                                                     |
-| aggregate returned numeric values      | 16384 maximum; selected channel count×page ticks must fit the configured budget |
-| buffered callbacks                     | 256,1..1024                                                                     |
-| buffered callback args/text accounting | 1MiB,4096..1MiB                                                                 |
-| callback args/string                   | at most8 primitive args; strings≤4096 Unicode code points                       |
-| startup/whole native call deadline     | 5000ms,1..300000ms                                                              |
-| helper close deadline                  | 2000ms,1..30000ms                                                               |
-| framed command/response                | 64KiB /8MiB                                                                     |
+| selected channels | explicit, 1..64 unique one-based channel numbers, each≤1024 |
+| record number/start tick | explicit record/default start 1; positive signed 32-bit range |
+| ticks per page | 256, 1..4096 |
+| aggregate returned numeric values | 16384 maximum; selected channel count×page ticks must fit the configured budget |
+| buffered callbacks | 256, 1..1024 |
+| buffered callback args/text accounting | 1 MiB, 4096..1 MiB |
+| callback args/string | at most 8 primitive args; strings≤4096 Unicode code points |
+| startup/whole native call deadline | 5000 ms, 1..300000 ms |
+| helper close deadline | 2000 ms, 1..30000 ms |
+| framed command/response | 64 KiB /8 MiB |
 
 One isolated Python process owns one COM STA and all its references/calls. Data reads are performed only on that owner. A multi-channel page reuses one checked before/after metadata transaction rather than repeating all document queries for every channel. No full waveform history is cached in JavaScript. Optional callbacks have a count/byte-bounded queue; overflow terminates the session with `capacity`, instead of silently dropping logs. These limits do not constrain LabChart's own native allocation or certify complete physical acquisition.
 
-Native calls can block in COM. Whole-call deadlines/abort bound the JavaScript request and close the owned helper; after the close deadline it is terminated if necessary. `forced` describes termination, `processExited` reports observed exit, and in-module document leases remain held until actual exit even if a bounded close report returns first. The lease guard is local to the loaded Node module;multiple independent workers/processes require host coordination or an explicitly shared acquisition service. Event-sink release is reported separately. Graceful shutdown avoids CPython's buffered-stdin daemon-thread lock by using an owned unbuffered pipe and ending its reader after the close command.
+Native calls can block in COM. Whole-call deadlines/abort bound the JavaScript request and close the owned helper; after the close deadline it is terminated if necessary. `forced` describes termination, `processExited` reports observed exit, and in-module document leases remain held until actual exit even if a bounded close report returns first. The lease guard is local to the loaded Node module; multiple independent workers/processes require host coordination or an explicitly shared acquisition service. Event-sink release is reported separately. Graceful shutdown avoids CPython's buffered-stdin daemon-thread lock by using an owned unbuffered pipe and ending its reader after the close command.
 
 The bridge never calls `Quit`, document `Close`, `StartSampling`, `StopSampling`, source saving/opening, macros, selections, settings, output or stimulation commands. Releasing the owned sink/references/helper does not close the application or stop its acquisition. Retrying/reopening after a failed read is a new explicit host decision.
 
@@ -210,14 +232,14 @@ The existing acquisition worker keeps host decode/request work off the server/UI
 
 An isolated temporary pywin32==312 test installation also exercised the real Windows `GetActiveObject` path. This machine has no registered/running LabChart instance; it correctly returned `backend-missing` with numeric HRESULT −2147221005, without launching an application. That is an unavailable-source gate, not a successful licensed data/acquisition test. The temporary runtime is excluded from all package archives.
 
-Remaining work includes licensed/current LabChart8/PowerLab model/platform and sustained throughput validation; actual registered type-library signatures for more data/metadata/clock/advanced event/control tools; direct PowerLab hardware access; native ADICHT/Simple File SDK and export readers; and a separately verified Lightning output/export route. The official Lightning Device SDK connects acquisition hardware **into** Lightning; its public plugin examples are not treated as a general output API for PowerLab recordings.
+Remaining work includes licensed/current LabChart 8/PowerLab model/platform and sustained throughput validation; actual registered type-library signatures for more data/metadata/clock/advanced event/control tools; direct PowerLab hardware access; native ADICHT/Simple File SDK and export readers; and a separately verified Lightning output/export route. The official Lightning Device SDK connects acquisition hardware **into** Lightning; its public plugin examples are not treated as a general output API for PowerLab recordings.
 
 [powerlab-coverage.json](../../evidence/coverage/powerlab-coverage.json) owns the exact method/property/callback inventory, source pins, validation evidence and remaining gates. The source pointers are in [src/integrations/powerlab](../../src/integrations/powerlab/README.md). No vendor code, PDF, SDK, runtime, driver or logo is redistributed; the README icon is original representative artwork.
 
 Sources:
 
 - [Vendor integration guide](https://www.adinstruments.com/support/knowledge-base/using-labchart-8-matlab-python-and-other-software).
-- [Official LabChart8Scripts, pinned commit d8f4e790](https://github.com/adinstruments/LabChart8Scripts/tree/d8f4e790e2f2f06e84bfb058a20a518900f38c18):Python dynamic-guideline read calls, basic event example, C# record-index call, and VBScript event boundary. No source-writing example commands were reproduced in the bridge.
+- [Official LabChart 8Scripts, pinned commit d8f4e790](https://github.com/adinstruments/LabChart8Scripts/tree/d8f4e790e2f2f06e84bfb058a20a518900f38c18):Python dynamic-guideline read calls, basic event example, C# record-index call, and VBScript event boundary. No source-writing example commands were reproduced in the bridge.
 - [Official Lightning Device SDK](https://github.com/adinstruments/LightningDeviceSDK), audited tree a4d91422488a88b1829541f2a91faa3d146a8d7e:input-device integration boundary.
-- [pywin32==312 package and platform requirements](https://pypi.org/project/pywin32/312/);[pywin32 GetActiveObject/WithEvents source](https://github.com/mhammond/pywin32/blob/main/com/win32com/client/__init__.py).
-- [Vendor export options](https://www.adinstruments.com/support/knowledge-base/can-multiple-labchart-files-be-batch-exported-different-file-format);[Lightning import/export boundary](https://www.adinstruments.com/support/knowledge-base/how-do-i-import-and-export-labchart-lightning).
+- [pywin32==312 package and platform requirements](https://pypi.org/project/pywin32/312/); [pywin32 GetActiveObject/WithEvents source](https://github.com/mhammond/pywin32/blob/main/com/win32com/client/__init__.py).
+- [Vendor export options](https://www.adinstruments.com/support/knowledge-base/can-multiple-labchart-files-be-batch-exported-different-file-format); [Lightning import/export boundary](https://www.adinstruments.com/support/knowledge-base/how-do-i-import-and-export-labchart-lightning).

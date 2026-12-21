@@ -1,18 +1,37 @@
 # Mendi final selected-route audit
 
-The selected V4 baseline is **3/3 complete**: six-message codec, pinned BLE/common/native workflow and final source/model/resource audit. Overall Mendi remains **partial/access-gated** for the manufacturer's Neurosight API/SDK and approved research JSON export contracts. Priority7 continues with Moxy. Physical headband/phone/current firmware acceptance stays priority1,last.
+<!-- guide navigation -->
+[All guides](../README.md) · [Drivers](../../src/integrations/README.md) · [Examples](../../examples/README.md) · [API reference](../api/API.md)
+
+**Driver setup** · [Mendi V4 selected BLE optical, IMU and status access](../../src/integrations/mendi/README.md)
+
+**External resources** · [Mendi product information](https://www.mendi.io/pages/science)
+
+<details>
+<summary>On this page</summary>
+
+- [Implemented scope](#implemented-scope)
+- [Manufacturer and research access](#manufacturer-and-research-access)
+- [Final lifecycle improvements](#final-lifecycle-improvements)
+- [Reproducible resource proof](#reproducible-resource-proof)
+- [Validation and next work](#validation-and-next-work)
+
+</details>
+<!-- end guide navigation -->
+
+The selected V4 baseline is **3/3 complete**: six-message codec, pinned BLE/common/native workflow and final source/model/resource audit. Overall Mendi remains **partial/access-gated** for the manufacturer's Neurosight API/SDK and approved research JSON export contracts. Priority 7 continues with Moxy. Physical headband/phone/current firmware acceptance stays priority 1, last.
 
 Use the existing [codec guide](MENDI.md) and [BLE/common/native guide](MENDI-BLE.md). Public entry remains `health-codec/local/mendi`. No alternate API/format, alias, provider dependency, generated protobuf runtime or per-value worker was added. [Final evidence](../../evidence/audits/mendi-final-audit.json) keeps earlier audits and proof counts separate.
 
 ## Implemented scope
 
-| Route                             | Concrete boundary                                                                                                                                                                                                                                                   |
+| Route | Concrete boundary |
 | --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| V4 codec                          | All six messages/33 field declarations, native signed/unsigned/fixed words, float bits, bytes, encoded presence, duplicate/unknown fields and nested ADC merging. No HbO/HbR conversion or invented timestamps.                                                     |
-| Selected browser/Capacitor BLE    | Exact selected platform ID and standard firmware/hardware strings; all six characteristics required before notifications/writes. Existing GATT/native facade reused. Synthetic peers validate implementation; actual model/schema compatibility remains unaccepted. |
-| Common getters                    | Configured optical/pulse/motion/temperature/power/events routes retain the complete native reading. Unknown-only messages cannot fabricate common optical data. Defaults and units retain their documented meaning.                                                 |
-| Native and request/response tools | All six direct reads and explicit optical/register/calibration controls. Native grants and separate server command allowlists. Transport write completion remains distinct from acknowledged device state.                                                          |
-| Server/worker composition         | Existing authenticated HTTP/socket/canonical-wire machinery. Host device/user/pins stay fixed; remote setup/control cannot widen them. A browser BLE object remains in its owning environment; no Node BLE backend is bundled.                                      |
+| V4 codec | All six messages/33 field declarations, native signed/unsigned/fixed words, float bits, bytes, encoded presence, duplicate/unknown fields and nested ADC merging. No HbO/HbR conversion or invented timestamps. |
+| Selected browser/Capacitor BLE | Exact selected platform ID and standard firmware/hardware strings; all six characteristics required before notifications/writes. Existing GATT/native facade reused. Synthetic peers validate implementation; actual model/schema compatibility remains unaccepted. |
+| Common getters | Configured optical/pulse/motion/temperature/power/events routes retain the complete native reading. Unknown-only messages cannot fabricate common optical data. Defaults and units retain their documented meaning. |
+| Native and request/response tools | All six direct reads and explicit optical/register/calibration controls. Native grants and separate server command allowlists. Transport write completion remains distinct from acknowledged device state. |
+| Server/worker composition | Existing authenticated HTTP/socket/canonical-wire machinery. Host device/user/pins stay fixed; remote setup/control cannot widen them. A browser BLE object remains in its owning environment; no Node BLE backend is bundled. |
 
 The wire schema contains no sample counter, native timestamp, wavelength fields, explicit hardware model, source/detector geometry or calibrated optical unit. No current product page's nominal specification is injected into a packet, and host revision pins do not attest an authentic device or prove patient ownership. The selected community V4 contract is not blanket Mendi/Pro/future-firmware support. Models without these exact characteristics and checked payload semantics require a separate contract.
 
@@ -37,23 +56,23 @@ Eight additional regressions cover these boundaries:
 - Reject an already closed host link before adopting it or reading revisions.
 - Unknown-only Frame packets remain events and cannot become zero-valued common optics.
 
-The default close budget remains2000ms, now shared across disable/unsubscribe and native close rather than renewed for each phase. Deadline accounting uses the host monotonic clock, independently of user-supplied receipt clocks. Scheduler delays are not a real-time guarantee. Forced cleanup is reported; neither disable-write completion nor link closure proves physical acquisition shutdown.
+The default close budget remains2000 ms, now shared across disable/unsubscribe and native close rather than renewed for each phase. Deadline accounting uses the host monotonic clock, independently of user-supplied receipt clocks. Scheduler delays are not a real-time guarantee. Forced cleanup is reported; neither disable-write completion nor link closure proves physical acquisition shutdown.
 
 ## Reproducible resource proof
 
 `scripts/check-mendi-resources.mjs` uses original full-width synthetic frames through a structural GATT peer and the actual common adapter. It performs no BLE radio, SDK or manufacturer-app work.
 
-| Proof                 | Observed result                                                                                                                                                                                                                                |
+| Proof | Observed result |
 | --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Native callback route | 100000 complete16-field frames;1600000 native values checked;91raw bytes/frame and9100000raw bytes total. Maximum1outstanding reading and6235bytes of retained accounting under configured4/262144limits.                                      |
-| Native idle/stop      | Only two initial revision reads;zero waveform reads/polling,zero automatic control writes,zero extra idle reads. Outstanding count/accounting return to zero;first raw bytes stay unchanged and post-stop emissions deliver nothing.           |
-| Common stream         | 4096frames with maximum2buffered readings under default4. Iterator return leaves zero common buffered bytes/readings and zero native outstanding callbacks. One subscription/unsubscribe and exactly one explicit optical-enable/disable pair. |
-| Cleanup               | Normal native/common closure confirms link disposal without force. A separate regression proves forced cleanup when two slow native phases exceed their shared budget.                                                                         |
+| Native callback route | 100000 complete16-field frames; 1600000 native values checked; 91raw bytes/frame and 9100000raw bytes total. Maximum 1outstanding reading and 6235 bytes of retained accounting under configured4/262144limits. |
+| Native idle/stop | Only two initial revision reads; zero waveform reads/polling, zero automatic control writes, zero extra idle reads. Outstanding count/accounting return to zero; first raw bytes stay unchanged and post-stop emissions deliver nothing. |
+| Common stream | 4096 frames with maximum 2buffered readings under default 4. Iterator return leaves zero common buffered bytes/readings and zero native outstanding callbacks. One subscription/unsubscribe and exactly one explicit optical-enable/disable pair. |
+| Cleanup | Normal native/common closure confirms link disposal without force. A separate regression proves forced cleanup when two slow native phases exceed their shared budget. |
 
 The loop yields between bounded batches; event-loop heartbeats were observed. Timing/heartbeat numbers are machine-specific observations. They do not measure physical BLE throughput, radio loss, sustained phone behavior, clinical latency or total process RAM. Accounting is conservative buffer/field/metadata bookkeeping, not an engine heap limit. The peer retains only its last characteristic values and constant diagnostic counters; the proof intentionally retains one initial raw packet to check ownership.
 
 ## Validation and next work
 
-Current focused validation:24codec +23existing session +8new final regressions +18shared GATT regressions =73test cases; resource, actual browser module-worker, authenticated worker HTTP and offline two-package proofs bring this increment to77checks. Strict core/Node hints, source hashes, package boundaries and work-state mirrors are checked. Earlier27- and68-check audits remain historical evidence, not additional current counts.
+Current focused validation:24codec +23existing session +8 new final regressions +18shared GATT regressions =73 test cases; resource, actual browser module-worker, authenticated worker HTTP and offline two-package proofs bring this increment to 77 checks. Strict core/Node hints, source hashes, package boundaries and work-state mirrors are checked. Earlier 27- and 68-check audits remain historical evidence, not additional current counts.
 
-The selected baseline is complete; the two official research/API/export follow-ups keep overall Mendi partial/access-gated. Existing local coverage does not depend on those future backends. Continue priority7 with Moxy's exact ANT/BLE/serial/export source audit; real-device/account acceptance remains last.
+The selected baseline is complete; the two official research/API/export follow-ups keep overall Mendi partial/access-gated. Existing local coverage does not depend on those future backends. Continue priority 7 with Moxy's exact ANT/BLE/serial/export source audit; real-device/account acceptance remains last.

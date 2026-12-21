@@ -5,6 +5,10 @@
   "kind": "integration",
   "guide": "../../../docs/home-health/NONIN.md",
   "quickStart": {"task":"Read oxygen, pulse and signal quality messages","needs":"Match the model and serial output format before choosing the reader."},
+  "resources": {
+    "OEM specification": "https://www.nonin.com/wp-content/uploads/2018/09/OEM-III-Module-Specifications.pdf",
+    "Model 7500 manual": "https://www.nonin.com/wp-content/uploads/7500-English.pdf"
+  },
   "routes": [
     {
       "kind": "serial",

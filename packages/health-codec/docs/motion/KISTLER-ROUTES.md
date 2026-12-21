@@ -1,6 +1,22 @@
-Current selected baseline: **3/3 complete**. [Final audit](KISTLER-AUDIT.md) and [38-test evidence](../../evidence/audits/kistler-final-audit.json). Earlier step1/step2 evidence below is historical. Overall vendor coverage remains partial/contract-gated.
-
 # Kistler selected step2/3: common and optional Node routes
+
+<!-- guide navigation -->
+[All guides](../README.md) · [Drivers](../../src/integrations/README.md) · [Examples](../../examples/README.md) · [API reference](../api/API.md)
+
+<details>
+<summary>On this page</summary>
+
+- [Browser or host connector](#browser-or-host-connector)
+- [Explicit channel meanings without copying](#explicit-channel-meanings-without-copying)
+- [Connector validation](#connector-validation)
+- [Optional readonly Node owner](#optional-readonly-node-owner)
+- [Existing server and application hooks](#existing-server-and-application-hooks)
+- [Validation and next](#validation-and-next)
+
+</details>
+<!-- end guide navigation -->
+
+Current selected baseline: **3/3 complete**. [Final audit](KISTLER-AUDIT.md) and [38-test evidence](../../evidence/audits/kistler-final-audit.json). Earlier step 1/step 2 evidence below is historical. Overall vendor coverage remains partial/contract-gated.
 
 The [observed single-device reader](KISTLER.md) now plugs into the existing
 device coordinator and server. Source/layout restrictions are unchanged.
@@ -56,7 +72,7 @@ force or a calibrated vector; there is no summation, sign change, calibration,
 coordinate or unit conversion. The synthetic tests use explicit illustrative
 units, not a claim that the DAT header establishes those units.
 
-Force units:N,kN,lbf,kgf. Torque units:N*m,N*mm,lbf*in,lbf*ft.
+Force units:N, kN, lbf, kgf. Torque units:N*m, N*mm, lbf*in, lbf*ft.
 Channels are zero-based0..7. Empty/sparse/accessor arrays, duplicates, invalid
 units, out-of-range channels and overlapping force/torque channels reject before
 connection. Descriptors and option data are snapshotted at registration.
@@ -91,7 +107,7 @@ lease but leaves the connection open; `disconnect()` closes it.
 
 Before common readiness, every expected metadata field is checked against a
 canonical decode of the complete bounded raw header. All unknown native words,
-reserved bytes and16-entry arrays remain present. This setup check performs
+reserved bytes and 16-entry arrays remain present. This setup check performs
 bounded in-memory decoding, not external reads. Critical identity (including
 native source strings, rate/count/layout) is pinned for subsequent batches.
 
@@ -131,8 +147,8 @@ Importing/registration creates no worker, file descriptor or backend download.
 Only explicit setup/open starts one readonly file worker. Native-only code can
 use `openKistlerDatFile(hostOptions)` with `metadata/read/stats/close`.
 The same parser options apply; Node adds an absolute path and
-`requestTimeoutMs` (default30s, range1..300s). `closeTimeoutMs` applies to parser
-and worker acknowledgment (default2s, hard30s). The common factory takes no
+`requestTimeoutMs` (default 30s, range1..300s). `closeTimeoutMs` applies to parser
+and worker acknowledgment (default 2s, hard 30s). The common factory takes no
 external signal at registration; the coordinator supplies session cancellation.
 
 Kistler reuses the AMTI/Tekscan readonly worker transport and regular-file FD
@@ -148,7 +164,7 @@ Profile reads consume no batches; explicit EOF reads count as requests.
 `close()` returns `{forced,workerExited:true,fileClosed}`. Normal close requires
 parser/FD acknowledgment and actual worker exit. Forced termination still waits
 for exit, but `fileClosed:false` makes no explicit FD-close acknowledgment claim.
-Actual OS exit can exceed the graceful budget. The128MiB V8 old-generation
+Actual OS exit can exceed the graceful budget. The 128 MiB V8 old-generation
 setting is not a total-process-RAM guarantee.
 
 ## Existing server and application hooks
@@ -175,14 +191,14 @@ worker down is not independent proof that every descendant has exited.
 
 ## Validation and next
 
-33 focused Kistler tests:13 parser,10 common and10 Node/HTTP/lifecycle tests.
+33 focused Kistler tests:13 parser, 10 common and 10 Node/HTTP/lifecycle tests.
 Strict core/Node consumers cover selected literal units, native extra methods,
 concrete worker stats and rejected unsupported setup/getters. Independent public
 reference remains500 rows/4000 values/all exposed header fields/exact bytes.
 Actual browser Blob and authenticated HTTP proofs plus isolated core+Node
 installs cover the packaged workflows. No optional/vendor runtime is installed.
 
-Next step3/3:final source/model/resource/access/lifecycle audit. Direct COM,
+Next step 3/3:final source/model/resource/access/lifecycle audit. Direct COM,
 device-local Ethernet, current/multi-device/other exports and calibration remain
 separate exact contracts. Physical/model/firmware/platform/calibration/timing
-and sustained acceptance remains priority1,last.
+and sustained acceptance remains priority 1, last.

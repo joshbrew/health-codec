@@ -5,6 +5,9 @@
   "kind": "integration",
   "guide": "../../../docs/motion/GAZEPOINT.md",
   "quickStart": {"task":"Receive gaze points and selected biometric measurements","needs":"Enable the Open Gaze service and select the fields it should send over the network."},
+  "resources": {
+    "Gazepoint interface": "https://www.gazept.com/dl/Gazepoint_API_v2.0.pdf"
+  },
   "routes": [
     {
       "kind": "codec",

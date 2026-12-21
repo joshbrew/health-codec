@@ -5,6 +5,11 @@
   "kind": "integration",
   "guide": "../../../docs/health-services/GOOGLE-HEALTH.md",
   "quickStart": {"task":"Look up health records that connected apps and devices have uploaded","needs":"Authorize your Google Health project and the person whose records you want to read."},
+  "resources": {
+    "Google Health overview": "https://developers.google.com/health/about",
+    "REST reference": "https://developers.google.com/health/reference/rest",
+    "Data types": "https://developers.google.com/health/data-types"
+  },
   "routes": [
     {
       "kind": "cloud",

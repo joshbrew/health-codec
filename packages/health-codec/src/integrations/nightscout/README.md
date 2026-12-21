@@ -2,9 +2,11 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#home-health-and-sleep) · [API reference and types](#api-reference-and-types) · [Guide](../../../docs/home-health/NIGHTSCOUT.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
+[All drivers](../README.md) / [Home health and sleep](../README.md#home-health-and-sleep) · [Detailed guide](../../../docs/home-health/NIGHTSCOUT.md) · [API reference and types](#api-reference-and-types)
 
 **Review glucose readings and events from a Nightscout site.** Use the site address and authorized session. Optional change notices tell your app when to refresh.
+
+**External resources** · [Nightscout server](https://github.com/nightscout/cgm-remote-monitor/tree/c6a0d8ed65637bc90d3090e6e7a0f752041c57fd)
 
 <details>
 <summary>Supported formats and testing limits</summary>
@@ -12,6 +14,8 @@
 User-owned REST plus optional Socket.IO hints
 
 Typed incremental reads and actual local Socket.IO proof. Actual deployment, uploader, CGM and account acceptance pending.
+
+[Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 </details>
 
@@ -405,3 +409,5 @@ type Readings = import('health-codec/api').HealthBatchResult<
 
 type Native = Device['api'];
 ~~~
+
+[Back to Home health and sleep](../README.md#home-health-and-sleep) · [Device API](../../../docs/api/API.md) · [All guides](../../../docs/README.md)

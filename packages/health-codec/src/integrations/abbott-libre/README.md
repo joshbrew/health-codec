@@ -2,9 +2,11 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#home-health-and-sleep) · [Guide](../../../docs/reference/GATED-INTEGRATIONS.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
+[All drivers](../README.md) / [Home health and sleep](../README.md#home-health-and-sleep) · [Detailed guide](../../../docs/reference/GATED-INTEGRATIONS.md)
 
 **Check the requirements for Libre glucose data.** An approved Abbott data agreement and API documentation are needed before a direct reader can be built.
+
+**External resources** · [FreeStyle Libre products](https://www.freestyle.abbott/us-en/home.html)
 
 <details>
 <summary>Supported formats and testing limits</summary>
@@ -12,6 +14,8 @@
 Cloud access gate
 
 Approved Abbott/Libre API contract required. Adapter deferred.
+
+[Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 </details>
 

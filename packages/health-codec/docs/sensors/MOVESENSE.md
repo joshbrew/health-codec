@@ -1,5 +1,27 @@
 # Movesense: ECG, motion and local logs
 
+<!-- guide navigation -->
+[All guides](../README.md) · [Drivers](../../src/integrations/README.md) · [Examples](../../examples/README.md) · [API reference](../api/API.md)
+
+**Driver setup** · [Movesense](../../src/integrations/movesense/README.md)
+
+**External resources** · [Movesense GATT guide](https://www.movesense.com/docs/esw/gatt_sensordata_protocol/)
+
+<details>
+<summary>On this page</summary>
+
+- [Common workflow](#common-workflow)
+- [Browser, mobile, workers and hosts](#browser-mobile-workers-and-hosts)
+- [Stream shapes and clock handling](#stream-shapes-and-clock-handling)
+- [Native GETs, models and diagnostics](#native-gets-models-and-diagnostics)
+- [Explicit controls and log download](#explicit-controls-and-log-download)
+- [Stored SBEM and compressed logs](#stored-sbem-and-compressed-logs)
+- [Lifecycle, memory and failure limits](#lifecycle-memory-and-failure-limits)
+- [Validation and reference audit](#validation-and-reference-audit)
+
+</details>
+<!-- end guide navigation -->
+
 `health-codec/local/movesense` implements **GATT SensorData Protocol v1 (GSP)** with a dependency-free coordinator, browser/structural Capacitor transport, typed numeric GET decoders, sensor frame decoders, native controls and bounded SBEM downloads. Independent native-file and explicitly parameterized Heatshrink readers consume the downloaded bytes without MDS. Imports/factories are inert. No cloud account, native MDS runtime, vendor binary, firmware flashing or simulator is needed by this route.
 
 The [official GSP specification](https://www.movesense.com/docs/esw/gatt_sensordata_protocol/) and device sample README identify default device-library firmware >=2.3.0 and MD firmware >=1.0 as GSP routes. Actual product/firmware capability must be checked. Older `gatt_sensordata_app` HELLO responses, Whiteboard/MDS-only firmware and unrelated custom ECG GATT services are not silently treated as GSPv1. A successful connection must return protocol1 and the **exact expected serial**.
@@ -50,7 +72,7 @@ try {
 }
 ```
 
-The example's **16 ECG / 8 motion samples are explicit layout choices**, not universal product constants. Use the actual firmware's generated SBEM contract and capabilities; `api.connection().get(movesenseResources.ecgInfo)` returns its advertised array size, rates and filters when that GET layout is supported. Compare those values before acquisition. No sample rate, connected sensor, array length or physical unit is inferred from the advertising name. The device's native status rejects unsupported resources/rates. Device documentation advises avoiding ECG BLE rates above256Hz because the small native FIFO can overflow; this API retains rate access but does not promise sustained delivery. [Sensor API reference](https://www.movesense.com/docs/esw/api_reference/).
+The example's **16 ECG / 8 motion samples are explicit layout choices**, not universal product constants. Use the actual firmware's generated SBEM contract and capabilities; `api.connection().get(movesenseResources.ecgInfo)` returns its advertised array size, rates and filters when that GET layout is supported. Compare those values before acquisition. No sample rate, connected sensor, array length or physical unit is inferred from the advertising name. The device's native status rejects unsupported resources/rates. Device documentation advises avoiding ECG BLE rates above256 Hz because the small native FIFO can overflow; this API retains rate access but does not promise sustained delivery. [Sensor API reference](https://www.movesense.com/docs/esw/api_reference/).
 
 Literal mapping keys expose corresponding getters with exact native hints. ECG `counts` produces `Int32Array Samples`; `unit:'mV'` selects the native `/mV` resource and produces `Float32Array Samples`. Motion kinds infer the relevant `ArrayAcc`/`ArrayGyro`/`ArrayMagn` fields. `getTemperature()` or `getHeartRate()` appears only when explicitly mapped. Every successful result retains `raw.native`, the complete unedited binary payload, original notifications, reference, source, receipt time and clock/loss notes.
 
@@ -73,7 +95,7 @@ const openLink = (signal, packet, fail) =>
   openMovesenseBle({ bluetooth, signal }, packet, fail);
 ```
 
-BLE service `34802252-7185-4d5d-b431-630e7050e8f0` contains write `34800001-…` and notify `34800002-…`. Commands use write-with-response. Default **20-byte ATT value limit** fits a baseline MTU23 connection; larger paths/logger configurations must fit a verified negotiated MTU. The optional `maxWriteBytes` is ATT MTU minus3, bounded20..512. Native `bluetooth.getMtu(deviceId)` may provide the negotiated value; Web Bluetooth does not offer a general negotiated-MTU getter. Do not raise it from an assumed device capability alone. Commands are never split into an invented protocol. Capacitor initialization/permissions and platform pairing remain app responsibilities. [Capacitor guide](CAPACITOR-BLE.md).
+BLE service `34802252-7185-4d5d-b431-630e7050e8f0` contains write `34800001-…` and notify `34800002-…`. Commands use write-with-response. Default **20-byte ATT value limit** fits a baseline MTU23 connection; larger paths/logger configurations must fit a verified negotiated MTU. The optional `maxWriteBytes` is ATT MTU minus3, bounded 20..512. Native `bluetooth.getMtu(deviceId)` may provide the negotiated value; Web Bluetooth does not offer a general negotiated-MTU getter. Do not raise it from an assumed device capability alone. Commands are never split into an invented protocol. Capacitor initialization/permissions and platform pairing remain app responsibilities. [Capacitor guide](CAPACITOR-BLE.md).
 
 Web Bluetooth itself is generally a main-thread API. The GSP coordinator/decoders have no DOM imports; a host can run them with a notification-preserving native GATT adapter in a Node worker, or send owned payloads to a decoding worker. `MovesenseStream.decode` may return a promise, permitting the host's bounded worker decoder. Do not transfer/detach a retained `reading.payload`/native buffer; transfer a copy or the new buffers from `movesenseReadingToSignalBlock`. The actual-worker test runs synthetic acquisition, decode and filtering together. It does not prove worker availability for browser Bluetooth or a physical Android radio.
 
@@ -83,18 +105,18 @@ For HTTP/socket applications, pin `source`, `expectedSerial` and `openLink` in a
 
 | Stream factory | Native generated SBEM shape | Unit/layout |
 | --- | --- | --- |
-| `ecg(rate,{samples,unit:'counts'})` | `{Timestamp,Samples:Int32Array}` | uint32 relative-ms timestamp, then signed32 counts; no ADC scaling guessed |
+| `ecg(rate,{samples,unit:'counts'})` | `{Timestamp,Samples:Int32Array}` | uint32 relative-ms timestamp, then signed 32 counts; no ADC scaling guessed |
 | `ecg(rate,{samples,unit:'mV'})` | `{Timestamp,Samples:Float32Array}` | native millivolt resource; no count conversion added |
 | `motion(kind,rate,{samples})` | `{Timestamp,ArrayAcc?,ArrayGyro?,ArrayMagn?}`; each present row is `{x,y,z}` | Acc m/s²; Gyro deg/s; Magn microtesla; grouped arrays, not sample-interleaved sensor groups |
 | `heartRate({rrCount})` | `{average,rrData:Uint16Array}` | native average bpm; zero remains vendor-invalid; RR milliseconds, no HRV statistic inferred |
 | `temperature()` | `{Measurement,Timestamp}` | float32 kelvin then uint32 relative-ms; generated order differs from YAML property order |
 | `movesenseStream({path,frameBytes,decode,signal?})` | Concrete custom decoder's exact type | Explicit firmware extension, with optional owned dense conversion |
 
-Motion kinds are `accelerometer`, `gyroscope`, `magnetometer`, `imu6` (Acc+Gyro), `imu6m` (Acc+Magn) and `imu9` (all3). Rates are positive integer resource paths, with support determined by the chosen firmware. No hidden filter/config write is used to obtain a requested rate. Conflicting simultaneous acquisition settings remain device constraints.
+Motion kinds are `accelerometer`, `gyroscope`, `magnetometer`, `imu6` (Acc+Gyro), `imu6m` (Acc+Magn) and `imu9` (all 3). Rates are positive integer resource paths, with support determined by the chosen firmware. No hidden filter/config write is used to obtain a requested rate. Conflicting simultaneous acquisition settings remain device constraints.
 
 The HR `rrCount` is an exact frame contract. Native RR arrays can vary; a fixed-count contract must not be presented as a universal parser for every burst. If firmware emits variable-sized GSP frames, provide its verified framing adapter or use the existing standard [heart-rate BLE route](STANDARD-BLE.md) when that firmware exposes it. This implementation rejects incompatible lengths instead of swallowing bytes. It does not implement every third-party Movesense custom GATT firmware.
 
-Live GSP data is generated SBEM value content, **not a complete SBEM file** and not the GET object's array-count encoding. Required `frameBytes` permits deterministic assembly across DATA and DATA_PART2 for each subscription reference. At most2 notification parts are accepted, matching this GSPv1 contract. Orphan/oversized/replaced/missing continuations fail closed. No padding removal, frame-length guess, checksum invention or silent resynchronization is performed.
+Live GSP data is generated SBEM value content, **not a complete SBEM file** and not the GET object's array-count encoding. Required `frameBytes` permits deterministic assembly across DATA and DATA_PART2 for each subscription reference. At most 2 notification parts are accepted, matching this GSPv1 contract. Orphan/oversized/replaced/missing continuations fail closed. No padding removal, frame-length guess, checksum invention or silent resynchronization is performed.
 
 GSP notifications have **no sample sequence/checksum**. Complete notification/frame loss can be invisible; `raw.sequence` counts received frames and cannot prove loss-free acquisition. `receivedTimeMs` is host receipt of the final part. Native uint32 relative timestamps are not automatically unwrapped across reset/wrap, aligned across devices or converted to UTC. The separate Time/Detailed mapping is retained as evidence, not used to overwrite timestamps.
 
@@ -107,10 +129,10 @@ GSP notifications have **no sample sequence/checksum**. Complete notification/fr
 - ECG capabilities/rates/array size/available filters.
 - Accelerometer, gyroscope, magnetometer and IMU capabilities plus native current configs.
 - Heart-rate/temperature limits and accuracy.
-- DataLogger state, exact signed64 UTC microseconds and Time/Detailed clock metadata.
+- DataLogger state, exact signed 64 UTC microseconds and Time/Detailed clock metadata.
 - Logbook directory entries with exact unsigned 64 `Size`.
 
-`helloResponse` retains the original HELLO packet beside parsed `hello`; its status200 is synthetic because this exceptional wire reply has no status word. A subscription retains its full initial command ACK as `subscription.response`, and unsubscribe returns its own full reply. Error replies keep native status and bytes; payloads are not included in automatic console logs.
+`helloResponse` retains the original HELLO packet beside parsed `hello`; its status 200 is synthetic because this exceptional wire reply has no status word. A subscription retains its full initial command ACK as `subscription.response`, and unsubscribe returns its own full reply. Error replies keep native status and bytes; payloads are not included in automatic console logs.
 
 `getRaw(path)` retains status and original bytes for diagnostics or a firmware-specific resource without claiming a schema. Typed `get` rejects non-2xx with `MovesenseError.status` and its original error response `packet`. GET response encoding follows resource YAML property order, little-endian numeric types and uint8 array lengths. `movesenseResource(path,schema)` uses a small object tree of numeric primitives, ordered fields and arrays; int64/uint64 return **bigint**, including beyond Number's safe range. Unknown string/nullable/optional encodings are not guessed. For example, ECG Config permits null filters and is intentionally not assigned a speculative numeric GET decoder. Incompatible optional-field versions should use `getRaw` plus an audited decoder.
 
@@ -128,14 +150,14 @@ const custom = await native.get(
 );
 ```
 
-The export also provides **122 expected DTOs**, `MovesenseExpectedRequests` and `MovesenseExpectedResponses` for **180 published method/path operations** across31 official API files, with field/operation JSDoc and no unresolved model references. These cover the broader native resource specifications, including low-level config/diagnostic/comm/logbook/peripheral operations. They do **not** turn every Whiteboard/MDS operation into a supported GSP command. Expected64-bit fields use bigint; a future MDS JSON bridge needs an explicit lossless JSON boundary rather than ordinary JSON parsing that rounds those words. Native unsupported statuses, unknown raw bytes and access/firmware restrictions remain visible.
+The export also provides **122 expected DTOs**, `MovesenseExpectedRequests` and `MovesenseExpectedResponses` for **180 published method/path operations** across 31 official API files, with field/operation JSDoc and no unresolved model references. These cover the broader native resource specifications, including low-level config/diagnostic/comm/logbook/peripheral operations. They do **not** turn every Whiteboard/MDS operation into a supported GSP command. Expected64-bit fields use bigint; a future MDS JSON bridge needs an explicit lossless JSON boundary rather than ordinary JSON parsing that rounds those words. Native unsupported statuses, unknown raw bytes and access/firmware restrictions remain visible.
 
 ## Explicit controls and log download
 
 | Native method | GSP command | Behavior |
 | --- | --- | --- |
 | Setup HELLO | 0 | Verify protocol and serial; retain product/DFU/app/version/extra strings |
-| `subscribe(stream)` | 1 | Up to4 explicit subscriptions; no implicit recording |
+| `subscribe(stream)` | 1 | Up to 4 explicit subscriptions; no implicit recording |
 | `subscription.unsubscribe()` | 2 | Reuse that subscription reference; retain native status/raw ACK |
 | `fetchLog(id,{maxBytes?,timeoutMs?,expectedBytes?})` | 3 | Exclusive offset-checked raw download, preserving original packets |
 | `get` / `getRaw` | 4 | One explicit read; no polling, pagination or method substitution |
@@ -145,9 +167,9 @@ The export also provides **122 expected DTOs**, `MovesenseExpectedRequests` and 
 | `setUtcTime(bigint)` | 8 | Exact unsigned 64 microseconds, no automatic clock update |
 | `setLoggerState(2|3)` | 9 | Explicit ready/recording state; disconnect does not stop independent recording |
 
-`fetchLog` requires no live subscriptions/control request. File offsets start at0 and must be contiguous. Optional `expectedBytes` (bigint from the directory) verifies final size. Duplicate data, gaps, native error sentinel `0xFFFFFFFF`, byte/packet limits or missing end marker fail; no timeout is treated as successful completion. Repeated identical empty end markers are tolerated. A successful result is `{logId,bytes,packets,complete:true}`: transport completion/offset checks, **not a checksum or clinical validity guarantee**.
+`fetchLog` requires no live subscriptions/control request. File offsets start at 0 and must be contiguous. Optional `expectedBytes` (bigint from the directory) verifies final size. Duplicate data, gaps, native error sentinel `0xFFFFFFFF`, byte/packet limits or missing end marker fail; no timeout is treated as successful completion. Repeated identical empty end markers are tolerated. A successful result is `{logId,bytes,packets,complete:true}`: transport completion/offset checks, **not a checksum or clinical validity guarantee**.
 
-The SBEM bytes may be compressed and non-Flash variants may omit descriptors. They are retained unchanged. The file reader below accepts supported native logs and separately supplied matching descriptors. The GSP route does not call the native MDS Logbook proxy, exhaust directory pagination or obtain missing descriptors by guessing a GET byte-stream continuation contract. Downloads are not persisted unless the host explicitly stores them. Offset32 transport and configured byte limits remain separate from directory Size64.
+The SBEM bytes may be compressed and non-Flash variants may omit descriptors. They are retained unchanged. The file reader below accepts supported native logs and separately supplied matching descriptors. The GSP route does not call the native MDS Logbook proxy, exhaust directory pagination or obtain missing descriptors by guessing a GET byte-stream continuation contract. Downloads are not persisted unless the host explicitly stores them. Offset 32 transport and configured byte limits remain separate from directory Size64.
 
 ## Stored SBEM and compressed logs
 
@@ -177,7 +199,7 @@ The reader supports little-endian bool, signed/unsigned 8/16/32/64-bit integers,
 
 `<FRM>...nillable=...` is checked against the stored primitive before scaling, including float32-rounded sentinels. Native null returns `value:null` and `validity:'native-null'`; NaN/Infinity remain visible with `nonfinite`. `<MOD>` decode expressions support identity or one numeric `x + - * / constant` operation; the encoder expression after the first comma is retained without execution. For example, native int16 ECG `x*0.001,...` retains integer counts in `rawValue` and reports the decoded value in `value`. Unsupported expressions retain raw values and report `unsupported-conversion` with no interpreted value. Scaling 64-bit integers through an imprecise Number is not performed. No modifier is evaluated with `eval` or a generated function. The public reference converter evaluates modifier text; use it for the **pinned trusted vendor fixtures only** during development.
 
-Limits are combined 16MiB input (maximum 256MiB), 1MiB per chunk (maximum 16MiB), 1,000,000 chunks, 4096 unique descriptors, 2MiB unique descriptor payloads, 4096 expanded fields and group depth 32 by default. Overrides are explicitly bounded in `MovesenseLogOptions`. The compiled group cache retains at most `maxFields` descriptor references across groups. Memory includes caller-owned input, one owned yielded chunk, descriptor text/group tables and bounded expanded fields; retaining yielded entries is the caller's policy. Input is borrowed and must stay unchanged until iteration ends. Output byte arrays are copied even for Node Buffer inputs. Abort is checked between chunks/group nodes/fields. Early iterator return releases parser state but does not certify the unread file tail. No checksum, loss-free collection, clock continuity or clinical validity is inferred.
+Limits are combined 16 MiB input (maximum 256 MiB), 1 MiB per chunk (maximum 16 MiB), 1,000,000 chunks, 4096 unique descriptors, 2 MiB unique descriptor payloads, 4096 expanded fields and group depth 32 by default. Overrides are explicitly bounded in `MovesenseLogOptions`. The compiled group cache retains at most `maxFields` descriptor references across groups. Memory includes caller-owned input, one owned yielded chunk, descriptor text/group tables and bounded expanded fields; retaining yielded entries is the caller's policy. Input is borrowed and must stay unchanged until iteration ends. Output byte arrays are copied even for Node Buffer inputs. Abort is checked between chunks/group nodes/fields. Early iterator return releases parser state but does not certify the unread file tail. No checksum, loss-free collection, clock continuity or clinical validity is inferred.
 
 For a **verified Heatshrink bitstream**, decode first with the actual firmware parameters:
 
@@ -205,15 +227,15 @@ The optional native **MDS/Whiteboard transport**, its ByteStream continuation, p
 
 ## Lifecycle, memory and failure limits
 
-One command may be outstanding; another gets `busy` rather than joining a queue. References are nonzero and **never reused within a connection** except for that stream's unsubscribe, preventing a late response being attached to a new operation. The finite budget is255 allocated references (HELLO uses1); continuous subscriptions do not allocate per sample. After exhaustion, disconnect and explicitly create a fresh session. No hidden reconnect or automatic retry can duplicate a mutating command.
+One command may be outstanding; another gets `busy` rather than joining a queue. References are nonzero and **never reused within a connection** except for that stream's unsubscribe, preventing a late response being attached to a new operation. The finite budget is 255 allocated references (HELLO uses 1); continuous subscriptions do not allocate per sample. After exhaustion, disconnect and explicitly create a fresh session. No hidden reconnect or automatic retry can duplicate a mutating command.
 
-Defaults: whole command/setup/decoder/callback deadline10s, partial-frame deadline2s, at most4 pending readings/1MiB retained raw budget, notification maximum512 bytes. Each of at most4 partial frames is separately bounded64KiB. Buffer limits include in-flight callbacks/early unacknowledged readings; overflow visibly closes instead of dropping old data. Slow callbacks must not hold producer acknowledgment indefinitely. Stats contain counts only. No timers or round-trip requests are added per sample; deadlines operate on commands, fragmented frames or in-flight blocks. Worker decoding is serialized so it cannot create an unbounded task queue.
+Defaults: whole command/setup/decoder/callback deadline10s, partial-frame deadline2s, at most 4 pending readings/1 MiB retained raw budget, notification maximum 512 bytes. Each of at most 4 partial frames is separately bounded 64 KiB. Buffer limits include in-flight callbacks/early unacknowledged readings; overflow visibly closes instead of dropping old data. Slow callbacks must not hold producer acknowledgment indefinitely. Stats contain counts only. No timers or round-trip requests are added per sample; deadlines operate on commands, fragmented frames or in-flight blocks. Worker decoding is serialized so it cannot create an unbounded task queue.
 
 The byte budget counts retained wire payloads/packets plus fixed envelope overhead. Decoded typed arrays/vector objects add memory, and a host-supplied custom decoder owns its own allocation policy; the reading-count limit still applies. This is not a claim that arbitrary custom output consumes only its wire size.
 
-Log defaults: maximum 16MiB file content, total60s deadline, at most65,536 retained packets; bounded overrides permit up to256MiB/300s subject to the packet bound. Retaining raw packets, chunk buffers and the returned file can require roughly3x file size plus packet/object overhead; this is a bounded download, not a constant-memory disk sink. Choose smaller budgets for a phone. No partial success/resume claim is made when a transfer is interrupted.
+Log defaults: maximum 16 MiB file content, total60s deadline, at most 65,536 retained packets; bounded overrides permit up to 256 MiB/300s subject to the packet bound. Retaining raw packets, chunk buffers and the returned file can require roughly 3x file size plus packet/object overhead; this is a bounded download, not a constant-memory disk sink. Choose smaller budgets for a phone. No partial success/resume claim is made when a transfer is interrupted.
 
-Normal low-level `close()` attempts unsubscribe (at most2s each), then notification/link release (at most2s), returning `{forced,unsubscribed,linkClosed}`. Abort/interrupted commands/downloads use forced disconnect and fence late work. Common getters retain unsubscribe evidence in `api.lastStopResult`; common disconnect/cancellation can take the forced path. Capture `const native=chest.api.connection()` before disconnect to inspect its `lastCloseReport` afterward. That common wrapper's `close()` returns void; low-level `connectMovesense().close()` returns the report directly. Transport cleanup does not certify that independent offline DataLogger recording has stopped. Uncertain native GATT cleanup is quarantined; disposed link objects are never reused. A native call that ignores cancellation may require host worker/process termination.
+Normal low-level `close()` attempts unsubscribe (at most 2s each), then notification/link release (at most 2s), returning `{forced,unsubscribed,linkClosed}`. Abort/interrupted commands/downloads use forced disconnect and fence late work. Common getters retain unsubscribe evidence in `api.lastStopResult`; common disconnect/cancellation can take the forced path. Capture `const native=chest.api.connection()` before disconnect to inspect its `lastCloseReport` afterward. That common wrapper's `close()` returns void; low-level `connectMovesense().close()` returns the report directly. Transport cleanup does not certify that independent offline DataLogger recording has stopped. Uncertain native GATT cleanup is quarantined; disposed link objects are never reused. A native call that ignores cancellation may require host worker/process termination.
 
 ## Validation and reference audit
 

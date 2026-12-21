@@ -1,21 +1,45 @@
 # Read and record a stream
 
+<!-- guide navigation -->
+[All guides](../README.md) · [Drivers](../../src/integrations/README.md) · [Examples](../../examples/README.md) · [API reference](API.md)
+
+<details>
+<summary>On this page</summary>
+
+- [Connect a device](#connect-a-device)
+- [Show each reading](#show-each-reading)
+- [Handle errors and stops](#handle-errors-and-stops)
+- [Wait for a batch](#wait-for-a-batch)
+- [Collect samples in batches](#collect-samples-in-batches)
+- [Read without opening another device stream](#read-without-opening-another-device-stream)
+- [Choose what to record](#choose-what-to-record)
+- [Compare signals with different sample rates](#compare-signals-with-different-sample-rates)
+- [Stop and check the result](#stop-and-check-the-result)
+- [Estimate memory](#estimate-memory)
+
+</details>
+<!-- end guide navigation -->
+
+Use `subscribe` to show a number as each reading arrives. Use `record` to keep recent samples in memory. To keep them after the app closes, save the batches to your own file or database.
+
+[Try the offline example](../../examples/README.md#try-it-offline) · [Connect a strap](#connect-a-device) · [Stop recording](#stop-and-check-the-result)
+
 | What you need | Use |
 | --- | --- |
-| Every decoded reading, including events and raw data | [subscribe](#show-each-reading) |
+| Show each update or handle an event | [subscribe](#show-each-reading) |
 | Wait for the next group of samples | [await recording.getBatch()](#wait-for-a-batch) |
 | A callback every 100 samples, a chart, or a rolling history | [record](#collect-samples-in-batches) |
-| Your own read loop and driver options | [stream](DEVICE-ACCESS.md) |
+| Your own read loop and driver options | [stream](API.md#read-a-stream-yourself) |
 | A specific field or a custom clock | [select](#choose-what-to-record) |
 | Several signals with different timing | [One buffer per signal](#compare-signals-with-different-sample-rates) |
 
-Use `(await device.capabilities()).stream` to see which metrics the driver can stream.
+Use `device.capabilities().stream` locally or `(await device.capabilities()).stream` on a remote device.
 This works with [local and remote devices](../start/RECIPES.md). A service that only offers
 history queries still uses its getters. You can copy the results into a buffer yourself.
 
 ## Connect a device
 
-Call this function from a Connect button in a browser with Web Bluetooth.
+Call this function from a Connect button in a browser with [Web Bluetooth](https://developer.mozilla.org/en-US/docs/Web/API/Web_Bluetooth_API).
 Pass the signed-in user's ID. Choose one subscription or recording example
 at a time. Some drivers allow only one reader.
 
@@ -47,7 +71,7 @@ const live = strap.subscribe('heartRate', (measurement) => {
 
 Already have a function? Use `const live = strap.subscribe('heartRate', showHeartRate)`.
 Return `false` from the function to stop, or call `await live.stop()` from a Stop button.
-The next read waits for your function to finish.
+The next read waits for your function to finish. When finished, close the connection with `await health.close()`.
 
 ## Handle errors and stops
 
@@ -78,7 +102,7 @@ Use `subscribe` for text, events, 64-bit integers or packets you want to keep in
 
 ## Wait for a batch
 
-Call `getBatch(10)` to wait for ten samples per channel. The next call starts
+Here `batchSize: 10` makes `getBatch()` wait for ten samples per channel. The next call starts
 at the first unread sample. You can change the size each time.
 
 ```js
@@ -99,6 +123,8 @@ try {
   await health.close();
 }
 ```
+
+### Collect samples from two devices
 
 For two connected devices, start both recordings before waiting. Each one
 keeps its own buffer, timestamps and sample rate.
@@ -251,9 +277,7 @@ const eeg = file.record('eeg', {
       clockId: record.clockId,
       startTimeMs: record.onsetSeconds * 1000,
       sampleRateHz: channel.signal.sampleRateHz,
-      channels: [
-        { key: 'eeg', unit: 'count', values: channel.digital },
-      ],
+      channels: [{ key: 'eeg', unit: 'count', values: channel.digital }],
     };
   },
 });

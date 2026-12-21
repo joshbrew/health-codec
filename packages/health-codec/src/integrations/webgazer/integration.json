@@ -5,6 +5,9 @@
   "kind": "integration",
   "guide": "../../../docs/motion/WEBGAZER.md",
   "quickStart": {"task":"Estimate where someone is looking on a screen","needs":"Use a browser camera, load WebGazer and calibrate the gaze estimate for the user."},
+  "resources": {
+    "WebGazer package": "https://www.npmjs.com/package/webgazer/v/3.5.3"
+  },
   "routes": [
     {
       "kind": "native",

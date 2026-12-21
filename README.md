@@ -9,6 +9,7 @@
   <a href="packages/health-codec/src/integrations/README.md"><strong>Find a driver</strong></a> &nbsp;·&nbsp;
   <a href="packages/health-codec/docs/start/QUICKSTART.md"><strong>Quick start</strong></a> &nbsp;·&nbsp;
   <a href="packages/health-codec/examples/README.md">Application examples</a> &nbsp;·&nbsp;
+  <a href="packages/health-codec/docs/api/API.md">API reference</a> &nbsp;·&nbsp;
   <a href="packages/health-codec/docs/README.md">All guides</a> &nbsp;·&nbsp;
   <a href="#how-it-works">How it works</a> &nbsp;·&nbsp;
   <a href="packages/README.md">Packages</a> &nbsp;·&nbsp;
@@ -24,6 +25,8 @@
   <a href="packages/health-codec/docs/start/RECIPES.md#recording-workers-and-finite-playback"><img src="packages/health-codec/assets/icons/recording-files.svg" width="30" alt="Recording playback"></a> &nbsp;
   <a href="packages/health-codec/docs/start/RECIPES.md#filters-processing-workers-and-charting"><img src="packages/health-codec/assets/icons/gpu-chart.svg" width="30" alt="Filters and charts"></a>
 </p>
+
+**First run** · [Read three heart rate samples offline](packages/health-codec/docs/start/QUICKSTART.md) with [Node.js](https://nodejs.org/en/download). For hardware, open a driver to find the install command, external resources and examples.
 
 ## Drivers
 
@@ -46,7 +49,7 @@ See [one EEG recorder with three different inputs](packages/health-codec/example
 
 ### Show live heart rate
 
-In a browser with Web Bluetooth, call `connectStrap(userId)` from a Connect button. The browser asks you to choose a strap.
+In a browser with [Web Bluetooth](https://developer.mozilla.org/en-US/docs/Web/API/Web_Bluetooth_API), call `connectStrap(userId)` from a Connect button. The browser asks you to choose a strap.
 
 ```js
 import { createHealthApi } from 'health-codec/api';

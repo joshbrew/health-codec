@@ -5,6 +5,9 @@
   "kind": "integration",
   "guide": "../../../docs/files/SNIRF.md",
   "quickStart": {"task":"Read optical measurements and channel information from a recording","needs":"Open a supported SNIRF file and choose the optical channels for the session."},
+  "resources": {
+    "SNIRF specification": "https://github.com/fNIRS/snirf/blob/v1.1/snirf_specification.md"
+  },
   "routes": [
     {
       "kind": "file",

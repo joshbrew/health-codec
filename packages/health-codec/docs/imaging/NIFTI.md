@@ -1,5 +1,23 @@
 # NIfTI MRI and multidimensional files
 
+<!-- guide navigation -->
+[All guides](../README.md) · [Drivers](../../src/integrations/README.md) · [Examples](../../examples/README.md) · [API reference](../api/API.md)
+
+**Driver setup** · [NIfTI MRI and multidimensional files](../../src/integrations/nifti/README.md)
+
+**External resources** · [NIfTI reference library](https://github.com/NIFTI-Imaging/nifti_clib)
+
+<details>
+<summary>On this page</summary>
+
+- [Browser and direct file access](#browser-and-direct-file-access)
+- [Native shapes and interpretation](#native-shapes-and-interpretation)
+- [Bounds, compression and lifecycle](#bounds-compression-and-lifecycle)
+- [Evidence and remaining work](#evidence-and-remaining-work)
+
+</details>
+<!-- end guide navigation -->
+
 `health-codec/files/nifti` is an independent, dependency-free read-only NIfTI-1/2 reader. `health-codec-node/nifti` adds an owned file worker using Node built-ins. These are file formats, not scanner drivers: a dataset can contain anatomical images, fMRI, statistical maps, vectors, complex values or other producer-defined data. The intent and native metadata remain authoritative.
 
 ```js
@@ -68,11 +86,11 @@ Fixed text fields stop at the first NUL and map bytes one-to-one to code points;
 | 2,256 | Uint8Array, Int8Array |
 | 4,512 | Int16Array, Uint16Array |
 | 8,768 | Int32Array, Uint32Array |
-| 16,64 | Float32Array, Float64Array |
-| 32,1792 | Complex64 Float32Array / Complex128 Float64Array; two components per voxel |
-| 128,2304 | RGB24 / RGBA32 Uint8Array; three/four components per voxel |
-| 1024,1280 | BigInt64Array / BigUint64Array, with no precision loss |
-| 1536,2048 | Float128 / Complex256 raw byte access; `niftiValues` throws `unsupported` because JS has no portable binary128 typed array |
+| 16, 64 | Float32Array, Float64Array |
+| 32, 1792 | Complex64 Float32Array / Complex128 Float64Array; two components per voxel |
+| 128, 2304 | RGB24 / RGBA32 Uint8Array; three/four components per voxel |
+| 1024, 1280 | BigInt64Array / BigUint64Array, with no precision loss |
+| 1536, 2048 | Float128 / Complex256 raw byte access; `niftiValues` throws `unsupported` because JS has no portable binary128 typed array |
 
 Obsolete packed-binary code 1, unknown datatypes, inconsistent bitpix and Analyze 7.5 headers are rejected. Intent/transform/slice/unit numeric codes are preserved without requiring a closed enumeration. Typed copies swap component bytes only when necessary, preserving NaN payload bits and signed zero. Complex values are not replaced by magnitudes or phases.
 

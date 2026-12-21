@@ -1,27 +1,31 @@
 # ProComp / BioGraph final selected-route audit
 
+<!-- guide navigation -->
+[All guides](../README.md) · [Drivers](../../src/integrations/README.md) · [Examples](../../examples/README.md) · [API reference](../api/API.md)
+<!-- end guide navigation -->
+
 The selected BioGraph export baseline is **3/3 complete**: independent core/browser reader, Node file/worker gateway and final source/resource audit. The overall ProComp target remains **partial/access-gated** because live TTLAPI/Connection Server acquisition is not implemented. Continue to HeartMath; do not count historical declarations as working native-device support.
 
 Supported entry points remain `health-codec/files/biograph` and `health-codec-node/procomp/biograph`. The [usage/format guide](PROCOMP-BIOGRAPH.md) specifies exact accepted data, typed getters and original/raw access. [Final evidence](../../evidence/audits/procomp-final-audit.json) links the earlier proofs without inflating their counts. No additional response format, SDK/backend, native library download, hardware command or alias was introduced.
 
 ## Historical native contract: what is actually available
 
-The pinned [Core_MPlusM source](https://github.com/opendragon/Core_MPlusM/tree/c82bb00761551a86abe50c86e0df1f247704c848/ProComp2/ProComp2InputService) contains generated Win32 COM declarations from March2006 and inline wrappers. [The machine-readable inventory](../../evidence/reports/procomp-native-contract.json) records all249 own raw `HRESULT` declarations,15dispatch event declarations,19enum groups/177members and4coclasses across9interfaces, with source lines and declaration hashes. It is an audit of historical declarations, **not a runtime binding or a public device type**. Prefixes such as `get_` classify spelling only, not side effects or safety.
+The pinned [Core_MPlusM source](https://github.com/opendragon/Core_MPlusM/tree/c82bb00761551a86abe50c86e0df1f247704c848/ProComp2/ProComp2InputService) contains generated Win32 COM declarations from March 2006 and inline wrappers. [The machine-readable inventory](../../evidence/reports/procomp-native-contract.json) records all 249 own raw `HRESULT` declarations, 15dispatch event declarations, 19enum groups/177members and 4coclasses across 9interfaces, with source lines and declaration hashes. It is an audit of historical declarations, **not a runtime binding or a public device type**. Prefixes such as `get_` classify spelling only, not side effects or safety.
 
 | Historical interface | Own raw declarations | Boundary |
 | --- | --- | --- |
 | `ITTLLiveText` | 19 | Text descriptions of enums; not sensor acquisition |
 | `ITTLChannel` | 42 | Native channel identity/type/unit/rate, bulk reads, event horizon and configuration |
 | `ITTLLive` | 91 | Discovery/open/close/channel setup, bulk acquisition, status/configuration/recording/playback |
-| `ITTLLive2` | 45 | Adds clock/master/gap/synchronization/protocol and typed channel/encoder access;136effective raw members through `ITTLLive` |
+| `ITTLLive2` | 45 | Adds clock/master/gap/synchronization/protocol and typed channel/encoder access; 136effective raw members through `ITTLLive` |
 | `ITTLEncoder` | 52 | Encoder identity/status/battery/time/playback/recording/events/synchronization |
-| Four dispatch-event interfaces | 0 raw;15events |13live and2internal event declarations; channel/encoder event interfaces are empty in this snapshot |
+| Four dispatch-event interfaces | 0 raw; 15 events | 13 live and 2internal event declarations; channel/encoder event interfaces are empty in this snapshot |
 
 Counts exclude inherited `IUnknown`/`IDispatch` members and do not count generated convenience wrappers a second time. Enum aliases are source members, not distinct supported device models. No inference of current API coverage comes from these counts.
 
 The [adapter repository license](https://github.com/opendragon/Core_MPlusM/blob/c82bb00761551a86abe50c86e0df1f247704c848/LICENSE.md) permits redistribution of that project under its conditions. This audit does not treat that as proof of independent vendor-DLL redistribution rights or a current vendor runtime agreement. The source inventory stores identifiers/hashes rather than copying generated SDK implementation or installing the bundled DLL. Both license records were inspected and hashed alongside the source evidence.
 
-On2026-10-31, a read-only check found no `TTLLive` InprocServer registration for the historical CLSID in either32-bit or64-bit registry view on this machine. COM was never instantiated. This establishes local registration absence only; it does not prove that no unregistered runtime exists elsewhere or that other installations lack it.
+On 2026-10-31, a read-only check found no `TTLLive` InprocServer registration for the historical CLSID in either32-bit or 64-bit registry view on this machine. COM was never instantiated. This establishes local registration absence only; it does not prove that no unregistered runtime exists elsewhere or that other installations lack it.
 
 ## Live routes and controls: explicit dispositions
 
@@ -46,8 +50,8 @@ A future native implementation should use a host-supplied exact SDK/runtime in a
 
 The accepted nine-line/two-column UTF-8 channel/interval layout is pinned to the [PsPM importer source](https://github.com/bachlab/PsPM/blob/1739a7472e3284f58680f4401f340bdd3724a9c1/src/pspm_get_biograph.m), not a claimed current BioGraph-version handshake. Units, physiological meaning and rate are explicit host assertions; original cells/header bytes remain authoritative. Long numeric strings can round in JavaScript `Number` projections, and are retained exactly in raw cells. A new precision regression verifies this boundary.
 
-The range-reader resource regression uses10000synthetic rows, reads only5rows through64-byte ranges (under1024bytes total I/O), then disconnects and verifies no further range requests and one acknowledged close. This demonstrates demand-driven bounded access for that configuration, not a throughput or general RAM benchmark. The parser/Node owner retain no growing history, background poller or automatic restart. Existing finite cursor/abort/deadline/late-open/forced-close semantics remain unchanged.
+The range-reader resource regression uses 10000 synthetic rows, reads only 5 rows through64-byte ranges (under1024 bytes total I/O), then disconnects and verifies no further range requests and one acknowledged close. This demonstrates demand-driven bounded access for that configuration, not a throughput or general RAM benchmark. The parser/Node owner retain no growing history, background poller or automatic restart. Existing finite cursor/abort/deadline/late-open/forced-close semantics remain unchanged.
 
 Other header lengths/encodings, one-column IBI, vendor database files, current model/firmware/export fixtures, real sensor units/clocks/loss and sustained acquisition acceptance remain explicit follow-ups. Header text containing a vendor name is not hardware provenance. No clinical interpretation or proprietary processing is implemented.
 
-The final scope checks build on the earlier actual browser-worker, Node authenticated-worker HTTP, typed business hook and offline two-package evidence. Only the focused17core export checks and source/inventory audit are newly run for this final increment; earlier Node/browser/offline proofs remain identified as historical. Physical/current-runtime/device acceptance stays priority1,last.
+The final scope checks build on the earlier actual browser-worker, Node authenticated-worker HTTP, typed business hook and offline two-package evidence. Only the focused17core export checks and source/inventory audit are newly run for this final increment; earlier Node/browser/offline proofs remain identified as historical. Physical/current-runtime/device acceptance stays priority 1, last.

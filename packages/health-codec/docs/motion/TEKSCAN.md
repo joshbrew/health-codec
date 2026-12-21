@@ -1,5 +1,22 @@
 # Tekscan movie exports: selected baseline 3/3
 
+<!-- guide navigation -->
+[All guides](../README.md) · [Drivers](../../src/integrations/README.md) · [Examples](../../examples/README.md) · [API reference](../api/API.md)
+
+<details>
+<summary>On this page</summary>
+
+- [Compact Node workflow](#compact-node-workflow)
+- [Browser and custom connectors](#browser-and-custom-connectors)
+- [HTTP and socket applications](#http-and-socket-applications)
+- [Direct core reader](#direct-core-reader)
+- [Native data contract](#native-data-contract)
+- [Bounds and efficiency](#bounds-and-efficiency)
+- [Evidence and remaining routes](#evidence-and-remaining-routes)
+
+</details>
+<!-- end guide navigation -->
+
 `health-codec/files/tekscan` supplies the bounded native reader and typed common device factory. `health-codec-node/tekscan` adds host-pinned readonly file-worker setup. All three selected implementation steps are complete; overall vendor coverage remains partial/contract-gated. [Final model/runtime/resource audit](TEKSCAN-AUDIT.md); [final evidence](../../evidence/audits/tekscan-final-audit.json); historical [selected step 2/3](../../evidence/audits/tekscan-step2-audit.json) and [selected step 1/3](../../evidence/audits/tekscan-step1-audit.json).
 
 ## Compact Node workflow
@@ -42,7 +59,7 @@ Physical pressure is an explicit selection with an exact native-unit fence. `pre
 
 `.api.connection()` keeps the concrete native `read()`, `metadata()`, `source`, `stats()` and `close()` hints. Native `read()` returns null at EOF. `stats()` is a local snapshot of frame-read requests, the single pending slot and worker thread/exit state. Native methods share the same cursor as common getters; use one consumer. Returning a common iterator leaves the connection open for metadata/other explicit use; disconnect owns cleanup.
 
-The worker sends metadata once, then only frame/done responses. Structured clone preserves strings, BigInts, NaN/Infinity and negative zero without JSON number conversion. It necessarily crosses a worker copy boundary; the pressure projection adds no matrix copy or frame history. One operation may be pending, with no background frame reads or per-frame workers. Parent whole-operation deadline defaults to30s (range1..300000ms), independently of parser source-read deadlines. Close defaults to2s (range1..30000ms); align application/server deadlines with the selected bounds.
+The worker sends metadata once, then only frame/done responses. Structured clone preserves strings, BigInts, NaN/Infinity and negative zero without JSON number conversion. It necessarily crosses a worker copy boundary; the pressure projection adds no matrix copy or frame history. One operation may be pending, with no background frame reads or per-frame workers. Parent whole-operation deadline defaults to 30s (range1..300000 ms), independently of parser source-read deadlines. Close defaults to 2s (range1..30000 ms); align application/server deadlines with the selected bounds.
 
 `lastCloseResult` distinguishes acknowledged readonly handle/parser closure plus worker exit (`forced:false`) from forced worker termination (`forced:true`). Both receipts report `workerExited:true`. Normal disconnect requests acknowledgment; aborts, active-read cancellation, deadlines and faults may force termination and await actual exit. The close budget bounds the acknowledgment attempt; teardown also waits for worker exit, not a guaranteed physical filesystem latency. `openTekscanMovieFile(options)` is the direct optional Node native opener when a common handle is unnecessary.
 
@@ -133,16 +150,16 @@ The direct core native connection exposes typed `source`, `metadata()`, `read()`
 
 ## Bounds and efficiency
 
-The shared UTF8 random-access line reader supplies file/line/chunk/deadline bounds and cancellation. Defaults:256MiB input,64KiB line/chunk,15s source-read deadline; configurable hard caps remain documented in the shared declarations. Tekscan adds64KiB header and8MiB normalized frame-content budgets,262144 cells/frame,1000000 declared frames and64 code units/token. Configurable hard caps are1MiB header,32MiB frame,1048576 cells,10000000 frames and4096 code units/token. Each dimension is at most4096; frame headers contain at most1024 lexical fields. Oversized lists reject before unconstrained splitting.
+The shared UTF8 random-access line reader supplies file/line/chunk/deadline bounds and cancellation. Defaults:256 MiB input, 64 KiB line/chunk, 15s source-read deadline; configurable hard caps remain documented in the shared declarations. Tekscan adds 64 KiB header and 8 MiB normalized frame-content budgets, 262144 cells/frame, 1000000 declared frames and 64 code units/token. Configurable hard caps are 1 MiB header, 32 MiB frame, 1048576 cells, 10000000 frames and 4096 code units/token. Each dimension is at most 4096; frame headers contain at most 1024 lexical fields. Oversized lists reject before unconstrained splitting.
 
 One matrix and one next-frame header are retained by the reader; no movie history, derived dense time series, filtering or per-cell workers are added. Header parsing may fetch one bounded byte chunk beyond the header, without parsing a waveform during setup. Blob/custom sources are read in bounded ranges. Uint8Array input is snapshotted once by the shared reader; use a Blob or custom range source for large recordings. These bounds describe owned parsing state, not total process RAM or physical throughput.
 
 ## Evidence and remaining routes
 
-The original vendor-authored F-Scan GO manual, document96-26-001 revision1.0/software10.0, shows movie header and matrix examples on printed pages31–32. It supports the field/layout audit; it is not a complete promise about every current FootVIEW export. The separately pinned pressuRe original reader and public fixtures establish two concrete observed layouts: FSCAN software6.33 (205 frames,60×21,KPa) and ISCAN software6.10I (309 frames,28×28,raw). Source pins and exact fixture hashes are in the audit. No R code was copied or executed; the new reader does not adopt that reader's status substitution, rotations, sensor removal or unit conversion.
+The original vendor-authored F-Scan GO manual, document96-26-001 revision1.0/software10.0, shows movie header and matrix examples on printed pages31–32. It supports the field/layout audit; it is not a complete promise about every current FootVIEW export. The separately pinned pressuRe original reader and public fixtures establish two concrete observed layouts: FSCAN software6.33 (205 frames, 60×21, KPa) and ISCAN software6.10I (309 frames, 28×28, raw). Source pins and exact fixture hashes are in the audit. No R code was copied or executed; the new reader does not adopt that reader's status substitution, rotations, sensor removal or unit conversion.
 
-Thirty focused checks pass:15 parser regressions,7 common/configuration checks and8 actual readonly-worker/HTTP/lifecycle checks. Strict core and Node consumers check expected inputs, output fields and concrete native hints. Both public fixtures still match the independent reference:514 frames and500556 cells. Browser Blob/module-worker and browser-to-authenticated-HTTP/file-worker proofs preserve native values and finite completion. An isolated offline core+Node installation exercises the actual worker with no optional backends or workspace links. Public fixtures remain development-only inputs and are not packaged. These are format/transport checks, not current vendor recording, calibration or physical-device acceptance.
+Thirty focused checks pass:15 parser regressions, 7 common/configuration checks and 8 actual readonly-worker/HTTP/lifecycle checks. Strict core and Node consumers check expected inputs, output fields and concrete native hints. Both public fixtures still match the independent reference:514 frames and 500556 cells. Browser Blob/module-worker and browser-to-authenticated-HTTP/file-worker proofs preserve native values and finite completion. An isolated offline core+Node installation exercises the actual worker with no optional backends or workspace links. Public fixtures remain development-only inputs and are not packaged. These are format/transport checks, not current vendor recording, calibration or physical-device acceptance.
 
-Live Pressure Mapping SDK, .FSX Data Reader Toolkit, raw device radio/USB, product-specific APIs and the research TPSS gRPC server remain separate contracts. The reviewed public vendor examples reference calibration/equilibration and potentially mutating methods; they were inspected only. A small research RPC that returns force summaries is not a native matrix stream and is not a substitute for an authenticated SDK contract. No vendor DLL, .NET runtime, SDK example or manual is executed, installed or redistributed here. Exact full declarations, supported versions, error/status, timing, calibration and lifecycle evidence are required before a direct binding. Physical/current vendor acceptance remains priority1,last.
+Live Pressure Mapping SDK, .FSX Data Reader Toolkit, raw device radio/USB, product-specific APIs and the research TPSS gRPC server remain separate contracts. The reviewed public vendor examples reference calibration/equilibration and potentially mutating methods; they were inspected only. A small research RPC that returns force summaries is not a native matrix stream and is not a substitute for an authenticated SDK contract. No vendor DLL, .NET runtime, SDK example or manual is executed, installed or redistributed here. Exact full declarations, supported versions, error/status, timing, calibration and lifecycle evidence are required before a direct binding. Physical/current vendor acceptance remains priority 1, last.
 
 Primary sources and original-author code are linked in [the machine source audit](../../evidence/audits/tekscan-step1-audit.json), included in the package so installed users retain those references.

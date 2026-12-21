@@ -5,6 +5,9 @@
   "kind": "integration",
   "guide": "../../../docs/haptics/HAPLY-SERVER.md",
   "quickStart": {"task":"Follow handle movement and device events","needs":"Start the Inverse service and select the device through the local socket connection."},
+  "resources": {
+    "Haply protocol": "https://docs.haply.co/specs/asyncapi/service_ws.yaml"
+  },
   "routes": [
     {
       "kind": "codec",

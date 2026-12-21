@@ -2,9 +2,11 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#health-records-and-fitness-services) · [API reference and types](#api-reference-and-types) · [Guide](../../../docs/health-services/CRONOMETER.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
+[All drivers](../README.md) / [Health records and fitness services](../README.md#health-records-and-fitness-services) · [Detailed guide](../../../docs/health-services/CRONOMETER.md) · [API reference and types](#api-reference-and-types)
 
 **Import food servings, nutrients and saved recipes.** Start with an exported CSV or recipe JSON file. Direct partner access requires approval.
+
+**External resources** · [Cronometer partner program](https://cronometer.com/blog/partner-with-us/) · [Cronometer Pro FAQ](https://cronometer.com/blog/cronometer-pro-faq/)
 
 <details>
 <summary>Supported formats and testing limits</summary>
@@ -12,6 +14,8 @@
 User-authorized CSV/recipe JSON imports
 
 Bounded staged import implemented. Partner cloud approval and actual export acceptance pending.
+
+[Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 </details>
 
@@ -184,3 +188,5 @@ type Stream = Awaited<ReturnType<typeof readCronometerCsvStream>>;
 type WorkerResultArgs = Parameters<typeof readCronometerCsvInWorker>;
 type WorkerResult = Awaited<ReturnType<typeof readCronometerCsvInWorker>>;
 ~~~
+
+[Back to Health records and fitness services](../README.md#health-records-and-fitness-services) · [Device API](../../../docs/api/API.md) · [All guides](../../../docs/README.md)

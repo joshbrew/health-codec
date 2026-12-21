@@ -5,6 +5,9 @@
   "kind": "integration",
   "guide": "../../../docs/environment/HOME-ASSISTANT.md",
   "quickStart": {"task":"Watch a sensor change or look up earlier readings","needs":"Connect to your Home Assistant server, authorize the app and select the entity IDs."},
+  "resources": {
+    "Home Assistant WebSocket API": "https://contributors.home-assistant.io/core/internals/websocket-api/"
+  },
   "routes": [
     {
       "kind": "native",

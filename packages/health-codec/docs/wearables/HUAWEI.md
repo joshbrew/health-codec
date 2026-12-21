@@ -1,5 +1,24 @@
 # Huawei Health Service Kit
 
+<!-- guide navigation -->
+[All guides](../README.md) · [Drivers](../../src/integrations/README.md) · [Examples](../../examples/README.md) · [API reference](../api/API.md)
+
+**Driver setup** · [Huawei Health Service Kit](../../src/integrations/huawei/README.md)
+
+**External resources** · [Huawei API](https://developer.huawei.com/consumer/en/doc/HMSCore-References/api_server-0000001050116803) · [Data models](https://developer.huawei.com/consumer/en/doc/HMSCore-References/data-model-0000001054556973) · [Authorization](https://developer.huawei.com/consumer/en/doc/HMSCore-Guides/auth-example-0000001054581058)
+
+<details>
+<summary>On this page</summary>
+
+- [A familiar handle](#a-familiar-handle)
+- [Native read tree](#native-read-tree)
+- [Login, refresh and scheduled history](#login-refresh-and-scheduled-history)
+- [Enterprise notifications](#enterprise-notifications)
+- [Validation and remaining acceptance](#validation-and-remaining-acceptance)
+
+</details>
+<!-- end guide navigation -->
+
 `health-codec/cloud/huawei` is an independent implementation of the public **v2 cloud** contracts reviewed on 2026-10-23. It supplies 23 typed reads, confidential OAuth, owner-bound polling snapshots, enterprise subscription lifecycle helpers, and notification verification. No Huawei SDK, older health-codec package, vendor credential, or automatic timer is bundled.
 
 The [coverage inventory](../../evidence/coverage/huawei-coverage.json) records the reviewed endpoints, schema evidence, known ambiguities, bounds and acceptance gates. This is an implemented public-spec adapter, **not live approval or physical Watch/Band certification**. Native HarmonyOS/Android sensor APIs, direct Huawei BLE and raw watch PPG streaming are separate unimplemented routes. HONOR devices are not assumed to use Huawei's API.
@@ -138,4 +157,3 @@ Scenario-array goal notifications use a different body and are not accepted by t
 Live Huawei developer approval, scope/history/region entitlements, Watch/Band sync, real token refresh, proprietary score access, enterprise callbacks, scenario-goal registration and native platform/radio behavior remain unvalidated. No claim is made that every named sensor is physically present or readable on every watch. No full-repository test run, credentials or automatic account polling is installed by this increment.
 
 Primary references: [current REST index](https://developer.huawei.com/consumer/en/doc/HMSCore-References/api_server-0000001050116803), [common models](https://developer.huawei.com/consumer/en/doc/HMSCore-References/data-model-0000001054556973), [authentication](https://developer.huawei.com/consumer/en/doc/HMSCore-Guides/auth-example-0000001054581058), [token exchange](https://developer.huawei.com/consumer/en/doc/HMSCore-References/account-obtain-token_hms_reference-0000001050048618), [token identity](https://developer.huawei.com/consumer/en/doc/HMSCore-References/account-gettokeninfo-0000001050050585), [subscription setup](https://developer.huawei.com/consumer/en/doc/HMSCore-Guides/subscription-0000001078496860), [signature contract](https://developer.huawei.com/consumer/en/doc/HMSCore-References/subscriber-event-0000001076878214), and the per-type links in `huaweiDataTypes`.
-

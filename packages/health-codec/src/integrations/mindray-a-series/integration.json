@@ -5,6 +5,9 @@
   "kind": "integration",
   "guide": "../../../docs/clinical/MINDRAY-A-SERIES.md",
   "quickStart": {"task":"Read reported values and events from an A-Series machine","needs":"Select the supported report format and use a serial or network feed. This reader only receives observations."},
+  "resources": {
+    "Mindray documentation": "https://www.mindray.com/content/dam/xpace/en_us/service-and-support/training-and-education/resource--library/technical--documents/operators-manuals-2/A-Series-Com-Protocol-Interface-Guide-%28SW-V03.01.00-and-above%29.pdf"
+  },
   "access": {
     "kind": "device",
     "description": "Selected03.03.00 software baseline3/3:bounded raw serial/common events and Ethernet R01/R40/native common metrics,typed native API,full cleanup receipts and isolated protocol bundles. Physical/site acceptance deferred;no optimized serial semantic or all-model claim."

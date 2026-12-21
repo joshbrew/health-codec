@@ -1,5 +1,26 @@
 # Suunto cloud acquisition
 
+<!-- guide navigation -->
+[All guides](../README.md) · [Drivers](../../src/integrations/README.md) · [Examples](../../examples/README.md) · [API reference](../api/API.md)
+
+**Driver setup** · [suunto](../../src/integrations/suunto/README.md)
+
+**External resources** · [Get started](https://apizone.suunto.com/how-to-start) · [API portal](https://apizone.suunto.com/apis)
+
+<details>
+<summary>On this page</summary>
+
+- [Coverage audit and validation](#coverage-audit-and-validation)
+- [Access, identity and token lifecycle](#access-identity-and-token-lifecycle)
+- [Raw data and units](#raw-data-and-units)
+- [Explicit client and file API](#explicit-client-and-file-api)
+- [Durable polling, bounds and retention](#durable-polling-bounds-and-retention)
+- [Signed notifications](#signed-notifications)
+- [Reference conflicts and exclusions](#reference-conflicts-and-exclusions)
+
+</details>
+<!-- end guide navigation -->
+
 Independent Suunto Cloud API reads for workouts, sensor extensions, 24/7 activity/sleep/recovery, routes, points of interest, app-owned guides and existing upload diagnostics. Zero third-party runtime dependencies. No import-time networking, polling, credential discovery, subscriptions, device control, health writes or uploads.
 
 ```js

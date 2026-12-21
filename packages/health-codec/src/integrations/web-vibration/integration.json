@@ -5,6 +5,9 @@
   "kind": "integration",
   "guide": "../../../docs/haptics/WEB-VIBRATION.md",
   "quickStart": {"task":"Request a vibration or cancel an active pattern","needs":"Use a supported browser and trigger the request from a user action. A successful call confirms the request."},
+  "resources": {
+    "W3C Vibration API": "https://www.w3.org/TR/vibration/"
+  },
   "routes": [
     {
       "kind": "native",

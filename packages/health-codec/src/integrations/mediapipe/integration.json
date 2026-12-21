@@ -5,6 +5,9 @@
   "kind": "integration",
   "guide": "../../../docs/motion/MEDIAPIPE.md",
   "quickStart": {"task":"Find pose, face or hand landmarks in camera frames","needs":"Supply the camera frames, the MediaPipe runtime and the matching model for your task."},
+  "resources": {
+    "MediaPipe API": "https://ai.google.dev/edge/api/mediapipe/js/tasks-vision"
+  },
   "routes": [
     {
       "kind": "native",

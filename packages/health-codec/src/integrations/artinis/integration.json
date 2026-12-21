@@ -5,6 +5,9 @@
   "kind": "integration",
   "guide": "../../../docs/optical/ARTINIS-AUDIT.md",
   "quickStart": {"task":"Compare optical channels from an Artinis session","needs":"Use an OxySoft or Brite LSL stream or open a compatible SNIRF recording."},
+  "resources": {
+    "OxySoft": "https://artinis.com/oxysoft"
+  },
   "routes": [
     {
       "kind": "native",

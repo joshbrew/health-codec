@@ -1,5 +1,26 @@
 # Clinical Bulk Data exports
 
+<!-- guide navigation -->
+[All guides](../README.md) · [Drivers](../../src/integrations/README.md) · [Examples](../../examples/README.md) · [API reference](../api/API.md)
+
+**Driver setup** · [Clinical FHIR Bulk Data / Epic Group Export](../../src/integrations/fhir-bulk/README.md)
+
+**External resources** · [HL7 Bulk Data](https://hl7.org/fhir/uv/bulkdata/STU2/export.html)
+
+<details>
+<summary>On this page</summary>
+
+- [Few-line workflow](#few-line-workflow)
+- [Native API, types and output](#native-api-types-and-output)
+- [Profiles and native kickoff parameters](#profiles-and-native-kickoff-parameters)
+- [URL and token boundaries](#url-and-token-boundaries)
+- [Polling, cancellation and compute bounds](#polling-cancellation-and-compute-bounds)
+- [Standalone NDJSON](#standalone-ndjson)
+- [Validation and primary references](#validation-and-primary-references)
+
+</details>
+<!-- end guide navigation -->
+
 `health-codec/clinical/bulk` adds independent R4 Bulk Data job handling and streamed NDJSON resource access. Two explicit profiles share one implementation: a pinned **STU2 GET subset**, and **Epic Group Export** with its documented kickoff restrictions. Imports/factories do not start jobs, sign in, poll or download files. No SDK/runtime dependency is added.
 
 ## Few-line workflow
@@ -102,15 +123,15 @@ Resume records contain sensitive job URLs. Restore them only from trusted host s
 | Limit | Default | Allowed range / behavior |
 | --- | --- | --- |
 | Active HTTP operations | 4 | 1–32; no hidden queue; a paused reader holds its slot |
-| HTTP/token/header/management-body deadline | 15s | 100ms–120s; includes stalled token providers |
+| HTTP/token/header/management-body deadline | 15s | 100 ms–120s; includes stalled token providers |
 | File read inactivity deadline | 15s | Same setting; runs during network I/O, **not consumer processing pauses** |
 | Management JSON/body bytes | 1 MiB | 1 KiB–8 MiB, including infrastructure error bodies |
 | Manifest file entries | 10000 | 1–100000 across all categories |
 | Extra prefixes per list | 32 maximum | Fixed cap; no discovery |
-| Wait minimum interval | 60s / Epic 10min | 100ms–30min; use site-approved production intervals |
+| Wait minimum interval | 60s / Epic 10min | 100 ms–30min; use site-approved production intervals |
 | Wait backoff cap | 30min | At least the minimum, at most 24h; server delay is never shortened |
 | Wait requests | 100 | 1–1000 |
-| Total local wait | 24h | 100ms–7 days |
+| Total local wait | 24h | 100 ms–7 days |
 | File bytes received | 256 MiB | 16 bytes–1 TiB; streamed, not buffered as one file |
 | NDJSON record bytes | 1 MiB | 16 bytes–16 MiB, excluding LF/CRLF |
 | NDJSON input chunk | 1 MiB | 1 byte–16 MiB |

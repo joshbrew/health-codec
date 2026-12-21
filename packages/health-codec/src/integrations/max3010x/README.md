@@ -1,10 +1,12 @@
-# Max3010x
+# Max 3010x
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#bluetooth-and-sensor-boards) · [API reference and types](#api-reference-and-types) · [Guide](../../../docs/sensors/DEVICE-PROFILES.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
+[All drivers](../README.md) / [Bluetooth and sensor boards](../README.md#bluetooth-and-sensor-boards) · [Detailed guide](../../../docs/sensors/DEVICE-PROFILES.md) · [API reference and types](#api-reference-and-types)
 
 **Separate red and infrared optical samples.** Read the sensor buffer in firmware first. Supply the packed bytes and the matching bit depth.
+
+**External resources** · [MAX30102 datasheet](https://www.analog.com/en/products/max30102.html)
 
 <details>
 <summary>Supported formats and testing limits</summary>
@@ -12,6 +14,8 @@
 Host FIFO bytes → optical sample decoder
 
 Decoder only. Host supplies I2C/SPI, FIFO configuration and acquisition.
+
+[Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 </details>
 
@@ -82,3 +86,5 @@ import type {
 type PacketsArgs = Parameters<typeof decodeMax3010x>;
 type Packets = Awaited<ReturnType<typeof decodeMax3010x>>;
 ~~~
+
+[Back to Bluetooth and sensor boards](../README.md#bluetooth-and-sensor-boards) · [Device API](../../../docs/api/API.md) · [All guides](../../../docs/README.md)

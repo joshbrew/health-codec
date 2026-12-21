@@ -1,5 +1,19 @@
 # OpenXR PCM haptics
 
+<!-- guide navigation -->
+[All guides](../README.md) · [Drivers](../../src/integrations/README.md) · [Examples](../../examples/README.md) · [API reference](../api/API.md)
+
+<details>
+<summary>On this page</summary>
+
+- [Source contracts](#source-contracts)
+- [Rendering without dropping or repeating samples](#rendering-without-dropping-or-repeating-samples)
+- [Optional native owner](#optional-native-owner)
+- [Validation scope](#validation-scope)
+
+</details>
+<!-- end guide navigation -->
+
 Selected source route: XR_FB_haptic_pcm on an explicitly bound app-owned OpenXR action/subaction. JavaScript setup, raw rate/submit/stop receipts, a demand renderer pump, a common device handle, and a separately packaged C++17 owner are implemented. A native application must provide its own OpenXR session, enabled extension, bindings and host transport. This entry does not create an XR application, install a runtime, discover pointers across processes, or add PCM to browser WebXR.
 
 ~~~js
@@ -29,7 +43,7 @@ The concrete native dispatcher remains available through left.api.connection().a
 
 ## Source contracts
 
-The [Khronos extension](https://github.com/KhronosGroup/OpenXR-Docs/blob/main/specification/sources/chapters/extensions/fb/fb_haptic_pcm.adoc) defines signed float samples in [-1,1], explicit replace/append and an exact samplesConsumed result written before xrApplyHapticFeedback returns. The pinned headers declare a 4000-sample runtime buffer limit. This adapter also caps each submitted block to 4000. No queue depth, playback-complete time, physical feedback delivery or actual controller identity is inferred from a successful submission.
+The [Khronos extension](https://github.com/KhronosGroup/OpenXR-Docs/blob/main/specification/sources/chapters/extensions/fb/fb_haptic_pcm.adoc) defines signed float samples in [-1, 1], explicit replace/append and an exact samplesConsumed result written before xrApplyHapticFeedback returns. The pinned headers declare a 4000-sample runtime buffer limit. This adapter also caps each submitted block to 4000. No queue depth, playback-complete time, physical feedback delivery or actual controller identity is inferred from a successful submission.
 
 Native function signatures are checked against [OpenXR SDK 24a1f2b9](https://github.com/KhronosGroup/OpenXR-SDK/tree/24a1f2b92d212501a2b1b8d30ffd53abf55fcfa8). The deprecated upstream struct spelling is not exposed as a second health-codec API. The function pointer typedef in the headers uses its native alias, while the C++ implementation uses XrDevicePcmSampleRateStateFB. No hand-written replacement OpenXR headers are used.
 
@@ -92,7 +106,7 @@ Forward session events to state_changed before invalidating handles. Focus loss 
 
 Failed stop preserves possibleOutput and quarantines the native lease. Keep the owner alive to retry explicit close or call session_destroyed only AFTER the application's actual xrDestroySession completes. Destruction on a wrong thread never issues an SDK call and does not silently release uncertain ownership. A failed destructor cleanup may leave a process-lifetime tombstone; deterministic owner-thread close is required. No native handles are destroyed by the library. Native context on owner.api is for host integration; directly issuing feedback on the leased action bypasses these guarantees and must be coordinated by the app.
 
-The JS owner permits one pending ordinary operation plus cleanup, has finite open/request/close budgets, cleans up late setup and preserves uncertain leases. Defaults are 5000ms request and 2000ms close; both configurable to 1..60000. Unix millisecond submission expiry is checked again at native execution and may not be more than 60000ms ahead of that clock. Map native close stop_called:false to wire stopResult:null; do not represent a skipped stop as an actual SDK call. A fresh transport token is required after actual cleanup; no implicit replay follows reconnect. Separate RPC objects targeting the same native context must still share the native lease authority.
+The JS owner permits one pending ordinary operation plus cleanup, has finite open/request/close budgets, cleans up late setup and preserves uncertain leases. Defaults are 5000 ms request and 2000 ms close; both configurable to 1..60000. Unix millisecond submission expiry is checked again at native execution and may not be more than 60000 ms ahead of that clock. Map native close stop_called:false to wire stopResult:null; do not represent a skipped stop as an actual SDK call. A fresh transport token is required after actual cleanup; no implicit replay follows reconnect. Separate RPC objects targeting the same native context must still share the native lease authority.
 
 ## Validation scope
 

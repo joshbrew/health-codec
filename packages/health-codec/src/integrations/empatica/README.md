@@ -2,9 +2,11 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#biosignals-and-biofeedback) · [API reference and types](#api-reference-and-types) · [Guide](../../../docs/biofeedback/EMPATICA.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
+[All drivers](../README.md) / [Biosignals and biofeedback](../README.md#biosignals-and-biofeedback) · [Detailed guide](../../../docs/biofeedback/EMPATICA.md) · [API reference and types](#api-reference-and-types)
 
 **Replay E4 heart rate, motion and beat intervals.** Unzip an E4 export or supply authorized EmbracePlus study files. The examples read saved data.
+
+**External resources** · [E4 support status](https://www.empatica.com/research/e4-sunset) · [Cloud API](https://www.empatica.com/cloud-api) · [Data access manual](https://manuals.empatica.com/ehmp/careportal/data_access/v2.7e/en.pdf)
 
 <details>
 <summary>Supported formats and testing limits</summary>
@@ -12,6 +14,8 @@
 E4 recording archives and authorized EmbracePlus study-storage imports
 
 Bounded native/common readers and study-object wiring checked. E4 live SDK/server/radio and vendor REST administration are unavailable in this adapter. Actual study/export acceptance pending.
+
+[Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 </details>
 
@@ -837,10 +841,10 @@ The implementation follows the vendor's historical [CSV description](https://www
 | File | Native batch | Clock/rate |
 | --- | --- | --- |
 | ACC | interleaved signed counts; explicit `/64` projection to g | Repeated UTC start seconds and Hz must agree across axes |
-| BVP | Float64 values, `vendor-BVP` unit | Header rate; nominal64Hz |
-| EDA | Float64 values, microSiemens | Header rate; nominal4Hz |
-| TEMP | Float64 values, Celsius | Header rate; nominal4Hz |
-| HR | Float64 values, bpm | Header rate; vendor values are10-second averages |
+| BVP | Float64 values, `vendor-BVP` unit | Header rate; nominal 64 Hz |
+| EDA | Float64 values, microSiemens | Header rate; nominal 4 Hz |
+| TEMP | Float64 values, Celsius | Header rate; nominal 4 Hz |
+| HR | Float64 values, bpm | Header rate; vendor values are 10-second averages |
 | IBI | offsetSeconds + intervalSeconds detections | `<UTC start>,IBI` header; irregular, no sample rate |
 
 Every batch retains original header/data cells, sample/detection offset and native values. BVP is the vendor's optical combination, not separate raw LED channels. No interpolation, artifact rejection, inferred beat gaps, HRV calculation or timezone guessing occurs. The documented IBI header is required; alternative archive layouts need an explicit audited adapter. ZIP extraction is host-owned. `info.txt` can be retained unchanged; other CSV layouts such as tags can be inspected using `readEmpaticaTable(input,{header:false})` without inventing a timestamp contract.
@@ -907,7 +911,7 @@ for await (const row of readEmpaticaReport(
 }
 ```
 
-`empaticaBiomarkers` lists all30 published biomarker field/unit sets: acceleration standard deviation, actigraphy/activity counts and classifications, body position, double support, EDA, gait speed, METs, PRV, pulse/respiratory rate, sleep detection, SpO2, stance/step/stride/swing measures, temperature and wearing detection. TypeScript preserves the selected kind and fields; heterogeneous rows discriminate on `kind`.
+`empaticaBiomarkers` lists all 30 published biomarker field/unit sets: acceleration standard deviation, actigraphy/activity counts and classifications, body position, double support, EDA, gait speed, METs, PRV, pulse/respiratory rate, sleep detection, SpO2, stance/step/stride/swing measures, temperature and wearing detection. TypeScript preserves the selected kind and fields; heterogeneous rows discriminate on `kind`.
 
 Biomarker time is UTC milliseconds. Blank numeric cells become null, optional absent fields stay absent, zero is retained, unknown columns stay raw, and missing reasons preserve future strings. Classification/position encodings are unspecified in the public tables and remain strings. Sleep detection retains published numeric codes0/101/102/300; no sleep-stage equivalence is inferred. PRV RMSSD is a vendor-derived PRV result, not health-codec's own HRV analysis.
 
@@ -967,13 +971,13 @@ await readRecordingInWorker(selectedAvroFile, {
 // options.kind, empatica-report with options.kind.
 ```
 
-The shared recording runtime works in browser module workers and injected Node worker_threads. It keeps one unacknowledged batch, transfers owned encoded/sample buffers, and retains small shared schema/header buffers safely across blocks. Numbers/bigints count toward its approximate4MiB batching target; one bounded block may exceed that target. Heavy filtering/derived processing can run with direct iterators inside a caller-owned worker, without sending one message per sample. No hidden polling or decoding thread is started by the factories.
+The shared recording runtime works in browser module workers and injected Node worker_threads. It keeps one unacknowledged batch, transfers owned encoded/sample buffers, and retains small shared schema/header buffers safely across blocks. Numbers/bigints count toward its approximate4 MiB batching target; one bounded block may exceed that target. Heavy filtering/derived processing can run with direct iterators inside a caller-owned worker, without sending one message per sample. No hidden polling or decoding thread is started by the factories.
 
-CSV defaults remain16MiB/1million rows; whole-buffer hard limit64MiB. Streaming/Blob/range imports can explicitly raise total budgets to8GiB/1billion rows while keeping chunk/row memory bounded. `maxChunkBytes` defaults to64MiB and can be lowered; larger incoming chunks fail. E4 batches default256 rows, maximum4096. UTF-8 parsing retains owned producer chunks under backpressure.
+CSV defaults remain16 MiB/1million rows; whole-buffer hard limit 64 MiB. Streaming/Blob/range imports can explicitly raise total budgets to 8 GiB/1billion rows while keeping chunk/row memory bounded. `maxChunkBytes` defaults to 64 MiB and can be lowered; larger incoming chunks fail. E4 batches default 256 rows, maximum 4096. UTF-8 parsing retains owned producer chunks under backpressure.
 
-Avro defaults:1GiB file,1MiB header,16MiB encoded block,64MiB decoded block,1024 records/block,100000 total records,2million decoded nodes/block, depth64. Explicit hard limits apply. Its random-access window is64KiB; a source must honor exact range lengths/cancellation. Study access defaults:100 objects/page,1GiB/object,64MiB/range,32 pages and10000 checkpoint/scan objects per pass. Configure range sizes compatibly with the selected parser. Imports are provisional until successful EOF and host commit; no repair/resynchronization or silent truncation.
+Avro defaults:1 GiB file, 1 MiB header, 16 MiB encoded block, 64 MiB decoded block, 1024 records/block, 100000 total records, 2million decoded nodes/block, depth 64. Explicit hard limits apply. Its random-access window is 64 KiB; a source must honor exact range lengths/cancellation. Study access defaults:100 objects/page, 1 GiB/object, 64 MiB/range, 32 pages and 10000 checkpoint/scan objects per pass. Configure range sizes compatibly with the selected parser. Imports are provisional until successful EOF and host commit; no repair/resynchronization or silent truncation.
 
-Validation: independent Apache Avro Python1.12.0 writer/reader synthetic fixtures (both codecs, multiple blocks, named/recursive/union/primitive/extreme-int64 cases); malformed framing/schema/limits; all30 biomarker inventories; all11 report/metadata inventories; file/common lifecycle; actual Node workers; common wire roundtrip; synthetic conditional storage/polling and AWS command/body checks. Real participant recordings, browser/device behavior, current study credentials, SDK HTTP requests and physical Empatica devices remain unvalidated. No full-suite rerun or publication. [Fixture generation](../../../tests/fixtures/empatica/generate.py) is test-only; vendor documents/recordings and Python dependencies are not bundled.
+Validation: independent Apache Avro Python 1.12.0 writer/reader synthetic fixtures (both codecs, multiple blocks, named/recursive/union/primitive/extreme-int64 cases); malformed framing/schema/limits; all 30 biomarker inventories; all 11 report/metadata inventories; file/common lifecycle; actual Node workers; common wire roundtrip; synthetic conditional storage/polling and AWS command/body checks. Real participant recordings, browser/device behavior, current study credentials, SDK HTTP requests and physical Empatica devices remain unvalidated. No full-suite rerun or publication. [Fixture generation](../../../tests/fixtures/empatica/generate.py) is test-only; vendor documents/recordings and Python dependencies are not bundled.
 
 Avro format: [Apache specification](https://avro.apache.org/docs/1.12.0/specification/). This reader implements writer-schema decoding, not the complete Apache schema-validation/resolution toolchain.
 
@@ -1140,3 +1144,5 @@ type Listener = ReturnType<Device['subscribe']>;
 ~~~
 
 </details>
+
+[Back to Biosignals and biofeedback](../README.md#biosignals-and-biofeedback) · [Device API](../../../docs/api/API.md) · [All guides](../../../docs/README.md)

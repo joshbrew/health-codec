@@ -1,8 +1,16 @@
 # Apple haptics
 
+<!-- guide navigation -->
+[All guides](../README.md) · [Drivers](../../src/integrations/README.md) · [Examples](../../examples/README.md) · [API reference](../api/API.md)
+
+**Driver setup** · [Apple native haptics / AHAP patterns](../../src/integrations/apple-haptics/README.md)
+
+**External resources** · [Apple haptics API](https://developer.apple.com/documentation/corehaptics/representing-haptic-patterns-in-ahap-files)
+<!-- end guide navigation -->
+
 ![Apple haptics pattern](../../assets/icons/apple-haptics.svg)
 
-Priority 10, platform route 5 of 8 **selected source baseline complete;native acceptance pending**. The independent AHAP codec and optional Core Haptics JavaScript/Swift bridge source are implemented. Apple SDK compilation and actual output remain unverified. The independently selected [UIKit feedback](APPLE-UIKIT.md) JS/Swift source is implemented;[WatchKit](APPLE-WATCHKIT.md) watch/phone-relay source is also implemented;[AppKit](APPLE-APPKIT.md) performer/alignment source is implemented;[GameController localities](APPLE-GAMECONTROLLER.md) source is implemented;[cross-route source review is complete](APPLE-FINAL.md). The file entry below never plays an actuator or opens an audio resource and needs no Apple SDK, HealthKit, Capacitor, account or backend.
+Priority 10, platform route 5 of 8 **selected source baseline complete; native acceptance pending**. The independent AHAP codec and optional Core Haptics JavaScript/Swift bridge source are implemented. Apple SDK compilation and actual output remain unverified. The independently selected [UIKit feedback](APPLE-UIKIT.md) JS/Swift source is implemented; [WatchKit](APPLE-WATCHKIT.md) watch/phone-relay source is also implemented; [AppKit](APPLE-APPKIT.md) performer/alignment source is implemented; [GameController localities](APPLE-GAMECONTROLLER.md) source is implemented; [cross-route source review is complete](APPLE-FINAL.md). The file entry below never plays an actuator or opens an audio resource and needs no Apple SDK, HealthKit, Capacitor, account or backend.
 
 ```ts
 import { readAhap, writeAhap } from 'health-codec/files/ahap';
@@ -63,6 +71,6 @@ await haptics.close();
 
 The host guide includes common device commands, origin/frame restrictions, native lifecycle forwarding, audio resource limits and callback overflow/sequence behavior. Core imports do not include the Swift package or an Apple SDK. Node/server hosts can provide the same typed request/subscription interface through their own optional native endpoint; this entry does not claim a Node Apple runtime or install one.
 
-[UIKit feedback](APPLE-UIKIT.md) now has an independently selected JS adapter and Swift product;native UIKit compilation/output remains unverified. [WatchKit](APPLE-WATCHKIT.md) watch/phone-relay source is implemented. [AppKit](APPLE-APPKIT.md) source is implemented. [GameController localities](APPLE-GAMECONTROLLER.md) source is implemented. [Apple cross-route source review](APPLE-FINAL.md) is complete. Next:Android/Wear. No native builds or physical acceptance have been performed on this Windows host. Mac/Xcode builds, actual output, settings/app-state behavior, interruptions, latency and watch sensor interaction remain priority 1, last.
+[UIKit feedback](APPLE-UIKIT.md) now has an independently selected JS adapter and Swift product; native UIKit compilation/output remains unverified. [WatchKit](APPLE-WATCHKIT.md) watch/phone-relay source is implemented. [AppKit](APPLE-APPKIT.md) source is implemented. [GameController localities](APPLE-GAMECONTROLLER.md) source is implemented. [Apple cross-route source review](APPLE-FINAL.md) is complete. Next:Android/Wear. No native builds or physical acceptance have been performed on this Windows host. Mac/Xcode builds, actual output, settings/app-state behavior, interruptions, latency and watch sensor interaction remain priority 1, last.
 
 Owned pointers: [integration.json](../../src/integrations/apple-haptics/integration.json), [source snapshots](../../src/integrations/apple-haptics/source.json), [audit](../../evidence/audits/apple-haptics-audit.json). This is an independent implementation from public Apple specifications; no Apple SDK or sample source is bundled.

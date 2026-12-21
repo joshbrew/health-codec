@@ -5,6 +5,9 @@
   "kind": "integration",
   "guide": "../../../docs/clinical/OPENICE.md",
   "quickStart": {"task":"Follow measurements that an OpenICE system publishes","needs":"Select the topics and supply a compatible reader or the optional RTI Connector process."},
+  "resources": {
+    "OpenICE source": "https://github.com/mdpnp/mdpnp/blob/ea30b5d9ea91292353c36e87852dff84c32a3e23/data-types/x73-idl/src/main/idl/ice/ice.idl"
+  },
   "routes": [
     {
       "kind": "codec",

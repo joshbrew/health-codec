@@ -2,9 +2,11 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#eeg-and-brain-interfaces) · [API reference and types](#api-reference-and-types) · [Guide](../../../docs/eeg/DSI.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
+[All drivers](../README.md) / [EEG and brain interfaces](../README.md#eeg-and-brain-interfaces) · [Detailed guide](../../../docs/eeg/DSI.md) · [API reference and types](#api-reference-and-types)
 
 **Read electrical signals from a DSI system.** Use an LSL publisher or a compatible DSI SDK on the host. Select the channels for this session.
+
+**External resources** · [Wearable Sensing downloads](https://support.wearablesensing.com/help/downloads/index.html)
 
 <details>
 <summary>Supported formats and testing limits</summary>
@@ -12,6 +14,8 @@
 Selected DSI LSL and optional public C1.13.1 native SDK
 
 Actual liblsl and selected synthetic native acquisition/control proof. Real runtime, model and platform acceptance pending.
+
+[Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 </details>
 
@@ -776,8 +780,8 @@ decoder. Current SDK,exact export schemas and physical acceptance remain gates.
 
 The separate [direct SDK audit and runtime probe](../../../docs/eeg/DSI-SDK.md) is now implemented
 alongside [direct C acquisition](../../../docs/eeg/DSI-NATIVE.md) and
-[idle management/final audit](../../../docs/eeg/DSI-MANAGEMENT.md),completing3/3 selected steps.
-The probe opens no headset;direct acquisition is explicit and separate from
+[idle management/final audit](../../../docs/eeg/DSI-MANAGEMENT.md), completing3/3 selected steps.
+The probe opens no headset; direct acquisition is explicit and separate from
 this read-only LSL publisher route.
 
 This integration reads the **vendor-linked dsi2lsl publisher profile**: float32 EEG/montage rows, advertised microvolt units, reference/channel XML and optional explicitly mapped TRG rows. It uses the existing isolated LSL inlet; it does not include the proprietary DSI SDK, access-gated TCP client or a direct Bluetooth/USB driver. The protocol profile is pinned to the public publisher source, not inferred from a marketing model name.
@@ -871,10 +875,10 @@ Source batch sequence numbers must increase; gaps remain gaps and no samples are
 | --- | --- | --- |
 | Source channels | Profile cap256 | 256 |
 | Selected trigger channels | Explicit mapping | 16 |
-| Native XML | 32768 characters,65536 UTF-8 bytes | Fixed; depth16/events8192 |
+| Native XML | 32768 characters, 65536 UTF-8 bytes | Fixed; depth 16/events8192 |
 | `maxSamples` | 4096 per pull | 65536 |
 | `maxValues` | 262144 aggregate source values | 1048576 |
-| `maxRetainedBytes` | 8MiB | 64MiB, each retained-input and owned-output budget checked separately |
+| `maxRetainedBytes` | 8 MiB | 64 MiB, each retained-input and owned-output budget checked separately |
 | `maxEvents` | 4096 | 65536 canonical events per pull |
 
 Native UID, source identity, rate, clock, row order/keys/labels/units, float32 shape and queue diagnostics are checked before publication. XML is parsed once at setup and retained immutably. Typed buffers are copied once per native reading so borrowed host subarrays cannot mutate published history; projected EEG shares those owned arrays with raw. Complete underlying retained buffer sizes are charged, not just subarray lengths. SharedArrayBuffer source arrays, changed types/metadata, implicit receiver processing and over-budget results are rejected. A caller's own stored history and external publisher/native/kernel buffers are outside these per-pull bounds.
@@ -885,9 +889,9 @@ The native wrapper uses the existing isolated inlet's batch/capacity/timeout/idl
 
 The vendor's [downloads page](https://support.wearablesensing.com/help/downloads/index.html) links [App-WearableSensing](https://github.com/labstreaminglayer/App-WearableSensing) for LSL integration. The profile audit pins `CLI/dsi2lsl.c` at commit `827d17700642eef814282046dfba10895af43a66`; hashes and scope are in [coverage](../../../evidence/coverage/dsi-coverage.json). The upstream README reports testing DSI-7/DSI-VR300; this implementation does not turn that into local physical acceptance or coverage of every model. [Vendor trigger documentation](https://support.wearablesensing.com/faq/triggers/questions/trigger-types.html) supplies the explicit bit-width context. No upstream SDK, binaries or code are redistributed in the production package.
 
-Validation includes 19 focused checks:16 core profile/ownership/limits tests,2 Node/worker HTTP tests and1 actual liblsl1.17.7 C-ABI outlet/inlet check. A synthetic original publisher reproduces the verified descriptor contract; native floats, complete XML/reference metadata and original source times survive the isolated native inlet. A separate original source runs through the actual acquisition module worker and authenticated HTTP without any optional backend. Strict public consumers verify available getters and concrete native methods. The browser proof runs the core profile and owned-array/canonical-event path in a real Edge module worker; it does not claim browser-native LSL.
+Validation includes 19 focused checks:16 core profile/ownership/limits tests, 2 Node/worker HTTP tests and 1 actual liblsl 1.17.7 C-ABI outlet/inlet check. A synthetic original publisher reproduces the verified descriptor contract; native floats, complete XML/reference metadata and original source times survive the isolated native inlet. A separate original source runs through the actual acquisition module worker and authenticated HTTP without any optional backend. Strict public consumers verify available getters and concrete native methods. The browser proof runs the core profile and owned-array/canonical-event path in a real Edge module worker; it does not claim browser-native LSL.
 
-Physical headset/model/firmware, actual vendor app versions, sustained load, OS-specific native runtime and study/clinical acceptance remain unverified. Direct C acquisition and explicit idle controls/impedance/status/logs are implemented for the selected C1.13.1 baseline;90bindings and25 explicit exclusions account for all115header declarations. Recording/export schemas and current SDK differences remain explicit. Access-gated TCP framing,optical/fNIRS interpretation and newer publisher schema variants require their own verified contract. The package's current scope is acquisition of the specified read-only LSL profile; it does not control stimulation or fabricate unavailable sensor/log fields.
+Physical headset/model/firmware, actual vendor app versions, sustained load, OS-specific native runtime and study/clinical acceptance remain unverified. Direct C acquisition and explicit idle controls/impedance/status/logs are implemented for the selected C1.13.1 baseline; 90bindings and 25 explicit exclusions account for all 115header declarations. Recording/export schemas and current SDK differences remain explicit. Access-gated TCP framing, optical/fNIRS interpretation and newer publisher schema variants require their own verified contract. The package's current scope is acquisition of the specified read-only LSL profile; it does not control stimulation or fabricate unavailable sensor/log fields.
 
 <!-- generated API reference -->
 
@@ -1135,3 +1139,5 @@ type Listener = ReturnType<Device['subscribe']>;
 ~~~
 
 </details>
+
+[Back to EEG and brain interfaces](../README.md#eeg-and-brain-interfaces) · [Device API](../../../docs/api/API.md) · [All guides](../../../docs/README.md)

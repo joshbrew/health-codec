@@ -1,8 +1,10 @@
 # Optional Apple haptics hosts
 
-Separate Swift products for Core Haptics,UIKit,WatchKit,AppKit and GameController localities,with no external package dependencies,HealthKit,Capacitor,cloud account,Node backend or SDK download. Add this folder as a local Swift package and link only your selected product. Each framework guide below specifies its platform minimums. The Core example below selects `HealthCodecAppleHaptics` (iOS16+/macOS13+) and `health-codec/local/apple-haptics`;it does not enable the other products.
+[All packages](../README.md) · [Device API](../health-codec/docs/api/API.md) · [Setup guide](../health-codec/src/integrations/apple-haptics/README.md) · [Xcode](https://developer.apple.com/xcode/) · [Core Haptics](https://developer.apple.com/documentation/corehaptics)
 
-**Status:** native controller/WebKit source and JavaScript contract are implemented; Apple SDK compilation and real output have not been verified on the Windows development host. UIKit,WatchKit,AppKit and GameController localities have separately selected source adapters;Apple cross-route source review is complete;actual SDK builds and hardware acceptance remain priority1,last. Do not interpret browser/Node bridge fixtures as native acceptance.
+Separate Swift products for Core Haptics, UIKit, WatchKit, AppKit and GameController localities, with no external package dependencies, HealthKit, Capacitor, cloud account, Node backend or SDK download. Add this folder as a local Swift package and link only your selected product. Each framework guide below specifies its platform minimums. The Core example below selects `HealthCodecAppleHaptics` (iOS16+/macOS13+) and `health-codec/local/apple-haptics`; it does not enable the other products.
+
+**Status:** native controller/WebKit source and JavaScript contract are implemented; Apple SDK compilation and real output have not been verified on the Windows development host. UIKit, WatchKit, AppKit and GameController localities have separately selected source adapters; Apple cross-route source review is complete; actual SDK builds and hardware acceptance remain priority 1, last. Do not interpret browser/Node bridge fixtures as native acceptance.
 
 ```swift
 import HealthCodecAppleHaptics
@@ -69,10 +71,10 @@ On a Mac with Xcode selected, run `swift test --package-path packages/health-cod
 
 See the [core guide](../health-codec/docs/haptics/APPLE-HAPTICS.md), [source snapshots](source.json) and [NOTICE](NOTICE).
 
-An independently selected [UIKit feedback](UIKIT.md) product is also available. Selecting it does not link the Core Haptics product;UIKit requires its own actual iOS SDK build.
+An independently selected [UIKit feedback](UIKIT.md) product is also available. Selecting it does not link the Core Haptics product; UIKit requires its own actual iOS SDK build.
 
-[WatchKit feedback](WATCHKIT.md) adds independent watchOS and optional paired-iPhone relay products. There is no browser on the watch and no Core Haptics/UIKit/HealthKit target dependency;native builds and pairing/output are unverified.
+[WatchKit feedback](WATCHKIT.md) adds independent watchOS and optional paired-iPhone relay products. There is no browser on the watch and no Core Haptics/UIKit/HealthKit target dependency; native builds and pairing/output are unverified.
 
 [AppKit feedback](APPKIT.md) adds an independent Mac UI feedback product with synchronous native alignment-filter access and host user-action policy. Actual Mac SDK/output acceptance remains pending.
 
-[GameController locality haptics](GAMECONTROLLER.md) selects only its hub/WebKit product and the shared Core engine owner. Native SDK builds,pairing and output remain unverified.
+[GameController locality haptics](GAMECONTROLLER.md) selects only its hub/WebKit product and the shared Core engine owner. Native SDK builds, pairing and output remain unverified.

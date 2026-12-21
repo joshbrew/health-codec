@@ -5,6 +5,9 @@
   "kind": "integration",
   "guide": "../../../docs/motion/AMTI.md",
   "quickStart": {"task":"Review force plate measurements from a saved trial","needs":"Export a supported NetForce BSF105 file and choose the measurement channels."},
+  "resources": {
+    "Downloads": "https://www.amti.biz/support/downloads/"
+  },
   "routes": [
     {
       "kind": "file",

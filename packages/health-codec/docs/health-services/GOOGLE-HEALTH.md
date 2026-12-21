@@ -1,5 +1,28 @@
 # Google Health / Fitbit cloud acquisition
 
+<!-- guide navigation -->
+[All guides](../README.md) · [Drivers](../../src/integrations/README.md) · [Examples](../../examples/README.md) · [API reference](../api/API.md)
+
+**Driver setup** · [fitbit](../../src/integrations/fitbit/README.md) · [Google Health / Fitbit](../../src/integrations/google-health/README.md)
+
+**External resources** · [Google Health overview](https://developers.google.com/health/about) · [REST reference](https://developers.google.com/health/reference/rest) · [Data types](https://developers.google.com/health/data-types)
+
+<details>
+<summary>On this page</summary>
+
+- [Audited coverage and validation](#audited-coverage-and-validation)
+- [Google project, access and migration](#google-project-access-and-migration)
+- [Data coverage](#data-coverage)
+- [Native fields, units and clocks](#native-fields-units-and-clocks)
+- [Explicit raw API](#explicit-raw-api)
+- [Durable polling and completed windows](#durable-polling-and-completed-windows)
+- [Signed webhooks and range jobs](#signed-webhooks-and-range-jobs)
+- [Separate project administration and logs](#separate-project-administration-and-logs)
+- [Primary sources](#primary-sources)
+
+</details>
+<!-- end guide navigation -->
+
 Independent Google Health REST **v4** acquisition, with an explicitly enabled **v4beta** skin-temperature stream. There are no Google SDK, earlier Fitbit package or other third-party runtime dependencies. Imports perform no networking, credential lookup, polling, webhook registration or remote writes. This module does not change the task manager's collection/sharing policy.
 
 ```js

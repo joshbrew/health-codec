@@ -1,5 +1,21 @@
 # LEM1 read-only local status
 
+<!-- guide navigation -->
+[All guides](../../README.md) · [Drivers](../../../src/integrations/README.md) · [Examples](../../../examples/README.md) · [API reference](../../api/API.md)
+
+<details>
+<summary>On this page</summary>
+
+- [Compact use](#compact-use)
+- [Complete frame contract](#complete-frame-contract)
+- [Every status and response field](#every-status-and-response-field)
+- [Exact read-only queries](#exact-read-only-queries)
+- [Common and native handles](#common-and-native-handles)
+- [Resource ownership, workers and acceptance](#resource-ownership-workers-and-acceptance)
+
+</details>
+<!-- end guide navigation -->
+
 <img src="../../../assets/icons/viatom.svg" width="24" height="24" alt="LEM1 connected wellness device"> Selected **LEM1 / SDK model 27**, profile `lem1-sdk139-readonly`. The reviewed product reports battery and heating/massage configuration. It does not supply ECG, PPG, temperature measurements or other sensor waveforms in this contract. This baseline exposes complete read-only status/battery queries and observed reports, with typed native data, common profile/events and bounded acquisition. No SDK/backend runtime is installed or bundled. Physical/current-firmware/mobile acceptance remains priority 1, last.
 
 ## Compact use

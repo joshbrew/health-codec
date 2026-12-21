@@ -1,5 +1,21 @@
 # Neuroelectrics NIC live TCP
 
+<!-- guide navigation -->
+[All guides](../README.md) · [Drivers](../../src/integrations/README.md) · [Examples](../../examples/README.md) · [API reference](../api/API.md)
+
+<details>
+<summary>On this page</summary>
+
+- [Minimal common workflow](#minimal-common-workflow)
+- [Exact native and common output](#exact-native-and-common-output)
+- [Marker write contract](#marker-write-contract)
+- [Ownership, limits and threading](#ownership-limits-and-threading)
+- [Server and browser use](#server-and-browser-use)
+- [Evidence and next steps](#evidence-and-next-steps)
+
+</details>
+<!-- end guide navigation -->
+
 The selected direct Neuroelectrics baseline is **3/3 steps complete**; see the
 [final scope audit](NEUROELECTRICS-AUDIT.md) for control/SDK and variant exclusions.
 This route implements independent live NIC TCP EEG/optional markers and explicit
@@ -119,10 +135,10 @@ caller wait cannot forcibly terminate an arbitrary host promise.
 | --- | --- |
 | Explicit EEG channels | 1..256 parser bound; no model inferred from count |
 | Batch frames | 128 / 4096 |
-| Output raw frame bytes plus decoded words | 4MiB combined cap, checked before workspace allocation |
-| Reusable decoder workspace | One batch of frame bytes, at most 2MiB |
-| Copied source chunk | 64KiB / 1MiB; at most one pending chunk, no sample queue |
-| Node paused-mode socket buffering | 1MiB / 64MiB; over-cap source closes visibly |
+| Output raw frame bytes plus decoded words | 4 MiB combined cap, checked before workspace allocation |
+| Reusable decoder workspace | One batch of frame bytes, at most 2 MiB |
+| Copied source chunk | 64 KiB / 1 MiB; at most one pending chunk, no sample queue |
+| Node paused-mode socket buffering | 1 MiB / 64 MiB; over-cap source closes visibly |
 | Open/read/write deadline | 15s / 300s core deadline; no timer or reads while the owner is idle |
 | Close wait | 2s / 30s; native stop is never inferred from socket closure |
 
@@ -175,7 +191,7 @@ Node package runs the isolated offline proof; Python is not needed.
 
 The published protocol is a historical NIC contract; the page itself references
 NIC1.3.12 outlet changes. Current NIC2/model/firmware/platform/throughput and
-real marker timing remain physical acceptance work at priority1,last. The
+real marker timing remain physical acceptance work at priority 1, last. The
 [current vendor integration overview](https://www.neuroelectrics.com/products/research/software-integrations)
 still lists LSL/TCP/SDK routes; it is not an exact current binary ABI or packet
 fixture. LSL outlets, NEDF/SDEEG, SDK/MatNIC and richer native logs require their

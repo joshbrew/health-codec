@@ -1,5 +1,27 @@
 # Mind Media NeXus / BioTrace+ EDF exports
 
+<!-- guide navigation -->
+[All guides](../README.md) · [Drivers](../../src/integrations/README.md) · [Examples](../../examples/README.md) · [API reference](../api/API.md)
+
+**Driver setup** · [Mind Media NeXus / BioTrace+ EDF exports](../../src/integrations/nexus/README.md)
+
+**External resources** · [Mind Media support](https://help.mindmedia.com/en_US/articles/421067) · [Export a session](https://help.mindmedia.com/en_US/articles/421085-how-to-export-a-session-in-biotrace)
+
+<details>
+<summary>On this page</summary>
+
+- [Export the right file](#export-the-right-file)
+- [Minimal browser setup](#minimal-browser-setup)
+- [Minimal Node setup and server reuse](#minimal-node-setup-and-server-reuse)
+- [One cursor, finite ranges and ownership](#one-cursor-finite-ranges-and-ownership)
+- [Data, calibration and clocks](#data-calibration-and-clocks)
+- [Bounds and compute](#bounds-and-compute)
+- [Remaining routes](#remaining-routes)
+- [Validation](#validation)
+
+</details>
+<!-- end guide navigation -->
+
 Use `health-codec/local/nexus` for browser/host-provided EDF files, or `health-codec-node/nexus` for a trusted local file path. Both use the existing standard EDF/EDF+ decoder and one shared finite common-handle implementation. There is no BioTrace SDK, Bluetooth backend, Python package or automatic download.
 
 This increment supports **exported recordings**. It does not claim live NeXus Bluetooth/USB access, direct control, BCD database decoding, or successful validation with a physical device/actual BioTrace export. Channel mappings and source attribution come from the host; an EDF header cannot authenticate its hardware/exporter or patient owner.
@@ -92,7 +114,7 @@ Custom `open(input,signal)` returns `{input,close?}`. Input can be Uint8Array, B
 - `record`: native record index/byte offset, onset and source (`nominal` or annotation), every signal's digital counts, raw signal bytes, optional calibrated physical values, and complete native annotations.
 - `done` and the selected fixed record range.
 
-Each common waveform carries its metric, source, record index/onset, source-owned `clockId`, selected signal descriptors, digital/raw arrays and optional physical arrays. Digital EDF is signed16 (`Int16Array`). The shared generic EDF/BDF handle also supports signed24 BDF (`Int32Array`), but **the NeXus route pins EDF** because this audit establishes EDF/EDF+ export, not BDF export.
+Each common waveform carries its metric, source, record index/onset, source-owned `clockId`, selected signal descriptors, digital/raw arrays and optional physical arrays. Digital EDF is signed 16 (`Int16Array`). The shared generic EDF/BDF handle also supports signed 24 BDF (`Int32Array`), but **the NeXus route pins EDF** because this audit establishes EDF/EDF+ export, not BDF export.
 
 Physical values are computed only from the file's affine calibration into `Float64Array`; `physical:false` omits that derived array. Original counts and calibration are always retained. No resampling, unit conversion, filtering, denoising, inferred ADC scale or adjustment for prior BioTrace processing is performed. Channels with different rates keep different lengths. A first-record sample of each channel is not evidence of simultaneous hardware acquisition beyond the exported timeline.
 
@@ -106,9 +128,9 @@ All nonempty EDF annotation texts become canonical events at native onset second
 
 No file access on construction/import, no prefetch, no timer while yielding/idle, no history ring and no whole-file load for Blob/range sources. One source operation is pending at a time. The parser handles one bounded record; selected projections reuse its digital/physical arrays. Header copies keep raw metadata owned. Use the browser module-worker or existing Node acquisition-worker route for larger recordings.
 
-`timeoutMs` defaults to5000 (1–300000) per setup or record read; `closeTimeoutMs` defaults to2000 (1–30000). Deadlines are checked after synchronous bounded decoding as well as during asynchronous operations. Close aborts the source and waits for outstanding work/input cleanup up to its deadline; `{forced:true}` means clean shutdown could not be confirmed because the cleanup deadline expired or a cleanup callback failed; it does not mean arbitrary host JavaScript was forcibly killed. Late results never reopen the connection and their resources are still released. Host uncooperative callbacks require worker/process isolation if hard termination is needed.
+`timeoutMs` defaults to 5000 (1–300000) per setup or record read; `closeTimeoutMs` defaults to 2000 (1–30000). Deadlines are checked after synchronous bounded decoding as well as during asynchronous operations. Close aborts the source and waits for outstanding work/input cleanup up to its deadline; `{forced:true}` means clean shutdown could not be confirmed because the cleanup deadline expired or a cleanup callback failed; it does not mean arbitrary host JavaScript was forcibly killed. Late results never reopen the connection and their resources are still released. Host uncooperative callbacks require worker/process isolation if hard termination is needed.
 
-Existing parser bounds remain configurable through `parser`: default maximum file8GiB,512 signals,16MiB encoded record,1,000,000 samples per record and10,000,000 records. Memory also includes typed digital/physical/raw arrays and header copies. Strict parsing checks header layout, declared extent, annotation encoding and numeric fields. Invalid/unsupported/truncated inputs fail explicitly; outputs do not assert clinical validity or correct exporter configuration.
+Existing parser bounds remain configurable through `parser`: default maximum file8 GiB, 512 signals, 16 MiB encoded record, 1,000,000 samples per record and 10,000,000 records. Memory also includes typed digital/physical/raw arrays and header copies. Strict parsing checks header layout, declared extent, annotation encoding and numeric fields. Invalid/unsupported/truncated inputs fail explicitly; outputs do not assert clinical validity or correct exporter configuration.
 
 ## Remaining routes
 
@@ -116,4 +138,4 @@ The same V2018A manual documents an optional live-output `DataChan.bin`, but it 
 
 ## Validation
 
-17 new core checks and3 Node checks pass, plus15 existing shared-pull regressions. Tests cover multirate/calibration/raw counts, discontinuous TAL events, finite/empty ranges, cancellation/deadline/late cleanup, exact channel pins, shared cursor ownership and changed-file detection. Actual browser Blob/module-worker and authenticated Node file/worker HTTP proofs pass. Public positive/negative compiler consumers check getter and output hints. Fixtures are synthetic standard EDF/BDF files; actual BioTrace/current-version/physical and sustained-throughput acceptance remain pending. [Machine-readable coverage](../../evidence/coverage/nexus-coverage.json).
+17 new core checks and 3 Node checks pass, plus 15 existing shared-pull regressions. Tests cover multirate/calibration/raw counts, discontinuous TAL events, finite/empty ranges, cancellation/deadline/late cleanup, exact channel pins, shared cursor ownership and changed-file detection. Actual browser Blob/module-worker and authenticated Node file/worker HTTP proofs pass. Public positive/negative compiler consumers check getter and output hints. Fixtures are synthetic standard EDF/BDF files; actual BioTrace/current-version/physical and sustained-throughput acceptance remain pending. [Machine-readable coverage](../../evidence/coverage/nexus-coverage.json).

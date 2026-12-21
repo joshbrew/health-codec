@@ -5,6 +5,11 @@
   "kind": "integration",
   "guide": "../../../docs/wearables/BANGLE.md",
   "quickStart": {"task":"Plot a live pulse signal and compare it with wrist motion","needs":"Open the companion app on the watch and connect over Bluetooth."},
+  "resources": {
+    "Espruino IDE": "https://www.espruino.com/ide/",
+    "Bangle.js reference": "https://www.espruino.com/ReferenceBANGLEJS",
+    "Bluetooth UART": "https://www.espruino.com/BLE%20UART"
+  },
   "routes": [
     {
       "kind": "bluetooth",

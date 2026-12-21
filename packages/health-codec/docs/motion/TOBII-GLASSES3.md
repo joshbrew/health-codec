@@ -1,10 +1,29 @@
 # Tobii Pro Glasses 3
 
-The independent JavaScript client supplies typed native G3API calls and familiar gaze, pupil, motion and event handles. Public import: `health-codec/local/tobii-glasses3`. It works with standard browser/worker WebSocket and fetch APIs, including Node22's built-in implementations. No Tobii SDK, Python, FFI, LSL, Node gateway or third-party socket backend is needed for direct acquisition. Optional server applications reuse [SERVER.md](../api/SERVER.md).
+<!-- guide navigation -->
+[All guides](../README.md) · [Drivers](../../src/integrations/README.md) · [Examples](../../examples/README.md) · [API reference](../api/API.md)
+
+**Driver setup** · [Tobii Pro Glasses 3 network API](../../src/integrations/tobii-glasses3/README.md)
+
+**External resources** · [Glasses 3 SDK](https://github.com/tobii/tobii-glasses3-sdk/tree/37aa0a8831bd4fcef0980e400bfe4b02424fbe80)
+
+<details>
+<summary>On this page</summary>
+
+- [Minimal common workflow](#minimal-common-workflow)
+- [Data, missing values and timing](#data-missing-values-and-timing)
+- [Full native API and current device information](#full-native-api-and-current-device-information)
+- [Resource, transport and cleanup contract](#resource-transport-and-cleanup-contract)
+- [Audit, verification and remaining depth](#audit-verification-and-remaining-depth)
+
+</details>
+<!-- end guide navigation -->
+
+The independent JavaScript client supplies typed native G3API calls and familiar gaze, pupil, motion and event handles. Public import: `health-codec/local/tobii-glasses3`. It works with standard browser/worker WebSocket and fetch APIs, including Node 22's built-in implementations. No Tobii SDK, Python, FFI, LSL, Node gateway or third-party socket backend is needed for direct acquisition. Optional server applications reuse [SERVER.md](../api/SERVER.md).
 
 <img src="../../assets/icons/tobii-glasses3.svg" width="28" height="28" alt="Wearable gaze and motion">
 
-This route is **Glasses3's direct network API**. It does not imply support for screen-based Tobii Pro Spectrum/Fusion/Spark or consumer Tobii Stream Engine devices. Those products use different APIs. [Coverage/evidence](../../evidence/coverage/tobii-glasses3-coverage.json), [all283 native wire signatures](TOBII-GLASSES3-API.md), [owned source folder](../../src/integrations/tobii-glasses3/README.md).
+This route is **Glasses 3's direct network API**. It does not imply support for screen-based Tobii Pro Spectrum/Fusion/Spark or consumer Tobii Stream Engine devices. Those products use different APIs. [Coverage/evidence](../../evidence/coverage/tobii-glasses3-coverage.json), [all 283 native wire signatures](TOBII-GLASSES3-API.md), [owned source folder](../../src/integrations/tobii-glasses3/README.md).
 
 ## Minimal common workflow
 
@@ -40,18 +59,18 @@ await glasses.disconnect();
 
 Device registration is inert. Explicit setup opens one freshly owned `g3api` WebSocket, reads the reported recording-unit serial, firmware and configured gaze frequency, and checks the selected serial before enabling any stream. Supply `expectedFirmware` for an exact optional firmware pin. Serial metadata is a device claim, not authenticated hardware/patient identity. The package performs no mDNS discovery, redirect, reconnect, network reconfiguration, firmware update, calibration or recording start during setup.
 
-Only selected metrics appear in TypeScript/capabilities. Each getter starts its required native subscription, enables rudimentary emission, receives a reading and acknowledges unsubscription when complete. A stream retains its subscription until returned/disconnected. While active, one nonoverlapping keepalive call renews the device's6-second emission window every5seconds after the preceding successful call. Idle registrations and completed readers have no keepalive timer or background sample drain. Turning off keepalive allows device emission to expire; no global stop command is invented.
+Only selected metrics appear in TypeScript/capabilities. Each getter starts its required native subscription, enables rudimentary emission, receives a reading and acknowledges unsubscription when complete. A stream retains its subscription until returned/disconnected. While active, one nonoverlapping keepalive call renews the device's6-second emission window every 5 seconds after the preceding successful call. Idle registrations and completed readers have no keepalive timer or background sample drain. Turning off keepalive allows device emission to expire; no global stop command is invented.
 
 ## Data, missing values and timing
 
 | Common getter | Native signal | Typed data |
 | --- | --- | --- |
-|`getGaze()`|`/rudimentary:gaze`|Optional/null2D and3D gaze, left/right gaze origin/direction/pupil fields and native extensions|
-|`getPupil()`|Same gaze signal|Separate left/right diameter values;missing versus explicit null retained|
-|`getAccelerometer()`|`/rudimentary:imu`|Native XYZ tuple, including null invalid components|
-|`getGyroscope()`|Same IMU signal|Native XYZ tuple|
-|`getMagnetometer()`|Same IMU signal|Native XYZ tuple|
-|`getEvents()`|`/rudimentary:event` and `:sync-port`|Canonical event batch with original tag/object or sync direction/value|
+| `getGaze()` | `/rudimentary:gaze` | Optional/null2D and 3D gaze, left/right gaze origin/direction/pupil fields and native extensions |
+| `getPupil()` | Same gaze signal | Separate left/right diameter values; missing versus explicit null retained |
+| `getAccelerometer()` | `/rudimentary:imu` | Native XYZ tuple, including null invalid components |
+| `getGyroscope()` | Same IMU signal | Native XYZ tuple |
+| `getMagnetometer()` | Same IMU signal | Native XYZ tuple |
+| `getEvents()` | `/rudimentary:event` and `:sync-port` | Canonical event batch with original tag/object or sync direction/value |
 
 Each raw reading has source identity, host sequence, original device-second timestamp, clockId, firmware metadata and the complete native signal. `raw.native.body` is the exact typed native tuple; `raw.native.raw` preserves the parsed envelope/extensions and `raw.native.text` preserves the original message text. Narrowing `raw.kind` narrows the native gaze/IMU/event/sync type. Parsed JSON is immutable and isolated from sender buffer reuse.
 
@@ -77,7 +96,7 @@ const result = await client.call('/rudimentary!send-event', [
 ]);
 ```
 
-The native client types cover **173 properties (51 writable),54 actions and56 signals across30 object templates**. They include recorder/recording metadata, battery/storage/head-unit/scenecamera status, network, calibration, settings, firmware-upgrade and WebRTC control endpoints. Read/write distinction and action argument order are checked. Dynamic UUID/serial path segments cannot inject a second path or operation. Native `get`, `set` and `call` return `{data,raw,text}`; signal callbacks receive `{path,signalId,body,raw,text}`.
+The native client types cover **173 properties (51 writable), 54 actions and 56 signals across 30 object templates**. They include recorder/recording metadata, battery/storage/head-unit/scenecamera status, network, calibration, settings, firmware-upgrade and WebRTC control endpoints. Read/write distinction and action argument order are checked. Dynamic UUID/serial path segments cannot inject a second path or operation. Native `get`, `set` and `call` return `{data,raw,text}`; signal callbacks receive `{path,signalId,body,raw,text}`.
 
 The independently generated [signature reference](TOBII-GLASSES3-API.md) lists every checked path and positional input/output. Completion/JSDoc expose precise primitives/enums/tuples plus sensor records. Where the source snapshot specifies only `object` or `array`, the deeper contents deliberately remain JSON; no unpublished structure is invented. Metadata lookup preserves Base64 strings/null and count sentinels such as-1 are not normalized away. Known frequency/key lists are typed and checked as numeric/string arrays. Unknown returned enum strings remain visible for firmware extensions.
 
@@ -100,33 +119,33 @@ Native writes/actions have their real device effects only when invoked. The pack
 
 ## Resource, transport and cleanup contract
 
-Browser workers can run the direct client/device factory. Local networking, mixed-content, browser local-network permissions and device HTTP CORS/TLS support remain platform/device behavior. An explicitly supplied `socketFactory` must return a **fresh connecting** standard WebSocket with the exact selected URL; borrowed/open/reused sockets are rejected before closing the owner's connection. `wss` uses HTTPS for descriptions/logs and has no plaintext fallback. Node22 uses its built-in client WebSocket/fetch; the simulator's development-only socket server package is never required by this runtime.
+Browser workers can run the direct client/device factory. Local networking, mixed-content, browser local-network permissions and device HTTP CORS/TLS support remain platform/device behavior. An explicitly supplied `socketFactory` must return a **fresh connecting** standard WebSocket with the exact selected URL; borrowed/open/reused sockets are rejected before closing the owner's connection. `wss` uses HTTPS for descriptions/logs and has no plaintext fallback. Node 22 uses its built-in client WebSocket/fetch; the simulator's development-only socket server package is never required by this runtime.
 
 Defaults and upper bounds:
 
 | Resource | Default | Maximum |
 | --- | --- | --- |
-|Connect/each RPC or HTTP deadline|5seconds|120seconds|
-|Socket-close acknowledgment|2seconds|30seconds|
-|One message/HTTP body|1MiB|8MiB|
-|Pending RPC plus HTTP operations|16|128|
-|Exclusive native subscriptions|32|128|
-|Socket send backlog plus request|64KiB|1MiB|
-|Outstanding async signal callbacks|64|256|
-|Aggregate callback retention estimate|8MiB|64MiB|
-|Common retained readings|4|64|
-|Common buffer estimate|1MiB|64MiB|
+| Connect/each RPC or HTTP deadline | 5 seconds | 120 seconds |
+| Socket-close acknowledgment | 2 seconds | 30 seconds |
+| One message/HTTP body | 1 MiB | 8 MiB |
+| Pending RPC plus HTTP operations | 16 | 128 |
+| Exclusive native subscriptions | 32 | 128 |
+| Socket send backlog plus request | 64 KiB | 1 MiB |
+| Outstanding async signal callbacks | 64 | 256 |
+| Aggregate callback retention estimate | 8 MiB | 64 MiB |
+| Common retained readings | 4 | 64 |
+| Common buffer estimate | 1 MiB | 64 MiB |
 
-JSON parsing additionally bounds32768 values and32 nesting levels, rejects duplicate keys, invalid Unicode and unsafe integer rounding. An integer beyond JavaScript's exact range fails visibly; int64 counters are not silently approximated. The signature snapshot's observed numeric ranges are not treated as universal hardware capabilities. Native failure messages remain on the explicit error's `remote` value; general error text does not echo sensor data.
+JSON parsing additionally bounds32768 values and 32 nesting levels, rejects duplicate keys, invalid Unicode and unsafe integer rounding. An integer beyond JavaScript's exact range fails visibly; int64 counters are not silently approximated. The signature snapshot's observed numeric ranges are not treated as universal hardware capabilities. Native failure messages remain on the explicit error's `remote` value; general error text does not echo sensor data.
 
 No request queue or automatic retries are added. An RPC timeout/abort terminally closes the connection so an uncertain native write is not retried. Response IDs are routed independently of order; retired replies/signal IDs are counted and ignored. Subscription acknowledgment installs routing before an immediate signal can arrive. False/failed unsubscription or malformed RPC/signal output closes the client. Per-message limits are checked before parse/callback delivery; asynchronous callback count/retention and common buffer overflow fail visibly instead of silently dropping samples.
 
-Retention uses conservative estimates: native callbacks charge8bytes per source-text code unit plus1024 bytes, and common readings charge8bytes per code unit plus4096. These are bounds on retained application data, not a claim about exact JavaScript-engine/OS WebSocket memory. HTTP bytes are copied into owned bounded storage. Closing cancels keepalive and pending calls and reports socket acknowledgment; `glasses.api.connection().lastCloseResult` captures the final connection close report when held before disconnect. Native-only `client.close()` returns the report directly. `forced:true` means shutdown was not acknowledged by the deadline; a late connecting socket is closed again. Common reader errors/ownership/abort states use the existing callback lifecycle.
+Retention uses conservative estimates: native callbacks charge8 bytes per source-text code unit plus 1024 bytes, and common readings charge8 bytes per code unit plus 4096. These are bounds on retained application data, not a claim about exact JavaScript-engine/OS WebSocket memory. HTTP bytes are copied into owned bounded storage. Closing cancels keepalive and pending calls and reports socket acknowledgment; `glasses.api.connection().lastCloseResult` captures the final connection close report when held before disconnect. Native-only `client.close()` returns the report directly. `forced:true` means shutdown was not acknowledged by the deadline; a late connecting socket is closed again. Common reader errors/ownership/abort states use the existing callback lifecycle.
 
 ## Audit, verification and remaining depth
 
 The primary source is Tobii's [official SDK repository](https://github.com/tobii/tobii-glasses3-sdk/tree/37aa0a8831bd4fcef0980e400bfe4b02424fbe80), especially its [2.2.4 API snapshot](https://github.com/tobii/tobii-glasses3-sdk/blob/37aa0a8831bd4fcef0980e400bfe4b02424fbe80/examples/G3DocumentExtractor/miniweb/htdocs/2.2.4.json), [record parser](https://github.com/tobii/tobii-glasses3-sdk/blob/37aa0a8831bd4fcef0980e400bfe4b02424fbe80/source/ParserHelpers.cs) and [native request implementation](https://github.com/tobii/tobii-glasses3-sdk/blob/37aa0a8831bd4fcef0980e400bfe4b02424fbe80/source/G3ApiBase.cs). The official [Python WebSocket client](https://github.com/tobiipro/g3pylib/blob/1798de90a827401ef3aeacd8476cd9d3524ed076/src/g3pylib/websocket/__init__.py) confirms scalar writes, action argument arrays and null/numeric subscriptions. The independent generator consumes an explicitly supplied source snapshot and emits factual wire signatures plus original JSDoc; it copies no vendor implementation, help prose or observed device IDs. No SDK assets/licenses/binaries are redistributed.
 
-Validation:23 core tests,1 actual Node-native WebSocket/HTTP simulator test,1 authenticated acquisition-worker HTTP test,77 BIDS/MRD regressions,strict positive/negative public compiler cases,and an actual browser module worker using real local WebSockets/HTTP. The keepalive lifecycle is also checked with controlled time. Firmware help retains out-of-range lexical integer limits as exact native bigint through the shared bounded JSON parser; ordinary sensor messages retain strict safe-number validation. Original description text remains available for byte-faithful storage. All sensor/network data is synthetic;physical glasses and firmware acceptance remain untested. [Installed package/import/icon evidence](../../evidence/coverage/tobii-glasses3-coverage.json).
+Validation:23 core tests, 1 actual Node-native WebSocket/HTTP simulator test, 1 authenticated acquisition-worker HTTP test, 77 BIDS/MRD regressions, strict positive/negative public compiler cases, and an actual browser module worker using real local WebSockets/HTTP. The keepalive lifecycle is also checked with controlled time. Firmware help retains out-of-range lexical integer limits as exact native bigint through the shared bounded JSON parser; ordinary sensor messages retain strict safe-number validation. Original description text remains available for byte-faithful storage. All sensor/network data is synthetic; physical glasses and firmware acceptance remain untested. [Installed package/import/icon evidence](../../evidence/coverage/tobii-glasses3-coverage.json).
 
-Remaining work includes physical/current firmware and sustained throughput; calibrated units/frames and trustworthy cross-stream clocks; RTSP/WebRTC media pipelines and scene/eye-video/audio decode; robust large recording/log streaming and SD-card formats; application-specific control/readback workflows and broader screen-based Tobii Pro SDK coverage. The older App-TobiiPro LSL connector's six fields, hard-coded600Hz and direct SDK-system-time stamps are a separate narrow contract and are not used as this route's data model.
+Remaining work includes physical/current firmware and sustained throughput; calibrated units/frames and trustworthy cross-stream clocks; RTSP/WebRTC media pipelines and scene/eye-video/audio decode; robust large recording/log streaming and SD-card formats; application-specific control/readback workflows and broader screen-based Tobii Pro SDK coverage. The older App-TobiiPro LSL connector's six fields, hard-coded600 Hz and direct SDK-system-time stamps are a separate narrow contract and are not used as this route's data model.

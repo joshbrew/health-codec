@@ -1,9 +1,23 @@
 # AMTI selected baseline: 3/3 complete
 
+<!-- guide navigation -->
+[All guides](../README.md) · [Drivers](../../src/integrations/README.md) · [Examples](../../examples/README.md) · [API reference](../api/API.md)
+
+<details>
+<summary>On this page</summary>
+
+- [Exact coverage and model boundaries](#exact-coverage-and-model-boundaries)
+- [Final hardening](#final-hardening)
+- [Resource and lifecycle review](#resource-and-lifecycle-review)
+- [Validation](#validation)
+
+</details>
+<!-- end guide navigation -->
+
 The observed **BSF105, 968-byte main / 948-byte instrument, little-endian**
 recording route is complete for this selected baseline. AMTI overall remains
 **partial / contract-gated**. Direct vendor acquisition and additional exports
-are tracked separately; physical acceptance remains priority1, last.
+are tracked separately; physical acceptance remains priority 1, last.
 
 Use [AMTI.md](AMTI.md) for the native reader and [AMTI-ROUTES.md](AMTI-ROUTES.md)
 for typed common handles, strided indexing, Node setup and server integration.
@@ -37,7 +51,7 @@ per batch. Raw snapshots remain caller-readable typed arrays, not immutable
 recordings. Unknown extra fields receive no inferred native meaning.
 
 Batch Float64, finite and raw views must use ordinary ArrayBuffers, each with
-at most16MiB backing storage. SharedArrayBuffer and tiny views retaining larger
+at most 16 MiB backing storage. SharedArrayBuffer and tiny views retaining larger
 allocations are rejected. Custom connector failures cannot smuggle diagnostic
 text through an invalid error offset. Original NaNs, payload bytes, signed zero
 and infinities remain available without numerical reinterpretation.
@@ -51,9 +65,9 @@ drives bounded batches; there is no background polling or retained sample histor
 Do not call separate getters expecting the same rows: read one activity/native
 batch and fan it out when multiple views must align.
 
-Default/hard limits:256/4096 rows per batch;1/16MiB raw batch bytes;
-16/64 instruments, at most32 channels each;1M/10M rows;
-256MiB/8GiB file bytes;64/256MiB memory input. Headers are at most61644bytes.
+Default/hard limits:256/4096 rows per batch; 1/16 MiB raw batch bytes;
+16/64 instruments, at most 32 channels each; 1M/10M rows;
+256 MiB/8 GiB file bytes; 64/256 MiB memory input. Headers are at most 61644 bytes.
 The reader checks exact recording size and rejects truncation/trailing bytes.
 
 The optional Node route lazily starts one worker and owns one readonly regular
@@ -64,9 +78,9 @@ awaits actual worker exit. Forced close also awaits exit but reports
 `fileClosed:false` when no explicit close acknowledgment was received.
 External core BinaryFileSources remain host-owned.
 
-Parser setup/read deadlines default15s (hard300s); Node request deadlines
-default30s (hard300s). Close defaults2s (hard30s); actual OS worker exit can
-outlast the graceful budget. The128MiB worker V8 old-generation setting is
+Parser setup/read deadlines default 15s (hard 300s); Node request deadlines
+default 30s (hard 300s). Close defaults 2s (hard 30s); actual OS worker exit can
+outlast the graceful budget. The 128 MiB worker V8 old-generation setting is
 not a total-RAM bound. File identity/size/mtime checks are not an adversarial
 same-size-content immutability guarantee.
 
@@ -79,7 +93,7 @@ native-child supervision remain named follow-ups; no universal teardown claim.
 
 ## Validation
 
-**39 focused AMTI tests**:15 parser,8 common,4 final core,10 Node route and2 final
+**39 focused AMTI tests**:15 parser, 8 common, 4 final core, 10 Node route and 2 final
 Node tests. Related Tekscan worker regressions:10. Strict core and Node consumer
 types pass. Actual Edge module-worker Blob and authenticated HTTP-to-file-worker
 proofs preserve native values, shared references, finite EOF and command grants.
@@ -91,10 +105,10 @@ sample. Its participant metadata and vendor sources stay outside the package.
 The original reader is inspected, never executed or copied.
 
 Final checks also cover4096 structural common batches with shared references,
-and8192 synthetic file-worker rows /49152 scalar cells in64 batches, with one
+and 8192 synthetic file-worker rows /49152 scalar cells in 64 batches, with one
 worker, no idle reads, exact raw-data hash and unchanged source hash. Abort
 during an admitted read awaits exit and permits immediate reopen. These are
 demand/ownership checks, not a hardware throughput or peak-RAM benchmark.
 
-Next queue target: **priority8 / Kistler, step1/3 source audit**. Physical AMTI
+Next queue target: **priority 8 / Kistler, step 1/3 source audit**. Physical AMTI
 model/firmware/platform/calibration/timing and sustained acceptance stays last.

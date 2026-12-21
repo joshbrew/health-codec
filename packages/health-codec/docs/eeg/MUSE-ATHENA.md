@@ -1,5 +1,19 @@
 # Muse S Athena: EEG, motion and optical acquisition
 
+<!-- guide navigation -->
+[All guides](../README.md) · [Drivers](../../src/integrations/README.md) · [Examples](../../examples/README.md) · [API reference](../api/API.md)
+
+<details>
+<summary>On this page</summary>
+
+- [Minimal workflow](#minimal-workflow)
+- [Exact native offerings](#exact-native-offerings)
+- [Timing, native tools and delivery](#timing-native-tools-and-delivery)
+- [Validation and remaining gates](#validation-and-remaining-gates)
+
+</details>
+<!-- end guide navigation -->
+
 `brainFlowProfileDevice('muse-s-athena')` adds the Athena-specific native
 driver, independent of the older Muse Bluetooth decoder. It requires an
 official BrainFlow 5.22–5.23 native library matching the host OS/architecture.
@@ -29,8 +43,7 @@ try {
   });
   const optical = await head.getNirs();
   const eeg = await head.getEeg();
-  if (optical.status === 'ok')
-    consumeOptics(optical.data.nirs, optical.raw);
+  if (optical.status === 'ok') consumeOptics(optical.data.nirs, optical.raw);
   if (eeg.status === 'ok') consumeEeg(eeg.data.eeg, eeg.raw);
 } finally {
   await head.disconnect();
@@ -58,9 +71,9 @@ Async status notifications are not reliable synchronous command replies.
 
 | Getter / BrainFlow preset | SDK rows and nominal rate | Limits |
 | --- | --- | --- |
-| `getEeg` / default0 | Four named EEG rows,256Hz | Four additional EEG-like values remain in raw `other_channels`, not falsely promoted to named electrodes |
-| `getAccelerometer`, `getGyroscope` / auxiliary1 | Three axes each,52Hz | Share one preset; use same-batch grouping for simultaneous motion |
-| `getNirs` / ancillary2 | Sixteen canonical optical rows,64Hz | Raw optical intensities for host optics/NIR processing; not HbO/HbR, oxygen saturation, clinical perfusion or a synthetic PPG waveform |
+| `getEeg` / default 0 | Four named EEG rows, 256 Hz | Four additional EEG-like values remain in raw `other_channels`, not falsely promoted to named electrodes |
+| `getAccelerometer`, `getGyroscope` / auxiliary1 | Three axes each, 52 Hz | Share one preset; use same-batch grouping for simultaneous motion |
+| `getNirs` / ancillary2 | Sixteen canonical optical rows, 64 Hz | Raw optical intensities for host optics/NIR processing; not HbO/HbR, oxygen saturation, clinical perfusion or a synthetic PPG waveform |
 
 All native rows stay in `raw`: default has 11 rows; auxiliary 9; ancillary 20.
 Ancillary row 17 is the SDK's cached battery percentage; row 0 is the native
@@ -68,9 +81,9 @@ packet counter, row 18 the SDK timestamp and row 19 the software marker. Battery
 starts at zero before the first decoded update; that is not proof of an empty
 battery. No battery freshness or charging state is invented.
 
-Athena emits4-,8- or16-channel optical packets. The SDK maps them into a fixed
+Athena emits4-, 8- or 16-channel optical packets. The SDK maps them into a fixed
 sixteen-row matrix and zero-fills absent rows; zero is neither an active-emitter
-flag nor missing-data proof. Its native optical scale is1.0 over unsigned 20-bit
+flag nor missing-data proof. Its native optical scale is 1.0 over unsigned 20-bit
 values. This route does not expose wavelength/optode geometry, original packet
 tags or active-row masks. Some channels may represent ambient or other optical
 measurements. Do not assign all sixteen rows a single wavelength or assume
@@ -105,7 +118,7 @@ new process per metric is added. SDK acquisition may still collect unselected
 native streams; selected metrics bound the exposed read contract.
 
 Playback is explicit: `playback:true` with `file`, `file_aux`, `file_anc` for
-each selected preset. Its master board is67 and its source remains a recording.
+each selected preset. Its master board is 67 and its source remains a recording.
 Every selected preset needs its own file; unrelated streams are not combined.
 
 ## Validation and remaining gates

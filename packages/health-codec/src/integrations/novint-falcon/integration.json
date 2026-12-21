@@ -5,6 +5,10 @@
   "kind": "integration",
   "guide": "../../../docs/haptics/NOVINT-FALCON-SERVER.md",
   "quickStart": {"task":"Track the movement of a Falcon handle","needs":"Select the device driver and provide the matching firmware. This reader monitors position."},
+  "resources": {
+    "libusb device API": "https://libusb.sourceforge.io/api-1.0/group__libusb__dev.html",
+    "USB transfers": "https://libusb.sourceforge.io/api-1.0/group__libusb__syncio.html"
+  },
   "routes": [
     {
       "kind": "codec",

@@ -1,9 +1,24 @@
 # Neuroelectrics NIC LSL streams
 
-The LSL branch of Neuroelectrics direct **step2 is implemented**. This complements
+<!-- guide navigation -->
+[All guides](../README.md) · [Drivers](../../src/integrations/README.md) · [Examples](../../examples/README.md) · [API reference](../api/API.md)
+
+<details>
+<summary>On this page</summary>
+
+- [Minimal typed workflow](#minimal-typed-workflow)
+- [Four separate profiles](#four-separate-profiles)
+- [Exact data, events and native tools](#exact-data-events-and-native-tools)
+- [Metadata, bounds and ownership](#metadata-bounds-and-ownership)
+- [Browser, server and evidence](#browser-server-and-evidence)
+
+</details>
+<!-- end guide navigation -->
+
+The LSL branch of Neuroelectrics direct **step 2 is implemented**. This complements
 [NIC TCP](NEUROELECTRICS-TCP.md) and [EASY/INFO files](NEUROELECTRICS.md).
 [Selected NEDF recording formats](NEUROELECTRICS-NEDF.md) are now implemented,
-completing direct step2. The selected direct work is **3/3 complete**;the [final audit](NEUROELECTRICS-AUDIT.md) records SDK/control and variant exclusions.
+completing direct step 2. The selected direct work is **3/3 complete**; the [final audit](NEUROELECTRICS-AUDIT.md) records SDK/control and variant exclusions.
 
 ## Minimal typed workflow
 
@@ -52,10 +67,10 @@ claim that every current NIC/firmware version emits the same schema.
 
 | `config.kind` | Exact type / format | Nominal Hz / rows | Common getter |
 | --- | --- | --- | --- |
-| `eeg` | `EEG` / float32 | 500 / 8,20,32 | `getEeg()` |
+| `eeg` | `EEG` / float32 | 500 / 8, 20, 32 | `getEeg()` |
 | `accelerometer` | `Accelerometer` / float32 | 100 / 3 | `getAccelerometer()` |
 | `events` | `Markers` / int32 | 0 irregular / 1 | `getEvents()` |
-| `quality` | `Quality` / float32 | 1 / 8,20,32 | `getProfile()` |
+| `quality` | `Quality` / float32 | 1 / 8, 20, 32 | `getProfile()` |
 
 Each definition owns one explicitly started outlet/inlet. Put the desired
 definitions in a single `createHealthApi({ eeg, motion, events, quality })` tree
@@ -127,12 +142,12 @@ unchanged. Whole backing allocations are charged before copying. Bounds are:
 | --- | --- |
 | Common samples per pull | 4096 / 65536 |
 | Aggregate native values | 262144 / 1048576 |
-| Retained input / owned output | Each 8MiB / 64MiB, checked separately |
-| XML | 32768 characters,65536 UTF8 bytes; depth16/events8192 |
-| Native inlet batch | 128 / 2048; native channel-value product at most65536 |
-| Native ring capacity | 4096 / 65536 samples; minimum128 |
-| Native request deadline | 10s / 120s; minimum100ms |
-| Native idle lease | 10s / 60s; minimum1s; no automatic keepalive |
+| Retained input / owned output | Each 8 MiB / 64 MiB, checked separately |
+| XML | 32768 characters, 65536 UTF8 bytes; depth 16/events8192 |
+| Native inlet batch | 128 / 2048; native channel-value product at most 65536 |
+| Native ring capacity | 4096 / 65536 samples; minimum 128 |
+| Native request deadline | 10s / 120s; minimum 100 ms |
+| Native idle lease | 10s / 60s; minimum 1s; no automatic keepalive |
 
 One consumer owns an inlet cursor. Normal getter/iterator return releases the
 reader; abort, invalid source data and disconnect close only the owned inlet.
@@ -157,7 +172,7 @@ The same definition runs in the existing authenticated acquisition-worker
 HTTP/socket server. Tests preserve all four data shapes, original XML, exact
 int32 codes and timestamps through canonical health wire v1. An offline
 core+Node-only tarball install exercises this path without optional backends or
-workspace links. Four separate actual liblsl1.17.7 C outlet/inlet proofs check
+workspace links. Four separate actual liblsl 1.17.7 C outlet/inlet proofs check
 the native path with original synthetic publishers. A real browser module
 worker verifies all four pure contracts. No Neuroelectrics SDK or headset was
 used, and the complete test suite was not rerun.
@@ -166,6 +181,6 @@ See [LSL audit](../../evidence/audits/neuroelectrics-lsl-audit.json) for counts 
 [native format audit](../../evidence/audits/neuroelectrics-format-audit.json) for pinned vendor-reader
 sources. Selected NEDF1.2/1.4 EEG/optional tracks are implemented; SDEEG needs a usable exact byte contract.
 Current NIC2/model/firmware/platform/clock calibration and sustained performance
-remain physical acceptance work at priority1,last. The current
+remain physical acceptance work at priority 1, last. The current
 [vendor manual](https://www.neuroelectrics.com/api/downloads/NE_P3_UM004_EN_NIC2.1.0_1.pdf)
 describes LSL as an explicit NIC protocol setting; this API does not change it.

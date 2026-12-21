@@ -2,9 +2,11 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#bluetooth-and-sensor-boards) · [API reference and types](#api-reference-and-types) · [Guide](../../../docs/sensors/METAWEAR.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
+[All drivers](../README.md) / [Bluetooth and sensor boards](../README.md#bluetooth-and-sensor-boards) · [Detailed guide](../../../docs/sensors/METAWEAR.md) · [API reference and types](#api-reference-and-types)
 
 **Read movement or orientation from a configured sensor.** Pair the board and choose the modules and measurements your model supports.
+
+**External resources** · [MetaWear protocol](https://docs.mbientlab.com/api-specification/) · [USB transport](https://docs.mbientlab.com/usb-transport/)
 
 <details>
 <summary>Supported formats and testing limits</summary>
@@ -12,6 +14,8 @@
 Selected MetaWear/MetaMotion GATT and fusion/logger codecs
 
 Independent motion/sensor decoding and browser/Capacitor workflow. Physical modules, firmware and logging acceptance pending.
+
+[Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 </details>
 
@@ -225,11 +229,11 @@ See [guide](../../../docs/sensors/METAWEAR.md) and [integration.json](integratio
 
 ## MbientLab MetaWear / MetaMotion
 
-Independent JavaScript implementation of the public MetaWear BLE serial contract,selected with `profile: 'metawear-1'`. Direct Web Bluetooth and the existing Capacitor Bluetooth adapter use the same codec and session. Imports are inert and dependency-free. A Node application can supply its explicitly selected native BLE byte link; this package does not install a Node radio stack.
+Independent JavaScript implementation of the public MetaWear BLE serial contract, selected with `profile: 'metawear-1'`. Direct Web Bluetooth and the existing Capacitor Bluetooth adapter use the same codec and session. Imports are inert and dependency-free. A Node application can supply its explicitly selected native BLE byte link; this package does not install a Node radio stack.
 
 ## Minimal application
 
-Call the chooser from a user gesture in a supported secure browser,then register the selected device:
+Call the chooser from a user gesture in a supported secure browser, then register the selected device:
 
 ```js
 import { createHealthApi } from 'health-codec/api';
@@ -270,26 +274,26 @@ try {
 }
 ```
 
-`consume` is your application callback. `getAccelerometer()`, `getGyroscope()`, `getMagnetometer()`, `getActivity()`, `getTemperature()` and `getEvents()` appear only for the explicitly selected mapping. A stream and getters share one exclusive cursor. To collect simultaneous native signals,read `motion.api.connection().next()` and dispatch by `packet.kind`/`packet.sensor`;separate getters discard unrelated packets while searching,as other pull integrations do. A completed getter/iterator leaves acquisition running until `disconnect()`.
+`consume` is your application callback. `getAccelerometer()`, `getGyroscope()`, `getMagnetometer()`, `getActivity()`, `getTemperature()` and `getEvents()` appear only for the explicitly selected mapping. A stream and getters share one exclusive cursor. To collect simultaneous native signals, read `motion.api.connection().next()` and dispatch by `packet.kind`/`packet.sensor`; separate getters discard unrelated packets while searching, as other pull integrations do. A completed getter/iterator leaves acquisition running until `disconnect()`.
 
-Temperature is **channel index**,not a sensor-driver enum. Discovery lists each channel's driver:0=nRF die,1=external thermistor,2=BMP280,3=on-board thermistor. Channel0 is not a body-temperature measurement. An unavailable index fails setup. Battery remains a native tool: `await motion.api.connection().readBattery()`.
+Temperature is **channel index**, not a sensor-driver enum. Discovery lists each channel's driver:0=nRF die, 1=external thermistor, 2=BMP280, 3=on-board thermistor. Channel 0 is not a body-temperature measurement. An unavailable index fails setup. Battery remains a native tool: `await motion.api.connection().readBattery()`.
 
 ## Board and route coverage
 
 | Hardware/module | Live setup | Native outputs |
 | --- | --- | --- |
-| BMI160 accel implementation1,gyro0 (MetaMotion R/RL family) | Explicit rates/ranges,config readback,one or three XYZ samples | Signed counts and physical units;packed requires module revision≥1 |
-| BMI270 accel implementation4,gyro1 (MetaMotion S) | Distinct register/range/filter encodings,config readback | Signed counts and physical units;packed headers differ from BMI160 |
-| BMM150 implementation0 | Explicit rate,regular repetitions XY9/Z15 | XYZ/packed XYZ;packed requires revision≥1 |
-| Firmware fusion implementation0 | NDoF,IMU Plus,Compass,M4G;starts required underlying sensors | Corrected accel/gyro/mag,quaternion,Euler,gravity,linear acceleration |
+| BMI160 accel implementation1, gyro0 (MetaMotion R/RL family) | Explicit rates/ranges, config readback, one or three XYZ samples | Signed counts and physical units; packed requires module revision≥1 |
+| BMI270 accel implementation4, gyro1 (MetaMotion S) | Distinct register/range/filter encodings, config readback | Signed counts and physical units; packed headers differ from BMI160 |
+| BMM150 implementation0 | Explicit rate, regular repetitions XY9/Z15 | XYZ/packed XYZ; packed requires revision≥1 |
+| Firmware fusion implementation0 | NDoF, IMU Plus, Compass, M4G; starts required underlying sensors | Corrected accel/gyro/mag, quaternion, Euler, gravity, linear acceleration |
 | Temperature implementation1 | On-demand explicit channel | Native signed count,°C and discovered driver |
 | Switch implementation0 | Opt-in subscription | Full native value and common events |
 | Settings revision≥3 | Explicit native battery read | Percent and millivolts |
-| Barometer / illuminance | Decoder and idle native register tools | Pressure Pa,altitude m,illuminance lx;no automatic measurement configuration |
-| Logging | Decoder and idle native register tools | 1/2 independent logger fragments,UInt32 ticks/reset IDs,log clock |
-| Other modules/interrupts/resource replies | Native register read/write and opaque packet access | Complete source bytes;no invented field interpretation |
+| Barometer / illuminance | Decoder and idle native register tools | Pressure Pa, altitude m, illuminance lx; no automatic measurement configuration |
+| Logging | Decoder and idle native register tools | 1/2 independent logger fragments, UInt32 ticks/reset IDs, log clock |
+| Other modules/interrupts/resource replies | Native register read/write and opaque packet access | Complete source bytes; no invented field interpretation |
 
-Modules are discovered before writes;model names are not used as substitutes for module identity. Other implementations (MMA8452Q/BMA255,older boards,custom firmware) need separate verified setup. The selected profile describes the audited contract;it does not authenticate a physical device or establish compatibility with every firmware. Physical MMS/MMRL,throughput,mobile permissions and firmware acceptance remain pending.
+Modules are discovered before writes; model names are not used as substitutes for module identity. Other implementations (MMA8452Q/BMA255, older boards, custom firmware) need separate verified setup. The selected profile describes the audited contract; it does not authenticate a physical device or establish compatibility with every firmware. Physical MMS/MMRL, throughput, mobile permissions and firmware acceptance remain pending.
 
 ## Firmware fusion
 
@@ -320,9 +324,9 @@ const definition = metaWearDevice(
 );
 ```
 
-NDoF/IMU Plus configure accel/gyro100Hz;Compass accel25Hz;M4G accel50Hz. Modes using magnetometer configure25Hz/XY9/Z15. The plan reads configuration back before starting. Output availability and cadence remain firmware/mode dependent;requested output bits are not a promise of equal-rate/aligned channels. Fusion's native units stay **mg**,**deg/s**,**uT**,**m/s2**,or unitless;quaternion order is **WXYZ**,Euler order is **heading,pitch,roll,yaw**. No automatic normalization,orientation conversion,tare or calibration writes. Field/firmware-specific Euler conventions and magnetic distortion matter. Native calibration state/data can be read with `readRegister(25, register)` using registers11,12,13 or14;unknown calibration bytes are retained. Writing stored calibration requires a verified native workflow and is not attempted automatically.
+NDoF/IMU Plus configure accel/gyro100 Hz; Compass accel25 Hz; M4G accel50 Hz. Modes using magnetometer configure25 Hz/XY9/Z15. The plan reads configuration back before starting. Output availability and cadence remain firmware/mode dependent; requested output bits are not a promise of equal-rate/aligned channels. Fusion's native units stay **mg**, **deg/s**, **uT**, **m/s2**, or unitless; quaternion order is **WXYZ**, Euler order is **heading, pitch, roll, yaw**. No automatic normalization, orientation conversion, tare or calibration writes. Field/firmware-specific Euler conventions and magnetic distortion matter. Native calibration state/data can be read with `readRegister(25, register)` using registers11, 12, 13 or 14; unknown calibration bytes are retained. Writing stored calibration requires a verified native workflow and is not attempted automatically.
 
-Raw acceleration is in **g**;raw gyro **deg/s**;raw magnetometer **uT**. `counts` and `values` are flat row-major XYZ arrays with `rows:1|3`,`axes`,and `countsPerUnit`. Rates are requested configuration,not measured clocks. Fusion Float32 values have per-value `finite` flags;raw preserves NaN payloads,negative zero and original IEEE words.
+Raw acceleration is in **g**; raw gyro **deg/s**; raw magnetometer **uT**. `counts` and `values` are flat row-major XYZ arrays with `rows:1|3`, `axes`, and `countsPerUnit`. Rates are requested configuration, not measured clocks. Fusion Float32 values have per-value `finite` flags; raw preserves NaN payloads, negative zero and original IEEE words.
 
 ## Native tools and register contract
 
@@ -335,41 +339,41 @@ const calibration = await native.readRegister(25, 11);
 const packet = await native.next(); // complete native reading,including unknown registers/logs
 ```
 
-For an idle session without acquisition,`createMetaWear(options)` exposes the same tools after `await session.ready`. `readRegister(module,register,data?)` takes a bare0–63 register and adds the read bit;the optional data bytes are copied before dispatch. Only one transaction runs at a time. The reply header must match;temperature also matches its echoed channel. The protocol has no transaction ID or general error/ACK envelope:an old externally generated reply with the same header cannot be cryptographically distinguished. The session never retries a timed-out read and closes it instead. Unmatched read replies remain visible and counted. No reset or general board teardown is performed during discovery.
+For an idle session without acquisition, `createMetaWear(options)` exposes the same tools after `await session.ready`. `readRegister(module,register,data?)` takes a bare0–63 register and adds the read bit; the optional data bytes are copied before dispatch. Only one transaction runs at a time. The reply header must match; temperature also matches its echoed channel. The protocol has no transaction ID or general error/ACK envelope:an old externally generated reply with the same header cannot be cryptographically distinguished. The session never retries a timed-out read and closes it instead. Unmatched read replies remain visible and counted. No reset or general board teardown is performed during discovery.
 
-`writeRegister(module,register,data)` is allowed only without managed acquisition. It accepts native0–63 register writes and returns `{outcome:'unacknowledged'}`;transport completion is not device confirmation. Advanced native resources are host-owned. Closing such a session reports `stop:'unknown'`;it does not claim to stop native loggers,timers,processors or persistent subscriptions. After arbitrary writes,IMU scale context is invalidated. Start a new verified acquisition session for interpreted motion.
+`writeRegister(module,register,data)` is allowed only without managed acquisition. It accepts native 0–63 register writes and returns `{outcome:'unacknowledged'}`; transport completion is not device confirmation. Advanced native resources are host-owned. Closing such a session reports `stop:'unknown'`; it does not claim to stop native loggers, timers, processors or persistent subscriptions. After arbitrary writes, IMU scale context is invalidated. Start a new verified acquisition session for interpreted motion.
 
-Offline `encodeMetaWearRegister()` supports the full native register-byte flags and one≤20-byte packet. `decodeMetaWearPacket(bytes,context?)` is pure/worker-safe;without verified accel/gyro/mag context,those packets stay opaque. The live session discards bounded pre-start notifications after readback. Never combine it with another app/connection configuring the same board.
+Offline `encodeMetaWearRegister()` supports the full native register-byte flags and one≤20-byte packet. `decodeMetaWearPacket(bytes,context?)` is pure/worker-safe; without verified accel/gyro/mag context, those packets stay opaque. The live session discards bounded pre-start notifications after readback. Never combine it with another app/connection configuring the same board.
 
 ## Timing,buffering and cleanup
 
-Every reading preserves source routing,host sequence,host `receivedTimeMs`,an unspecified acquisition clock,and the native packet. Motion notifications do not include acquisition timestamps/counters. Packed rows preserve order;no wall-clock sample times,alignment,dropped-sample count or UTC offset is inferred. Common switch events use **host receipt UTC**,not switch acquisition time.
+Every reading preserves source routing, host sequence, host `receivedTimeMs`, an unspecified acquisition clock, and the native packet. Motion notifications do not include acquisition timestamps/counters. Packed rows preserve order; no wall-clock sample times, alignment, dropped-sample count or UTC offset is inferred. Common switch events use **host receipt UTC**, not switch acquisition time.
 
-Logging entries retain reset UID,logger ID,UInt32 tick and exactly4 native data bytes. Reconstructing samples requires saved logger descriptors/byte offsets,reset epochs and firmware/page semantics. Adjacent IDs do not establish one signal. This increment does not create logger resources,download/ack pages,reconstruct signals,clear logs or claim NAND durability. The documented tick conversion can be applied by a separately validated logger workflow;no host epoch is invented here.
+Logging entries retain reset UID, logger ID, UInt32 tick and exactly 4 native data bytes. Reconstructing samples requires saved logger descriptors/byte offsets, reset epochs and firmware/page semantics. Adjacent IDs do not establish one signal. This increment does not create logger resources, download/ack pages, reconstruct signals, clear logs or claim NAND durability. The documented tick conversion can be applied by a separately validated logger workflow; no host epoch is invented here.
 
-Callbacks copy at most20 wire bytes and decode synchronously. The session uses a constant-time fixed-capacity ring (default128,max4096 packets),one waiting reader,and no idle polling timer. Overflow or malformed known packets closes the source;no eviction or silent truncation. A read/native-operation deadline defaults15s,max300s. Close defaults2s,max30s,and reports `{forced,pendingOperations,stop}`. Managed stop is best-effort and **unacknowledged**;a disconnected radio cannot prove board power-down. Suspended native operations keep ownership fenced until cleanup. DeviceInfo values are explicitly bounded512bytes. No native logs,identity values or credential text are printed.
+Callbacks copy at most 20 wire bytes and decode synchronously. The session uses a constant-time fixed-capacity ring (default 128, max 4096 packets), one waiting reader, and no idle polling timer. Overflow or malformed known packets closes the source; no eviction or silent truncation. A read/native-operation deadline defaults 15s, max 300s. Close defaults 2s, max 30s, and reports `{forced,pendingOperations,stop}`. Managed stop is best-effort and **unacknowledged**; a disconnected radio cannot prove board power-down. Suspended native operations keep ownership fenced until cleanup. DeviceInfo values are explicitly bounded 512 bytes. No native logs, identity values or credential text are printed.
 
 ## Capacitor,workers and servers
 
-Use `createCapacitorBluetooth` from `health-codec/local/capacitor`,initialize it,and pass it to `requestMetaWearDevice(bluetooth)`. The plugin is supplied by the host;no native dependency/download is introduced. Tests exercise the real adapter with a synthetic BLE plugin,not a physical phone.
+Use `createCapacitorBluetooth` from `health-codec/local/capacitor`, initialize it, and pass it to `requestMetaWearDevice(bluetooth)`. The plugin is supplied by the host; no native dependency/download is introduced. Tests exercise the real adapter with a synthetic BLE plugin, not a physical phone.
 
-Web Bluetooth selection/GATT runs on its permitted browser surface. The pure codec and host-injected session run in module workers;worker availability does not imply browser GATT is exposed there. For higher-rate multi-device work,forward complete owned notification buffers to a bounded worker queue,then use the existing signal-processing workers as needed. These≤20-byte packets do not justify a worker per sensor/sample by default.
+Web Bluetooth selection/GATT runs on its permitted browser surface. The pure codec and host-injected session run in module workers; worker availability does not imply browser GATT is exposed there. For higher-rate multi-device work, forward complete owned notification buffers to a bounded worker queue, then use the existing signal-processing workers as needed. These≤20-byte packets do not justify a worker per sensor/sample by default.
 
-A Node/local-network application can inject `openLink(signal,fail)` returning a selected link with `id,maxWriteBytes,closed,subscribe,write,close`,optional `ready`,and optional GATT `read` for identity. `subscribe` must provide one complete notification per callback;notify errors/disconnects through `fail`. An injected USB route is **not** implemented by this BLE contract. MetaMotion S USB needs its own checked framing;MMRL USB is power-only.
+A Node/local-network application can inject `openLink(signal,fail)` returning a selected link with `id,maxWriteBytes,closed,subscribe,write,close`, optional `ready`, and optional GATT `read` for identity. `subscribe` must provide one complete notification per callback; notify errors/disconnects through `fail`. An injected USB route is **not** implemented by this BLE contract. MetaMotion S USB needs its own checked framing; MMRL USB is power-only.
 
-Register `metaWearDevice` in the existing `health-codec-node/server` `createDevices()` factory to reuse acquisition-worker HTTP/authentication/socket routing. Pin user/device/configuration in the server factory;do not trust arbitrary client setup payloads. The installed-package proof exercises this path with a synthetic byte link. No Node BLE module or vendor SDK is bundled.
+Register `metaWearDevice` in the existing `health-codec-node/server` `createDevices()` factory to reuse acquisition-worker HTTP/authentication/socket routing. Pin user/device/configuration in the server factory; do not trust arbitrary client setup payloads. The installed-package proof exercises this path with a synthetic byte link. No Node BLE module or vendor SDK is bundled.
 
 ## Evidence and remaining depth
 
-See [machine-readable coverage](../../../evidence/coverage/metawear-coverage.json) and [owned folder](README.md). Focused checks cover30 Python-struct vectors,both IMU variants,all fusion plans,exact floats/log ticks,common getters,Capacitor/GATT,ownership,abort/deadline/overflow,real browser module-worker use and the installed worker HTTP path. Existing Go Direct tests cover the extracted shared GATT transport.
+See [machine-readable coverage](../../../evidence/coverage/metawear-coverage.json) and [owned folder](README.md). Focused checks cover30 Python-struct vectors, both IMU variants, all fusion plans, exact floats/log ticks, common getters, Capacitor/GATT, ownership, abort/deadline/overflow, real browser module-worker use and the installed worker HTTP path. Existing Go Direct tests cover the extracted shared GATT transport.
 
-Remaining work:physical/firmware/platform acceptance;complete managed logger/download/durability workflow;typed on-board data processors,GPIO/events/timers/macros,serial passthrough and motion-feature configuration;automatic barometer/light setup;MMS USB;other historical module variants. Raw register access is not a claim of full vendor-SDK parity.
+Remaining work:physical/firmware/platform acceptance; complete managed logger/download/durability workflow; typed on-board data processors, GPIO/events/timers/macros, serial passthrough and motion-feature configuration; automatic barometer/light setup; MMS USB; other historical module variants. Raw register access is not a claim of full vendor-SDK parity.
 
-Primary references,checked2026-10-27:
+Primary references, checked2026-10-27:
 
-- [Official byte-level specification](https://docs.mbientlab.com/api-specification/),[board overview](https://docs.mbientlab.com/),[USB scope](https://docs.mbientlab.com/usb-transport/).
-- [Pinned specification source](https://github.com/mbientlab/MetaWear-API/blob/34e397f49a2048845538174dfa50d8ca9acbc75b/docs/api-specification.md),blob`1984e4169c11be741387f140d4231cd509a1abd9`.
-- [Vendor C++ reference](https://github.com/mbientlab/MetaWear-SDK-Cpp/tree/d766918ee30be5e31864cd9ba605e3b5a712d783),used to check register variants,revision gates,scales and lifecycle. No vendor source,SDK,binary or recording is redistributed or executed.
+- [Official byte-level specification](https://docs.mbientlab.com/api-specification/), [board overview](https://docs.mbientlab.com/), [USB scope](https://docs.mbientlab.com/usb-transport/).
+- [Pinned specification source](https://github.com/mbientlab/MetaWear-API/blob/34e397f49a2048845538174dfa50d8ca9acbc75b/docs/api-specification.md), blob`1984e4169c11be741387f140d4231cd509a1abd9`.
+- [Vendor C++ reference](https://github.com/mbientlab/MetaWear-SDK-Cpp/tree/d766918ee30be5e31864cd9ba605e3b5a712d783), used to check register variants, revision gates, scales and lifecycle. No vendor source, SDK, binary or recording is redistributed or executed.
 
 <!-- generated API reference -->
 
@@ -424,3 +428,5 @@ type Native = Device['api'];
 type Connection = ReturnType<Native['connection']>;
 type Listener = ReturnType<Device['subscribe']>;
 ~~~
+
+[Back to Bluetooth and sensor boards](../README.md#bluetooth-and-sensor-boards) · [Device API](../../../docs/api/API.md) · [All guides](../../../docs/README.md)

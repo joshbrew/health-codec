@@ -2,9 +2,11 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#streams-and-recordings) · [API reference and types](#api-reference-and-types) · [Guide](../../../docs/api/BRIDGES.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md) · [Example](../../../docs/start/RECIPES.md#native-lsl-inlet)
+[All drivers](../README.md) / [Streams and recordings](../README.md#streams-and-recordings) · [Detailed guide](../../../docs/api/BRIDGES.md) · [API reference and types](#api-reference-and-types) · [Example](../../../docs/start/RECIPES.md#native-lsl-inlet)
 
 **Read samples that another application is already publishing.** Start the publisher first. Use liblsl on the host, or connect the browser to a running gateway.
+
+**External resources** · [LSL quick start](https://labstreaminglayer.readthedocs.io/info/getting_started.html) · [Download liblsl](https://github.com/sccn/liblsl/releases) · [Language bindings](https://labstreaminglayer.readthedocs.io/info/language_wrappers.html)
 
 <details>
 <summary>Supported formats and testing limits</summary>
@@ -12,6 +14,8 @@
 liblsl inlet/outlet, binary gateway and typed common handle
 
 Actual native loopback and Windows worker/browser proofs. Physical publishers, cross-host clocks and other platforms need acceptance.
+
+[Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 </details>
 
@@ -266,6 +270,8 @@ Imports remain inert. Real account access, hardware support and validation limit
 
 ## Native LSL inlet
 
+[Download liblsl](https://github.com/sccn/liblsl/releases) · [LSL quick start](https://labstreaminglayer.readthedocs.io/info/getting_started.html)
+
 Install koffi@3.3.3 on the Node acquisition host. Supply the absolute liblsl path and intended publisher source ID. Select one exact stream. This example labels a host-verified EEG publisher as EEG.
 
 ~~~js
@@ -283,8 +289,7 @@ export async function readLsl({
     libraryPath,
     selector: { property: 'source_id', value: publisherSourceId },
   });
-  if (matches.length !== 1)
-    throw new Error('Select one exact LSL publisher');
+  if (matches.length !== 1) throw new Error('Select one exact LSL publisher');
   const uid = matches[0].id;
   const health = createHealthApi({
     inlet: lslDevice(['eeg'], { preserveRaw: true }),
@@ -309,7 +314,9 @@ export async function readLsl({
 }
 ~~~
 
-Native inlets, clock correction and createLslOutlet are available from the same selected import. Outlet pushes use an explicit channel layout and timestamps from the outlet clock. The application chooses its clock-correction policy. Native acquisition executes in an isolated host. [LSL inlet/outlet and clock contract](../../../docs/api/BRIDGES.md)
+Native inlets, clock correction and createLslOutlet are available from the same selected import. Outlet pushes use an explicit channel layout and timestamps from the outlet clock. The application chooses its clock-correction policy. Native acquisition executes in an isolated host.
+
+[LSL inlet/outlet and clock contract](../../../docs/api/BRIDGES.md)
 
 <!-- generated API reference -->
 
@@ -379,3 +386,5 @@ type Listener = ReturnType<Device['subscribe']>;
 type Recorder = ReturnType<Device['record']>;
 type NextBatch = Awaited<ReturnType<Recorder['getBatch']>>;
 ~~~
+
+[Back to Streams and recordings](../README.md#streams-and-recordings) · [Device API](../../../docs/api/API.md) · [All guides](../../../docs/README.md)

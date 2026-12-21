@@ -1,5 +1,26 @@
 # BIDS dataset metadata and provenance
 
+<!-- guide navigation -->
+[All guides](../README.md) · [Drivers](../../src/integrations/README.md) · [Examples](../../examples/README.md) · [API reference](../api/API.md)
+
+**Driver setup** · [BIDS dataset metadata and provenance](../../src/integrations/bids/README.md)
+
+**External resources** · [BIDS specification](https://github.com/bids-standard/bids-specification/tree/fbe1af9aa1fa1bb32811d0e5f4be4bee3130bc3b)
+
+<details>
+<summary>On this page</summary>
+
+- [Common workflow and native access](#common-workflow-and-native-access)
+- [What is typed and checked](#what-is-typed-and-checked)
+- [Inheritance and provenance](#inheritance-and-provenance)
+- [BIDS URIs and ownership](#bids-uris-and-ownership)
+- [Compose with NIfTI and existing backends](#compose-with-nifti-and-existing-backends)
+- [Bounds, cancellation and efficiency](#bounds-cancellation-and-efficiency)
+- [Source and validation evidence](#source-and-validation-evidence)
+
+</details>
+<!-- end guide navigation -->
+
 Selected import: `health-codec/files/bids`. Browser, worker and Node compatible; no filesystem, network, scanner SDK, YAML package or third-party runtime is imported. This is a read-only dataset inventory and sidecar resolver. Image, EEG, NIRS and other payload readers remain separate imports.
 
 ```js
@@ -107,4 +128,4 @@ One explicit schema discrepancy is corrected: the compiled 1.11.2 `Container` pr
 
 Focused tests exercise the published inheritance example and synthetic edge cases, a synthetic NIfTI fixture, typed common handles and shared wire roundtrips. They establish this metadata boundary, not full validator agreement, producer-file acceptance, clinical validity or live hospital/scanner access. The README icon is original representative artwork, not an official BIDS logo.
 
-Validation for this increment:105 focused checks passed (53 new core,2 direct/worker HTTP,50 affected). Strict local and remote consumers passed;the offline install checked128 isolated imports with zero optional backends and zero implicit downloads. The validation-only runtime projection is about59 KB uncompressed;source descriptions remain in generated type hints and the licensed schema snapshot.
+Validation for this increment:105 focused checks passed (53 new core, 2 direct/worker HTTP, 50 affected). Strict local and remote consumers passed; the offline install checked128 isolated imports with zero optional backends and zero implicit downloads. The validation-only runtime projection is about 59 KB uncompressed; source descriptions remain in generated type hints and the licensed schema snapshot.

@@ -5,6 +5,9 @@
   "kind": "integration",
   "guide": "../../../docs/biofeedback/HEARTMATH-EMDB.md",
   "quickStart": {"task":"Inspect beat intervals from a saved emWave session","needs":"Open a supported emWave session database in read-only mode and select a session."},
+  "resources": {
+    "HeartMath support": "https://kb.heartmath.com/en/emwave-pro/sampled-vs-live-ibi-data"
+  },
   "routes": [
     {
       "kind": "codec",

@@ -1,5 +1,27 @@
 # WHOOP cloud data
 
+<!-- guide navigation -->
+[All guides](../README.md) · [Drivers](../../src/integrations/README.md) · [Examples](../../examples/README.md) · [API reference](../api/API.md)
+
+**Driver setup** · [whoop](../../src/integrations/whoop/README.md)
+
+**External resources** · [WHOOP developer guide](https://developer.whoop.com/docs/developing/oauth/)
+
+<details>
+<summary>On this page</summary>
+
+- [Consumer data and identity](#consumer-data-and-identity)
+- [Units, clocks and coverage limits](#units-clocks-and-coverage-limits)
+- [OAuth and server setup](#oauth-and-server-setup)
+- [History, quotas and scheduling](#history-quotas-and-scheduling)
+- [Consumer events and recovery relationships](#consumer-events-and-recovery-relationships)
+- [Explicit data and revocation helpers](#explicit-data-and-revocation-helpers)
+- [Healthcare-partner branch](#healthcare-partner-branch)
+- [Validation](#validation)
+
+</details>
+<!-- end guide navigation -->
+
 Independent WHOOP V2 consumer adapter and a separate contracted healthcare-partner
 read client. Audited **2026-10-21** against WHOOP's current official OpenAPI.
 Zero third-party runtime dependencies; no old Fitbit/device-decoder implementation

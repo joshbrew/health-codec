@@ -1,5 +1,21 @@
 # PC-80B fixed SCP recordings
 
+<!-- guide navigation -->
+[All guides](../../../README.md) · [Drivers](../../../../src/integrations/README.md) · [Examples](../../../../examples/README.md) · [API reference](../../../api/API.md)
+
+<details>
+<summary>On this page</summary>
+
+- [Read a saved file](#read-a-saved-file)
+- [Receive a device-led native transfer](#receive-a-device-led-native-transfer)
+- [File structure and integrity](#file-structure-and-integrity)
+- [Counts, calibration and clocks](#counts-calibration-and-clocks)
+- [Bounds, cancellation and server composition](#bounds-cancellation-and-server-composition)
+- [Evidence and limits](#evidence-and-limits)
+
+</details>
+<!-- end guide navigation -->
+
 Import from `health-codec/local/viatom`. This is an explicit manufacturer **9,796-byte, one-lead, raw-word profile**, `pc80b-scp-fixed-9796-v1`, with `waveCodec:"raw12le-centered2048"`. It is not a general SCP-ECG decoder. No SDK, native backend, cloud account or dependency is installed. See [native connection setup](VIATOM-PC80-NATIVE.md), [host-feed codecs](VIATOM-PC80.md) and [coverage](../../../../evidence/coverage/viatom-coverage.json).
 
 ## Read a saved file
@@ -64,7 +80,7 @@ try {
 }
 ```
 
-The existing `viatomPc80Device(..., {session:"native", ...})` also exposes the same typed `readRecording()` on `.api.connection()`. There is one native implementation. Reading waits for the device's own recording send workflow; it does **not** initiate a measurement, select a recording, erase one, request an undocumented file command or change the clock. Without `recording`, recording-mode55 still receives REJ and closes unsupported. Native recording requires `checksum:"require"`; forensic preservation cannot enable terminal acceptance.
+The existing `viatomPc80Device(..., {session:"native", ...})` also exposes the same typed `readRecording()` on `.api.connection()`. There is one native implementation. Reading waits for the device's own recording send workflow; it does **not** initiate a measurement, select a recording, erase one, request an undocumented file command or change the clock. Without `recording`, recording-mode 55 still receives REJ and closes unsupported. Native recording requires `checksum:"require"`; forensic preservation cannot enable terminal acceptance.
 
 After identity verification, recording55 arms one fixed buffer. AA payloads contain the native sequence byte followed by file bytes. File chunks bypass the live packet queue. Bytes are copied before `onChunk`; mutation of the callback's snapshots cannot change the file. Callbacks execute in arrival order and are awaited before each data ACK. Sequence bytes are preserved, with no invented deduplication, retries, reordering or loss recovery.
 
@@ -72,7 +88,7 @@ An AA payload containing only the sequence byte terminates the transfer. It is a
 
 ## File structure and integrity
 
-All multibyte fields below are little-endian. The six-byte file header contains CRC16 and total length. Every section begins with a 16-byte header: CRC16, ID16, length32, version8, protocol-version8 and six reserved bytes. Native versions/reserved bytes are retained; this profile does not claim conformance to a guessed SCP edition.
+All multibyte fields below are little-endian. The six-byte file header contains CRC16 and total length. Every section begins with a 16-byte header: CRC16, ID16, length 32, version 8, protocol-version 8 and six reserved bytes. Native versions/reserved bytes are retained; this profile does not claim conformance to a guessed SCP edition.
 
 | Section ID | Zero-based offset | Bytes | Content used here |
 | --- | ---: | ---: | --- |
@@ -83,7 +99,7 @@ All multibyte fields below are little-endian. The six-byte file header contains 
 | 6 | 172 | 9,024 | Amplitude, interval, raw flags and 4,500 words |
 | 9 | 9,196 | 600 | Native summary HR, gain, result and filter codes |
 
-The directory contains six 10-byte ID/length/position entries. Positions are **one-based**: 7, 83, 115, 145, 173 and 9,197. IDs, lengths, positions, signature and total size must match this profile. Section6 requires nonzero amplitude/interval, 9,000 lead bytes, difference code0 and bimodal code0. Other lead counts/encodings are unsupported. `section(id)` preserves all original bytes, including unused fields and headers.
+The directory contains six 10-byte ID/length/position entries. Positions are **one-based**: 7, 83, 115, 145, 173 and 9,197. IDs, lengths, positions, signature and total size must match this profile. Section6 requires nonzero amplitude/interval, 9,000 lead bytes, difference code 0 and bimodal code 0. Other lead counts/encodings are unsupported. `section(id)` preserves all original bytes, including unused fields and headers.
 
 `viatomPc80ScpCrc16` is CRC16/CCITT-FALSE: polynomial0x1021, initial0xFFFF, no reflection/final XOR. The file CRC excludes its own first two bytes; each section CRC excludes that section's first two bytes. Default `checksum:"require"` checks all seven CRCs. Explicit offline `checksum:"preserve"` reports stored/calculated/matching values for inspection; it still enforces structural and supported-codec checks. It never repairs or rewrites bytes. CRC verification is transport/file integrity, not patient identity or signal-quality certification.
 
@@ -100,11 +116,11 @@ Two explicit scaling alternatives are provided:
 
 The header and live-display scales can differ. The API reports the selected policy and scale alongside the original words. Native display gain is not silently multiplied into samples. No waveform normalization, sentinel replacement, filtering or diagnostic interpretation is applied.
 
-The raw `sampleIntervalMicroseconds` is authoritative. `nominalSampleRateHz:150` is a documented nominal label; an interval of6,666µs is retained exactly and is not rewritten to an exact150Hz clock. Blocks use `clockBasis:"sample-index"` and `start`/`count`. Section1 calendar fields are preserved with a Gregorian validity flag. They have no known timezone/UTC epoch and do not create a start timestamp. Summary HR/gain/result/filter codes, including unknown values, remain native metadata.
+The raw `sampleIntervalMicroseconds` is authoritative. `nominalSampleRateHz:150` is a documented nominal label; an interval of 6,666µs is retained exactly and is not rewritten to an exact150 Hz clock. Blocks use `clockBasis:"sample-index"` and `start`/`count`. Section1 calendar fields are preserved with a Gregorian validity flag. They have no known timezone/UTC epoch and do not create a start timestamp. Summary HR/gain/result/filter codes, including unknown values, remain native metadata.
 
 ## Bounds, cancellation and server composition
 
-Recording defaults/hard caps:120,000/3,600,000ms transfer and wait deadline;1,024/65,536 chunks;8/64 pending chunk jobs. Native per-stage callbacks/writes retain the connection's5,000/300,000ms timeout. File size is fixed; native frame/write/close limits still apply. Pending jobs include active callback/ACK work; choose enough capacity for the transport's arrival/write-completion overlap. No silent queue overwrite occurs. There is one file buffer, bounded queued snapshots and no raw chunk history. Native automatic heartbeat runs only in continuous mode and stops for a recording. Explicit status/clock tools retain their existing reviewed behavior and pins.
+Recording defaults/hard caps:120,000/3,600,000 ms transfer and wait deadline; 1,024/65,536 chunks; 8/64 pending chunk jobs. Native per-stage callbacks/writes retain the connection's5,000/300,000 ms timeout. File size is fixed; native frame/write/close limits still apply. Pending jobs include active callback/ACK work; choose enough capacity for the transport's arrival/write-completion overlap. No silent queue overwrite occurs. There is one file buffer, bounded queued snapshots and no raw chunk history. Native automatic heartbeat runs only in continuous mode and stops for a recording. Explicit status/clock tools retain their existing reviewed behavior and pins.
 
 `nativeMetadata().recording` reports phase, received byte/chunk counts, pending jobs and total. Aborting a recording wait cancels the owned transfer/connection. An already-aborted signal also fails closed. Close rejects waiters, clears deadlines and private file bytes, fences native work and uses the existing owned close receipt. It does not claim physical acquisition stopped. Successful repeated `readRecording()` calls return copies until close.
 
@@ -114,6 +130,6 @@ For a backend, compose the same recording definition with an `open(signal)` that
 
 Manufacturer contract: [PC80BleResponse.kt at pinned LepuBle commit](https://github.com/viatomEcho/LepuBle/blob/46c1de44d2affddd5a0eb8719a7fbfdc8a3c761a/blepro/src/main/java/com/lepu/blepro/ble/cmd/PC80BleResponse.kt), blob `6fd04dd614c4f66282976743990ec7755c149c90`. It supplies the fixed offsets/raw-word interpretation. Independent [SCP reader reference](https://github.com/RigacciOrg/ecg-contec/blob/main/ecg_scp.py) supplies CRC/directory facts; the reviewed content has Git blob hash `35d5ecff468ffc052884cf61d3e90e0ccb78bc2a`. Generic SCP can have different directory/codec requirements; only the explicit manufacturer subset is accepted here. No vendor SDK or reference decoder runs or ships in the package.
 
-22 new cases cover pure reading, structure/CRC rejection, scales/civil fields, finite getters, native transfer/ACK ordering, callback snapshots/backpressure, abort/deadlines/caps, file identity and selected GATT cleanup. Previous full Viatom total:313 focused checks. Strict browser/Node type consumers, actual browser worker and authenticated Node worker/HTTP proofs pass. Independently generated Python `binascii.crc_hqx` files exercise all65,536 raw words, three scale policies and four block sizes (810,000 sample projections), plus135 corruption checks and256 CRC vectors. All are synthetic; no patient files or physical-device acceptance is claimed.
+22 new cases cover pure reading, structure/CRC rejection, scales/civil fields, finite getters, native transfer/ACK ordering, callback snapshots/backpressure, abort/deadlines/caps, file identity and selected GATT cleanup. Previous full Viatom total:313 focused checks. Strict browser/Node type consumers, actual browser worker and authenticated Node worker/HTTP proofs pass. Independently generated Python `binascii.crc_hqx` files exercise all 65,536 raw words, three scale policies and four block sizes (810,000 sample projections), plus 135 corruption checks and 256 CRC vectors. All are synthetic; no patient files or physical-device acceptance is claimed.
 
-Other SCP sizes/directories/editions, Huffman/differential/bimodal/multilead formats, additional firmware/handshake/recovery dialects and Checkme remain open. CRC and structural rules require a real PC-80B export to confirm this exact profile on target firmware. Priority2 Wellue/Viatom remains in progress; real hardware/account acceptance stays in priority1 at the end.
+Other SCP sizes/directories/editions, Huffman/differential/bimodal/multilead formats, additional firmware/handshake/recovery dialects and Checkme remain open. CRC and structural rules require a real PC-80B export to confirm this exact profile on target firmware. Priority 2 Wellue/Viatom remains in progress; real hardware/account acceptance stays in priority 1 at the end.

@@ -1,5 +1,20 @@
 # DSI native controls and final selected SDK audit
 
+<!-- guide navigation -->
+[All guides](../README.md) · [Drivers](../../src/integrations/README.md) · [Examples](../../examples/README.md) · [API reference](../api/API.md)
+
+<details>
+<summary>On this page</summary>
+
+- [Minimal explicit workflow](#minimal-explicit-workflow)
+- [Typed native methods](#typed-native-methods)
+- [Messages, ownership and resource bounds](#messages-ownership-and-resource-bounds)
+- [Recording, file formats and SDK extension boundary](#recording-file-formats-and-sdk-extension-boundary)
+- [Reproducible validation and remaining gates](#reproducible-validation-and-remaining-gates)
+
+</details>
+<!-- end guide navigation -->
+
 The selected public C **1.13.1 baseline is complete, 3/3 steps**: explicit
 [runtime inspection](DSI-SDK.md), [foreground acquisition](DSI-NATIVE.md), and
 idle native management with this final audit. This means 90 reviewed bindings
@@ -106,15 +121,15 @@ records so undrained messages are not silently discarded.
 
 | Resource | Default / maximum |
 | --- | --- |
-| Message FIFO | 128 / 256 records; 256KiB / 1MiB bytes; minimum byte cap 4096 |
+| Message FIFO | 128 / 256 records; 256 KiB / 1 MiB bytes; minimum byte cap 4096 |
 | Message drain | 128 / 256 records per call |
 | Foreground pump | Explicit 0..5 seconds; no timer or background poll |
 | Idle lease | 30 / 60 seconds; no automatic keepalive |
 | Request coordinator | 16 queued operations, one native request at a time |
-| Metadata | At most 256 combined montage channels and sources; original text aggregate capped at 256KiB |
+| Metadata | At most 256 combined montage channels and sources; original text aggregate capped at 256 KiB |
 | Processing stages | 64 stages, 256 total channels; same aggregate text cap |
 | Native channel FIFO read | 4096 doubles, 32768 sample bytes per response |
-| Private process frame | 8MiB canonical health wire v1; server transport limits are separate |
+| Private process frame | 8 MiB canonical health wire v1; server transport limits are separate |
 
 Cleanup detaches owned callbacks, stops an owned impedance start, releases an
 owned analog reset, then disconnects and deletes the handle. It does not stop an

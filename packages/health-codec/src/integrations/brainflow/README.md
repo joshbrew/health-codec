@@ -2,9 +2,11 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#streams-and-recordings) · [API reference and types](#api-reference-and-types) · [Guide](../../../docs/api/BRIDGES.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md) · [Example](../../../docs/start/RECIPES.md#native-brainflow-board)
+[All drivers](../README.md) / [Streams and recordings](../README.md#streams-and-recordings) · [Detailed guide](../../../docs/api/BRIDGES.md) · [API reference and types](#api-reference-and-types) · [Example](../../../docs/start/RECIPES.md#native-brainflow-board)
 
 **Collect samples from a supported board or try generated EEG.** Install BoardController on the computer. Start with the synthetic board, then select your own model and channels.
+
+**External resources** · [BrainFlow installation](https://brainflow.readthedocs.io/en/stable/BuildBrainFlow.html) · [Supported boards](https://brainflow.readthedocs.io/en/stable/SupportedBoards.html) · [Downloads](https://github.com/brainflow-dev/brainflow/releases)
 
 <details>
 <summary>Supported formats and testing limits</summary>
@@ -12,6 +14,8 @@
 Selected BoardController library → isolated acquisition
 
 Actual SDK synthetic board/playback checked. Physical board, driver, presets and platform acceptance remain per model.
+
+[Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 </details>
 
@@ -267,6 +271,8 @@ Imports remain inert. Real account access, hardware support and validation limit
 
 ## Native BrainFlow board
 
+[Download BrainFlow](https://github.com/brainflow-dev/brainflow/releases/tag/5.23.0) · [Board settings](https://brainflow.readthedocs.io/en/stable/SupportedBoards.html)
+
 Install koffi@3.3.3 and supply the BoardController library path. Board -1 is synthetic. Hardware requires its exact board ID and documented transport params. Map verified EEG channels using row:N keys, or choose a named brainFlowProfileDevice that binds the actual native descriptors.
 
 ~~~js
@@ -382,3 +388,5 @@ type Listener = ReturnType<Device['subscribe']>;
 type Recorder = ReturnType<Device['record']>;
 type NextBatch = Awaited<ReturnType<Recorder['getBatch']>>;
 ~~~
+
+[Back to Streams and recordings](../README.md#streams-and-recordings) · [Device API](../../../docs/api/API.md) · [All guides](../../../docs/README.md)

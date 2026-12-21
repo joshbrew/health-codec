@@ -5,6 +5,9 @@
   "kind": "integration",
   "guide": "../../../docs/imaging/MRD.md",
   "quickStart": {"task":"Read MRI records from a file or network feed","needs":"Select the supported MRD 2 format and the matching binary or line-by-line JSON reader."},
+  "resources": {
+    "MRD format": "https://github.com/ismrmrd/mrd/tree/5ca61525e776a2b374c0350ac4a5f2fd46ccb827"
+  },
   "routes": [
     {
       "kind": "codec",

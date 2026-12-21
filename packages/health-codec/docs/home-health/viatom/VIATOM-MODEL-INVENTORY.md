@@ -1,5 +1,20 @@
 # Wellue/Viatom original model inventory
 
+<!-- guide navigation -->
+[All guides](../../README.md) · [Drivers](../../../src/integrations/README.md) · [Examples](../../../examples/README.md) · [API reference](../../api/API.md)
+
+<details>
+<summary>On this page</summary>
+
+- [Dispositions and setup](#dispositions-and-setup)
+- [Remaining implementation and source corrections](#remaining-implementation-and-source-corrections)
+- [Original127 source labels](#original127-source-labels)
+- [Additional SDK selections](#additional-sdk-selections)
+- [Reproduce the source audit](#reproduce-the-source-audit)
+
+</details>
+<!-- end guide navigation -->
+
 Generated from `viatom-coverage.json#supportAudit.models`; this is a report, not a second label/route owner. Run `node scripts/check-viatom-inventory.mjs --write` after updating the ledger; run without `--write` to check it.
 
 All **127 original manufacturer labels** are accounted for: **84 named selections**, **42 explicit shared-profile routes**, **1 separate-scope labels**, **0 remaining implementations**. **38 additional existing SDK selections** are listed separately. These are conditional code/protocol routes, not 127 independently accepted devices, firmware versions or clinical claims.
@@ -13,14 +28,14 @@ Original source: [manufacturer README](https://github.com/viatom-develop/LepuDem
 - **remaining**: listed implementation work remains unresolved; this disposition prevents selected source-inventory closure.
 - **separate-scope**: veterinary relevance remains separate from the human-health queue. Available shared codecs do not silently establish veterinary product acceptance.
 
-Every route keeps its guide's units, clocks, raw/native data, source-specific limitations, ownership and finite/stream lifecycle. BLE/host-link or saved-byte access does not add WPS/WiFi/cloud/ClassicSPP access. Encryption is supported only where a separate reviewed contract is explicitly implemented; the native ventilator encryption gate remains open. Real-device/current-firmware/mobile/USB/throughput/recovery acceptance remains priority1,last. No SDK/backend download, new import or dependency is required by this report.
+Every route keeps its guide's units, clocks, raw/native data, source-specific limitations, ownership and finite/stream lifecycle. BLE/host-link or saved-byte access does not add WPS/WiFi/cloud/ClassicSPP access. Encryption is supported only where a separate reviewed contract is explicitly implemented; the native ventilator encryption gate remains open. Real-device/current-firmware/mobile/USB/throughput/recovery acceptance remains priority 1, last. No SDK/backend download, new import or dependency is required by this report.
 
 ## Remaining implementation and source corrections
 
-- **Vetcorder / SDK45**: Vetcorder is the veterinary label grouped with CheckADV. Shared fixed43-byte explicit codec exists but this human-health inventory does not silently count veterinary model acceptance.
-- **PC-68B / SDK54**: README MODEL_PC68B is absent;actual SDK constant MODEL_PC_68B=54 routes to doab.dofg. Original spelling is retained rather than normalized.
+- **Vetcorder / SDK45**: Vetcorder is the veterinary label grouped with CheckADV. Shared fixed 43-byte explicit codec exists but this human-health inventory does not silently count veterinary model acceptance.
+- **PC-68B / SDK54**: README MODEL_PC68B is absent; actual SDK constant MODEL_PC_68B=54 routes to doab.dofg. Original spelling is retained rather than normalized.
 
-Every original human label now has an explicit selected binding:126 human source labels plus1 separate veterinary label;38 additional SDK selections remain separately counted. BS1 live/native/stored-source/access audits are complete for its selected plaintext baseline. BS1 and ventilator native encrypted sessions remain requires-session-contract,not implemented;BS1 stored content remains uninterpreted. All15 selected Wellue model groups are reconciled;this is not all-firmware/device/physical acceptance. Next actionable priority:3 Sleep/PAP,ResMed.
+Every original human label now has an explicit selected binding:126 human source labels plus 1 separate veterinary label; 38 additional SDK selections remain separately counted. BS1 live/native/stored-source/access audits are complete for its selected plaintext baseline. BS1 and ventilator native encrypted sessions remain requires-session-contract, not implemented; BS1 stored content remains uninterpreted. All 15 selected Wellue model groups are reconciled; this is not all-firmware/device/physical acceptance. Next actionable priority:3 Sleep/PAP, ResMed.
 
 ## Original127 source labels
 
@@ -30,10 +45,10 @@ Every original human label now has an explicit selected binding:126 human source
 | 2 | AOJ-20A | `MODEL_AOJ20A` / 18 | `doab/doaf` | `viatomAoj20aDevice`; profile `aoj20a-sdk139-readonly` ([guide](VIATOM-AOJ20A.md)) | implemented-profile |
 | 3 | AP-20 | `MODEL_AP20` / 41 | `doab/doah` | `viatomAp20Device`; model `AP-20` ([guide](VIATOM-AP20.md)) | implemented-selection |
 | 4 | AP-20-WPS | `MODEL_AP20_WPS` / 100 | `doab/doah` | `viatomAp20Device`; model `AP-20-WPS` ([guide](VIATOM-AP20.md)) | implemented-selection |
-| 5 | Bioland-BGM | `MODEL_BIOLAND_BGM` / 82 | `doab/doak` | `viatomBiolandDevice`; profile `bioland-bgm-sdk139` ([guide](VIATOM-BIOLAND.md)) | implemented-profile: Only explicit SDK1001 Bioland write route;README1003 conflict remains documented,without probing/fallback. |
-| 6 | BP2 | `MODEL_BP2` / 19 | `doab/doam` | `viatomBp2Device`; profile `bp2-sdk139-rt` ([guide](blood-pressure/VIATOM-BP2-NATIVE.md)) | implemented-profile: Shared manufacturer BP2/BP2A/BP2T API and registry handler;only caller-reviewed bp2-sdk139-rt INFO/serial/branch/firmware/response pins,not arbitrary firmware. Reported INFO deviceType is not assumed to equal SDK model ID. |
-| 7 | BP2A | `MODEL_BP2A` / 23 | `doab/doam` | `viatomBp2Device`; profile `bp2-sdk139-rt` ([guide](blood-pressure/VIATOM-BP2-NATIVE.md)) | implemented-profile: Shared manufacturer BP2/BP2A/BP2T API and registry handler;only caller-reviewed bp2-sdk139-rt INFO/serial/branch/firmware/response pins,not arbitrary firmware. Reported INFO deviceType is not assumed to equal SDK model ID. |
-| 8 | BP2T | `MODEL_BP2T` / 31 | `doab/doam` | `viatomBp2Device`; profile `bp2-sdk139-rt` ([guide](blood-pressure/VIATOM-BP2-NATIVE.md)) | implemented-profile: Shared manufacturer BP2/BP2A/BP2T API and registry handler;only caller-reviewed bp2-sdk139-rt INFO/serial/branch/firmware/response pins,not arbitrary firmware. Reported INFO deviceType is not assumed to equal SDK model ID. |
+| 5 | Bioland-BGM | `MODEL_BIOLAND_BGM` / 82 | `doab/doak` | `viatomBiolandDevice`; profile `bioland-bgm-sdk139` ([guide](VIATOM-BIOLAND.md)) | implemented-profile: Only explicit SDK1001 Bioland write route; README1003 conflict remains documented, without probing/fallback. |
+| 6 | BP2 | `MODEL_BP2` / 19 | `doab/doam` | `viatomBp2Device`; profile `bp2-sdk139-rt` ([guide](blood-pressure/VIATOM-BP2-NATIVE.md)) | implemented-profile: Shared manufacturer BP2/BP2A/BP2T API and registry handler; only caller-reviewed bp2-sdk139-rt INFO/serial/branch/firmware/response pins, not arbitrary firmware. Reported INFO deviceType is not assumed to equal SDK model ID. |
+| 7 | BP2A | `MODEL_BP2A` / 23 | `doab/doam` | `viatomBp2Device`; profile `bp2-sdk139-rt` ([guide](blood-pressure/VIATOM-BP2-NATIVE.md)) | implemented-profile: Shared manufacturer BP2/BP2A/BP2T API and registry handler; only caller-reviewed bp2-sdk139-rt INFO/serial/branch/firmware/response pins, not arbitrary firmware. Reported INFO deviceType is not assumed to equal SDK model ID. |
+| 8 | BP2T | `MODEL_BP2T` / 31 | `doab/doam` | `viatomBp2Device`; profile `bp2-sdk139-rt` ([guide](blood-pressure/VIATOM-BP2-NATIVE.md)) | implemented-profile: Shared manufacturer BP2/BP2A/BP2T API and registry handler; only caller-reviewed bp2-sdk139-rt INFO/serial/branch/firmware/response pins, not arbitrary firmware. Reported INFO deviceType is not assumed to equal SDK model ID. |
 | 9 | BP2W | `MODEL_BP2W` / 32 | `doab/dob` | `viatomBp2wDevice`; profile `bp2w-sdk139-rt` ([guide](blood-pressure/VIATOM-BP2W.md)) | implemented-profile |
 | 10 | BP3A | `MODEL_BP3A` / 118 | `doab/doba` | `viatomBp3Device`; profile `bp3-sdk139-rt`, model `BP3A` ([guide](blood-pressure/VIATOM-BP3.md)) | implemented-profile |
 | 11 | BP3B | `MODEL_BP3B` / 119 | `doab/doba` | `viatomBp3Device`; profile `bp3-sdk139-rt`, model `BP3B` ([guide](blood-pressure/VIATOM-BP3.md)) | implemented-profile |
@@ -92,17 +107,17 @@ Every original human label now has an explicit selected binding:126 human source
 | 64 | BBSM S1 | `MODEL_BBSM_S1` / 64 | `doah/doab` | `viatomOxyModelDevice`; model `BBSM S1` ([guide](oximetry/VIATOM-OXY-MODELS.md)) | implemented-selection |
 | 65 | BBSM S2 | `MODEL_BBSM_S2` / 65 | `doah/doad` | `viatomS2Device`; profile `oxy-s2-sdk139-plaintext` ([guide](oximetry/VIATOM-OXY-S2.md)) | implemented-profile |
 | 66 | OxyU | `MODEL_OXYU` / 69 | `doah/doab` | `viatomOxyModelDevice`; model `OxyU` ([guide](oximetry/VIATOM-OXY-MODELS.md)) | implemented-selection |
-| 67 | AI S100 | `MODEL_AI_S100` / 72 | `doah/doab` | `viatomOxyModelDevice`; model `AI-S100` ([guide](oximetry/VIATOM-OXY-MODELS.md)) | implemented-selection; Use the explicit selection shown;original manufacturer label is preserved and no runtime alias was added. |
+| 67 | AI S100 | `MODEL_AI_S100` / 72 | `doah/doab` | `viatomOxyModelDevice`; model `AI-S100` ([guide](oximetry/VIATOM-OXY-MODELS.md)) | implemented-selection; Use the explicit selection shown; original manufacturer label is preserved and no runtime alias was added. |
 | 68 | O2M-WPS | `MODEL_O2M_WPS` / 101 | `doah/doab` | `viatomOxyModelDevice`; model `O2M-WPS` ([guide](oximetry/VIATOM-OXY-MODELS.md)) | implemented-selection |
 | 69 | CMRing | `MODEL_CMRING` / 66 | `doah/doab` | `viatomOxyModelDevice`; model `CMRing` ([guide](oximetry/VIATOM-OXY-MODELS.md)) | implemented-selection |
 | 70 | Oxyfit-WPS | `MODEL_OXYFIT_WPS` / 112 | `doah/doab` | `viatomOxyModelDevice`; model `Oxyfit-WPS` ([guide](oximetry/VIATOM-OXY-MODELS.md)) | implemented-selection |
 | 71 | KidsO2-WPS | `MODEL_KIDSO2_WPS` / 113 | `doah/doab` | `viatomOxyModelDevice`; model `KidsO2-WPS` ([guide](oximetry/VIATOM-OXY-MODELS.md)) | implemented-selection |
 | 72 | BBSM S3 | `MODEL_BBSM_S3` / 199 | `doah/doaf` | `viatomS3Device`; profile `oxy-s3-sdk139-plaintext` ([guide](oximetry/VIATOM-OXY-S3.md)) | implemented-profile |
-| 73 | O2Ring S | `MODEL_O2RING_S` / 124 | `doab/dof` | `viatomOxy2ModelDevice`; model `O2Ring S` ([guide](oximetry/VIATOM-OXY2-MODELS.md)) | implemented-selection: Explicit OxyII model/pins and declared plaintext or reviewed key-reply contract only;HID support is separately restricted to reviewed O2Ring-S HID64/report0. |
-| 74 | S8-AW | `MODEL_S8_AW` / 144 | `doab/dof` | `viatomOxy2ModelDevice`; model `S8-AW` ([guide](oximetry/VIATOM-OXY2-MODELS.md)) | implemented-selection: Explicit OxyII model/pins and declared plaintext or reviewed key-reply contract only;HID support is separately restricted to reviewed O2Ring-S HID64/report0. |
-| 75 | Band-WU | `MODEL_BAND_WU` / 175 | `doab/dof` | `viatomOxy2ModelDevice`; model `Band-WU` ([guide](oximetry/VIATOM-OXY2-MODELS.md)) | implemented-selection: Explicit OxyII model/pins and declared plaintext or reviewed key-reply contract only;HID support is separately restricted to reviewed O2Ring-S HID64/report0. |
-| 76 | SHQO2Pro | `MODEL_SHQO2_PRO` / 180 | `doab/dof` | `viatomOxy2ModelDevice`; model `SHQO2Pro` ([guide](oximetry/VIATOM-OXY2-MODELS.md)) | implemented-selection: Explicit OxyII model/pins and declared plaintext or reviewed key-reply contract only;HID support is separately restricted to reviewed O2Ring-S HID64/report0. |
-| 77 | BBSM BS1 | `MODEL_BBSM_BS1` / 185 | `doab/doaj` | `viatomBs1Device`; profile `bbsm-bs1-sdk139-plaintext-readonly` ([guide](VIATOM-BBSM-BS1.md)) | implemented-profile: Explicit caller-established plaintext readonly profile;native encryption requires-session-contract;stored FileContent uninterpreted;no firmware/physical acceptance. |
+| 73 | O2Ring S | `MODEL_O2RING_S` / 124 | `doab/dof` | `viatomOxy2ModelDevice`; model `O2Ring S` ([guide](oximetry/VIATOM-OXY2-MODELS.md)) | implemented-selection: Explicit OxyII model/pins and declared plaintext or reviewed key-reply contract only; HID support is separately restricted to reviewed O2Ring-S HID64/report0. |
+| 74 | S8-AW | `MODEL_S8_AW` / 144 | `doab/dof` | `viatomOxy2ModelDevice`; model `S8-AW` ([guide](oximetry/VIATOM-OXY2-MODELS.md)) | implemented-selection: Explicit OxyII model/pins and declared plaintext or reviewed key-reply contract only; HID support is separately restricted to reviewed O2Ring-S HID64/report0. |
+| 75 | Band-WU | `MODEL_BAND_WU` / 175 | `doab/dof` | `viatomOxy2ModelDevice`; model `Band-WU` ([guide](oximetry/VIATOM-OXY2-MODELS.md)) | implemented-selection: Explicit OxyII model/pins and declared plaintext or reviewed key-reply contract only; HID support is separately restricted to reviewed O2Ring-S HID64/report0. |
+| 76 | SHQO2Pro | `MODEL_SHQO2_PRO` / 180 | `doab/dof` | `viatomOxy2ModelDevice`; model `SHQO2Pro` ([guide](oximetry/VIATOM-OXY2-MODELS.md)) | implemented-selection: Explicit OxyII model/pins and declared plaintext or reviewed key-reply contract only; HID support is separately restricted to reviewed O2Ring-S HID64/report0. |
+| 77 | BBSM BS1 | `MODEL_BBSM_BS1` / 185 | `doab/doaj` | `viatomBs1Device`; profile `bbsm-bs1-sdk139-plaintext-readonly` ([guide](VIATOM-BBSM-BS1.md)) | implemented-profile: Explicit caller-established plaintext readonly profile; native encryption requires-session-contract; stored FileContent uninterpreted; no firmware/physical acceptance. |
 | 78 | PF-10AW-1 | `MODEL_PF_10AW_1` / 123 | `doab/dofl` | `viatomPf10Aw1Device`; model `PF-10AW-1` ([guide](VIATOM-PF10AW1.md)) | implemented-selection |
 | 79 | PF-10BWS | `MODEL_PF_10BWS` / 126 | `doab/dofl` | `viatomPf10Aw1Device`; model `PF-10BWS` ([guide](VIATOM-PF10AW1.md)) | implemented-selection |
 | 80 | SA10AW-PU | `MODEL_SA10AW_PU` / 133 | `doab/dofl` | `viatomPf10Aw1Device`; model `SA10AW-PU` ([guide](VIATOM-PF10AW1.md)) | implemented-selection |
@@ -131,9 +146,9 @@ Every original human label now has an explicit selected binding:126 human source
 | 103 | PC-60NW_BLE | `MODEL_PC60NW_BLE` / 97 | `doab/dofd` | `viatomPc60Device`; model `PC-60NW_BLE` ([guide](oximetry/VIATOM-PC60.md)) | implemented-selection |
 | 104 | PC-60NW-WPS | `MODEL_PC60NW_WPS` / 98 | `doab/dofd` | `viatomPc60Device`; model `PC-60NW-WPS` ([guide](oximetry/VIATOM-PC60.md)) | implemented-selection |
 | 105 | PC-68B | `MODEL_PC68B` → `MODEL_PC_68B` / 54 | `doab/dofg` | `viatomPc68Device`; profile `pc68-sdk139` ([guide](oximetry/VIATOM-PC68.md)) | implemented-profile |
-| 106 | PC80B | `MODEL_PC80B` / 43 | `doab/dofj` | `viatomPc80Device`; profile `pc80b-150hz-v1` ([guide](ecg/VIATOM-PC80-NATIVE.md)) | implemented-profile: Shared pinned PC80 native/host-feed profile;source spelling including final colon retained. No ClassicSPP/alternate radio inferred from model label. |
-| 107 | PC80B-BLE | `MODEL_PC80B_BLE` / 92 | `doab/dofj` | `viatomPc80Device`; profile `pc80b-150hz-v1` ([guide](ecg/VIATOM-PC80-NATIVE.md)) | implemented-profile: Shared pinned PC80 native/host-feed profile;source spelling including final colon retained. No ClassicSPP/alternate radio inferred from model label. |
-| 108 | PC80B_BLE: | `MODEL_PC80B_BLE2` / 102 | `doab/dofj` | `viatomPc80Device`; profile `pc80b-150hz-v1` ([guide](ecg/VIATOM-PC80-NATIVE.md)) | implemented-profile: Shared pinned PC80 native/host-feed profile;source spelling including final colon retained. No ClassicSPP/alternate radio inferred from model label. |
+| 106 | PC80B | `MODEL_PC80B` / 43 | `doab/dofj` | `viatomPc80Device`; profile `pc80b-150hz-v1` ([guide](ecg/VIATOM-PC80-NATIVE.md)) | implemented-profile: Shared pinned PC80 native/host-feed profile; source spelling including final colon retained. No ClassicSPP/alternate radio inferred from model label. |
+| 107 | PC80B-BLE | `MODEL_PC80B_BLE` / 92 | `doab/dofj` | `viatomPc80Device`; profile `pc80b-150hz-v1` ([guide](ecg/VIATOM-PC80-NATIVE.md)) | implemented-profile: Shared pinned PC80 native/host-feed profile; source spelling including final colon retained. No ClassicSPP/alternate radio inferred from model label. |
+| 108 | PC80B_BLE: | `MODEL_PC80B_BLE2` / 102 | `doab/dofj` | `viatomPc80Device`; profile `pc80b-150hz-v1` ([guide](ecg/VIATOM-PC80-NATIVE.md)) | implemented-profile: Shared pinned PC80 native/host-feed profile; source spelling including final colon retained. No ClassicSPP/alternate radio inferred from model label. |
 | 109 | PC-100 | `MODEL_PC100` / 17 | `doab/dofa` | `viatomPc100Device`; profile `pc100-sdk139` ([guide](monitors/VIATOM-PC100.md)) | implemented-profile |
 | 110 | PC_300SNT | `MODEL_PC300` / 55 | `doab/dofc` | `viatomPc300Device`; model `PC_300SNT` ([guide](monitors/VIATOM-PC300-MODELS.md)) | implemented-selection |
 | 111 | PC_300SNT-BLE | `MODEL_PC300_BLE` / 94 | `doab/dofc` | `viatomPc300Device`; model `PC_300SNT-BLE` ([guide](monitors/VIATOM-PC300-MODELS.md)) | implemented-selection |
@@ -144,11 +159,11 @@ Every original human label now has an explicit selected binding:126 human source
 | 116 | SP-20 | `MODEL_SP20` / 51 | `doab/dogb` | `viatomSp20Device`; model `SP-20` ([guide](oximetry/VIATOM-SP20.md)) | implemented-selection |
 | 117 | SP-20-BLE | `MODEL_SP20_BLE` / 93 | `doab/dogb` | `viatomSp20Device`; model `SP-20-BLE` ([guide](oximetry/VIATOM-SP20.md)) | implemented-selection |
 | 118 | SP-20-WPS | `MODEL_SP20_WPS` / 99 | `doab/dogb` | `viatomSp20Device`; model `SP-20-WPS` ([guide](oximetry/VIATOM-SP20.md)) | implemented-selection |
-| 119 | R20 | `MODEL_R20` / 107 | `doab/dogh` | `viatomVentilatorDevice`; model `R20` ([guide](VIATOM-VENTILATOR.md)) | implemented-selection: Selected plaintext read-only baseline only;native encrypted bootstrap remains requires-session-contract. |
-| 120 | R21 | `MODEL_R21` / 115 | `doab/dogh` | `viatomVentilatorDevice`; model `R21` ([guide](VIATOM-VENTILATOR.md)) | implemented-selection: Selected plaintext read-only baseline only;native encrypted bootstrap remains requires-session-contract. |
-| 121 | R10 | `MODEL_R10` / 116 | `doab/dogh` | `viatomVentilatorDevice`; model `R10` ([guide](VIATOM-VENTILATOR.md)) | implemented-selection: Selected plaintext read-only baseline only;native encrypted bootstrap remains requires-session-contract. |
-| 122 | R11 | `MODEL_R11` / 117 | `doab/dogh` | `viatomVentilatorDevice`; model `R11` ([guide](VIATOM-VENTILATOR.md)) | implemented-selection: Selected plaintext read-only baseline only;native encrypted bootstrap remains requires-session-contract. |
-| 123 | LERES | `MODEL_LERES` / 108 | `doab/dogh` | `viatomVentilatorDevice`; model `LERES` ([guide](VIATOM-VENTILATOR.md)) | implemented-selection: Selected plaintext read-only baseline only;native encrypted bootstrap remains requires-session-contract. |
+| 119 | R20 | `MODEL_R20` / 107 | `doab/dogh` | `viatomVentilatorDevice`; model `R20` ([guide](VIATOM-VENTILATOR.md)) | implemented-selection: Selected plaintext read-only baseline only; native encrypted bootstrap remains requires-session-contract. |
+| 120 | R21 | `MODEL_R21` / 115 | `doab/dogh` | `viatomVentilatorDevice`; model `R21` ([guide](VIATOM-VENTILATOR.md)) | implemented-selection: Selected plaintext read-only baseline only; native encrypted bootstrap remains requires-session-contract. |
+| 121 | R10 | `MODEL_R10` / 116 | `doab/dogh` | `viatomVentilatorDevice`; model `R10` ([guide](VIATOM-VENTILATOR.md)) | implemented-selection: Selected plaintext read-only baseline only; native encrypted bootstrap remains requires-session-contract. |
+| 122 | R11 | `MODEL_R11` / 117 | `doab/dogh` | `viatomVentilatorDevice`; model `R11` ([guide](VIATOM-VENTILATOR.md)) | implemented-selection: Selected plaintext read-only baseline only; native encrypted bootstrap remains requires-session-contract. |
+| 123 | LERES | `MODEL_LERES` / 108 | `doab/dogh` | `viatomVentilatorDevice`; model `LERES` ([guide](VIATOM-VENTILATOR.md)) | implemented-selection: Selected plaintext read-only baseline only; native encrypted bootstrap remains requires-session-contract. |
 | 124 | VTM 20F | `MODEL_TV221U` / 15 | `doab/dogk` | `viatomVtm20fDevice`; profile `vtm20f-sdk139` ([guide](VIATOM-VTM20F.md)) | implemented-profile |
 | 125 | VTM AD5 | `MODEL_VTM_AD5` / 50 | `doab/doa` | `viatomAd5Device`; profile `vtm-ad5-sdk139` ([guide](VIATOM-AD5.md)) | implemented-profile |
 | 126 | MD1000AF4 | `MODEL_FETAL` / 12 | `doab/doa` | `viatomMd1000Device`; profile `md1000af4-sdk139` ([guide](VIATOM-MD1000.md)) | implemented-profile |

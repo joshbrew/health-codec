@@ -2,9 +2,11 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#biosignals-and-biofeedback) · [API reference and types](#api-reference-and-types) · [Guide](../../../docs/biofeedback/TRIGNO.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
+[All drivers](../README.md) / [Biosignals and biofeedback](../README.md#biosignals-and-biofeedback) · [Detailed guide](../../../docs/biofeedback/TRIGNO.md) · [API reference and types](#api-reference-and-types)
 
 **Read muscle activity alongside movement.** Start the Trigno service. Connect to its main and auxiliary data ports for the two signal types.
+
+**External resources** · [Trigno manual](https://delsys.com/downloads/USERSGUIDE/MAN-025-3-5-Trigno-SDK.pdf)
 
 <details>
 <summary>Supported formats and testing limits</summary>
@@ -12,6 +14,8 @@
 Trigno multi-port TCP command/EMG/motion feed
 
 Independent packet widths, endian/framing and worker proof. Actual server/model/license acceptance pending.
+
+[Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 </details>
 
@@ -419,10 +423,10 @@ typed by the exact query; original text/line content remains intact. Supported
 read trees cover all 26 documented read-query families:
 
 - Base: `version`, `master`, `slave`, `triggers`, `backwardsCompatibility`,
-  `upsampling`, `frameInterval`, `maxSamplesEmg`, `maxSamplesAux`, `endianness`,
-  `baseSerial`, `baseFirmware`.
+ `upsampling`, `frameInterval`, `maxSamplesEmg`, `maxSamplesAux`, `endianness`,
+ `baseSerial`, `baseFirmware`.
 - Sensor: `type`, `serial`, `firmware`, `paired`, `active`, `emgChannelCount`,
-  `auxChannelCount`, `startIndex`, `channelCount`, `mode`.
+ `auxChannelCount`, `startIndex`, `channelCount`, `mode`.
 - Channel: `gain`, `samples`, `rate`, `units`.
 
 START and STOP are separate native acquisition commands. Native query strings cannot
@@ -564,3 +568,5 @@ type Listener = ReturnType<Device['subscribe']>;
 type Recorder = ReturnType<Device['record']>;
 type NextBatch = Awaited<ReturnType<Recorder['getBatch']>>;
 ~~~
+
+[Back to Biosignals and biofeedback](../README.md#biosignals-and-biofeedback) · [Device API](../../../docs/api/API.md) · [All guides](../../../docs/README.md)

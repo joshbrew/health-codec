@@ -5,6 +5,11 @@
   "kind": "integration",
   "guide": "../../../docs/biofeedback/EMPATICA.md",
   "quickStart": {"task":"Replay E4 heart rate, motion and beat intervals","needs":"Unzip an E4 export or supply authorized EmbracePlus study files. The examples read saved data."},
+  "resources": {
+    "E4 support status": "https://www.empatica.com/research/e4-sunset",
+    "Cloud API": "https://www.empatica.com/cloud-api",
+    "Data access manual": "https://manuals.empatica.com/ehmp/careportal/data_access/v2.7e/en.pdf"
+  },
   "routes": [
     {
       "kind": "file",

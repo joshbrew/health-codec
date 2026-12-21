@@ -5,6 +5,9 @@
   "kind": "integration",
   "guide": "../../../docs/imaging/ARRUS.md",
   "quickStart": {"task":"Read ultrasound samples from a research system","needs":"Supply radio-frequency or paired I/Q data from your ARRUS application or the optional Python exporter."},
+  "resources": {
+    "ARRUS source": "https://github.com/us4useu/arrus/tree/09799e6bd2155e4d1c6e44e7db51bc974f5772f8"
+  },
   "routes": [
     {
       "kind": "codec",

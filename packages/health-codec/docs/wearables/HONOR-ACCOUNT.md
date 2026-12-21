@@ -1,5 +1,19 @@
 # HONOR accounts and polling
 
+<!-- guide navigation -->
+[All guides](../README.md) · [Drivers](../../src/integrations/README.md) · [Examples](../../examples/README.md) · [API reference](../api/API.md)
+
+<details>
+<summary>On this page</summary>
+
+- [Select only the account pipeline you use](#select-only-the-account-pipeline-you-use)
+- [Account lifecycle and exact native contracts](#account-lifecycle-and-exact-native-contracts)
+- [Feeds, checkpoints and native data](#feeds-checkpoints-and-native-data)
+- [Disconnect, revocation and acceptance](#disconnect-revocation-and-acceptance)
+
+</details>
+<!-- end guide navigation -->
+
 Selected HONOR review **3/3 complete**, overall partial/gated. This account pipeline supplies confidential login/refresh/verification and native-query polling over the existing read layer. The [final row/model/access review](HONOR-FINAL.md) records typed row projections and native SDK/store/export/push gates. Production app approval and live account/device acceptance remain separate.
 
 ## Select only the account pipeline you use
@@ -105,6 +119,6 @@ The host must supply `rate` as an approved app/account safety budget. No public 
 
 `engine.disconnect()` stops local account work/removes its active grant; `purgeAccount()` additionally removes stored account/data/jobs/authorizations. Remote HONOR revocation is a separate privileged operation using `createHonorOAuth(...).revoke()` with an already host-authorized, bounded context. Local disconnect must still happen if remote revocation fails. Revoke does not accept a caller-supplied participant/token from a public route. Partial scope changes use explicit user reauthorization/reconnect and the existing generation guard; no undocumented remote per-scope revocation endpoint is invented.
 
-Focused checks use synthetic credentials/data, real encrypted store workers, actual scheduler start/stop, callback replay/owner rejection, cached native verification, preserved source data, durable rotation before verification and 429 resume. Strict consumers verify native result hints. Portable module-worker, offline core-only install and selected bundle evidence prove modularity without native/HTTP/store/backend dependencies being forced. None establish live HONOR approval, an actual watch/phone, model sensor availability or hardware acceptance. [Native/model/store/export review](HONOR-FINAL.md) is now recorded; physical/accounts remain priority1,last.
+Focused checks use synthetic credentials/data, real encrypted store workers, actual scheduler start/stop, callback replay/owner rejection, cached native verification, preserved source data, durable rotation before verification and 429 resume. Strict consumers verify native result hints. Portable module-worker, offline core-only install and selected bundle evidence prove modularity without native/HTTP/store/backend dependencies being forced. None establish live HONOR approval, an actual watch/phone, model sensor availability or hardware acceptance. [Native/model/store/export review](HONOR-FINAL.md) is now recorded; physical/accounts remain priority 1, last.
 
 [Authorization](https://developer.honor.com/cn/docs/11001/reference/web-authorize), [code exchange](https://developer.honor.com/cn/docs/11001/reference/web-code2at), [refresh](https://developer.honor.com/cn/docs/11001/reference/web-rt2at), [verification](https://developer.honor.com/cn/docs/11001/reference/web-parse-at), [revocation](https://developer.honor.com/cn/docs/11001/reference/web-revoke), [errors](https://developer.honor.com/cn/docs/11001/guides/errorcode). Reviewed 2026-11-02; [source notes](../../src/integrations/honor/account-source.json).

@@ -1,5 +1,25 @@
 # Delsys Trigno local acquisition
 
+<!-- guide navigation -->
+[All guides](../README.md) · [Drivers](../../src/integrations/README.md) · [Examples](../../examples/README.md) · [API reference](../api/API.md)
+
+**Driver setup** · [Delsys Trigno](../../src/integrations/delsys/README.md)
+
+**External resources** · [Trigno manual](https://delsys.com/downloads/USERSGUIDE/MAN-025-3-5-Trigno-SDK.pdf)
+
+<details>
+<summary>On this page</summary>
+
+- [Common workflow](#common-workflow)
+- [Raw samples and clocks](#raw-samples-and-clocks)
+- [Ports and model scope](#ports-and-model-scope)
+- [Native tools and typed query results](#native-tools-and-typed-query-results)
+- [Ownership, backpressure and cleanup](#ownership-backpressure-and-cleanup)
+- [Validation](#validation)
+
+</details>
+<!-- end guide navigation -->
+
 `health-codec/local/trigno` implements the public Trigno TCP protocol independently.
 `health-codec-node/trigno` owns its sockets, framing and float decoding in one
 worker. It covers the documented modern and earlier port layouts, native status/
@@ -139,10 +159,10 @@ typed by the exact query; original text/line content remains intact. Supported
 read trees cover all 26 documented read-query families:
 
 - Base: `version`, `master`, `slave`, `triggers`, `backwardsCompatibility`,
-  `upsampling`, `frameInterval`, `maxSamplesEmg`, `maxSamplesAux`, `endianness`,
-  `baseSerial`, `baseFirmware`.
+ `upsampling`, `frameInterval`, `maxSamplesEmg`, `maxSamplesAux`, `endianness`,
+ `baseSerial`, `baseFirmware`.
 - Sensor: `type`, `serial`, `firmware`, `paired`, `active`, `emgChannelCount`,
-  `auxChannelCount`, `startIndex`, `channelCount`, `mode`.
+ `auxChannelCount`, `startIndex`, `channelCount`, `mode`.
 - Channel: `gain`, `samples`, `rate`, `units`.
 
 START and STOP are separate native acquisition commands. Native query strings cannot

@@ -1,5 +1,24 @@
 # SMARTING selected direct baseline
 
+<!-- guide navigation -->
+[All guides](../README.md) · [Drivers](../../src/integrations/README.md) · [Examples](../../examples/README.md) · [API reference](../api/API.md)
+
+**Driver setup** · [mBrainTrain SMARTING host-pinned numeric/marker LSL and canonical recordings](../../src/integrations/smarting/README.md)
+
+**External resources** · [SMARTING product page](https://mbraintrain.com/smarting-s/)
+
+<details>
+<summary>On this page</summary>
+
+- [Implemented access](#implemented-access)
+- [Metadata correction](#metadata-correction)
+- [Current model review](#current-model-review)
+- [Control, export and access dispositions](#control-export-and-access-dispositions)
+- [Resources, threading and evidence](#resources-threading-and-evidence)
+
+</details>
+<!-- end guide navigation -->
+
 The selected direct baseline is complete, **3/3 steps**: numeric LSL with explicit
 EEG/motion mapping; opaque marker inlets and canonical recording interoperability;
 and this final model, source, control and resource audit. These are concrete data
@@ -12,7 +31,7 @@ remain requirements listed below; no hardware acceptance is implied.
 | --- | --- | --- |
 | Observed numeric LSL | `smartingLslSourceDevice` / Node `smartingLslDevice` | Host-pinned actual UID/source/name/type/rate/rows; Float32/Float64; literal EEG and gyro/accelerometer/magnetometer selections; all extra rows available through raw and `getProfile()`. |
 | Observed marker LSL | `smartingLslMarkerSourceDevice` / Node `smartingLslMarkerDevice` | Single irregular `Markers` row. Opaque string codes follow the vendor's functional example; Int32 is explicit interoperability. `getEvents()` retains empty/zero/held/Unicode/NUL codes and source times. |
-| Standard BDF | Existing `openEdf` / `edfDevice` with `format: 'bdf'` | Exact host index/label mapping, signed24 counts/all native rows/header metadata and optional file-defined calibration; standard TAL text, finite cursor and owned cleanup. No guessed vendor status masks. |
+| Standard BDF | Existing `openEdf` / `edfDevice` with `format: 'bdf'` | Exact host index/label mapping, signed 24 counts/all native rows/header metadata and optional file-defined calibration; standard TAL text, finite cursor and owned cleanup. No guessed vendor status masks. |
 | Standard XDF | Existing `readXdf` / recording worker | Typed native stream chunks, original XML, missing-timestamp masks, independent clock observations, unknown chunks and completeness evidence. No duplicate brand parser, reconstructed times or automatic synchronization. |
 
 The two SMARTING factories share `health-codec/local/smarting`; the two Node
@@ -47,9 +66,9 @@ sample rates, clock corrections, sensor orientation or control commands.
 | Family | Public capability relevant to route selection | Boundary |
 | --- | --- | --- |
 | Classic SMARTING | Separate classic Windows streamer/SDK listings and classic support FAQs. | No current classic SDK ABI, exact serial frame or universally valid montage is inferred. |
-| [SMARTING S](https://mbraintrain.com/smarting-s/) | 16 EEG channels, 250/500Hz and accelerometer; PC workflow. | Bluetooth version/product count does not specify protocol bytes or current outlet metadata. |
-| [PRO](https://mbraintrain.com/smarting-pro-32/) | 32-channel line; advertised wireless rates up to 1000Hz and on-device rates up to 2000Hz; motion and configurable acquisition modes. | On-device and wireless rates are distinct. Actual active rows/ExG mode and publisher processing need observed declarations. |
-| [PRO X](https://mbraintrain.com/smarting-pro-x/) | 64-channel line; wireless up to 1000Hz and on-device up to 4000Hz, including configurable bipolar rows and motion. | Do not add eight extra EEG channels to the advertised total or assume identical raw/cleaned outlets. |
+| [SMARTING S](https://mbraintrain.com/smarting-s/) | 16 EEG channels, 250/500 Hz and accelerometer; PC workflow. | Bluetooth version/product count does not specify protocol bytes or current outlet metadata. |
+| [PRO](https://mbraintrain.com/smarting-pro-32/) | 32-channel line; advertised wireless rates up to 1000 Hz and on-device rates up to 2000 Hz; motion and configurable acquisition modes. | On-device and wireless rates are distinct. Actual active rows/ExG mode and publisher processing need observed declarations. |
+| [PRO X](https://mbraintrain.com/smarting-pro-x/) | 64-channel line; wireless up to 1000 Hz and on-device up to 4000 Hz, including configurable bipolar rows and motion. | Do not add eight extra EEG channels to the advertised total or assume identical raw/cleaned outlets. |
 | [Smartfones](https://mbraintrain.com/smartfones-eeg-headset/) | 11 EEG positions, used with compatible S/PRO/PRO X amplifiers. | Headgear is not a separate Bluetooth/SDK device or automatically observed eleven-row outlet. |
 | [Spectra](https://mbraintrain.com/smarting-spectra-hyperscanning/) | Multi-person system; page describes a 16-channel platform and software use with PRO/PRO X. | Product name does not select one width, publisher schema or common source clock. Each actual outlet and participant attribution remains explicit. |
 
@@ -111,4 +130,4 @@ vendor SDK/recording was used.
 The selected baseline is complete. Remaining SDK/radio/UDP/status specifications
 and actual model/runtime/OS/firmware, metadata, units/calibration, processing,
 source clocks/loss and sustained throughput acceptance stay explicit under
-priority 1,last. Priority 6 advances to **ProComp**, then HeartMath.
+priority 1, last. Priority 6 advances to **ProComp**, then HeartMath.

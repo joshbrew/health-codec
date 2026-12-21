@@ -2,9 +2,11 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#gaze-and-motion) · [API reference and types](#api-reference-and-types) · [Guide](../../../docs/motion/NOVEL.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
+[All drivers](../README.md) / [Gaze and motion](../README.md#gaze-and-motion) · [Detailed guide](../../../docs/motion/NOVEL.md) · [API reference and types](#api-reference-and-types)
 
 **Inspect insole load or pressure data.** Open a supported pedar or loadsol export. For a hardware feed, supply the documented adapter.
+
+**External resources** · [pedar support](https://novel.de/support/pedar-support/) · [loadsol support](https://novel.de/support/loadsol-loadpad-support/)
 
 <details>
 <summary>Supported formats and testing limits</summary>
@@ -12,6 +14,8 @@
 pedar/loadsol exports plus explicit embd-to-Phidget composition
 
 Native file/common and synthetic composition checked. Direct Novel digital protocol and physical calibration acceptance pending.
+
+[Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 </details>
 
@@ -226,9 +230,9 @@ The manifest points to that recipe/shared owner;no Novel radio decoder is added.
 
 <!-- generated driver guide -->
 
-[Current live-access review and embd analog composition](../../../docs/motion/NOVEL-LIVE.md). Direct Novel digital interfaces remain contract-gated;the recorded-file implementation below is unchanged.
+## Novel pedar and loadsol recorded exports
 
-# Novel pedar and loadsol recorded exports
+[Current live-access review and embd analog composition](../../../docs/motion/NOVEL-LIVE.md). Direct Novel digital interfaces remain contract-gated; the recorded-file implementation below is unchanged.
 
 Import `health-codec/local/novel`. This independent browser/Node implementation reads two explicitly selected export profiles and exposes the existing common device API. It adds no vendor runtime, native backend or download. [Coverage](../../../evidence/coverage/novel-coverage.json) and the [owned folder](README.md) record the implemented boundaries.
 
@@ -358,21 +362,21 @@ Period decimals and correctly grouped comma thousands are supported for this pro
 
 Getter names and raw/profile types infer from the selected profile/mapping. A pedar handle does not offer `getForce()`. Loadsol setup requires a declared layout and fails if a requested metric is absent. All sensor getters share one exclusive advancing cursor; use activity/raw once and fan out a batch when several metrics are needed together. Profile reads do not consume a row. A finite stream stops at `done`; normal completion leaves the session available until explicit disconnect.
 
-Both Novel and Moticon reuse one internal `src/files/text-lines.ts` reader. Defaults:256MiB maximum file size,64KiB line/header/chunk,128 rows/batch; Novel headers additionally permit at most256 lines. Hard configuration maxima:8GiB file,1MiB line/header/chunk,1024 rows/batch and512 declared loadsol columns. The pedar column count is fixed199 including time. Memory follows one chunk/header/lookahead row and bounded batch. There is no whole-recording index, prefetch queue or idle timer. UTF-8,optional initial BOM,LF/CRLF and no-final-newline files are supported; no encoding/locale autodetection occurs.
+Both Novel and Moticon reuse one internal `src/files/text-lines.ts` reader. Defaults:256 MiB maximum file size, 64 KiB line/header/chunk, 128 rows/batch; Novel headers additionally permit at most 256 lines. Hard configuration maxima:8 GiB file, 1 MiB line/header/chunk, 1024 rows/batch and 512 declared loadsol columns. The pedar column count is fixed 199 including time. Memory follows one chunk/header/lookahead row and bounded batch. There is no whole-recording index, prefetch queue or idle timer. UTF-8, optional initial BOM, LF/CRLF and no-final-newline files are supported; no encoding/locale autodetection occurs.
 
-Uint8Array inputs are snapshotted once; Blob/File and custom random-access `BinaryFileSource` inputs read bounded ranges. Per-range deadlines default15s,max300s; abort/close stop waiting and pass cancellation to the host source. Errors contain only codes/positions, excluding native header/row content. A custom source must honor cancellation. Its external file handle remains host-owned; the close receipt explicitly says `hostSourceClosed:false`. Raw metadata may contain participant information and is returned only as requested data, never logged automatically.
+Uint8Array inputs are snapshotted once; Blob/File and custom random-access `BinaryFileSource` inputs read bounded ranges. Per-range deadlines default 15s, max 300s; abort/close stop waiting and pass cancellation to the host source. Errors contain only codes/positions, excluding native header/row content. A custom source must honor cancellation. Its external file handle remains host-owned; the close receipt explicitly says `hostSourceClosed:false`. Raw metadata may contain participant information and is returned only as requested data, never logged automatically.
 
-Browser module workers can parse granted Blob/File inputs directly. Node can register the same device definitions in the existing acquisition-worker HTTP/socket server, with fixed host-owned setup. Remote setup cannot replace the host file,source identity or declared layout. The existing health wire preserves typed arrays,NaN,infinities and signed zero. No separate Novel server runtime or backend installation is needed.
+Browser module workers can parse granted Blob/File inputs directly. Node can register the same device definitions in the existing acquisition-worker HTTP/socket server, with fixed host-owned setup. Remote setup cannot replace the host file, source identity or declared layout. The existing health wire preserves typed arrays, NaN, infinities and signed zero. No separate Novel server runtime or backend installation is needed.
 
 ## Evidence and remaining access
 
-25 new focused checks cover both profiles, clock separation, numeric grammar, schema snapshots, masks/units/counts, byte/chunk/BOM/CRLF boundaries, cancellation/deadlines, stream completion and authenticated worker HTTP.27 Moticon regressions and45 common API regressions pass after sharing the reader. Browser Edge module-worker checks pass.
+25 new focused checks cover both profiles, clock separation, numeric grammar, schema snapshots, masks/units/counts, byte/chunk/BOM/CRLF boundaries, cancellation/deadlines, stream completion and authenticated worker HTTP.27 Moticon regressions and 45 common API regressions pass after sharing the reader. Browser Edge module-worker checks pass.
 
-An unmodified public `pressuRe` pedar sample at commit `e8511653c7eb1492ffc17f3ae05edfaef9b471c8`,Git blob `8eb660d1b2b129e4f2fb3899b85893ebf14b877b`,matched all299,495 numeric cells across1,505 rows and199 columns against a separate Python standard-library parser. The198 pressure channels remain in original order. This is a research-export compatibility check,not device authentication or physical acceptance. No R package,vendor code,manual or recording is distributed with health-codec. Loadsol validation uses independently generated fixtures against the documented layout; no real loadsol recording has been validated yet.
+An unmodified public `pressuRe` pedar sample at commit `e8511653c7eb1492ffc17f3ae05edfaef9b471c8`, Git blob `8eb660d1b2b129e4f2fb3899b85893ebf14b877b`, matched all 299,495 numeric cells across 1,505 rows and 199 columns against a separate Python standard-library parser. The 198 pressure channels remain in original order. This is a research-export compatibility check, not device authentication or physical acceptance. No R package, vendor code, manual or recording is distributed with health-codec. Loadsol validation uses independently generated fixtures against the documented layout; no real loadsol recording has been validated yet.
 
-Remaining: physical/current export acceptance, newer Studio/plidar/other vendor file profiles, partial masks,geometry/calibration files,FGT/COP/report formats, native Bluetooth/Wi-Fi/USB and licensed vendor SDK/control integration. Current vendor client-only SDK/manual routes remain approval-dependent. No cloud account,license or hardware is contacted by these parsers.
+Remaining: physical/current export acceptance, newer Studio/plidar/other vendor file profiles, partial masks, geometry/calibration files, FGT/COP/report formats, native Bluetooth/Wi-Fi/USB and licensed vendor SDK/control integration. Current vendor client-only SDK/manual routes remain approval-dependent. No cloud account, license or hardware is contacted by these parsers.
 
-Primary references: [public pedar manual](https://www.novelusa.com/assets/pdf/manual_old/old/pedarX_v22_final.pdf) (export definitions,pp115–116;filenamev22,footer2011/version20), [public loadsol1.4.72 manual](https://www.novelusa.com/assets/pdf/manual_old/old/loadsol%20manual%20v1.4.72_v2.pdf) (ASCII,pp51–52,December2017), [pinned research sample and reader](https://github.com/cran/pressuRe/tree/e8511653c7eb1492ffc17f3ae05edfaef9b471c8), [current pedar support](https://novel.de/support/pedar-support/), [loadsol/loadpad support](https://novel.de/support/loadsol-loadpad-support/), [Studio support](https://novel.de/support/studio-support/), [current client access conditions](https://novelusa.com/support).
+Primary references: [public pedar manual](https://www.novelusa.com/assets/pdf/manual_old/old/pedarX_v22_final.pdf) (export definitions, pp115–116; filenamev22, footer2011/version 20), [public loadsol1.4.72 manual](https://www.novelusa.com/assets/pdf/manual_old/old/loadsol%20manual%20v1.4.72_v2.pdf) (ASCII, pp51–52, December 2017), [pinned research sample and reader](https://github.com/cran/pressuRe/tree/e8511653c7eb1492ffc17f3ae05edfaef9b471c8), [current pedar support](https://novel.de/support/pedar-support/), [loadsol/loadpad support](https://novel.de/support/loadsol-loadpad-support/), [Studio support](https://novel.de/support/studio-support/), [current client access conditions](https://novelusa.com/support).
 
 <!-- generated API reference -->
 
@@ -428,3 +432,5 @@ type Native = Device['api'];
 type Connection = ReturnType<Native['connection']>;
 type Listener = ReturnType<Device['subscribe']>;
 ~~~
+
+[Back to Gaze and motion](../README.md#gaze-and-motion) · [Device API](../../../docs/api/API.md) · [All guides](../../../docs/README.md)

@@ -2,9 +2,11 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#haptics-and-input-devices) · [API reference and types](#api-reference-and-types) · [Guide](../../../docs/haptics/APPLE-HAPTICS.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
+[All drivers](../README.md) / [Haptics and input devices](../README.md#haptics-and-input-devices) · [Detailed guide](../../../docs/haptics/APPLE-HAPTICS.md) · [API reference and types](#api-reference-and-types)
 
 **Check haptic support and play a supported feedback pattern.** Use the matching Apple app bridge for the device. Pattern files require a compatible player.
+
+**External resources** · [Apple haptics API](https://developer.apple.com/documentation/corehaptics/representing-haptic-patterns-in-ahap-files)
 
 <details>
 <summary>Supported formats and testing limits</summary>
@@ -12,6 +14,8 @@
 AHAP files, Core Haptics, UIKit, WatchKit, AppKit and controller hosts
 
 Typed JavaScript/Swift host sources and synthetic checks. Apple compilation, pairing and physical output pending.
+
+[Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 </details>
 
@@ -509,7 +513,7 @@ Owner: [integration.json](integration.json). Guide: [../../../APPLE-HAPTICS.md](
 
 ![Apple haptics pattern](../../../assets/icons/apple-haptics.svg)
 
-Priority 10, platform route 5 of 8 **selected source baseline complete;native acceptance pending**. The independent AHAP codec and optional Core Haptics JavaScript/Swift bridge source are implemented. Apple SDK compilation and actual output remain unverified. The independently selected [UIKit feedback](../../../docs/haptics/APPLE-UIKIT.md) JS/Swift source is implemented;[WatchKit](../../../docs/haptics/APPLE-WATCHKIT.md) watch/phone-relay source is also implemented;[AppKit](../../../docs/haptics/APPLE-APPKIT.md) performer/alignment source is implemented;[GameController localities](../../../docs/haptics/APPLE-GAMECONTROLLER.md) source is implemented;[cross-route source review is complete](../../../docs/haptics/APPLE-FINAL.md). The file entry below never plays an actuator or opens an audio resource and needs no Apple SDK, HealthKit, Capacitor, account or backend.
+Priority 10, platform route 5 of 8 **selected source baseline complete; native acceptance pending**. The independent AHAP codec and optional Core Haptics JavaScript/Swift bridge source are implemented. Apple SDK compilation and actual output remain unverified. The independently selected [UIKit feedback](../../../docs/haptics/APPLE-UIKIT.md) JS/Swift source is implemented; [WatchKit](../../../docs/haptics/APPLE-WATCHKIT.md) watch/phone-relay source is also implemented; [AppKit](../../../docs/haptics/APPLE-APPKIT.md) performer/alignment source is implemented; [GameController localities](../../../docs/haptics/APPLE-GAMECONTROLLER.md) source is implemented; [cross-route source review is complete](../../../docs/haptics/APPLE-FINAL.md). The file entry below never plays an actuator or opens an audio resource and needs no Apple SDK, HealthKit, Capacitor, account or backend.
 
 ```ts
 import { readAhap, writeAhap } from 'health-codec/files/ahap';
@@ -570,7 +574,7 @@ await haptics.close();
 
 The host guide includes common device commands, origin/frame restrictions, native lifecycle forwarding, audio resource limits and callback overflow/sequence behavior. Core imports do not include the Swift package or an Apple SDK. Node/server hosts can provide the same typed request/subscription interface through their own optional native endpoint; this entry does not claim a Node Apple runtime or install one.
 
-[UIKit feedback](../../../docs/haptics/APPLE-UIKIT.md) now has an independently selected JS adapter and Swift product;native UIKit compilation/output remains unverified. [WatchKit](../../../docs/haptics/APPLE-WATCHKIT.md) watch/phone-relay source is implemented. [AppKit](../../../docs/haptics/APPLE-APPKIT.md) source is implemented. [GameController localities](../../../docs/haptics/APPLE-GAMECONTROLLER.md) source is implemented. [Apple cross-route source review](../../../docs/haptics/APPLE-FINAL.md) is complete. Next:Android/Wear. No native builds or physical acceptance have been performed on this Windows host. Mac/Xcode builds, actual output, settings/app-state behavior, interruptions, latency and watch sensor interaction remain priority 1, last.
+[UIKit feedback](../../../docs/haptics/APPLE-UIKIT.md) now has an independently selected JS adapter and Swift product; native UIKit compilation/output remains unverified. [WatchKit](../../../docs/haptics/APPLE-WATCHKIT.md) watch/phone-relay source is implemented. [AppKit](../../../docs/haptics/APPLE-APPKIT.md) source is implemented. [GameController localities](../../../docs/haptics/APPLE-GAMECONTROLLER.md) source is implemented. [Apple cross-route source review](../../../docs/haptics/APPLE-FINAL.md) is complete. Next:Android/Wear. No native builds or physical acceptance have been performed on this Windows host. Mac/Xcode builds, actual output, settings/app-state behavior, interruptions, latency and watch sensor interaction remain priority 1, last.
 
 Owned pointers: [integration.json](integration.json), [source snapshots](source.json), [audit](../../../evidence/audits/apple-haptics-audit.json). This is an independent implementation from public Apple specifications; no Apple SDK or sample source is bundled.
 
@@ -828,3 +832,5 @@ type Connection = ReturnType<Native['connection']>;
 ~~~
 
 </details>
+
+[Back to Haptics and input devices](../README.md#haptics-and-input-devices) · [Device API](../../../docs/api/API.md) · [All guides](../../../docs/README.md)

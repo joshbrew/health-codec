@@ -2,9 +2,11 @@
 
 <!-- generated overview -->
 
-[Driver directory](../README.md#clinical-and-laboratory) · [API reference and types](#api-reference-and-types) · [Guide](../../../docs/clinical/BULK-DATA.md) · [Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
+[All drivers](../README.md) / [Clinical and laboratory](../README.md#clinical-and-laboratory) · [Detailed guide](../../../docs/clinical/BULK-DATA.md) · [API reference and types](#api-reference-and-types)
 
 **Download records for an approved group.** Get the server address, group ID and permission to run a bulk export. Your app checks the job until the files are ready.
+
+**External resources** · [HL7 Bulk Data](https://hl7.org/fhir/uv/bulkdata/STU2/export.html)
 
 <details>
 <summary>Supported formats and testing limits</summary>
@@ -12,6 +14,8 @@
 STU2/Epic Group export jobs and streamed NDJSON
 
 Bounded job/download parser implemented. Actual site/group/scopes and export acceptance pending.
+
+[Manifest](integration.json) · [Backend setup](../../../docs/start/BACKENDS.md)
 
 </details>
 
@@ -152,15 +156,15 @@ Resume records contain sensitive job URLs. Restore them only from trusted host s
 | Limit | Default | Allowed range / behavior |
 | --- | --- | --- |
 | Active HTTP operations | 4 | 1–32; no hidden queue; a paused reader holds its slot |
-| HTTP/token/header/management-body deadline | 15s | 100ms–120s; includes stalled token providers |
+| HTTP/token/header/management-body deadline | 15s | 100 ms–120s; includes stalled token providers |
 | File read inactivity deadline | 15s | Same setting; runs during network I/O, **not consumer processing pauses** |
 | Management JSON/body bytes | 1 MiB | 1 KiB–8 MiB, including infrastructure error bodies |
 | Manifest file entries | 10000 | 1–100000 across all categories |
 | Extra prefixes per list | 32 maximum | Fixed cap; no discovery |
-| Wait minimum interval | 60s / Epic 10min | 100ms–30min; use site-approved production intervals |
+| Wait minimum interval | 60s / Epic 10min | 100 ms–30min; use site-approved production intervals |
 | Wait backoff cap | 30min | At least the minimum, at most 24h; server delay is never shortened |
 | Wait requests | 100 | 1–1000 |
-| Total local wait | 24h | 100ms–7 days |
+| Total local wait | 24h | 100 ms–7 days |
 | File bytes received | 256 MiB | 16 bytes–1 TiB; streamed, not buffered as one file |
 | NDJSON record bytes | 1 MiB | 16 bytes–16 MiB, excluding LF/CRLF |
 | NDJSON input chunk | 1 MiB | 1 byte–16 MiB |
@@ -210,3 +214,5 @@ type Client = Awaited<ReturnType<typeof createFhirBulkClient>>;
 type Job = Awaited<ReturnType<Client['start']>>;
 type FileList = Awaited<ReturnType<Job['wait']>>;
 ~~~
+
+[Back to Clinical and laboratory](../README.md#clinical-and-laboratory) · [Device API](../../../docs/api/API.md) · [All guides](../../../docs/README.md)
